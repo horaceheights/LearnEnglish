@@ -1,8 +1,25 @@
-// App-screen text for courses taught to English speakers (user decision
-// 2026-11-19). The Spanish app text stays the source and the key; a course with
-// `uiLanguage: "en"` shows the English below. This module has no imports so pure
+// App-screen text in the learner's help language. The Spanish app text stays the
+// source and the key. English came first (user decision 2026-11-19); German and
+// French are help languages of the multilingual app (user decision 2026-11-28,
+// docs/product/multilingual-architecture.md). This module has no imports so pure
 // helpers and the vm-based tests can use it.
-export type UiLanguage = 'es' | 'en';
+export type UiLanguage = 'es' | 'en' | 'de' | 'fr';
+
+/** The four taught languages, each also a possible help language. */
+export const UI_LANGUAGES: readonly UiLanguage[] = ['es', 'en', 'de', 'fr'];
+
+export function isUiLanguage(value: unknown): value is UiLanguage {
+  return typeof value === 'string' && (UI_LANGUAGES as readonly string[]).includes(value);
+}
+
+/**
+ * The help copy a module has written in Spanish and English only. Every
+ * non-Spanish help language reads the English copy until its own exists; a
+ * language is offered as a help language only once its copy is complete.
+ */
+export function spanishOrEnglish(language: UiLanguage): 'es' | 'en' {
+  return language === 'es' ? 'es' : 'en';
+}
 
 export const UI_ENGLISH: Readonly<Record<string, string>> = {
   // Lesson screen
@@ -304,7 +321,7 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   'VERSIÓN DE PRUEBA': 'TEST VERSION',
   'Estos cambios todavía no se han enviado a los testers.': 'These changes haven’t been sent to testers yet.',
   'Ir a Inicio': 'Go Home',
-  'TU RUTA DE INGLÉS': 'YOUR LEARNING PATH',
+  'TU RUTA DE {language}': 'YOUR {language} PATH',
   'Abre las herramientas internas de prueba': 'Opens the internal test tools',
   'Abre el menú de opciones': 'Opens the options menu',
   'Opciones': 'Options',
@@ -329,10 +346,79 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   'Elige una unidad': 'Choose a unit',
   '{completed}/{total} completadas': '{completed}/{total} complete',
   'Las voces de práctica pueden ser generadas con IA.': 'Practice voices may be AI-generated.',
+  // Onboarding and learner languages (2026-11-28)
+  'Paso {step} de {total}': 'Step {step} of {total}',
+  '¿Qué idioma quieres aprender?': 'Which language do you want to learn?',
+  'Próximamente': 'Coming soon',
+  'Ya lo estás aprendiendo': 'You are already learning it',
+  '¿En qué idioma quieres la ayuda?': 'Which language do you want help in?',
+  'Las traducciones, las instrucciones y la ayuda aparecerán en este idioma.': 'Translations, instructions and help will appear in this language.',
+  '¿Cuántos minutos al día quieres practicar?': 'How many minutes a day do you want to practice?',
+  '{minutes} min': '{minutes} min',
+  '¿Cuántos días por semana?': 'How many days a week?',
+  'Puedes cambiarlo cuando quieras en tu perfil.': 'You can change this anytime in your profile.',
+  'No pudimos guardar tu elección. Inténtalo otra vez.': 'We couldn’t save your choice. Please try again.',
+  'Empezar': 'Start',
+  'Tus idiomas': 'Your languages',
+  // Account screens, in the device language before a help language exists (2026-11-28)
+  'No pudimos cargar tu cuenta.': 'We couldn’t load your account.',
+  'Tu progreso queda guardado aquí. {reason}': 'Your progress is saved on this device. {reason}',
+  'La cuenta cambió. Inténtalo otra vez.': 'The account changed. Please try again.',
+  'No pudimos importar tu progreso. Inténtalo otra vez.': 'We couldn’t import your progress. Please try again.',
+  'Preparando tu cuenta…': 'Getting your account ready…',
+  '{error} Toca para reintentar.': '{error} Tap to retry.',
+  'No pudimos abrir el acceso a tu cuenta. Inténtalo otra vez.': 'We couldn’t open your account sign-in. Please try again.',
+  'Tu aprendizaje, contigo': 'Your learning, with you',
+  'Tu cuenta guarda tu aprendizaje para continuar en cualquier dispositivo.': 'Your account saves your learning so you can continue on any device.',
+  'Iniciar sesión': 'Sign in',
+  'Crear cuenta': 'Create account',
+  'Verifica tu correo y recupera tu contraseña desde la pantalla de acceso.': 'Verify your email and recover your password from the sign-in screen.',
+  // Profile screen, in the learner's help language (2026-11-28)
+  'Mis idiomas': 'My languages',
+  'Ayuda en {language} · {minutes} min al día · {days} días por semana': 'Help in {language} · {minutes} min a day · {days} days a week',
+  'Cambiar': 'Change',
+  'No pudimos guardar el perfil. Inténtalo otra vez.': 'We couldn’t save your profile. Please try again.',
+  'Eliminar perfil y datos': 'Delete profile and data',
+  'Se eliminarán permanentemente tu perfil, progreso, sesiones y respuestas. Esta acción no se puede deshacer.': 'Your profile, progress, sessions and answers will be permanently deleted. This can’t be undone.',
+  'Eliminar definitivamente': 'Delete permanently',
+  'No pudimos eliminar el perfil. Inténtalo otra vez.': 'We couldn’t delete your profile. Please try again.',
+  'Tu cuenta': 'Your account',
+  'Actualiza el nombre asociado con tu progreso.': 'Update the name linked to your progress.',
+  'Consulta tu información de aprendizaje.': 'See your learning information.',
+  'Editar perfil': 'Edit profile',
+  'Mi perfil': 'My profile',
+  'ESTUDIANTE': 'LEARNER',
+  'Nombre': 'Name',
+  'Guardar cambios': 'Save changes',
+  'Cancelar edición': 'Cancel editing',
+  'Volver al curso': 'Back to the course',
+  'Política de privacidad': 'Privacy policy',
+  'Información sobre eliminación de datos': 'About deleting your data',
+  'Eliminar mi perfil y mis datos': 'Delete my profile and my data',
+  '+ Añadir idioma': '+ Add a language',
+  'Atrás': 'Back',
+  // Mistake help for a pair with no hand-written explanations (2026-11-28)
+  'La respuesta es “{answer}”: {meaning}.': 'The answer is “{answer}”: {meaning}.',
+  'La respuesta es “{answer}”.': 'The answer is “{answer}”.',
 };
 
-/** Spanish app text, or its English version for a course that runs in English. */
+// German and French screen text, keyed like the English table. Empty until those
+// help languages are written; ui() reads English for a missing entry, and
+// mobile/tests/course-ui-language.test.cjs requires a complete table before any
+// course offers the language in helpLanguages.
+export const UI_GERMAN: Readonly<Record<string, string>> = {};
+export const UI_FRENCH: Readonly<Record<string, string>> = {};
+
+const UI_TABLES: Readonly<Record<Exclude<UiLanguage, 'es'>, Readonly<Record<string, string>>>> = {
+  en: UI_ENGLISH,
+  de: UI_GERMAN,
+  fr: UI_FRENCH,
+};
+
+/** Spanish app text, or its version in the learner's help language. */
 export function ui(language: UiLanguage, spanish: string, values?: Record<string, string | number>): string {
-  const template = language === 'en' ? UI_ENGLISH[spanish] ?? spanish : spanish;
+  const template = language === 'es' || !UI_TABLES[language]
+    ? spanish
+    : UI_TABLES[language][spanish] ?? UI_ENGLISH[spanish] ?? spanish;
   return values ? template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? '')) : template;
 }
