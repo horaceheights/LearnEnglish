@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "7e40093d-0182-4ee9-a2d1-2c140855e564",
+  "asset_id": "r05-black-shoes-white-socks",
+  "pack_sha256": "c84dcbe0267453727dbe882df86b9795c6725def140fcaf6977fb866c5f97035",
+  "started_at": "2026-11-28T18:14:34.168872+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real skin, fur, fabric and landscape texture, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Do not imitate earlier course photos.\n\nKeep the main subject of the photo whole inside the central 55 percent of the photo width, so a centered 4:5 crop keeps it whole; only expendable background reaches the left and right edges.\n\nBLACK SHOES AND WHITE SOCKS: a low close photo of one adult's lower legs and two feet, standing still on a light stone park path in bright daylight, seen from the front, framed from just below the knees down to the ground. The person wears plain all-BLACK leather lace-up shoes: black uppers, black laces and BLACK soles, with no white, no stripes and no colored parts anywhere on the shoes. Above each shoe a bright pure WHITE cotton sock is clearly visible, covering the ankle and lower shin for about fifteen centimeters. The blue trouser legs are rolled up and end high, just below the knees at the very top of the frame, so the white socks are fully shown. The two feet stand slightly apart, both complete shoes entirely inside the frame, large and sharp, together filling about half the photo width. Softly blurred green park behind. Exactly one person, only the lower legs visible; no hands, no bag, no other people. No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "CRoLa7rhINboz7IP_OrLwQ8",
+  "usage": {
+    "promptTokenCount": 363,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1653,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 363
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038809",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 363,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 5.87,
+  "output": "output/imagegen/unit-7-lesson-v26/r05-black-shoes-white-socks.png",
+  "sha256": "4137e219061cc8ac863d244a9735a9b3f0be9f7f4c5d55ecb832e281b466b487",
+  "byte_count": 1651637,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

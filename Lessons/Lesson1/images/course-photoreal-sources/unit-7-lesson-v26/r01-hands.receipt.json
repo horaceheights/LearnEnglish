@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "4d4e850a-0571-4fd6-abc3-c3f266111253",
+  "asset_id": "r01-hands",
+  "pack_sha256": "c84dcbe0267453727dbe882df86b9795c6725def140fcaf6977fb866c5f97035",
+  "started_at": "2026-11-28T18:14:05.558794+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real skin, fur, fabric and landscape texture, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Do not imitate earlier course photos.\n\nKeep the main subject of the photo whole inside the central 55 percent of the photo width, so a centered 4:5 crop keeps it whole; only expendable background reaches the left and right edges.\n\nTWO HANDS: a close view of one adult woman's two OPEN hands held up side by side in front of her chest, both palms facing the camera, fingers pointing up. On each hand the four fingers are straight and held TOGETHER, touching one another with no gaps between them (not spread apart), and the thumb rests close beside the palm. The hands are NOT fists: every finger is fully extended. The two hands do not touch each other: a clear gap of a few centimeters separates them. Both complete hands, from wrist to fingertips, are large, sharp and evenly lit, and together fill about 60 percent of the photo height. She has warm tan skin, short natural nails, no rings, no bracelets, no watch and no nail polish. She wears a plain teal short-sleeved t-shirt, softly blurred behind the hands. Her head and face are OUTSIDE the top of the frame: the photo shows her only from the collarbone down to the waist. Softly blurred warm living room behind her. Exactly two hands; each hand has exactly five natural fingers. No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "7RkLa8v9BMvrz7IPveqVqA0",
+  "usage": {
+    "promptTokenCount": 388,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1678,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 388
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038816",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 388,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 7.55,
+  "output": "output/imagegen/unit-7-lesson-v26/r01-hands.png",
+  "sha256": "ac12d3d82cfd9766ed9e736dfee459b8957e7c263d02066cbe143f3ec24ae863",
+  "byte_count": 1174214,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

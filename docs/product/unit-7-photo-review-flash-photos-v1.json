@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "pack": "unit-7-photo-review-flash-photos",
+  "revision": 1,
+  "output_namespace": "unit-7-lesson-v26",
+  "authorization": "2026-11-28: the user asked for a review of the A1 Unit 7 photos and approved the redos in the same message (\"Please review A1 level unit 7, I believe there are few images that are not created correctly lets redo with gemini flash, redos are approved\"). Ceiling US$0.60 for this revision. Revision 1 is frozen: a changed prompt is a new revision in a new file, and every rejected output is reported with its cost.",
+  "image_settings": {
+    "provider": "google-gemini",
+    "model": "gemini-2.5-flash-image",
+    "aspect_ratio": "3:2",
+    "image_size": "1K",
+    "runtime_size": "1536x1024",
+    "runtime_format": "webp",
+    "n": 1
+  },
+  "production": {
+    "price_per_image_usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+    "planned_images": 5,
+    "expected_cost_usd": "0.20",
+    "requested_ceiling_usd": "0.60",
+    "no_automatic_retries": true,
+    "order": "Independent photos in any order. A rejected output is reported with its cost; a redo needs a changed prompt in a new revision file."
+  },
+  "shared_prompts": {
+    "photo": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real skin, fur, fabric and landscape texture, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Do not imitate earlier course photos.",
+    "safe_center": "Keep the main subject of the photo whole inside the central 55 percent of the photo width, so a centered 4:5 crop keeps it whole; only expendable background reaches the left and right edges."
+  },
+  "assets": [
+    {
+      "id": "r01-hands",
+      "order": 1,
+      "lesson": "7.1",
+      "item": "Hands / I have two hands.",
+      "runtime_filename": "a1_photo_u7_approved_sofia_hands_v2.webp",
+      "four_card": false,
+      "shared": [
+        "photo",
+        "safe_center"
+      ],
+      "replaces": "a1_photo_u7_approved_sofia_hands_v1.webp",
+      "problem": "The old photo shows two closed fists, so the word Hands is taught on fists.",
+      "prompt": "TWO HANDS: a close view of one adult woman's two OPEN hands held up side by side in front of her chest, both palms facing the camera, fingers pointing up. On each hand the four fingers are straight and held TOGETHER, touching one another with no gaps between them (not spread apart), and the thumb rests close beside the palm. The hands are NOT fists: every finger is fully extended. The two hands do not touch each other: a clear gap of a few centimeters separates them. Both complete hands, from wrist to fingertips, are large, sharp and evenly lit, and together fill about 60 percent of the photo height. She has warm tan skin, short natural nails, no rings, no bracelets, no watch and no nail polish. She wears a plain teal short-sleeved t-shirt, softly blurred behind the hands. Her head and face are OUTSIDE the top of the frame: the photo shows her only from the collarbone down to the waist. Softly blurred warm living room behind her. Exactly two hands; each hand has exactly five natural fingers. No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "r02-blue-pants",
+      "order": 2,
+      "lesson": "7.3",
+      "item": "Pants / These are blue pants.",
+      "runtime_filename": "a1_photo_u7_blue_pants_v1.webp",
+      "four_card": false,
+      "shared": [
+        "photo",
+        "safe_center"
+      ],
+      "replaces": "a1_pants.webp",
+      "problem": "The old pants are a navy so dark that they read as black beside the black jacket and black shoes of the same lesson.",
+      "prompt": "BLUE PANTS: one pair of plain long cotton pants in a clear, bright, medium BLUE (royal blue, the blue of a child's blue crayon; clearly not navy, not dark, not gray, not black, not faded denim). The pants lie perfectly flat, seen straight from above, on a plain smooth light warm-gray surface, waistband at the top and both full-length legs pointing straight down, slightly apart, both hems visible. The whole pair of pants is completely inside the frame with background on every side and fills about 85 percent of the photo height. Even soft daylight, soft natural shadow, true color. Exactly one garment: no belt, no hanger, no shoes, no other clothes, no person, no hands. No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "r03-blue-dress",
+      "order": 3,
+      "lesson": "7.3",
+      "item": "A dress / This is my blue dress.",
+      "runtime_filename": "a1_photo_u7_blue_dress_v1.webp",
+      "four_card": false,
+      "shared": [
+        "photo",
+        "safe_center"
+      ],
+      "replaces": "a1_dress.webp",
+      "problem": "The old dress is a navy so dark that it reads as black; the card says the dress is blue.",
+      "prompt": "A BLUE DRESS: one simple women's short-sleeved knee-length dress in a clear, bright, medium BLUE (royal blue, the blue of a child's blue crayon; clearly not navy, not dark, not gray, not black). It is one single piece with a round neckline, a fitted waist and a gently flared skirt, so it is unmistakably a dress and not a skirt or a shirt. The dress hangs on one plain wooden hanger on a small hook against a plain smooth light warm-gray wall, seen straight from the front, hanging straight and flat. The whole dress and the hanger are completely inside the frame with wall on every side; the dress fills about 80 percent of the photo height. Even soft daylight, soft natural shadow, true color. Exactly one garment: no belt, no other clothes, no person, no hands. No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "r04-sick-in-bed",
+      "order": 4,
+      "lesson": "7.9",
+      "item": "Sick / She is sick.",
+      "runtime_filename": "a1_photo_u7_feelings_sick_in_bed_v2.webp",
+      "four_card": false,
+      "shared": [
+        "photo",
+        "safe_center"
+      ],
+      "replaces": "a1_photo_u7_feelings_sick_in_bed_v1.webp",
+      "problem": "The person in the old photo has short hair and a plain gray t-shirt and reads as a man, but the card says She is sick.",
+      "prompt": "A SICK WOMAN, unmistakably a woman: a woman of about thirty-five with LONG dark brown hair falling loose over her shoulders and the pillow, a clearly feminine face, and a soft pink long-sleeved pajama top. She lies in bed under a thick blanket, propped up on white pillows, looking weak and unwell: red nose, tired half-closed eyes, pale face. With one hand she holds a white tissue to her nose. On the bedside table beside her stand a glass of water, a box of plain white tissues and a thermometer. Soft daylight from a window. Her whole face and long hair are clearly visible and sharp, seen from the waist up. Exactly one person; she is clearly ill, not just sleepy, not crying. Every visible hand has five natural fingers. No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "r05-black-shoes-white-socks",
+      "order": 5,
+      "lesson": "7.14",
+      "item": "The shoes are black. The socks are white.",
+      "runtime_filename": "a1_u7_review_v2_legs_feet.webp",
+      "four_card": false,
+      "shared": [
+        "photo",
+        "safe_center"
+      ],
+      "replaces": "a1_u7_review_v1_legs_feet.webp",
+      "problem": "The old sneakers are dark blue with bright white soles and the socks barely show, so black shoes and white socks are not clear.",
+      "prompt": "BLACK SHOES AND WHITE SOCKS: a low close photo of one adult's lower legs and two feet, standing still on a light stone park path in bright daylight, seen from the front, framed from just below the knees down to the ground. The person wears plain all-BLACK leather lace-up shoes: black uppers, black laces and BLACK soles, with no white, no stripes and no colored parts anywhere on the shoes. Above each shoe a bright pure WHITE cotton sock is clearly visible, covering the ankle and lower shin for about fifteen centimeters. The blue trouser legs are rolled up and end high, just below the knees at the very top of the frame, so the white socks are fully shown. The two feet stand slightly apart, both complete shoes entirely inside the frame, large and sharp, together filling about half the photo width. Softly blurred green park behind. Exactly one person, only the lower legs visible; no hands, no bag, no other people. No letters, words, numbers, logos or brand marks anywhere."
+    }
+  ]
+}

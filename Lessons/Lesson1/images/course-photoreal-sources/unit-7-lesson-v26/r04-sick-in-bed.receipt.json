@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "1683ee23-71b9-4f37-926c-8981352703f4",
+  "asset_id": "r04-sick-in-bed",
+  "pack_sha256": "c84dcbe0267453727dbe882df86b9795c6725def140fcaf6977fb866c5f97035",
+  "started_at": "2026-11-28T18:14:27.236045+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real skin, fur, fabric and landscape texture, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Do not imitate earlier course photos.\n\nKeep the main subject of the photo whole inside the central 55 percent of the photo width, so a centered 4:5 crop keeps it whole; only expendable background reaches the left and right edges.\n\nA SICK WOMAN, unmistakably a woman: a woman of about thirty-five with LONG dark brown hair falling loose over her shoulders and the pillow, a clearly feminine face, and a soft pink long-sleeved pajama top. She lies in bed under a thick blanket, propped up on white pillows, looking weak and unwell: red nose, tired half-closed eyes, pale face. With one hand she holds a white tissue to her nose. On the bedside table beside her stand a glass of water, a box of plain white tissues and a thermometer. Soft daylight from a window. Her whole face and long hair are clearly visible and sharp, seen from the waist up. Exactly one person; she is clearly ill, not just sleepy, not crying. Every visible hand has five natural fingers. No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "AhoLa9WsJbzQz7IP2pa7uA8",
+  "usage": {
+    "promptTokenCount": 328,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1618,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 328
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038798",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 328,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 5.95,
+  "output": "output/imagegen/unit-7-lesson-v26/r04-sick-in-bed.png",
+  "sha256": "40e11d1409ad6db278ac556c33c2313b35dd2dae7115fb827f4c5911f1e84f61",
+  "byte_count": 1461601,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

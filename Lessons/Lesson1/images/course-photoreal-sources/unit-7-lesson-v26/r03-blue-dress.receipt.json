@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "fa9ce041-fb9c-4713-a518-040eb81b37b6",
+  "asset_id": "r03-blue-dress",
+  "pack_sha256": "c84dcbe0267453727dbe882df86b9795c6725def140fcaf6977fb866c5f97035",
+  "started_at": "2026-11-28T18:14:20.394810+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real skin, fur, fabric and landscape texture, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Do not imitate earlier course photos.\n\nKeep the main subject of the photo whole inside the central 55 percent of the photo width, so a centered 4:5 crop keeps it whole; only expendable background reaches the left and right edges.\n\nA BLUE DRESS: one simple women's short-sleeved knee-length dress in a clear, bright, medium BLUE (royal blue, the blue of a child's blue crayon; clearly not navy, not dark, not gray, not black). It is one single piece with a round neckline, a fitted waist and a gently flared skirt, so it is unmistakably a dress and not a skirt or a shirt. The dress hangs on one plain wooden hanger on a small hook against a plain smooth light warm-gray wall, seen straight from the front, hanging straight and flat. The whole dress and the hanger are completely inside the frame with wall on every side; the dress fills about 80 percent of the photo height. Even soft daylight, soft natural shadow, true color. Exactly one garment: no belt, no other clothes, no person, no hands. No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "-xkLa7y6Jr3Uz7IPpoipmAw",
+  "usage": {
+    "promptTokenCount": 343,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1633,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 343
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038803",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 343,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 6.24,
+  "output": "output/imagegen/unit-7-lesson-v26/r03-blue-dress.png",
+  "sha256": "be09421d5470acad68deec1c5c5958d9a099a3fc3d13999dbeece93d61f17ce7",
+  "byte_count": 1271120,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

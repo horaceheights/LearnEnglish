@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "04c5db38-dd91-490d-b46f-133693b3c264",
+  "asset_id": "r02-blue-pants",
+  "pack_sha256": "c84dcbe0267453727dbe882df86b9795c6725def140fcaf6977fb866c5f97035",
+  "started_at": "2026-11-28T18:14:13.926538+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real skin, fur, fabric and landscape texture, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Do not imitate earlier course photos.\n\nKeep the main subject of the photo whole inside the central 55 percent of the photo width, so a centered 4:5 crop keeps it whole; only expendable background reaches the left and right edges.\n\nBLUE PANTS: one pair of plain long cotton pants in a clear, bright, medium BLUE (royal blue, the blue of a child's blue crayon; clearly not navy, not dark, not gray, not black, not faded denim). The pants lie perfectly flat, seen straight from above, on a plain smooth light warm-gray surface, waistband at the top and both full-length legs pointing straight down, slightly apart, both hems visible. The whole pair of pants is completely inside the frame with background on every side and fills about 85 percent of the photo height. Even soft daylight, soft natural shadow, true color. Exactly one garment: no belt, no hanger, no shoes, no other clothes, no person, no hands. No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "9RkLa73UEv-yqtsPxfifMA",
+  "usage": {
+    "promptTokenCount": 318,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1608,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 318
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038795",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 318,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 5.83,
+  "output": "output/imagegen/unit-7-lesson-v26/r02-blue-pants.png",
+  "sha256": "39715fe50bb20decda4336aa458f2a9d6a820535a10955a870361e41aff8cf46",
+  "byte_count": 1043509,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
