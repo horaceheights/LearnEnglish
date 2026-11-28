@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decision 2026-11-12) marks the cast member who is talking, only on photos that show two or more people. Anchors are crown points (top of the head, horizontal centre) on the complete 3:2 runtime image, 0..1 of its width and height, bound to the image's sha256. `owner` is the cast member whose own line the photo was made for; picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A1+ Unit 1 lessons 1.1-1.7 are registered; A1 photos follow in a later sweep.",
+  "version": 2,
+  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decisions 2026-11-12 and 2026-11-28) marks the pictured cast member who is talking, also when that person is alone in the photo. Each anchor is the crown the bubble points at (`x`, `y`) and the measured box around the whole head and hair (`head`: left, top, right, bottom), which the bubble never covers, with the boxes around the other heads in the photo (`avoid`); all are 0..1 of the complete 3:2 runtime image, bound to the image's sha256. `owner` is the cast member whose own line the photo was made for (the pictured cast member when the photo shows one person); picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A1 photos follow in a later sweep.",
   "photos": {
     "/lesson-assets/a1plus-unit-1-f01-a668117345db103e.webp": {
       "sha256": "a668117345db103e1a0be808cebfaa792f75ff79393f2bae1b1201312d7212be",
@@ -37,7 +37,9 @@
       "anchors": {
         "ana": {
           "x": 0.437,
-          "y": 0.11
+          "y": 0.11,
+          "head": [0.375, 0.091, 0.504, 0.285],
+          "avoid": [[0.251, 0.087, 0.364, 0.29], [0.52, 0.079, 0.629, 0.278]]
         }
       },
       "observed": "Older sister (left), Ana (middle), younger sister (right) in a garden."
@@ -49,7 +51,9 @@
       "anchors": {
         "ana": {
           "x": 0.556,
-          "y": 0.11
+          "y": 0.11,
+          "head": [0.485, 0.089, 0.619, 0.301],
+          "avoid": [[0.404, 0.085, 0.522, 0.307]]
         }
       },
       "observed": "Older sister (left) and Ana (right) in the garden."
@@ -61,7 +65,9 @@
       "anchors": {
         "ana": {
           "x": 0.4,
-          "y": 0.11
+          "y": 0.11,
+          "head": [0.325, 0.085, 0.472, 0.305],
+          "avoid": [[0.473, 0.072, 0.594, 0.298]]
         }
       },
       "observed": "Ana (left) and her younger sister (right) in the garden."
@@ -73,7 +79,9 @@
       "anchors": {
         "luis": {
           "x": 0.521,
-          "y": 0.067
+          "y": 0.067,
+          "head": [0.457, 0.049, 0.594, 0.29],
+          "avoid": [[0.648, 0.077, 0.785, 0.3], [0.289, 0.077, 0.416, 0.309]]
         }
       },
       "observed": "Older brother (left), Luis (middle), younger brother (right) in a living room."
@@ -85,7 +93,9 @@
       "anchors": {
         "luis": {
           "x": 0.611,
-          "y": 0.075
+          "y": 0.075,
+          "head": [0.546, 0.059, 0.683, 0.293],
+          "avoid": [[0.396, 0.081, 0.52, 0.32]]
         }
       },
       "observed": "Older brother (left) and Luis (right) in the living room."
@@ -97,7 +107,9 @@
       "anchors": {
         "luis": {
           "x": 0.433,
-          "y": 0.047
+          "y": 0.047,
+          "head": [0.363, 0.026, 0.5, 0.275],
+          "avoid": [[0.53, 0.08, 0.664, 0.297]]
         }
       },
       "observed": "Luis (left) and his younger brother (right) in the living room."
@@ -109,7 +121,9 @@
       "anchors": {
         "diego": {
           "x": 0.423,
-          "y": 0.147
+          "y": 0.147,
+          "head": [0.36, 0.117, 0.485, 0.346],
+          "avoid": [[0.522, 0.125, 0.642, 0.344]]
         }
       },
       "observed": "Diego (left) and his brother (right) in a town square in Spain."
@@ -117,29 +131,53 @@
     "/lesson-assets/a1plus-unit-1-h01-115cef31c1fa18ca.webp": {
       "sha256": "115cef31c1fa18cadf0e5045b5c81b382d19624bdaa5f22ccc9035e0f197e61d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.523,
+          "y": 0.126,
+          "head": [0.417, 0.126, 0.629, 0.42]
+        }
+      },
       "observed": "Diego alone at his desk at home at night, studying."
     },
     "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp": {
       "sha256": "27c01cda625fd5ac2e124a22cea8154a3137837b1fdf850e4615ae67ad6be0cb",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.355,
+          "y": 0.279,
+          "head": [0.271, 0.279, 0.438, 0.524]
+        }
+      },
       "observed": "Ana alone at a library table at night, studying."
     },
     "/lesson-assets/a1plus-unit-1-h03-11a3eeaec2846aa2.webp": {
       "sha256": "11a3eeaec2846aa2aee730a0bfe4da9429e04ed6d719d81e8e05ea05b4533665",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.49,
+          "y": 0.008,
+          "head": [0.353, 0.008, 0.627, 0.357]
+        }
+      },
       "observed": "Sofia alone at her desk at home in daylight, working on a laptop."
     },
     "/lesson-assets/a1plus-unit-1-h04-a1241d4e35824d3b.webp": {
       "sha256": "a1241d4e35824d3b1b260d69fa2dca4f8c64249f768aa5cf5b6584af1dc49056",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.365,
+          "y": 0.106,
+          "head": [0.27, 0.106, 0.46, 0.433]
+        }
+      },
       "observed": "Luis alone in the driver's seat of an empty city bus."
     },
     "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp": {
@@ -149,7 +187,9 @@
       "anchors": {
         "ana": {
           "x": 0.449,
-          "y": 0.367
+          "y": 0.367,
+          "head": [0.417, 0.359, 0.483, 0.454],
+          "avoid": [[0.481, 0.348, 0.532, 0.448]]
         }
       },
       "observed": "Ana (left) and her aunt (right) in front of a house in Canada."
@@ -161,7 +201,9 @@
       "anchors": {
         "ana": {
           "x": 0.409,
-          "y": 0.303
+          "y": 0.303,
+          "head": [0.376, 0.292, 0.454, 0.399],
+          "avoid": [[0.439, 0.247, 0.509, 0.371]]
         }
       },
       "observed": "Ana (left) and her uncle (right) in front of a house in Mexico."
@@ -173,7 +215,9 @@
       "anchors": {
         "ana": {
           "x": 0.669,
-          "y": 0.262
+          "y": 0.262,
+          "head": [0.625, 0.253, 0.71, 0.366],
+          "avoid": [[0.733, 0.2, 0.81, 0.316]]
         }
       },
       "observed": "Ana (left) and her cousin (right, partly outside the centered 4:5 crop) at the grandparents' house."
@@ -185,7 +229,9 @@
       "anchors": {
         "ana": {
           "x": 0.447,
-          "y": 0.258
+          "y": 0.258,
+          "head": [0.405, 0.247, 0.49, 0.363],
+          "avoid": [[0.616, 0.24, 0.688, 0.365], [0.513, 0.283, 0.572, 0.4], [0.717, 0.207, 0.797, 0.32]]
         }
       },
       "observed": "Ana (left), the grandmother, the grandfather and the cousin at the grandparents' house."
@@ -193,15 +239,27 @@
     "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp": {
       "sha256": "9b9a22eb4f01e486a21250b05d6efb2ffafb6e27a6433726cf240731989428a1",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.4,
+          "y": 0.253,
+          "head": [0.357, 0.253, 0.444, 0.378]
+        }
+      },
       "observed": "Ana alone on the porch of her house in the United States."
     },
     "/lesson-assets/a1plus-unit-1-p01-a7fb3dd63f39d083.webp": {
       "sha256": "a7fb3dd63f39d083226e251c879395e381b8e446a814a27afcd6b1d361dca6b3",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.458,
+          "y": 0.078,
+          "head": [0.395, 0.078, 0.52, 0.249]
+        }
+      },
       "observed": "Luis alone in a doorway (tall)."
     },
     "/lesson-assets/a1plus-unit-1-p02-094cffd8654fde7e.webp": {
@@ -211,11 +269,15 @@
       "anchors": {
         "sofia": {
           "x": 0.458,
-          "y": 0.172
+          "y": 0.172,
+          "head": [0.389, 0.172, 0.512, 0.323],
+          "avoid": [[0.533, 0.047, 0.609, 0.193]]
         },
         "luis": {
           "x": 0.568,
-          "y": 0.062
+          "y": 0.062,
+          "head": [0.531, 0.047, 0.611, 0.193],
+          "avoid": [[0.413, 0.185, 0.489, 0.323]]
         }
       },
       "observed": "Sofia (left, short) and Luis (right, tall) back to back; only narrated lines use it."
@@ -223,15 +285,27 @@
     "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp": {
       "sha256": "e2dd0a3d8734b085493a513a04ccf32c5c90849cef81308c2a30dc26291987e9",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.525,
+          "y": 0.047,
+          "head": [0.435, 0.047, 0.616, 0.3]
+        }
+      },
       "observed": "Ana alone in a park, her long hair."
     },
     "/lesson-assets/a1plus-unit-1-p04-0e1c0e7417a05c7b.webp": {
       "sha256": "0e1c0e7417a05c7b18b4aa80ead68ee4ff9691dd8d93c3250a388736da9a2d92",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.491,
+          "y": 0.001,
+          "head": [0.35, 0.001, 0.632, 0.446]
+        }
+      },
       "observed": "Diego alone in a cafe (beard)."
     },
     "/lesson-assets/a1plus-unit-1-p05-de544823923ab1f0.webp": {
@@ -258,29 +332,53 @@
     "/lesson-assets/a1plus-unit-1-q01-135c3f8f772bcbe4.webp": {
       "sha256": "135c3f8f772bcbe472b8cec719eb02318a7d52ce1c7152a94c6952aeb78566c2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.503,
+          "y": 0.033,
+          "head": [0.376, 0.033, 0.63, 0.446]
+        }
+      },
       "observed": "Luis alone, drinking coffee."
     },
     "/lesson-assets/a1plus-unit-1-q02-c2b4398b65207eff.webp": {
       "sha256": "c2b4398b65207effa51e51260cc607c38ada48caea82f14eb872e4c9c8b5d0d5",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.371,
+          "y": 0.018,
+          "head": [0.245, 0.018, 0.497, 0.352]
+        }
+      },
       "observed": "Ana alone on a sofa, reading."
     },
     "/lesson-assets/a1plus-unit-1-q03-7d520a07846a47b8.webp": {
       "sha256": "7d520a07846a47b8e8389c3226f3b3639d7eed0d257318b08e4f9b77c5b2258b",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.424,
+          "y": 0.001,
+          "head": [0.245, 0.001, 0.603, 0.377]
+        }
+      },
       "observed": "Sofia alone at a desk, writing."
     },
     "/lesson-assets/a1plus-unit-1-q04-ded74a2cb6021167.webp": {
       "sha256": "ded74a2cb6021167d6af2351e9012476d36c1b0936ca9f4f4b6dee68783bb9e2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.48,
+          "y": 0.014,
+          "head": [0.356, 0.014, 0.605, 0.437]
+        }
+      },
       "observed": "Diego alone, eating an apple."
     },
     "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp": {
@@ -290,11 +388,15 @@
       "anchors": {
         "sofia": {
           "x": 0.347,
-          "y": 0.247
+          "y": 0.247,
+          "head": [0.227, 0.247, 0.456, 0.553],
+          "avoid": [[0.59, 0.255, 0.746, 0.54]]
         },
         "luis": {
           "x": 0.667,
-          "y": 0.275
+          "y": 0.275,
+          "head": [0.585, 0.255, 0.751, 0.54],
+          "avoid": [[0.271, 0.28, 0.412, 0.553]]
         }
       },
       "observed": "Sofia (left) and Luis (right) swimming side by side; Sofia says We swim."
@@ -302,8 +404,14 @@
     "/lesson-assets/a1plus-unit-1-s02-6a10ecb13ff623c8.webp": {
       "sha256": "6a10ecb13ff623c86711386c8966ee60ccef35e092b925a8b880ab032e389eed",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.498,
+          "y": 0.137,
+          "head": [0.356, 0.137, 0.64, 0.52]
+        }
+      },
       "observed": "Ana alone, swimming."
     },
     "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp": {
@@ -313,11 +421,15 @@
       "anchors": {
         "sofia": {
           "x": 0.402,
-          "y": 0.192
+          "y": 0.192,
+          "head": [0.346, 0.192, 0.45, 0.325],
+          "avoid": [[0.548, 0.059, 0.62, 0.19]]
         },
         "luis": {
           "x": 0.583,
-          "y": 0.07
+          "y": 0.07,
+          "head": [0.546, 0.059, 0.622, 0.19],
+          "avoid": [[0.366, 0.204, 0.43, 0.325]]
         }
       },
       "observed": "Sofia (left) and Luis (right) running in the park; only narrated lines use it."
@@ -325,64 +437,118 @@
     "/lesson-assets/a1plus-unit-1-s04-1055dd20fb2b0977.webp": {
       "sha256": "1055dd20fb2b0977c0d50131125cb9606a79db147f13972d22766869a5d1d5e9",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.504,
+          "y": 0.067,
+          "head": [0.452, 0.067, 0.556, 0.221]
+        }
+      },
       "observed": "Diego alone, running."
     },
     "/lesson-assets/a1plus-unit-1-e01-475ff38c766cace5.webp": {
       "sha256": "475ff38c766cace5bbd4c2389f10d544b6066aefef6006774861fcd226e24055",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.566,
+          "y": 0.043,
+          "head": [0.477, 0.043, 0.655, 0.303]
+        }
+      },
       "observed": "Ana alone at her stove at home in the evening, cooking dinner."
     },
     "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp": {
       "sha256": "8fd92cdf4aae14de81f0254e3dc0a41dacba574c804fb04e8e489cb39fb4c564",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.556,
+          "y": 0.222,
+          "head": [0.466, 0.222, 0.647, 0.495]
+        }
+      },
       "observed": "Diego alone at a restaurant table in the evening, eating dinner."
     },
     "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp": {
       "sha256": "404d00e7aea3f37259071150e0053b031fc12f33e55603931397b3b285a2f631",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.223,
+          "y": 0.242,
+          "head": [0.135, 0.242, 0.31, 0.553]
+        }
+      },
       "observed": "Luis alone on his sofa in the evening, watching TV."
     },
     "/lesson-assets/a1plus-unit-1-e04-6d90a3fba7400492.webp": {
       "sha256": "6d90a3fba74004929d74574bc70cc985787d3d9c37663cf080f52839afa3c312",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.266,
+          "y": 0.124,
+          "head": [0.154, 0.124, 0.377, 0.475]
+        }
+      },
       "observed": "Sofia alone in her armchair in the evening, reading; her TV is off."
     },
     "/lesson-assets/a1plus-unit-1-b01-d1e626b861ebbb7f.webp": {
       "sha256": "d1e626b861ebbb7f46e29c0a1a5ed62b885ddebc9e253594d6d53e963f606a80",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.516,
+          "y": 0.083,
+          "head": [0.454, 0.083, 0.578, 0.309]
+        }
+      },
       "observed": "Luis crouches in the park with his tan dog, which holds its yellow ball."
     },
     "/lesson-assets/a1plus-unit-1-b02-e5098e7e718583b7.webp": {
       "sha256": "e5098e7e718583b7cb35d8568369b3e6d9bd562546e51d1e0d86560e43cb756d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.57,
+          "y": 0.021,
+          "head": [0.435, 0.021, 0.705, 0.306]
+        }
+      },
       "observed": "Sofia kneels by her sofa beside her cat lying on its round grey bed."
     },
     "/lesson-assets/a1plus-unit-1-b03-9722659da781298a.webp": {
       "sha256": "9722659da781298a0409383d1baa0dea59912d4169d131e0db5c33b8720ce2b2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.56,
+          "y": 0.013,
+          "head": [0.46, 0.013, 0.66, 0.325]
+        }
+      },
       "observed": "Diego stands by the birdcage where his parakeet drinks its water."
     },
     "/lesson-assets/a1plus-unit-1-b04-cfc73ca2e29a1a65.webp": {
       "sha256": "cfc73ca2e29a1a65165b7bb9c038413d2e776ca7f5b18a9437a51279b1afb4db",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.589,
+          "y": 0.023,
+          "head": [0.485, 0.023, 0.692, 0.307]
+        }
+      },
       "observed": "Ana kneels in her garden while her rabbit eats from its blue bowl."
     },
     "/lesson-assets/a1plus-unit-1-c01-71f34ee8a4ce02ac.webp": {
@@ -472,29 +638,53 @@
     "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp": {
       "sha256": "9ecb67786559a2b03ce79cddf1dc377c154c3d98b20df61878db1929e6a7e19e",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.48,
+          "y": 0.051,
+          "head": [0.352, 0.051, 0.608, 0.424]
+        }
+      },
       "observed": "Luis looks at the watch on his wrist in his kitchen."
     },
     "/lesson-assets/a1plus-unit-2-h02-84caaeda1eaf7f4f.webp": {
       "sha256": "84caaeda1eaf7f4f2eef18bae5f6712b52931cbbd249597ea5c63deb889ec8d5",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.578,
+          "y": 0.021,
+          "head": [0.448, 0.021, 0.708, 0.411]
+        }
+      },
       "observed": "Diego holds his open wallet in his kitchen."
     },
     "/lesson-assets/a1plus-unit-2-h03-21995d19a2c990df.webp": {
       "sha256": "21995d19a2c990df01a2d26eb4a45a49d42def4e308629c9f4d01693c44a189d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.447,
+          "y": 0.025,
+          "head": [0.297, 0.025, 0.597, 0.414]
+        }
+      },
       "observed": "Ana wears headphones on her sofa."
     },
     "/lesson-assets/a1plus-unit-2-h04-c7fb5877da8d06c5.webp": {
       "sha256": "c7fb5877da8d06c572b57fafbd16e06228f52d9906a874f021aa9509f3ffb5de",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.446,
+          "y": 0.022,
+          "head": [0.322, 0.022, 0.569, 0.407]
+        }
+      },
       "observed": "Sofia holds a camera in a garden."
     },
     "/lesson-assets/a1plus-unit-2-o01-df408e2610563b16.webp": {
@@ -528,43 +718,79 @@
     "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp": {
       "sha256": "912dc10dce3e0e810540dc9d5d93cc8a89828269b83ffd08b27d2bd48b872b8f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.589,
+          "y": 0.062,
+          "head": [0.502, 0.062, 0.675, 0.344]
+        }
+      },
       "observed": "Luis lifts a dumbbell at the gym, a dumbbell rack and treadmills behind him."
     },
     "/lesson-assets/a1plus-unit-2-p02-4f9df2712ec9cb2c.webp": {
       "sha256": "4f9df2712ec9cb2c2215d979ef49993e5f69d4a210324fa944cc1cf69e3b6b9a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.606,
+          "y": 0.055,
+          "head": [0.531, 0.055, 0.68, 0.304]
+        }
+      },
       "observed": "Diego puts his cup on his desk in an open-plan office."
     },
     "/lesson-assets/a1plus-unit-2-p03-fd066bfcbd288353.webp": {
       "sha256": "fd066bfcbd288353a4b4c9046ecb17a436d55603c9f0caaf41f3e7bcb52e71d1",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.491,
+          "y": 0.224,
+          "head": [0.437, 0.224, 0.544, 0.352]
+        }
+      },
       "observed": "Sofia walks along a park path between lawns and trees."
     },
     "/lesson-assets/a1plus-unit-2-r01-f09016e66cbd30a8.webp": {
       "sha256": "f09016e66cbd30a8d62ef96ca6053199755f92219dea4502051d29904642198b",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.459,
+          "y": 0.081,
+          "head": [0.414, 0.081, 0.503, 0.23]
+        }
+      },
       "observed": "Ana rides her light-blue bike along a street, a towel in the basket."
     },
     "/lesson-assets/a1plus-unit-2-r02-3c98559813729e35.webp": {
       "sha256": "3c98559813729e35dc2bb8cc3c4ecf19ebaa369b30539f5ba6f8463439a448e2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.611,
+          "y": 0.147,
+          "head": [0.564, 0.147, 0.657, 0.32]
+        }
+      },
       "observed": "Diego stands in the open front door of a city bus."
     },
     "/lesson-assets/a1plus-unit-2-r03-25906e003b1ad6b1.webp": {
       "sha256": "25906e003b1ad6b1070d208d4521b1b3a128b958b60cdc544b752ba844aa3937",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.54,
+          "y": 0.152,
+          "head": [0.441, 0.152, 0.64, 0.459]
+        }
+      },
       "observed": "Luis drives his red car, a sports bag on the passenger seat."
     },
     "/lesson-assets/object_book.webp": {
@@ -598,71 +824,131 @@
     "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp": {
       "sha256": "30e3448396fd2193dc4e144aeca70426f33c402fde7b302294072ad3108e98a9",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.345,
+          "y": 0.09,
+          "head": [0.27, 0.09, 0.42, 0.33]
+        }
+      },
       "observed": "Ana from behind looks down at the red bag on her shoulder and touches it; a blue bag sits on a far chair."
     },
     "/lesson-assets/a1plus-unit-2-n04-e3ff5a2c75ecd73b.webp": {
       "sha256": "e3ff5a2c75ecd73b2eabc4cda422b012e2d49b4ef719a81b16ec81d13dc42b5d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.06,
+          "head": [0.18, 0.06, 0.34, 0.32]
+        }
+      },
       "observed": "Ana from behind, a red bag on her shoulder, points down at a blue bag on a far chair."
     },
     "/lesson-assets/a1plus-unit-2-s03-4c960b25cb348ebf.webp": {
       "sha256": "4c960b25cb348ebf62b9c94e685deb7505ad33776df3aa76338b1717a95fd117",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.28,
+          "y": 0.08,
+          "head": [0.2, 0.08, 0.36, 0.33]
+        }
+      },
       "observed": "Ana from behind looks down at the blue bag on her shoulder and touches it; a red bag sits on a far chair."
     },
     "/lesson-assets/a1plus-unit-2-s04-81f39d4a73d6e004.webp": {
       "sha256": "81f39d4a73d6e0049b6e4f0e6c44343164d85095a1ce78cbfa3fdb89e15ea2ed",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.25,
+          "y": 0.06,
+          "head": [0.17, 0.06, 0.33, 0.32]
+        }
+      },
       "observed": "Ana from behind, a blue bag on her shoulder, points down at a red bag on a far chair."
     },
     "/lesson-assets/a1plus-unit-2-t06-c96ad553e5b2b97d.webp": {
       "sha256": "c96ad553e5b2b97d915ca1ae2bbc79922420d485495a56b2d0648182df6ced6a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.311,
+          "y": 0.148,
+          "head": [0.26, 0.148, 0.362, 0.334]
+        }
+      },
       "observed": "Luis from behind looks down at the white bike beside him, a hand on its saddle; a black bike leans on the far wall."
     },
     "/lesson-assets/a1plus-unit-2-l02-9128802379c2ff09.webp": {
       "sha256": "9128802379c2ff095db918857afd9c38950542d3700df571d695bb270dcc4031",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.366,
+          "y": 0.127,
+          "head": [0.324, 0.127, 0.409, 0.311]
+        }
+      },
       "observed": "Luis from behind, a hand on the white bike's saddle, points down at the black bike on the far wall."
     },
     "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp": {
       "sha256": "b8d519391198354d6ebd15fd091370ed1c5ef1f81779c35abd725cf93ca6bfa9",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.313,
+          "y": 0.155,
+          "head": [0.262, 0.155, 0.364, 0.33]
+        }
+      },
       "observed": "Luis from behind looks down at the black bike beside him, a hand on its saddle; a white bike leans on the far wall."
     },
     "/lesson-assets/a1plus-unit-2-s02-17f9b375e93c5dd2.webp": {
       "sha256": "17f9b375e93c5dd23976b8d2cc04c01763fa560b9a12bb0762553b0755f98028",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.368,
+          "y": 0.127,
+          "head": [0.327, 0.127, 0.41, 0.309]
+        }
+      },
       "observed": "Luis from behind, a hand on the black bike's saddle, points down at the white bike on the far wall."
     },
     "/lesson-assets/a1plus-unit-2-t09-196debb0ff0f071b.webp": {
       "sha256": "196debb0ff0f071b96aac932a452de7cc6f032914e55a21229a8d9e9b821efd3",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.318,
+          "y": 0.06,
+          "head": [0.278, 0.06, 0.358, 0.241]
+        }
+      },
       "observed": "Diego from behind, a hand on the green chair beside him, looks down at it; a black chair stands by the far wall."
     },
     "/lesson-assets/a1plus-unit-2-n05-4a0ff0ea183eca1a.webp": {
       "sha256": "4a0ff0ea183eca1a11b96a1d5d291acf20dba3c461629e0e30ac9f037a501c6f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.396,
+          "y": 0.079,
+          "head": [0.343, 0.079, 0.449, 0.251]
+        }
+      },
       "observed": "Diego from behind, a hand on the green chair, points down at the black chair by the far wall."
     },
     "/lesson-assets/a1plus-unit-2-b01-5a93fac99eddffbe.webp": {
@@ -696,29 +982,53 @@
     "/lesson-assets/a1plus-unit-2-f06-2565f804540d9d4d.webp": {
       "sha256": "2565f804540d9d4d87a5a8744e00877e1458a7a3a156250887bc2d6a7b930c7a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.543,
+          "y": 0.251,
+          "head": [0.469, 0.251, 0.617, 0.479]
+        }
+      },
       "observed": "Ana stands by the elevator; a large 6 on the wall."
     },
     "/lesson-assets/a1plus-unit-2-f07-4a03310ba0206784.webp": {
       "sha256": "4a03310ba020678466c55aa3408b2cacf5bc6dab708731030464d50dd47a8e51",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.424,
+          "y": 0.184,
+          "head": [0.355, 0.184, 0.493, 0.387]
+        }
+      },
       "observed": "Diego stands by the elevator; a large 7 on the wall."
     },
     "/lesson-assets/a1plus-unit-2-f08-1ceca4d4945563be.webp": {
       "sha256": "1ceca4d4945563beb5232cfdbf2621d3e1700f0bd0fa67716e4702f227b1faca",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.358,
+          "y": 0.205,
+          "head": [0.3, 0.205, 0.417, 0.397]
+        }
+      },
       "observed": "Luis stands by the elevator; a large 8 on the wall."
     },
     "/lesson-assets/a1plus-unit-2-f09-d011daa457df1b6d.webp": {
       "sha256": "d011daa457df1b6df8bae063d8ad6b9d580752a2241484585da7fd52875ad8cc",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.546,
+          "y": 0.258,
+          "head": [0.45, 0.258, 0.642, 0.472]
+        }
+      },
       "observed": "Sofia stands by the elevator; a large 9 on the wall."
     },
     "/lesson-assets/a1plus-unit-2-f10-6bf60fd4f43fe962.webp": {
@@ -759,57 +1069,105 @@
     "/lesson-assets/a1plus-unit-2-v01-ce11ed685f7e9872.webp": {
       "sha256": "ce11ed685f7e98725745319c4094a06a53010b3f0ea7f30a8fe347741d21a09f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.578,
+          "y": 0.115,
+          "head": [0.513, 0.115, 0.642, 0.323]
+        }
+      },
       "observed": "Ana paints a wall purple with a roller."
     },
     "/lesson-assets/a1plus-unit-2-v02-1222fc9a470f7645.webp": {
       "sha256": "1222fc9a470f7645bce4942eff71fa777cb8d7950a7c4ae0552b5619cabf4785",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.416,
+          "y": 0.059,
+          "head": [0.347, 0.059, 0.486, 0.281]
+        }
+      },
       "observed": "Luis paints a wall yellow with a roller."
     },
     "/lesson-assets/a1plus-unit-2-v03-d353471d0dbd586e.webp": {
       "sha256": "d353471d0dbd586ed7ec734033ef9b3c36fa1d8015c35dbf0d32e1589052be26",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.57,
+          "y": 0.119,
+          "head": [0.512, 0.119, 0.628, 0.319]
+        }
+      },
       "observed": "Sofia paints a wall pink with a roller."
     },
     "/lesson-assets/a1plus-unit-2-v04-cbaf8d9fd3fab7a5.webp": {
       "sha256": "cbaf8d9fd3fab7a560dc26fd71b65ec8c5774f24e7a67514d5b78dfcae9e9007",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.367,
+          "y": 0.076,
+          "head": [0.304, 0.076, 0.43, 0.332]
+        }
+      },
       "observed": "Diego paints a wall green with a roller."
     },
     "/lesson-assets/a1plus-unit-2-w01-b2c2e50e21089f18.webp": {
       "sha256": "b2c2e50e21089f1863dd9c83bd459f7cf4f472f192d077fd89bf3ee1ff6f4f9d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.364,
+          "y": 0.017,
+          "head": [0.248, 0.017, 0.48, 0.384]
+        }
+      },
       "observed": "Sofia holds a red shoe in a shoe store; black shoes beside her."
     },
     "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp": {
       "sha256": "aa3f2fba1ae36933859d148a9ad3ad734a1126dc2112a20d8c1c2e9447d70f2e",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.361,
+          "y": 0.026,
+          "head": [0.228, 0.026, 0.495, 0.372]
+        }
+      },
       "observed": "Ana holds green apples at a market stall; red apples beside her."
     },
     "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp": {
       "sha256": "35187916681c2f9234f386b71644d6569915a561e3898805962fd9767136c856",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.515,
+          "y": 0.036,
+          "head": [0.418, 0.036, 0.612, 0.329]
+        }
+      },
       "observed": "Luis holds one blue book in a bookstore; two red books beside him."
     },
     "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp": {
       "sha256": "91eb780318682e99a2a10a98db8af93b2f0e461c1c42d71fe2ec847fcafdb002",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.544,
+          "y": 0.051,
+          "head": [0.431, 0.051, 0.657, 0.387]
+        }
+      },
       "observed": "Diego holds two white cups; two black cups beside him."
     },
     "/lesson-assets/place_bus.webp": {
@@ -868,7 +1226,8 @@
       "anchors": {
         "ana": {
           "x": 0.325,
-          "y": 0.07
+          "y": 0.07,
+          "head": [0.252, 0.027, 0.43, 0.291]
         }
       },
       "observed": "Ana reaches out to shake hands with the newcomer, whose shoulder shows at the right edge."
@@ -880,7 +1239,8 @@
       "anchors": {
         "diego": {
           "x": 0.628,
-          "y": 0.11
+          "y": 0.11,
+          "head": [0.524, 0.075, 0.704, 0.385]
         }
       },
       "observed": "Diego reaches out to shake hands with the newcomer, whose back shows at the left edge."
@@ -892,11 +1252,15 @@
       "anchors": {
         "luis": {
           "x": 0.514,
-          "y": 0.055
+          "y": 0.055,
+          "head": [0.435, 0.025, 0.557, 0.237],
+          "avoid": [[0.686, 0.203, 0.801, 0.412], [0.033, 0.114, 0.116, 0.329]]
         },
         "sofia": {
           "x": 0.81,
-          "y": 0.195
+          "y": 0.195,
+          "head": [0.65, 0.195, 0.853, 0.412],
+          "avoid": [[0.439, 0.025, 0.553, 0.237], [0.033, 0.114, 0.116, 0.329]]
         }
       },
       "observed": "Sofia (right) presents Luis (middle), who shakes hands with a newcomer in a light-blue shirt (left edge)."
@@ -908,11 +1272,15 @@
       "anchors": {
         "luis": {
           "x": 0.365,
-          "y": 0.055
+          "y": 0.055,
+          "head": [0.321, 0.03, 0.448, 0.254],
+          "avoid": [[0.451, 0.186, 0.562, 0.401], [0.864, 0.206, 0.94, 0.423]]
         },
         "sofia": {
           "x": 0.469,
-          "y": 0.195
+          "y": 0.195,
+          "head": [0.417, 0.186, 0.597, 0.401],
+          "avoid": [[0.329, 0.03, 0.445, 0.254], [0.864, 0.206, 0.94, 0.423]]
         }
       },
       "observed": "Luis (left) presents Sofia (middle), who reaches out to the newcomer in a light-blue shirt (right edge)."
@@ -976,22 +1344,40 @@
     "/lesson-assets/a1plus-unit-3-j01-9685ec0d21efbc0d.webp": {
       "sha256": "9685ec0d21efbc0dacba98b0cf07fc590bffbe9b70fcc96d0292ee05cd4d2074",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.481,
+          "y": 0.165,
+          "head": [0.439, 0.165, 0.523, 0.272]
+        }
+      },
       "observed": "Ana teaches in an empty classroom; the chalkboard is blank."
     },
     "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp": {
       "sha256": "b6ea448f561de0f41d1f4a7f59e92dd0bcc22b0561de08be4c569166b6668d34",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.479,
+          "y": 0.037,
+          "head": [0.342, 0.037, 0.615, 0.331]
+        }
+      },
       "observed": "Sofia in nurse scrubs smooths the sheet of a hospital bed."
     },
     "/lesson-assets/a1plus-unit-3-j03-52d3ff19ce24e5ae.webp": {
       "sha256": "52d3ff19ce24e5ae2038f95d4e7372e37d06caf9399e2dc2f4d05879eed65e3a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.351,
+          "y": 0.197,
+          "head": [0.277, 0.197, 0.424, 0.442]
+        }
+      },
       "observed": "Luis sits at the wheel of a city bus."
     },
     "/lesson-assets/a1plus-unit-3-t01-7b8833d155956330.webp": {
@@ -1074,113 +1460,210 @@
     "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp": {
       "sha256": "110b987720f6a165784e8bd0adcfe0cef6b01be55ed36502f25f2961fd56597f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.46,
+          "y": 0.195,
+          "head": [0.382, 0.195, 0.537, 0.433]
+        }
+      },
       "observed": "Diego sits at a classroom desk, writing in a notebook."
     },
     "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp": {
       "sha256": "fe0357705f102836c25d3e8b759b52613413c6e765d80227e04cfcc90f2c9bda",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.501,
+          "y": 0.167,
+          "head": [0.446, 0.167, 0.556, 0.368]
+        }
+      },
       "observed": "Diego stands beside his classroom desk."
     },
     "/lesson-assets/a1plus-unit-2-d03-45466f9472cdeab7.webp": {
       "sha256": "45466f9472cdeab70fa31b0643e260fde3724ed25f3c12737ff2ae0bc8d1fbc7",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.374,
+          "y": 0.115,
+          "head": [0.216, 0.115, 0.532, 0.469]
+        }
+      },
       "observed": "Sofia writes on a sheet of paper at a classroom desk."
     },
     "/lesson-assets/a1plus-unit-2-d05-0976d3d94fe8568e.webp": {
       "sha256": "0976d3d94fe8568ec5c92d5a9ba49f2f1f05c188b42e2f84202a457507692874",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.529,
+          "y": 0.13,
+          "head": [0.43, 0.13, 0.628, 0.43]
+        }
+      },
       "observed": "Luis eats a sandwich at a classroom desk."
     },
     "/lesson-assets/a1plus-unit-2-d06-8a0fa0ebd33f20f1.webp": {
       "sha256": "8a0fa0ebd33f20f19d301aab1dae71dc9fcadb3b22db0e147b5590bce83cde08",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.509,
+          "y": 0.048,
+          "head": [0.419, 0.048, 0.599, 0.408]
+        }
+      },
       "observed": "Ana uses her phone at a classroom desk."
     },
     "/lesson-assets/a1plus-unit-2-d07-e9f9a5daf07e3e8d.webp": {
       "sha256": "e9f9a5daf07e3e8d5af6e0f71da5134531e0577a8e6ef4cc7c404c8781aa4149",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.645,
+          "y": 0.069,
+          "head": [0.47, 0.069, 0.821, 0.418]
+        }
+      },
       "observed": "Sofia scribbles with a pencil on the desk; blank paper beside her."
     },
     "/lesson-assets/a1plus-unit-2-k01-79cef51d02502bfc.webp": {
       "sha256": "79cef51d02502bfc8e2295105fdd96867d2adcab645071bea335af34ec6bd525",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.51,
+          "y": 0.042,
+          "head": [0.433, 0.042, 0.587, 0.303]
+        }
+      },
       "observed": "Ana holds a light blue bag in a white hallway."
     },
     "/lesson-assets/a1plus-unit-2-k02-dafbd5435cb26eed.webp": {
       "sha256": "dafbd5435cb26eede54204762d2e37c76c17db8e098737788f91f7064b16c73d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.51,
+          "y": 0.043,
+          "head": [0.432, 0.043, 0.588, 0.304]
+        }
+      },
       "observed": "Ana holds a dark blue bag in a white hallway."
     },
     "/lesson-assets/a1plus-unit-2-k03-c57fb10a69aa333d.webp": {
       "sha256": "c57fb10a69aa333dc2c3bd5d682f5346704895069850361c983080242a20926b",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.479,
+          "y": 0.128,
+          "head": [0.361, 0.128, 0.598, 0.472]
+        }
+      },
       "observed": "Diego in a light green shirt against a white wall."
     },
     "/lesson-assets/a1plus-unit-2-k04-6d33c99179c07e13.webp": {
       "sha256": "6d33c99179c07e132467d7dd04a4503a1a1f665c1ae2967c1a315ef8cd15ebc7",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.479,
+          "y": 0.122,
+          "head": [0.36, 0.122, 0.599, 0.472]
+        }
+      },
       "observed": "Diego in a dark green shirt against a white wall."
     },
     "/lesson-assets/a1plus-unit-2-k05-1f050ecd1201be0e.webp": {
       "sha256": "1f050ecd1201be0ea7c42bc9c976ee4da1eeaf11428b5f995f3829539fbbf0cd",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.537,
+          "y": 0.07,
+          "head": [0.474, 0.07, 0.6, 0.258],
+          "avoid": [[0.461, 0.432, 0.565, 0.614]]
+        }
+      },
       "observed": "Luis crouches on a park path behind a light brown dog."
     },
     "/lesson-assets/a1plus-unit-2-k06-1e462537bf6f3a52.webp": {
       "sha256": "1e462537bf6f3a5201259c6d8c74b0964f134577172049251d5b4c99de633918",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.54,
+          "y": 0.066,
+          "head": [0.474, 0.066, 0.607, 0.259]
+        }
+      },
       "observed": "Luis crouches on a park path behind a dark brown dog."
     },
     "/lesson-assets/a1plus-unit-2-q01-5a0909e00f6ae501.webp": {
       "sha256": "5a0909e00f6ae501acc67b97bfb040cb52e2b3a748f51375f8355dbbd0cac777",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.559,
+          "y": 0.13,
+          "head": [0.471, 0.13, 0.647, 0.415]
+        }
+      },
       "observed": "Luis asks a question in the park."
     },
     "/lesson-assets/a1plus-unit-2-q02-14f60041a84fcd8c.webp": {
       "sha256": "14f60041a84fcd8cf628968b4e8c3087765fa8a9679551784bf5af7b9df4db2c",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.566,
+          "y": 0.087,
+          "head": [0.479, 0.087, 0.652, 0.396]
+        }
+      },
       "observed": "Diego asks a question in the park."
     },
     "/lesson-assets/a1plus-unit-2-q03-457003810eae19be.webp": {
       "sha256": "457003810eae19be503bd1eed20b15a42901c0d4ac1e7b5d06438184c3aaacc3",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.55,
+          "y": 0.149,
+          "head": [0.442, 0.149, 0.659, 0.436]
+        }
+      },
       "observed": "Sofia asks a question by the park lake."
     },
     "/lesson-assets/a1plus-unit-2-r05-e3be103e4ba906a1.webp": {
       "sha256": "e3be103e4ba906a1e6d51e6184a59cf709b7bd88a81763533693169248ae2d5a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.442,
+          "y": 0.203,
+          "head": [0.337, 0.203, 0.546, 0.446]
+        }
+      },
       "observed": "Ana sits on the park grass with her rabbit Coco on her lap."
     },
     "/lesson-assets/a1plus-unit-2-v01-73ee94b99c631f4d.webp": {
@@ -1242,8 +1725,14 @@
     "/lesson-assets/a1plus-unit-2-w00-18f6ec46575b9224.webp": {
       "sha256": "18f6ec46575b92245df81ab80f3828970d1f5de23c1181dd0ab8f87b8861db76",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.504,
+          "y": 0.292,
+          "head": [0.456, 0.292, 0.552, 0.425]
+        }
+      },
       "observed": "Ana waves on a park path."
     },
     "/lesson-assets/a1plus-unit-2-w01-80dc6e73e42904f8.webp": {
@@ -1291,22 +1780,40 @@
     "/lesson-assets/a1plus-unit-2-r02-2455f2e53cdb2ed8.webp": {
       "sha256": "2455f2e53cdb2ed8ed396ff5838b01de43c6ceaacf00db85afe7f73054c1202b",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.582,
+          "y": 0.149,
+          "head": [0.538, 0.149, 0.625, 0.281]
+        }
+      },
       "observed": "Ana stops her bike on a park path."
     },
     "/lesson-assets/a1plus-unit-2-r03-b2b782b3e9eb1001.webp": {
       "sha256": "b2b782b3e9eb1001135cb709415f3dd2fa969afa9e06b3dba46f01ec5a49073c",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.543,
+          "y": 0.206,
+          "head": [0.505, 0.206, 0.581, 0.312]
+        }
+      },
       "observed": "Ana holds a purple kite in the park, in a purple T-shirt."
     },
     "/lesson-assets/a1plus-unit-2-r04-2c2581142102f4ed.webp": {
       "sha256": "2c2581142102f4ed5c4c2df5b87a3df145e62a29f6f96928beebdc532449c8f4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.268,
+          "y": 0.238,
+          "head": [0.216, 0.238, 0.319, 0.399]
+        }
+      },
       "observed": "Ana steps out of an elevator by a large 6."
     },
     "/lesson-assets/a1_ownership_their_books_v1.webp": {
@@ -1393,7 +1900,9 @@
       "anchors": {
         "ana": {
           "x": 0.411,
-          "y": 0.175
+          "y": 0.175,
+          "head": [0.364, 0.159, 0.473, 0.304],
+          "avoid": [[0.573, 0.33, 0.652, 0.473]]
         }
       },
       "observed": "Ana teaches at the front of her classroom; one girl stands by the front desk while four children sit at their desks."
@@ -1401,8 +1910,14 @@
     "/lesson-assets/a1plus-unit-3-c07-5a554636e3669bf8.webp": {
       "sha256": "5a554636e3669bf87c780c5024b159be40d72454dbfc6652323abfa93c006c36",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.609,
+          "y": 0.035,
+          "head": [0.521, 0.035, 0.696, 0.338]
+        }
+      },
       "observed": "Diego paints a landscape at a wooden easel by a window at home."
     },
     "/lesson-assets/a1plus-unit-3-n01-e16cb59a9db980a1.webp": {
@@ -1412,11 +1927,15 @@
       "anchors": {
         "sofia": {
           "x": 0.367,
-          "y": 0.2
+          "y": 0.2,
+          "head": [0.302, 0.2, 0.444, 0.395],
+          "avoid": [[0.482, 0.041, 0.581, 0.227]]
         },
         "luis": {
           "x": 0.531,
-          "y": 0.067
+          "y": 0.067,
+          "head": [0.479, 0.041, 0.585, 0.227],
+          "avoid": [[0.33, 0.209, 0.417, 0.395]]
         }
       },
       "observed": "Sofia with a small red handbag and Luis with a big black travel bag stand side by side in a hallway."
@@ -1550,8 +2069,14 @@
     "/lesson-assets/a1_photo_u6_story_ana_bus_on_v1.webp": {
       "sha256": "51ae69165c9c5fabdc8d10b4cfd5a3b7d0e8bdc9f1d558ae060550eb1fbe3d54",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.481,
+          "y": 0.005,
+          "head": [0.43, 0.005, 0.531, 0.18]
+        }
+      },
       "observed": "A1 6.5: Ana steps onto a city bus."
     },
     "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp": {
@@ -1669,15 +2194,28 @@
     "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp": {
       "sha256": "c38f57d7dfd479f05dfd3d6fbe9d58aba6e4369b543fc5f891f629186bf7a210",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.637,
+          "y": 0.001,
+          "head": [0.524, 0.001, 0.75, 0.359]
+        }
+      },
       "observed": "Diego in his burgundy shirt stands in a bright hallway holding a grey backpack in front of him by its top strap, smiling at the camera."
     },
     "/lesson-assets/a1plus-unit-6-d04-4afc0d1afe17ba6c.webp": {
       "sha256": "4afc0d1afe17ba6c623c8d3f02c50da350cab548e63f9a32101ebbdfd559b924",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.341,
+          "y": 0.032,
+          "head": [0.262, 0.032, 0.42, 0.271],
+          "avoid": [[0.607, 0.1, 0.7, 0.334]]
+        }
+      },
       "observed": "In a hallway by an open front door Ana, holding a dark-blue rolling suitcase, reaches for a dark-red passport that a grey-haired woman in a light-blue cardigan holds out to her."
     },
     "/lesson-assets/a1plus-unit-6-g01-431d69f6535fe414.webp": {
@@ -1739,22 +2277,40 @@
     "/lesson-assets/a1plus-unit-6-n01-114cc522e9dd20c7.webp": {
       "sha256": "114cc522e9dd20c70882f7a6dfd468f9163c936b1d6289a732ab66ad80d6b05a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.662,
+          "y": 0.231,
+          "head": [0.596, 0.231, 0.729, 0.437]
+        }
+      },
       "observed": "Ana in a summer dress holding a rolled towel stands on the grassy shore of a lake beside a round red no-swimming sign (a crossed-out swimmer)."
     },
     "/lesson-assets/a1plus-unit-6-n02-0c2c892bda18e565.webp": {
       "sha256": "0c2c892bda18e5656f87023051ad23498d5582eb364f45204f31252279f67f37",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.42,
+          "y": 0.136,
+          "head": [0.34, 0.136, 0.501, 0.356]
+        }
+      },
       "observed": "Ana in her green overshirt holds her light-blue bike on a park path beside a round red no-bikes sign (a crossed-out bicycle)."
     },
     "/lesson-assets/a1plus-unit-6-n03-e81846648381a748.webp": {
       "sha256": "e81846648381a7484374b8babaa5489a3a7e893ebb27b480b43b5d132c0374c0",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.558,
+          "y": 0.186,
+          "head": [0.438, 0.186, 0.678, 0.498]
+        }
+      },
       "observed": "Sofia in her blue blazer holds up a black camera in a museum room beside a round red no-photos sign (a crossed-out camera)."
     },
     "/lesson-assets/a1plus-unit-6-n04-9ae023aad8f7bf04.webp": {
@@ -1886,8 +2442,14 @@
     "/lesson-assets/a1plus-unit-6-w00-6dda96e4d366c5d9.webp": {
       "sha256": "6dda96e4d366c5d914f777af1e20966b87d36c6840f219813a8af6d8a8cbfd68",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.33,
+          "y": 0.228,
+          "head": [0.277, 0.228, 0.382, 0.379]
+        }
+      },
       "observed": "Ana in her green overshirt steps off a silver train with her dark-blue suitcase into a big glass-roofed station with a city skyline beyond."
     },
     "/lesson-assets/a1plus-unit-6-w01-8e391e546ac12fe6.webp": {
@@ -1991,8 +2553,14 @@
     "/lesson-assets/a1plus-unit-6-y01-afcf32c082cc2aa0.webp": {
       "sha256": "afcf32c082cc2aa0d43bf5fb46e4652bcf9cab05e850c6094b6e4e6d8c26a125",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.351,
+          "y": 0.174,
+          "head": [0.303, 0.174, 0.398, 0.323]
+        }
+      },
       "observed": "Luis in his navy T-shirt runs along a sidewalk with a worried face, one arm reaching toward a long city bus pulling away beside him."
     },
     "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp": {
@@ -2005,8 +2573,14 @@
     "/lesson-assets/a1plus-unit-6-y04-9c0e4345e1a43e62.webp": {
       "sha256": "9c0e4345e1a43e62fc05ea6cea455ccb10ca686945ac18d9b1c3b734ff260aa2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.496,
+          "y": 0.256,
+          "head": [0.452, 0.256, 0.54, 0.406]
+        }
+      },
       "observed": "Diego in his burgundy shirt reads a book alone in a row of empty grey seats at an airport gate; the jet bridge has no airplane."
     },
     "/lesson-assets/a1plus-unit-6-y05-ade8e2b6e40b0c7b.webp": {
@@ -2187,36 +2761,66 @@
     "/lesson-assets/a1_scene_ana-breakfast_e7fbea5.webp": {
       "sha256": "3a528a586b056f0dea3cad8a1d1ca5effce502c1e990632486ff9daafaaee6cc",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.52,
+          "y": 0.013,
+          "head": [0.4, 0.013, 0.639, 0.338]
+        }
+      },
       "observed": "A1 4.5: Ana eats toast and drinks coffee at her kitchen table."
     },
     "/lesson-assets/a1_scene_ana-brush-teeth_d6ccad2.webp": {
       "sha256": "8c363676fcfbda627f586ea18f50679f5b7a5b6831651aeb0707a604fb6c0585",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.44,
+          "y": 0.057,
+          "head": [0.334, 0.057, 0.546, 0.374]
+        }
+      },
       "observed": "A1 4.5: Ana brushes her teeth at the bathroom mirror; her reflection shows."
     },
     "/lesson-assets/a1_scene_ana-dressed_5135d82.webp": {
       "sha256": "66941c4f47918dc5f533bc133652ab71301d8d9a16bd633d2ac5a41f0dde7103",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.469,
+          "y": 0.007,
+          "head": [0.386, 0.007, 0.552, 0.259]
+        }
+      },
       "observed": "A1 4.5: Ana pulls on her green overshirt in her bedroom."
     },
     "/lesson-assets/a1_scene_ana-wake_d91086e.webp": {
       "sha256": "287079175c207d13de769583144185a37c44761135f1330c97d67d7456132ca7",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.553,
+          "y": 0.119,
+          "head": [0.467, 0.119, 0.64, 0.346]
+        }
+      },
       "observed": "A1 4.5: Ana stretches on her bed in the morning."
     },
     "/lesson-assets/a1_scene_ana-wash-face_4ea6c79.webp": {
       "sha256": "5a3367cd3f10ee126c9b80af66313d48c67e76a8d59ecb14660e3f032af64d3a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.447,
+          "y": 0.028,
+          "head": [0.282, 0.028, 0.612, 0.415]
+        }
+      },
       "observed": "A1 4.5: Ana splashes water on her face at the sink."
     },
     "/lesson-assets/a1plus-unit-4-k01-722a818e53749101.webp": {
@@ -2257,71 +2861,131 @@
     "/lesson-assets/a1plus-unit-4-m01-8cefbfdbef7f4175.webp": {
       "sha256": "8cefbfdbef7f417545fcbfb3f44a2765ba15ca610a2a426d4050575dd537833f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.4,
+          "y": 0.252,
+          "head": [0.324, 0.252, 0.477, 0.487]
+        }
+      },
       "observed": "Luis in a grey T-shirt sits up in bed and stretches both arms in morning light."
     },
     "/lesson-assets/a1plus-unit-4-m02-9b4f37b27e9ab841.webp": {
       "sha256": "9b4f37b27e9ab841cdb6f36d7ec4d0549be4137442d2d38fffc32d26a84402d8",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.543,
+          "y": 0.001,
+          "head": [0.455, 0.001, 0.632, 0.291]
+        }
+      },
       "observed": "Luis brushes his teeth with a blue toothbrush in a white bathroom."
     },
     "/lesson-assets/a1plus-unit-4-m03-f34160ca82168ea8.webp": {
       "sha256": "f34160ca82168ea8997c34f5c61f6137724d66820ad6b251368e3170dc69f35c",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.415,
+          "y": 0.147,
+          "head": [0.307, 0.147, 0.523, 0.409]
+        }
+      },
       "observed": "Luis bends over a white sink and splashes water on his face."
     },
     "/lesson-assets/a1plus-unit-4-m14-c34d38ca1f1c5f8f.webp": {
       "sha256": "c34d38ca1f1c5f8f81f492fa89360fb1fda88a8920696539f1e7cfe378cd6d16",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.522,
+          "y": 0.074,
+          "head": [0.425, 0.074, 0.619, 0.312]
+        }
+      },
       "observed": "Luis buttons an open light-blue shirt over a grey T-shirt by his bed and open wardrobe."
     },
     "/lesson-assets/a1plus-unit-4-o05-31d4a2bb7807c88d.webp": {
       "sha256": "31d4a2bb7807c88d70527d855e5f8ffbc1c8a3863449c961e31fe10ddab0e3f8",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.621,
+          "y": 0.001,
+          "head": [0.517, 0.001, 0.724, 0.43]
+        }
+      },
       "observed": "Diego types on a silver laptop at a wooden desk by a window; the screen shows a sunny beach."
     },
     "/lesson-assets/a1plus-unit-4-o06-1922a6df9b38e32b.webp": {
       "sha256": "1922a6df9b38e32bbe57ce2565cb48af69a6ec714cba8120a94ab1a1a6113b3d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.621,
+          "y": 0.006,
+          "head": [0.523, 0.006, 0.72, 0.432]
+        }
+      },
       "observed": "The same photo of Diego at his laptop with the screen plain black."
     },
     "/lesson-assets/a1plus-unit-4-o11-4a21294e6a1e0bfd.webp": {
       "sha256": "4a21294e6a1e0bfd1ab5f88f19597ca1a81af48a9d7e5685ac772990ba875421",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.328,
+          "y": 0.303,
+          "head": [0.243, 0.303, 0.413, 0.562]
+        }
+      },
       "observed": "At night Ana sits on a grey sofa and holds the switch of a tall floor lamp, which is on and lights the room."
     },
     "/lesson-assets/a1plus-unit-4-o12-4a07b86549ab2f07.webp": {
       "sha256": "4a07b86549ab2f077850151bdd539d3239953a3f236881a2932717f8833185f4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.325,
+          "y": 0.291,
+          "head": [0.228, 0.291, 0.421, 0.571]
+        }
+      },
       "observed": "The same night photo with the floor lamp off and the room dark blue."
     },
     "/lesson-assets/a1plus-unit-4-o13-bfb710181980493d.webp": {
       "sha256": "bfb710181980493d84e440664f16bdcd07ee3587c606f0acda4b80117b30e03e",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.235,
+          "y": 0.222,
+          "head": [0.145, 0.222, 0.326, 0.556]
+        }
+      },
       "observed": "In the evening Luis points one remote at a TV showing mountains and a lake; a lit tripod lamp stands behind."
     },
     "/lesson-assets/a1plus-unit-4-o14-1248bf719ce64762.webp": {
       "sha256": "1248bf719ce64762f85ebe195c165e2d543de2a79a400bd8dd61b7546629c1bf",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.237,
+          "y": 0.221,
+          "head": [0.147, 0.221, 0.327, 0.557]
+        }
+      },
       "observed": "The same photo of Luis pointing his remote with the TV screen plain black."
     },
     "/lesson-assets/a1plus-unit-4-u01-c29e8fb262d09a06.webp": {
@@ -2373,11 +3037,15 @@
       "anchors": {
         "ana": {
           "x": 0.22,
-          "y": 0.12
+          "y": 0.12,
+          "head": [0.169, 0.098, 0.389, 0.381],
+          "avoid": [[0.628, 0.104, 0.782, 0.393]]
         },
         "luis": {
           "x": 0.75,
-          "y": 0.08
+          "y": 0.08,
+          "head": [0.623, 0.08, 0.808, 0.393],
+          "avoid": [[0.237, 0.098, 0.372, 0.381]]
         }
       },
       "observed": "Ana (left) and Luis (right) talk at a small café table with two white cups."
@@ -2434,15 +3102,27 @@
     "/lesson-assets/a1_photo_u4_verbs_find_cat_v1.webp": {
       "sha256": "acd8ed4983efcf019486c97f90d91c73d8fae62d50021b7049714280a67dfc9d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.399,
+          "y": 0.214,
+          "head": [0.301, 0.214, 0.498, 0.438]
+        }
+      },
       "observed": "Ana crouches and finds a grey cat under a wooden table."
     },
     "/lesson-assets/a1_photo_u4_verbs_find_phone_v1.webp": {
       "sha256": "498a0c95842e406571e95b5b91412980383c148223e009127e80279737667e7f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.424,
+          "y": 0.015,
+          "head": [0.301, 0.015, 0.548, 0.294]
+        }
+      },
       "observed": "Ana kneels and finds her phone under the bed."
     },
     "/lesson-assets/a1_photo_u4_verbs_give_daughter_v1.webp": {
@@ -2459,7 +3139,8 @@
       "anchors": {
         "ana": {
           "x": 0.33,
-          "y": 0.07
+          "y": 0.07,
+          "head": [0.256, 0.054, 0.449, 0.322]
         }
       },
       "observed": "Ana gives a blue book to a friend with short blond hair, seen from behind."
@@ -2467,15 +3148,27 @@
     "/lesson-assets/a1_photo_u4_verbs_make_breakfast_v1.webp": {
       "sha256": "989df190443a88ee4ef72d252cc400ec6c62175f705254b884d20773650aae7c",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.615,
+          "y": 0.013,
+          "head": [0.525, 0.013, 0.706, 0.307]
+        }
+      },
       "observed": "Ana cooks scrambled eggs in a pan for breakfast in her kitchen."
     },
     "/lesson-assets/a1_photo_u4_verbs_use_computer_v1.webp": {
       "sha256": "b574f6f3191172279d9cc82220de359c8bdba2c645c20aeebdb01f189843e402",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.641,
+          "y": 0.011,
+          "head": [0.543, 0.011, 0.74, 0.337]
+        }
+      },
       "observed": "Ana types at a desktop computer at a wooden desk."
     },
     "/lesson-assets/a1_photo_u4_yes_i_do_v1.webp": {
@@ -2485,11 +3178,15 @@
       "anchors": {
         "ana": {
           "x": 0.22,
-          "y": 0.12
+          "y": 0.12,
+          "head": [0.167, 0.106, 0.393, 0.386],
+          "avoid": [[0.628, 0.099, 0.78, 0.388]]
         },
         "luis": {
           "x": 0.75,
-          "y": 0.08
+          "y": 0.08,
+          "head": [0.623, 0.08, 0.807, 0.388],
+          "avoid": [[0.234, 0.106, 0.375, 0.386]]
         }
       },
       "observed": "Ana (left) and Luis (right) talk at a small café table with two white cups; Ana gives a thumb up."
@@ -2501,11 +3198,15 @@
       "anchors": {
         "ana": {
           "x": 0.26,
-          "y": 0.12
+          "y": 0.12,
+          "head": [0.208, 0.102, 0.389, 0.385],
+          "avoid": [[0.635, 0.109, 0.783, 0.384]]
         },
         "luis": {
           "x": 0.75,
-          "y": 0.09
+          "y": 0.09,
+          "head": [0.63, 0.09, 0.806, 0.384],
+          "avoid": [[0.232, 0.102, 0.372, 0.385]]
         }
       },
       "observed": "Ana (left) and Luis (right) talk at a small café table with two white cups; Ana gives a thumb down."
@@ -2534,29 +3235,53 @@
     "/lesson-assets/a1plus-unit-1-01-89bf8aaaa67a79a6.webp": {
       "sha256": "89bf8aaaa67a79a6fb4b8c686ed16df0245a76d8584673be2caee9465f0d15bf",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.484,
+          "y": 0.001,
+          "head": [0.416, 0.001, 0.551, 0.179]
+        }
+      },
       "observed": "Ana leaves her house through the front door with her bag."
     },
     "/lesson-assets/a1plus-unit-1-02-3ad100b718cc310c.webp": {
       "sha256": "3ad100b718cc310c59af7802934bb126e66cfcfaff734434af5b826d515e45fc",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.369,
+          "y": 0.035,
+          "head": [0.324, 0.035, 0.414, 0.182]
+        }
+      },
       "observed": "Ana walks into her house through the front door, her back to the camera."
     },
     "/lesson-assets/a1plus-unit-1-03-4b46d47974611e0e.webp": {
       "sha256": "4b46d47974611e0ebe0f382d73daed6cfd980e9c69d1393152f0148f63158a59",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.518,
+          "y": 0.001,
+          "head": [0.417, 0.001, 0.62, 0.285]
+        }
+      },
       "observed": "Ana sits down at her office desk and opens her laptop."
     },
     "/lesson-assets/a1plus-unit-1-04-171744c29f68887e.webp": {
       "sha256": "171744c29f68887e2b1a669cdb91a4bf7b24ae05526b32864eb9aa44e2644851",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.509,
+          "y": 0.002,
+          "head": [0.408, 0.002, 0.61, 0.241]
+        }
+      },
       "observed": "Ana stands at her office desk with her bag and closes her laptop."
     },
     "/lesson-assets/a1plus-unit-1-05-5f0e93499fa3f0fc.webp": {
@@ -2566,11 +3291,14 @@
       "anchors": {
         "luis": {
           "x": 0.23,
-          "y": 0.05
+          "y": 0.05,
+          "head": [0.176, 0.05, 0.361, 0.363],
+          "avoid": [[0.622, 0.095, 0.766, 0.377]]
         },
         "ana": {
           "x": 0.74,
-          "y": 0.12
+          "y": 0.12,
+          "head": [0.604, 0.095, 0.794, 0.377]
         }
       },
       "observed": "Luis (left) and Ana (right) talk at a kitchen table."
@@ -2578,71 +3306,131 @@
     "/lesson-assets/a1plus-unit-1-16-c619dda46ab94abc.webp": {
       "sha256": "c619dda46ab94abcffa619d232def45464b95f6d1c872abd0b03df0a0b0f35fb",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.552,
+          "y": 0.001,
+          "head": [0.466, 0.001, 0.639, 0.278]
+        }
+      },
       "observed": "Luis stands at his office desk with his backpack and closes his laptop."
     },
     "/lesson-assets/a1plus-unit-1-t19-eec22d7a324abbdc.webp": {
       "sha256": "eec22d7a324abbdc4ef732c50b09d978d1a329f81308b51eee7335398e6fdf86",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.499,
+          "y": 0.022,
+          "head": [0.447, 0.022, 0.55, 0.205]
+        }
+      },
       "observed": "Luis walks out of his brick house with his backpack."
     },
     "/lesson-assets/a1plus-unit-1-t20-9b499b2f4d509ecd.webp": {
       "sha256": "9b499b2f4d509ecdc63949395583060de7bd3f1d97d481c06da57a9083c7cc5f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.507,
+          "y": 0.066,
+          "head": [0.438, 0.066, 0.576, 0.282]
+        }
+      },
       "observed": "Luis works at his laptop at an office desk."
     },
     "/lesson-assets/a1plus-unit-1-t21-4712bffae46aeb72.webp": {
       "sha256": "4712bffae46aeb722fd1a69db5541897ac650e90f5121964a4aed5059985d388",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.56,
+          "y": 0.033,
+          "head": [0.519, 0.033, 0.602, 0.193]
+        }
+      },
       "observed": "Luis walks into his brick house with his backpack, his back to the camera."
     },
     "/lesson-assets/a1_photo_u4_birthday_ana_v1.webp": {
       "sha256": "cb14932a26d7e9aef227d1992af5db900c400130ce0b664766359d99a6a09f93",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.507,
+          "y": 0.165,
+          "head": [0.367, 0.165, 0.647, 0.536]
+        }
+      },
       "observed": "A1 4.14's photo of Ana alone at her birthday cake in a party hat."
     },
     "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp": {
       "sha256": "1085725c0e31b38a0c13d126a0b77725ddd8137a304bd978121cecae3d03224a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.5,
+          "y": 0.219,
+          "head": [0.398, 0.219, 0.603, 0.528]
+        }
+      },
       "observed": "Luis (short dark curly hair, clean-shaven, navy T-shirt) sits alone at a wooden table in a bright kitchen in a kraft party hat and smiles down at a white cake with six lit thin candles; red, yellow and light-blue balloons float behind him."
     },
     "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp": {
       "sha256": "a8aa222a7525b1a161ada167151673cbe5ab495314daeabe6c567e559b4e45ed",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.447,
+          "y": 0.188,
+          "head": [0.306, 0.188, 0.588, 0.517]
+        }
+      },
       "observed": "Sofia (dark curly shoulder-length hair, warm brown skin, blue blazer over a white blouse) sits alone at a wooden table by bright windows in a kraft party hat and smiles at a white cake with lit thin candles; yellow, red and blue balloons behind her."
     },
     "/lesson-assets/a1plus-unit-4-y03-922f716aba71649a.webp": {
       "sha256": "922f716aba71649add9aa9e171d810f5b335415c0050ab74bf5d7d29b91cc440",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.513,
+          "y": 0.268,
+          "head": [0.417, 0.268, 0.61, 0.572]
+        }
+      },
       "observed": "Diego (dark curly hair, short full beard, burgundy button shirt) sits alone at a wooden table in a bright room in a kraft party hat and smiles at a white cake with six lit thin candles; red, yellow and blue balloons float behind him."
     },
     "/lesson-assets/a1plus-unit-4-z01-e27d67460bc3ee99.webp": {
       "sha256": "e27d67460bc3ee995c51573c2d8fcc1a9f678a0e242e74399f67df5e9c988926",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.541,
+          "y": 0.058,
+          "head": [0.494, 0.058, 0.588, 0.214]
+        }
+      },
       "observed": "Ana (long dark wavy hair, grey T-shirt, jeans) paints a bedroom wall light blue with a long-handled roller; the top of the wall is blue and the bottom still white; a paint tray stands on a sheet on the floor; the bed is covered with a white sheet and a small wardrobe stands behind it."
     },
     "/lesson-assets/a1plus-unit-4-z02-b34442dde20c8843.webp": {
       "sha256": "b34442dde20c8843787cb4290f1d1e31dd085af53bbbed5e421e2a9f6be69df7",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.569,
+          "y": 0.017,
+          "head": [0.499, 0.017, 0.638, 0.239]
+        }
+      },
       "observed": "Luis (short dark curly hair, navy T-shirt) washes a silver car with a blue sponge in a parking area in front of an apartment building; soap foam covers the hood and windshield and a red bucket stands by his feet; no number plate shows."
     },
     "/lesson-assets/a1plus-unit-4-s01-7a08602fc3720b24.webp": {
@@ -2767,50 +3555,92 @@
     "/lesson-assets/a1plus-unit-5-c01-ec60b86bf3ff7a67.webp": {
       "sha256": "ec60b86bf3ff7a67393213dcd0b6d0d3ee29bb748422e0a6aaa28c0dfa616ccf",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.491,
+          "y": 0.018,
+          "head": [0.366, 0.018, 0.616, 0.424]
+        }
+      },
       "observed": "Diego with a big bowl of fruit."
     },
     "/lesson-assets/a1plus-unit-5-c02-f57fd9089ba4c932.webp": {
       "sha256": "f57fd9089ba4c932442717a972ebe0c7ae1f3021880ff762e7281c9385f39d50",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.578,
+          "y": 0.026,
+          "head": [0.448, 0.026, 0.708, 0.384]
+        }
+      },
       "observed": "Ana with a small bowl of strawberries."
     },
     "/lesson-assets/a1plus-unit-5-c03-57caacf1a95ae847.webp": {
       "sha256": "57caacf1a95ae847e558fa62a9419161ec78b786dd96781600eb36695735f31f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.505,
+          "y": 0.03,
+          "head": [0.41, 0.03, 0.6, 0.38]
+        }
+      },
       "observed": "Luis with a basket full of strawberries."
     },
     "/lesson-assets/a1plus-unit-5-c05-c794514f6f50557e.webp": {
       "sha256": "c794514f6f50557e0a7cb7420701e978c5fe73dffd1d874e43d89cae700a220a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.443,
+          "y": 0.001,
+          "head": [0.261, 0.001, 0.624, 0.368]
+        }
+      },
       "observed": "Sofia eats a little rice."
     },
     "/lesson-assets/a1plus-unit-5-c06-b96d94b3cb393566.webp": {
       "sha256": "b96d94b3cb3935661399776d84eebf98dbac80825e82a3695faf69eed547db48",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.513,
+          "y": 0.047,
+          "head": [0.383, 0.047, 0.643, 0.42]
+        }
+      },
       "observed": "Luis eats a huge bowl of pasta."
     },
     "/lesson-assets/a1plus-unit-5-d01-f735c4278de86230.webp": {
       "sha256": "f735c4278de862309ad31051c8ff206652851d9a6706aeb227f2ce75bee07b30",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.521,
+          "y": 0.111,
+          "head": [0.413, 0.111, 0.629, 0.425]
+        }
+      },
       "observed": "Diego drinks coffee after breakfast."
     },
     "/lesson-assets/a1plus-unit-5-d02-4f922cae336ec76d.webp": {
       "sha256": "4f922cae336ec76d2bd395789acff6bf0218641591529dc46c7c9d0bc1b6d60a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.52,
+          "y": 0.291,
+          "head": [0.468, 0.291, 0.573, 0.401]
+        }
+      },
       "observed": "Sofia runs in the park."
     },
     "/lesson-assets/a1plus-unit-5-f01-2ad88c7025eceec8.webp": {
@@ -2844,8 +3674,14 @@
     "/lesson-assets/a1plus-unit-5-f05-864bee8a96e5b836.webp": {
       "sha256": "864bee8a96e5b8362f5767fa70c068700c7b43bfe1c782ff5b657b3ec148e523",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.542,
+          "y": 0.001,
+          "head": [0.426, 0.001, 0.659, 0.378]
+        }
+      },
       "observed": "Ana looks at her sandwich."
     },
     "/lesson-assets/a1plus-unit-5-j01-3fa96f6768e89b60.webp": {
@@ -3114,11 +3950,15 @@
       "anchors": {
         "ana": {
           "x": 0.275,
-          "y": 0.04
+          "y": 0.04,
+          "head": [0.214, 0.026, 0.352, 0.259],
+          "avoid": [[0.657, 0.191, 0.773, 0.436]]
         },
         "luis": {
           "x": 0.76,
-          "y": 0.22
+          "y": 0.22,
+          "head": [0.653, 0.191, 0.804, 0.436],
+          "avoid": [[0.228, 0.026, 0.338, 0.259]]
         }
       },
       "observed": "Ana holds out a cup of tea; Luis takes it."
@@ -3130,11 +3970,15 @@
       "anchors": {
         "ana": {
           "x": 0.33,
-          "y": 0.13
+          "y": 0.13,
+          "head": [0.283, 0.109, 0.46, 0.361],
+          "avoid": [[0.569, 0.065, 0.713, 0.365]]
         },
         "diego": {
           "x": 0.69,
-          "y": 0.105
+          "y": 0.105,
+          "head": [0.565, 0.065, 0.744, 0.365],
+          "avoid": [[0.319, 0.109, 0.445, 0.361]]
         }
       },
       "observed": "Ana holds out a mug of coffee; Diego raises an open hand."
@@ -3146,11 +3990,15 @@
       "anchors": {
         "sofia": {
           "x": 0.27,
-          "y": 0.36
+          "y": 0.36,
+          "head": [0.242, 0.35, 0.37, 0.491],
+          "avoid": [[0.594, 0.035, 0.678, 0.191]]
         },
         "luis": {
           "x": 0.65,
-          "y": 0.045
+          "y": 0.045,
+          "head": [0.591, 0.035, 0.682, 0.191],
+          "avoid": [[0.271, 0.35, 0.347, 0.491]]
         }
       },
       "observed": "Luis holds out a mug of hot chocolate; Sofia raises an open hand."
@@ -3169,11 +4017,15 @@
       "anchors": {
         "diego": {
           "x": 0.308,
-          "y": 0.22
+          "y": 0.22,
+          "head": [0.262, 0.205, 0.384, 0.42],
+          "avoid": [[0.653, 0.259, 0.753, 0.461]]
         },
         "sofia": {
           "x": 0.783,
-          "y": 0.285
+          "y": 0.285,
+          "head": [0.622, 0.259, 0.821, 0.461],
+          "avoid": [[0.265, 0.205, 0.38, 0.42]]
         }
       },
       "observed": "Diego holds out a glass of juice; Sofia takes it."
@@ -3185,11 +4037,15 @@
       "anchors": {
         "luis": {
           "x": 0.29,
-          "y": 0.05
+          "y": 0.05,
+          "head": [0.224, 0.05, 0.422, 0.387],
+          "avoid": [[0.665, 0.183, 0.788, 0.488]]
         },
         "ana": {
           "x": 0.8,
-          "y": 0.22
+          "y": 0.22,
+          "head": [0.65, 0.183, 0.846, 0.488],
+          "avoid": [[0.239, 0.051, 0.416, 0.387]]
         }
       },
       "observed": "Luis holds out a glass of water; Ana raises an open hand."
@@ -3232,50 +4088,92 @@
     "/lesson-assets/a1plus-unit-5-p06-79c25e152a07f86f.webp": {
       "sha256": "79c25e152a07f86ffb48d49891af2d53cf9723962def084d2f494ac8c39dec81",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.592,
+          "y": 0.026,
+          "head": [0.492, 0.026, 0.692, 0.364]
+        }
+      },
       "observed": "Diego asks at a market stall."
     },
     "/lesson-assets/a1plus-unit-5-q01-ca6bd5e33bb6d4c3.webp": {
       "sha256": "ca6bd5e33bb6d4c361caa9e175f371761e07dd63e3ee4d3da9b9b266efe7c563",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.411,
+          "y": 0.096,
+          "head": [0.336, 0.096, 0.487, 0.341]
+        }
+      },
       "observed": "Luis orders a sandwich at a café counter."
     },
     "/lesson-assets/a1plus-unit-5-q02-6e5d6f9c4b6cf6f6.webp": {
       "sha256": "6e5d6f9c4b6cf6f6d91bccdd6035e5ba410d285bf733347090d5525f1c454524",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.537,
+          "y": 0.024,
+          "head": [0.442, 0.024, 0.632, 0.305]
+        }
+      },
       "observed": "Ana at a café counter with tea."
     },
     "/lesson-assets/a1plus-unit-5-q03-70d3cb6c41177ac3.webp": {
       "sha256": "70d3cb6c41177ac326c61329b500564e4451cdffd5e3c4cdc96910cfc4ca5406",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.388,
+          "y": 0.039,
+          "head": [0.256, 0.039, 0.519, 0.384]
+        }
+      },
       "observed": "Sofia at a café counter with juice."
     },
     "/lesson-assets/a1plus-unit-5-q04-f845d818de971072.webp": {
       "sha256": "f845d818de97107261797cc469b303d94ffb79e964b38f9857f22821a2f60824",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.621,
+          "y": 0.083,
+          "head": [0.541, 0.083, 0.701, 0.387]
+        }
+      },
       "observed": "Diego at a café counter with cake."
     },
     "/lesson-assets/a1plus-unit-5-r01-6ca7b9fba4066c56.webp": {
       "sha256": "6ca7b9fba4066c56b1c974570870a242d120b37895733b89eed8c39f70c315a0",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.476,
+          "y": 0.047,
+          "head": [0.383, 0.047, 0.569, 0.34]
+        }
+      },
       "observed": "Ana finishes shopping at a stall."
     },
     "/lesson-assets/a1plus-unit-5-r02-e06e487a2474a3da.webp": {
       "sha256": "e06e487a2474a3dab2ff5776daebbedd83a106886b9abbd95c3e55b97c250e5f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.564,
+          "y": 0.06,
+          "head": [0.47, 0.06, 0.658, 0.349]
+        }
+      },
       "observed": "Luis points at bananas at a stall."
     },
     "/lesson-assets/a1plus-unit-5-s01-36c3aaf7b55f876c.webp": {
@@ -3285,11 +4183,15 @@
       "anchors": {
         "ana": {
           "x": 0.325,
-          "y": 0.18
+          "y": 0.18,
+          "head": [0.274, 0.146, 0.447, 0.404],
+          "avoid": [[0.549, 0.041, 0.713, 0.335]]
         },
         "luis": {
           "x": 0.633,
-          "y": 0.07
+          "y": 0.07,
+          "head": [0.543, 0.041, 0.718, 0.335],
+          "avoid": [[0.293, 0.146, 0.43, 0.404]]
         }
       },
       "observed": "Ana and Luis both enjoy strawberries."
@@ -3301,11 +4203,15 @@
       "anchors": {
         "sofia": {
           "x": 0.267,
-          "y": 0.185
+          "y": 0.185,
+          "head": [0.175, 0.185, 0.422, 0.502],
+          "avoid": [[0.558, 0.156, 0.736, 0.462]]
         },
         "diego": {
           "x": 0.642,
-          "y": 0.185
+          "y": 0.185,
+          "head": [0.553, 0.156, 0.742, 0.462],
+          "avoid": [[0.222, 0.223, 0.375, 0.502]]
         }
       },
       "observed": "Sofia and Diego both push away fish."
@@ -3317,11 +4223,15 @@
       "anchors": {
         "ana": {
           "x": 0.325,
-          "y": 0.215
+          "y": 0.215,
+          "head": [0.25, 0.208, 0.432, 0.442],
+          "avoid": [[0.599, 0.205, 0.745, 0.469]]
         },
         "diego": {
           "x": 0.675,
-          "y": 0.2
+          "y": 0.2,
+          "head": [0.594, 0.2, 0.75, 0.469],
+          "avoid": [[0.268, 0.208, 0.414, 0.442]]
         }
       },
       "observed": "Ana and Diego both enjoy coffee."
@@ -3333,11 +4243,15 @@
       "anchors": {
         "sofia": {
           "x": 0.3,
-          "y": 0.32
+          "y": 0.32,
+          "head": [0.233, 0.32, 0.391, 0.522],
+          "avoid": [[0.608, 0.286, 0.723, 0.48]]
         },
         "luis": {
           "x": 0.667,
-          "y": 0.31
+          "y": 0.31,
+          "head": [0.604, 0.286, 0.726, 0.48],
+          "avoid": [[0.263, 0.332, 0.361, 0.522]]
         }
       },
       "observed": "Sofia and Luis both push away milk."
@@ -3349,11 +4263,15 @@
       "anchors": {
         "ana": {
           "x": 0.15,
-          "y": 0.28
+          "y": 0.28,
+          "head": [0.112, 0.25, 0.252, 0.464],
+          "avoid": [[0.677, 0.13, 0.79, 0.387]]
         },
         "luis": {
           "x": 0.765,
-          "y": 0.15
+          "y": 0.15,
+          "head": [0.673, 0.13, 0.807, 0.387],
+          "avoid": [[0.139, 0.25, 0.24, 0.464]]
         }
       },
       "observed": "Ana passes Luis the salt."
@@ -3365,11 +4283,15 @@
       "anchors": {
         "sofia": {
           "x": 0.13,
-          "y": 0.16
+          "y": 0.16,
+          "head": [0.081, 0.16, 0.344, 0.442],
+          "avoid": [[0.667, 0.184, 0.793, 0.45]]
         },
         "diego": {
           "x": 0.8,
-          "y": 0.22
+          "y": 0.22,
+          "head": [0.663, 0.184, 0.847, 0.45],
+          "avoid": [[0.173, 0.185, 0.303, 0.442]]
         }
       },
       "observed": "Sofia passes Diego the sugar."
@@ -3381,11 +4303,15 @@
       "anchors": {
         "diego": {
           "x": 0.27,
-          "y": 0.21
+          "y": 0.21,
+          "head": [0.226, 0.207, 0.361, 0.444],
+          "avoid": [[0.702, 0.239, 0.791, 0.459]]
         },
         "ana": {
           "x": 0.79,
-          "y": 0.26
+          "y": 0.26,
+          "head": [0.691, 0.239, 0.823, 0.459],
+          "avoid": [[0.239, 0.207, 0.357, 0.444]]
         }
       },
       "observed": "Diego passes Ana the water."
@@ -3404,11 +4330,15 @@
       "anchors": {
         "sofia": {
           "x": 0.17,
-          "y": 0.13
+          "y": 0.13,
+          "head": [0.118, 0.13, 0.332, 0.409],
+          "avoid": [[0.671, 0.098, 0.815, 0.402]]
         },
         "diego": {
           "x": 0.8,
-          "y": 0.15
+          "y": 0.15,
+          "head": [0.667, 0.098, 0.854, 0.402],
+          "avoid": [[0.159, 0.149, 0.291, 0.409]]
         }
       },
       "observed": "Sofia offers Diego a piece of cake."
@@ -3420,11 +4350,15 @@
       "anchors": {
         "luis": {
           "x": 0.22,
-          "y": 0.28
+          "y": 0.28,
+          "head": [0.175, 0.259, 0.31, 0.475],
+          "avoid": [[0.706, 0.296, 0.815, 0.525]]
         },
         "sofia": {
           "x": 0.81,
-          "y": 0.28
+          "y": 0.28,
+          "head": [0.671, 0.28, 0.851, 0.525],
+          "avoid": [[0.187, 0.259, 0.306, 0.475]]
         }
       },
       "observed": "Luis passes Sofia the bread."
@@ -3516,36 +4450,66 @@
     "/lesson-assets/a1plus-unit-5-w01-47802bd1319f796e.webp": {
       "sha256": "47802bd1319f796efe99b6f1a1fcd6da74eadb5f6da4a59bcdc9da16145e258d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.546,
+          "y": 0.034,
+          "head": [0.47, 0.034, 0.623, 0.37]
+        }
+      },
       "observed": "Ana at the fridge with an empty milk bottle."
     },
     "/lesson-assets/a1plus-unit-5-w02-6e8b4849e7783dcb.webp": {
       "sha256": "6e8b4849e7783dcb184ee17f73f4d7563d4b981601bd320fcb1527d7958af2e8",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.511,
+          "y": 0.108,
+          "head": [0.425, 0.108, 0.598, 0.354]
+        }
+      },
       "observed": "Luis after a run with a water bottle."
     },
     "/lesson-assets/a1plus-unit-5-w06-53479ef2ca4a5864.webp": {
       "sha256": "53479ef2ca4a58643fb5ef3335acde9519cbf8364fbc47b2029e466a0f61da01",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.645,
+          "y": 0.003,
+          "head": [0.533, 0.003, 0.756, 0.38]
+        }
+      },
       "observed": "Diego points at a sandwich in a café."
     },
     "/lesson-assets/a1plus-unit-5-w07-8088c2e3f77d84d3.webp": {
       "sha256": "8088c2e3f77d84d363e3d5f3fe70230f09d6fcb1762e81ea90eb51e8ed443716",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.578,
+          "y": 0.001,
+          "head": [0.447, 0.001, 0.708, 0.296]
+        }
+      },
       "observed": "Sofia ready to cook dinner."
     },
     "/lesson-assets/a1plus-unit-5-w08-2cd5323e1fa626fa.webp": {
       "sha256": "2cd5323e1fa626faef6ef751b01199415b87cf357eb0971c7f57ce15c68b4ab9",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.333,
+          "y": 0.054,
+          "head": [0.236, 0.054, 0.429, 0.379]
+        }
+      },
       "observed": "Luis points at a cake in a bakery window."
     },
     "/lesson-assets/a1plus-unit-5-x01-eb6d7b87921a8cbd.webp": {
@@ -3579,36 +4543,66 @@
     "/lesson-assets/a1plus-unit-1-e01-56ab0202befb04f1.webp": {
       "sha256": "56ab0202befb04f134fa469fe2ae84e0c2d41c2d28af1ad53dae6f4b94a1abc2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.611,
+          "y": 0.026,
+          "head": [0.503, 0.026, 0.719, 0.353]
+        }
+      },
       "observed": "Ana eats lunch at work."
     },
     "/lesson-assets/a1plus-unit-1-e02-130850e74cd1e984.webp": {
       "sha256": "130850e74cd1e98445286fe239e6abbb3d4ed72b51d3aaa3cf6a55ea44c490d4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.592,
+          "y": 0.002,
+          "head": [0.517, 0.002, 0.666, 0.225]
+        }
+      },
       "observed": "Ana washes her hands before dinner."
     },
     "/lesson-assets/a1plus-unit-1-e03-1834538a1c176c8d.webp": {
       "sha256": "1834538a1c176c8d4c9ed593781249abe9b5c45115fa5bd1bf87ce30d17d6e51",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.499,
+          "y": 0.023,
+          "head": [0.428, 0.023, 0.571, 0.266]
+        }
+      },
       "observed": "Luis cooks dinner at the stove."
     },
     "/lesson-assets/a1plus-unit-1-e04-cc8c41d692c6c9b6.webp": {
       "sha256": "cc8c41d692c6c9b610e27ea7c968abecc7d5d8df6e84b475d6706115e7790e99",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.539,
+          "y": 0.131,
+          "head": [0.458, 0.131, 0.62, 0.353]
+        }
+      },
       "observed": "Luis cleans the table after dinner."
     },
     "/lesson-assets/a1plus-unit-1-e05-ccee0b5bb5ce70ab.webp": {
       "sha256": "ccee0b5bb5ce70ab5177d04d244cae91f53d06a1b00de1b711154af1e27b2fc3",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.298,
+          "y": 0.054,
+          "head": [0.203, 0.054, 0.393, 0.331]
+        }
+      },
       "observed": "Ana reads after dinner."
     },
     "/lesson-assets/a1_photo_u6_bank_central_v1.webp": {
@@ -3772,7 +4766,9 @@
       "anchors": {
         "ana": {
           "x": 0.27,
-          "y": 0.05
+          "y": 0.05,
+          "head": [0.224, 0.024, 0.392, 0.276],
+          "avoid": [[0.649, 0.042, 0.767, 0.294]]
         }
       },
       "observed": "Ana (left, olive overshirt) asks a woman in a burgundy jacket for help at a bus stop, puzzled."
@@ -3784,7 +4780,9 @@
       "anchors": {
         "ana": {
           "x": 0.27,
-          "y": 0.055
+          "y": 0.055,
+          "head": [0.223, 0.035, 0.37, 0.266],
+          "avoid": [[0.751, 0.039, 0.884, 0.302]]
         }
       },
       "observed": "Ana (left, olive overshirt) asks a man behind a station ticket counter, puzzled."
@@ -3925,99 +4923,183 @@
     "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp": {
       "sha256": "5edfbe496b658a49980bc9b91ed38cf2bf7e0cc302650fc59b4c677ca48d45e3",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.51,
+          "y": 0.428,
+          "head": [0.44, 0.428, 0.58, 0.637]
+        }
+      },
       "observed": "Ana alone with a birthday cake under spring blossom."
     },
     "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp": {
       "sha256": "aabe1c2c431257c8f0ef550245d4b632b23de86eabd0efb25366fcad2e953d17",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.512,
+          "y": 0.024,
+          "head": [0.407, 0.024, 0.617, 0.382]
+        }
+      },
       "observed": "Luis alone with a birthday cake on a summer beach."
     },
     "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp": {
       "sha256": "91df4deadaeabb332edd65509d1aaec72032cf637d323024bd6b5c925c04b5e2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.51,
+          "y": 0.216,
+          "head": [0.384, 0.216, 0.635, 0.544]
+        }
+      },
       "observed": "Sofia alone with a birthday cake in a fall park."
     },
     "/lesson-assets/a1plus-unit-7-b04-60e33e557ff83660.webp": {
       "sha256": "60e33e557ff836607054fa57539e20f55a9bf76dd64795d3869b60560df0099c",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.48,
+          "y": 0.008,
+          "head": [0.379, 0.008, 0.581, 0.378]
+        }
+      },
       "observed": "Diego alone with a birthday cake by a snowy window."
     },
     "/lesson-assets/a1plus-unit-7-c01-c4ef3595dc05b81c.webp": {
       "sha256": "c4ef3595dc05b81c1ece4edc1051e0b5e915c5bb3729514475b62246ca22e798",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.474,
+          "y": 0.005,
+          "head": [0.399, 0.005, 0.548, 0.263]
+        }
+      },
       "observed": "Luis alone in a long-sleeved black jacket in front of an apartment building."
     },
     "/lesson-assets/a1plus-unit-7-c02-ef4e86570539ba36.webp": {
       "sha256": "ef4e86570539ba36dc0c9223fcfb2f24ccbc14a954f22fe2c2d777659de8fef1",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.493,
+          "y": 0.069,
+          "head": [0.425, 0.069, 0.561, 0.238]
+        }
+      },
       "observed": "Sofia alone in a blue dress in a garden."
     },
     "/lesson-assets/a1plus-unit-7-c03-421b31f2ad607969.webp": {
       "sha256": "421b31f2ad60796910bf537c652f13935958d2f9c636db9df0149d386ca0eb7d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.503,
+          "y": 0.214,
+          "head": [0.457, 0.214, 0.549, 0.352]
+        }
+      },
       "observed": "Ana alone in a green skirt on a tree-lined street."
     },
     "/lesson-assets/a1plus-unit-7-c04-4928921cbdbd6baa.webp": {
       "sha256": "4928921cbdbd6baa995900447fa5ad71f3802c455d9464abda6ba41357b10794",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.488,
+          "y": 0.001,
+          "head": [0.433, 0.001, 0.543, 0.189]
+        }
+      },
       "observed": "Diego alone in a red shirt in a living room."
     },
     "/lesson-assets/a1plus-unit-7-g01-1e49537028fd2d63.webp": {
       "sha256": "1e49537028fd2d633c0f02ac63abf3e0bf861ec76ff35e5dbd2053242e6cfe35",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.463,
+          "y": 0.055,
+          "head": [0.36, 0.055, 0.567, 0.298]
+        }
+      },
       "observed": "Sofia alone hitting a tennis ball on a clay court."
     },
     "/lesson-assets/a1plus-unit-7-g02-55cff6eb319a6406.webp": {
       "sha256": "55cff6eb319a6406f35eae6292b2858a6a3b21c964e23ef02ff7f3d5748305f4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.474,
+          "y": 0.115,
+          "head": [0.408, 0.115, 0.539, 0.324]
+        }
+      },
       "observed": "Luis alone sitting on a tennis court among missed balls."
     },
     "/lesson-assets/a1plus-unit-7-h01-1b2f3f21fafa53a0.webp": {
       "sha256": "1b2f3f21fafa53a0aa623a23a713ebc7ba77162b99c7b2739490e98099c6c12f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.518,
+          "y": 0.001,
+          "head": [0.294, 0.001, 0.743, 0.465]
+        }
+      },
       "observed": "Sofia alone at her desk pressing her head in pain."
     },
     "/lesson-assets/a1plus-unit-7-h02-e3f47449b116c8c8.webp": {
       "sha256": "e3f47449b116c8c8d23e667979e1f622d1a8b9fde8b42ec59f4e1955208a4912",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.527,
+          "y": 0.078,
+          "head": [0.449, 0.078, 0.605, 0.291]
+        }
+      },
       "observed": "Luis alone on a park bench holding both bare feet."
     },
     "/lesson-assets/a1plus-unit-7-h03-30ce43e3a0087515.webp": {
       "sha256": "30ce43e3a00875156dc4b67a77438f6e63d9c03b59ed157e9a8e7568c4c83ed4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.495,
+          "y": 0.029,
+          "head": [0.414, 0.029, 0.577, 0.317]
+        }
+      },
       "observed": "Diego alone on park grass holding his legs after a run."
     },
     "/lesson-assets/a1plus-unit-7-h04-4c8bdcf5ee63be02.webp": {
       "sha256": "4c8bdcf5ee63be02b3026a00eef1441062975ac14f1123a4308304d0cf1d14b8",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.4,
+          "y": 0.048,
+          "head": [0.279, 0.048, 0.52, 0.377]
+        }
+      },
       "observed": "Ana alone at a laptop pressing her closed eyes."
     },
     "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp": {
@@ -4027,7 +5109,8 @@
       "anchors": {
         "sofia": {
           "x": 0.52,
-          "y": 0.185
+          "y": 0.185,
+          "head": [0.408, 0.146, 0.663, 0.443]
         }
       },
       "observed": "Sofia invites a guest (shoulder and cheek at the right edge) into her party at her door."
@@ -4035,78 +5118,144 @@
     "/lesson-assets/a1plus-unit-7-i02-273909e9f9c72faf.webp": {
       "sha256": "273909e9f9c72faf390acd78464e9287d64e8be9d527c2c31d8a2091983bf338",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.551,
+          "y": 0.042,
+          "head": [0.451, 0.042, 0.652, 0.392]
+        }
+      },
       "observed": "Luis alone on a sidewalk, delighted, hand on his chest."
     },
     "/lesson-assets/a1plus-unit-7-i03-afcee37c26335e39.webp": {
       "sha256": "afcee37c26335e399ebd7cc55599f408f4eb47c1a2eb7f844fd621128817a8ca",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.524,
+          "y": 0.188,
+          "head": [0.446, 0.188, 0.602, 0.446]
+        }
+      },
       "observed": "Diego alone at a desk buried in papers, apologetic."
     },
     "/lesson-assets/a1plus-unit-7-p01-499075deea9597d3.webp": {
       "sha256": "499075deea9597d36d988f07bbab546c1031eaac1a560288d4f64c7ac52cbe41",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.601,
+          "y": 0.08,
+          "head": [0.554, 0.08, 0.647, 0.265]
+        }
+      },
       "observed": "Sofia alone at her door pulling on a red coat; snow outside."
     },
     "/lesson-assets/a1plus-unit-7-p02-10118616886cb4a6.webp": {
       "sha256": "10118616886cb4a6904cd404351dff89bf0369f170631e535855985de6178802",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.322,
+          "y": 0.001,
+          "head": [0.243, 0.001, 0.4, 0.295]
+        }
+      },
       "observed": "Diego alone in hot sun pulling off a heavy jacket."
     },
     "/lesson-assets/a1plus-unit-7-p03-4a9b5ac4f94cca2f.webp": {
       "sha256": "4a9b5ac4f94cca2f858f7e46713a5c77b43c7d74c2cdd86046268fb9e3413206",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.442,
+          "y": 0.057,
+          "head": [0.334, 0.057, 0.549, 0.361]
+        }
+      },
       "observed": "Ana alone on a snowy street pulling on a red glove."
     },
     "/lesson-assets/a1plus-unit-7-p04-b1a37ae4c82f3ed2.webp": {
       "sha256": "b1a37ae4c82f3ed22e4342ee59da39b463106ef4631cfeb10e15cfff41eb315b",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.632,
+          "y": 0.035,
+          "head": [0.564, 0.035, 0.7, 0.233]
+        }
+      },
       "observed": "Luis alone on a bench by his door in the rain, pulling at a boot."
     },
     "/lesson-assets/a1plus-unit-7-r01-c937f04f42b77927.webp": {
       "sha256": "c937f04f42b7792733c27ca1fe911f8e3489ff6f13c5476616cfe41e6f200839",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.421,
+          "y": 0.022,
+          "head": [0.334, 0.022, 0.509, 0.354]
+        }
+      },
       "observed": "Luis alone by his window with a mug, watching heavy rain."
     },
     "/lesson-assets/a1plus-unit-7-r02-abd6db5ed0f920b6.webp": {
       "sha256": "abd6db5ed0f920b6028347030b5baf3e678d4a2bf6992531671eabb92d8746e3",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.529,
+          "y": 0.238,
+          "head": [0.449, 0.238, 0.609, 0.448]
+        }
+      },
       "observed": "Ana alone in a park while snow falls."
     },
     "/lesson-assets/a1plus-unit-7-s01-6f9280f661e2a03d.webp": {
       "sha256": "6f9280f661e2a03da74b10daee6b92821dbe3470693b7ad01264def777c3308e",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.462,
+          "y": 0.096,
+          "head": [0.343, 0.096, 0.58, 0.443]
+        }
+      },
       "observed": "Luis alone on his sofa pressing his stomach."
     },
     "/lesson-assets/a1plus-unit-7-s02-0c922240ac6c7b35.webp": {
       "sha256": "0c922240ac6c7b35e19bc0f8d70a62bde00c61e8f1aae0e6d1fdf8e0c0db0f14",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.46,
+          "y": 0.041,
+          "head": [0.344, 0.041, 0.576, 0.415]
+        }
+      },
       "observed": "Diego alone coughing into his elbow in his kitchen."
     },
     "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp": {
       "sha256": "9c398eaa922b8eee7b82618c0c8f45b52cb105276c7da436099ae2fbf853ec84",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.643,
+          "y": 0.044,
+          "head": [0.48, 0.044, 0.806, 0.4]
+        }
+      },
       "observed": "Ana alone in bed with a fever and a thermometer."
     },
     "/lesson-assets/a1plus-unit-7-t01-b205da1df581b6a2.webp": {
@@ -4217,15 +5366,27 @@
     "/lesson-assets/a1plus-unit-7-w01-2c2419fb3d8cea4e.webp": {
       "sha256": "2c2419fb3d8cea4e6d42df6537764147bf3d20fdec617ea79f78b55b6e6f58f0",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.473,
+          "y": 0.054,
+          "head": [0.405, 0.054, 0.54, 0.208]
+        }
+      },
       "observed": "Sofia alone running on a park path and drinking water."
     },
     "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp": {
       "sha256": "e5048c773a9bec6953b19d009f2d29818a4517383a26bcf39aa07ab553e25a92",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.578,
+          "y": 0.011,
+          "head": [0.49, 0.011, 0.665, 0.308]
+        }
+      },
       "observed": "Diego alone kneeling by his sick dog."
     },
     "/lesson-assets/a1plus-unit-5-f06-2758a47a736edff1.webp": {
@@ -4368,11 +5529,15 @@
       "anchors": {
         "ana": {
           "x": 0.19,
-          "y": 0.06
+          "y": 0.06,
+          "head": [0.145, 0.06, 0.327, 0.344],
+          "avoid": [[0.64, 0.039, 0.79, 0.315]]
         },
         "luis": {
           "x": 0.76,
-          "y": 0.02
+          "y": 0.02,
+          "head": [0.636, 0.02, 0.816, 0.315],
+          "avoid": [[0.191, 0.093, 0.312, 0.344]]
         }
       },
       "observed": "Ana holds out a glass cup of tea; Luis takes it."
@@ -4384,11 +5549,15 @@
       "anchors": {
         "ana": {
           "x": 0.35,
-          "y": 0.09
+          "y": 0.09,
+          "head": [0.278, 0.09, 0.442, 0.377],
+          "avoid": [[0.578, 0.111, 0.72, 0.371]]
         },
         "diego": {
           "x": 0.7,
-          "y": 0.06
+          "y": 0.06,
+          "head": [0.573, 0.06, 0.753, 0.371],
+          "avoid": [[0.295, 0.111, 0.425, 0.377]]
         }
       },
       "observed": "Ana holds out black coffee; Diego raises a hand."
@@ -4400,11 +5569,15 @@
       "anchors": {
         "sofia": {
           "x": 0.29,
-          "y": 0.02
+          "y": 0.02,
+          "head": [0.24, 0.02, 0.457, 0.356],
+          "avoid": [[0.657, 0.155, 0.804, 0.416]]
         },
         "luis": {
           "x": 0.77,
-          "y": 0.09
+          "y": 0.09,
+          "head": [0.652, 0.09, 0.825, 0.416],
+          "avoid": [[0.283, 0.091, 0.416, 0.356]]
         }
       },
       "observed": "Sofia holds out lemonade; Luis takes it."
@@ -4423,11 +5596,15 @@
       "anchors": {
         "luis": {
           "x": 0.34,
-          "y": 0.04
+          "y": 0.04,
+          "head": [0.276, 0.04, 0.445, 0.333],
+          "avoid": [[0.579, 0.095, 0.711, 0.383]]
         },
         "ana": {
           "x": 0.66,
-          "y": 0.16
+          "y": 0.16,
+          "head": [0.562, 0.095, 0.727, 0.383],
+          "avoid": [[0.281, 0.068, 0.44, 0.333]]
         }
       },
       "observed": "Luis holds out water; Ana raises an open hand."
@@ -4439,11 +5616,15 @@
       "anchors": {
         "luis": {
           "x": 0.27,
-          "y": 0.03
+          "y": 0.03,
+          "head": [0.205, 0.03, 0.415, 0.409],
+          "avoid": [[0.632, 0.091, 0.792, 0.383]]
         },
         "sofia": {
           "x": 0.76,
-          "y": 0.02
+          "y": 0.02,
+          "head": [0.582, 0.02, 0.842, 0.383],
+          "avoid": [[0.237, 0.096, 0.409, 0.409]]
         }
       },
       "observed": "Luis holds out hot chocolate; Sofia raises an open hand."
@@ -4465,50 +5646,92 @@
     "/lesson-assets/a1plus-unit-5-q17-43e2bd22cabc337f.webp": {
       "sha256": "43e2bd22cabc337f2feb6237881cff8a34339ee803bc509ce1ea1cc5bc07667b",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.476,
+          "y": 0.072,
+          "head": [0.364, 0.072, 0.588, 0.424]
+        }
+      },
       "observed": "Diego calls for the menu at an empty table."
     },
     "/lesson-assets/a1plus-unit-5-q18-4d1fb881613a1ec9.webp": {
       "sha256": "4d1fb881613a1ec93d48d7e3b8ce980617a383dc0ee392d7688346bdc331b4ab",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.478,
+          "y": 0.001,
+          "head": [0.317, 0.001, 0.638, 0.388]
+        }
+      },
       "observed": "Sofia asks for the bill with her wallet out."
     },
     "/lesson-assets/a1plus-unit-5-q19-e360934d65c6f16b.webp": {
       "sha256": "e360934d65c6f16b83cd0a609996e96e51c093c5f5d6c481e96d08001582a18f",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.461,
+          "y": 0.038,
+          "head": [0.337, 0.038, 0.585, 0.402]
+        }
+      },
       "observed": "Luis at the counter with a lemonade."
     },
     "/lesson-assets/a1plus-unit-5-r32-ff8ba5604a83d9a6.webp": {
       "sha256": "ff8ba5604a83d9a617d457e08b0542ea2bbeeae2c1b15a5641cf46e805508b0a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.482,
+          "y": 0.001,
+          "head": [0.372, 0.001, 0.593, 0.362]
+        }
+      },
       "observed": "Luis points at bananas at a stall."
     },
     "/lesson-assets/a1plus-unit-5-r33-0796d3542086c9b3.webp": {
       "sha256": "0796d3542086c9b3827f7ac390c5277afaec7c4ed650393334a4fb74bfd15a35",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.396,
+          "y": 0.001,
+          "head": [0.295, 0.001, 0.497, 0.325]
+        }
+      },
       "observed": "Diego points at apples at a stall."
     },
     "/lesson-assets/a1plus-unit-5-r34-1f9d0dfa49dd94ac.webp": {
       "sha256": "1f9d0dfa49dd94ac54baf8ba19219b1873f33274f681dd5a406211a3309170dd",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.37,
+          "y": 0.001,
+          "head": [0.257, 0.001, 0.483, 0.349]
+        }
+      },
       "observed": "Luis holds bananas and points at oranges."
     },
     "/lesson-assets/a1plus-unit-5-r35-a008be82af363728.webp": {
       "sha256": "a008be82af3637285b96e26975019bf72c8b1d2478796680d312a090e4dd3719",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.673,
+          "y": 0.001,
+          "head": [0.59, 0.001, 0.756, 0.279]
+        }
+      },
       "observed": "Ana points at lemons at a stall."
     },
     "/lesson-assets/a1plus-unit-5-s21-a3a5831aa8f06c72.webp": {
@@ -4518,11 +5741,15 @@
       "anchors": {
         "ana": {
           "x": 0.38,
-          "y": 0.21
+          "y": 0.21,
+          "head": [0.266, 0.16, 0.475, 0.455],
+          "avoid": [[0.519, 0.082, 0.701, 0.391]]
         },
         "luis": {
           "x": 0.61,
-          "y": 0.09
+          "y": 0.09,
+          "head": [0.514, 0.082, 0.707, 0.391],
+          "avoid": [[0.287, 0.16, 0.454, 0.455]]
         }
       },
       "observed": "Ana and Luis both enjoy strawberries."
@@ -4534,11 +5761,15 @@
       "anchors": {
         "sofia": {
           "x": 0.29,
-          "y": 0.17
+          "y": 0.17,
+          "head": [0.203, 0.17, 0.457, 0.487],
+          "avoid": [[0.542, 0.101, 0.727, 0.4]]
         },
         "luis": {
           "x": 0.64,
-          "y": 0.1
+          "y": 0.1,
+          "head": [0.536, 0.1, 0.733, 0.4],
+          "avoid": [[0.252, 0.219, 0.408, 0.487]]
         }
       },
       "observed": "Sofia and Luis both push away milk."
@@ -4550,11 +5781,15 @@
       "anchors": {
         "ana": {
           "x": 0.17,
-          "y": 0.19
+          "y": 0.19,
+          "head": [0.123, 0.152, 0.3, 0.409],
+          "avoid": [[0.653, 0.106, 0.812, 0.403]]
         },
         "luis": {
           "x": 0.77,
-          "y": 0.13
+          "y": 0.13,
+          "head": [0.648, 0.106, 0.83, 0.403],
+          "avoid": [[0.159, 0.152, 0.284, 0.409]]
         }
       },
       "observed": "Ana passes Luis the salt shaker."
@@ -4566,11 +5801,15 @@
       "anchors": {
         "sofia": {
           "x": 0.17,
-          "y": 0.13
+          "y": 0.13,
+          "head": [0.112, 0.13, 0.381, 0.467],
+          "avoid": [[0.625, 0.148, 0.788, 0.465]]
         },
         "diego": {
           "x": 0.77,
-          "y": 0.17
+          "y": 0.17,
+          "head": [0.62, 0.148, 0.831, 0.465],
+          "avoid": [[0.179, 0.176, 0.333, 0.467]]
         }
       },
       "observed": "Sofia passes Diego the sugar bowl."
@@ -4582,11 +5821,15 @@
       "anchors": {
         "luis": {
           "x": 0.22,
-          "y": 0.23
+          "y": 0.23,
+          "head": [0.168, 0.221, 0.327, 0.478],
+          "avoid": [[0.679, 0.272, 0.807, 0.527]]
         },
         "sofia": {
           "x": 0.82,
-          "y": 0.26
+          "y": 0.26,
+          "head": [0.639, 0.26, 0.868, 0.527],
+          "avoid": [[0.183, 0.221, 0.322, 0.478]]
         }
       },
       "observed": "Luis passes Sofia the bread basket."
@@ -4598,11 +5841,15 @@
       "anchors": {
         "diego": {
           "x": 0.17,
-          "y": 0.04
+          "y": 0.04,
+          "head": [0.115, 0.04, 0.289, 0.367],
+          "avoid": [[0.754, 0.097, 0.857, 0.365]]
         },
         "ana": {
           "x": 0.86,
-          "y": 0.09
+          "y": 0.09,
+          "head": [0.741, 0.09, 0.899, 0.365],
+          "avoid": [[0.139, 0.067, 0.285, 0.367]]
         }
       },
       "observed": "Diego passes Ana the butter dish."
@@ -4635,11 +5882,15 @@
       "anchors": {
         "luis": {
           "x": 0.2,
-          "y": 0.05
+          "y": 0.05,
+          "head": [0.143, 0.036, 0.323, 0.323],
+          "avoid": [[0.717, 0.047, 0.83, 0.351]]
         },
         "ana": {
           "x": 0.86,
-          "y": 0.11
+          "y": 0.11,
+          "head": [0.703, 0.047, 0.902, 0.351],
+          "avoid": [[0.167, 0.036, 0.318, 0.323]]
         }
       },
       "observed": "Luis passes Ana a fork across the table."
@@ -4651,11 +5902,15 @@
       "anchors": {
         "sofia": {
           "x": 0.16,
-          "y": 0.16
+          "y": 0.16,
+          "head": [0.101, 0.16, 0.364, 0.485],
+          "avoid": [[0.67, 0.173, 0.813, 0.485]]
         },
         "diego": {
           "x": 0.8,
-          "y": 0.19
+          "y": 0.19,
+          "head": [0.665, 0.173, 0.854, 0.485],
+          "avoid": [[0.158, 0.202, 0.315, 0.485]]
         }
       },
       "observed": "Sofia passes Diego a soup spoon."
@@ -4667,11 +5922,15 @@
       "anchors": {
         "ana": {
           "x": 0.15,
-          "y": 0.16
+          "y": 0.16,
+          "head": [0.102, 0.121, 0.275, 0.376],
+          "avoid": [[0.714, 0.088, 0.866, 0.347]]
         },
         "luis": {
           "x": 0.82,
-          "y": 0.08
+          "y": 0.08,
+          "head": [0.709, 0.08, 0.877, 0.347],
+          "avoid": [[0.131, 0.121, 0.259, 0.376]]
         }
       },
       "observed": "Ana passes Luis a table knife."
@@ -4770,64 +6029,118 @@
     "/lesson-assets/a1plus-unit-4-x01-aaf7783624791a6b.webp": {
       "sha256": "aaf7783624791a6be95ad95af59d190a6e68de6cb3f501070634045fdb894e92",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.424,
+          "y": 0.001,
+          "head": [0.252, 0.001, 0.597, 0.392]
+        }
+      },
       "observed": "Sofia (curly dark hair, warm brown skin, blue blazer over a white blouse) stands in a bright shoe store and holds up red shoes in both hands, two in each hand; shelves of shoes and two blurred shoppers behind her."
     },
     "/lesson-assets/a1plus-unit-4-x02-547ec8caa5d0e232.webp": {
       "sha256": "547ec8caa5d0e23288ebd3f4b8f22ee55b9cea6774838b92afb25261fc6d972d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.399,
+          "y": 0.001,
+          "head": [0.246, 0.001, 0.551, 0.294]
+        }
+      },
       "observed": "Ana (long dark wavy hair, sage-green overshirt over a white top) fries sunny-side-up eggs in a black pan on her stove, holding a spatula; separate round yolks are clearly visible."
     },
     "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp": {
       "sha256": "a055f3b360a0b28a632520389ac5283b9a294134ac325c2aff473da618428926",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.368,
+          "y": 0.028,
+          "head": [0.243, 0.028, 0.494, 0.366]
+        }
+      },
       "observed": "Sofia holds a pair of red shoes, one in each hand, in a shoe store; a pair of black shoes beside her."
     },
     "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp": {
       "sha256": "3e4b3ae218c58c29f22df531c3a1c8d0d0b5da2b62f187bbe211530e98b3566e",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.473,
+          "y": 0.019,
+          "head": [0.363, 0.019, 0.584, 0.378]
+        }
+      },
       "observed": "Ana alone, fists raised, behind a birthday cake with balloons."
     },
     "/lesson-assets/a1plus-unit-7-c05-01dd24a92fb6b0b3.webp": {
       "sha256": "01dd24a92fb6b0b39c40d0808500ba7b33afa7696564211d4648b63607cc7ea2",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.512,
+          "y": 0.001,
+          "head": [0.415, 0.001, 0.609, 0.318]
+        }
+      },
       "observed": "Luis alone in a blue T-shirt in a park."
     },
     "/lesson-assets/a1plus-unit-7-c06-5bfd3d95b1070567.webp": {
       "sha256": "5bfd3d95b107056736201b4b47a1b9f05a16f6c2a0f86d0f1e36d7306037d03c",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.504,
+          "y": 0.043,
+          "head": [0.449, 0.043, 0.559, 0.209]
+        }
+      },
       "observed": "Ana alone in jeans and a white T-shirt on a street."
     },
     "/lesson-assets/a1plus-unit-7-r06-3398f2aa8b862feb.webp": {
       "sha256": "3398f2aa8b862feb2c3eb744769860ae4521c608dc6989b0d07fab06dc659f0e",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.492,
+          "y": 0.071,
+          "head": [0.416, 0.071, 0.569, 0.339]
+        }
+      },
       "observed": "Diego alone, soaked, in heavy rain with no umbrella."
     },
     "/lesson-assets/a1plus-unit-7-g03-dbc5dd0c878501aa.webp": {
       "sha256": "dbc5dd0c878501aa9650420ce236cfdea23214bb44d83aecc5bc985ae2ea0dd4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.532,
+          "y": 0.408,
+          "head": [0.48, 0.408, 0.584, 0.566]
+        }
+      },
       "observed": "Luis alone, jumping to the hoop with the basketball on the rim."
     },
     "/lesson-assets/a1plus-unit-7-g04-fbcc60c1ea5379c8.webp": {
       "sha256": "fbcc60c1ea5379c8c3b249003f92b62345a5d33b10936100d545bf341dcc9a24",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.412,
+          "y": 0.021,
+          "head": [0.313, 0.021, 0.511, 0.304]
+        }
+      },
       "observed": "Ana alone playing an upright piano."
     },
     "/lesson-assets/a1_cloudy.webp": {
@@ -4840,15 +6153,27 @@
     "/lesson-assets/a1plus-unit-6-d05-3ea59cbc20795ee5.webp": {
       "sha256": "3ea59cbc20795ee546ab571f195229ba4abcbfb255d8b65e1d7c96a26cfe84bd",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.376,
+          "y": 0.038,
+          "head": [0.282, 0.038, 0.471, 0.346]
+        }
+      },
       "observed": "Luis in his navy T-shirt walks through a bright airport hall seen from the side, a large grey backpack on his back, turning to smile at the camera; rows of empty seats behind and one small blurred yellow sign with nothing readable."
     },
     "/lesson-assets/a1plus-unit-6-d06-594cf68d0fceb6a4.webp": {
       "sha256": "594cf68d0fceb6a4853241d9bccdc1597b08c93e3bbd6f30c09e2d52939a83a1",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.51,
+          "y": 0.124,
+          "head": [0.469, 0.124, 0.552, 0.27]
+        }
+      },
       "observed": "Ana in her sage-green overshirt and jeans steps from the platform up into the open door of a silver train, lifting her dark-blue suitcase with one hand, seen from the side."
     },
     "/lesson-assets/a1plus-unit-6-k05-d1bb05c23de8fa3a.webp": {

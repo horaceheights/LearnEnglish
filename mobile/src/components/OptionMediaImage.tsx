@@ -25,7 +25,7 @@ export function OptionMediaImage({
   sourceOverride?: ImageSourcePropType;
   onLoad?: () => void;
   clockCues?: TeachingClock[];
-  /** Who is talking in this photo now; a bubble marks them when the photo shows two or more people. */
+  /** Who is talking in this photo now; a bubble marks them, alone or with others. */
   speakerRole?: string | null;
   speaking?: boolean;
 }) {
