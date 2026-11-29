@@ -78,6 +78,12 @@ NARRATOR_VOICE_IDS = {
     # A second Mexican female voice for a pictured woman who talks with another woman
     # (user decision 2026-11-23): Ana María, the runner-up of the 2026-11-19 audition.
     "spanish-character": "m7yTemJqdIqrcNleANfX",  # Ana María
+    # Native Italian narrators for the Italian course (chosen 2026-11-29 from a ten-voice
+    # it-IT library audition, all blind-transcribed): Tiziana reads odd cards, Carmelo
+    # La Rosa even cards, and Violetta voices a second woman when two women talk.
+    "italian-teacher": "RXoaSpLaWTEckJgPUBG3",  # Tiziana
+    "italian-co-teacher": "HuK8QKF35exsCh2e7fLT",  # Carmelo La Rosa
+    "italian-character": "gfKKsLN1k0oYYN9n2dXX",  # Violetta
 }
 
 # Lesson content names the semantic speaker, never a provider voice ID. Named
@@ -103,13 +109,18 @@ SPEAKER_NARRATORS = {
     "es-teacher": "spanish-teacher",
     "es-co-teacher": "spanish-co-teacher",
     "es-character": "spanish-character",
+    # The Italian course is read by native Italian narrators.
+    "it-teacher": "italian-teacher",
+    "it-co-teacher": "italian-co-teacher",
+    "it-character": "italian-character",
 }
 
 # Roles that may still fall back to the reviewed legacy (voice-unknown) cache.
 NEUTRAL_SPEAKER_ROLES = frozenset({"teacher", "question", "answer"})
 NAMED_SPEAKER_ROLES = frozenset(set(SPEAKER_NARRATORS) - NEUTRAL_SPEAKER_ROLES)
 # Off-camera narration: a line no pictured person says, in either neutral narrator.
-NARRATION_SPEAKER_ROLES = frozenset(NEUTRAL_SPEAKER_ROLES | {"co-teacher", "de-teacher", "de-co-teacher", "es-teacher", "es-co-teacher"})
+NARRATION_SPEAKER_ROLES = frozenset(NEUTRAL_SPEAKER_ROLES | {"co-teacher", "de-teacher", "de-co-teacher", "es-teacher", "es-co-teacher",
+                                                                  "it-teacher", "it-co-teacher"})
 
 
 @dataclass(frozen=True)

@@ -182,11 +182,13 @@ function verifyReleaseIntegrity({
     // Multilingual app (user decision 2026-11-28): each course names the language it
     // teaches and the help languages whose content is complete; onboarding offers
     // only those pairs, and a course never helps in its own language.
-    const taught = ['en', 'es', 'de', 'fr'];
+    // Italian and Portuguese are taught but never help languages (2026-11-29).
+    const helpers = ['en', 'es', 'de', 'fr'];
+    const taught = [...helpers, 'it', 'pt'];
     for (const course of registered) {
       const help = course.helpLanguages;
       if (!taught.includes(course.targetLanguage) || !Array.isArray(help) || help.length === 0
-          || help.some(language => !taught.includes(language) || language === course.targetLanguage)
+          || help.some(language => !helpers.includes(language) || language === course.targetLanguage)
           || new Set(help).size !== help.length) {
         violations.push(`El curso ${course.id} debe declarar targetLanguage y helpLanguages válidos.`);
       }

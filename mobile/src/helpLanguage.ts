@@ -50,7 +50,9 @@ export function localizeLesson<T extends Lesson>(lesson: T, helpLanguage: UiLang
  * English lessons explain in Spanish (choiceTeaching, constructionTeaching);
  * German and Spanish lessons explain in English (germanTeaching, spanishTeaching).
  */
-export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage {
+export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage | null {
+  // Italian and Portuguese have no hand-written module: every pair uses the fallback.
+  if (card.target_language === 'it' || card.target_language === 'pt') return null;
   return card.target_language === 'de' || card.target_language === 'es' ? 'en' : 'es';
 }
 
@@ -60,5 +62,6 @@ export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_langua
  * with its help-language translation.
  */
 export function hasWrittenMistakeHelp(card: Pick<LessonCard, 'target_language'>, helpLanguage?: UiLanguage | null) {
-  return !helpLanguage || helpLanguage === writtenMistakeHelpLanguage(card);
+  const written = writtenMistakeHelpLanguage(card);
+  return written !== null && (!helpLanguage || helpLanguage === written);
 }

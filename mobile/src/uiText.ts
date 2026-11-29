@@ -13,6 +13,18 @@ export function isUiLanguage(value: unknown): value is UiLanguage {
 }
 
 /**
+ * Languages a learner can study. Italian and Portuguese are taught to learners of the
+ * help languages above but are never help languages themselves (user decision 2026-11-29).
+ */
+export type TargetLanguage = UiLanguage | 'it' | 'pt';
+
+export const TARGET_LANGUAGES: readonly TargetLanguage[] = ['en', 'es', 'de', 'fr', 'it', 'pt'];
+
+export function isTargetLanguage(value: unknown): value is TargetLanguage {
+  return typeof value === 'string' && (TARGET_LANGUAGES as readonly string[]).includes(value);
+}
+
+/**
  * The help copy a module has written in Spanish and English only. Every
  * non-Spanish help language reads the English copy until its own exists; a
  * language is offered as a help language only once its copy is complete.

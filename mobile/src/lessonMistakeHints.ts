@@ -998,7 +998,8 @@ export function fallbackMistakeHint(card: LessonCard, lang: UiLanguage): string 
 }
 
 export function lessonMistakeHint(card: LessonCard, selected?: string | string[] | null, helpLanguage?: UiLanguage | null): string {
-  if (!hasWrittenMistakeHelp(card, helpLanguage)) return fallbackMistakeHint(card, helpLanguage!);
+  // A pair without a written module (Italian, Portuguese) explains in English when no help language is given.
+  if (!hasWrittenMistakeHelp(card, helpLanguage)) return fallbackMistakeHint(card, helpLanguage || 'en');
   const ids = card.correct_option_ids?.length ? card.correct_option_ids : [card.correct_option_id];
   const selectedIds = Array.isArray(selected) ? selected : selected ? [selected] : [];
   if (isOrderedCompletion(card)) return constructionMistakeHint(card, selectedIds);

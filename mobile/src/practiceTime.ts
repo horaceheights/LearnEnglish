@@ -3,9 +3,9 @@
 // language and learner-local day. Meeting the goal is celebrated without stopping
 // the lesson; the home shows days met this week against the planned days.
 import type { LearnerLanguage } from './learnerLanguages';
-import type { UiLanguage } from './uiText';
+import type { TargetLanguage } from './uiText';
 
-export type PracticeDay = { target: UiLanguage; day: string; seconds: number };
+export type PracticeDay = { target: TargetLanguage; day: string; seconds: number };
 export type PracticeEntry = PracticeDay & { dirty?: boolean };
 export type PracticeWeek = {
   todayMinutes: number; goalMinutes: number; goalMet: boolean;
@@ -21,12 +21,12 @@ export function localDay(date = new Date()): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export function practiceSeconds(entries: PracticeDay[], target: UiLanguage, day: string): number {
+export function practiceSeconds(entries: PracticeDay[], target: TargetLanguage, day: string): number {
   return entries.find(entry => entry.target === target && entry.day === day)?.seconds || 0;
 }
 
 /** Adds seconds this device practiced and marks the day for upload. */
-export function addPractice(entries: PracticeEntry[], target: UiLanguage, day: string, seconds: number): PracticeEntry[] {
+export function addPractice(entries: PracticeEntry[], target: TargetLanguage, day: string, seconds: number): PracticeEntry[] {
   if (seconds <= 0) return entries;
   const current = entries.find(entry => entry.target === target && entry.day === day);
   const total = Math.min(MAX_DAY_SECONDS, Math.round((current?.seconds || 0) + seconds));
