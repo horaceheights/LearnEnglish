@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "642065db-67e1-49aa-9785-1215c31b93ee",
+  "asset_id": "y01-cleans-table-other-day",
+  "pack_sha256": "221ff0f2e4650ded27848f1850ab25299059a628b66fd2d0c052cc42db98a158",
+  "started_at": "2026-11-29T16:40:13.169934+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit Image 1. Keep the place, the furniture, every object, the light, the colors, the framing and the camera position exactly the same; change only what is described below. Photorealistic, one full-bleed 3:2 photograph, no frames, no panels, no split screen. Every visible hand has five natural fingers. No letters, words, numbers, logos or brand marks anywhere.\n\nKeep the woman's face, her long dark wavy hair, her skin tone, her build, her pose and her smile exactly as they are.\n\nChange only her clothes: instead of the terracotta shirt she wears a plain forest-green long-sleeved blouse with the sleeves rolled up the same way. Everything else is identical: she still wipes the same crumbs and spill off the wooden table with the same grey cloth. It must read as the same woman doing the same thing on a different day.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u4_rebuild_home_clean_single_v1.webp",
+    "sha256": "a8c053b9a0612c626c1c8c0c7e4186291d0616b5c13e925bbdd424485cc22a04"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "blUMa_LBH5TRz7IPqLzvsAI",
+  "usage": {
+    "promptTokenCount": 443,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1733,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 185
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038833",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 443,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.34,
+  "output": "output/imagegen/a1plus-unit-4-lesson-v471/y01-cleans-table-other-day.png",
+  "sha256": "514766d6ff314be8653a6a61ca797e0050867025822f6993935f3f3fbddf1dab",
+  "byte_count": 1570441,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
