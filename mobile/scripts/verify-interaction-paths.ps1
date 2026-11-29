@@ -90,6 +90,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Conversation decision playback, retries and cross-client lifecycle failed.' }
   & node --test tests/teaching-clock.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Authored clock evidence and listening boundaries failed.' }
+  & node --test tests/photo-timeline.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Yesterday, today, tomorrow photo timeline rules failed.' }
   & node --test tests/speaker-bubble.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Speaker bubble rules, crop geometry or reviewed photo speakers failed.' }
   & node --test tests/mission-photo-edits.test.cjs

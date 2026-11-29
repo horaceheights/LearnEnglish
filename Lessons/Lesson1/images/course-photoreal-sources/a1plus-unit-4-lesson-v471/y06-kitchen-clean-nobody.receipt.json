@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "ee2a751b-5bf7-4089-a9d2-5ce823d54ff3",
+  "asset_id": "y06-kitchen-clean-nobody",
+  "pack_sha256": "221ff0f2e4650ded27848f1850ab25299059a628b66fd2d0c052cc42db98a158",
+  "started_at": "2026-11-29T16:40:58.328728+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit Image 1. Keep the place, the furniture, every object, the light, the colors, the framing and the camera position exactly the same; change only what is described below. Photorealistic, one full-bleed 3:2 photograph, no frames, no panels, no split screen. Every visible hand has five natural fingers. No letters, words, numbers, logos or brand marks anywhere.\n\nThere are no people and no animals anywhere in the photo.\n\nRemove the woman and the boy completely, and remove both cloths. The wooden table is now perfectly clean and shining: no crumbs, no spills, no stains anywhere on it. The bowl of green apples and the plant stay on the table. The counters, the stove and the floor are tidy and spotless. The whole kitchen looks freshly cleaned.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_u4_review_repair_clean_kitchen_v1.webp",
+    "sha256": "babdb585c8aaf4e185ee898bcffac8d0efc820b3624eba9a266947e076544ce1"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "m1UMa9K3JavnqtsPtK3wmQM",
+  "usage": {
+    "promptTokenCount": 423,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1713,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 165
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038827",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 423,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 10.13,
+  "output": "output/imagegen/a1plus-unit-4-lesson-v471/y06-kitchen-clean-nobody.png",
+  "sha256": "09afe019f99e0b2738f7b8b28e7d6a0f1c6dc73c81bb3f547907f04bbb95df01",
+  "byte_count": 1483379,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
