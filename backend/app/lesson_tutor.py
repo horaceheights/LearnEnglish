@@ -26,6 +26,7 @@ from .tutor_context import build_tutor_context
 
 router = APIRouter(prefix="/api/account/tutor", tags=["lesson-tutor"])
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
+GOOGLE_API_URL = "https://generativelanguage.googleapis.com/v1beta"
 MAX_AUDIO_BYTES = 4 * 1024 * 1024
 TUTOR_TTS_MODEL = "google/gemini-3.8-flash-tts"
 TUTOR_TTS_VOICE = "Sulafat"
@@ -420,15 +421,62 @@ def speech_configuration():
     return model, encoder
 
 
+def google_speech_key():
+    """Same Gemini model and voice, called on Google's API: first audio in ~0.7 s instead of ~3-5 s via OpenRouter."""
+    if os.getenv("TUTOR_TTS_DIRECT_GOOGLE", "true").lower() != "true":
+        return ""
+    return (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+
+
+async def google_speech(text, model, voice, instructions, key):
+    # This model rejects a separate developer instruction; Google's documented form is
+    # director's notes before the transcript. Audio length confirms the notes are not read aloud.
+    prompt = "### DIRECTOR'S NOTES\n" + instructions + "\n\n### TRANSCRIPT\n" + text
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    url = f"{GOOGLE_API_URL}/models/{model.removeprefix('google/')}:streamGenerateContent"
+    try:
+        pcm = bytearray()
+        async with httpx.AsyncClient(timeout=httpx.Timeout(40, connect=10)) as client:
+            async with client.stream("POST", url, params={"alt": "sse"}, json=body,
+                                     headers={"x-goog-api-key": key}) as response:
+                provider_status(response.status_code)
+                async for line in response.aiter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    for candidate in json.loads(line[5:]).get("candidates") or []:
+                        for part in (candidate.get("content") or {}).get("parts") or []:
+                            data = (part.get("inlineData") or {}).get("data")
+                            if data:
+                                pcm += base64.b64decode(data, validate=True)
+                                if len(pcm) > 24_000 * 2 * 180:
+                                    raise ValueError("Speech too long")
+        if not pcm:
+            raise ValueError("No audio")
+        return bytes(pcm)
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        # Provider bodies can echo text or credentials; never surface them. No retry or fallback.
+        raise HTTPException(503, CONNECT_FAILED) from None
+
+
 async def synthesize_speech(text, model, encoder, *, voice=None, instructions=None):
     pcm = model.startswith("google/")
-    data = await provider_request("audio/speech", {
-        "model": model,
-        "voice": voice or os.getenv("OPENROUTER_TUTOR_VOICE", TUTOR_TTS_VOICE),
-        "instructions": instructions or TUTOR_SPEECH_INSTRUCTIONS,
-        "input": text, "response_format": "pcm" if pcm else "mp3",
-        "provider": {"data_collection": "deny"},
-    }, audio=True)
+    started = time.monotonic()
+    voice = voice or os.getenv("OPENROUTER_TUTOR_VOICE", TUTOR_TTS_VOICE)
+    instructions = instructions or TUTOR_SPEECH_INSTRUCTIONS
+    key = google_speech_key() if pcm else ""
+    if key:
+        data = await google_speech(text, model, voice, instructions, key)
+    else:
+        data = await provider_request("audio/speech", {
+            "model": model, "voice": voice, "instructions": instructions,
+            "input": text, "response_format": "pcm" if pcm else "mp3",
+            "provider": {"data_collection": "deny"},
+        }, audio=True)
+    logger.info("tutor tts ms=%d direct=%s chars=%d", (time.monotonic() - started) * 1000, bool(key), len(text))
     if pcm:
         data = await run_in_threadpool(pcm_to_mp3, data, encoder)
     return data

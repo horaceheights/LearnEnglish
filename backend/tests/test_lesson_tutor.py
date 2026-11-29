@@ -373,3 +373,57 @@ class LessonTutorTests(unittest.TestCase):
             self.assertEqual(200, self.post(message='Ayuda').status_code)
             generate.assert_not_awaited()
             self.assertEqual({}, tutor._prefetched)
+
+    def google_client(self, lines, status=200):
+        calls = []
+        class Stream:
+            async def __aenter__(self): return self
+            async def __aexit__(self, *exc): return False
+            status_code = status
+            async def aiter_lines(self):
+                for line in lines: yield line
+        class Client:
+            def __init__(self, *args, **kwargs): pass
+            async def __aenter__(self): return self
+            async def __aexit__(self, *exc): return False
+            def stream(self, method, url, **kwargs):
+                calls.append((method, url, kwargs)); return Stream()
+        return calls, Client
+
+    def test_gemini_voice_is_called_directly_on_google_with_the_same_voice(self):
+        pcm = bytes(4800)
+        chunk = {'candidates': [{'content': {'parts': [{'inlineData': {'data': base64.b64encode(pcm).decode()}}]}}]}
+        calls, client = self.google_client([': keepalive', 'data: ' + json.dumps(chunk), 'data: ' + json.dumps(chunk)])
+        with patch.dict('os.environ', {'GEMINI_API_KEY': 'google-test-key'}), \
+                patch.object(tutor.httpx, 'AsyncClient', client), \
+                patch.object(tutor, 'provider_request', new_callable=AsyncMock) as openrouter, \
+                patch.object(tutor, 'pcm_to_mp3', return_value=b'mp3') as encode:
+            self.assertEqual(b'mp3', asyncio.run(tutor.synthesize_speech('Hola.', 'google/gemini-3.8-flash-tts', 'ffmpeg')))
+            openrouter.assert_not_awaited()
+            self.assertEqual(pcm * 2, encode.call_args.args[0])
+        method, url, kwargs = calls[0]
+        self.assertTrue(url.endswith('/models/gemini-3.8-flash-tts:streamGenerateContent'))
+        self.assertNotIn('google-test-key', url + json.dumps(kwargs['params']), 'Key stays out of the URL.')
+        self.assertEqual('google-test-key', kwargs['headers']['x-goog-api-key'])
+        speech = kwargs['json']['generationConfig']['speechConfig']['voiceConfig']['prebuiltVoiceConfig']
+        self.assertEqual('Sulafat', speech['voiceName'])
+        prompt = kwargs['json']['contents'][0]['parts'][0]['text']
+        self.assertIn(tutor.TUTOR_SPEECH_INSTRUCTIONS, prompt)
+        self.assertTrue(prompt.endswith('### TRANSCRIPT\nHola.'))
+
+    def test_google_voice_errors_are_generic_and_never_fall_back(self):
+        for lines, status in (([], 500), (['data: {"error": "private"}'], 200), (['data: not json'], 200), ([], 200)):
+            calls, client = self.google_client(lines, status)
+            with patch.dict('os.environ', {'GEMINI_API_KEY': 'k'}), patch.object(tutor.httpx, 'AsyncClient', client), \
+                    patch.object(tutor, 'provider_request', new_callable=AsyncMock) as openrouter:
+                with self.assertRaises(HTTPException) as error:
+                    asyncio.run(tutor.synthesize_speech('Hola.', 'google/gemini-3.8-flash-tts', 'ffmpeg'))
+                self.assertEqual(503, error.exception.status_code)
+                self.assertNotIn('private', error.exception.detail)
+                openrouter.assert_not_awaited()
+                self.assertEqual(1, len(calls))
+        with patch.dict('os.environ', {'GEMINI_API_KEY': 'k', 'TUTOR_TTS_DIRECT_GOOGLE': 'false'}), \
+                patch.object(tutor, 'provider_request', new_callable=AsyncMock, return_value=bytes(4800)) as openrouter, \
+                patch.object(tutor, 'pcm_to_mp3', return_value=b'mp3'):
+            asyncio.run(tutor.synthesize_speech('Hola.', 'google/gemini-3.8-flash-tts', 'ffmpeg'))
+            openrouter.assert_awaited_once()
