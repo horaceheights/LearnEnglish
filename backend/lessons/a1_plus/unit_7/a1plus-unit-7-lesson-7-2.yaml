@@ -12,9 +12,7 @@
   "goal": "Ask why someone feels a certain way with Why …? and answer with Because … (Why is she cold? Because it's windy.).",
   "vocabulary": [
     "Why",
-    "Because",
-    "excited",
-    "worried"
+    "Because"
   ],
   "review_vocabulary": [
     "is",
@@ -25,6 +23,7 @@
     "it's",
     "cold",
     "hot",
+    "happy",
     "sad",
     "thirsty",
     "windy",
@@ -41,10 +40,10 @@
     "birthday",
     "Ana"
   ],
-  "grammar_function": "A follow-up of A1 7.2 How Are You?: A1 asks how someone is and answers with a feeling (How is she? She is sad.); A1+ 7.2 asks why. The one new grammar relationship is Why + be + person + feeling? answered with Because + a reason (Why is she cold? Because it's windy.), then joined into one sentence (She's cold because it's windy.). The reasons are things A1 and A1+ already taught: the weather (A1 7.4), being sick (A1 7.9), running (A1 Unit 1) and 7.1's hurts. Two new feelings join A1 7.2's: worried and excited, each with a reason the photo shows (Diego is worried because his dog is sick. / Ana is excited because it's her birthday.).",
+  "grammar_function": "A follow-up of A1 7.2 How Are You?: A1 asks how someone is and answers with a feeling (How is she? She is sad.); A1+ 7.2 asks why. The one new grammar relationship is Why + be + person + feeling? answered with Because + a reason (Why is she cold? Because it's windy.), then joined into one sentence (She's cold because it's windy.). The reasons are things A1 and A1+ already taught: the weather (A1 7.4), being sick (A1 7.9), running (A1 Unit 1) and 7.1's hurts. The feelings are A1 7.2's and A1 7.4's own (happy, sad, thirsty, cold, hot), each with a reason the photo shows (Diego is sad because his dog is sick. / Ana is happy because it's her birthday.); the lesson adds no feeling word, so the only new step is the reason.",
   "prerequisite": "A1 7.2 How are you? feelings; A1 7.4 weather; A1 7.9 sick; A1+ 3.3 he's/she's + -ing; A1+ 7.1 hurts.",
   "speaking_outcome": "Say Why with a rising start and a falling end (WHY is she COLD?); say because as bi-KOZ with the stress on the second part. Do not require native-like speed.",
-  "content_revision": 2,
+  "content_revision": 3,
   "learn_context_groups": [
     {
       "kind": "exchange",
@@ -66,16 +65,15 @@
     {
       "kind": "exchange",
       "targets": [
-        "worried",
         "Why",
         "Because"
       ],
       "models": [
         {
           "slide_id": "L2",
-          "text": "Why is Diego worried? Because his dog is sick.",
+          "text": "Why is Diego sad? Because his dog is sick.",
           "turns": [
-            "Why is Diego worried?",
+            "Why is Diego sad?",
             "Because his dog is sick."
           ]
         }
@@ -84,16 +82,15 @@
     {
       "kind": "exchange",
       "targets": [
-        "excited",
         "Why",
         "Because"
       ],
       "models": [
         {
           "slide_id": "L3",
-          "text": "Why is Ana excited? Because it's her birthday.",
+          "text": "Why is Ana happy? Because it's her birthday.",
           "turns": [
-            "Why is Ana excited?",
+            "Why is Ana happy?",
             "Because it's her birthday."
           ]
         }
@@ -193,22 +190,22 @@
     {
       "slide_id": "L2",
       "interaction_type": "teach",
-      "prompt": "Why is Diego worried? Because his dog is sick.",
+      "prompt": "Why is Diego sad? Because his dog is sick.",
       "stage": "Learn",
-      "correct_option_id": "why-is-diego-worried-because-his-dog-is-sick-learn",
+      "correct_option_id": "why-is-diego-sad-because-his-dog-is-sick-learn",
       "options": [
         {
-          "id": "why-is-diego-worried-because-his-dog-is-sick-learn",
+          "id": "why-is-diego-sad-because-his-dog-is-sick-learn",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
-          "label": "Why is Diego worried? Because his dog is sick."
+          "label": "Why is Diego sad? Because his dog is sick."
         }
       ],
-      "audio_text": "Why is Diego worried? Because his dog is sick.",
+      "audio_text": "Why is Diego sad? Because his dog is sick.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "audio_turns": [
         {
-          "text": "Why is Diego worried?",
+          "text": "Why is Diego sad?",
           "speaker_role": "teacher",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp"
         },
@@ -218,29 +215,29 @@
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp"
         }
       ],
-      "spanish_translation": "¿Por qué está preocupado Diego? Porque su perro está enfermo.",
-      "pedagogy_note": "Story beat 02: Why is Diego worried? Because his dog is sick.",
+      "spanish_translation": "¿Por qué está triste Diego? Porque su perro está enfermo.",
+      "pedagogy_note": "Story beat 02: Why is Diego sad? Because his dog is sick.",
       "answer_audio_policy": "authored-only"
     },
     {
       "slide_id": "L3",
       "interaction_type": "teach",
-      "prompt": "Why is Ana excited? Because it's her birthday.",
+      "prompt": "Why is Ana happy? Because it's her birthday.",
       "stage": "Learn",
-      "correct_option_id": "why-is-ana-excited-because-it's-her-birthday-learn",
+      "correct_option_id": "why-is-ana-happy-because-it's-her-birthday-learn",
       "options": [
         {
-          "id": "why-is-ana-excited-because-it's-her-birthday-learn",
+          "id": "why-is-ana-happy-because-it's-her-birthday-learn",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
-          "label": "Why is Ana excited? Because it's her birthday."
+          "label": "Why is Ana happy? Because it's her birthday."
         }
       ],
-      "audio_text": "Why is Ana excited? Because it's her birthday.",
+      "audio_text": "Why is Ana happy? Because it's her birthday.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "audio_turns": [
         {
-          "text": "Why is Ana excited?",
+          "text": "Why is Ana happy?",
           "speaker_role": "teacher",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp"
         },
@@ -250,8 +247,8 @@
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp"
         }
       ],
-      "spanish_translation": "¿Por qué está emocionada Ana? Porque es su cumpleaños.",
-      "pedagogy_note": "Story beat 03: Why is Ana excited? Because it's her birthday.",
+      "spanish_translation": "¿Por qué está feliz Ana? Porque es su cumpleaños.",
+      "pedagogy_note": "Story beat 03: Why is Ana happy? Because it's her birthday.",
       "answer_audio_policy": "authored-only"
     },
     {
@@ -343,7 +340,7 @@
     {
       "slide_id": "R3",
       "interaction_type": "i2t2",
-      "prompt": "Why is Diego worried?",
+      "prompt": "Why is Diego sad?",
       "stage": "Recognize",
       "correct_option_id": "because-his-dog-is-sick-r3",
       "options": [
@@ -360,10 +357,10 @@
           "spanish_translation": "Porque hace sol."
         }
       ],
-      "audio_text": "Why is Diego worried?",
+      "audio_text": "Why is Diego sad?",
       "answer_audio_text": "Because his dog is sick.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
-      "spanish_translation": "¿Por qué está preocupado Diego?",
+      "spanish_translation": "¿Por qué está triste Diego?",
       "answer_audio_speaker": "teacher",
       "pedagogy_note": "Story beat 03: Because his dog is sick.",
       "audio_speaker": "co-teacher",
@@ -372,9 +369,9 @@
     {
       "slide_id": "R4",
       "interaction_type": "t2i2",
-      "prompt": "Ana is excited because it's her birthday.",
+      "prompt": "Ana is happy because it's her birthday.",
       "stage": "Recognize",
-      "correct_option_id": "ana-is-excited-because-it's-her-birthday-r4",
+      "correct_option_id": "ana-is-happy-because-it's-her-birthday-r4",
       "options": [
         {
           "id": "sofia-is-sad-because-her-head-hurts-r4",
@@ -382,16 +379,16 @@
           "label": null
         },
         {
-          "id": "ana-is-excited-because-it's-her-birthday-r4",
+          "id": "ana-is-happy-because-it's-her-birthday-r4",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
           "label": null
         }
       ],
-      "audio_text": "Ana is excited because it's her birthday.",
+      "audio_text": "Ana is happy because it's her birthday.",
       "answer_audio_text": null,
       "prompt_image_url": "",
-      "spanish_translation": "Ana está emocionada porque es su cumpleaños.",
-      "pedagogy_note": "Story beat 04: Ana is excited because it's her birthday.",
+      "spanish_translation": "Ana está feliz porque es su cumpleaños.",
+      "pedagogy_note": "Story beat 04: Ana is happy because it's her birthday.",
       "audio_speaker": "co-teacher",
       "answer_audio_policy": "authored-only"
     },
@@ -460,7 +457,7 @@
     {
       "slide_id": "R7",
       "interaction_type": "i2t3",
-      "prompt": "Why is Ana excited?",
+      "prompt": "Why is Ana happy?",
       "stage": "Recognize",
       "correct_option_id": "because-it's-her-birthday-r7",
       "options": [
@@ -483,10 +480,10 @@
           "spanish_translation": "Porque hace sol."
         }
       ],
-      "audio_text": "Why is Ana excited?",
+      "audio_text": "Why is Ana happy?",
       "answer_audio_text": "Because it's her birthday.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
-      "spanish_translation": "¿Por qué está emocionada Ana?",
+      "spanish_translation": "¿Por qué está feliz Ana?",
       "answer_audio_speaker": "teacher",
       "pedagogy_note": "Story beat 07: Because it's her birthday.",
       "audio_speaker": "co-teacher",
@@ -495,9 +492,9 @@
     {
       "slide_id": "R8",
       "interaction_type": "t2i4",
-      "prompt": "Diego is worried because his dog is sick.",
+      "prompt": "Diego is sad because his dog is sick.",
       "stage": "Recognize",
-      "correct_option_id": "diego-is-worried-because-his-dog-is-sick-r8",
+      "correct_option_id": "diego-is-sad-because-his-dog-is-sick-r8",
       "options": [
         {
           "id": "sofia-is-thirsty-because-she's-running-r8",
@@ -510,7 +507,7 @@
           "label": null
         },
         {
-          "id": "diego-is-worried-because-his-dog-is-sick-r8",
+          "id": "diego-is-sad-because-his-dog-is-sick-r8",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
           "label": null
         },
@@ -520,11 +517,11 @@
           "label": null
         }
       ],
-      "audio_text": "Diego is worried because his dog is sick.",
+      "audio_text": "Diego is sad because his dog is sick.",
       "answer_audio_text": null,
       "prompt_image_url": "",
-      "spanish_translation": "Diego está preocupado porque su perro está enfermo.",
-      "pedagogy_note": "Story beat 08: Diego is worried because his dog is sick.",
+      "spanish_translation": "Diego está triste porque su perro está enfermo.",
+      "pedagogy_note": "Story beat 08: Diego is sad because his dog is sick.",
       "audio_speaker": "co-teacher",
       "answer_audio_policy": "authored-only"
     },
@@ -586,7 +583,7 @@
           "label": null
         },
         {
-          "id": "diego-is-worried-because-his-dog-is-sick-r10",
+          "id": "diego-is-sad-because-his-dog-is-sick-r10",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
           "label": null
         }
@@ -660,10 +657,10 @@
       "interaction_type": "a2i2",
       "prompt": "Listen and choose.",
       "stage": "Listen",
-      "correct_option_id": "ana-is-excited-because-it's-her-birthday-a2",
+      "correct_option_id": "ana-is-happy-because-it's-her-birthday-a2",
       "options": [
         {
-          "id": "ana-is-excited-because-it's-her-birthday-a2",
+          "id": "ana-is-happy-because-it's-her-birthday-a2",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
           "label": null
         },
@@ -673,11 +670,11 @@
           "label": null
         }
       ],
-      "audio_text": "Ana is excited because it's her birthday.",
+      "audio_text": "Ana is happy because it's her birthday.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 02: Ana is excited because it's her birthday.",
+      "pedagogy_note": "Story beat 02: Ana is happy because it's her birthday.",
       "audio_speaker": "co-teacher",
       "answer_audio_policy": "authored-only"
     },
@@ -825,7 +822,7 @@
           "label": null
         },
         {
-          "id": "diego-is-worried-because-his-dog-is-sick-a7",
+          "id": "diego-is-sad-because-his-dog-is-sick-a7",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
           "label": null
         },
@@ -882,7 +879,7 @@
       "interaction_type": "a2i4",
       "prompt": "Listen and choose.",
       "stage": "Listen",
-      "correct_option_id": "diego-is-worried-because-his-dog-is-sick-a9",
+      "correct_option_id": "diego-is-sad-because-his-dog-is-sick-a9",
       "options": [
         {
           "id": "she's-cold-because-it's-windy-a9",
@@ -890,7 +887,7 @@
           "label": null
         },
         {
-          "id": "diego-is-worried-because-his-dog-is-sick-a9",
+          "id": "diego-is-sad-because-his-dog-is-sick-a9",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
           "label": null
         },
@@ -905,11 +902,11 @@
           "label": null
         }
       ],
-      "audio_text": "Diego is worried because his dog is sick.",
+      "audio_text": "Diego is sad because his dog is sick.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 09: Diego is worried because his dog is sick.",
+      "pedagogy_note": "Story beat 09: Diego is sad because his dog is sick.",
       "answer_audio_policy": "authored-only"
     },
     {
@@ -999,113 +996,113 @@
     {
       "slide_id": "S3",
       "interaction_type": "speak",
-      "prompt": "Why is Diego worried?",
+      "prompt": "Why is Diego sad?",
       "stage": "Speak",
-      "correct_option_id": "why-is-diego-worried-speak",
+      "correct_option_id": "why-is-diego-sad-speak",
       "options": [
         {
-          "id": "why-is-diego-worried-speak",
+          "id": "why-is-diego-sad-speak",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
-          "label": "Why is Diego worried?"
+          "label": "Why is Diego sad?"
         }
       ],
-      "audio_text": "Why is Diego worried?",
+      "audio_text": "Why is Diego sad?",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "audio_turns": [
         {
-          "text": "Why is Diego worried?",
+          "text": "Why is Diego sad?",
           "speaker_role": "co-teacher",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
           "delivery": "a1-pronunciation-v1"
         }
       ],
-      "spanish_translation": "¿Por qué está preocupado Diego?",
-      "pedagogy_note": "Story beat 03: Why is Diego worried?",
+      "spanish_translation": "¿Por qué está triste Diego?",
+      "pedagogy_note": "Story beat 03: Why is Diego sad?",
       "answer_audio_policy": "authored-only"
     },
     {
       "slide_id": "S4",
       "interaction_type": "speak",
-      "prompt": "Diego is worried because his dog is sick.",
+      "prompt": "Diego is sad because his dog is sick.",
       "stage": "Speak",
-      "correct_option_id": "diego-is-worried-because-his-dog-is-sick-speak",
+      "correct_option_id": "diego-is-sad-because-his-dog-is-sick-speak",
       "options": [
         {
-          "id": "diego-is-worried-because-his-dog-is-sick-speak",
+          "id": "diego-is-sad-because-his-dog-is-sick-speak",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
-          "label": "Diego is worried because his dog is sick."
+          "label": "Diego is sad because his dog is sick."
         }
       ],
-      "audio_text": "Diego is worried because his dog is sick.",
+      "audio_text": "Diego is sad because his dog is sick.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "audio_turns": [
         {
-          "text": "Diego is worried because his dog is sick.",
+          "text": "Diego is sad because his dog is sick.",
           "speaker_role": "teacher",
           "image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
           "delivery": "a1-pronunciation-v1"
         }
       ],
-      "spanish_translation": "Diego está preocupado porque su perro está enfermo.",
-      "pedagogy_note": "Story beat 04: Diego is worried because his dog is sick.",
+      "spanish_translation": "Diego está triste porque su perro está enfermo.",
+      "pedagogy_note": "Story beat 04: Diego is sad because his dog is sick.",
       "answer_audio_policy": "authored-only"
     },
     {
       "slide_id": "S5",
       "interaction_type": "speak",
-      "prompt": "Why is Ana excited?",
+      "prompt": "Why is Ana happy?",
       "stage": "Speak",
-      "correct_option_id": "why-is-ana-excited-speak",
+      "correct_option_id": "why-is-ana-happy-speak",
       "options": [
         {
-          "id": "why-is-ana-excited-speak",
+          "id": "why-is-ana-happy-speak",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
-          "label": "Why is Ana excited?"
+          "label": "Why is Ana happy?"
         }
       ],
-      "audio_text": "Why is Ana excited?",
+      "audio_text": "Why is Ana happy?",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "audio_turns": [
         {
-          "text": "Why is Ana excited?",
+          "text": "Why is Ana happy?",
           "speaker_role": "co-teacher",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
           "delivery": "a1-pronunciation-v1"
         }
       ],
-      "spanish_translation": "¿Por qué está emocionada Ana?",
-      "pedagogy_note": "Story beat 05: Why is Ana excited?",
+      "spanish_translation": "¿Por qué está feliz Ana?",
+      "pedagogy_note": "Story beat 05: Why is Ana happy?",
       "answer_audio_policy": "authored-only"
     },
     {
       "slide_id": "S6",
       "interaction_type": "speak",
-      "prompt": "Ana is excited because it's her birthday.",
+      "prompt": "Ana is happy because it's her birthday.",
       "stage": "Speak",
-      "correct_option_id": "ana-is-excited-because-it's-her-birthday-speak",
+      "correct_option_id": "ana-is-happy-because-it's-her-birthday-speak",
       "options": [
         {
-          "id": "ana-is-excited-because-it's-her-birthday-speak",
+          "id": "ana-is-happy-because-it's-her-birthday-speak",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
-          "label": "Ana is excited because it's her birthday."
+          "label": "Ana is happy because it's her birthday."
         }
       ],
-      "audio_text": "Ana is excited because it's her birthday.",
+      "audio_text": "Ana is happy because it's her birthday.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "audio_turns": [
         {
-          "text": "Ana is excited because it's her birthday.",
+          "text": "Ana is happy because it's her birthday.",
           "speaker_role": "co-teacher",
           "image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
           "delivery": "a1-pronunciation-v1"
         }
       ],
-      "spanish_translation": "Ana está emocionada porque es su cumpleaños.",
-      "pedagogy_note": "Story beat 06: Ana is excited because it's her birthday.",
+      "spanish_translation": "Ana está feliz porque es su cumpleaños.",
+      "pedagogy_note": "Story beat 06: Ana is happy because it's her birthday.",
       "answer_audio_policy": "authored-only"
     },
     {
@@ -1229,63 +1226,63 @@
     {
       "slide_id": "U3",
       "interaction_type": "complete2",
-      "prompt": "Diego is ___ ___ his dog is sick.",
+      "prompt": "Diego is sad ___ ___ dog is sick.",
       "stage": "Use",
-      "correct_option_id": "worried",
+      "correct_option_id": "because",
       "options": [
-        {
-          "id": "worried",
-          "image_url": "",
-          "label": "worried"
-        },
         {
           "id": "because",
           "image_url": "",
           "label": "because"
+        },
+        {
+          "id": "his",
+          "image_url": "",
+          "label": "his"
         }
       ],
-      "audio_text": "Diego is worried because his dog is sick.",
-      "answer_audio_text": "Diego is worried because his dog is sick.",
+      "audio_text": "Diego is sad because his dog is sick.",
+      "answer_audio_text": "Diego is sad because his dog is sick.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
-      "spanish_translation": "Diego está preocupado porque su perro está enfermo.",
-      "translation": "Diego está preocupado porque su perro está enfermo.",
+      "spanish_translation": "Diego está triste porque su perro está enfermo.",
+      "translation": "Diego está triste porque su perro está enfermo.",
       "correct_option_ids": [
-        "worried",
-        "because"
+        "because",
+        "his"
       ],
       "answer_audio_speaker": "co-teacher",
-      "pedagogy_note": "Story beat 03: Diego is worried because his dog is sick.",
+      "pedagogy_note": "Story beat 03: Diego is sad because his dog is sick.",
       "audio_speaker": "co-teacher",
       "answer_audio_policy": "authored-only"
     },
     {
       "slide_id": "U4",
       "interaction_type": "complete2",
-      "prompt": "Ana is ___ ___ it's her birthday.",
+      "prompt": "Ana is happy ___ ___ her birthday.",
       "stage": "Use",
-      "correct_option_id": "excited",
+      "correct_option_id": "because",
       "options": [
-        {
-          "id": "excited",
-          "image_url": "",
-          "label": "excited"
-        },
         {
           "id": "because",
           "image_url": "",
           "label": "because"
+        },
+        {
+          "id": "it's",
+          "image_url": "",
+          "label": "it's"
         }
       ],
-      "audio_text": "Ana is excited because it's her birthday.",
-      "answer_audio_text": "Ana is excited because it's her birthday.",
+      "audio_text": "Ana is happy because it's her birthday.",
+      "answer_audio_text": "Ana is happy because it's her birthday.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
-      "spanish_translation": "Ana está emocionada porque es su cumpleaños.",
-      "translation": "Ana está emocionada porque es su cumpleaños.",
+      "spanish_translation": "Ana está feliz porque es su cumpleaños.",
+      "translation": "Ana está feliz porque es su cumpleaños.",
       "correct_option_ids": [
-        "excited",
-        "because"
+        "because",
+        "it's"
       ],
-      "pedagogy_note": "Story beat 04: Ana is excited because it's her birthday.",
+      "pedagogy_note": "Story beat 04: Ana is happy because it's her birthday.",
       "answer_audio_policy": "authored-only"
     },
     {
@@ -1429,7 +1426,7 @@
         {
           "id": "word-3",
           "image_url": "",
-          "label": "worried"
+          "label": "sad"
         },
         {
           "id": "word-5",
@@ -1442,11 +1439,11 @@
           "label": "is"
         }
       ],
-      "audio_text": "Diego is worried because his dog is sick.",
-      "answer_audio_text": "Diego is worried because his dog is sick.",
+      "audio_text": "Diego is sad because his dog is sick.",
+      "answer_audio_text": "Diego is sad because his dog is sick.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-7-w02-e5048c773a9bec69.webp",
-      "spanish_translation": "Diego está preocupado porque su perro está enfermo.",
-      "translation": "Diego está preocupado porque su perro está enfermo.",
+      "spanish_translation": "Diego está triste porque su perro está enfermo.",
+      "translation": "Diego está triste porque su perro está enfermo.",
       "correct_option_ids": [
         "word-1",
         "word-2",
@@ -1457,7 +1454,7 @@
         "word-7",
         "word-8"
       ],
-      "pedagogy_note": "Story beat 07: Diego is worried because his dog is sick.",
+      "pedagogy_note": "Story beat 07: Diego is sad because his dog is sick.",
       "answer_audio_policy": "authored-only"
     },
     {
@@ -1490,7 +1487,7 @@
         {
           "id": "word-3",
           "image_url": "",
-          "label": "excited"
+          "label": "happy"
         },
         {
           "id": "word-5",
@@ -1503,11 +1500,11 @@
           "label": "birthday"
         }
       ],
-      "audio_text": "Ana is excited because it's her birthday.",
-      "answer_audio_text": "Ana is excited because it's her birthday.",
+      "audio_text": "Ana is happy because it's her birthday.",
+      "answer_audio_text": "Ana is happy because it's her birthday.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-7-e01-3e4b3ae218c58c29.webp",
-      "spanish_translation": "Ana está emocionada porque es su cumpleaños.",
-      "translation": "Ana está emocionada porque es su cumpleaños.",
+      "spanish_translation": "Ana está feliz porque es su cumpleaños.",
+      "translation": "Ana está feliz porque es su cumpleaños.",
       "correct_option_ids": [
         "word-1",
         "word-2",
@@ -1518,7 +1515,7 @@
         "word-7"
       ],
       "answer_audio_speaker": "co-teacher",
-      "pedagogy_note": "Story beat 08: Ana is excited because it's her birthday.",
+      "pedagogy_note": "Story beat 08: Ana is happy because it's her birthday.",
       "audio_speaker": "co-teacher",
       "answer_audio_policy": "authored-only"
     }

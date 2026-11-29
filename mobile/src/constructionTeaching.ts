@@ -129,9 +129,8 @@ for (const description of words('big small new used same different')) DESCRIPTIO
 for (const description of words('cheap expensive')) DESCRIPTIONS.add(description);
 // A1 7.9 (2026-11-15): how someone is (I am fine.) and how something is (The apple is good.); 7.10: It is warm.
 for (const description of words('good bad great fine sick angry afraid warm')) DESCRIPTIONS.add(description);
-// A1+ 7.2 and 7.4 (2026-11-24): two more feelings with a reason, and what the rain does (Ana is excited. /
-// Diego is worried. / Diego is wet.).
-for (const description of words('excited worried wet')) DESCRIPTIONS.add(description);
+// A1+ 7.4 (2026-11-24): what the rain does (Diego is wet.). 7.2's feelings are A1's happy and sad (2026-11-29).
+DESCRIPTIONS.add('wet');
 // A1+ 2.8 (2026-11-19): favorite before a noun (my favorite color).
 DESCRIPTIONS.add('favorite');
 // A1+ 5.11 (2026-11-20): the cheaper bag; The red one is cheaper.
