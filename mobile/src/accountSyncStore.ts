@@ -1,12 +1,13 @@
 import type { LessonResult } from './lessonResult';
 import type { SavedLessonRun } from './lessonResume';
 import type { SavedUser } from './types';
+import type { PracticeDay } from './practiceTime';
 import { getAccountSession, progressScope } from './accountSession';
 
 export type Checkpoint = { lessonId: string; revision: number; run: SavedLessonRun | null };
 export type AccountSnapshot = {
   user: SavedUser; generation: string; profileVersion: number; qaAccess: boolean;
-  results: LessonResult[]; checkpoints: Checkpoint[];
+  results: LessonResult[]; checkpoints: Checkpoint[]; practice?: PracticeDay[];
 };
 type Entry = Checkpoint & { dirty: boolean; conflict?: Checkpoint; previous?: SavedLessonRun | null; obsolete?: boolean };
 type Storage = { getItem(key: string): Promise<string | null>; setItem(key: string, value: string): Promise<void> };

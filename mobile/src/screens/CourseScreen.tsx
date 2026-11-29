@@ -32,9 +32,10 @@ import { setDiagnosticContext } from '../diagnostics';
 import { lessonImageSource } from '../lessonImageSources';
 import { ui } from '../uiText';
 import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type UiLanguage } from '../uiLanguage';
-import { LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
+import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
 import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCourseCatalogs } from '../previewLessons';
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
+import type { PracticeWeek } from '../practiceTime';
 import {
   canUseEasUpdates,
   releaseVersionLabel,
@@ -600,10 +601,10 @@ type Props = {
   activeTarget?: UiLanguage | null;
   /** The learner's help language for the active target. */
   helpLanguage?: UiLanguage;
-  /** Every target language the learner studies, for the language switcher. */
-  studiedLanguages?: UiLanguage[];
-  onSwitchLanguage?: (target: UiLanguage) => void;
-  onAddLanguage?: () => void;
+  /** Leaves this language's session for the language menu (2026-11-29). */
+  onOpenLanguageMenu?: () => void;
+  /** This week's daily goal for the active language (2026-11-28). */
+  practiceWeek?: PracticeWeek | null;
 };
 
 function lessonName(lesson: LessonSummary): string {
@@ -640,7 +641,7 @@ function unitNumber(lesson?: LessonSummary): number {
 
 export function CourseScreen({
   profile, onHome, onOpenLesson, onViewProfile, onSignOut, onOpenQA,
-  activeTarget, helpLanguage, studiedLanguages = [], onSwitchLanguage, onAddLanguage,
+  activeTarget, helpLanguage, onOpenLanguageMenu, practiceWeek,
 }: Props) {
   const { isUpdatePending } = Updates.useUpdates();
   const currentVersion = Constants.nativeAppVersion || Updates.runtimeVersion || '1.6.0';
@@ -936,6 +937,17 @@ export function CourseScreen({
             </View>
           </View>
           <View style={styles.headerActions}>
+            {onOpenLanguageMenu && activeTarget ? (
+              <Pressable
+                accessibilityHint={ui(lang, 'Sale de este idioma y abre el menú de idiomas')}
+                accessibilityLabel={ui(lang, 'Idioma: {language}', { language: LANGUAGE_NATIVE_NAMES[activeTarget] })}
+                accessibilityRole="button"
+                onPress={onOpenLanguageMenu}
+                style={({ pressed }) => [styles.flagButton, pressed ? styles.pressed : null]}
+              >
+                <Text style={styles.flagText}>{LANGUAGE_FLAGS[activeTarget]}</Text>
+              </Pressable>
+            ) : null}
             {onOpenQA ? (
               <Pressable
                 accessibilityHint={ui(lang, 'Abre las herramientas internas de prueba')}
@@ -1108,20 +1120,19 @@ export function CourseScreen({
           </Pressable>
         ) : null}
 
-        {onSwitchLanguage && (studiedLanguages.length > 1 || onAddLanguage) ? (
-          <View accessibilityLabel={ui(lang, 'Tus idiomas')} style={styles.courseChoices}>
-            {studiedLanguages.map(language => <Pressable key={language} accessibilityRole="button"
-              accessibilityState={{ selected: language === activeTarget }}
-              onPress={() => { setSelectedCourseId(null); setSelectedUnitId(null); onSwitchLanguage(language); }}
-              style={[styles.courseChoice, language === activeTarget && styles.courseChoiceSelected]}>
-              <Text style={styles.allUnitsButtonText}>{LANGUAGE_NATIVE_NAMES[language]}</Text>
-            </Pressable>)}
-            {onAddLanguage ? <Pressable accessibilityRole="button" onPress={onAddLanguage} style={styles.courseChoice}>
-              <Text style={styles.allUnitsButtonText}>{ui(lang, '+ Añadir idioma')}</Text>
-            </Pressable> : null}
+        {practiceWeek ? (
+          <View accessibilityLabel={ui(lang, 'Meta diaria')} style={styles.goalCard}>
+            <View style={styles.goalRow}>
+              <Text style={styles.goalTitle}>{practiceWeek.goalMet ? ui(lang, '¡Meta de hoy cumplida!') : ui(lang, 'Meta de hoy')}</Text>
+              <Text style={styles.goalMinutes}>{ui(lang, '{done} de {goal} min', { done: Math.min(practiceWeek.todayMinutes, practiceWeek.goalMinutes), goal: practiceWeek.goalMinutes })}</Text>
+            </View>
+            <View style={styles.goalTrack}>
+              <View style={[styles.goalFill, { width: `${Math.min(100, Math.round(practiceWeek.todayMinutes / Math.max(1, practiceWeek.goalMinutes) * 100))}%` }]} />
+            </View>
+            <Text style={styles.goalWeek}>{ui(lang, 'Esta semana: {met} de {planned} días', { met: practiceWeek.daysMet, planned: practiceWeek.daysPlanned })}</Text>
           </View>
         ) : null}
-        {courses.length > 1 ? <View accessibilityRole="tablist" style={styles.courseChoices}>
+                {courses.length > 1 ? <View accessibilityRole="tablist" style={styles.courseChoices}>
           {courses.map(course => <Pressable key={course.id} accessibilityRole="tab"
             accessibilityState={{ selected: course.id === activeCourseId }}
             onPress={() => { setSelectedCourseId(course.id); setSelectedUnitId(null); }}
@@ -1389,4 +1400,16 @@ const styles = StyleSheet.create({
   retry: { color: '#a34842', fontWeight: '900' },
   aiNote: { color: '#8a8176', fontSize: 9, textAlign: 'center' },
   pressed: { opacity: 0.72 },
+  goalCard: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 18, borderWidth: 1, marginBottom: 12, padding: 14 },
+  goalRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  goalTitle: { color: '#244c45', flexShrink: 1, fontSize: 15, fontWeight: '900' },
+  goalMinutes: { color: '#5d6b6f', fontSize: 13, fontWeight: '800', marginLeft: 8 },
+  goalTrack: { backgroundColor: '#efe8dc', borderRadius: 6, height: 8, marginTop: 9, overflow: 'hidden' },
+  goalFill: { backgroundColor: '#2f8f7a', borderRadius: 6, height: 8 },
+  goalWeek: { color: '#5d6b6f', fontSize: 12, fontWeight: '700', marginTop: 8 },
+  flagButton: {
+    alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 16, borderWidth: 1,
+    justifyContent: 'center', marginRight: 8, minHeight: 48, minWidth: 48,
+  },
+  flagText: { fontSize: 26 },
 });

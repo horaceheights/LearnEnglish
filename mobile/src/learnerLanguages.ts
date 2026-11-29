@@ -34,6 +34,15 @@ export type LanguageOffer = {
 export const TARGET_ORDER: readonly UiLanguage[] = ['en', 'es', 'de', 'fr'];
 
 /** Each language named in itself, so a learner recognizes their own. */
+/** Flag shown for the language being studied (2026-11-29). English uses the US flag
+ * and Spanish the Mexican one, matching the course voices (en-US, es-MX). */
+export const LANGUAGE_FLAGS: Readonly<Record<UiLanguage, string>> = {
+  en: '🇺🇸',
+  es: '🇲🇽',
+  de: '🇩🇪',
+  fr: '🇫🇷',
+};
+
 export const LANGUAGE_NATIVE_NAMES: Readonly<Record<UiLanguage, string>> = {
   en: 'English',
   es: 'Español',

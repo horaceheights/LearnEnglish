@@ -78,3 +78,17 @@ test('the app routes every learner without a language through onboarding', () =>
   assert.match(app, /screen\.qaMode \? qaHelpLanguage : null/);
   assert.match(read('src/screens/EngineQAScreen.tsx'), /Idioma de ayuda/);
 });
+
+test('each session studies one language: the header flag leads to the language menu', () => {
+  // User decision 2026-11-29: no switcher row on the course home.
+  assert.deepEqual({ ...api.LANGUAGE_FLAGS }, { en: '🇺🇸', es: '🇲🇽', de: '🇩🇪', fr: '🇫🇷' });
+  const course = read('src/screens/CourseScreen.tsx');
+  assert.doesNotMatch(course, /onSwitchLanguage|studiedLanguages|Añadir idioma/);
+  assert.match(course, /onPress=\{onOpenLanguageMenu\}/);
+  assert.match(course, /LANGUAGE_FLAGS\[activeTarget\]/);
+  const app = read('App.tsx');
+  assert.match(app, /onOpenLanguageMenu=\{\(\) => setScreen\(\{ name: 'languages' \}\)\}/);
+  assert.match(app, /if \(screen\.name === 'languages'\) \{\s*return \(\s*<LanguageMenuScreen/);
+  assert.match(app, /onCancel=\{adding \? \(\) => setScreen\(\{ name: 'languages' \}\) : undefined\}/);
+  assert.match(read('src/screens/LanguageMenuScreen.tsx'), /onPress=\{onAddLanguage\}/);
+});

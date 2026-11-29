@@ -153,6 +153,27 @@ class AccountIntegrationTests(unittest.TestCase):
         run = {**self.checkpoint_run(), "contentRevision": self.lesson.content_revision - 1}
         self.assertEqual(409, self.client.put(path, headers=self.headers(), json={"run": run, "revision": 0}).status_code)
 
+    def test_practice_days_keep_the_larger_total_and_follow_the_account(self):
+        # Daily goal per language (2026-11-28): retries and late devices never lower a day.
+        day = {"target": "de", "day": "2026-11-28", "seconds": 300}
+        self.assertEqual(300, self.client.put("/api/account/practice", headers=self.headers(), json=day).json()["seconds"])
+        lower = self.client.put("/api/account/practice", headers=self.headers(), json={**day, "seconds": 120})
+        self.assertEqual(300, lower.json()["seconds"])
+        self.client.put("/api/account/practice", headers=self.headers(), json={**day, "seconds": 420})
+        self.client.put("/api/account/practice", headers=self.headers(), json={**day, "target": "es", "seconds": 60})
+        snapshot = self.client.get("/api/account", headers=self.headers()).json()
+        self.assertEqual(sorted([("de", "2026-11-28", 420), ("es", "2026-11-28", 60)]),
+                         sorted((row["target"], row["day"], row["seconds"]) for row in snapshot["practice"]))
+        self.assertEqual([], self.client.get("/api/account", headers=self.headers("bob")).json()["practice"])
+        for bad in ({**day, "target": "it"}, {**day, "day": "28/11/2026"}, {**day, "seconds": 90000}):
+            self.assertEqual(422, self.client.put("/api/account/practice", headers=self.headers(), json=bad).status_code)
+        stale = {"Authorization": "Bearer alice", "X-Progress-Generation": "old"}
+        self.assertEqual(409, self.client.put("/api/account/practice", headers=stale, json=day).status_code)
+        user_id = self.alice["user"]["id"]
+        self.assertEqual(200, self.client.delete(f"/api/users/{user_id}/activity", headers={"X-Admin-Key": "operator"}).status_code)
+        fresh = self.client.get("/api/account", headers={"Authorization": "Bearer alice"}).json()
+        self.assertEqual([], fresh["practice"])
+
     def test_results_pull_and_union_keep_initial_attempt(self):
         initial = self.result()
         self.assertEqual(200, self.client.put("/api/lesson-results/run-1", headers=self.headers(), json=initial).status_code)
