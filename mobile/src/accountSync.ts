@@ -1,12 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert } from 'react-native';
-import { getAccountSnapshot, syncAccountCheckpoint } from './api';
+import { getAccountSnapshot, syncAccountCheckpoint, syncPracticeDay } from './api';
 import { getAccountSession, progressScope, setAccountSession } from './accountSession';
 import { createAccountSyncStore, createAccountSyncCoordinator, type AccountSnapshot } from './accountSyncStore';
 import { lessonResults, syncLocalLessonResults } from './localLessonResults';
 import type { SavedLessonRun } from './lessonResume';
+import { createPracticeStore } from './practiceStore';
 
 export const accountCheckpoints = createAccountSyncStore(AsyncStorage);
+export const practiceDays = createPracticeStore(AsyncStorage);
 export async function acceptAccountSnapshot(snapshot: AccountSnapshot) {
   const current = getAccountSession();
   setAccountSession({ userId: snapshot.user.id, generation: snapshot.generation,
@@ -15,6 +17,7 @@ export async function acceptAccountSnapshot(snapshot: AccountSnapshot) {
   const scope = progressScope(snapshot.user.id);
   await lessonResults.importRemote(snapshot.user.id, snapshot.results);
   await accountCheckpoints.accept(scope, snapshot.checkpoints);
+  await practiceDays.importRemote(scope, snapshot.practice || []);
 }
 const coordinator = createAccountSyncCoordinator(async () => {
   const previous = getAccountSession();
@@ -27,6 +30,7 @@ const coordinator = createAccountSyncCoordinator(async () => {
   await syncLocalLessonResults(snapshot.user.id);
   if (getAccountSession()?.userId !== previous.userId || getAccountSession()?.generation !== previous.generation) return;
   await accountCheckpoints.sync(progressScope(snapshot.user.id), syncAccountCheckpoint);
+  await practiceDays.sync(progressScope(snapshot.user.id), syncPracticeDay).catch(() => undefined);
   return snapshot;
 });
 export const synchronizeAccount = coordinator.sync;

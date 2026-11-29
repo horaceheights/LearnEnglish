@@ -13,6 +13,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ConnectivityBanner } from './src/components/ConnectivityBanner';
 import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
+import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
 import { PlayfulLoading } from './src/components/PlayfulLoading';
 import {
   addDiagnosticBreadcrumb,
@@ -22,7 +23,9 @@ import {
   type DiagnosticContext,
 } from './src/diagnostics';
 import { saveLearnerProfile } from './src/api';
-import { synchronizeAccount } from './src/accountSync';
+import { practiceDays, synchronizeAccount } from './src/accountSync';
+import { progressScope } from './src/accountSession';
+import { practiceWeek, type PracticeWeek } from './src/practiceTime';
 import {
   activeLearnerLanguage,
   deviceHelpLanguage,
@@ -128,6 +131,17 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   }, [accountProfile]);
   const [qaHelpLanguage, setQaHelpLanguage] = useState<UiLanguage | null>(null);
   const activeLanguage = activeLearnerLanguage(profile);
+  // This week's goal for the active language, refreshed whenever the home returns.
+  const [week, setWeek] = useState<PracticeWeek | null>(null);
+  useEffect(() => {
+    if (screen.name !== 'course' || !activeLanguage || !profile.userId) return;
+    let cancelled = false;
+    const refresh = () => practiceDays.load(progressScope(profile.userId!))
+      .then(entries => { if (!cancelled) setWeek(practiceWeek(entries, activeLanguage)); }).catch(() => undefined);
+    void refresh();
+    const subscription = AppState.addEventListener('change', state => { if (state === 'active') void refresh(); });
+    return () => { cancelled = true; subscription.remove(); };
+  }, [activeLanguage?.target, activeLanguage?.dailyMinutes, activeLanguage?.daysPerWeek, profile.userId, screen.name]);
 
   // Languages, help language and goal live in the account profile (2026-11-28).
   const saveLanguages = async (nextProfile: LearnerProfile) => {
@@ -179,8 +193,13 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       learnerLanguageFor(profile, targetLanguageForLesson(screen.lessonId))?.help,
       screen.qaMode ? qaHelpLanguage : null,
     );
+    // Daily goal per language (2026-11-28): learner lessons count toward the lesson's
+    // target language; QA checks do not.
+    const lessonTarget = screen.qaMode ? null : targetLanguageForLesson(screen.lessonId);
     return (
       <UiLanguageContext.Provider value={lessonHelp}>
+      <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
+        lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
       <LessonScreen
         key={screen.lessonId}
         initialCardIndex={screen.initialCardIndex}
@@ -192,6 +211,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         profile={profile}
         qaMode={screen.qaMode}
       />
+      </LessonPracticeFrame>
       </UiLanguageContext.Provider>
     );
   }
@@ -231,6 +251,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     <CourseScreen
       activeTarget={activeLanguage.target}
       helpLanguage={activeLanguage.help}
+      practiceWeek={week}
       studiedLanguages={learnerLanguages(profile).map(entry => entry.target)}
       onAddLanguage={() => setScreen({ name: 'add-language' })}
       onSwitchLanguage={(target) => {

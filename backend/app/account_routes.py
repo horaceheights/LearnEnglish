@@ -69,6 +69,18 @@ def save_checkpoint(lesson_id: str, payload: CheckpointUpdate, request: Request)
                                     request.headers.get("x-progress-generation"))
 
 
+class PracticeDayUpdate(BaseModel):
+    target: str = Field(pattern=r"^(en|es|de|fr)$")
+    day: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    seconds: int = Field(ge=0, le=86400)
+
+
+@router.put("/practice")
+def save_practice_day(payload: PracticeDayUpdate, request: Request):
+    return accounts.save_practice_day(current_account(request), payload.target, payload.day, payload.seconds,
+                                      request.headers.get("x-progress-generation"))
+
+
 @router.delete("")
 def delete_account(request: Request):
     account = current_account(request)

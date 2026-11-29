@@ -34,6 +34,11 @@ def init_account_db():
         db.execute(text("""CREATE TABLE IF NOT EXISTS learner_checkpoints (
             user_id TEXT NOT NULL, lesson_id TEXT NOT NULL, revision INTEGER NOT NULL,
             run_json TEXT, PRIMARY KEY (user_id, lesson_id))"""))
+        # Daily goal per language (2026-11-28): active practice seconds per learner
+        # local day. Devices send their own running total; the larger total wins.
+        db.execute(text("""CREATE TABLE IF NOT EXISTS practice_days (
+            user_id TEXT NOT NULL, target TEXT NOT NULL, day TEXT NOT NULL,
+            seconds INTEGER NOT NULL, PRIMARY KEY (user_id, target, day))"""))
 
 
 def account_for_user(user_id):
@@ -96,12 +101,15 @@ def snapshot(account):
         results = db.execute(text("""SELECT result_json,finished_order FROM lesson_sessions
             WHERE user_id=:id AND result_json IS NOT NULL ORDER BY finished_order"""), {"id": account["user_id"]}).mappings().all()
         checkpoints = db.execute(text("SELECT * FROM learner_checkpoints WHERE user_id=:id"), {"id": account["user_id"]}).mappings().all()
+        practice = db.execute(text("""SELECT target,day,seconds FROM practice_days WHERE user_id=:id
+            ORDER BY day DESC LIMIT 120"""), {"id": account["user_id"]}).mappings().all()
     qa_subjects = os.getenv("CLERK_QA_SUBJECTS", "").split(",")
     return {"user": tracking.row_to_user(user), "generation": current["generation"],
             "profileVersion": current["profile_version"], "qaAccess": current["subject"] in qa_subjects,
             "results": [{**json.loads(item["result_json"]), "serverOrder": item["finished_order"]} for item in results],
             "checkpoints": [{"lessonId": row["lesson_id"], "revision": row["revision"],
-                             "run": json.loads(row["run_json"]) if row["run_json"] else None} for row in checkpoints]}
+                             "run": json.loads(row["run_json"]) if row["run_json"] else None} for row in checkpoints],
+            "practice": [dict(row) for row in practice]}
 
 
 def update_profile(account, payload, version, generation):
@@ -137,3 +145,16 @@ def save_checkpoint(account, lesson_id, run, revision, generation):
         db.execute(text("""UPDATE learner_checkpoints SET revision=revision+1,run_json=:run
             WHERE user_id=:id AND lesson_id=:lesson"""), {"id": account["user_id"], "lesson": lesson_id, "run": encoded})
         return {"lessonId": lesson_id, "revision": revision + 1, "run": run}
+
+
+def save_practice_day(account, target, day, seconds, generation):
+    """Keep the larger total, so retries and devices that report late never lower it."""
+    with tracking.engine.begin() as db:
+        lock_generation(db, account["user_id"], generation)
+        db.execute(text("""INSERT INTO practice_days (user_id,target,day,seconds) VALUES (:id,:target,:day,:seconds)
+            ON CONFLICT (user_id,target,day) DO UPDATE SET seconds = CASE
+              WHEN excluded.seconds > practice_days.seconds THEN excluded.seconds ELSE practice_days.seconds END"""),
+                   {"id": account["user_id"], "target": target, "day": day, "seconds": seconds})
+        stored = db.execute(text("SELECT seconds FROM practice_days WHERE user_id=:id AND target=:target AND day=:day"),
+                            {"id": account["user_id"], "target": target, "day": day}).scalar_one()
+    return {"target": target, "day": day, "seconds": stored}

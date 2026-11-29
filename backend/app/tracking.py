@@ -395,6 +395,7 @@ def delete_user_and_activity(user_id: str) -> bool:
         db.execute(text("UPDATE learner_accounts SET deleted=1,generation=:generation WHERE user_id=:id"),
                    {"generation": str(uuid.uuid4()), "id": user_id})
         db.execute(text("DELETE FROM learner_checkpoints WHERE user_id=:id"), {"id": user_id})
+        db.execute(text("DELETE FROM practice_days WHERE user_id=:id"), {"id": user_id})
         existing = db.execute(
             text("SELECT id FROM users WHERE id = :user_id"),
             {"user_id": user_id},
@@ -429,6 +430,7 @@ def reset_user_activity(user_id: str) -> bool:
         db.execute(text("UPDATE learner_accounts SET generation=:generation WHERE user_id=:id"),
                    {"generation": str(uuid.uuid4()), "id": user_id})
         db.execute(text("DELETE FROM learner_checkpoints WHERE user_id=:id"), {"id": user_id})
+        db.execute(text("DELETE FROM practice_days WHERE user_id=:id"), {"id": user_id})
         existing = db.execute(
             text("SELECT id FROM users WHERE id = :user_id"),
             {"user_id": user_id},
