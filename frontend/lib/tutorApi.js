@@ -1,6 +1,7 @@
 import { getApiBaseUrl } from './api';
 import { accountHeaders, captureAccountIdentity } from '../../mobile/src/accountSession';
 import { readTutorSpeech } from '../../mobile/src/tutorSpeechStream';
+import { tutorVoiceIntent } from '../../mobile/src/tutorPresentation';
 
 async function request(path, body, signal, read, service = 'tutor') {
   const check = captureAccountIdentity();
@@ -22,7 +23,7 @@ async function request(path, body, signal, read, service = 'tutor') {
   check();
   return result;
 }
-export const askTutor = (context, message, history, signal) => request('chat', { ...context, message, history }, signal, response => response.json());
+export const askTutor = (context, message, history, signal) => request('chat', { ...context, message, history, ...(tutorVoiceIntent() ? { voice: true } : {}) }, signal, response => response.json());
 export const transcribeTutor = async (context, audio, format, signal) => (await request('transcribe', { ...context, audio, format }, signal, response => response.json())).text;
 export const speakTutor = (context, text, signal, onAudio) => request('speech-stream', { ...context, text }, signal,
   (response, check) => readTutorSpeech(response, signal, check, onAudio));

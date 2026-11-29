@@ -3,6 +3,7 @@ import { API_BASE_URL, APP_API_KEY } from './config';
 import { accountHeaders, captureAccountIdentity } from './accountSession';
 import { readTutorSpeech } from './tutorSpeechStream';
 import type { TutorContext, TutorTransport } from './lessonTutor';
+import { tutorVoiceIntent } from './tutorPresentation';
 
 async function request<T>(path: string, body: object, signal: AbortSignal | undefined, read: (response: Response, check: () => void) => Promise<T>, service: 'tutor' | 'practice' = 'tutor') {
   const check = captureAccountIdentity();
@@ -24,7 +25,7 @@ async function request<T>(path: string, body: object, signal: AbortSignal | unde
   return result;
 }
 export const askTutor: TutorTransport = async (context, message, history, signal) =>
-  request('chat', { ...context, message, history }, signal, response => response.json());
+  request('chat', { ...context, message, history, ...(tutorVoiceIntent() ? { voice: true } : {}) }, signal, response => response.json());
 export async function transcribeTutor(context: TutorContext, audio: string, format: string, signal: AbortSignal): Promise<string> {
   return (await request('transcribe', { ...context, audio, format }, signal, response => response.json())).text;
 }

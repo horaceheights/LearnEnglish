@@ -103,7 +103,7 @@ class LessonTutorTests(unittest.TestCase):
                 body = dict(lesson_id=lesson.id, slide_id=card.slide_id, content_revision=lesson.content_revision)
                 context = tutor.resolve_context(tutor.CardContext(**body))
                 self.assertEqual('before_answer', context['mode'])
-                self.assertEqual(lesson.goal, context['goal'])
+                self.assertFalse(set(context) & {'goal', 'vocabulary', 'grammar', 'lesson', 'authored_teaching_note'})
                 if card.stage in ('Recognize', 'Listen'):
                     self.assertFalse(set(context) & {'prompt', 'visible_model', 'heard_model', 'answer_model',
                                                     'expected_words', 'submitted_words', 'authored_teaching_note'})
@@ -273,3 +273,157 @@ class LessonTutorTests(unittest.TestCase):
                     {'OPENROUTER_API_KEY': 'test', 'LESSON_TUTOR_ENABLED': 'false'}):
             with patch.dict('os.environ', env):
                 self.assertEqual(503, self.post(message='Ayuda').status_code)
+
+    def painting_card(self):
+        lesson = LESSONS['a1plus-unit-7-lesson-7-6']
+        card = next(c for c in lesson.cards if c.slide_id == 'R2')
+        return lesson, card, dict(lesson_id=lesson.id, slide_id=card.slide_id, content_revision=lesson.content_revision)
+
+    def test_context_is_the_slide_question_options_and_pick_only(self):
+        # User report 2026-11-29: "Does he like painting?" was explained as -ing, not does/doesn't.
+        lesson, card, body = self.painting_card()
+        before = tutor.resolve_context(tutor.CardContext(**body))
+        self.assertEqual('Does he like painting?', before['question'])
+        self.assertEqual(["No, he doesn't.", 'Yes, he does.'], before['options'])
+        self.assertEqual(['does', "doesn't", 'no', 'yes'], before['tested_words'])
+        self.assertIn('Answer the visible question', before['task'])
+        for hidden in ('submitted_words', 'expected_words', 'difference', 'answer_model', 'heard_model'):
+            self.assertNotIn(hidden, before)
+        wrong = tutor.resolve_context(tutor.CardContext(**body, selected_option_ids=["no-he-doesn't-r2"]))
+        self.assertEqual('after_error', wrong['mode'])
+        self.assertEqual(["No, he doesn't."], wrong['submitted_words'])
+        self.assertEqual(['Yes, he does.'], wrong['expected_words'])
+        self.assertEqual({'only_in_submitted': ['no', "doesn't"], 'only_in_expected': ['yes', 'does']}, wrong['difference'])
+        right = tutor.resolve_context(tutor.CardContext(**body, selected_option_ids=['yes-he-does-r2']))
+        self.assertEqual('after_correct', right['mode'])
+        self.assertNotIn('difference', right)
+        for context in (before, wrong, right):
+            self.assertFalse(set(context) & {'goal', 'vocabulary', 'grammar', 'lesson', 'prerequisite',
+                                             'authored_teaching_note'})
+            self.assertNotIn('Story beat', json.dumps(context))
+        sent = tutor.chat_body(tutor.ChatRequest(**body, message='¿Por qué?'), wrong)
+        self.assertEqual(0.1, sent['temperature'])
+        self.assertIn('tested_words', tutor.SYSTEM_PROMPT)
+        self.assertIn('no la terminación -ing', tutor.SYSTEM_PROMPT)
+
+    def test_tile_order_mistakes_name_each_wrong_slot(self):
+        lesson, _, _ = self.painting_card()
+        card = next(c for c in lesson.cards if c.stage == 'Use' and len(c.correct_option_ids or []) == 2)
+        body = dict(lesson_id=lesson.id, slide_id=card.slide_id, content_revision=lesson.content_revision)
+        swapped = list(reversed(card.correct_option_ids))
+        context = tutor.resolve_context(tutor.CardContext(**body, selected_option_ids=swapped))
+        self.assertTrue(context['difference']['order_only'])
+        self.assertEqual([1, 2], [slot['slot'] for slot in context['difference']['wrong_slots']])
+
+    def test_listen_target_and_scene_answers_stay_hidden_before_answer(self):
+        for lesson in LESSONS.values():
+            for card in lesson.cards:
+                body = dict(lesson_id=lesson.id, slide_id=card.slide_id, content_revision=lesson.content_revision)
+                context = tutor.resolve_context(tutor.CardContext(**body))
+                game = getattr(card, 'mission_game', None)
+                if card.stage == 'Listen' or game:
+                    self.assertNotIn('question', context, body)
+                    self.assertNotIn('question_meaning', context, body)
+                if game and game.kind != 'conversation-decision':
+                    self.assertNotIn('options', context, body)
+
+    def test_streamed_first_sentence_matches_the_finished_split(self):
+        text = 'La pregunta usa does. Por eso la respuesta corta repite does: Yes, he does. No, he does not.'
+        final = tutor.speech_segments(text)
+        self.assertEqual('La pregunta usa does.', final[0])
+        for end in range(1, len(text) + 1):
+            early = tutor.first_speech_segment(text[:end], complete=False)
+            self.assertIn(early, (None, final[0]))
+
+    def test_voice_reply_starts_speaking_before_the_app_asks_for_audio(self):
+        _, _, body = self.painting_card()
+        reply = 'La pregunta usa does. Por eso la respuesta corta repite does: Yes, he does.'
+        async def exercise():
+            started = []
+            async def write(_body, on_text):
+                for end in range(1, len(reply) + 1):
+                    on_text(reply[:end])
+                    await asyncio.sleep(0)  # A real stream yields between chunks.
+                    if end == len('La pregunta usa does. Por eso la resp'):
+                        self.assertEqual(['La pregunta usa does.'], started, 'First sentence starts mid-reply.')
+                return reply
+            async def generate(text, *_args, **_kwargs):
+                started.append(text)
+                return text.encode()
+            account = {'user_id': 'voice-test'}
+            with patch.object(tutor, 'provider_stream_text', side_effect=write), \
+                    patch.object(tutor, 'synthesize_speech', side_effect=generate), \
+                    patch.object(tutor, 'speech_configuration', return_value=('model', None)):
+                tutor.charge_tutor(account)  # The chat dependency's own charge.
+                result = await tutor.chat(tutor.ChatRequest(**body, message='Ayuda', voice=True), account)
+                self.assertEqual(reply, result['reply'])
+                response = await tutor.speech_stream(tutor.SpeechRequest(**body, text=reply), account)
+                events = [json.loads(chunk) async for chunk in response.body_iterator]
+                self.assertEqual([part.encode() for part in started],
+                                 [base64.b64decode(item['audio']) for item in events[:-1]])
+                self.assertEqual({'type': 'done'}, events[-1])
+                self.assertEqual(tutor.speech_segments(reply), started, 'No second synthesis when the audio was ready.')
+                self.assertEqual(3, len(tutor._hits['voice-test']), 'Same quota as chat plus two segments.')
+        asyncio.run(exercise())
+
+    def test_muted_chat_never_starts_speech(self):
+        with patch.object(tutor, 'provider_request', new_callable=AsyncMock,
+                          return_value={'choices': [{'message': {'content': 'Una pista corta. Mira la pregunta otra vez.'}}]}), \
+                patch.object(tutor, 'synthesize_speech', new_callable=AsyncMock) as generate:
+            self.assertEqual(200, self.post(message='Ayuda').status_code)
+            generate.assert_not_awaited()
+            self.assertEqual({}, tutor._prefetched)
+
+    def google_client(self, lines, status=200):
+        calls = []
+        class Stream:
+            async def __aenter__(self): return self
+            async def __aexit__(self, *exc): return False
+            status_code = status
+            async def aiter_lines(self):
+                for line in lines: yield line
+        class Client:
+            def __init__(self, *args, **kwargs): pass
+            async def __aenter__(self): return self
+            async def __aexit__(self, *exc): return False
+            def stream(self, method, url, **kwargs):
+                calls.append((method, url, kwargs)); return Stream()
+        return calls, Client
+
+    def test_gemini_voice_is_called_directly_on_google_with_the_same_voice(self):
+        pcm = bytes(4800)
+        chunk = {'candidates': [{'content': {'parts': [{'inlineData': {'data': base64.b64encode(pcm).decode()}}]}}]}
+        calls, client = self.google_client([': keepalive', 'data: ' + json.dumps(chunk), 'data: ' + json.dumps(chunk)])
+        with patch.dict('os.environ', {'GEMINI_API_KEY': 'google-test-key'}), \
+                patch.object(tutor.httpx, 'AsyncClient', client), \
+                patch.object(tutor, 'provider_request', new_callable=AsyncMock) as openrouter, \
+                patch.object(tutor, 'pcm_to_mp3', return_value=b'mp3') as encode:
+            self.assertEqual(b'mp3', asyncio.run(tutor.synthesize_speech('Hola.', 'google/gemini-3.8-flash-tts', 'ffmpeg')))
+            openrouter.assert_not_awaited()
+            self.assertEqual(pcm * 2, encode.call_args.args[0])
+        method, url, kwargs = calls[0]
+        self.assertTrue(url.endswith('/models/gemini-3.8-flash-tts:streamGenerateContent'))
+        self.assertNotIn('google-test-key', url + json.dumps(kwargs['params']), 'Key stays out of the URL.')
+        self.assertEqual('google-test-key', kwargs['headers']['x-goog-api-key'])
+        speech = kwargs['json']['generationConfig']['speechConfig']['voiceConfig']['prebuiltVoiceConfig']
+        self.assertEqual('Sulafat', speech['voiceName'])
+        prompt = kwargs['json']['contents'][0]['parts'][0]['text']
+        self.assertIn(tutor.TUTOR_SPEECH_INSTRUCTIONS, prompt)
+        self.assertTrue(prompt.endswith('### TRANSCRIPT\nHola.'))
+
+    def test_google_voice_errors_are_generic_and_never_fall_back(self):
+        for lines, status in (([], 500), (['data: {"error": "private"}'], 200), (['data: not json'], 200), ([], 200)):
+            calls, client = self.google_client(lines, status)
+            with patch.dict('os.environ', {'GEMINI_API_KEY': 'k'}), patch.object(tutor.httpx, 'AsyncClient', client), \
+                    patch.object(tutor, 'provider_request', new_callable=AsyncMock) as openrouter:
+                with self.assertRaises(HTTPException) as error:
+                    asyncio.run(tutor.synthesize_speech('Hola.', 'google/gemini-3.8-flash-tts', 'ffmpeg'))
+                self.assertEqual(503, error.exception.status_code)
+                self.assertNotIn('private', error.exception.detail)
+                openrouter.assert_not_awaited()
+                self.assertEqual(1, len(calls))
+        with patch.dict('os.environ', {'GEMINI_API_KEY': 'k', 'TUTOR_TTS_DIRECT_GOOGLE': 'false'}), \
+                patch.object(tutor, 'provider_request', new_callable=AsyncMock, return_value=bytes(4800)) as openrouter, \
+                patch.object(tutor, 'pcm_to_mp3', return_value=b'mp3'):
+            asyncio.run(tutor.synthesize_speech('Hola.', 'google/gemini-3.8-flash-tts', 'ffmpeg'))
+            openrouter.assert_awaited_once()
