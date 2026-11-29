@@ -89,35 +89,41 @@ def export_course(lesson_ids: list[str], destination: Path | None = None) -> Pat
     return destination
 
 
+def _image_name(url: object) -> str:
+    name = Path(str(url or "").split("?", 1)[0].split("#", 1)[0]).name
+    return name if name.endswith(".webp") else ""
+
+
+def lesson_images(lesson: object) -> tuple[set[str], set[str]]:
+    """Every still a lesson shows, and the subset used as answer options."""
+    names: set[str] = set()
+    option_names: set[str] = set()
+    mission = getattr(lesson, "mission", None)
+    kickoff_name = _image_name(getattr(mission, "kickoff_image_url", "") or "")
+    if kickoff_name:
+        names.add(kickoff_name)
+    for card in lesson.cards:
+        completion_scene = getattr(getattr(card, "mission_game", None), "completion_scene", None)
+        paths = [
+            card.prompt_image_url,
+            completion_scene.image_url if completion_scene else "",
+            *(option.image_url for option in card.options),
+            *(turn.image_url for turn in card.audio_turns),
+            *(turn.image_url for turn in card.answer_audio_turns),
+            *(turn.image_url for turn in card.success_audio_turns),
+        ]
+        names.update(name for name in map(_image_name, paths) if name)
+        option_names.update(name for name in (_image_name(option.image_url) for option in card.options) if name)
+    return names, option_names
+
+
 def lesson_image_names() -> list[str]:
     names: set[str] = set(COURSE_MENU_IMAGE_NAMES)
     option_names: set[str] = set()
     for lesson in LESSONS.values():
-        mission = getattr(lesson, "mission", None)
-        kickoff_image_url = str(getattr(mission, "kickoff_image_url", "") or "")
-        kickoff_name = Path(kickoff_image_url.split("?", 1)[0].split("#", 1)[0]).name
-        if kickoff_name.endswith(".webp"):
-            names.add(kickoff_name)
-        for card in lesson.cards:
-            completion_scene = getattr(getattr(card, "mission_game", None), "completion_scene", None)
-            paths = [
-                card.prompt_image_url,
-                completion_scene.image_url if completion_scene else "",
-                *(option.image_url for option in card.options),
-                *(turn.image_url for turn in card.audio_turns),
-                *(turn.image_url for turn in card.answer_audio_turns),
-                *(turn.image_url for turn in card.success_audio_turns),
-            ]
-            for image_url in paths:
-                clean_path = str(image_url or "").split("?", 1)[0].split("#", 1)[0]
-                name = Path(clean_path).name
-                if name.endswith(".webp"):
-                    names.add(name)
-            for option in card.options:
-                clean_path = str(option.image_url or "").split("?", 1)[0].split("#", 1)[0]
-                name = Path(clean_path).name
-                if name.endswith(".webp"):
-                    option_names.add(name)
+        lesson_names, lesson_options = lesson_images(lesson)
+        names.update(lesson_names)
+        option_names.update(lesson_options)
     names.update(
         variant for source, variant in OPTION_MEDIA_VARIANTS.items() if source in option_names
     )
@@ -130,6 +136,31 @@ def lesson_image_names() -> list[str]:
         for usage in course_browser_media_usages(browser_lessons)
     )
     return sorted(names)
+
+
+def lesson_image_memberships(names: list[str]) -> dict[str, list[str] | None]:
+    """Which courses use each still (multilingual phase 4, user decision 2026-11-29).
+    Stills in any course's first unit, and art no lesson owns (menu, thumbnails,
+    video posters), map to ``None``: the core that always ships inside the app.
+    Everything else is downloaded per course over Wi-Fi."""
+    usage: dict[str, set[str]] = {}
+    core: set[str] = set()
+    for course_id, lesson_ids in COURSE_LESSONS.items():
+        lesson_ids = list(lesson_ids)
+        first_unit = getattr(LESSONS[lesson_ids[0]], "unit_id", None) if lesson_ids else None
+        for lesson_id in lesson_ids:
+            lesson = LESSONS[lesson_id]
+            lesson_names, _ = lesson_images(lesson)
+            for name in lesson_names:
+                usage.setdefault(name, set()).add(course_id)
+            if getattr(lesson, "unit_id", None) == first_unit:
+                core.update(lesson_names)
+    for source, variant in OPTION_MEDIA_VARIANTS.items():
+        if source in core:
+            core.add(variant)
+        elif source in usage:
+            usage.setdefault(variant, set()).update(usage[source])
+    return {name: None if name in core or name not in usage else sorted(usage[name]) for name in names}
 
 
 def export_lesson_images() -> int:
@@ -145,7 +176,7 @@ def export_lesson_images() -> int:
         copy_lesson_image_if_changed(source, MOBILE_IMAGE_ROOT / name)
         copy_lesson_image_if_changed(source, FRONTEND_IMAGE_ROOT / name)
 
-    write_index(ROOT / "mobile", names)
+    write_index(ROOT / "mobile", names, lesson_image_memberships(names))
     option_variants = "\n".join(
         f"  '{source}': '{variant}'," for source, variant in OPTION_MEDIA_VARIANTS.items()
     )
