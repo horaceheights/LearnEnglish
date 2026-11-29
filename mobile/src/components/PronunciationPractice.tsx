@@ -128,8 +128,8 @@ const SUCCESS_CHIME_VOLUME = 0.4;
 
 function showMicrophonePermissionAlert(canAskAgain: boolean, lang: UiLanguage) {
   const message = canAskAgain
-    ? ui(lang, 'Permite que SpanGlish use el micrófono para continuar automáticamente.')
-    : ui(lang, 'El permiso está desactivado. Abre Ajustes y activa el micrófono para SpanGlish.');
+    ? ui(lang, 'Permite que Neoglot use el micrófono para continuar automáticamente.')
+    : ui(lang, 'El permiso está desactivado. Abre Ajustes y activa el micrófono para Neoglot.');
   Alert.alert(
     ui(lang, 'Micrófono necesario'),
     message,

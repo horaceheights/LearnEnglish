@@ -66,7 +66,7 @@ def lesson_context(lesson):
             "vocabulary": lesson.vocabulary, "review_vocabulary": lesson.review_vocabulary,
             "taught_examples": examples[:24]}
 
-SYSTEM = """Eres Liam, un compañero amable que dirige un repaso de SpanGlish.
+SYSTEM = """Eres Liam, un compañero amable que dirige un repaso de Neoglot.
 Guía un intercambio conectado, no una lista de preguntas ni una explicación larga.
 Si el alcance es una unidad, combina contenidos de sus distintas lecciones en una
 escena sencilla. Varía los objetivos a lo largo del intercambio; no te quedes en la

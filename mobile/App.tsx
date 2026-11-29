@@ -82,7 +82,7 @@ class AppErrorBoundary extends Component<
     return (
       <SafeAreaView style={styles.crashPage}>
         <View style={styles.crashPanel}>
-          <Text style={styles.crashTitle}>SpanGlish encontró un error</Text>
+          <Text style={styles.crashTitle}>Neoglot encontró un error</Text>
           <Text style={styles.crashText}>{this.state.error.message}</Text>
           {this.state.diagnostic.lessonId ? (
             <View style={styles.diagnosticPanel}>
@@ -172,7 +172,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   if (isRestoring) {
     return (
       <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando SpanGlish…" />
+        <PlayfulLoading label="Preparando Neoglot…" />
       </SafeAreaView>
     );
   }
@@ -341,7 +341,7 @@ function StartupUpdateGate({ children }: { children: ReactNode }) {
   if (isCheckingForUpdate) {
     return (
       <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando SpanGlish…" />
+        <PlayfulLoading label="Preparando Neoglot…" />
       </SafeAreaView>
     );
   }

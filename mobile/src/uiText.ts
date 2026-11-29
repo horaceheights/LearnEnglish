@@ -83,8 +83,8 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   'No, elegir una sección': 'No, choose a section',
 
   // Pronunciation
-  'Permite que SpanGlish use el micrófono para continuar automáticamente.': 'Allow SpanGlish to use the microphone to continue automatically.',
-  'El permiso está desactivado. Abre Ajustes y activa el micrófono para SpanGlish.': 'Permission is off. Open Settings and turn on the microphone for SpanGlish.',
+  'Permite que Neoglot use el micrófono para continuar automáticamente.': 'Allow Neoglot to use the microphone to continue automatically.',
+  'El permiso está desactivado. Abre Ajustes y activa el micrófono para Neoglot.': 'Permission is off. Open Settings and turn on the microphone for Neoglot.',
   'Micrófono necesario': 'Microphone needed',
   'Abrir Ajustes': 'Open Settings',
   'Ahora no': 'Not now',
@@ -127,7 +127,7 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
 
   // Result screen
   'Te espero pronto para seguir practicando.': 'See you soon for more practice.',
-  'SpanGlish. Volver a las lecciones': 'SpanGlish. Back to the lessons',
+  'Neoglot. Volver a las lecciones': 'Neoglot. Back to the lessons',
   'LECCIÓN APROBADA': 'LESSON PASSED',
   '¡Lo lograste!': 'You did it!',
   '¡Curso completado!': 'Course complete!',
@@ -306,11 +306,11 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   '¿Cerrar sesión?': 'Sign out?',
   'Volverás a la pantalla de acceso. Tu progreso permanecerá guardado.': 'You’ll go back to the sign-in screen. Your progress stays saved.',
   'Cerrar sesión': 'Sign out',
-  '¿Salir de SpanGlish?': 'Leave SpanGlish?',
+  '¿Salir de Neoglot?': 'Leave Neoglot?',
   'Tu usuario quedará guardado para la próxima vez.': 'Your user stays saved for next time.',
   'Actualizaciones en desarrollo': 'Updates in development',
   'Esta compilación recibe los cambios directamente desde Metro. Las actualizaciones instalables se comprueban en las compilaciones preview y production.': 'This build gets changes straight from Metro. Installable updates are checked in preview and production builds.',
-  'SpanGlish está actualizado': 'SpanGlish is up to date',
+  'Neoglot está actualizado': 'Neoglot is up to date',
   'No pudimos actualizar': 'We couldn’t update',
   'Revisa tu conexión a internet e inténtalo otra vez.': 'Check your internet connection and try again.',
   'Bloqueada': 'Locked',
