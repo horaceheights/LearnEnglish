@@ -251,8 +251,9 @@ class LessonCard(HelpTextModel):
             raise ValueError("Sentence construction needs exactly its ordered word tiles in Use.")
         # Time abbreviations are one movable token; internal dots are not slots.
         # [^\W\d_] is any Unicode letter, so German tiles such as Mädchen pass;
-        # English tiles are ASCII letters and behave exactly as before.
-        if any(option.image_url or not re.fullmatch(r"(?:[^\W\d_]+(?:'[^\W\d_]+)?|[aApP]\.m\.)", option.label or "") for option in self.options):
+        # English tiles are ASCII letters and behave exactly as before. A
+        # Portuguese hyphenated word (quinta-feira, guarda-chuva) is one tile.
+        if any(option.image_url or not re.fullmatch(r"(?:[^\W\d_]+(?:'[^\W\d_]+)?(?:-[^\W\d_]+)*|[aApP]\.m\.)", option.label or "") for option in self.options):
             raise ValueError("Sentence construction tiles must contain one word each.")
         if re.sub(r"___|[\s.!?,¿¡]", "", self.prompt) or self.prompt.count("___") != len(ids):
             raise ValueError("Sentence construction must hide every word behind its own blank.")
