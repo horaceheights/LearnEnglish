@@ -44,7 +44,8 @@ function prepareLessonImagePacks(mobileRoot = path.resolve(__dirname, '..')) {
       return bytes;
     });
     const bytes = Buffer.concat(chunks);
-    if (bytes.length !== pack.size || sha256(bytes) !== pack.sha256) {
+    if (bytes.length !== pack.size || sha256(bytes) !== pack.sha256 ||
+        crypto.createHash('md5').update(bytes).digest('hex') !== pack.md5) {
       throw new Error(`Invalid lesson image pack checksum: ${key}`);
     }
     const destination = path.join(output, pack.file);
