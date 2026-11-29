@@ -8,6 +8,7 @@ import LiamAvatar from './LiamAvatar';
 import { getTutorAudio } from '../lib/tutorAudio';
 import { useTutorVoicePreference } from '../../mobile/src/hooks/useTutorVoicePreference';
 import { useTutorReplyReveal } from '../../mobile/src/hooks/useTutorReplyReveal';
+import { setTutorVoiceIntent } from '../../mobile/src/tutorPresentation';
 import { tutorSpeechQueue } from '../../mobile/src/tutorSpeechStream';
 import { playWebTutorSegment } from '../../mobile/src/tutorSpeechPlayback';
 
@@ -24,6 +25,11 @@ export default function LessonTutor({ tutor, context, title, answer, practice })
   const [draft, setDraft] = useState('');
   const { enabled: voiceReplies, ready: voicePreferenceReady, setEnabled: setVoiceReplies } = useTutorVoicePreference(voiceStorage);
   const [phase, setPhase] = useState('idle');
+  useEffect(() => {
+    if (practice) return undefined;
+    setTutorVoiceIntent(voiceReplies && voicePreferenceReady);
+    return () => setTutorVoiceIntent(false);
+  }, [practice, voiceReplies, voicePreferenceReady]);
   const [voiceError, setVoiceError] = useState('');
   const [seconds, setSeconds] = useState(0);
   const recording = useRef(null);
@@ -164,7 +170,7 @@ export default function LessonTutor({ tutor, context, title, answer, practice })
       </div>)}
       {tutor.busy || waiting || ['loading', 'speaking'].includes(phase) ? <div className={`${styles.aiStatus} ${tutor.busy || waiting ? styles.pending : ''}`} role="status">
         {!practice ? <TutorActivity state={phase === 'speaking' ? 'speaking' : 'thinking'} active={tutor.visible} /> : null}
-        <span>{tutor.busy ? 'Pensando…' : waiting || phase === 'loading' ? 'Preparando voz…' : 'Hablando…'}</span></div> : null}
+        <span>{tutor.busy || waiting || phase === 'loading' ? 'Pensando…' : 'Hablando…'}</span></div> : null}
       {tutor.error ? <div role="status" className={styles.error}>{tutor.error}<button type="button" onClick={tutor.retry}>Reintentar</button></div> : null}
       {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length ? <div className={styles.suggestions}>{(practice ? ['Dame una pista.', 'Más fácil, por favor.'] : TUTOR_SUGGESTIONS).map(text => <button type="button" key={text} disabled={voiceBusy} onClick={() => void send(text)}>{text}</button>)}</div> : null}
     </div>

@@ -130,7 +130,7 @@ for(const platform of ['native','web']) {
   test(`${platform}: hide text until playback, preserve ordered segments and reveal on failure or mute`,async()=>{
     const h=harness(platform);await h.flush();
     const answer={role:'assistant',content:'Respuesta que debe esperar a la voz.'};
-    await h.set({visible:true,messages:[answer]});assert.ok(!h.text().includes(answer.content));assert.match(h.text(),/Preparando voz/);
+    await h.set({visible:true,messages:[answer]});assert.ok(!h.text().includes(answer.content));assert.match(h.text(),/Pensando/);assert.ok(!h.text().includes('Preparando voz'));
     h.requests[0].chunk('AQ==');await h.flush();assert.equal(h.player.plays,1);assert.ok(!h.text().includes(answer.content),'Ready bytes do not prove playback.');
     h.requests[0].chunk('Ag==');h.requests[0].resolve();await h.flush();assert.equal(h.player.plays,1,'Second segment waits for first.');
     await h.started();assert.ok(h.text().includes(answer.content));await h.finish();assert.equal(h.player.plays,2);await h.started();await h.finish();
@@ -150,7 +150,7 @@ for(const platform of ['native','web']) {
     const h=harness(platform);await h.flush();const answer={role:'assistant',content:'La explicación sigue disponible.'};
     await h.set({visible:true,messages:[answer]});h.requests[0].resolve('AQ==');await h.flush();
     await h.timeout();assert.ok(h.text().includes(answer.content));assert.match(h.text(),/Reintentar voz/);
-    assert.ok(!h.text().includes('Preparando voz'));assert.equal(h.requests.length,1,'Timeout does not trigger a paid retry.');h.unmount();
+    assert.ok(!h.text().includes('Pensando'));assert.equal(h.requests.length,1,'Timeout does not trigger a paid retry.');h.unmount();
   });
 }
 test('native: a delayed preference read cannot briefly play speech or override a newer mute tap',async()=>{

@@ -13,17 +13,26 @@ function load(file, mocks = {}, fetchMock) {
   return api;
 }
 const speech = load('mobile/src/tutorSpeechStream.ts');
+const presentation = load('mobile/src/tutorPresentation.ts');
 const initial = { userId: 'learner-a', generation: 'g1', profileVersion: 1 };
 function harness(platform, duringFetch) {
   const account = load('mobile/src/accountSession.ts');
   account.setAccountSession({ ...initial }); account.setAccessTokenProvider(async () => 'test-token');
-  const fetchMock = async () => duringFetch(account);
+  const fetchMock = async (...args) => duringFetch(account, ...args);
   const api = platform === 'native'
-    ? load('mobile/src/tutorApi.ts', { 'expo/fetch': { fetch: fetchMock }, './config': { API_BASE_URL: 'https://fixture.invalid', APP_API_KEY: 'fixture' }, './accountSession': account, './tutorSpeechStream': speech })
-    : load('frontend/lib/tutorApi.js', { './api': { getApiBaseUrl: () => 'https://fixture.invalid' }, '../../mobile/src/accountSession': account, '../../mobile/src/tutorSpeechStream': speech }, fetchMock);
+    ? load('mobile/src/tutorApi.ts', { 'expo/fetch': { fetch: fetchMock }, './config': { API_BASE_URL: 'https://fixture.invalid', APP_API_KEY: 'fixture' }, './accountSession': account, './tutorSpeechStream': speech, './tutorPresentation': presentation })
+    : load('frontend/lib/tutorApi.js', { './api': { getApiBaseUrl: () => 'https://fixture.invalid' }, '../../mobile/src/accountSession': account, '../../mobile/src/tutorSpeechStream': speech, '../../mobile/src/tutorPresentation': presentation }, fetchMock);
   return { account, api };
 }
 for (const platform of ['native', 'web']) {
+  test(`${platform}: chat asks the server to start speaking only while voice replies are on`, async () => {
+    const bodies = [];
+    const h = harness(platform, async (_account, _url, init) => { bodies.push(JSON.parse(init.body)); return { ok: true, json: async () => ({ reply: 'Pista' }) }; });
+    for (const on of [false, true, false]) { presentation.setTutorVoiceIntent(on); await h.api.askTutor({ slide_id: 'R2' }, 'Ayuda', []); }
+    presentation.setTutorVoiceIntent(false);
+    assert.deepEqual(bodies.map(body => body.voice), [undefined, true, undefined], 'Muted chats never start paid speech.');
+    assert.equal(bodies[1].slide_id, 'R2');
+  });
   test(`${platform}: account refresh and profile updates survive token acquisition and response decoding`, async () => {
     const h = harness(platform, async account => {
       account.setAccountSession({ ...initial, profileVersion: 3 });
