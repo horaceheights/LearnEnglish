@@ -32,7 +32,7 @@ import { setDiagnosticContext } from '../diagnostics';
 import { lessonImageSource } from '../lessonImageSources';
 import { ui } from '../uiText';
 import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type UiLanguage } from '../uiLanguage';
-import { LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
+import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
 import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCourseCatalogs } from '../previewLessons';
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
 import type { PracticeWeek } from '../practiceTime';
@@ -601,10 +601,8 @@ type Props = {
   activeTarget?: UiLanguage | null;
   /** The learner's help language for the active target. */
   helpLanguage?: UiLanguage;
-  /** Every target language the learner studies, for the language switcher. */
-  studiedLanguages?: UiLanguage[];
-  onSwitchLanguage?: (target: UiLanguage) => void;
-  onAddLanguage?: () => void;
+  /** Leaves this language's session for the language menu (2026-11-29). */
+  onOpenLanguageMenu?: () => void;
   /** This week's daily goal for the active language (2026-11-28). */
   practiceWeek?: PracticeWeek | null;
 };
@@ -643,7 +641,7 @@ function unitNumber(lesson?: LessonSummary): number {
 
 export function CourseScreen({
   profile, onHome, onOpenLesson, onViewProfile, onSignOut, onOpenQA,
-  activeTarget, helpLanguage, studiedLanguages = [], onSwitchLanguage, onAddLanguage, practiceWeek,
+  activeTarget, helpLanguage, onOpenLanguageMenu, practiceWeek,
 }: Props) {
   const { isUpdatePending } = Updates.useUpdates();
   const currentVersion = Constants.nativeAppVersion || Updates.runtimeVersion || '1.6.0';
@@ -939,6 +937,17 @@ export function CourseScreen({
             </View>
           </View>
           <View style={styles.headerActions}>
+            {onOpenLanguageMenu && activeTarget ? (
+              <Pressable
+                accessibilityHint={ui(lang, 'Sale de este idioma y abre el menú de idiomas')}
+                accessibilityLabel={ui(lang, 'Idioma: {language}', { language: LANGUAGE_NATIVE_NAMES[activeTarget] })}
+                accessibilityRole="button"
+                onPress={onOpenLanguageMenu}
+                style={({ pressed }) => [styles.flagButton, pressed ? styles.pressed : null]}
+              >
+                <Text style={styles.flagText}>{LANGUAGE_FLAGS[activeTarget]}</Text>
+              </Pressable>
+            ) : null}
             {onOpenQA ? (
               <Pressable
                 accessibilityHint={ui(lang, 'Abre las herramientas internas de prueba')}
@@ -1123,20 +1132,7 @@ export function CourseScreen({
             <Text style={styles.goalWeek}>{ui(lang, 'Esta semana: {met} de {planned} días', { met: practiceWeek.daysMet, planned: practiceWeek.daysPlanned })}</Text>
           </View>
         ) : null}
-                {onSwitchLanguage && (studiedLanguages.length > 1 || onAddLanguage) ? (
-          <View accessibilityLabel={ui(lang, 'Tus idiomas')} style={styles.courseChoices}>
-            {studiedLanguages.map(language => <Pressable key={language} accessibilityRole="button"
-              accessibilityState={{ selected: language === activeTarget }}
-              onPress={() => { setSelectedCourseId(null); setSelectedUnitId(null); onSwitchLanguage(language); }}
-              style={[styles.courseChoice, language === activeTarget && styles.courseChoiceSelected]}>
-              <Text style={styles.allUnitsButtonText}>{LANGUAGE_NATIVE_NAMES[language]}</Text>
-            </Pressable>)}
-            {onAddLanguage ? <Pressable accessibilityRole="button" onPress={onAddLanguage} style={styles.courseChoice}>
-              <Text style={styles.allUnitsButtonText}>{ui(lang, '+ Añadir idioma')}</Text>
-            </Pressable> : null}
-          </View>
-        ) : null}
-        {courses.length > 1 ? <View accessibilityRole="tablist" style={styles.courseChoices}>
+                {courses.length > 1 ? <View accessibilityRole="tablist" style={styles.courseChoices}>
           {courses.map(course => <Pressable key={course.id} accessibilityRole="tab"
             accessibilityState={{ selected: course.id === activeCourseId }}
             onPress={() => { setSelectedCourseId(course.id); setSelectedUnitId(null); }}
@@ -1411,4 +1407,9 @@ const styles = StyleSheet.create({
   goalTrack: { backgroundColor: '#efe8dc', borderRadius: 6, height: 8, marginTop: 9, overflow: 'hidden' },
   goalFill: { backgroundColor: '#2f8f7a', borderRadius: 6, height: 8 },
   goalWeek: { color: '#5d6b6f', fontSize: 12, fontWeight: '700', marginTop: 8 },
+  flagButton: {
+    alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 16, borderWidth: 1,
+    justifyContent: 'center', marginRight: 8, minHeight: 48, minWidth: 48,
+  },
+  flagText: { fontSize: 26 },
 });
