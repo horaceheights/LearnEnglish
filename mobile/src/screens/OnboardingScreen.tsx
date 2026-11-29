@@ -8,6 +8,7 @@ import {
   DAILY_MINUTE_CHOICES,
   DEFAULT_DAILY_MINUTES,
   DEFAULT_DAYS_PER_WEEK,
+  LANGUAGE_FLAGS,
   LANGUAGE_NATIVE_NAMES,
   languageOffers,
   learnerLanguages,
@@ -107,7 +108,7 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
               {OFFERS.map(item => {
                 const unavailable = !item.help.length;
                 const already = studied.has(item.target);
-                return choice(item.target, LANGUAGE_NATIVE_NAMES[item.target], item.target === target,
+                return choice(item.target, `${LANGUAGE_FLAGS[item.target]}  ${LANGUAGE_NATIVE_NAMES[item.target]}`, item.target === target,
                   () => chooseTarget(item.target), {
                     disabled: unavailable || already,
                     note: unavailable ? ui(lang, 'Próximamente') : already ? ui(lang, 'Ya lo estás aprendiendo') : undefined,
