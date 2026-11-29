@@ -432,7 +432,7 @@ export function LessonScreen({
   const [promptAutoplayFinished, setPromptAutoplayFinished] = useState(false);
   const [activeAudioSequence, setActiveAudioSequence] = useState<CourseAudioTurnPlayback[] | null>(null);
   const [activeTurnImageUrl, setActiveTurnImageUrl] = useState<string | null>(null);
-  // Whose voice the single-clip player is playing, so only that person's bubble pulses.
+  // Whose voice the single-clip player is playing, so only that person's bubble plays its sound waves.
   const [activeClipSpeaker, setActiveClipSpeaker] = useState<string | null>(null);
   const [replyImageAttempt, setReplyImageAttempt] = useState(0);
   const [loadedPromptImageKey, setLoadedPromptImageKey] = useState<string | null>(null);
