@@ -1,9 +1,52 @@
 from typing import Any, Literal
 import re
 
-from pydantic import BaseModel, Field, field_validator, model_validator, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer
 
 from .course_audio_profile import narrator_for_speaker
+
+
+HELP_TEXT_I18N_SUFFIX = "_i18n"
+HELP_LANGUAGES = frozenset({"en", "es", "de", "fr"})
+
+
+class HelpTextModel(BaseModel):
+    """A lesson part whose help text may carry further help languages.
+
+    The reviewed legacy field (``spanish_translation``, ``instruction_es``, a
+    briefing) keeps the course's default help language. Each further help
+    language sits beside it as ``<field>_i18n: {"de": ...}`` (user decision
+    2026-11-28, docs/product/multilingual-architecture.md); the app picks the
+    learner's language with ``localizeLesson``. Other unknown keys are still
+    ignored, exactly as before.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    @model_validator(mode="before")
+    @classmethod
+    def keep_only_help_translations(cls, data):
+        if not isinstance(data, dict):
+            return data
+        known = set(cls.model_fields)
+        return {
+            key: value for key, value in data.items()
+            if key in known or (key.endswith(HELP_TEXT_I18N_SUFFIX) and key[: -len(HELP_TEXT_I18N_SUFFIX)] in known)
+        }
+
+    @model_validator(mode="after")
+    def require_valid_help_translations(self):
+        for key, translations in (self.model_extra or {}).items():
+            base = getattr(self, key[: -len(HELP_TEXT_I18N_SUFFIX)])
+            if not isinstance(translations, dict) or not translations or set(translations) - HELP_LANGUAGES:
+                raise ValueError(f"{key} must map help languages ({', '.join(sorted(HELP_LANGUAGES))}) to text.")
+            for language, text in translations.items():
+                if isinstance(base, list):
+                    if not isinstance(text, list) or len(text) != len(base) or not all(isinstance(t, str) and t.strip() for t in text):
+                        raise ValueError(f"{key}.{language} must translate every item of the list.")
+                elif not isinstance(text, str) or not text.strip() or text != text.strip():
+                    raise ValueError(f"{key}.{language} must be trimmed, non-empty text.")
+        return self
 
 
 class TeachingClock(BaseModel):
@@ -21,7 +64,7 @@ class TeachingClock(BaseModel):
         return payload
 
 
-class ChoiceOption(BaseModel):
+class ChoiceOption(HelpTextModel):
     id: str
     image_url: str = ""
     label: str | None = None
@@ -64,7 +107,7 @@ class CourseAudioAsset(BaseModel):
         return payload
 
 
-class CourseAudioTurn(BaseModel):
+class CourseAudioTurn(HelpTextModel):
     text: str = Field(min_length=1)
     speaker_role: str = Field(min_length=1)
     image_url: str = Field(min_length=1)
@@ -101,7 +144,7 @@ class CourseAudioTurn(BaseModel):
         return value
 
 
-class LessonCard(BaseModel):
+class LessonCard(HelpTextModel):
     slide_id: str | None = None
     interaction_type: str | None = None
     prompt: str
@@ -109,7 +152,7 @@ class LessonCard(BaseModel):
     context_es: str | None = Field(default=None, min_length=1, max_length=240)
     # Set only on German course cards (German grammar feedback in English);
     # omitted otherwise so English exports stay byte-identical.
-    target_language: Literal["de", "es"] | None = None
+    target_language: Literal["de", "es", "it", "pt"] | None = None
     stage: str
     correct_option_id: str
     correct_option_ids: list[str] = Field(default_factory=list)
@@ -245,7 +288,7 @@ class MissionHeadAnchor(BaseModel):
     y: float = Field(ge=0, le=1)
 
 
-class MissionGameTarget(BaseModel):
+class MissionGameTarget(HelpTextModel):
     id: str = Field(min_length=1)
     label_es: str = Field(min_length=1)
     rect: MissionNormalizedRect
@@ -307,7 +350,7 @@ class MissionGameCue(BaseModel):
         return value
 
 
-class MissionCompletionScene(BaseModel):
+class MissionCompletionScene(HelpTextModel):
     """A non-assessed story outcome shown after the last scene cue."""
 
     image_url: str = Field(min_length=1)
@@ -321,7 +364,7 @@ class MissionCompletionScene(BaseModel):
         return value
 
 
-class MissionGame(BaseModel):
+class MissionGame(HelpTextModel):
     kind: Literal[
         "guided-search",
         "crowd-search",
@@ -515,7 +558,7 @@ class MissionLessonCard(LessonCard):
         return self
 
 
-class MissionChapter(BaseModel):
+class MissionChapter(HelpTextModel):
     id: str = Field(min_length=1)
     title: str = Field(min_length=1)
     objective: str = Field(min_length=1)
@@ -532,7 +575,7 @@ class MissionChapter(BaseModel):
         return value
 
 
-class MissionPresentation(BaseModel):
+class MissionPresentation(HelpTextModel):
     label: str = Field(min_length=1)
     title: str = Field(min_length=1)
     briefing: str = Field(min_length=1)
@@ -583,7 +626,7 @@ class MissionPresentation(BaseModel):
         return self
 
 
-class Lesson(BaseModel):
+class Lesson(HelpTextModel):
     id: str
     title: str
     level: str

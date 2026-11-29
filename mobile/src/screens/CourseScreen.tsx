@@ -30,7 +30,7 @@ import { practiceAvailable } from '../lessonPractice';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { setDiagnosticContext } from '../diagnostics';
 import { lessonImageSource } from '../lessonImageSources';
-import { ui } from '../uiText';
+import { ui, type TargetLanguage } from '../uiText';
 import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type UiLanguage } from '../uiLanguage';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
 import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCourseCatalogs } from '../previewLessons';
@@ -598,7 +598,7 @@ type Props = {
   onSignOut: () => void;
   onOpenQA?: () => void;
   /** The learner's active target language: the home shows only its courses (2026-11-28). */
-  activeTarget?: UiLanguage | null;
+  activeTarget?: TargetLanguage | null;
   /** The learner's help language for the active target. */
   helpLanguage?: UiLanguage;
   /** Leaves this language's session for the language menu (2026-11-29). */

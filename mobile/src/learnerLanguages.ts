@@ -3,10 +3,10 @@
 // its own help language and practice goal; goal, progress and price are per language.
 // This module has only type imports so the vm-based tests can use it; callers pass
 // the course index (`generated/course-catalogs.json`).
-import type { UiLanguage } from './uiText';
+import { isUiLanguage, type TargetLanguage, type UiLanguage } from './uiText';
 
 export type LearnerLanguage = {
-  target: UiLanguage;
+  target: TargetLanguage;
   help: UiLanguage;
   dailyMinutes: number;
   daysPerWeek: number;
@@ -24,39 +24,46 @@ export type CourseIndexEntry = {
 };
 
 export type LanguageOffer = {
-  target: UiLanguage;
+  target: TargetLanguage;
   /** Help languages offered by every course of this target; empty means "coming soon". */
   help: UiLanguage[];
   courseIds: string[];
 };
 
-/** Onboarding order: the four taught languages. */
-export const TARGET_ORDER: readonly UiLanguage[] = ['en', 'es', 'de', 'fr'];
+/** Onboarding order: the taught languages. Portuguese (2026-11-29) is taught, never a help language. */
+export const TARGET_ORDER: readonly TargetLanguage[] = ['en', 'es', 'de', 'fr', 'pt'];
+
+/** The languages that can be help languages. */
+const HELP_ORDER: readonly UiLanguage[] = ['en', 'es', 'de', 'fr'];
 
 /** Each language named in itself, so a learner recognizes their own. */
 /** Flag shown for the language being studied (2026-11-29). English uses the US flag
  * and Spanish the Mexican one, matching the course voices (en-US, es-MX). */
-export const LANGUAGE_FLAGS: Readonly<Record<UiLanguage, string>> = {
+export const LANGUAGE_FLAGS: Readonly<Record<TargetLanguage, string>> = {
   en: '🇺🇸',
   es: '🇲🇽',
   de: '🇩🇪',
   fr: '🇫🇷',
+  it: '🇮🇹',
+  pt: '🇧🇷',
 };
 
-export const LANGUAGE_NATIVE_NAMES: Readonly<Record<UiLanguage, string>> = {
+export const LANGUAGE_NATIVE_NAMES: Readonly<Record<TargetLanguage, string>> = {
   en: 'English',
   es: 'Español',
   de: 'Deutsch',
   fr: 'Français',
+  it: 'Italiano',
+  pt: 'Português',
 };
 
-const LANGUAGE_NAMES: Readonly<Partial<Record<UiLanguage, Readonly<Record<UiLanguage, string>>>>> = {
-  es: { en: 'inglés', es: 'español', de: 'alemán', fr: 'francés' },
-  en: { en: 'English', es: 'Spanish', de: 'German', fr: 'French' },
+const LANGUAGE_NAMES: Readonly<Partial<Record<UiLanguage, Readonly<Record<TargetLanguage, string>>>>> = {
+  es: { en: 'inglés', es: 'español', de: 'alemán', fr: 'francés', it: 'italiano', pt: 'portugués' },
+  en: { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese' },
 };
 
 /** A language's name in the help language (English until German and French copy exists). */
-export function languageName(language: UiLanguage, helpLanguage: UiLanguage): string {
+export function languageName(language: TargetLanguage, helpLanguage: UiLanguage): string {
   return (LANGUAGE_NAMES[helpLanguage] || LANGUAGE_NAMES.en!)[language];
 }
 
@@ -64,7 +71,7 @@ export const DAILY_MINUTE_CHOICES: readonly number[] = [5, 10, 15, 20, 30];
 export const DEFAULT_DAILY_MINUTES = 10;
 export const DEFAULT_DAYS_PER_WEEK = 5;
 
-const isLanguage = (value: unknown): value is UiLanguage => (TARGET_ORDER as readonly unknown[]).includes(value);
+const isLanguage = (value: unknown): value is TargetLanguage => (TARGET_ORDER as readonly unknown[]).includes(value);
 
 /**
  * What onboarding can offer. A help language appears only when every course of
@@ -74,7 +81,7 @@ export function languageOffers(catalogs: readonly CourseIndexEntry[]): LanguageO
   return TARGET_ORDER.map(target => {
     const courses = catalogs.filter(course => course.targetLanguage === target);
     const help = courses.length
-      ? TARGET_ORDER.filter(language => language !== target
+      ? HELP_ORDER.filter(language => language !== target
         && courses.every(course => (course.helpLanguages || []).includes(language)))
       : [];
     return { target, help, courseIds: courses.map(course => course.id) };
@@ -88,7 +95,7 @@ export function learnerLanguages(profile: { languages?: unknown }): LearnerLangu
   return profile.languages.filter((entry): entry is LearnerLanguage => {
     if (!entry || typeof entry !== 'object') return false;
     const { target, help, dailyMinutes, daysPerWeek } = entry as LearnerLanguage;
-    if (!isLanguage(target) || !isLanguage(help) || target === help || seen.has(target)) return false;
+    if (!isLanguage(target) || !isUiLanguage(help) || target === help || seen.has(target)) return false;
     if (typeof dailyMinutes !== 'number' || !Number.isFinite(dailyMinutes) || dailyMinutes <= 0) return false;
     if (!Number.isInteger(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 7) return false;
     seen.add(target);
@@ -108,12 +115,12 @@ export function activeLearnerLanguage(profile: { languages?: unknown; activeTarg
 }
 
 /** The learner's entry for one target language, if they study it. */
-export function learnerLanguageFor(profile: { languages?: unknown }, target?: UiLanguage | null): LearnerLanguage | null {
+export function learnerLanguageFor(profile: { languages?: unknown }, target?: TargetLanguage | null): LearnerLanguage | null {
   return target ? learnerLanguages(profile).find(entry => entry.target === target) || null : null;
 }
 
 /** Add or replace one language and make it the active one. */
-export function withLearnerLanguage<T extends { languages?: unknown }>(profile: T, language: LearnerLanguage): T & { languages: LearnerLanguage[]; activeTarget: UiLanguage } {
+export function withLearnerLanguage<T extends { languages?: unknown }>(profile: T, language: LearnerLanguage): T & { languages: LearnerLanguage[]; activeTarget: TargetLanguage } {
   const others = learnerLanguages(profile).filter(entry => entry.target !== language.target);
   return { ...profile, languages: [...others, language], activeTarget: language.target };
 }

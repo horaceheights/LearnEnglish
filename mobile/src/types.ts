@@ -1,5 +1,5 @@
 import type { LearnerLanguage } from './learnerLanguages';
-import type { UiLanguage } from './uiText';
+import type { TargetLanguage, UiLanguage } from './uiText';
 
 export type TeachingClock = { hour: number; minute: number; label?: string };
 export type CourseDelivery = 'quick' | 'clear' | 'a1-pronunciation-v1';
@@ -84,7 +84,7 @@ export type LessonCard = {
   prompt_presentation?: 'written' | null;
   context_es?: string | null;
   /** Set only on German course cards: German grammar feedback in English. */
-  target_language?: 'de' | 'es' | null;
+  target_language?: 'de' | 'es' | 'it' | 'pt' | null;
   stage: string;
   correct_option_id: string;
   correct_option_ids?: string[];
@@ -190,7 +190,7 @@ export type LearnerProfile = {
   /** Languages chosen at onboarding, each with its own help language and goal (2026-11-28). */
   languages?: LearnerLanguage[];
   /** The target language the course home shows. */
-  activeTarget?: UiLanguage;
+  activeTarget?: TargetLanguage;
 };
 
 export type SavedUser = {

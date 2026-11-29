@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BrandHeader } from '../components/BrandHeader';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, type LearnerLanguage } from '../learnerLanguages';
-import { ui, type UiLanguage } from '../uiText';
+import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 // Language menu (user decision 2026-11-29): each session studies one language. To
 // study another, the learner leaves the current language through the flag on the
@@ -11,10 +11,10 @@ import { ui, type UiLanguage } from '../uiText';
 type Props = {
   languages: LearnerLanguage[];
   /** The language whose session the learner just left, if any. */
-  current?: UiLanguage | null;
+  current?: TargetLanguage | null;
   /** Screen language: the help language of the language just left. */
   lang: UiLanguage;
-  onChoose: (target: UiLanguage) => void;
+  onChoose: (target: TargetLanguage) => void;
   onAddLanguage: () => void;
 };
 

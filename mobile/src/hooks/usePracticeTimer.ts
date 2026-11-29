@@ -4,14 +4,14 @@ import { AppState } from 'react-native';
 import { practiceDays, scheduleAccountSync } from '../accountSync';
 import { progressScope } from '../accountSession';
 import { activeTick, crossesGoal, localDay, practiceSeconds } from '../practiceTime';
-import type { UiLanguage } from '../uiText';
+import type { TargetLanguage } from '../uiText';
 
 const SAVE_EVERY_SECONDS = 15;
 
 /** Counts active lesson time for one target language (2026-11-28). Time stops in
  * the background and after a minute without a tap. Returns `touch` for the lesson
  * frame and `goalReached`, which turns true once when today's goal is crossed. */
-export function usePracticeTimer(userId: string | undefined, target: UiLanguage | null, dailyMinutes: number | undefined) {
+export function usePracticeTimer(userId: string | undefined, target: TargetLanguage | null, dailyMinutes: number | undefined) {
   const [goalReached, setGoalReached] = useState(false);
   const lastTouch = useRef(Date.now());
   const lastTick = useRef(Date.now());

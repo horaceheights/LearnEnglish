@@ -70,7 +70,7 @@ def save_checkpoint(lesson_id: str, payload: CheckpointUpdate, request: Request)
 
 
 class PracticeDayUpdate(BaseModel):
-    target: str = Field(pattern=r"^(en|es|de|fr)$")
+    target: str = Field(pattern=r"^(en|es|de|fr|it|pt)$")
     day: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     seconds: int = Field(ge=0, le=86400)
 
