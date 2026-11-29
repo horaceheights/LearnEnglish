@@ -211,7 +211,10 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   // The talking head comes from the bundled icon font (no native dependency), in outline.
   assert.match(bubble, /import MaterialCommunityIcons from '@expo\/vector-icons\/MaterialCommunityIcons';/);
   assert.match(bubble, /<MaterialCommunityIcons name="head-outline"/);
-  assert.match(bubble, /transform: \[\{ scale: pulse \}\]/);
+  // The badge stays still; its sound waves play while the person talks (2026-11-29).
+  assert.doesNotMatch(bubble, /scale: pulse/);
+  assert.match(bubble, /opacity: speaking \? voice\.interpolate\(/);
+  assert.match(bubble, /Animated\.loop\(Animated\.timing\(voice,/);
   assert.match(bubble, /pointerEvents="none"/);
   const screen = read('mobile/src/screens/LessonScreen.tsx');
   assert.match(screen, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, activeVisualTurn\) : null;/);
