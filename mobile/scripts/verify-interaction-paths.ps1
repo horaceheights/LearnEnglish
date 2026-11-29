@@ -35,7 +35,7 @@ try {
   & node --test tests/option-translation.test.cjs tests/option-translation-native.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Traducir option translations failed.' }
 
-  & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs
+  & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs tests/content-download.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Per-course app language (English for English speakers) failed.' }
 
   & node tests/lesson-progress.test.cjs (Join-Path $outputDirectory 'lessonProgress.js')
@@ -206,6 +206,9 @@ try {
 
   & node tests/logo-home-navigation.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de navegación del logo a Inicio.' }
+
+  & node tests/brand-name.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Falló la protección del nombre de marca Neoglot.' }
 
   & node tests/startup-update-notification.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de confirmación de actualización.' }

@@ -15,7 +15,7 @@ export function BrandHeader({ eyebrow, title, subtitle, compact = false, promine
       accessible={false}
       accessibilityIgnoresInvertColors
       resizeMode="cover"
-      source={require('../../assets/spanglish-header-logo.png')}
+      source={require('../../assets/neoglot-header-logo.png')}
       style={[styles.logo, compact ? styles.logoCompact : null, prominentLogo ? styles.logoProminent : null]}
     />
   );

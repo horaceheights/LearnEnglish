@@ -1,4 +1,14 @@
-# SpanGlish Project Guardrails
+# Neoglot Project Guardrails
+
+## Brand name: Neoglot — approved 2026-11-29
+
+The user renamed the app from SpanGlish to **Neoglot** (neo + polyglot), a name that names no language, ahead of the phase 7 native build.
+
+- Everything a learner reads or hears says Neoglot: app name, app text in every help language, the header logo, legal pages, tutor prompts and the web app. The logo is one word, `Neo` in orange and `glot` in blue, after the two overlapping speech bubbles and above the sound wave (`mobile/assets/neoglot-header-logo.png`, `frontend/public/neoglot-logo.svg`). The name carries no exclamation mark.
+- Technical identifiers keep the old name so installs, saved progress and the store listing carry over: the app ID `com.gorre.spanglish`, the `spanglish` link schemes, the Expo slug, storage keys and cache folders, `cdn.learnspanglish.app`, the `spanglish-speech` native module, workflow names and log tags. Do not rename them as cleanup.
+- The tutor stays Liam. The app icon, splash and Play Store graphics keep the current art until the user supplies new art.
+- The installed app's name on the phone changes only with a native build; app text and the logo ship as a normal update.
+- `mobile/tests/brand-name.test.cjs` fails when learner-facing text or the app name says SpanGlish again.
 
 ## Multilingual app: target and help languages — approved 2026-11-28
 
@@ -10,6 +20,7 @@ The user decided that the app teaches English, Spanish, German and French, each 
 - A lesson runs in the learner's help language for its target when its course lists it, else in the course's default (`helpLanguageForLesson`). QA's "Idioma de ayuda" switch forces any of the four on QA lessons only, to preview incomplete pairs. The course home, profile and lessons follow the help language; sign-in and other account screens follow the device language (Spanish for Spanish devices, English otherwise) because no choice exists yet.
 - The profile screen's languages section edits each language's help language, minutes and days. It replaces the display of the old profiling labels, which onboarding never set.
 - Daily goal (phase 3, `mobile/src/practiceTime.ts`, `mobile/src/components/LessonPracticeFrame.tsx`): only learner lessons count, never QA, toward the lesson's target language on the learner's local day. Time counts while the app is in the foreground and stops 60 seconds after the last tap. Each device sends its running total to `PUT /api/account/practice`, and the server keeps the larger total. Meeting the goal shows a banner for five seconds that never blocks taps or ends the lesson. The course home shows today's minutes against the goal, and this week's days met (Monday to today) against the planned days. There is no streak. Reminders wait for the phase 7 native build.
+- Per-course content (phase 4, user decision 2026-11-29, plan in `docs/planning/multilingual-phase-4-plan.md`): image packs are grouped by the set of courses that use each image (`scripts/lesson_image_packs.py`, index version 2). The `core` group holds every course's first unit, menu art and video posters, and always ships inside the app. The other groups will download over Wi-Fi only, into `Paths.document`, verified against the bundled index. A lesson waits for its packs and is never streamed over mobile data. Until PR 4 every group stays bundled, and the bundled-still guardrails below apply unchanged. `backend/tests/test_image_pack_groups.py` pins the grouping. Step 3 adds the device store (`mobile/src/courseContent.ts`, `Paths.document/spanglish-content-v1/packs/<sha256>.bin`). Each pack is checked for size and md5 before it is moved into place. Downloads run three at a time, only on Wi-Fi, and only with the download size plus 200 MB free. Image extraction prefers a stored pack and falls back to the bundled one. Each install copies its studied languages' packs from the bundle once, offline, five seconds after launch. The profile shows each language's download size, a Download button and a Delete button; Delete keeps packs another studied language needs. QA lists every language and can fetch it again from the CDN.
 
 - Every course in `backend/courses.json` declares `targetLanguage` (one of `en`, `es`, `de`, `fr`) and `helpLanguages`: the help languages whose content is complete, never its own target language. The course's default help language (`uiLanguage`, or Spanish when absent) is always listed. The export carries both fields into `course-catalogs.json`. `mobile/scripts/verify-release-integrity.cjs` and `mobile/tests/course-ui-language.test.cjs` reject a course that breaks this.
 - Onboarding offers only listed pairs. A pair is added to `helpLanguages` only after its translations, its screen text and a native check are complete.
@@ -679,7 +690,7 @@ The user approved these measurable A1 standards so that learners can predict how
 - Text must remain readable and inside its container on small phones and tablets.
 - A shared component change must be verified against two-option and four-option cards.
 - Do not use a correct-answer visual treatment until after the learner selects an answer.
-- Every learner-facing SpanGlish logo is an accessible navigation control back to home. During an active lesson, ask for confirmation before abandoning the lesson.
+- Every learner-facing Neoglot logo is an accessible navigation control back to home. During an active lesson, ask for confirmation before abandoning the lesson.
 
 ### Responsive tile and mission-game layouts
 

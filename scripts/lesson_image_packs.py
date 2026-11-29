@@ -8,28 +8,61 @@ from pathlib import Path
 
 from PIL import Image
 
-BUCKETS = 64
+INDEX_VERSION = 2
+MAX_BUCKETS = 64
 MAX_PACK_BYTES = 8 * 1024 * 1024
+CORE_GROUP = "core"
 
 
-def build_index(image_root: Path, names: list[str]) -> dict:
-    buckets: dict[int, list[str]] = {}
+def group_id(courses: list[str] | None) -> str:
+    """Stable id for the set of courses that use an image; ``None`` is the bundled core."""
+    if not courses:
+        return CORE_GROUP
+    return hashlib.sha256("+".join(sorted(set(courses))).encode()).hexdigest()[:8]
+
+
+def bucket_count(total_bytes: int) -> int:
+    """A power of two near one full pack per bucket, so a group's layout only
+    reshuffles when its size doubles or halves."""
+    count = 1
+    while count < MAX_BUCKETS and count * 2 * MAX_PACK_BYTES <= total_bytes:
+        count *= 2
+    return count
+
+
+def build_index(image_root: Path, names: list[str], membership: dict[str, list[str] | None] | None = None) -> dict:
+    """Pack images by the set of courses that use them (multilingual phase 4,
+    2026-11-29). ``membership`` maps an image to its courses; images without
+    courses (each course's first unit, menu art) form the always-bundled core."""
+    membership = membership or {}
+    groups: dict[str, dict] = {}
+    grouped: dict[str, list[str]] = {}
     for name in sorted(set(names)):
         if Path(name).name != name or not name.endswith(".webp"):
             raise ValueError(f"Invalid packed image name: {name}")
-        bucket = hashlib.sha256(name.encode()).digest()[0] % BUCKETS
-        buckets.setdefault(bucket, []).append(name)
-    result: dict = {"version": 1, "packs": {}, "images": {}}
-    for bucket, members in sorted(buckets.items()):
-        part, offset, digest = 0, 0, hashlib.sha256()
+        courses = sorted(set(membership.get(name) or []))
+        gid = group_id(courses)
+        groups.setdefault(gid, {"courses": courses, "bundled": gid == CORE_GROUP})
+        grouped.setdefault(gid, []).append(name)
+    result: dict = {"version": INDEX_VERSION, "groups": dict(sorted(groups.items())), "packs": {}, "images": {}}
+    buckets: dict[tuple[str, int], list[str]] = {}
+    for gid, members in grouped.items():
+        count = bucket_count(sum((image_root / name).stat().st_size for name in members))
+        for name in members:
+            bucket = hashlib.sha256(name.encode()).digest()[0] % count
+            buckets.setdefault((gid, bucket), []).append(name)
+    for (gid, bucket), members in sorted(buckets.items()):
+        part, offset, digest, md5 = 0, 0, hashlib.sha256(), hashlib.md5()
 
         def finish() -> None:
             if offset:
-                key = f"{bucket:02x}-{part}"
+                key = f"{gid}-{bucket:02x}-{part}"
                 result["packs"][key] = {
-                    "file": f"lesson-images-{key}.bin",
+                    "file": f"lesson-images-{key}.bin", "group": gid,
                     "size": offset,
                     "sha256": digest.hexdigest(),
+                    # The device verifies downloads with its native md5 (phase 4).
+                    "md5": md5.hexdigest(),
                 }
 
         for name in members:
@@ -38,23 +71,30 @@ def build_index(image_root: Path, names: list[str]) -> dict:
                 raise ValueError(f"Image is empty or exceeds one media pack: {name}")
             if offset + len(data) > MAX_PACK_BYTES:
                 finish()
-                part, offset, digest = part + 1, 0, hashlib.sha256()
+                part, offset, digest, md5 = part + 1, 0, hashlib.sha256(), hashlib.md5()
             with Image.open(io.BytesIO(data)) as image:
                 width, height = image.size
             result["images"][name] = {
-                "pack": f"{bucket:02x}-{part}", "offset": offset, "size": len(data),
+                "pack": f"{gid}-{bucket:02x}-{part}", "offset": offset, "size": len(data),
                 "width": width, "height": height,
                 "sha256": hashlib.sha256(data).hexdigest(),
                 "md5": hashlib.md5(data).hexdigest(),
             }
             digest.update(data)
+            md5.update(data)
             offset += len(data)
         finish()
     return result
 
 
-def write_index(mobile_root: Path, names: list[str]) -> None:
-    index = build_index(mobile_root / "assets" / "lesson-assets", names)
+def membership_from_index(index: dict) -> dict[str, list[str] | None]:
+    """The course membership recorded in an existing index, for re-validation."""
+    return {name: index["groups"][index["packs"][entry["pack"]]["group"]]["courses"] or None
+            for name, entry in index["images"].items()}
+
+
+def write_index(mobile_root: Path, names: list[str], membership: dict[str, list[str] | None] | None = None) -> None:
+    index = build_index(mobile_root / "assets" / "lesson-assets", names, membership)
     (mobile_root / "src" / "generated" / "bundled-image-packs.json").write_text(
         json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )

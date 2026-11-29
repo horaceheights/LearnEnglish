@@ -79,6 +79,8 @@ function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = 
       Object.entries(index.packs).map(([key, pack]) => [key, path.join(mobile, 'assets/lesson-image-packs', pack.file)]),
     ) },
     './config': { absoluteMediaUrl: (url) => 'https://cdn.learnspanglish.app' + url },
+    // Phase 4 device store: empty here, so every pack resolves from the bundle.
+    './courseContent': { storedPackUri: () => null },
   };
   function load(relative) {
     const exports = {};
@@ -184,8 +186,10 @@ test('build-time packaging rejects stale bytes and malformed ranges instead of p
   fs.mkdirSync(path.join(temporary, 'assets/lesson-assets'), { recursive: true });
   const [name, entry] = Object.entries(index.images)[0];
   const bytes = fs.readFileSync(path.join(mobile, 'assets/lesson-assets', name));
-  const fixture = { version: 1, images: { [name]: { ...entry, offset: 0 } },
-    packs: { [entry.pack]: { file: index.packs[entry.pack].file, size: bytes.length, sha256: digest(bytes) } } };
+  const pack = index.packs[entry.pack];
+  const fixture = { version: 2, groups: { core: { courses: [], bundled: true }, [pack.group]: index.groups[pack.group] },
+    images: { [name]: { ...entry, offset: 0 } },
+    packs: { [entry.pack]: { file: pack.file, group: pack.group, size: bytes.length, sha256: digest(bytes), md5: digest(bytes, 'md5') } } };
   const indexFile = path.join(temporary, 'src/generated/bundled-image-packs.json');
   fs.writeFileSync(indexFile, JSON.stringify(fixture));
   fs.writeFileSync(path.join(temporary, 'assets/lesson-assets', name), bytes);

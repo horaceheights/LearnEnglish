@@ -52,7 +52,7 @@ export default function LessonResultScreen({ result, lessonLabel, hasNext, nextL
   const disabled = saving || Boolean(error);
   return <main className={styles.page}>
     <header className={styles.brandRow}>
-      <button disabled={disabled} className={styles.brand} aria-label="SpanGlish. Volver a las lecciones" onClick={onLessons}>SpanGlish</button>
+      <button disabled={disabled} className={styles.brand} aria-label="Neoglot. Volver a las lecciones" onClick={onLessons}>Neoglot</button>
       <span>{lessonLabel}</span>
     </header>
     <div className={styles.body}>

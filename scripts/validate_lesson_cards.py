@@ -3190,13 +3190,14 @@ def validate_mobile_a1_semantic_parity() -> list[str]:
     try:
         pack_index = json.loads(pack_index_path.read_text(encoding="utf-8"))
         try:
-            from scripts.lesson_image_packs import build_index
+            from scripts.lesson_image_packs import build_index, membership_from_index
         except ModuleNotFoundError:
-            from lesson_image_packs import build_index
+            from lesson_image_packs import build_index, membership_from_index
 
         if pack_index != build_index(
             ROOT / "mobile" / "assets" / "lesson-assets",
             list(pack_index["images"]),
+            membership_from_index(pack_index),
         ):
             errors.append("Mobile image packs differ from the exact bundled images; re-export them.")
     except (OSError, ValueError, KeyError) as exc:

@@ -24,12 +24,26 @@ def verify_media_object(client, key, value):
             raise ValueError('checksum/size mismatch')
     retry_transient_cdn_read(verify)
 
+def missing_content_packs(manifest):
+    """Multilingual phase 4 (2026-11-29): every downloadable image pack in the
+    bundled index must be in the upload inventory under its content key."""
+    index = json.loads((ROOT/'mobile/src/generated/bundled-image-packs.json').read_text(encoding='utf-8'))
+    errors = []
+    for key, pack in index['packs'].items():
+        if index['groups'][pack['group']]['bundled']:
+            continue
+        entry = manifest['objects'].get(f"content/packs/{pack['sha256']}.bin")
+        if entry != {'sha256': pack['sha256'], 'bytes': pack['size']}:
+            errors.append(f'content pack {key} is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs')
+    return errors
+
 def main():
     result = verify_inventory(full=True)
     manifest = json.loads((ROOT/'docs/product/media-upload-manifest.json').read_text(encoding='utf-8'))
     if manifest['base_url'] != MEDIA_BASE_URL:
         raise RuntimeError('Unexpected course media origin')
     errors = list(result.pop('errors'))
+    errors.extend(missing_content_packs(manifest))
     with httpx.Client(timeout=60, headers={'Accept-Encoding':'identity'}) as client:
         def check(item):
             key, value = item
