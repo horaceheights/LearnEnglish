@@ -52,7 +52,7 @@ def build_index(image_root: Path, names: list[str], membership: dict[str, list[s
             bucket = hashlib.sha256(name.encode()).digest()[0] % count
             buckets.setdefault((gid, bucket), []).append(name)
     for (gid, bucket), members in sorted(buckets.items()):
-        part, offset, digest = 0, 0, hashlib.sha256()
+        part, offset, digest, md5 = 0, 0, hashlib.sha256(), hashlib.md5()
 
         def finish() -> None:
             if offset:
@@ -61,6 +61,8 @@ def build_index(image_root: Path, names: list[str], membership: dict[str, list[s
                     "file": f"lesson-images-{key}.bin", "group": gid,
                     "size": offset,
                     "sha256": digest.hexdigest(),
+                    # The device verifies downloads with its native md5 (phase 4).
+                    "md5": md5.hexdigest(),
                 }
 
         for name in members:
@@ -69,7 +71,7 @@ def build_index(image_root: Path, names: list[str], membership: dict[str, list[s
                 raise ValueError(f"Image is empty or exceeds one media pack: {name}")
             if offset + len(data) > MAX_PACK_BYTES:
                 finish()
-                part, offset, digest = part + 1, 0, hashlib.sha256()
+                part, offset, digest, md5 = part + 1, 0, hashlib.sha256(), hashlib.md5()
             with Image.open(io.BytesIO(data)) as image:
                 width, height = image.size
             result["images"][name] = {
@@ -79,6 +81,7 @@ def build_index(image_root: Path, names: list[str], membership: dict[str, list[s
                 "md5": hashlib.md5(data).hexdigest(),
             }
             digest.update(data)
+            md5.update(data)
             offset += len(data)
         finish()
     return result

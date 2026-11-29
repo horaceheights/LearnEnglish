@@ -26,6 +26,7 @@ import { saveLearnerProfile } from './src/api';
 import { practiceDays, synchronizeAccount } from './src/accountSync';
 import { progressScope } from './src/accountSession';
 import { practiceWeek, type PracticeWeek } from './src/practiceTime';
+import { seedStudiedCoursePacks } from './src/contentSeeding';
 import {
   activeLearnerLanguage,
   deviceHelpLanguage,
@@ -133,6 +134,14 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   }, [accountProfile]);
   const [qaHelpLanguage, setQaHelpLanguage] = useState<UiLanguage | null>(null);
   const activeLanguage = activeLearnerLanguage(profile);
+  // Multilingual phase 4 (2026-11-29): copy the studied languages' packs from the
+  // app into the device store once, offline, before the bundle stops carrying them.
+  const studiedKey = learnerLanguages(profile).map(entry => entry.target).join(',');
+  useEffect(() => {
+    if (!studiedKey) return;
+    const timer = setTimeout(() => { void seedStudiedCoursePacks(studiedKey.split(',') as UiLanguage[]); }, 5000);
+    return () => clearTimeout(timer);
+  }, [studiedKey]);
   // This week's goal for the active language, refreshed whenever the home returns.
   const [week, setWeek] = useState<PracticeWeek | null>(null);
   useEffect(() => {
