@@ -2,6 +2,7 @@ import { Asset } from 'expo-asset';
 import { Directory, File, FileMode, Paths } from 'expo-file-system';
 import type { ImageURISource } from 'react-native';
 
+import { storedPackUri } from './courseContent';
 import packIndex from './generated/bundled-image-packs.json';
 import { LESSON_IMAGE_PACKS } from './lessonImagePacks';
 
@@ -55,7 +56,9 @@ export function packedLessonImageSource(filename: string): ImageURISource | null
     (checkedFiles.has(entry.sha256) && checkedFiles.get(entry.sha256) === destination.lastModified ||
       destination.md5 === entry.md5);
   if (!valid) {
-    const packUri = localPacks.get(entry.pack);
+    // A verified pack in the device store wins (multilingual phase 4, 2026-11-29);
+    // the bundled pack remains the fallback until the bundle drops it.
+    const packUri = storedPackUri(entry.pack) ?? localPacks.get(entry.pack);
     if (!packUri) throw new Error('Espera mientras se preparan las imágenes.');
     cacheDirectory.create({ idempotent: true, intermediates: true });
     const partial = new File(cacheDirectory, `${entry.sha256}.partial`);
