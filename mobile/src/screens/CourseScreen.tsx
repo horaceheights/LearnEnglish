@@ -35,6 +35,7 @@ import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type U
 import { LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
 import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCourseCatalogs } from '../previewLessons';
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
+import type { PracticeWeek } from '../practiceTime';
 import {
   canUseEasUpdates,
   releaseVersionLabel,
@@ -604,6 +605,8 @@ type Props = {
   studiedLanguages?: UiLanguage[];
   onSwitchLanguage?: (target: UiLanguage) => void;
   onAddLanguage?: () => void;
+  /** This week's daily goal for the active language (2026-11-28). */
+  practiceWeek?: PracticeWeek | null;
 };
 
 function lessonName(lesson: LessonSummary): string {
@@ -640,7 +643,7 @@ function unitNumber(lesson?: LessonSummary): number {
 
 export function CourseScreen({
   profile, onHome, onOpenLesson, onViewProfile, onSignOut, onOpenQA,
-  activeTarget, helpLanguage, studiedLanguages = [], onSwitchLanguage, onAddLanguage,
+  activeTarget, helpLanguage, studiedLanguages = [], onSwitchLanguage, onAddLanguage, practiceWeek,
 }: Props) {
   const { isUpdatePending } = Updates.useUpdates();
   const currentVersion = Constants.nativeAppVersion || Updates.runtimeVersion || '1.6.0';
@@ -1108,7 +1111,19 @@ export function CourseScreen({
           </Pressable>
         ) : null}
 
-        {onSwitchLanguage && (studiedLanguages.length > 1 || onAddLanguage) ? (
+        {practiceWeek ? (
+          <View accessibilityLabel={ui(lang, 'Meta diaria')} style={styles.goalCard}>
+            <View style={styles.goalRow}>
+              <Text style={styles.goalTitle}>{practiceWeek.goalMet ? ui(lang, '¡Meta de hoy cumplida!') : ui(lang, 'Meta de hoy')}</Text>
+              <Text style={styles.goalMinutes}>{ui(lang, '{done} de {goal} min', { done: Math.min(practiceWeek.todayMinutes, practiceWeek.goalMinutes), goal: practiceWeek.goalMinutes })}</Text>
+            </View>
+            <View style={styles.goalTrack}>
+              <View style={[styles.goalFill, { width: `${Math.min(100, Math.round(practiceWeek.todayMinutes / Math.max(1, practiceWeek.goalMinutes) * 100))}%` }]} />
+            </View>
+            <Text style={styles.goalWeek}>{ui(lang, 'Esta semana: {met} de {planned} días', { met: practiceWeek.daysMet, planned: practiceWeek.daysPlanned })}</Text>
+          </View>
+        ) : null}
+                {onSwitchLanguage && (studiedLanguages.length > 1 || onAddLanguage) ? (
           <View accessibilityLabel={ui(lang, 'Tus idiomas')} style={styles.courseChoices}>
             {studiedLanguages.map(language => <Pressable key={language} accessibilityRole="button"
               accessibilityState={{ selected: language === activeTarget }}
@@ -1389,4 +1404,11 @@ const styles = StyleSheet.create({
   retry: { color: '#a34842', fontWeight: '900' },
   aiNote: { color: '#8a8176', fontSize: 9, textAlign: 'center' },
   pressed: { opacity: 0.72 },
+  goalCard: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 18, borderWidth: 1, marginBottom: 12, padding: 14 },
+  goalRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  goalTitle: { color: '#244c45', flexShrink: 1, fontSize: 15, fontWeight: '900' },
+  goalMinutes: { color: '#5d6b6f', fontSize: 13, fontWeight: '800', marginLeft: 8 },
+  goalTrack: { backgroundColor: '#efe8dc', borderRadius: 6, height: 8, marginTop: 9, overflow: 'hidden' },
+  goalFill: { backgroundColor: '#2f8f7a', borderRadius: 6, height: 8 },
+  goalWeek: { color: '#5d6b6f', fontSize: 12, fontWeight: '700', marginTop: 8 },
 });

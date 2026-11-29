@@ -54,6 +54,11 @@ changes.
   streak that resets after one missed day.
 - Reminders on planned days are push notifications. They need a native build
   and ship with payments (phase 7).
+- Implementation (phase 3): a lesson frame counts foreground time and stops
+  60 s after the last tap. Totals per (target, local day) are kept on the device
+  and in `practice_days`, synced through `PUT /api/account/practice`, and the
+  larger total always wins, so retries and a second device never lower a day.
+  QA lessons are not counted.
 
 ## Content rules
 

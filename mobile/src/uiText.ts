@@ -396,6 +396,12 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   'Información sobre eliminación de datos': 'About deleting your data',
   'Eliminar mi perfil y mis datos': 'Delete my profile and my data',
   '+ Añadir idioma': '+ Add a language',
+  '¡Meta de hoy cumplida!': "Today's goal done!",
+  'Practicaste {minutes} minutos. Puedes seguir si quieres.': 'You practiced {minutes} minutes. Keep going if you like.',
+  'Meta diaria': 'Daily goal',
+  'Meta de hoy': "Today's goal",
+  '{done} de {goal} min': '{done} of {goal} min',
+  'Esta semana: {met} de {planned} días': 'This week: {met} of {planned} days',
   'Atrás': 'Back',
   // Mistake help for a pair with no hand-written explanations (2026-11-28)
   'La respuesta es “{answer}”: {meaning}.': 'The answer is “{answer}”: {meaning}.',

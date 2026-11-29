@@ -147,6 +147,10 @@ export function syncAccountCheckpoint(checkpoint: Checkpoint): Promise<Checkpoin
   });
 }
 
+export function syncPracticeDay(day: import('./practiceTime').PracticeDay): Promise<import('./practiceTime').PracticeDay> {
+  return jsonRequest('/api/account/practice', { method: 'PUT', body: JSON.stringify(day) });
+}
+
 export function startLessonSession(userId: string, lessonId: string, totalCards: number, id?: string) {
   return jsonRequest<{ id: string }>('/api/sessions', {
     method: 'POST',
