@@ -29,6 +29,6 @@ export function tutorContextKey(context: TutorContext) {
 
 export function tutorOpeningQuestion(context: TutorContext) {
   return context.selected_option_ids.length || context.mission_target_id
-    ? 'Explica solo la diferencia clave de mi respuesta en una frase corta y añade dos ejemplos breves. Máximo 45 palabras en total; no copies ni traduzcas las frases completas.'
-    : 'Dame una pista corta para entender esta tarjeta, sin decirme cuál respuesta elegir. Máximo 35 palabras, sin pregunta de cierre.';
+    ? '¿Por qué mi respuesta es correcta o incorrecta?'
+    : 'Dame una pista para esta tarjeta, sin decirme cuál elegir.';
 }
