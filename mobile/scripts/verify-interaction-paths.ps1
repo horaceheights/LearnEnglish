@@ -209,6 +209,9 @@ try {
   & node tests/logo-home-navigation.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de navegación del logo a Inicio.' }
 
+  & node tests/brand-name.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Falló la protección del nombre de marca Neoglot.' }
+
   & node tests/startup-update-notification.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de confirmación de actualización.' }
 

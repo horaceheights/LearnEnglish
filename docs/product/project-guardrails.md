@@ -1,4 +1,14 @@
-# SpanGlish Project Guardrails
+# Neoglot Project Guardrails
+
+## Brand name: Neoglot — approved 2026-11-29
+
+The user renamed the app from SpanGlish to **Neoglot** (neo + polyglot), a name that names no language, ahead of the phase 7 native build.
+
+- Everything a learner reads or hears says Neoglot: app name, app text in every help language, the header logo, legal pages, tutor prompts and the web app. The logo is one word, `Neo` in orange and `glot` in blue, after the two overlapping speech bubbles and above the sound wave (`mobile/assets/neoglot-header-logo.png`, `frontend/public/neoglot-logo.svg`). The name carries no exclamation mark.
+- Technical identifiers keep the old name so installs, saved progress and the store listing carry over: the app ID `com.gorre.spanglish`, the `spanglish` link schemes, the Expo slug, storage keys and cache folders, `cdn.learnspanglish.app`, the `spanglish-speech` native module, workflow names and log tags. Do not rename them as cleanup.
+- The tutor stays Liam. The app icon, splash and Play Store graphics keep the current art until the user supplies new art.
+- The installed app's name on the phone changes only with a native build; app text and the logo ship as a normal update.
+- `mobile/tests/brand-name.test.cjs` fails when learner-facing text or the app name says SpanGlish again.
 
 ## Multilingual app: target and help languages — approved 2026-11-28
 
@@ -680,7 +690,7 @@ The user approved these measurable A1 standards so that learners can predict how
 - Text must remain readable and inside its container on small phones and tablets.
 - A shared component change must be verified against two-option and four-option cards.
 - Do not use a correct-answer visual treatment until after the learner selects an answer.
-- Every learner-facing SpanGlish logo is an accessible navigation control back to home. During an active lesson, ask for confirmation before abandoning the lesson.
+- Every learner-facing Neoglot logo is an accessible navigation control back to home. During an active lesson, ask for confirmation before abandoning the lesson.
 
 ### Responsive tile and mission-game layouts
 
