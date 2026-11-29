@@ -49,6 +49,19 @@ class ImagePackGroupTests(unittest.TestCase):
         # Expo allows 1,000 assets per update; packs must leave room for everything else.
         self.assertLess(len(self.index["packs"]), 200)
 
+    def test_publish_gate_requires_every_downloadable_pack_under_its_content_key(self):
+        import verify_cloudflare_media as gate
+
+        downloadable = {key: pack for key, pack in self.index["packs"].items()
+                        if not self.index["groups"][pack["group"]]["bundled"]}
+        complete = {"objects": {f"content/packs/{pack['sha256']}.bin": {"sha256": pack["sha256"], "bytes": pack["size"]}
+                                for pack in downloadable.values()}}
+        self.assertEqual([], gate.missing_content_packs(complete))
+        first_key, first = next(iter(downloadable.items()))
+        del complete["objects"][f"content/packs/{first['sha256']}.bin"]
+        self.assertEqual(1, len(gate.missing_content_packs(complete)))
+        self.assertIn(first_key, gate.missing_content_packs(complete)[0])
+
 
 if __name__ == "__main__":
     unittest.main()
