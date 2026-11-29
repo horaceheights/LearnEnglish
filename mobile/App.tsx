@@ -38,6 +38,7 @@ import { clearLocalProfile, persistProfile, profileFromUser } from './src/profil
 import { CourseScreen } from './src/screens/CourseScreen';
 import { EngineQAScreen } from './src/screens/EngineQAScreen';
 import { LessonScreen } from './src/screens/LessonScreen';
+import { LanguageMenuScreen } from './src/screens/LanguageMenuScreen';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { UiLanguageContext, helpLanguageForLesson, targetLanguageForLesson, type UiLanguage } from './src/uiLanguage';
 import { useConnectivity } from './src/hooks/useConnectivity';
@@ -55,7 +56,8 @@ type Screen =
   | { name: 'lesson'; lessonId: string; initialCardIndex?: number; previouslyCompleted?: boolean; qaMode?: boolean }
   | { name: 'profile' }
   | { name: 'qa' }
-  | { name: 'add-language' };
+  | { name: 'add-language' }
+  | { name: 'languages' };
 
 
 class AppErrorBoundary extends Component<
@@ -175,12 +177,32 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       <OnboardingScreen
         initialLanguage={activeLanguage?.help || deviceHelpLanguage()}
         mode={adding ? 'add' : 'first'}
-        onCancel={adding ? () => setScreen({ name: 'course' }) : undefined}
+        onCancel={adding ? () => setScreen({ name: 'languages' }) : undefined}
         onDone={async (language) => {
           await saveLanguages(withLearnerLanguage(profile, language));
           setScreen({ name: 'course' });
         }}
         profile={profile}
+      />
+    );
+  }
+
+  // Each session studies one language (2026-11-29): the flag on the course home
+  // leaves it for this menu, where the learner picks a language or adds one.
+  if (screen.name === 'languages') {
+    return (
+      <LanguageMenuScreen
+        current={activeLanguage.target}
+        lang={activeLanguage.help}
+        languages={learnerLanguages(profile)}
+        onAddLanguage={() => setScreen({ name: 'add-language' })}
+        onChoose={(target) => {
+          setScreen({ name: 'course' });
+          if (target === activeLanguage.target) return;
+          const switched = { ...profile, activeTarget: target };
+          setProfile(switched);
+          void saveLanguages(switched).catch(() => undefined);
+        }}
       />
     );
   }
@@ -252,14 +274,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       activeTarget={activeLanguage.target}
       helpLanguage={activeLanguage.help}
       practiceWeek={week}
-      studiedLanguages={learnerLanguages(profile).map(entry => entry.target)}
-      onAddLanguage={() => setScreen({ name: 'add-language' })}
-      onSwitchLanguage={(target) => {
-        if (target === activeLanguage.target) return;
-        const switched = { ...profile, activeTarget: target };
-        setProfile(switched);
-        void saveLanguages(switched).catch(() => undefined);
-      }}
+      onOpenLanguageMenu={() => setScreen({ name: 'languages' })}
       onHome={() => setScreen({ name: 'course' })}
       onSignOut={() => {
         void clearLocalProfile();
