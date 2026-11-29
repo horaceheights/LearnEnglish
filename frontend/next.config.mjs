@@ -38,7 +38,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/spanglish-logo.svg",
+        source: "/neoglot-logo.svg",
         headers: [
           {
             key: "Cache-Control",

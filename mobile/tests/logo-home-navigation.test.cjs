@@ -22,7 +22,7 @@ assert.match(appSource, /<CourseScreen[\s\S]*?onHome=\{\(\) => setScreen\(\{ nam
 assert.match(accountSource, /<BrandHeader[\s\S]*?onLogoPress=/);
 assert.match(profileSource, /<BrandHeader[\s\S]*?onLogoPress=\{onCancel\}/);
 assert.match(brandHeaderSource, /accessibilityLabel="Ir a Inicio"/);
-assert.match(courseSource, /accessibilityLabel=\{ui\(lang, 'Ir a Inicio'\)\}[\s\S]*?onPress=\{onHome\}[\s\S]*?spanglish-header-logo/);
+assert.match(courseSource, /accessibilityLabel=\{ui\(lang, 'Ir a Inicio'\)\}[\s\S]*?onPress=\{onHome\}[\s\S]*?neoglot-header-logo/);
 
 assert.match(lessonSource, /accessibilityLabel=\{ui\(lang, 'Salir de la lección e ir a Inicio'\)\}/);
 assert.match(lessonSource, /'¿Salir de la lección\?'/);
@@ -38,7 +38,7 @@ assert.ok(
 );
 assert.match(webSource, /window\.confirm\('¿Quieres salir de la lección y volver a Inicio\?'\)/);
 assert.match(webSource, /<MiniSpanGlishLogo onClick=\{confirmLessonExit\}/);
-assert.match(webSceneSource, /<Link href="\/" aria-label="SpanGlish — Ir a Inicio">[\s\S]*?spanglish-logo\.svg/);
-assert.match(guardrailSource, /Every learner-facing SpanGlish logo is an accessible navigation control back to home/);
+assert.match(webSceneSource, /<Link href="\/" aria-label="Neoglot — Ir a Inicio">[\s\S]*?neoglot-logo\.svg/);
+assert.match(guardrailSource, /Every learner-facing Neoglot logo is an accessible navigation control back to home/);
 
 console.log('Logo home navigation checks passed.');
