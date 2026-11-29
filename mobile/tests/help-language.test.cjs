@@ -81,6 +81,10 @@ test('hand-written mistake help exists only for its own pair', () => {
   assert.equal(hasWrittenMistakeHelp({ target_language: 'de' }, 'en'), true);
   assert.equal(hasWrittenMistakeHelp({ target_language: 'de' }, 'es'), false);
   assert.equal(hasWrittenMistakeHelp({}, 'fr'), false);
+  // Italian has no hand-written module: every help language gets the fallback (2026-11-29).
+  assert.equal(writtenMistakeHelpLanguage({ target_language: 'it' }), null);
+  assert.equal(hasWrittenMistakeHelp({ target_language: 'it' }, 'en'), false);
+  assert.equal(hasWrittenMistakeHelp({ target_language: 'it' }), false);
   // Callers that pass no help language keep today's explanations.
   assert.equal(hasWrittenMistakeHelp({ target_language: 'es' }), true);
 });
