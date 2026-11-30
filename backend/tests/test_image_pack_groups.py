@@ -56,7 +56,16 @@ class ImagePackGroupTests(unittest.TestCase):
                         if not self.index["groups"][pack["group"]]["bundled"]}
         complete = {"objects": {f"content/packs/{pack['sha256']}.bin": {"sha256": pack["sha256"], "bytes": pack["size"]}
                                 for pack in downloadable.values()}}
+        # Preview's course catalogs are part of the same gate (phase 4, PR 4).
+        content = json.loads((ROOT / "mobile" / "src" / "generated" / "content-index.json").read_text(encoding="utf-8"))
+        complete["objects"].update({f"content/catalogs/{catalog['sha256']}.json": {"sha256": catalog["sha256"], "bytes": catalog["size"]}
+                                    for catalog in content["catalogs"].values()})
         self.assertEqual([], gate.missing_content_packs(complete))
+        catalog = content["catalogs"]["de-a1"]
+        missing_catalog = {"objects": {key: value for key, value in complete["objects"].items()
+                                       if key != f"content/catalogs/{catalog['sha256']}.json"}}
+        self.assertEqual(["course catalog de-a1 is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs"],
+                         gate.missing_content_packs(missing_catalog))
         first_key, first = next(iter(downloadable.items()))
         del complete["objects"][f"content/packs/{first['sha256']}.bin"]
         self.assertEqual(1, len(gate.missing_content_packs(complete)))
