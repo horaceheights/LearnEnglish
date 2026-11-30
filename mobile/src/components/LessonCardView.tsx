@@ -19,6 +19,7 @@ import { promptChoiceRowHeight } from '../promptChoiceLayout';
 import type { ChoiceOption, LessonCard, TeachingClock } from '../types';
 import { visibleClockCues } from '../teachingClock';
 import { teachingOptionImageUrl, visibleTurnImageUrl } from '../lessonTurnImages';
+import { timelineFocus } from '../photoTimeline';
 import { optionSpeaker } from '../speakerBubble';
 import {
   LESSON_MEDIA_FRAME_STYLE,
@@ -26,6 +27,7 @@ import {
   LessonMediaFrame,
 } from './LessonMediaFrame';
 import { OptionMediaImage } from './OptionMediaImage';
+import { PhotoTimeline } from './PhotoTimeline';
 import { PronunciationPractice } from './PronunciationPractice';
 import type { ReactNode } from 'react';
 import { ui } from '../uiText';
@@ -767,14 +769,21 @@ export function LessonCardView({
                           showHelp && !boundedImageChoices ? styles.optionImageThreeByTwoHelp : null,
                         ]}
                         >
-                          <OptionMediaImage
+                          {card.photo_timeline && card.stage === 'Learn' && card.options.length === 1 ? (
+                            <PhotoTimeline
+                              timeline={card.photo_timeline}
+                              focus={timelineFocus(card.photo_timeline, playingTurnImageUrl)}
+                              reduceMotion={reduceMotion}
+                              onLoad={onTeachingImageReady}
+                            />
+                          ) : <OptionMediaImage
                             imageUrl={teachingImageUrl || option.image_url}
                             clockCues={visibleClockCues(card, card.options.length === 1 ? clockCues : option.clock_cues, result === 'correct')}
                             speakerRole={card.options.length === 1 ? speakerRole : optionSpeaker(card, option.image_url)}
                             speaking={card.options.length === 1 && speaking}
                             onLoad={card.stage === 'Learn' && card.options.length === 1 ? onTeachingImageReady : undefined}
                             sourceOverride={card.options.length === 2 ? actionVideo?.posterSource : undefined}
-                          />
+                          />}
                       </View>
                     )
                   ) : null}

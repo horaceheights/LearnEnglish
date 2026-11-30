@@ -77,6 +77,14 @@ export type MissionGame = {
   completion_scene?: { image_url: string; context_es: string };
 };
 
+/** Yesterday, today and tomorrow photos of a Learn card; `focus` is the day shown bigger at rest. */
+export type PhotoTimeline = {
+  yesterday: string;
+  today: string;
+  tomorrow: string;
+  focus: 'yesterday' | 'today';
+};
+
 export type LessonCard = {
   slide_id: string;
   interaction_type?: string | null;
@@ -105,6 +113,7 @@ export type LessonCard = {
   answer_audio_policy?: 'authored-only';
   clock_cues?: TeachingClock[];
   reply_image_timing?: 'after-prompt' | null;
+  photo_timeline?: PhotoTimeline | null;
   audio_assets: CourseAudioAsset[];
   mission_chapter_id?: string;
   mission_game?: MissionGame;

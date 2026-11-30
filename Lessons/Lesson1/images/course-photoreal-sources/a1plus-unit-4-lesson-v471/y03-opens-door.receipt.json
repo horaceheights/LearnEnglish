@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "69f18949-2a96-46e3-8c5e-72a46185bc59",
+  "asset_id": "y03-opens-door",
+  "pack_sha256": "221ff0f2e4650ded27848f1850ab25299059a628b66fd2d0c052cc42db98a158",
+  "started_at": "2026-11-29T16:40:35.685299+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Do not imitate earlier course photos. No letters, words, numbers, logos or brand marks anywhere, not on signs, menus, screens, cups, clothes or bags.\n\nThe person and the thing that carries the meaning stay inside the central square of the photo (the middle two thirds of its width), because the photo is also shown cropped to a centered square; only expendable background reaches the left and right edges.\n\nImage 1 shows the woman. Keep her face, long dark wavy hair, skin tone and build exactly; she wears a plain forest-green long-sleeved blouse and dark jeans. Create a new photograph inside a home entrance hall in daylight: she stands at a wooden front door and is pulling it open with one hand on the door handle. The door is half open, clearly in the middle of opening, and a sunny green garden with a stone path shows through the gap. She is seen from the knees up, turned three-quarters toward the door, smiling. A small table with a plant stands against the wall. Only this one woman is in the photo. The act of opening the door is obvious at a glance.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u4_rebuild_home_clean_single_v1.webp",
+    "sha256": "a8c053b9a0612c626c1c8c0c7e4186291d0616b5c13e925bbdd424485cc22a04"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "hVUMa4q9Bb2Ez7IP0f27gAE",
+  "usage": {
+    "promptTokenCount": 587,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1877,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 329
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038876",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 587,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 8.84,
+  "output": "output/imagegen/a1plus-unit-4-lesson-v471/y03-opens-door.png",
+  "sha256": "333636292e25580793350439bfcafa5a75b1456a3a790391932b9169f1c7e30f",
+  "byte_count": 1348086,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

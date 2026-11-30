@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { deleteLearnerProfile, saveLearnerProfile } from '../api';
 import { BrandHeader } from '../components/BrandHeader';
+import { ContentDownloadsPanel } from '../components/ContentDownloadsPanel';
 import { ACCOUNT_DELETION_URL, PRIVACY_POLICY_URL } from '../config';
 import { persistProfile, profileFromUser } from '../profile';
 import courseCatalogs from '../generated/course-catalogs.json';
@@ -243,6 +244,8 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
             ) : (
               <>
                 {languagesSection}
+                <ContentDownloadsPanel lang={lang} studied={learnerLanguages(profile).map(entry => entry.target)}
+                  targets={learnerLanguages(profile).map(entry => entry.target)} />
                 <Pressable accessibilityRole="button" onPress={() => setIsEditing(true)} style={styles.primary}>
                   <Text style={styles.primaryText}>{ui(lang, 'Editar perfil')}</Text>
                 </Pressable>

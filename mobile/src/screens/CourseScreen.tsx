@@ -771,7 +771,7 @@ export function CourseScreen({
   const confirmExit = useCallback(() => {
     setIsAccountMenuOpen(false);
     Alert.alert(
-      ui(lang, '¿Salir de SpanGlish?'),
+      ui(lang, '¿Salir de Neoglot?'),
       ui(lang, 'Tu usuario quedará guardado para la próxima vez.'),
       [
         { style: 'cancel', text: ui(lang, 'Cancelar') },
@@ -818,7 +818,7 @@ export function CourseScreen({
       const update = await Updates.checkForUpdateAsync();
       if (!update.isAvailable) {
         setUpdateStatus('idle');
-        Alert.alert(ui(lang, 'SpanGlish está actualizado'), releaseVersionLabel(currentVersion));
+        Alert.alert(ui(lang, 'Neoglot está actualizado'), releaseVersionLabel(currentVersion));
         return;
       }
 
@@ -826,7 +826,7 @@ export function CourseScreen({
       const fetchedUpdate = await Updates.fetchUpdateAsync();
       if (!fetchedUpdate.isNew) {
         setUpdateStatus('idle');
-        Alert.alert(ui(lang, 'SpanGlish está actualizado'), releaseVersionLabel(currentVersion));
+        Alert.alert(ui(lang, 'Neoglot está actualizado'), releaseVersionLabel(currentVersion));
         return;
       }
       await saveUpdateReceiptBeforeReload(fetchedUpdate.manifest.id);
@@ -925,7 +925,7 @@ export function CourseScreen({
                 accessible={false}
                 accessibilityIgnoresInvertColors
                 resizeMode="cover"
-                source={require('../../assets/spanglish-header-logo.png')}
+                source={require('../../assets/neoglot-header-logo.png')}
                 style={styles.logo}
               />
             </Pressable>

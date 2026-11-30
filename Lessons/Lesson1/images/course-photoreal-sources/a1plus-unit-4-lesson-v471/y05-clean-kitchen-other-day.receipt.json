@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "c1b5de26-dbe9-4bd1-b5f0-13e9c5bc6ad8",
+  "asset_id": "y05-clean-kitchen-other-day",
+  "pack_sha256": "221ff0f2e4650ded27848f1850ab25299059a628b66fd2d0c052cc42db98a158",
+  "started_at": "2026-11-29T16:40:45.971714+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit Image 1. Keep the place, the furniture, every object, the light, the colors, the framing and the camera position exactly the same; change only what is described below. Photorealistic, one full-bleed 3:2 photograph, no frames, no panels, no split screen. Every visible hand has five natural fingers. No letters, words, numbers, logos or brand marks anywhere.\n\nChange only the clothes of the two people. The woman wears a plain forest-green long-sleeved blouse instead of the terracotta shirt; the boy wears a plain yellow T-shirt instead of the blue shirt. Keep both faces, their hair, their poses and their smiles exactly. They still wipe the same crumbs off the same wooden kitchen table with the same cloths. It must read as the same two people doing the same thing on a different day.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_u4_review_repair_clean_kitchen_v1.webp",
+    "sha256": "babdb585c8aaf4e185ee898bcffac8d0efc820b3624eba9a266947e076544ce1"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "j1UMa-i3Foadz7IPk_PdwAQ",
+  "usage": {
+    "promptTokenCount": 433,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1723,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 175
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038830",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 433,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.86,
+  "output": "output/imagegen/a1plus-unit-4-lesson-v471/y05-clean-kitchen-other-day.png",
+  "sha256": "faa1bb6c737fb3322fb076f8cb8401f92b6699d3aee9a5c7cb067516b71ed020",
+  "byte_count": 1548198,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

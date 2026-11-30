@@ -1,6 +1,6 @@
 # Multilingual phase 4: per-course content download
 
-Status: approved 2026-11-29. PR 1 (packs grouped by course, still bundled) is in progress.
+Status: approved 2026-11-29. PR 1 groups packs by course (still bundled). PR 2 uploads the downloadable packs to R2 under `content/packs/<sha256>.bin` and gates Preview on them. PR 3 adds the Wi-Fi download manager, the one-time copy from the bundle, and profile/QA download controls, with every pack still bundled.
 
 ## Approved decisions (user, 2026-11-29)
 

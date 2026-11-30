@@ -73,8 +73,8 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
   );
   return <ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
     <View style={styles.brandRow}>
-      <Pressable accessibilityRole="button" disabled={actionsDisabled} accessibilityLabel={ui(lang, 'SpanGlish. Volver a las lecciones')} onPress={onLessons} style={styles.brandButton}>
-        <Text style={styles.brand}>SpanGlish</Text>
+      <Pressable accessibilityRole="button" disabled={actionsDisabled} accessibilityLabel={ui(lang, 'Neoglot. Volver a las lecciones')} onPress={onLessons} style={styles.brandButton}>
+        <Text style={styles.brand}>Neoglot</Text>
       </Pressable>
       <Text style={styles.location}>{lessonLabel}</Text>
     </View>

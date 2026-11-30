@@ -9,6 +9,7 @@ import { TUTOR_SUGGESTIONS, tutorContextKey, type TutorContext } from '../lesson
 import type { useLessonTutor } from '../hooks/useLessonTutor';
 import { speakTutor, transcribeTutor } from '../tutorApi';
 import { useTutorVoicePreference } from '../hooks/useTutorVoicePreference';
+import { setTutorVoiceIntent } from '../tutorPresentation';
 import { useTutorReplyReveal } from '../hooks/useTutorReplyReveal';
 import { tutorSpeechQueue } from '../tutorSpeechStream';
 import { playNativeTutorSegment } from '../tutorSpeechPlayback';
@@ -50,6 +51,11 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
   visible.current = tutor.visible && active;
   const cardKey = tutorContextKey(context);
   const { latestKey, reveal, waiting } = useTutorReplyReveal(tutor.messages, cardKey, voiceReplies, voicePreferenceReady);
+  useEffect(() => {
+    if (practice) return;
+    setTutorVoiceIntent(voiceReplies && voicePreferenceReady);
+    return () => setTutorVoiceIntent(false);
+  }, [practice, voiceReplies, voicePreferenceReady]);
 
   const stopVoice = useCallback((revealPending = true) => {
     if (revealPending && speechMessage.current) reveal(speechMessage.current);
@@ -255,7 +261,7 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
           </View>)}
           {tutor.busy || waiting || phase === 'loading' || phase === 'speaking' ? <View style={[styles.status, (tutor.busy || waiting) && styles.pending]}>
             {!practice ? <TutorActivity state={phase === 'speaking' && playback.playing ? 'speaking' : 'thinking'} active={tutor.visible && active} /> : null}
-            <Text accessibilityLiveRegion="polite" style={styles.statusText}>{tutor.busy ? 'Pensando…' : waiting || phase === 'loading' ? 'Preparando voz…' : 'Hablando…'}</Text></View> : null}
+            <Text accessibilityLiveRegion="polite" style={styles.statusText}>{tutor.busy || waiting || phase === 'loading' ? 'Pensando…' : 'Hablando…'}</Text></View> : null}
           {tutor.error ? <View accessibilityLiveRegion="polite"><Text style={styles.error}>{tutor.error}</Text><Pressable accessibilityRole="button" onPress={tutor.retry} style={styles.chip}><Text style={styles.chipText}>Reintentar</Text></Pressable></View> : null}
           {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length > 0 ? <View style={styles.suggestions}>{(practice ? ['Dame una pista.', 'Más fácil, por favor.'] : TUTOR_SUGGESTIONS).map(text => <Pressable key={text} accessibilityRole="button" disabled={voiceBusy}
             onPress={() => void send(text)} style={styles.chip}><Text style={styles.chipText}>{text}</Text></Pressable>)}</View> : null}

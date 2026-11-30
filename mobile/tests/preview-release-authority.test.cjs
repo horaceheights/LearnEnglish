@@ -93,12 +93,13 @@ test('native Preview verifies the requested platforms through the same protected
   for (const excluded of ['backend/app/main.py', 'frontend/app/page.js', '.codex-task-worktrees/task/mobile/app.json', 'mobile/node_modules/react/index.js', 'mobile/.env.local']) {
     assert.equal(ignore.ignores(excluded), true, excluded);
   }
-  for (const included of ['mobile/src/pageCurlGeometry.ts', 'mobile/package-lock.json', 'mobile/assets/icon.png']) {
+  // metro.config.js requires the image-pack script, so the archive must carry mobile/scripts.
+  for (const included of ['mobile/src/pageCurlGeometry.ts', 'mobile/package-lock.json', 'mobile/assets/icon.png', 'mobile/metro.config.js', 'mobile/scripts/prepare-lesson-image-packs.cjs']) {
     assert.equal(ignore.ignores(included), false, included);
   }
   // EAS walks the archive directory by directory and tests the bare entry, so an
   // excluded "mobile" prunes the app before any file below it is considered.
-  for (const included of ['mobile', 'mobile/src', 'mobile/assets']) {
+  for (const included of ['mobile', 'mobile/src', 'mobile/assets', 'mobile/scripts']) {
     assert.equal(ignore.ignores(included), false, included);
   }
 });

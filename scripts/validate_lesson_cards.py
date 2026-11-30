@@ -3281,6 +3281,10 @@ def validate_registered_courses(warnings: list[str]) -> list[str]:
                     urls.add(card.prompt_image_url)
                     urls.update(option.image_url for option in card.options)
                     urls.update(turn.image_url for turn in [*card.audio_turns, *card.answer_audio_turns, *card.success_audio_turns])
+                    timeline = getattr(card, "photo_timeline", None)
+                    if timeline:
+                        # Every day of a Learn photo timeline is a shown photo (2026-11-29).
+                        urls.update((timeline.yesterday, timeline.today, timeline.tomorrow))
                     completion = getattr(getattr(card, "mission_game", None), "completion_scene", None)
                     if completion:
                         urls.add(completion.image_url)

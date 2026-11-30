@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getLesson, getLessons } from '../api';
+import { ContentDownloadsPanel } from '../components/ContentDownloadsPanel';
 import {
   captureDiagnosticError,
   isCrashReportingConfigured,
@@ -302,6 +303,9 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
           ))}
         </View>
       ) : null}
+
+      {/* Multilingual phase 4 (2026-11-29): QA can fetch every course again from the CDN. */}
+      <ContentDownloadsPanel lang="es" qa studied={['en', 'es', 'de', 'fr']} targets={['en', 'es', 'de', 'fr']} />
 
       <Pressable
         accessibilityRole="button"

@@ -387,6 +387,15 @@ def propose_lesson(brief: dict, standards: dict, rejected_pairs=frozenset()) -> 
                 or not item.get("speaker") or item.get("turns")):
             raise BriefError(f"Reply {item['text']!r} needs a question, its speaker and a question picture "
                              "distinct from the reply picture.")
+        timeline = item.get("timeline")
+        if timeline is not None:
+            days = {timeline.get("yesterday"), timeline.get("today")}
+            if (set(timeline) != {"yesterday", "today", "tomorrow", "focus"} or not all(timeline.values())
+                    or len(days) != 2 or timeline["focus"] not in ("yesterday", "today")
+                    or item["image"] != timeline[timeline["focus"]] or item.get("choices") is not False
+                    or any(turn.get("image") not in days for turn in item.get("turns") or [])):
+                raise BriefError(f"The timeline of {item['text']!r} needs yesterday, today and tomorrow photos on a "
+                                 "Learn-only item, its own photo as the focused day, and every turn on one of the two days.")
         for turn in item.get("turns") or []:
             if not all(turn.get(field) for field in ("text", "speaker", "image")):
                 raise BriefError(f"Each turn of {item['text']!r} needs its text, speaker and image.")
@@ -495,6 +504,8 @@ def propose_lesson(brief: dict, standards: dict, rejected_pairs=frozenset()) -> 
             # A Learn take that was replaced keeps its bumped revision, so the rejected
             # asset never comes back from a cache (Lesson 3.1 "Hello." is revision 2).
             learn["audio_revision"] = learn["answer_audio_revision"] = max(item["learn_revision"], item.get("audio_revision", 1))
+        if item.get("timeline"):
+            learn["photo_timeline"] = dict(item["timeline"])
         if brief.get("learn_translation_preview_ms") is not None:
             learn["learn_translation_preview_ms"] = brief["learn_translation_preview_ms"]
         cards.append(learn)

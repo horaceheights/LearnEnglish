@@ -26,6 +26,7 @@ import { saveLearnerProfile } from './src/api';
 import { practiceDays, synchronizeAccount } from './src/accountSync';
 import { progressScope } from './src/accountSession';
 import { practiceWeek, type PracticeWeek } from './src/practiceTime';
+import { seedStudiedCoursePacks } from './src/contentSeeding';
 import {
   activeLearnerLanguage,
   deviceHelpLanguage,
@@ -81,7 +82,7 @@ class AppErrorBoundary extends Component<
     return (
       <SafeAreaView style={styles.crashPage}>
         <View style={styles.crashPanel}>
-          <Text style={styles.crashTitle}>SpanGlish encontró un error</Text>
+          <Text style={styles.crashTitle}>Neoglot encontró un error</Text>
           <Text style={styles.crashText}>{this.state.error.message}</Text>
           {this.state.diagnostic.lessonId ? (
             <View style={styles.diagnosticPanel}>
@@ -133,6 +134,14 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   }, [accountProfile]);
   const [qaHelpLanguage, setQaHelpLanguage] = useState<UiLanguage | null>(null);
   const activeLanguage = activeLearnerLanguage(profile);
+  // Multilingual phase 4 (2026-11-29): copy the studied languages' packs from the
+  // app into the device store once, offline, before the bundle stops carrying them.
+  const studiedKey = learnerLanguages(profile).map(entry => entry.target).join(',');
+  useEffect(() => {
+    if (!studiedKey) return;
+    const timer = setTimeout(() => { void seedStudiedCoursePacks(studiedKey.split(',') as UiLanguage[]); }, 5000);
+    return () => clearTimeout(timer);
+  }, [studiedKey]);
   // This week's goal for the active language, refreshed whenever the home returns.
   const [week, setWeek] = useState<PracticeWeek | null>(null);
   useEffect(() => {
@@ -163,7 +172,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   if (isRestoring) {
     return (
       <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando SpanGlish…" />
+        <PlayfulLoading label="Preparando Neoglot…" />
       </SafeAreaView>
     );
   }
@@ -332,7 +341,7 @@ function StartupUpdateGate({ children }: { children: ReactNode }) {
   if (isCheckingForUpdate) {
     return (
       <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando SpanGlish…" />
+        <PlayfulLoading label="Preparando Neoglot…" />
       </SafeAreaView>
     );
   }
