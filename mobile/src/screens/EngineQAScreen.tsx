@@ -21,7 +21,7 @@ import {
   setDiagnosticContext,
 } from '../diagnostics';
 import { isMissionLesson, lessonNavigationGroups } from '../missionExperience';
-import { mergePreviewLessonSummaries, previewCourseCatalogs } from '../previewLessons';
+import { mergePreviewLessonSummaries, previewCatalogsReady, previewCourseCatalogs } from '../previewLessons';
 import type { Lesson, LessonSummary } from '../types';
 import type { UiLanguage } from '../uiText';
 
@@ -142,6 +142,7 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
         const [backendLessons, storedValue] = await Promise.all([
           getLessons(),
           AsyncStorage.getItem(QA_LOCATION_STORAGE_KEY).catch(() => null),
+          previewCatalogsReady(),
         ]);
         if (!active) return;
 

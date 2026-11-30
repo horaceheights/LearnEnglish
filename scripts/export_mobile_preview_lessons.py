@@ -167,6 +167,51 @@ def lesson_image_memberships(names: list[str]) -> dict[str, list[str] | None]:
     return {name: None if name in core or name not in usage else sorted(usage[name]) for name in names}
 
 
+def catalog_bytes(path: Path) -> bytes:
+    """A course catalog as Git stores it (LF), so every checkout hashes the same bytes."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
+def write_content_index() -> Path:
+    """What the device downloads (multilingual phase 4, PR 4, 2026-11-29): each
+    course's catalog (Preview only) and, for every lesson, the downloadable image
+    packs it needs before it opens. Pinned in the app; no remote manifest is trusted."""
+    import hashlib
+
+    packs_index = json.loads((OUTPUT_ROOT / "bundled-image-packs.json").read_text(encoding="utf-8"))
+    catalogs = {}
+    for descriptor in COURSE_DESCRIPTORS:
+        data = catalog_bytes(ROOT / descriptor["catalogPath"])
+        catalogs[descriptor["id"]] = {
+            "path": descriptor["catalogPath"], "size": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(), "md5": hashlib.md5(data).hexdigest(),
+        }
+    lessons = {}
+    for lesson_id, lesson in LESSONS.items():
+        names, option_names = lesson_images(lesson)
+        names |= {OPTION_MEDIA_VARIANTS[name] for name in option_names if name in OPTION_MEDIA_VARIANTS}
+        missing = sorted(name for name in names if name not in packs_index["images"])
+        if missing:
+            raise SystemExit(f"{lesson_id} uses unpacked images: {', '.join(missing)}")
+        packs = {packs_index["images"][name]["pack"] for name in names}
+        lessons[lesson_id] = sorted(
+            key for key in packs if not packs_index["groups"][packs_index["packs"][key]["group"]]["bundled"]
+        )
+    sequence = [
+        {"id": lesson_id, "course_id": descriptor["id"], "title": LESSONS[lesson_id].title,
+         "sub_lesson_id": getattr(LESSONS[lesson_id], "sub_lesson_id", None),
+         "sub_lesson_title": getattr(LESSONS[lesson_id], "sub_lesson_title", None)}
+        for descriptor in COURSE_DESCRIPTORS for lesson_id in COURSE_LESSONS[descriptor["id"]]
+    ]
+    destination = OUTPUT_ROOT / "content-index.json"
+    destination.write_text(json.dumps({"version": 1, "catalogs": catalogs, "lessons": lessons},
+                                      indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # The result screen's next lesson, in every channel, without the full catalog.
+    (OUTPUT_ROOT / "course-lesson-sequence.json").write_text(
+        json.dumps(sequence, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+    return destination
+
+
 def export_lesson_images() -> int:
     names = lesson_image_names()
     missing = [name for name in names if not (LESSON_IMAGE_ROOT / name).is_file()]
@@ -249,6 +294,7 @@ def main() -> None:
     print(course_destination.relative_to(ROOT))
     image_count = export_lesson_images()
     print(f"Bundled {image_count} required lesson images for Expo Preview.")
+    print(write_content_index().relative_to(ROOT))
 
 
 if __name__ == "__main__":
