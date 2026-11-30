@@ -13,6 +13,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ConnectivityBanner } from './src/components/ConnectivityBanner';
 import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
+import { LessonContentGate } from './src/components/LessonContentGate';
 import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
 import { PlayfulLoading } from './src/components/PlayfulLoading';
 import {
@@ -26,7 +27,7 @@ import { saveLearnerProfile } from './src/api';
 import { practiceDays, synchronizeAccount } from './src/accountSync';
 import { progressScope } from './src/accountSession';
 import { practiceWeek, type PracticeWeek } from './src/practiceTime';
-import { seedStudiedCoursePacks } from './src/contentSeeding';
+import { autoDownloadStudied } from './src/contentDownloads';
 import {
   activeLearnerLanguage,
   deviceHelpLanguage,
@@ -42,6 +43,7 @@ import { LessonScreen } from './src/screens/LessonScreen';
 import { LanguageMenuScreen } from './src/screens/LanguageMenuScreen';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { UiLanguageContext, helpLanguageForLesson, targetLanguageForLesson, type UiLanguage } from './src/uiLanguage';
+import type { TargetLanguage } from './src/uiText';
 import { useConnectivity } from './src/hooks/useConnectivity';
 import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
@@ -139,8 +141,8 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   const studiedKey = learnerLanguages(profile).map(entry => entry.target).join(',');
   useEffect(() => {
     if (!studiedKey) return;
-    const timer = setTimeout(() => { void seedStudiedCoursePacks(studiedKey.split(',') as UiLanguage[]); }, 5000);
-    return () => clearTimeout(timer);
+    // Studied languages download on Wi-Fi in the background (phase 4, PR 4, 2026-11-29).
+    return autoDownloadStudied(studiedKey.split(',') as TargetLanguage[]);
   }, [studiedKey]);
   // This week's goal for the active language, refreshed whenever the home returns.
   const [week, setWeek] = useState<PracticeWeek | null>(null);
@@ -231,6 +233,8 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       <UiLanguageContext.Provider value={lessonHelp}>
       <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
         lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
+      <LessonContentGate key={`gate-${screen.lessonId}`} lang={lessonHelp} lessonId={screen.lessonId}
+        onExit={() => setScreen(screen.qaMode ? { name: 'qa' } : { name: 'course' })}>
       <LessonScreen
         key={screen.lessonId}
         initialCardIndex={screen.initialCardIndex}
@@ -242,6 +246,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         profile={profile}
         qaMode={screen.qaMode}
       />
+      </LessonContentGate>
       </LessonPracticeFrame>
       </UiLanguageContext.Provider>
     );

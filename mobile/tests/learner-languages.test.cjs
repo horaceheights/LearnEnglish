@@ -25,7 +25,7 @@ const german = { target: 'de', help: 'en', dailyMinutes: 10, daysPerWeek: 5, sta
 
 test('onboarding offers each taught language with only its complete help languages', () => {
   const offers = plain(api.languageOffers(catalogs)).map(({ target, help }) => [target, help]);
-  assert.deepEqual(offers, [['en', ['es']], ['es', ['en']], ['de', ['en']], ['fr', []], ['pt', ['en', 'es', 'de', 'fr']]]);
+  assert.deepEqual(offers, [['en', ['es']], ['es', ['en']], ['de', ['en']], ['fr', ['en']], ['pt', ['en', 'es', 'de', 'fr']]]);
 });
 
 test('a help language must be offered by every course of the target', () => {

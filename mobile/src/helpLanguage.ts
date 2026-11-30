@@ -54,7 +54,7 @@ export function localizeLesson<T extends Lesson>(lesson: T, helpLanguage: UiLang
  */
 export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage | null {
   if (card.target_language === 'it') return null;
-  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'pt' ? 'en' : 'es';
+  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'fr' || card.target_language === 'pt' ? 'en' : 'es';
 }
 
 /**

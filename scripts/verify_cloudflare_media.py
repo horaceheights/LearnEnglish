@@ -35,6 +35,12 @@ def missing_content_packs(manifest):
         entry = manifest['objects'].get(f"content/packs/{pack['sha256']}.bin")
         if entry != {'sha256': pack['sha256'], 'bytes': pack['size']}:
             errors.append(f'content pack {key} is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs')
+    # Preview downloads each course's lesson catalog (phase 4, PR 4, 2026-11-29).
+    content = json.loads((ROOT/'mobile/src/generated/content-index.json').read_text(encoding='utf-8'))
+    for course_id, catalog in content['catalogs'].items():
+        entry = manifest['objects'].get(f"content/catalogs/{catalog['sha256']}.json")
+        if entry != {'sha256': catalog['sha256'], 'bytes': catalog['size']}:
+            errors.append(f'course catalog {course_id} is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs')
     return errors
 
 def main():

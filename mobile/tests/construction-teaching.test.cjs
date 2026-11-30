@@ -28,8 +28,8 @@ test('additional registered courses explain every reachable construction swap', 
         const result = constructionMistakeHint(card, swap(card, a, b));
         if (plan.labels[a] === plan.labels[b]) assert.equal(result, '', context);
         else {
-          // German, Spanish and Portuguese course cards teach English speakers, so their frame is English.
-          const frame = card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'pt' ? 'You put ' : 'Pusiste ';
+          // German, Spanish, French and Portuguese course cards teach English speakers, so their frame is English.
+          const frame = ['de', 'es', 'fr', 'pt'].includes(card.target_language) ? 'You put ' : 'Pusiste ';
           assert.ok(result.startsWith(frame), `${context}: missing specific correction`);
           assert.ok(result.length <= 230, `${context}: ${result.length} characters: ${result}`);
           assert.doesNotMatch(result, /undefined|“\s*”/, context);
