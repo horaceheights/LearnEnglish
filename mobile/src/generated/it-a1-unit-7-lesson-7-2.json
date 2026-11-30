@@ -25,6 +25,7 @@
     "dell'acqua",
     "di",
     "d\u00e0",
+    "e",
     "ecco",
     "favore",
     "grazie",
@@ -115,7 +116,7 @@
       "spanish_translation": "How are you? I am happy.",
       "pedagogy_note": "Ported from es-a1 7.2 L1: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-co-teacher",
       "audio_turns": [
         {
           "text": "Come stai?",
@@ -177,7 +178,7 @@
       "spanish_translation": "How is she? She is sad.",
       "pedagogy_note": "Ported from es-a1 7.2 L2: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-character",
       "audio_turns": [
         {
           "text": "Come sta lei?",
@@ -222,7 +223,7 @@
     {
       "slide_id": "L3",
       "interaction_type": "teach",
-      "prompt": "Come sta il nonno? Il nonno \u00e8 stanco.",
+      "prompt": "E il nonno, come sta? Il nonno \u00e8 stanco.",
       "target_language": "it",
       "stage": "Learn",
       "correct_option_id": "l3-model",
@@ -230,19 +231,19 @@
         {
           "id": "l3-model",
           "image_url": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
-          "label": "Come sta il nonno? Il nonno \u00e8 stanco."
+          "label": "E il nonno, come sta? Il nonno \u00e8 stanco."
         }
       ],
-      "audio_text": "Come sta il nonno? Il nonno \u00e8 stanco.",
+      "audio_text": "E il nonno, come sta? Il nonno \u00e8 stanco.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "How is the grandfather? The grandfather is tired.",
       "pedagogy_note": "Ported from es-a1 7.2 L3: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-character",
       "audio_turns": [
         {
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "speaker_role": "it-teacher",
           "image_url": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp"
         },
@@ -256,9 +257,9 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "it-a1-unit-7-lesson-7-2-c003-prompt-turn-1-94070c5d227c3d873ce7",
+          "id": "it-a1-unit-7-lesson-7-2-c003-prompt-turn-1-1acc6616160cd1b94585",
           "purpose": "prompt-turn-1",
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
@@ -301,7 +302,7 @@
       "spanish_translation": "How is the baby? The baby is hungry.",
       "pedagogy_note": "Ported from es-a1 7.2 L4: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-character",
       "audio_turns": [
         {
           "text": "Come sta il beb\u00e8?",
@@ -363,7 +364,7 @@
       "spanish_translation": "How are you? I am thirsty.",
       "pedagogy_note": "Ported from es-a1 7.2 L5: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-co-teacher",
       "audio_turns": [
         {
           "text": "Come stai?",
@@ -538,7 +539,7 @@
     {
       "slide_id": "R3",
       "interaction_type": "i2t2",
-      "prompt": "Come sta il nonno?",
+      "prompt": "E il nonno, come sta?",
       "target_language": "it",
       "stage": "Recognize",
       "correct_option_id": "il-nonno-e-stanco",
@@ -556,7 +557,7 @@
           "spanish_translation": "The grandfather is happy."
         }
       ],
-      "audio_text": "Come sta il nonno?",
+      "audio_text": "E il nonno, come sta?",
       "answer_audio_text": "Il nonno \u00e8 stanco.",
       "prompt_image_url": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
       "spanish_translation": "The grandfather is tired.",
@@ -575,9 +576,9 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "it-a1-unit-7-lesson-7-2-c008-prompt-3ed8325d9b5d5431b9d0",
+          "id": "it-a1-unit-7-lesson-7-2-c008-prompt-f9e692fb6c9b0411205a",
           "purpose": "prompt",
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
@@ -942,7 +943,7 @@
       "spanish_translation": "How are you? I am happy.",
       "pedagogy_note": "Ported from es-a1 7.2 A1: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-co-teacher",
       "audio_turns": [
         {
           "text": "Come stai?",
@@ -983,14 +984,14 @@
           "revision": 1
         },
         {
-          "id": "it-a1-unit-7-lesson-7-2-c014-answer-f03ba6047d2196796864",
+          "id": "it-a1-unit-7-lesson-7-2-c014-answer-c25cc4dd04b589bff666",
           "purpose": "answer",
           "text": "Sono felice.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "text-only:ecf40e383aeca4f543a6",
           "semantic_role": "answer",
-          "speaker_role": "answer",
+          "speaker_role": "it-co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -1023,7 +1024,7 @@
       "spanish_translation": "How is she? She is sad.",
       "pedagogy_note": "Ported from es-a1 7.2 A2: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-character",
       "audio_turns": [
         {
           "text": "Come sta lei?",
@@ -1064,14 +1065,14 @@
           "revision": 1
         },
         {
-          "id": "it-a1-unit-7-lesson-7-2-c015-answer-9b7753e22af00c342611",
+          "id": "it-a1-unit-7-lesson-7-2-c015-answer-b1aaa09afc07b737b3f4",
           "purpose": "answer",
           "text": "Lei \u00e8 triste.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "text-only:214e18babe44be586195",
           "semantic_role": "answer",
-          "speaker_role": "answer",
+          "speaker_role": "it-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -1098,16 +1099,16 @@
           "spanish_translation": "The grandfather is happy."
         }
       ],
-      "audio_text": "Come sta il nonno? Il nonno \u00e8 stanco.",
+      "audio_text": "E il nonno, come sta? Il nonno \u00e8 stanco.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "How is the grandfather? The grandfather is tired.",
       "pedagogy_note": "Ported from es-a1 7.2 A3: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-character",
       "audio_turns": [
         {
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "speaker_role": "it-teacher",
           "image_url": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp"
         },
@@ -1121,9 +1122,9 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "it-a1-unit-7-lesson-7-2-c016-prompt-turn-1-c81969d1590d265e22bc",
+          "id": "it-a1-unit-7-lesson-7-2-c016-prompt-turn-1-d15208b51ce36f412236",
           "purpose": "prompt-turn-1",
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
@@ -1145,14 +1146,14 @@
           "revision": 1
         },
         {
-          "id": "it-a1-unit-7-lesson-7-2-c016-answer-edcfdd7adf7aedf96044",
+          "id": "it-a1-unit-7-lesson-7-2-c016-answer-75db43e12fac60bd5793",
           "purpose": "answer",
           "text": "Il nonno \u00e8 stanco.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "text-only:03578652dd84b9af4ca7",
           "semantic_role": "answer",
-          "speaker_role": "answer",
+          "speaker_role": "it-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -1191,7 +1192,7 @@
       "spanish_translation": "How is the baby? The baby is hungry.",
       "pedagogy_note": "Ported from es-a1 7.2 A4: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-character",
       "audio_turns": [
         {
           "text": "Come sta il beb\u00e8?",
@@ -1232,14 +1233,14 @@
           "revision": 1
         },
         {
-          "id": "it-a1-unit-7-lesson-7-2-c017-answer-98526f3a0286c50992d1",
+          "id": "it-a1-unit-7-lesson-7-2-c017-answer-8b0048f734b0df87c81b",
           "purpose": "answer",
           "text": "Il beb\u00e8 ha fame.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "text-only:6ef6c846e2eac97addaa",
           "semantic_role": "answer",
-          "speaker_role": "answer",
+          "speaker_role": "it-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -1278,7 +1279,7 @@
       "spanish_translation": "How are you? I am thirsty.",
       "pedagogy_note": "Ported from es-a1 7.2 A5: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-co-teacher",
       "audio_turns": [
         {
           "text": "Come stai?",
@@ -1319,14 +1320,14 @@
           "revision": 1
         },
         {
-          "id": "it-a1-unit-7-lesson-7-2-c018-answer-010a50dc119279a03650",
+          "id": "it-a1-unit-7-lesson-7-2-c018-answer-fdcfa89aa781ce270511",
           "purpose": "answer",
           "text": "Ho sete.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "text-only:dcf61120586fb78154d4",
           "semantic_role": "answer",
-          "speaker_role": "answer",
+          "speaker_role": "it-co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -1422,7 +1423,7 @@
       "spanish_translation": "Can I have water, please? Here is your water.",
       "pedagogy_note": "Ported from es-a1 7.2 A7: the same teaching step in Italian.",
       "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "answer_audio_speaker": "it-teacher",
       "audio_turns": [
         {
           "text": "Mi d\u00e0 dell'acqua, per favore?",
@@ -1727,7 +1728,7 @@
     {
       "slide_id": "S5",
       "interaction_type": "speak",
-      "prompt": "Come sta il nonno?",
+      "prompt": "E il nonno, come sta?",
       "target_language": "it",
       "stage": "Speak",
       "correct_option_id": "s5-model",
@@ -1735,10 +1736,10 @@
         {
           "id": "s5-model",
           "image_url": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
-          "label": "Come sta il nonno?"
+          "label": "E il nonno, come sta?"
         }
       ],
-      "audio_text": "Come sta il nonno?",
+      "audio_text": "E il nonno, come sta?",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "How is the grandfather?",
@@ -1749,9 +1750,9 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "it-a1-unit-7-lesson-7-2-c026-prompt-6f0ea28e2053fbe0fa27",
+          "id": "it-a1-unit-7-lesson-7-2-c026-prompt-9491b1c32d231007ed32",
           "purpose": "prompt",
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "mode": "pronunciation_slow",
           "variant": "split-ing",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
@@ -1761,9 +1762,9 @@
           "revision": 1
         },
         {
-          "id": "it-a1-unit-7-lesson-7-2-c026-answer-c29550784f961e7a8229",
+          "id": "it-a1-unit-7-lesson-7-2-c026-answer-45b7ba7aa61387b5b325",
           "purpose": "answer",
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
@@ -2463,28 +2464,28 @@
     {
       "slide_id": "U5",
       "interaction_type": "complete2",
-      "prompt": "Come sta ___ ___?",
+      "prompt": "E il nonno, ___ ___?",
       "target_language": "it",
       "stage": "Use",
-      "correct_option_id": "il",
+      "correct_option_id": "come",
       "correct_option_ids": [
-        "il",
-        "nonno"
+        "come",
+        "sta"
       ],
       "options": [
         {
-          "id": "il",
+          "id": "come",
           "image_url": "",
-          "label": "il"
+          "label": "come"
         },
         {
-          "id": "nonno",
+          "id": "sta",
           "image_url": "",
-          "label": "nonno"
+          "label": "sta"
         }
       ],
-      "audio_text": "Come sta il nonno?",
-      "answer_audio_text": "Come sta il nonno?",
+      "audio_text": "E il nonno, come sta?",
+      "answer_audio_text": "E il nonno, come sta?",
       "prompt_image_url": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
       "spanish_translation": "How is the grandfather?",
       "pedagogy_note": "Ported from es-a1 7.2 U5: the same teaching step in Italian.",
@@ -2494,9 +2495,9 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "it-a1-unit-7-lesson-7-2-c040-prompt-6b13b24f6f67a21d0fba",
+          "id": "it-a1-unit-7-lesson-7-2-c040-prompt-e568892b65e8f396894f",
           "purpose": "prompt",
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
@@ -2506,9 +2507,9 @@
           "revision": 1
         },
         {
-          "id": "it-a1-unit-7-lesson-7-2-c040-answer-9d634acd697d094eb67e",
+          "id": "it-a1-unit-7-lesson-7-2-c040-answer-e3ae939f9554c8f5bb3e",
           "purpose": "answer",
-          "text": "Come sta il nonno?",
+          "text": "E il nonno, come sta?",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp",
