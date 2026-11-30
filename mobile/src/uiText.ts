@@ -823,6 +823,11 @@ export const UI_GERMAN: Readonly<Record<string, string>> = {
   "Conéctate a una red Wi-Fi para descargar.": "Verbinde dich mit einem WLAN, um herunterzuladen.",
   "No hay espacio suficiente en el teléfono.": "Auf dem Telefon ist nicht genug Speicherplatz.",
   "Algunas descargas fallaron. Intenta de nuevo.": "Einige Downloads sind fehlgeschlagen. Versuche es noch einmal.",
+  "Las fotos de esta lección se descargan solo con Wi-Fi.": "Die Fotos dieser Lektion werden nur über WLAN geladen.",
+  "Descargando las fotos de esta lección… {done} de {total}": "Lade die Fotos dieser Lektion… {done} von {total}",
+  "Descargando las fotos de esta lección…": "Lade die Fotos dieser Lektion…",
+  "Fotos de este idioma: {stored} de {size}. Se descargan con Wi-Fi.": "Fotos dieser Sprache: {stored} von {size}. Sie werden über WLAN geladen.",
+  "Descargando las fotos de este idioma… {done} de {total}": "Lade die Fotos dieser Sprache… {done} von {total}",
 };
 
 export const UI_FRENCH: Readonly<Record<string, string>> = {
@@ -1204,6 +1209,11 @@ export const UI_FRENCH: Readonly<Record<string, string>> = {
   "Conéctate a una red Wi-Fi para descargar.": "Connecte-toi à un réseau Wi-Fi pour télécharger.",
   "No hay espacio suficiente en el teléfono.": "Il n'y a pas assez d'espace sur le téléphone.",
   "Algunas descargas fallaron. Intenta de nuevo.": "Certains téléchargements ont échoué. Réessaie.",
+  "Las fotos de esta lección se descargan solo con Wi-Fi.": "Les photos de cette leçon se téléchargent uniquement en Wi-Fi.",
+  "Descargando las fotos de esta lección… {done} de {total}": "Téléchargement des photos de cette leçon… {done} sur {total}",
+  "Descargando las fotos de esta lección…": "Téléchargement des photos de cette leçon…",
+  "Fotos de este idioma: {stored} de {size}. Se descargan con Wi-Fi.": "Photos de cette langue : {stored} sur {size}. Elles se téléchargent en Wi-Fi.",
+  "Descargando las fotos de este idioma… {done} de {total}": "Téléchargement des photos de cette langue… {done} sur {total}",
 };
 
 const UI_TABLES: Readonly<Record<Exclude<UiLanguage, 'es'>, Readonly<Record<string, string>>>> = {
