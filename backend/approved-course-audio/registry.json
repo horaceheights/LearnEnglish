@@ -986716,6 +986716,69 @@
           "basis": "Operator explicitly confirmed this recording's natural pronunciation with --reviewed-take."
         }
       }
+    },
+    "a394569d3abf8c37a1ad03092c6e033b7562dd85a4cedc09ce59be4826aec54e": {
+      "file": "takes/a394569d3abf8c37a1ad03092c6e033b7562dd85a4cedc09ce59be4826aec54e.mp3",
+      "audio_sha256": "a394569d3abf8c37a1ad03092c6e033b7562dd85a4cedc09ce59be4826aec54e",
+      "bytes": 82798,
+      "text": "O esposo e a esposa estão falando. O gato está dormindo.",
+      "compatible_speaker_roles": [
+        "pt-teacher"
+      ],
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "compatible_modes": [
+        "prompt"
+      ],
+      "compatible_variants": [
+        "answer"
+      ],
+      "provenance": {
+        "source": "elevenlabs-offline-render",
+        "provider": "elevenlabs-premium",
+        "model_id": "eleven_v4",
+        "narrator": "portuguese-teacher",
+        "voice_id": "fUAUU80st9SqdYx319Zk",
+        "provider_output_format": "mp3_44100_128",
+        "seed": 1101,
+        "settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.8
+        },
+        "stored_media": {
+          "container": "mp3",
+          "codec": "mp3float",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "bit_rate_bps": 128000
+        },
+        "processing": [
+          "Original ElevenLabs v4 provider bytes; no post-processing."
+        ],
+        "generated_at": "2026-11-30T06:27:50.226443+00:00",
+        "approved_at": "2026-11-30T06:33:30.590802+00:00",
+        "request_id": "bnkry0iDym2DqpU7081A",
+        "trace_id": "d41ff8106e9114ffbbf983dcd051307f",
+        "character_cost": 25,
+        "incremental_character_cost": 25,
+        "provider_requests": [
+          {
+            "model_id": "eleven_v4",
+            "text": "O esposo e a esposa estão falando. O gato está dormindo.",
+            "character_cost": 25,
+            "incremental_character_cost": 25,
+            "character_cost_source": "provider-header",
+            "character_cost_header": "25",
+            "staged_reuse": false,
+            "request_id": "bnkry0iDym2DqpU7081A",
+            "trace_id": "d41ff8106e9114ffbbf983dcd051307f"
+          }
+        ],
+        "review": {
+          "status": "operator-listening-approved",
+          "audio_sha256": "a394569d3abf8c37a1ad03092c6e033b7562dd85a4cedc09ce59be4826aec54e",
+          "basis": "Operator explicitly confirmed this recording's natural pronunciation with --reviewed-take."
+        }
+      }
     }
   },
   "bindings": {
@@ -1228020,6 +1228083,11 @@
     "pt-a1-unit-1-lesson-1-12-c028-answer-f48687af1de1e498edea": {
       "take_id": "d3211284ba88c29e9e7ccf7c1695b371adc15384b49e84ae4f1695ec2a554ff8",
       "approved_at": "2026-11-29T23:46:09.761146+00:00",
+      "approval_note": "Installed after explicit listening review of these exact bytes."
+    },
+    "pt-a1-unit-1-lesson-1-12-c029-answer-b4c6186ea63b5fa777d5": {
+      "take_id": "a394569d3abf8c37a1ad03092c6e033b7562dd85a4cedc09ce59be4826aec54e",
+      "approved_at": "2026-11-30T06:33:30.590802+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
     },
     "pt-a1-unit-1-lesson-1-12-c029-answer-ff4667c3227f529ae66c": {
