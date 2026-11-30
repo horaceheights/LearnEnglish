@@ -5,20 +5,20 @@ import { ContentDownloadError } from '../courseContent';
 import { deleteLanguage, downloadLanguage, downloadProgress, languageStatus } from '../contentDownloads';
 import { formatMegabytes } from '../contentPlan';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES } from '../learnerLanguages';
-import { ui, type UiLanguage } from '../uiText';
+import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 import { useContentDownloadsVersion } from './CourseDownloadBanner';
 
 /** Download size, progress and delete for each language (multilingual phase 4,
  * 2026-11-29). Downloads run on Wi-Fi only. In QA every taught language is
  * listed and can be fetched again from the CDN to test the network path. */
 export function ContentDownloadsPanel({ lang, targets, studied, qa = false }: {
-  lang: UiLanguage; targets: UiLanguage[]; studied: UiLanguage[]; qa?: boolean;
+  lang: UiLanguage; targets: TargetLanguage[]; studied: TargetLanguage[]; qa?: boolean;
 }) {
   useContentDownloadsVersion();
   const [message, setMessage] = useState('');
   const progress = downloadProgress();
 
-  const download = (target: UiLanguage, fresh: boolean) => {
+  const download = (target: TargetLanguage, fresh: boolean) => {
     setMessage('');
     downloadLanguage(target, fresh).catch(error => setMessage(error instanceof ContentDownloadError
       ? ui(lang, error.message) : ui(lang, 'Algunas descargas fallaron. Intenta de nuevo.')));

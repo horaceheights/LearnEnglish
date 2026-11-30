@@ -43,6 +43,7 @@ import { LessonScreen } from './src/screens/LessonScreen';
 import { LanguageMenuScreen } from './src/screens/LanguageMenuScreen';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { UiLanguageContext, helpLanguageForLesson, targetLanguageForLesson, type UiLanguage } from './src/uiLanguage';
+import type { TargetLanguage } from './src/uiText';
 import { useConnectivity } from './src/hooks/useConnectivity';
 import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
@@ -141,7 +142,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   useEffect(() => {
     if (!studiedKey) return;
     // Studied languages download on Wi-Fi in the background (phase 4, PR 4, 2026-11-29).
-    return autoDownloadStudied(studiedKey.split(',') as UiLanguage[]);
+    return autoDownloadStudied(studiedKey.split(',') as TargetLanguage[]);
   }, [studiedKey]);
   // This week's goal for the active language, refreshed whenever the home returns.
   const [week, setWeek] = useState<PracticeWeek | null>(null);

@@ -100,7 +100,10 @@ def apply_help_translations(payload: dict[str, Any], course_id: str) -> dict[str
                 translated = [translate(text, table, lesson_id) for text in texts]
                 if all(item is not None for item in translated):
                     entries[lang] = translated if isinstance(obj[key], list) else translated[0]
-            obj[f"{key}{I18N_SUFFIX}"] = entries
+            # A lesson file may carry its own `_i18n` map (schemas.HelpTextModel);
+            # its entries win over the course file's.
+            authored = obj.get(f"{key}{I18N_SUFFIX}")
+            obj[f"{key}{I18N_SUFFIX}"] = {**entries, **(authored if isinstance(authored, dict) else {})}
 
     if tables:
         _walk(payload, True, visit)
@@ -123,12 +126,19 @@ def summary_help_translations(summary: dict[str, Any], course_id: str) -> dict[s
 
 
 def missing_help_translations(payloads: list[dict[str, Any]], course_id: str, language: str) -> list[tuple[str, str]]:
-    """(lesson id, source text) for every help string without a translation."""
+    """(lesson id, source text) for every help string without a translation,
+    either in the course file or authored in the lesson file itself."""
     table = translation_table(course_id, language) or {"strings": {}, "overrides": {}}
     missing: list[tuple[str, str]] = []
     for payload in payloads:
         lesson_id = str(payload.get("id", ""))
-        for text in dict.fromkeys(lesson_help_strings(payload)):
-            if translate(text, table, lesson_id) is None:
-                missing.append((lesson_id, text))
-    return missing
+
+        def visit(obj: dict[str, Any], named: bool) -> None:
+            for key, texts in _help_values(obj, named):
+                authored = obj.get(f"{key}{I18N_SUFFIX}")
+                if isinstance(authored, dict) and authored.get(language):
+                    continue
+                missing.extend((lesson_id, text) for text in texts if translate(text, table, lesson_id) is None)
+
+        _walk(payload, True, visit)
+    return list(dict.fromkeys(missing))

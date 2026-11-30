@@ -63,10 +63,13 @@ export function helpField(source: object | null | undefined, key: string, helpLa
 /**
  * The help language each hand-written mistake-explanation module is written in:
  * English lessons explain in Spanish (choiceTeaching, constructionTeaching);
- * German and Spanish lessons explain in English (germanTeaching, spanishTeaching).
+ * German, Spanish and Portuguese lessons explain in English (germanTeaching,
+ * spanishTeaching, portugueseTeaching). Italian lessons have no hand-written
+ * module (null): every pair shows the approved fallback.
  */
-export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage {
-  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'fr' ? 'en' : 'es';
+export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage | null {
+  if (card.target_language === 'it') return null;
+  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'fr' || card.target_language === 'pt' ? 'en' : 'es';
 }
 
 /**
@@ -75,5 +78,6 @@ export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_langua
  * with its help-language translation.
  */
 export function hasWrittenMistakeHelp(card: Pick<LessonCard, 'target_language'>, helpLanguage?: UiLanguage | null) {
-  return !helpLanguage || helpLanguage === writtenMistakeHelpLanguage(card);
+  const written = writtenMistakeHelpLanguage(card);
+  return written !== null && (!helpLanguage || helpLanguage === written);
 }

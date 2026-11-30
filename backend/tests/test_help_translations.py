@@ -52,6 +52,13 @@ class HelpTranslationTests(unittest.TestCase):
         card = apply_help_translations(lesson, "de-a1")["cards"][0]
         self.assertEqual(card["spanish_translation_i18n"], {})
 
+    def test_a_lesson_files_own_translation_wins(self):
+        lesson = self.german_lesson()
+        card = next(card for card in lesson["cards"] if card.get("spanish_translation") == "A boy")
+        card["spanish_translation_i18n"] = {"es": "Un muchacho", "fr": "Un garçon"}
+        apply_help_translations(lesson, "de-a1")
+        self.assertEqual(card["spanish_translation_i18n"], {"es": "Un muchacho", "fr": "Un garçon"})
+
     def test_lesson_overrides_win(self):
         table = translation_table("de-a1", "es")
         lesson_id = "de-a1-unit-1-lesson-1-1"

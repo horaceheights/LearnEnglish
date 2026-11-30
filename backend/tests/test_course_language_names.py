@@ -15,6 +15,7 @@ COURSE_LANGUAGES = {
     "es_a1": "Spanish",
     "es_a1_plus": "Spanish",
     "fr_a1": "French",
+    "pt_a1": "Portuguese",
 }
 LANGUAGE_NAMES = ("German", "Spanish", "French", "Portuguese", "Italian")
 

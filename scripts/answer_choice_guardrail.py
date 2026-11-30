@@ -169,7 +169,7 @@ def analyze_bank(card):
         return "images", hard, conflicts
     if not all(labels):
         return "invalid", ["missing option text or partially labeled image bank"], conflicts
-    if value(card, "target_language") in ("de", "es"):
+    if value(card, "target_language") in ("de", "es", "pt"):
         return analyze_german_bank(labels)
     if value(card, "target_language") == "fr":
         return analyze_german_bank(labels, FRENCH_TOKEN)

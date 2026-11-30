@@ -1,5 +1,5 @@
 import { addPractice, mergePractice, type PracticeDay, type PracticeEntry } from './practiceTime';
-import type { UiLanguage } from './uiText';
+import type { TargetLanguage } from './uiText';
 
 type Storage = { getItem(key: string): Promise<string | null>; setItem(key: string, value: string): Promise<void> };
 
@@ -21,7 +21,7 @@ export function createPracticeStore(storage: Storage) {
   const write = (scope: string, entries: PracticeEntry[]) => storage.setItem(key(scope), JSON.stringify(entries));
   return {
     load: (scope: string) => change(() => read(scope)),
-    record(scope: string, target: UiLanguage, day: string, seconds: number) { return change(async () => {
+    record(scope: string, target: TargetLanguage, day: string, seconds: number) { return change(async () => {
       const entries = addPractice(await read(scope), target, day, seconds);
       await write(scope, entries); return entries;
     }); },

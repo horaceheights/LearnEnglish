@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 
 import courseCatalogs from './generated/course-catalogs.json';
-import { isUiLanguage, type UiLanguage } from './uiText';
+import { isTargetLanguage, isUiLanguage, type TargetLanguage, type UiLanguage } from './uiText';
 
 export type { UiLanguage } from './uiText';
 
@@ -48,9 +48,9 @@ export function uiLanguageForLesson(lessonId?: string | null): UiLanguage {
 }
 
 /** The language a course teaches. */
-export function targetLanguageForCourse(courseIdOrLevel?: string | null): UiLanguage | null {
+export function targetLanguageForCourse(courseIdOrLevel?: string | null): TargetLanguage | null {
   const target = courseByIdOrLevel(courseIdOrLevel)?.targetLanguage;
-  return isUiLanguage(target) ? target : null;
+  return isTargetLanguage(target) ? target : null;
 }
 
 /** Help languages a course offers: only those whose content is complete. */
@@ -59,9 +59,9 @@ export function helpLanguagesForCourse(courseIdOrLevel?: string | null): UiLangu
 }
 
 /** The language taught by the course that owns a lesson. */
-export function targetLanguageForLesson(lessonId?: string | null): UiLanguage | null {
+export function targetLanguageForLesson(lessonId?: string | null): TargetLanguage | null {
   const target = courseOfLesson(lessonId)?.targetLanguage;
-  return isUiLanguage(target) ? target : null;
+  return isTargetLanguage(target) ? target : null;
 }
 
 /**

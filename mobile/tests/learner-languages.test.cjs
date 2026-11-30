@@ -25,7 +25,7 @@ const german = { target: 'de', help: 'en', dailyMinutes: 10, daysPerWeek: 5, sta
 
 test('onboarding offers each taught language with only its complete help languages', () => {
   const offers = plain(api.languageOffers(catalogs)).map(({ target, help }) => [target, help]);
-  assert.deepEqual(offers, [['en', ['es']], ['es', ['en']], ['de', ['en']], ['fr', ['en']]]);
+  assert.deepEqual(offers, [['en', ['es']], ['es', ['en']], ['de', ['en']], ['fr', ['en']], ['pt', ['en', 'es', 'de', 'fr']]]);
 });
 
 test('a help language must be offered by every course of the target', () => {
@@ -81,7 +81,7 @@ test('the app routes every learner without a language through onboarding', () =>
 
 test('each session studies one language: the header flag leads to the language menu', () => {
   // User decision 2026-11-29: no switcher row on the course home.
-  assert.deepEqual({ ...api.LANGUAGE_FLAGS }, { en: '🇺🇸', es: '🇲🇽', de: '🇩🇪', fr: '🇫🇷' });
+  assert.deepEqual({ ...api.LANGUAGE_FLAGS }, { en: '🇺🇸', es: '🇲🇽', de: '🇩🇪', fr: '🇫🇷', it: '🇮🇹', pt: '🇧🇷' });
   const course = read('src/screens/CourseScreen.tsx');
   assert.doesNotMatch(course, /onSwitchLanguage|studiedLanguages|Añadir idioma/);
   assert.match(course, /onPress=\{onOpenLanguageMenu\}/);
