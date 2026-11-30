@@ -3,6 +3,7 @@ import { spanishTranslationFor } from './sentenceTranslations';
 import { constructionMistakeHint, isOrderedCompletion } from './constructionTeaching';
 import { relationalChoiceHint } from './choiceTeaching';
 import { germanChoiceHint } from './germanTeaching';
+import { portugueseChoiceHint } from './portugueseTeaching';
 import { spanishChoiceHint } from './spanishTeaching';
 import { hasWrittenMistakeHelp } from './helpLanguage';
 import { ui, type UiLanguage } from './uiText';
@@ -1005,6 +1006,7 @@ export function lessonMistakeHint(card: LessonCard, selected?: string | string[]
   // German cards never fall through to the English/Spanish meaning rules below.
   if (card.target_language === 'de') return germanChoiceHint(card, selectedIds[0]);
   if (card.target_language === 'es') return spanishChoiceHint(card, selectedIds[0]);
+  if (card.target_language === 'pt') return portugueseChoiceHint(card, selectedIds[0]);
   const slot = Math.max(0, ids.findIndex((id, index) => selectedIds[index] !== id));
   const labels = ids.map((id) => card.options.find((option) => option.id === id)?.label || '');
   const correctOption = card.options.find((option) => option.id === ids[slot]);

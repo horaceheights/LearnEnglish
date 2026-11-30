@@ -28,8 +28,8 @@ test('additional registered courses explain every reachable construction swap', 
         const result = constructionMistakeHint(card, swap(card, a, b));
         if (plan.labels[a] === plan.labels[b]) assert.equal(result, '', context);
         else {
-          // German and Spanish course cards teach English speakers, so their frame is English.
-          const frame = card.target_language === 'de' || card.target_language === 'es' ? 'You put ' : 'Pusiste ';
+          // German, Spanish and Portuguese course cards teach English speakers, so their frame is English.
+          const frame = card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'pt' ? 'You put ' : 'Pusiste ';
           assert.ok(result.startsWith(frame), `${context}: missing specific correction`);
           assert.ok(result.length <= 230, `${context}: ${result.length} characters: ${result}`);
           assert.doesNotMatch(result, /undefined|“\s*”/, context);
@@ -235,6 +235,42 @@ test('Spanish course cards explain Spanish order, agreement, es/está and one-or
   const notDoing = choice('Ella no está leyendo.', 'Ella está leyendo.', 'She is not reading.');
   assert.equal(spanishChoiceHint(notDoing, 'wrong'),
     'You heard “Ella no está leyendo”: She is not reading. “no” before the verb means “not”.');
+});
+
+test('Portuguese course cards explain Brazilian Portuguese order, agreement, é/está and one-or-more in English', () => {
+  const { portugueseChoiceHint } = require('../src/portugueseTeaching.ts');
+  const card = (target) => {
+    const labels = target.match(/[a-zà-öø-ÿ]+/gi);
+    const options = labels.map((label, index) => ({ id: String(index), label, image_url: '' }));
+    return { stage: 'Use', interaction_type: 'complete-sentence', target_language: 'pt', prompt: target.replace(/[a-zà-öø-ÿ]+/gi, '___'),
+      options, correct_option_id: '0', correct_option_ids: options.map(option => option.id), answer_audio_text: target, audio_text: target };
+  };
+  const pronounFirst = card('Ele é um menino.');
+  assert.equal(constructionMistakeHint(pronounFirst, swap(pronounFirst, 0, 1)),
+    'You put “é” where “Ele” goes. The verb comes right after who it is about: “Ele é”.');
+  const contraction = card('O menino está correndo no parque.');
+  assert.equal(constructionMistakeHint(contraction, swap(contraction, 4, 5)),
+    'You put “parque” where “no” goes. “no” is “em” + “o” in one word, before “parque”.');
+  const negation = card('Ele não está cozinhando.');
+  assert.equal(constructionMistakeHint(negation, swap(negation, 1, 2)),
+    'You put “está” where “não” goes. “não” comes before the verb: Portuguese says “não está”, English says “is not”.');
+  for (const supported of ['As amigas e o coelho estão sentados.', 'Estes são nossos livros.', 'Tenho duas mãos.', 'Sou do México.',
+    'Eu gosto de jogar futebol.', 'O bebê está com fome.', 'Faz frio e vento.', 'Tem uma cama no quarto.']) {
+    assert.equal(constructionTeachingPlan(card(supported)).supported, true, supported);
+  }
+  // Agreement errors and unknown words never get an invented rule.
+  for (const unsupported of ['A menino está comendo.', 'Eles está comendo.', 'O homem está sentados.', 'O dragão está correndo.',
+    'Duas carros azuis', 'Este é minha casa.', 'O carro é vermelha.', 'Ela é cozinheiro.', 'Eu gosto café.', 'Sou da México.', 'Quem é eles?']) {
+    assert.equal(constructionTeachingPlan(card(unsupported)).supported, false, unsupported);
+  }
+  const choice = (correct, wrong, english) => ({ stage: 'Listen', target_language: 'pt', audio_text: correct, spanish_translation: english,
+    correct_option_id: 'right', options: [{ id: 'right', label: correct }, { id: 'wrong', label: wrong }] });
+  const number = choice('Eles estão comendo.', 'Eles está comendo.', 'They are eating.');
+  assert.equal(portugueseChoiceHint(number, 'wrong'),
+    'You heard “Eles estão comendo”: They are eating. “está” is for one person or thing; “estão” is for more than one.');
+  assert.equal(portugueseChoiceHint(choice('Ele está comendo.', 'Ele é comendo.', 'He is eating.'), 'wrong'),
+    'You heard “Ele está comendo”: He is eating. “é” says who or what someone is; “está” says how someone is or what someone is doing.');
+  assert.equal(lessonMistakeHint(number, 'wrong', 'en'), portugueseChoiceHint(number, 'wrong'));
 });
 
 function construction(target) {
