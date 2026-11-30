@@ -40,6 +40,16 @@ class PortugueseCourseTests(unittest.TestCase):
                 for role in [card.audio_speaker, card.answer_audio_speaker, *(t.speaker_role for t in card.audio_turns)]:
                     self.assertTrue(role is None or role.startswith("pt-"), (lesson.id, card.slide_id, role))
 
+    def test_only_the_english_mission_briefings_use_an_english_voice(self):
+        # A conversation card's answer otherwise falls back to the neutral English teacher
+        # (2026-11-29): every Portuguese line is spoken by a Brazilian voice.
+        from backend.app.course_audio_profile import narrator_for_speaker
+        for lesson in self.lessons.values():
+            for card in lesson.cards:
+                for asset in card.audio_assets:
+                    if not narrator_for_speaker(asset.speaker_role).startswith("portuguese-"):
+                        self.assertEqual(asset.purpose, "mission-intro", (lesson.id, card.slide_id, asset.purpose, asset.text))
+
     def test_help_translations_survive_the_catalog_and_reject_unknown_languages(self):
         option = ChoiceOption.model_validate({"id": "a", "label": "Um menino", "spanish_translation": "A boy",
                                               "spanish_translation_i18n": {"es": "Un niño", "de": "Ein Junge"}, "stray": 1})
