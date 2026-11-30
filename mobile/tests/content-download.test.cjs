@@ -66,7 +66,7 @@ test('downloads need Wi-Fi and room to spare', () => {
   assert.equal(plan.contentPackUrl('https://cdn.learnspanglish.app', pack), `https://cdn.learnspanglish.app/content/packs/${pack.sha256}.bin`);
 });
 
-function store(t, { network = 'wifi', free = 10 * 1024 ** 3, corrupt = false } = {}) {
+function store(t, { network = 'wifi', free = 10 * 1024 ** 3, corrupt = false, backup = 'ios' } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'spanglish-content-test-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const key = Object.keys(index.packs).find(name => !index.groups[index.packs[name].group].bundled);
@@ -94,7 +94,18 @@ function store(t, { network = 'wifi', free = 10 * 1024 ** 3, corrupt = false } =
   }
   class Directory extends File { create() { fs.mkdirSync(this.filename, { recursive: true }); } }
   const breadcrumbs = [];
+  const excluded = [];
+  const contentStorage = {
+    contentBackupExclusionAvailable: backup !== 'none',
+    excludeFromBackup: uri => {
+      if (backup === 'none') return false;
+      if (backup === 'broken') throw new Error('no permission');
+      excluded.push(uri);
+      return true;
+    },
+  };
   const content = load('src/courseContent.ts', {
+    '../modules/neoglot-content-storage/src': contentStorage,
     '@react-native-community/netinfo': { __esModule: true, default: { fetch: async () => ({ type: network, isConnected: true }) } },
     'expo-asset': { Asset: { fromModule: () => ({ downloadAsync: async () => ({ localUri: pathToFileURL(source).href }) }) } },
     'expo-file-system': { File, Directory, Paths: { document: root, get availableDiskSpace() { return free; } } },
@@ -105,7 +116,7 @@ function store(t, { network = 'wifi', free = 10 * 1024 ** 3, corrupt = false } =
     './generated/content-index.json': downloadIndex,
     './lessonImagePacks': { LESSON_IMAGE_PACKS: { [key]: 1 } },
   });
-  return { content, key, pack, downloads, breadcrumbs, root };
+  return { content, key, pack, downloads, breadcrumbs, root, excluded };
 }
 
 test('a Wi-Fi download is verified, stored by content hash, and not repeated', async t => {
@@ -133,6 +144,37 @@ test('mobile data, low storage and corrupt bytes never leave a usable pack', asy
   assert.equal(broken.content.storedPackUri(broken.key), null);
   assert.deepEqual(fs.readdirSync(path.join(broken.root, 'spanglish-content-v1', 'packs')), [], 'no partial file is left behind');
   assert.equal(broken.breadcrumbs[0][0], 'content_pack_failed');
+});
+
+// Step 5 (2026-11-30): downloads can always be fetched again, so they stay out of backups.
+test('the download folder is excluded from iCloud backup once, and a failure never blocks a download', async t => {
+  const ios = store(t);
+  await ios.content.ensureCoursePacks([ios.key], 'network');
+  assert.deepEqual(ios.excluded, [pathToFileURL(path.join(ios.root, 'spanglish-content-v1')).href]);
+  ios.content.deleteCoursePacks([ios.key]);
+  await ios.content.ensureCoursePacks([ios.key], 'network');
+  assert.equal(ios.excluded.length, 1, 'marked once per launch');
+  const broken = store(t, { backup: 'broken' });
+  await broken.content.ensureCoursePacks([broken.key], 'network');
+  assert.ok(broken.content.storedPackUri(broken.key));
+  assert.equal(broken.breadcrumbs[0][0], 'content_backup_exclusion_failed');
+  const older = store(t, { backup: 'none' });
+  await older.content.ensureCoursePacks([older.key], 'network');
+  assert.ok(older.content.storedPackUri(older.key), 'builds without the module still download');
+});
+
+test('Android Auto Backup never includes app files; the iOS module is Apple-only', () => {
+  // expo-secure-store's default rules back up shared preferences only, so the
+  // document folder (Android "file" domain) is never backed up.
+  const appConfig = read('app.config.js');
+  assert.match(appConfig, /'expo-secure-store',/);
+  assert.doesNotMatch(appConfig, /configureAndroidBackup|allowBackup|fullBackupContent|dataExtractionRules/);
+  assert.doesNotMatch(read('app.json'), /allowBackup|fullBackupContent|dataExtractionRules/);
+  const moduleConfig = JSON.parse(read('modules/neoglot-content-storage/expo-module.config.json'));
+  assert.deepEqual(moduleConfig.platforms, ['apple']);
+  const swift = read('modules/neoglot-content-storage/ios/NeoglotContentStorageModule.swift');
+  assert.match(swift, /values\.isExcludedFromBackup = true/);
+  assert.match(read('modules/neoglot-content-storage/src/index.ts'), /requireOptionalNativeModule/);
 });
 
 test('seeding copies bundled packs offline, even without Wi-Fi', async t => {

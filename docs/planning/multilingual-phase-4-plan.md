@@ -60,6 +60,11 @@ The image sets each course uses, compared against `bundled-image-packs.json`:
    - Production's next-lesson order moves off the bundled catalog.
    - OTA size drops to a few MB.
 5. **Native build (next app version).** Exclude downloads from backup, and optionally download in the background.
+   - Status 2026-11-30: backup exclusion done.
+     - iOS: local module `neoglot-content-storage` marks the download folder as excluded from backup.
+     - Android: no change needed. expo-secure-store's Auto Backup rules back up shared preferences only, already in 1.8.0.
+     - The app version stays 1.8.0. The module is optional, so OTAs keep running on existing installs.
+   - iOS takes effect with the next iOS native build. Background download is deferred.
 
 ## Questions as they were asked (answered above)
 
