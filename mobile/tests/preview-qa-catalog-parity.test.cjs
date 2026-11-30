@@ -52,35 +52,68 @@ const ts = require('../node_modules/typescript');
 const { createRequire } = require('node:module');
 const entry = path.join(mobileRoot, 'src', 'previewLessons.ts');
 const localRequire = createRequire(entry);
-const updates = { channel: 'preview' };
 const compiled = ts.transpileModule(fs.readFileSync(entry, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
-const preview = { exports: {} };
-new Function('require', 'module', 'exports', compiled)(
-  id => id === 'expo-updates' ? updates : localRequire(id), preview, preview.exports,
-);
 const descriptors = JSON.parse(fs.readFileSync(path.resolve(mobileRoot, '../backend/courses.json'), 'utf8'));
-const expected = descriptors.flatMap(course => JSON.parse(fs.readFileSync(
-  path.resolve(mobileRoot, '..', course.catalogPath), 'utf8',
-)).map(lesson => ({ lesson, courseId: course.id })));
-const summaries = preview.exports.mergePreviewLessonSummaries([{ id: 'stale-backend-lesson' }]);
-assert.deepEqual(summaries.map(lesson => [lesson.id, lesson.course_id]),
-  expected.map(({ lesson, courseId }) => [lesson.id, courseId]),
-  'Preview must preserve every registered course and its lesson order, without interleaving equal lesson numbers.');
-for (const { lesson } of expected) {
-  assert.deepEqual(preview.exports.getPreviewLessonMetadata(lesson.id), lesson);
-  const copy = preview.exports.getPreviewLesson(lesson.id);
-  assert.equal(copy.cards.length, lesson.cards.length);
-  copy.cards[0].options.length = 0;
-  assert.deepEqual(preview.exports.getPreviewLessonMetadata(lesson.id), lesson,
-    'Opening or shuffling a lesson must not modify its embedded source.');
+const catalogText = course => fs.readFileSync(path.resolve(mobileRoot, '..', course.catalogPath), 'utf8');
+// Preview reads each course from its downloaded catalog (multilingual phase 4, PR 4,
+// 2026-11-29); the device store is simulated with the committed catalogs.
+function previewModule(channel, downloaded) {
+  const updates = { channel };
+  const store = { notify: null };
+  const module = { exports: {} };
+  new Function('require', 'module', 'exports', compiled)(id => {
+    if (id === 'expo-updates') return updates;
+    if (id === './courseContent') return {
+      storedCatalogText: async courseId => (downloaded.has(courseId) ? catalogText(descriptors.find(course => course.id === courseId)) : null),
+      subscribeCourseContent: listener => { store.notify = listener; },
+    };
+    return localRequire(id);
+  }, module, module.exports);
+  return { preview: module.exports, store, updates };
 }
-updates.channel = 'production';
-assert.deepEqual(preview.exports.courseLessonSequence.map(lesson => [lesson.id, lesson.course_id]),
-  expected.map(({ lesson, courseId }) => [lesson.id, courseId]),
-  'The result screen\'s next lesson must come from every registered course, in order, in every channel.');
-const backend = [{ id: 'backend-owned' }];
-assert.equal(preview.exports.mergePreviewLessonSummaries(backend), backend);
-assert.equal(preview.exports.getPreviewLesson(expected[0].lesson.id), null);
-console.log('Preview and Engine QA preserve the complete registered catalogs; Production retains backend authority.');
+const expected = descriptors.flatMap(course => JSON.parse(catalogText(course)).map(lesson => ({ lesson, courseId: course.id })));
+const backend = expected.map(({ lesson, courseId }) => ({ id: lesson.id, course_id: courseId, title: 'backend' }));
+
+(async () => {
+  // Nothing downloaded yet: Preview reads the backend, which serves the same main commit.
+  const empty = previewModule('preview', new Set());
+  await empty.preview.previewCatalogsReady();
+  assert.equal(empty.preview.mergePreviewLessonSummaries(backend), backend);
+  assert.equal(await empty.preview.loadPreviewLesson(expected[0].lesson.id), null);
+
+  const all = previewModule('preview', new Set(descriptors.map(course => course.id)));
+  await all.preview.previewCatalogsReady();
+  const summaries = all.preview.mergePreviewLessonSummaries([{ id: 'stale-backend-lesson' }]);
+  assert.deepEqual(summaries.filter(lesson => lesson.id !== 'stale-backend-lesson').map(lesson => [lesson.id, lesson.course_id]),
+    expected.map(({ lesson, courseId }) => [lesson.id, courseId]),
+    'Preview must preserve every registered course and its lesson order, without interleaving equal lesson numbers.');
+  for (const { lesson } of expected) {
+    assert.deepEqual(all.preview.getPreviewLessonMetadata(lesson.id), lesson);
+    const copy = await all.preview.loadPreviewLesson(lesson.id);
+    assert.equal(copy.cards.length, lesson.cards.length);
+    copy.cards[0].options.length = 0;
+    assert.deepEqual(all.preview.getPreviewLessonMetadata(lesson.id), lesson,
+      'Opening or shuffling a lesson must not modify its downloaded source.');
+  }
+
+  // One downloaded course: it comes from its catalog, every other course from the backend, in course order.
+  const partial = previewModule('preview', new Set(['de-a1']));
+  await partial.preview.previewCatalogsReady();
+  const mixed = partial.preview.mergePreviewLessonSummaries(backend);
+  assert.deepEqual(mixed.map(lesson => [lesson.id, lesson.course_id]), expected.map(({ lesson, courseId }) => [lesson.id, courseId]));
+  assert.ok(mixed.every(lesson => (lesson.course_id === 'de-a1') === (lesson.title !== 'backend')));
+  // A finished download is picked up by the next load.
+  partial.store.notify();
+
+  const production = previewModule('production', new Set(descriptors.map(course => course.id)));
+  await production.preview.previewCatalogsReady();
+  assert.deepEqual(production.preview.courseLessonSequence.map(lesson => [lesson.id, lesson.course_id]),
+    expected.map(({ lesson, courseId }) => [lesson.id, courseId]),
+    'The result screen\'s next lesson must come from every registered course, in order, in every channel.');
+  assert.equal(production.preview.mergePreviewLessonSummaries(backend), backend);
+  assert.equal(await production.preview.loadPreviewLesson(expected[0].lesson.id), null);
+  assert.doesNotMatch(fs.readFileSync(entry, 'utf8'), /all-courses\.json/, 'the 41.5 MB catalog must stay out of the bundle');
+  console.log('Preview and Engine QA preserve the complete registered catalogs; Production retains backend authority.');
+})().catch(error => { console.error(error); process.exit(1); });

@@ -54,3 +54,27 @@ export function contentPackUrl(mediaBaseUrl: string, pack: PackEntry): string {
 export function formatMegabytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / (1024 * 1024)))} MB`;
 }
+
+/** One file the device downloads: an image pack, or (Preview) a course's lesson catalog. */
+export type ContentItem = { id: string; kind: 'pack' | 'catalog'; size: number; sha256: string; md5: string };
+export type ContentIndex = {
+  catalogs: Record<string, { path: string; size: number; sha256: string; md5: string }>;
+  lessons: Record<string, string[]>;
+};
+
+export function contentItemUrl(mediaBaseUrl: string, item: ContentItem): string {
+  return item.kind === 'pack'
+    ? `${mediaBaseUrl}/content/packs/${item.sha256}.bin`
+    : `${mediaBaseUrl}/content/catalogs/${item.sha256}.json`;
+}
+
+/** What a language downloads: its packs, plus its course catalogs when the channel reads them (Preview). */
+export function contentForTarget(index: PackIndex, content: ContentIndex, catalogs: CourseEntry[], target: UiLanguage,
+  withCatalogs: boolean): ContentItem[] {
+  const courses = coursesForTargets(catalogs, [target]);
+  const packs = packsForCourses(index, courses).map(key => ({ id: key, kind: 'pack' as const, ...pick(index.packs[key]) }));
+  const lessonCatalogs = withCatalogs ? courses.filter(id => content.catalogs[id])
+    .map(id => ({ id: `catalog:${id}`, kind: 'catalog' as const, ...pick(content.catalogs[id]) })) : [];
+  return [...packs, ...lessonCatalogs];
+}
+const pick = ({ size, sha256, md5 }: { size: number; sha256: string; md5: string }) => ({ size, sha256, md5 });

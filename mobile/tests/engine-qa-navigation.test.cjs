@@ -122,6 +122,8 @@ const modules = {
   '../previewLessons': { getPreviewLessonMetadata: () => undefined },
   '../updates': { releaseVersionLabel: () => 'Versión de prueba' },
   '../components/PlayfulLoading': { PlayfulLoading: 'PlayfulLoading' },
+  '../components/CourseDownloadBanner': { CourseDownloadBanner: 'CourseDownloadBanner', useContentDownloadsVersion: () => 0 },
+  '../packedLessonImages': { packedLessonImageReady: () => true },
   '../hooks/useConnectivity': { useConnectivity: () => false },
   // Course app language (2026-11-19): the A1 course keeps Spanish.
   '../uiLanguage': { uiLanguageForCourse: () => 'es', targetLanguageForCourse: () => 'en', UiLanguageContext: { Provider: 'Provider' } },

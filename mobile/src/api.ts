@@ -5,7 +5,7 @@ import { File } from 'expo-file-system';
 import { API_BASE_URL, APP_API_KEY } from './config';
 import { accountHeaders, getAccountSession, setAccountSession } from './accountSession';
 import type { AccountSnapshot, Checkpoint } from './accountSyncStore';
-import { getPreviewLesson } from './previewLessons';
+import { loadPreviewLesson } from './previewLessons';
 import { getCurrentUpdateReceipt } from './updates';
 import type {
   LearnerProfile,
@@ -110,7 +110,7 @@ export function getLessons(): Promise<LessonSummary[]> {
 }
 
 export async function getLesson(lessonId: string): Promise<Lesson> {
-  const previewLesson = getPreviewLesson(lessonId);
+  const previewLesson = await loadPreviewLesson(lessonId);
   if (previewLesson) return previewLesson;
   return jsonRequest(`/api/lessons/${lessonId}`);
 }
