@@ -6,7 +6,8 @@ The user renamed the app from SpanGlish to **Neoglot** (neo + polyglot), a name 
 
 - Everything a learner reads or hears says Neoglot: app name, app text in every help language, the header logo, legal pages, tutor prompts and the web app. The logo is one word, `Neo` in orange and `glot` in blue, after the two overlapping speech bubbles and above the sound wave (`mobile/assets/neoglot-header-logo.png`, `frontend/public/neoglot-logo.svg`). The name carries no exclamation mark.
 - Technical identifiers keep the old name so installs, saved progress and the store listing carry over: the app ID `com.gorre.spanglish`, the `spanglish` link schemes, the Expo slug, storage keys and cache folders, `cdn.learnspanglish.app`, the `spanglish-speech` native module, workflow names and log tags. Do not rename them as cleanup.
-- The tutor stays Liam. The app icon, splash and Play Store graphics keep the current art until the user supplies new art.
+- The tutor stays Liam.
+- App icon (user-chosen 2026-11-30 from three rendered options): one speech bubble split orange and blue with a white italic `N` and a white sound wave, on the cream background. `mobile/assets/icon.png`, `android-icon-foreground.png`, `play-store-icon.png` and `favicon.png` share it. The app has no dedicated splash screen; Android shows the app icon at launch, so the splash follows the icon (user decision 2026-11-30). The Play Store feature graphic still shows the old `SP` art and "Aprende inglés".
 - The installed app's name on the phone changes only with a native build; app text and the logo ship as a normal update.
 - `mobile/tests/brand-name.test.cjs` fails when learner-facing text or the app name says SpanGlish again.
 
