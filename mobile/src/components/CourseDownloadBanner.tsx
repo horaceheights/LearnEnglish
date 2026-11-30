@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { ContentDownloadError } from '../courseContent';
 import { downloadLanguage, downloadProgress, languageStatus, subscribeContentDownloads } from '../contentDownloads';
 import { formatMegabytes } from '../contentPlan';
-import { ui, type UiLanguage } from '../uiText';
+import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 /** Re-renders a screen whenever downloaded content changes. */
 export function useContentDownloadsVersion() {
@@ -15,7 +15,7 @@ export function useContentDownloadsVersion() {
 
 /** The course home's download progress for the active language (multilingual
  * phase 4, PR 4, 2026-11-29). Hidden once everything is on the device. */
-export function CourseDownloadBanner({ target, lang }: { target: UiLanguage; lang: UiLanguage }) {
+export function CourseDownloadBanner({ target, lang }: { target: TargetLanguage; lang: UiLanguage }) {
   useContentDownloadsVersion();
   const [message, setMessage] = useState('');
   const status = languageStatus(target);

@@ -3,13 +3,13 @@ import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePracticeTimer } from '../hooks/usePracticeTimer';
-import { ui, type UiLanguage } from '../uiText';
+import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 /** Wraps a lesson to count practice time for its language. When today's goal is met,
  * a banner says so for a few seconds without blocking taps; the lesson goes on
  * (user decision 2026-11-28). QA lessons pass no target and are not counted. */
 export function LessonPracticeFrame({ children, dailyMinutes, lang, target, userId }: {
-  children: ReactNode; dailyMinutes?: number; lang: UiLanguage; target: UiLanguage | null; userId?: string;
+  children: ReactNode; dailyMinutes?: number; lang: UiLanguage; target: TargetLanguage | null; userId?: string;
 }) {
   const { touch, goalReached } = usePracticeTimer(userId, target, dailyMinutes);
   const [visible, setVisible] = useState(false);

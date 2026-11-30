@@ -16,7 +16,7 @@ import {
   type LearnerLanguage,
 } from '../learnerLanguages';
 import type { LearnerProfile } from '../types';
-import { ui, type UiLanguage } from '../uiText';
+import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 // Onboarding (user decision 2026-11-28, docs/product/multilingual-architecture.md):
 // which language to learn, which help language, minutes per day and days per week.
@@ -39,7 +39,7 @@ const DAY_CHOICES = [1, 2, 3, 4, 5, 6, 7];
 
 export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onDone }: Props) {
   const studied = useMemo(() => new Set(learnerLanguages(profile).map(entry => entry.target)), [profile]);
-  const [target, setTarget] = useState<UiLanguage | null>(null);
+  const [target, setTarget] = useState<TargetLanguage | null>(null);
   const [help, setHelp] = useState<UiLanguage | null>(null);
   const [dailyMinutes, setDailyMinutes] = useState(DEFAULT_DAILY_MINUTES);
   const [daysPerWeek, setDaysPerWeek] = useState(DEFAULT_DAYS_PER_WEEK);
@@ -53,7 +53,7 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
   // Screens switch to the help language once it is chosen, never mid-choice.
   const lang = step === 'target' ? initialLanguage : help || initialLanguage;
 
-  const chooseTarget = (next: UiLanguage) => {
+  const chooseTarget = (next: TargetLanguage) => {
     const helpChoices = OFFERS.find(item => item.target === next)?.help || [];
     setTarget(next);
     // Keep the current help language when the new course offers it.

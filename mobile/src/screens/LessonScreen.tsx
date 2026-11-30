@@ -1156,8 +1156,13 @@ export function LessonScreen({
     () => missionCueOrder(currentCard?.mission_game),
     [currentCard?.mission_game, cardRunId],
   );
-  const missionIntroAsset = lesson?.cards[0]
+  // The intro recording reads the default-language briefing; a learner reading a
+  // translated briefing gets the silent intro instead of a mismatched voice.
+  const missionIntroRecording = lesson?.cards[0]
     ? findCourseAudioAsset(lesson.cards[0], 'mission-intro')
+    : null;
+  const missionIntroAsset = missionIntroRecording && missionIntroRecording.text === lesson?.mission?.briefing?.trim()
+    ? missionIntroRecording
     : null;
   const missionCueAsset = currentCard
     ? findCourseAudioAsset(currentCard, 'mission-cue')
