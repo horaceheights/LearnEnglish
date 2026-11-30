@@ -152,7 +152,7 @@ Ranked after the open A1/A1+ phone tests unless the user re-ranks.
 - [x] Phase 2: onboarding, learner languages in the profile, course home per target language, help-language switch in QA, tutor language parameters
 - [~] Phase 3: daily goal per language (active minutes, non-blocking goal alert, weekly view)
 - [~] Phase 4: per-course content download from the R2 bucket (plan approved 2026-11-29: `docs/planning/multilingual-phase-4-plan.md`; Wi-Fi only, first unit bundled)
-- [ ] Phase 5: fill pairs one at a time, starting with German for Spanish speakers, each with a native check
+- [~] Phase 5: fill pairs one at a time, starting with German for Spanish speakers, each with a native check (plan: `docs/planning/multilingual-phase-5-plan.md`; translation pipeline + German Units 1–7 Spanish draft 2026-11-30, awaiting native check)
 - [ ] Phase 6: French course `fr-a1`
 - [ ] Phase 7: one native build with per-language payments and practice reminders (rebrand to Neoglot done 2026-11-29; the phone shows the new app name from this build)
 

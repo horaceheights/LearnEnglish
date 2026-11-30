@@ -3143,7 +3143,12 @@ def _mobile_export_payload(model: object) -> dict[str, object]:
                 card.pop("audio_turns", None)
             if not card.get("answer_audio_turns"):
                 card.pop("answer_audio_turns", None)
-    return payload
+    # Further help languages (multilingual phase 5), exactly as the exporter
+    # and the lesson API add them.
+    from app.data import LESSON_COURSES
+    from app.help_translations import apply_help_translations
+    course_id = LESSON_COURSES.get(str(payload.get("id")))
+    return apply_help_translations(payload, course_id) if course_id else payload
 
 
 def validate_mobile_a1_semantic_parity() -> list[str]:

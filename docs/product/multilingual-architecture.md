@@ -73,8 +73,9 @@ changes.
   `spanish_translation_i18n: {"es": "Un niño"}` on a German card). Lesson files
   are not rewritten to move existing text. The app applies the help language
   when a lesson loads (`localizeLesson`, `mobile/src/helpLanguage.ts`). The
-  backend schemas start passing `_i18n` fields when the first translations are
-  authored (phase 5).
+  translations themselves live in one file per course and help language,
+  `backend/help_translations/<course>/<lang>.yaml`, and are added as `_i18n`
+  maps when a lesson is delivered (phase 5, 2026-11-30).
 - **Mistake help fallback (user decision 2026-11-28).** Each hand-written
   explanation module is tied to one pair:
   - English with Spanish help: `choiceTeaching.ts`, `constructionTeaching.ts`.

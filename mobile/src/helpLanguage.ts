@@ -46,6 +46,21 @@ export function localizeLesson<T extends Lesson>(lesson: T, helpLanguage: UiLang
 }
 
 /**
+ * One help field of a lesson or lesson summary (a title, a goal) in the help
+ * language, or the reviewed default text when that language has no entry.
+ * The course home and the result screen read titles this way (phase 5).
+ */
+export function helpField(source: object | null | undefined, key: string, helpLanguage?: UiLanguage | null): string | undefined {
+  if (!source) return undefined;
+  const record = source as Record<string, unknown>;
+  const translations = record[`${key}${HELP_TEXT_I18N_SUFFIX}`];
+  const translated = helpLanguage && translations && typeof translations === 'object' && !Array.isArray(translations)
+    ? (translations as Partial<Record<UiLanguage, unknown>>)[helpLanguage] : undefined;
+  const value = typeof translated === 'string' && translated ? translated : record[key];
+  return typeof value === 'string' ? value : undefined;
+}
+
+/**
  * The help language each hand-written mistake-explanation module is written in:
  * English lessons explain in Spanish (choiceTeaching, constructionTeaching);
  * German and Spanish lessons explain in English (germanTeaching, spanishTeaching).

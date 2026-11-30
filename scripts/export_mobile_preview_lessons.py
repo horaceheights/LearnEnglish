@@ -42,6 +42,8 @@ sys.path.insert(0, str(BACKEND_ROOT))
 from app.data import ALL_LESSONS as LESSONS  # noqa: E402
 from app.data import COURSE_DESCRIPTORS, COURSE_LESSONS  # noqa: E402
 from app.data import LESSONS as A1_LESSONS  # noqa: E402
+from app.data import LESSON_COURSES  # noqa: E402
+from app.help_translations import apply_help_translations, summary_help_translations  # noqa: E402
 
 
 def model_payload(model: object) -> dict[str, object]:
@@ -58,7 +60,9 @@ def model_payload(model: object) -> dict[str, object]:
             card.pop("audio_turns", None)
         if not card.get("answer_audio_turns"):
             card.pop("answer_audio_turns", None)
-    return payload
+    # Further help languages (phase 5), as the backend lesson API delivers them.
+    course_id = LESSON_COURSES.get(str(payload.get("id")))
+    return apply_help_translations(payload, course_id) if course_id else payload
 
 
 def export_lesson(lesson_id: str) -> Path:
@@ -198,9 +202,11 @@ def write_content_index() -> Path:
             key for key in packs if not packs_index["groups"][packs_index["packs"][key]["group"]]["bundled"]
         )
     sequence = [
-        {"id": lesson_id, "course_id": descriptor["id"], "title": LESSONS[lesson_id].title,
-         "sub_lesson_id": getattr(LESSONS[lesson_id], "sub_lesson_id", None),
-         "sub_lesson_title": getattr(LESSONS[lesson_id], "sub_lesson_title", None)}
+        summary_help_translations(
+            {"id": lesson_id, "course_id": descriptor["id"], "title": LESSONS[lesson_id].title,
+             "sub_lesson_id": getattr(LESSONS[lesson_id], "sub_lesson_id", None),
+             "sub_lesson_title": getattr(LESSONS[lesson_id], "sub_lesson_title", None)},
+            descriptor["id"])
         for descriptor in COURSE_DESCRIPTORS for lesson_id in COURSE_LESSONS[descriptor["id"]]
     ]
     destination = OUTPUT_ROOT / "content-index.json"

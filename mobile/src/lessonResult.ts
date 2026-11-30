@@ -1,3 +1,6 @@
+import { helpField } from './helpLanguage';
+import type { UiLanguage } from './uiText';
+
 /** One immutable first attempt, followed by unique, recoverable activities. */
 export type LessonResult = {
   id: string;
@@ -99,8 +102,9 @@ export function nextCourseLesson<T extends CourseLesson>(lessons: readonly T[], 
 }
 
 /** The name the course menu shows, e.g. "1.2 What people do". */
-export function courseLessonName(lesson: { title: string; sub_lesson_id?: string | null; sub_lesson_title?: string | null }): string {
-  const name = (lesson.sub_lesson_title || lesson.title).trim();
+export function courseLessonName(lesson: { title: string; sub_lesson_id?: string | null; sub_lesson_title?: string | null },
+  helpLanguage?: UiLanguage | null): string {
+  const name = (helpField(lesson, 'sub_lesson_title', helpLanguage) || helpField(lesson, 'title', helpLanguage) || lesson.title).trim();
   const number = lesson.sub_lesson_id?.trim() || '';
   return number && !name.startsWith(number) ? `${number} ${name}` : name;
 }
