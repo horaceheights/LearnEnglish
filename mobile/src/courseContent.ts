@@ -2,6 +2,7 @@ import NetInfo from '@react-native-community/netinfo';
 import { Asset } from 'expo-asset';
 import { Directory, File, Paths } from 'expo-file-system';
 
+import { contentBackupExclusionAvailable, excludeFromBackup } from '../modules/neoglot-content-storage/src';
 import { MEDIA_BASE_URL } from './config';
 import {
   canDownload, contentItemUrl, hasRoomFor, type ContentIndex, type ContentItem, type PackIndex,
@@ -24,6 +25,19 @@ const STORES = {
 };
 const listeners = new Set<() => void>();
 const inFlight = new Map<string, Promise<void>>();
+let backupExcluded = false;
+
+/** Keeps downloads out of iCloud backup (phase 4 step 5): they can always be
+ * downloaded again. Android needs nothing: the Auto Backup rules installed by
+ * expo-secure-store back up shared preferences only, never app files. */
+function excludeStoreFromBackup() {
+  if (backupExcluded) return;
+  try {
+    backupExcluded = excludeFromBackup(new Directory(Paths.document, ROOT).uri) || !contentBackupExclusionAvailable;
+  } catch (error) {
+    addDiagnosticBreadcrumb('content_backup_exclusion_failed', { reason: error instanceof Error ? error.message : 'unknown' });
+  }
+}
 
 export type ContentSource = 'bundle' | 'network';
 export class ContentDownloadError extends Error {
@@ -80,6 +94,7 @@ const notify = () => listeners.forEach(listener => listener());
 
 async function fetchItem(item: ContentItem, source: ContentSource) {
   const store = STORES[item.kind];
+  excludeStoreFromBackup();
   store.create({ idempotent: true, intermediates: true });
   const partialName = `${item.sha256}.partial`;
   const partial = new File(store, partialName);
