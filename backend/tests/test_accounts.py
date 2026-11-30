@@ -165,7 +165,7 @@ class AccountIntegrationTests(unittest.TestCase):
         self.assertEqual(sorted([("de", "2026-11-28", 420), ("es", "2026-11-28", 60)]),
                          sorted((row["target"], row["day"], row["seconds"]) for row in snapshot["practice"]))
         self.assertEqual([], self.client.get("/api/account", headers=self.headers("bob")).json()["practice"])
-        for bad in ({**day, "target": "it"}, {**day, "day": "28/11/2026"}, {**day, "seconds": 90000}):
+        for bad in ({**day, "target": "zz"}, {**day, "day": "28/11/2026"}, {**day, "seconds": 90000}):
             self.assertEqual(422, self.client.put("/api/account/practice", headers=self.headers(), json=bad).status_code)
         stale = {"Authorization": "Bearer alice", "X-Progress-Generation": "old"}
         self.assertEqual(409, self.client.put("/api/account/practice", headers=stale, json=day).status_code)
