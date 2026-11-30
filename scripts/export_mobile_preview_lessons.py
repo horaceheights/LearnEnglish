@@ -112,6 +112,10 @@ def lesson_images(lesson: object) -> tuple[set[str], set[str]]:
             *(turn.image_url for turn in card.answer_audio_turns),
             *(turn.image_url for turn in card.success_audio_turns),
         ]
+        timeline = getattr(card, "photo_timeline", None)
+        if timeline:
+            # A Learn photo timeline shows all three of its days (2026-11-29).
+            paths += [timeline.yesterday, timeline.today, timeline.tomorrow]
         names.update(name for name in map(_image_name, paths) if name)
         option_names.update(name for name in (_image_name(option.image_url) for option in card.options) if name)
     return names, option_names

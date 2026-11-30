@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "24573723-16e6-479a-ac6d-7bb789122be0",
+  "asset_id": "y02-washes-clothes-other-day",
+  "pack_sha256": "221ff0f2e4650ded27848f1850ab25299059a628b66fd2d0c052cc42db98a158",
+  "started_at": "2026-11-29T16:40:24.232156+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit Image 1. Keep the place, the furniture, every object, the light, the colors, the framing and the camera position exactly the same; change only what is described below. Photorealistic, one full-bleed 3:2 photograph, no frames, no panels, no split screen. Every visible hand has five natural fingers. No letters, words, numbers, logos or brand marks anywhere.\n\nKeep the woman's face, her long dark wavy hair, her skin tone, her build, her pose and her smile exactly as they are.\n\nChange only her clothes: instead of the terracotta shirt she wears a plain forest-green long-sleeved blouse with the sleeves rolled up the same way. Everything else is identical: she still washes the same blue garment by hand in the same white basin of soapy water. It must read as the same woman doing the same thing on a different day.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u4_rebuild_home_wash_single_v1.webp",
+    "sha256": "13c4f497ab5058c2640a8e2ae35f28c8a14c37e946dc28f80df37af8c3161fa0"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "eVUMa9jFJJ_oz7IPst-nuQ8",
+  "usage": {
+    "promptTokenCount": 443,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1733,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 185
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038833",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 443,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 8.46,
+  "output": "output/imagegen/a1plus-unit-4-lesson-v471/y02-washes-clothes-other-day.png",
+  "sha256": "9a3bc98b7f4f6bbfe6b541a3e96ccc45a4b60409cad0831b7fe2d1a3f0e0a128",
+  "byte_count": 1408322,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

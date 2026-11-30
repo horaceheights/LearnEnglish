@@ -70,7 +70,7 @@ import { lineSpeaker, optionSpeaker } from '../../mobile/src/speakerBubble';
 const PROFILE_STORAGE_KEY = "learn-english-profile-v1";
 const LESSON_IMAGE_VERSION = "20260920-action-continuity-v3";
 const LESSON_VIDEO_VERSION = "20260920-action-continuity-v3";
-const SPANGLISH_LOGO_SRC = "/spanglish-logo.svg";
+const SPANGLISH_LOGO_SRC = "/neoglot-logo.svg";
 const COURSE_AUDIO_PRELOAD_AHEAD = 8;
 const MISSING_CARD_AUDIO_ASSET_ID = "missing-card-audio-asset";
 const DEFAULT_PROFILE = {
@@ -315,7 +315,7 @@ function SpanGlishLogo({ compact = false, onClick }) {
   const Wrapper = onClick ? "button" : "div";
   return (
     <Wrapper
-      aria-label="SpanGlish — Ir a Inicio"
+      aria-label="Neoglot — Ir a Inicio"
       type={onClick ? "button" : undefined}
       onClick={onClick}
       style={{
@@ -380,7 +380,7 @@ function MiniSpanGlishLogo({ onClick }) {
   const Wrapper = onClick ? "button" : "div";
   return (
     <Wrapper
-      aria-label="SpanGlish — Ir a Inicio"
+      aria-label="Neoglot — Ir a Inicio"
       type={onClick ? "button" : undefined}
       onClick={onClick}
       style={{

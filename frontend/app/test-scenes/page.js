@@ -179,8 +179,8 @@ export default function SceneTestPage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/" aria-label="SpanGlish — Ir a Inicio">
-          <img src="/spanglish-logo.svg" alt="" />
+        <Link href="/" aria-label="Neoglot — Ir a Inicio">
+          <img src="/neoglot-logo.svg" alt="" />
         </Link>
         <div>
           <span>Scene evaluation</span>
