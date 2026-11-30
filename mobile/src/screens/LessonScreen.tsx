@@ -3229,7 +3229,7 @@ export function LessonScreen({
     }
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
       {lessonResult ? <LessonResultScreen result={lessonResult} lesson={lesson} catalog={canonicalCourse as Lesson[]} lessonLabel={lessonLocationLabel(lesson)}
-        hasNext={Boolean(nextLessonId && onNext)} nextLessonName={followingLesson ? courseLessonName(followingLesson) : ''} width={viewportWidth} height={viewportHeight}
+        hasNext={Boolean(nextLessonId && onNext)} nextLessonName={followingLesson ? courseLessonName(followingLesson, lang) : ''} width={viewportWidth} height={viewportHeight}
         active={isAppActive} celebrate={celebrateResult} saving={resultSaving} error={resultError} offline={isOffline}
         onNext={() => void leaveResult(() => nextLessonId && onNext?.(nextLessonId))}
         onLessons={() => void leaveResult(onExit)}

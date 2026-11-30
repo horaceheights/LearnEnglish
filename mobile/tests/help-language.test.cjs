@@ -92,3 +92,22 @@ test('every place that can show a mistake hint passes the help language', () => 
   assert.match(read('src/components/SentenceConstruction.tsx'), /hasWrittenMistakeHelp\(card, lang\) \? sentenceHint\(card, slots\) : fallbackMistakeHint\(card, lang\)/);
   assert.match(read('src/screens/LessonScreen.tsx'), /localizeLesson\(await getLesson\(lessonId\), lang, uiLanguageForLesson\(lessonId\)\)/);
 });
+
+test('titles on the course home and the result screen follow the help language (phase 5)', () => {
+  const { helpField } = load('src/helpLanguage.ts');
+  const summary = { id: 'de-a1-unit-1-lesson-1-1', title: '1.1 Meet the People', sub_lesson_title: 'Meet the People',
+    sub_lesson_title_i18n: { es: 'Conoce a las personas' }, unit_title: 'Unit 1: People and Actions' };
+  assert.equal(helpField(summary, 'sub_lesson_title', 'es'), 'Conoce a las personas');
+  // The course's default help language has no entry: the reviewed text stays.
+  assert.equal(helpField(summary, 'sub_lesson_title', 'en'), 'Meet the People');
+  // A title still waiting for its translation shows the reviewed text.
+  assert.equal(helpField(summary, 'unit_title', 'es'), 'Unit 1: People and Actions');
+  assert.equal(helpField(null, 'title', 'es'), undefined);
+  const read = relative => fs.readFileSync(path.join(mobileRoot, relative), 'utf8');
+  const course = read('src/screens/CourseScreen.tsx');
+  assert.match(course, /helpField\(previewLesson, 'sub_lesson_title', lang\)/);
+  assert.match(course, /helpField\(lesson, 'unit_title', lang\)/);
+  assert.doesNotMatch(course, /\b(lessonName|unitName|lessonVisual)\((?:lesson|currentLesson|firstLesson|selectedUnit\.lessons\[0\])\)/);
+  assert.match(read('src/lessonResult.ts'), /helpField\(lesson, 'sub_lesson_title', helpLanguage\)/);
+  assert.match(read('src/screens/LessonScreen.tsx'), /courseLessonName\(followingLesson, lang\)/);
+});
