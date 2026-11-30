@@ -3,7 +3,7 @@
 // its own help language and practice goal; goal, progress and price are per language.
 // This module has only type imports so the vm-based tests can use it; callers pass
 // the course index (`generated/course-catalogs.json`).
-import { isUiLanguage, type TargetLanguage, type UiLanguage } from './uiText';
+import type { TargetLanguage, UiLanguage } from './uiText';
 
 export type LearnerLanguage = {
   target: TargetLanguage;
@@ -72,6 +72,7 @@ export const DEFAULT_DAILY_MINUTES = 10;
 export const DEFAULT_DAYS_PER_WEEK = 5;
 
 const isLanguage = (value: unknown): value is TargetLanguage => (TARGET_ORDER as readonly unknown[]).includes(value);
+const isHelpLanguage = (value: unknown): value is UiLanguage => (HELP_ORDER as readonly unknown[]).includes(value);
 
 /**
  * What onboarding can offer. A help language appears only when every course of
@@ -95,7 +96,7 @@ export function learnerLanguages(profile: { languages?: unknown }): LearnerLangu
   return profile.languages.filter((entry): entry is LearnerLanguage => {
     if (!entry || typeof entry !== 'object') return false;
     const { target, help, dailyMinutes, daysPerWeek } = entry as LearnerLanguage;
-    if (!isLanguage(target) || !isUiLanguage(help) || target === help || seen.has(target)) return false;
+    if (!isLanguage(target) || !isHelpLanguage(help) || target === help || seen.has(target)) return false;
     if (typeof dailyMinutes !== 'number' || !Number.isFinite(dailyMinutes) || dailyMinutes <= 0) return false;
     if (!Number.isInteger(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 7) return false;
     seen.add(target);
