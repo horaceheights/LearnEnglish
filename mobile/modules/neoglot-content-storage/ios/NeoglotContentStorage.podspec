@@ -1,0 +1,25 @@
+require 'json'
+
+package = JSON.parse(File.read(File.join(__dir__, '..', 'package.json')))
+
+Pod::Spec.new do |s|
+  s.name           = 'NeoglotContentStorage'
+  s.version        = package['version']
+  s.summary        = 'Keeps downloaded course content out of iCloud backup.'
+  s.description    = 'An Expo module that marks the downloaded course content folder as excluded from iCloud and device backups.'
+  s.license        = { :type => 'UNLICENSED' }
+  s.author         = 'Neoglot'
+  s.homepage       = 'https://expo.dev/'
+  s.platforms      = { :ios => '16.4' }
+  s.swift_version  = '5.9'
+  s.source         = { :git => 'https://github.com/expo/expo.git' }
+  s.static_framework = true
+
+  s.dependency 'ExpoModulesCore'
+
+  s.source_files = '**/*.swift'
+  s.pod_target_xcconfig = {
+    'DEFINES_MODULE' => 'YES',
+    'SWIFT_COMPILATION_MODE' => 'wholemodule'
+  }
+end
