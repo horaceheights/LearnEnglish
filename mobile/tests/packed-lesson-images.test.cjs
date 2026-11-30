@@ -14,11 +14,13 @@ const digest = (bytes, algorithm = 'sha256') => crypto.createHash(algorithm).upd
 
 // Run the production TS resolver against actual files. This models the existing
 // Expo 57 File API (including moveSync changing its receiver's URI).
-function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = false } = {}) {
+const bundled = pack => index.groups[pack.group].bundled;
+
+function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = false, downloaded = true } = {}) {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'spanglish-image-pack-test-'));
   t.after(() => fs.rmSync(temporary, { recursive: true, force: true }));
   const stats = { bytesRead: 0, openHandles: 0, writes: 0 };
-  const controls = { assetUnavailable, badPack, writeFailure };
+  const controls = { assetUnavailable, badPack, writeFailure, downloaded };
   class File {
     constructor(...parts) {
       this.filename = path.join(...parts.map(part => part.filename ?? (part.startsWith('file:') ? fileURLToPath(part) : part)));
@@ -75,10 +77,15 @@ function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = 
       }) },
     },
     './generated/bundled-image-packs.json': index,
+    // Only the core packs are bundled (multilingual phase 4, PR 4).
     './lessonImagePacks': { LESSON_IMAGE_PACKS: Object.fromEntries(
-      Object.entries(index.packs).map(([key, pack]) => [key, path.join(mobile, 'assets/lesson-image-packs', pack.file)]),
+      Object.entries(index.packs).filter(([, pack]) => bundled(pack))
+        .map(([key, pack]) => [key, path.join(mobile, 'assets/lesson-image-packs', pack.file)]),
     ) },
     './config': { absoluteMediaUrl: (url) => 'https://cdn.learnspanglish.app' + url },
+    // Phase 4 device store: every downloadable pack is downloaded unless a test says otherwise.
+    './courseContent': { storedPackUri: key => controls.downloaded && !bundled(index.packs[key])
+      ? pathToFileURL(path.join(mobile, 'assets/lesson-image-packs', index.packs[key].file)).href : null },
   };
   function load(relative) {
     const exports = {};
@@ -107,7 +114,8 @@ test('every approved still round-trips through its actual pack and production re
   assert.equal(stats.bytesRead, 0, 'startup must not unpack or read the whole course into JS memory');
   const packRequires = fs.readFileSync(path.join(mobile, 'src/lessonImagePacks.ts'), 'utf8');
   for (const pack of Object.values(index.packs)) {
-    assert.ok(packRequires.includes(`require('../assets/lesson-image-packs/${pack.file}')`));
+    assert.equal(packRequires.includes(`require('../assets/lesson-image-packs/${pack.file}')`), bundled(pack),
+      'the app bundles exactly the core packs; the rest are downloaded');
     const bytes = fs.readFileSync(path.join(mobile, 'assets/lesson-image-packs', pack.file));
     assert.equal(bytes.length, pack.size);
     assert.equal(digest(bytes), pack.sha256);
@@ -159,7 +167,7 @@ test('option variants retain 3:2 dimensions and cache loss/corruption repair off
 
 test('failed preparation can retry; incomplete/corrupt writes never expose an image or leak handles', async t => {
   const { service, controls, temporary, stats } = runtime(t, { assetUnavailable: true });
-  const name = Object.keys(index.images)[0];
+  const name = Object.keys(index.images).find(image => bundled(index.packs[index.images[image].pack]));
   assert.throws(() => service.packedLessonImageSource(name), /preparan/);
   await assert.rejects(service.preparePackedLessonImages(), /unavailable/);
   controls.assetUnavailable = false;
@@ -187,7 +195,7 @@ test('build-time packaging rejects stale bytes and malformed ranges instead of p
   const pack = index.packs[entry.pack];
   const fixture = { version: 2, groups: { core: { courses: [], bundled: true }, [pack.group]: index.groups[pack.group] },
     images: { [name]: { ...entry, offset: 0 } },
-    packs: { [entry.pack]: { file: pack.file, group: pack.group, size: bytes.length, sha256: digest(bytes) } } };
+    packs: { [entry.pack]: { file: pack.file, group: pack.group, size: bytes.length, sha256: digest(bytes), md5: digest(bytes, 'md5') } } };
   const indexFile = path.join(temporary, 'src/generated/bundled-image-packs.json');
   fs.writeFileSync(indexFile, JSON.stringify(fixture));
   fs.writeFileSync(path.join(temporary, 'assets/lesson-assets', name), bytes);
@@ -197,4 +205,15 @@ test('build-time packaging rejects stale bytes and malformed ranges instead of p
   fixture.images[name].offset = -1;
   fs.writeFileSync(indexFile, JSON.stringify(fixture));
   assert.throws(() => prepareLessonImagePacks(temporary), /Invalid packed image entry/);
+});
+
+test('a still whose course pack is not downloaded is not ready, and never falls back to the network', async t => {
+  const { service } = runtime(t, { downloaded: false });
+  await service.preparePackedLessonImages();
+  const core = Object.keys(index.images).find(image => bundled(index.packs[index.images[image].pack]));
+  const remote = Object.keys(index.images).find(image => !bundled(index.packs[index.images[image].pack]));
+  assert.equal(service.packedLessonImageReady(core), true);
+  assert.equal(service.packedLessonImageReady(remote), false);
+  assert.throws(() => service.packedLessonImageSource(remote), /preparan/);
+  assert.equal(service.packedLessonImageReady('not-a-packed-image.webp'), true);
 });

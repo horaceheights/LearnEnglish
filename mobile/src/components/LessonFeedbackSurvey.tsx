@@ -130,7 +130,7 @@ export function LessonFeedbackSurvey({
           ui(lang, 'Micrófono necesario'),
           permission.canAskAgain
             ? ui(lang, 'Permite el micrófono para enviar un comentario hablado.')
-            : ui(lang, 'El permiso está desactivado. Abre Ajustes y activa el micrófono para SpanGlish.'),
+            : ui(lang, 'El permiso está desactivado. Abre Ajustes y activa el micrófono para Neoglot.'),
           permission.canAskAgain
             ? [{ text: ui(lang, 'Entendido') }]
             : [

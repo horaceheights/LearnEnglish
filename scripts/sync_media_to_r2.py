@@ -114,6 +114,50 @@ def collect() -> list[tuple[Path, str]]:
     return items
 
 
+PACK_INDEX_PATH = ROOT / "mobile" / "src" / "generated" / "bundled-image-packs.json"
+PACK_ROOT = ROOT / "mobile" / "assets" / "lesson-image-packs"
+CONTENT_INDEX_PATH = ROOT / "mobile" / "src" / "generated" / "content-index.json"
+
+
+def collect_content_packs() -> list[tuple[Path, str]]:
+    """Downloadable image packs (multilingual phase 4, 2026-11-29), keyed by their
+    SHA-256 so a key never changes meaning and create-only uploads are always safe.
+    The bundled core group is not uploaded."""
+    index = json.loads(PACK_INDEX_PATH.read_text(encoding="utf-8"))
+    items = []
+    for pack in index["packs"].values():
+        if index["groups"][pack["group"]]["bundled"]:
+            continue
+        path = PACK_ROOT / pack["file"]
+        if not path.is_file() or path.stat().st_size != pack["size"] or sha256_of(path) != pack["sha256"]:
+            sys.exit(f"{path.relative_to(ROOT)} is missing or stale; run node mobile/scripts/prepare-lesson-image-packs.cjs")
+        items.append((path, content_pack_key(pack["sha256"])))
+    # Preview's per-course lesson catalogs (phase 4, PR 4), stored as Git's LF bytes.
+    content = json.loads(CONTENT_INDEX_PATH.read_text(encoding="utf-8"))
+    for course_id, catalog in content["catalogs"].items():
+        path = ROOT / catalog["path"]
+        data = payload_bytes(path, content_catalog_key(catalog["sha256"]))
+        if len(data) != catalog["size"] or hashlib.sha256(data).hexdigest() != catalog["sha256"]:
+            sys.exit(f"{catalog['path']} does not match content-index.json; run the mobile content exporter")
+        items.append((path, content_catalog_key(catalog["sha256"])))
+    return sorted(items, key=lambda item: item[1])
+
+
+def content_pack_key(sha256: str) -> str:
+    return f"content/packs/{sha256}.bin"
+
+
+def content_catalog_key(sha256: str) -> str:
+    return f"content/catalogs/{sha256}.json"
+
+
+def payload_bytes(path: Path, key: str) -> bytes:
+    """The bytes published for a key. Catalogs are text, so a Windows checkout's
+    CRLF is folded back to the LF that Git stores and the content index hashes."""
+    data = path.read_bytes()
+    return data.replace(b"\r\n", b"\n") if key.startswith("content/catalogs/") else data
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true", help="perform the upload")
@@ -121,7 +165,11 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--force", action="store_true", help="re-upload even when the digest matches")
     parser.add_argument("--create-only", action="store_true", help="Add new objects without replacing any existing bytes")
+    parser.add_argument("--content-packs", action="store_true",
+                        help="Upload only the downloadable image packs and add them to the existing manifest")
     args = parser.parse_args()
+    if args.content_packs:
+        args.create_only = True
     if args.force and args.create_only:
         parser.error('--force cannot be combined with --create-only')
     if not 1 <= args.workers <= 64:
@@ -145,8 +193,8 @@ def main() -> int:
         config=Config(signature_version="s3v4", region_name="auto", max_pool_connections=args.workers),
     )
 
-    items = collect()
-    total_bytes = sum(path.stat().st_size for path, _ in items)
+    items = collect_content_packs() if args.content_packs else collect()
+    total_bytes = sum(len(payload_bytes(path, key)) for path, key in items)
     print(f"bucket   {bucket}")
     print(f"mode     {'APPLY -- will upload' if args.apply else 'dry run -- nothing uploaded'}")
     print(f"local    {len(items)} files, {total_bytes / 1048576:.2f} MB\n")
@@ -157,8 +205,9 @@ def main() -> int:
 
     def upload(item):
         path, key = item
-        digest = sha256_of(path)
-        size = path.stat().st_size
+        body = payload_bytes(path, key)
+        digest = hashlib.sha256(body).hexdigest()
+        size = len(body)
         entry = {"sha256": digest, "bytes": size}
 
         if not args.force:
@@ -180,7 +229,7 @@ def main() -> int:
             client.put_object(
                 Bucket=bucket,
                 Key=key,
-                Body=path.read_bytes(),
+                Body=body,
                 ContentType=content_type_for(path),
                 CacheControl=CACHE_CONTROL,
                 Metadata={"sha256": digest},
@@ -210,7 +259,16 @@ def main() -> int:
     if failed:
         print(f"failed: {failed}")
 
-    if args.apply and not failed:
+    if args.apply and not failed and args.content_packs:
+        # Packs join the existing inventory; every other object keeps its entry.
+        payload = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        payload["objects"].update({key: {"sha256": value["sha256"], "bytes": value["bytes"]} for key, value in manifest.items()})
+        payload["objects"] = dict(sorted(payload["objects"].items()))
+        payload["object_count"] = len(payload["objects"])
+        payload["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        MANIFEST_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        print(f"manifest: {MANIFEST_PATH.relative_to(ROOT)} ({payload['object_count']} objects)")
+    elif args.apply and not failed:
         MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "schema_version": 1,

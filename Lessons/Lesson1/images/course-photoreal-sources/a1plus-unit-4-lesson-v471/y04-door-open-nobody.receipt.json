@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "219fd57e-8039-403c-bc53-5d6f9d3fd8ca",
+  "asset_id": "y04-door-open-nobody",
+  "pack_sha256": "221ff0f2e4650ded27848f1850ab25299059a628b66fd2d0c052cc42db98a158",
+  "started_at": "2026-11-29T16:42:04.871114+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit Image 1. Keep the place, the furniture, every object, the light, the colors, the framing and the camera position exactly the same; change only what is described below. Photorealistic, one full-bleed 3:2 photograph, no frames, no panels, no split screen. Every visible hand has five natural fingers. No letters, words, numbers, logos or brand marks anywhere.\n\nThere are no people and no animals anywhere in the photo.\n\nRemove the woman completely. The same wooden front door now stands wide open, fully swung back against the wall, and the sunny garden with the stone path is clearly visible through the whole doorway. Nobody holds the door. The open doorway stays in the middle of the photo.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "output/imagegen/a1plus-unit-4-lesson-v471/y03-opens-door.png",
+    "sha256": "333636292e25580793350439bfcafa5a75b1456a3a790391932b9169f1c7e30f"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "3lUMa9fYEt2ez7IPuOS4kQw",
+  "usage": {
+    "promptTokenCount": 409,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1699,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 151
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038823",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 409,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 8.81,
+  "output": "output/imagegen/a1plus-unit-4-lesson-v471/y04-door-open-nobody.png",
+  "sha256": "6ae7109c0194f94cc5d683e910968499feb55a6e808fac04b58af7972d4db0d6",
+  "byte_count": 1346661,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

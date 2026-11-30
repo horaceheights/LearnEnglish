@@ -14,7 +14,9 @@
 backend/
 frontend/
 Lessons/
-scripts/
+# Anchored: a bare "scripts/" also pruned mobile/scripts, which metro.config.js
+# requires (build ec7ec713 failed on prepare-lesson-image-packs.cjs).
+/scripts/
 tmp/
 venv/
 __pycache__/

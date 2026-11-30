@@ -1,6 +1,6 @@
-# SpanGlish (Learn English Lab)
+# Neoglot (formerly SpanGlish, Learn English Lab)
 
-This repository contains the full stack for the SpanGlish immersive English learning platform:
+This repository contains the full stack for the Neoglot immersive language learning platform:
 
 - `mobile/`: Cross-platform mobile app built with Expo (React Native)
 - `backend/`: FastAPI backend for lesson delivery, audio synthesis, pronunciation evaluation, and telemetry

@@ -78,6 +78,12 @@ NARRATOR_VOICE_IDS = {
     # A second Mexican female voice for a pictured woman who talks with another woman
     # (user decision 2026-11-23): Ana María, the runner-up of the 2026-11-19 audition.
     "spanish-character": "m7yTemJqdIqrcNleANfX",  # Ana María
+    # Native French narrators for the French course (user delegated the pick, 2026-11-29;
+    # chosen from a six-voice audition, all blind-transcribed 8/8): Jeanne reads odd cards,
+    # Nicolas even cards, and Victoria voices the second woman when two women talk.
+    "french-teacher": "txtf1EDouKke753vN8SL",  # Jeanne
+    "french-co-teacher": "aQROLel5sQbj1vuIVi6B",  # Nicolas
+    "french-character": "O31r762Gb3WFygrEOGh0",  # Victoria
     # Native Italian narrators for the Italian course (chosen 2026-11-29 from a ten-voice
     # it-IT library audition, all blind-transcribed): Tiziana reads odd cards, Carmelo
     # La Rosa even cards, and Violetta voices a second woman when two women talk.
@@ -109,6 +115,10 @@ SPEAKER_NARRATORS = {
     "es-teacher": "spanish-teacher",
     "es-co-teacher": "spanish-co-teacher",
     "es-character": "spanish-character",
+    # The French course is read by native French narrators.
+    "fr-teacher": "french-teacher",
+    "fr-co-teacher": "french-co-teacher",
+    "fr-character": "french-character",
     # The Italian course is read by native Italian narrators.
     "it-teacher": "italian-teacher",
     "it-co-teacher": "italian-co-teacher",
@@ -119,7 +129,7 @@ SPEAKER_NARRATORS = {
 NEUTRAL_SPEAKER_ROLES = frozenset({"teacher", "question", "answer"})
 NAMED_SPEAKER_ROLES = frozenset(set(SPEAKER_NARRATORS) - NEUTRAL_SPEAKER_ROLES)
 # Off-camera narration: a line no pictured person says, in either neutral narrator.
-NARRATION_SPEAKER_ROLES = frozenset(NEUTRAL_SPEAKER_ROLES | {"co-teacher", "de-teacher", "de-co-teacher", "es-teacher", "es-co-teacher",
+NARRATION_SPEAKER_ROLES = frozenset(NEUTRAL_SPEAKER_ROLES | {"co-teacher", "de-teacher", "de-co-teacher", "es-teacher", "es-co-teacher", "fr-teacher", "fr-co-teacher",
                                                                   "it-teacher", "it-co-teacher"})
 
 

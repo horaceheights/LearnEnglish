@@ -53,7 +53,7 @@ export function localizeLesson<T extends Lesson>(lesson: T, helpLanguage: UiLang
 export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage | null {
   // Italian and Portuguese have no hand-written module: every pair uses the fallback.
   if (card.target_language === 'it' || card.target_language === 'pt') return null;
-  return card.target_language === 'de' || card.target_language === 'es' ? 'en' : 'es';
+  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'fr' ? 'en' : 'es';
 }
 
 /**

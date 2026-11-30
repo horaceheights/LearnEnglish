@@ -14,13 +14,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getLesson, getLessons } from '../api';
+import { ContentDownloadsPanel } from '../components/ContentDownloadsPanel';
 import {
   captureDiagnosticError,
   isCrashReportingConfigured,
   setDiagnosticContext,
 } from '../diagnostics';
 import { isMissionLesson, lessonNavigationGroups } from '../missionExperience';
-import { mergePreviewLessonSummaries, previewCourseCatalogs } from '../previewLessons';
+import { mergePreviewLessonSummaries, previewCatalogsReady, previewCourseCatalogs } from '../previewLessons';
 import type { Lesson, LessonSummary } from '../types';
 import type { UiLanguage } from '../uiText';
 
@@ -141,6 +142,7 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
         const [backendLessons, storedValue] = await Promise.all([
           getLessons(),
           AsyncStorage.getItem(QA_LOCATION_STORAGE_KEY).catch(() => null),
+          previewCatalogsReady(),
         ]);
         if (!active) return;
 
@@ -302,6 +304,9 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
           ))}
         </View>
       ) : null}
+
+      {/* Multilingual phase 4 (2026-11-29): QA can fetch every course again from the CDN. */}
+      <ContentDownloadsPanel lang="es" qa studied={['en', 'es', 'de', 'fr']} targets={['en', 'es', 'de', 'fr']} />
 
       <Pressable
         accessibilityRole="button"

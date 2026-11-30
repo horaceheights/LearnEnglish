@@ -22,8 +22,8 @@ export function MissionLandscapeHeader({ location, title, step, total, onBack, o
         <Pressable accessibilityLabel={ui(lang, 'Volver a lecciones')} accessibilityRole="button" onPress={onBack} style={styles.button}>
           <Ionicons color="#245f53" name="arrow-back" size={24} />
         </Pressable>
-        <Pressable accessibilityLabel="SpanGlish: inicio" accessibilityRole="button" onPress={onHome} style={styles.brand}>
-          <Text adjustsFontSizeToFit maxFontSizeMultiplier={1} minimumFontScale={0.75} numberOfLines={1} style={styles.brandText}>SpanGlish!</Text>
+        <Pressable accessibilityLabel="Neoglot: inicio" accessibilityRole="button" onPress={onHome} style={styles.brand}>
+          <Text adjustsFontSizeToFit maxFontSizeMultiplier={1} minimumFontScale={0.75} numberOfLines={1} style={styles.brandText}>Neoglot</Text>
         </Pressable>
         <Pressable accessibilityLabel={ui(lang, 'Ayuda y opciones de la misión')} accessibilityRole="button" onPress={onMenu} style={styles.button}>
           <Ionicons color="#245f53" name="ellipsis-horizontal" size={24} />

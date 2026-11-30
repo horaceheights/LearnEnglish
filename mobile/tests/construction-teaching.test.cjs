@@ -29,7 +29,7 @@ test('additional registered courses explain every reachable construction swap', 
         if (plan.labels[a] === plan.labels[b]) assert.equal(result, '', context);
         else {
           // German and Spanish course cards teach English speakers, so their frame is English.
-          const frame = card.target_language === 'de' || card.target_language === 'es' ? 'You put ' : 'Pusiste ';
+          const frame = ['de', 'es', 'fr'].includes(card.target_language) ? 'You put ' : 'Pusiste ';
           assert.ok(result.startsWith(frame), `${context}: missing specific correction`);
           assert.ok(result.length <= 230, `${context}: ${result.length} characters: ${result}`);
           assert.doesNotMatch(result, /undefined|“\s*”/, context);

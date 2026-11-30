@@ -35,7 +35,7 @@ try {
   & node --test tests/option-translation.test.cjs tests/option-translation-native.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Traducir option translations failed.' }
 
-  & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs
+  & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs tests/content-download.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Per-course app language (English for English speakers) failed.' }
 
   & node tests/lesson-progress.test.cjs (Join-Path $outputDirectory 'lessonProgress.js')
@@ -90,6 +90,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Conversation decision playback, retries and cross-client lifecycle failed.' }
   & node --test tests/teaching-clock.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Authored clock evidence and listening boundaries failed.' }
+  & node --test tests/photo-timeline.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Yesterday, today, tomorrow photo timeline rules failed.' }
   & node --test tests/speaker-bubble.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Speaker bubble rules, crop geometry or reviewed photo speakers failed.' }
   & node --test tests/mission-photo-edits.test.cjs
@@ -206,6 +208,9 @@ try {
 
   & node tests/logo-home-navigation.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de navegación del logo a Inicio.' }
+
+  & node tests/brand-name.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Falló la protección del nombre de marca Neoglot.' }
 
   & node tests/startup-update-notification.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de confirmación de actualización.' }

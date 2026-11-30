@@ -13,6 +13,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ConnectivityBanner } from './src/components/ConnectivityBanner';
 import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
+import { LessonContentGate } from './src/components/LessonContentGate';
 import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
 import { PlayfulLoading } from './src/components/PlayfulLoading';
 import {
@@ -26,6 +27,7 @@ import { saveLearnerProfile } from './src/api';
 import { practiceDays, synchronizeAccount } from './src/accountSync';
 import { progressScope } from './src/accountSession';
 import { practiceWeek, type PracticeWeek } from './src/practiceTime';
+import { autoDownloadStudied } from './src/contentDownloads';
 import {
   activeLearnerLanguage,
   deviceHelpLanguage,
@@ -81,7 +83,7 @@ class AppErrorBoundary extends Component<
     return (
       <SafeAreaView style={styles.crashPage}>
         <View style={styles.crashPanel}>
-          <Text style={styles.crashTitle}>SpanGlish encontró un error</Text>
+          <Text style={styles.crashTitle}>Neoglot encontró un error</Text>
           <Text style={styles.crashText}>{this.state.error.message}</Text>
           {this.state.diagnostic.lessonId ? (
             <View style={styles.diagnosticPanel}>
@@ -133,6 +135,14 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   }, [accountProfile]);
   const [qaHelpLanguage, setQaHelpLanguage] = useState<UiLanguage | null>(null);
   const activeLanguage = activeLearnerLanguage(profile);
+  // Multilingual phase 4 (2026-11-29): copy the studied languages' packs from the
+  // app into the device store once, offline, before the bundle stops carrying them.
+  const studiedKey = learnerLanguages(profile).map(entry => entry.target).join(',');
+  useEffect(() => {
+    if (!studiedKey) return;
+    // Studied languages download on Wi-Fi in the background (phase 4, PR 4, 2026-11-29).
+    return autoDownloadStudied(studiedKey.split(',') as UiLanguage[]);
+  }, [studiedKey]);
   // This week's goal for the active language, refreshed whenever the home returns.
   const [week, setWeek] = useState<PracticeWeek | null>(null);
   useEffect(() => {
@@ -163,7 +173,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   if (isRestoring) {
     return (
       <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando SpanGlish…" />
+        <PlayfulLoading label="Preparando Neoglot…" />
       </SafeAreaView>
     );
   }
@@ -222,6 +232,8 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       <UiLanguageContext.Provider value={lessonHelp}>
       <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
         lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
+      <LessonContentGate key={`gate-${screen.lessonId}`} lang={lessonHelp} lessonId={screen.lessonId}
+        onExit={() => setScreen(screen.qaMode ? { name: 'qa' } : { name: 'course' })}>
       <LessonScreen
         key={screen.lessonId}
         initialCardIndex={screen.initialCardIndex}
@@ -233,6 +245,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         profile={profile}
         qaMode={screen.qaMode}
       />
+      </LessonContentGate>
       </LessonPracticeFrame>
       </UiLanguageContext.Provider>
     );
@@ -332,7 +345,7 @@ function StartupUpdateGate({ children }: { children: ReactNode }) {
   if (isCheckingForUpdate) {
     return (
       <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando SpanGlish…" />
+        <PlayfulLoading label="Preparando Neoglot…" />
       </SafeAreaView>
     );
   }

@@ -21,6 +21,26 @@ class TeachingClock(BaseModel):
         return payload
 
 
+class PhotoTimeline(BaseModel):
+    """Three photos read left to right as yesterday, today and tomorrow.
+
+    User decision 2026-11-29: a Learn card that teaches a past sentence shows
+    the day being spoken about as the bigger photo. Tomorrow stays faded until
+    the future is taught, so it can never be the focus yet.
+    """
+
+    yesterday: str = Field(min_length=1)
+    today: str = Field(min_length=1)
+    tomorrow: str = Field(min_length=1)
+    focus: Literal["yesterday", "today"]
+
+    @model_validator(mode="after")
+    def require_two_distinct_days(self):
+        if self.yesterday == self.today:
+            raise ValueError("Yesterday and today need different photos.")
+        return self
+
+
 class ChoiceOption(BaseModel):
     id: str
     image_url: str = ""
@@ -109,7 +129,7 @@ class LessonCard(BaseModel):
     context_es: str | None = Field(default=None, min_length=1, max_length=240)
     # Set only on German course cards (German grammar feedback in English);
     # omitted otherwise so English exports stay byte-identical.
-    target_language: Literal["de", "es", "it", "pt"] | None = None
+    target_language: Literal["de", "es", "fr", "it", "pt"] | None = None
     stage: str
     correct_option_id: str
     correct_option_ids: list[str] = Field(default_factory=list)
@@ -128,6 +148,7 @@ class LessonCard(BaseModel):
     answer_audio_policy: Literal["authored-only"] | None = None
     clock_cues: list[TeachingClock] = Field(default_factory=list, max_length=4)
     reply_image_timing: Literal["after-prompt"] | None = None
+    photo_timeline: PhotoTimeline | None = None
     audio_revision: int = Field(default=1, ge=1)
     answer_audio_revision: int = Field(default=1, ge=1)
     audio_assets: list[CourseAudioAsset] = Field(default_factory=list)
@@ -145,6 +166,8 @@ class LessonCard(BaseModel):
             payload.pop("learn_translation_preview_ms", None)
         if self.reply_image_timing is None:
             payload.pop("reply_image_timing", None)
+        if self.photo_timeline is None:
+            payload.pop("photo_timeline", None)
         for name in ("clock_cues", "success_audio_turns"):
             if not getattr(self, name):
                 payload.pop(name, None)
@@ -180,6 +203,20 @@ class LessonCard(BaseModel):
             or not (self.spanish_translation or "").strip()
         ):
             raise ValueError("An automatic translation preview needs one Learn image and authored Spanish.")
+        return self
+
+    @model_validator(mode="after")
+    def require_learn_photo_timeline(self):
+        timeline = self.photo_timeline
+        if timeline is None:
+            return self
+        if self.stage != "Learn" or self.interaction_type != "teach" or len(self.options) != 1:
+            raise ValueError("A photo timeline belongs to a Learn card with one photo.")
+        days = {timeline.yesterday, timeline.today}
+        if self.options[0].image_url != getattr(timeline, timeline.focus):
+            raise ValueError("The Learn photo must be the timeline's focused day.")
+        if any(turn.image_url not in days for turn in self.audio_turns):
+            raise ValueError("Each spoken turn of a photo timeline shows yesterday or today.")
         return self
 
     @model_validator(mode="after")
