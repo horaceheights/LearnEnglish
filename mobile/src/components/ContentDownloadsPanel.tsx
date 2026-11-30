@@ -7,7 +7,7 @@ import {
 import { coursesForTargets, formatMegabytes, packBytes, packsForCourses, packsToDelete, type CourseEntry } from '../contentPlan';
 import courseCatalogs from '../generated/course-catalogs.json';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES } from '../learnerLanguages';
-import { ui, type UiLanguage } from '../uiText';
+import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 const catalogs = courseCatalogs as CourseEntry[];
 
@@ -15,15 +15,15 @@ const catalogs = courseCatalogs as CourseEntry[];
  * 2026-11-29). Downloads run on Wi-Fi only. In QA every taught language is
  * listed and can be fetched again from the CDN to test the network path. */
 export function ContentDownloadsPanel({ lang, targets, studied, qa = false }: {
-  lang: UiLanguage; targets: UiLanguage[]; studied: UiLanguage[]; qa?: boolean;
+  lang: UiLanguage; targets: TargetLanguage[]; studied: TargetLanguage[]; qa?: boolean;
 }) {
   const [, refresh] = useState(0);
-  const [busy, setBusy] = useState<{ target: UiLanguage; done: number; total: number } | null>(null);
+  const [busy, setBusy] = useState<{ target: TargetLanguage; done: number; total: number } | null>(null);
   const [message, setMessage] = useState('');
   useEffect(() => subscribeCourseContent(() => refresh(value => value + 1)), []);
   const index = contentIndex();
 
-  const download = async (target: UiLanguage, fresh: boolean) => {
+  const download = async (target: TargetLanguage, fresh: boolean) => {
     const keys = packsForCourses(index, coursesForTargets(catalogs, [target]));
     setMessage('');
     setBusy({ target, done: 0, total: keys.length });

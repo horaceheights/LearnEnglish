@@ -2,16 +2,16 @@
 // docs/planning/multilingual-phase-4-plan.md): which image packs a learner's
 // languages need, how big they are, and which may be deleted. Pure logic; the
 // device store lives in courseContent.ts.
-import type { UiLanguage } from './uiText';
+import type { TargetLanguage } from './uiText';
 
 export type PackEntry = { file: string; group: string; size: number; sha256: string; md5: string };
 export type PackIndex = {
   groups: Record<string, { courses: string[]; bundled: boolean }>;
   packs: Record<string, PackEntry>;
 };
-export type CourseEntry = { id: string; targetLanguage: UiLanguage };
+export type CourseEntry = { id: string; targetLanguage: TargetLanguage };
 
-export function coursesForTargets(catalogs: CourseEntry[], targets: UiLanguage[]): string[] {
+export function coursesForTargets(catalogs: CourseEntry[], targets: TargetLanguage[]): string[] {
   return catalogs.filter(course => targets.includes(course.targetLanguage)).map(course => course.id);
 }
 
@@ -31,7 +31,7 @@ export function packBytes(index: PackIndex, keys: string[]): number {
 }
 
 /** Packs that removing one language may delete: those no other studied language still needs. */
-export function packsToDelete(index: PackIndex, catalogs: CourseEntry[], removed: UiLanguage, kept: UiLanguage[]): string[] {
+export function packsToDelete(index: PackIndex, catalogs: CourseEntry[], removed: TargetLanguage, kept: TargetLanguage[]): string[] {
   const keep = new Set(packsForCourses(index, coursesForTargets(catalogs, kept.filter(target => target !== removed))));
   return packsForCourses(index, coursesForTargets(catalogs, [removed])).filter(key => !keep.has(key));
 }
