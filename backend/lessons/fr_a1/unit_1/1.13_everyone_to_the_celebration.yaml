@@ -1,0 +1,4108 @@
+{
+  "id": "fr-a1-unit-1-lesson-1-13",
+  "title": "1.13 Everyone to the Celebration!",
+  "content_revision": 1,
+  "level": "Français A1",
+  "unit_id": "fr-a1-unit-1",
+  "unit_title": "Unit 1: People, Family, and Actions",
+  "unit_outcome": "Understand and say short French sentences about people, family members, and what they are doing.",
+  "lesson_id": "fr-a1-unit-1-lesson-1-13",
+  "lesson_title": "Everyone to the Celebration!",
+  "sub_lesson_id": "1.13",
+  "sub_lesson_title": "Everyone to the Celebration!",
+  "goal": "Bring everyone to one family celebration by finding people, connecting the family, following actions, correcting false clues and answering who they are.",
+  "vocabulary": [],
+  "review_vocabulary": [
+    "adulte",
+    "adultes",
+    "amie",
+    "assis",
+    "assise",
+    "boit",
+    "bébé",
+    "bébés",
+    "c'est",
+    "ce",
+    "chat",
+    "chien",
+    "courent",
+    "court",
+    "cuisine",
+    "des",
+    "dort",
+    "elle",
+    "enfant",
+    "enfants",
+    "est",
+    "et",
+    "famille",
+    "femme",
+    "fille",
+    "fils",
+    "frère",
+    "frères",
+    "garçon",
+    "grand",
+    "grands",
+    "homme",
+    "il",
+    "ils",
+    "jouent",
+    "l'homme",
+    "l'oiseau",
+    "la",
+    "lapin",
+    "le"
+  ],
+  "grammar_function": "All French Unit 1 patterns, in a mission.",
+  "prerequisite": "French 1.1-1.12.",
+  "speaking_outcome": "Answer who the family members are, out loud.",
+  "purposeful_review_slides": [
+    "M01",
+    "M03",
+    "M04",
+    "M09",
+    "M10",
+    "M15",
+    "M16",
+    "M21",
+    "M22",
+    "M23",
+    "M24"
+  ],
+  "experience_type": "mission",
+  "mission": {
+    "label": "FINAL MISSION · UNIT 1",
+    "title": "Everyone to the celebration!",
+    "briefing": "The celebration is about to start and some guests are still missing. Listen to each French sentence, find the people, and discover what they are doing. At the end you will answer out loud to open the celebration. First we will practise together.",
+    "kickoff_image_url": "/lesson-assets/a1_u1_reunion_kickoff.webp",
+    "objectives": [
+      "Find people",
+      "Follow their actions",
+      "Bring the family together"
+    ],
+    "completion_title": "The family is together!",
+    "completion_message": "You found the people, connected the family, followed their actions, and said who they are. The celebration can begin.",
+    "chapters": [
+      {
+        "id": "find-the-people",
+        "title": "Find the people",
+        "objective": "Listen and find each guest."
+      },
+      {
+        "id": "connect-the-family",
+        "title": "Discover the family",
+        "objective": "Name each person and each group."
+      },
+      {
+        "id": "follow-the-actions",
+        "title": "Follow the actions",
+        "objective": "Listen and find what each person is doing."
+      },
+      {
+        "id": "repair-the-clues",
+        "title": "Find the truth",
+        "objective": "Listen to the whole sentence and choose who it describes."
+      },
+      {
+        "id": "pets-and-friends",
+        "title": "Pets and friends",
+        "objective": "Listen to the sentence and find who it describes."
+      },
+      {
+        "id": "welcome-everyone",
+        "title": "Welcome everyone",
+        "objective": "Listen to the questions and answer out loud."
+      }
+    ]
+  },
+  "cards": [
+    {
+      "slide_id": "M01",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "boy",
+      "options": [
+        {
+          "id": "boy",
+          "image_url": "",
+          "label": "Un garçon."
+        },
+        {
+          "id": "girl",
+          "image_url": "",
+          "label": "Une fille."
+        },
+        {
+          "id": "man",
+          "image_url": "",
+          "label": "Un homme."
+        },
+        {
+          "id": "woman",
+          "image_url": "",
+          "label": "Une femme."
+        }
+      ],
+      "audio_text": "Un garçon. Une fille. Un homme. Une femme.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_01_people_path.webp",
+      "correct_option_ids": [
+        "boy",
+        "girl",
+        "man",
+        "woman"
+      ],
+      "audio_turns": [
+        {
+          "text": "Un garçon.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_01_people_path.webp"
+        },
+        {
+          "text": "Une fille.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_01_people_path.webp"
+        },
+        {
+          "text": "Un homme.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_01_people_path.webp"
+        },
+        {
+          "text": "Une femme.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_01_people_path.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "guided-search",
+        "instruction_es": "Listen and tap the person.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "boy",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.075,
+              "y": 0.5750000000000001,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "boy"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.165,
+                "y": 0.3
+              }
+            ]
+          },
+          {
+            "id": "girl",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.735,
+              "y": 0.545,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "girl"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.854,
+                "y": 0.252
+              }
+            ]
+          },
+          {
+            "id": "man",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.295,
+              "y": 0.315,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "man"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.37,
+                "y": 0.112
+              }
+            ]
+          },
+          {
+            "id": "woman",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.555,
+              "y": 0.315,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "woman"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.61,
+                "y": 0.168
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "boy",
+            "text": "Un garçon.",
+            "answer_text": "Un garçon.",
+            "target_id": "boy",
+            "option_id": "boy"
+          },
+          {
+            "id": "practice-girl",
+            "text": "Une fille.",
+            "answer_text": "Une fille.",
+            "target_id": "girl",
+            "option_id": "girl"
+          },
+          {
+            "id": "practice-man",
+            "text": "Un homme.",
+            "answer_text": "Un homme.",
+            "target_id": "man",
+            "option_id": "man"
+          },
+          {
+            "id": "practice-woman",
+            "text": "Une femme.",
+            "answer_text": "Une femme.",
+            "target_id": "woman",
+            "option_id": "woman"
+          }
+        ],
+        "tutorial_mode": "guided-no-fail"
+      },
+      "mission_chapter_id": "find-the-people",
+      "spanish_translation": "A boy. A girl. A man. A woman.",
+      "pedagogy_note": "Mission beat 01/24: A boy. A girl. A man. A woman.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M02",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "girl",
+      "options": [
+        {
+          "id": "girl",
+          "image_url": "",
+          "label": "Une fille."
+        },
+        {
+          "id": "man",
+          "image_url": "",
+          "label": "Un homme."
+        },
+        {
+          "id": "woman",
+          "image_url": "",
+          "label": "Une femme."
+        },
+        {
+          "id": "boy",
+          "image_url": "",
+          "label": "Un garçon."
+        }
+      ],
+      "audio_text": "Une fille. Un homme. Une femme. Un garçon.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_02_four_people_search.webp",
+      "correct_option_ids": [
+        "girl",
+        "man",
+        "woman",
+        "boy"
+      ],
+      "audio_turns": [
+        {
+          "text": "Une fille.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_02_four_people_search.webp"
+        },
+        {
+          "text": "Un homme.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_02_four_people_search.webp"
+        },
+        {
+          "text": "Une femme.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_02_four_people_search.webp"
+        },
+        {
+          "text": "Un garçon.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_02_four_people_search.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "crowd-search",
+        "instruction_es": "Listen to one sentence at a time and tap the person.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "boy",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.05500000000000001,
+              "y": 0.5750000000000001,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "boy"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.2,
+                "y": 0.155
+              }
+            ]
+          },
+          {
+            "id": "girl",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.755,
+              "y": 0.5750000000000001,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "girl"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.821,
+                "y": 0.283
+              }
+            ]
+          },
+          {
+            "id": "man",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.295,
+              "y": 0.315,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "man"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.373,
+                "y": 0.107
+              }
+            ]
+          },
+          {
+            "id": "woman",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.555,
+              "y": 0.315,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "woman"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.633,
+                "y": 0.159
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "girl",
+            "text": "Une fille.",
+            "answer_text": "Une fille.",
+            "target_id": "girl",
+            "option_id": "girl"
+          },
+          {
+            "id": "man",
+            "text": "Un homme.",
+            "answer_text": "Un homme.",
+            "target_id": "man",
+            "option_id": "man"
+          },
+          {
+            "id": "woman",
+            "text": "Une femme.",
+            "answer_text": "Une femme.",
+            "target_id": "woman",
+            "option_id": "woman"
+          },
+          {
+            "id": "practice-boy",
+            "text": "Un garçon.",
+            "answer_text": "Un garçon.",
+            "target_id": "boy",
+            "option_id": "boy"
+          }
+        ]
+      },
+      "mission_chapter_id": "find-the-people",
+      "spanish_translation": "A girl. A man. A woman. A boy.",
+      "pedagogy_note": "Mission beat 02/24: A girl. A man. A woman. A boy.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M03",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "he-boy",
+      "options": [
+        {
+          "id": "he-boy",
+          "image_url": "",
+          "label": "C'est un garçon."
+        },
+        {
+          "id": "she-girl",
+          "image_url": "",
+          "label": "C'est une fille."
+        },
+        {
+          "id": "he-man",
+          "image_url": "",
+          "label": "C'est un homme."
+        },
+        {
+          "id": "she-woman",
+          "image_url": "",
+          "label": "C'est une femme."
+        }
+      ],
+      "audio_text": "C'est un garçon. C'est une fille. C'est un homme. C'est une femme.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_03_pronoun_arrival.webp",
+      "correct_option_ids": [
+        "he-boy",
+        "she-girl",
+        "he-man",
+        "she-woman"
+      ],
+      "audio_turns": [
+        {
+          "text": "C'est un garçon.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_03_pronoun_arrival.webp"
+        },
+        {
+          "text": "C'est une fille.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_03_pronoun_arrival.webp"
+        },
+        {
+          "text": "C'est un homme.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_03_pronoun_arrival.webp"
+        },
+        {
+          "text": "C'est une femme.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_03_pronoun_arrival.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "crowd-search",
+        "instruction_es": "Listen to one sentence at a time and tap the person.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "boy",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.12499999999999999,
+              "y": 0.47500000000000003,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "he-boy"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.218,
+                "y": 0.188
+              }
+            ]
+          },
+          {
+            "id": "man",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.285,
+              "y": 0.435,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "he-man"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.369,
+                "y": 0.184
+              }
+            ]
+          },
+          {
+            "id": "girl",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.5750000000000001,
+              "y": 0.48499999999999993,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "she-girl"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.655,
+                "y": 0.289
+              }
+            ]
+          },
+          {
+            "id": "woman",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.7050000000000001,
+              "y": 0.445,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "she-woman"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.783,
+                "y": 0.211
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "he-boy",
+            "text": "C'est un garçon.",
+            "answer_text": "C'est un garçon.",
+            "target_id": "boy",
+            "option_id": "he-boy"
+          },
+          {
+            "id": "she-girl",
+            "text": "C'est une fille.",
+            "answer_text": "C'est une fille.",
+            "target_id": "girl",
+            "option_id": "she-girl"
+          },
+          {
+            "id": "he-man",
+            "text": "C'est un homme.",
+            "answer_text": "C'est un homme.",
+            "target_id": "man",
+            "option_id": "he-man"
+          },
+          {
+            "id": "she-woman",
+            "text": "C'est une femme.",
+            "answer_text": "C'est une femme.",
+            "target_id": "woman",
+            "option_id": "she-woman"
+          }
+        ]
+      },
+      "mission_chapter_id": "find-the-people",
+      "spanish_translation": "He is a boy. She is a girl. He is a man. She is a woman.",
+      "pedagogy_note": "Mission beat 03/24: He is a boy. She is a girl. He is a man. She is a woman.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M04",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "boy-child",
+      "options": [
+        {
+          "id": "boy-child",
+          "image_url": "",
+          "label": "C'est un garçon."
+        },
+        {
+          "id": "girl-child",
+          "image_url": "",
+          "label": "C'est une fille."
+        },
+        {
+          "id": "man-adult",
+          "image_url": "",
+          "label": "L'homme est un adulte."
+        },
+        {
+          "id": "woman-adult",
+          "image_url": "",
+          "label": "La femme est une adulte."
+        },
+        {
+          "id": "children",
+          "image_url": "",
+          "label": "Le garçon et la fille sont des enfants."
+        },
+        {
+          "id": "adults",
+          "image_url": "",
+          "label": "L'homme et la femme sont des adultes."
+        }
+      ],
+      "audio_text": "C'est un garçon. C'est une fille. L'homme est un adulte. La femme est une adulte. Le garçon et la fille sont des enfants. L'homme et la femme sont des adultes.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_04_age_groups.webp",
+      "correct_option_ids": [
+        "boy-child",
+        "girl-child",
+        "man-adult",
+        "woman-adult",
+        "children",
+        "adults"
+      ],
+      "audio_turns": [
+        {
+          "text": "C'est un garçon.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_04_age_groups.webp"
+        },
+        {
+          "text": "C'est une fille.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_04_age_groups.webp"
+        },
+        {
+          "text": "L'homme est un adulte.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_04_age_groups.webp"
+        },
+        {
+          "text": "La femme est une adulte.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_04_age_groups.webp"
+        },
+        {
+          "text": "Le garçon et la fille sont des enfants.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_04_age_groups.webp"
+        },
+        {
+          "text": "L'homme et la femme sont des adultes.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_04_age_groups.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "family-link",
+        "instruction_es": "Listen and tap the person or the group.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "boy",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.105,
+              "y": 0.415,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "boy-child"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.184,
+                "y": 0.174
+              }
+            ]
+          },
+          {
+            "id": "girl",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.22499999999999998,
+              "y": 0.435,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "girl-child"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.301,
+                "y": 0.244
+              }
+            ]
+          },
+          {
+            "id": "man",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.5850000000000001,
+              "y": 0.375,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "man-adult"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.69,
+                "y": 0.099
+              }
+            ]
+          },
+          {
+            "id": "woman",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.7150000000000001,
+              "y": 0.39499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "woman-adult"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.797,
+                "y": 0.152
+              }
+            ]
+          },
+          {
+            "id": "children",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.16499999999999998,
+              "y": 0.795,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "children"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.184,
+                "y": 0.174
+              },
+              {
+                "x": 0.301,
+                "y": 0.244
+              }
+            ],
+            "group_chest_anchor": {
+              "x": 0.2425,
+              "y": 0.43
+            }
+          },
+          {
+            "id": "adults",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.645,
+              "y": 0.795,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "adults"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.69,
+                "y": 0.099
+              },
+              {
+                "x": 0.797,
+                "y": 0.152
+              }
+            ],
+            "group_chest_anchor": {
+              "x": 0.7435,
+              "y": 0.35
+            }
+          }
+        ],
+        "cues": [
+          {
+            "id": "boy-child",
+            "text": "C'est un garçon.",
+            "answer_text": "C'est un garçon.",
+            "target_id": "boy",
+            "option_id": "boy-child"
+          },
+          {
+            "id": "girl-child",
+            "text": "C'est une fille.",
+            "answer_text": "C'est une fille.",
+            "target_id": "girl",
+            "option_id": "girl-child"
+          },
+          {
+            "id": "man-adult",
+            "text": "L'homme est un adulte.",
+            "answer_text": "L'homme est un adulte.",
+            "target_id": "man",
+            "option_id": "man-adult"
+          },
+          {
+            "id": "woman-adult",
+            "text": "La femme est une adulte.",
+            "answer_text": "La femme est une adulte.",
+            "target_id": "woman",
+            "option_id": "woman-adult"
+          },
+          {
+            "id": "children",
+            "text": "Le garçon et la fille sont des enfants.",
+            "answer_text": "Le garçon et la fille sont des enfants.",
+            "target_id": "children",
+            "option_id": "children"
+          },
+          {
+            "id": "adults",
+            "text": "L'homme et la femme sont des adultes.",
+            "answer_text": "L'homme et la femme sont des adultes.",
+            "target_id": "adults",
+            "option_id": "adults"
+          }
+        ]
+      },
+      "mission_chapter_id": "connect-the-family",
+      "spanish_translation": "He is a child. She is a child. The man is an adult. The woman is an adult. The boy and the girl are children. The man and the woman are adults.",
+      "pedagogy_note": "Mission beat 04/24: He is a child. She is a child. The man is an adult. The woman is an adult. The boy and the girl are children. The man and the woman are adults.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M05",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "baby-child",
+      "options": [
+        {
+          "id": "baby-child",
+          "image_url": "",
+          "label": "Un bébé est un enfant."
+        },
+        {
+          "id": "babies-children",
+          "image_url": "",
+          "label": "Les bébés sont des enfants."
+        },
+        {
+          "id": "boy",
+          "image_url": "",
+          "label": "C'est un garçon."
+        },
+        {
+          "id": "children",
+          "image_url": "",
+          "label": "Le garçon et la fille sont des enfants."
+        }
+      ],
+      "audio_text": "Un bébé est un enfant. Les bébés sont des enfants. C'est un garçon. Le garçon et la fille sont des enfants.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_05_babies.webp",
+      "correct_option_ids": [
+        "baby-child",
+        "babies-children",
+        "boy",
+        "children"
+      ],
+      "audio_turns": [
+        {
+          "text": "Un bébé est un enfant.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_05_babies.webp"
+        },
+        {
+          "text": "Les bébés sont des enfants.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_05_babies.webp"
+        },
+        {
+          "text": "C'est un garçon.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_05_babies.webp"
+        },
+        {
+          "text": "Le garçon et la fille sont des enfants.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_05_babies.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "family-link",
+        "instruction_es": "Listen and tap the right picture.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "one-baby",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.22499999999999998,
+              "y": 0.045,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "baby-child"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.312,
+                "y": 0.25
+              }
+            ]
+          },
+          {
+            "id": "three-babies",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.605,
+              "y": 0.045,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "babies-children"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.62,
+                "y": 0.247
+              },
+              {
+                "x": 0.688,
+                "y": 0.247
+              },
+              {
+                "x": 0.758,
+                "y": 0.247
+              }
+            ]
+          },
+          {
+            "id": "boy",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.16499999999999998,
+              "y": 0.765,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "boy"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.24,
+                "y": 0.497
+              }
+            ]
+          },
+          {
+            "id": "children",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.645,
+              "y": 0.765,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "children"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.704,
+                "y": 0.496
+              },
+              {
+                "x": 0.758,
+                "y": 0.521
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "baby-child",
+            "text": "Un bébé est un enfant.",
+            "answer_text": "Un bébé est un enfant.",
+            "target_id": "one-baby",
+            "option_id": "baby-child"
+          },
+          {
+            "id": "babies-children",
+            "text": "Les bébés sont des enfants.",
+            "answer_text": "Les bébés sont des enfants.",
+            "target_id": "three-babies",
+            "option_id": "babies-children"
+          },
+          {
+            "id": "practice-boy",
+            "text": "C'est un garçon.",
+            "answer_text": "C'est un garçon.",
+            "target_id": "boy",
+            "option_id": "boy"
+          },
+          {
+            "id": "practice-children",
+            "text": "Le garçon et la fille sont des enfants.",
+            "answer_text": "Le garçon et la fille sont des enfants.",
+            "target_id": "children",
+            "option_id": "children"
+          }
+        ]
+      },
+      "mission_chapter_id": "connect-the-family",
+      "spanish_translation": "A baby is a child. Babies are children. He is a child. The boy and the girl are children.",
+      "pedagogy_note": "Mission beat 05/24: A baby is a child. Babies are children. He is a child. The boy and the girl are children.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M06",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "brother",
+      "options": [
+        {
+          "id": "brother",
+          "image_url": "",
+          "label": "C'est le frère."
+        },
+        {
+          "id": "sister",
+          "image_url": "",
+          "label": "C'est la sœur."
+        },
+        {
+          "id": "father",
+          "image_url": "",
+          "label": "C'est le père."
+        },
+        {
+          "id": "mother",
+          "image_url": "",
+          "label": "C'est la mère."
+        }
+      ],
+      "audio_text": "C'est le frère. C'est la sœur. C'est le père. C'est la mère.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_06_brother_sister.webp",
+      "correct_option_ids": [
+        "brother",
+        "sister",
+        "father",
+        "mother"
+      ],
+      "audio_turns": [
+        {
+          "text": "C'est le frère.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_06_brother_sister.webp"
+        },
+        {
+          "text": "C'est la sœur.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_06_brother_sister.webp"
+        },
+        {
+          "text": "C'est le père.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_06_brother_sister.webp"
+        },
+        {
+          "text": "C'est la mère.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_06_brother_sister.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "family-link",
+        "instruction_es": "Listen and tap the person.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "father",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.14999999999999997,
+              "y": 0.345,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "father"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.231,
+                "y": 0.083
+              }
+            ]
+          },
+          {
+            "id": "brother",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.32999999999999996,
+              "y": 0.365,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "brother"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.422,
+                "y": 0.144
+              }
+            ]
+          },
+          {
+            "id": "sister",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.53,
+              "y": 0.365,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "sister"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.617,
+                "y": 0.195
+              }
+            ]
+          },
+          {
+            "id": "mother",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.7100000000000001,
+              "y": 0.345,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "mother"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.779,
+                "y": 0.139
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "brother",
+            "text": "C'est le frère.",
+            "answer_text": "C'est le frère.",
+            "target_id": "brother",
+            "option_id": "brother"
+          },
+          {
+            "id": "sister",
+            "text": "C'est la sœur.",
+            "answer_text": "C'est la sœur.",
+            "target_id": "sister",
+            "option_id": "sister"
+          },
+          {
+            "id": "practice-father",
+            "text": "C'est le père.",
+            "answer_text": "C'est le père.",
+            "target_id": "father",
+            "option_id": "father"
+          },
+          {
+            "id": "practice-mother",
+            "text": "C'est la mère.",
+            "answer_text": "C'est la mère.",
+            "target_id": "mother",
+            "option_id": "mother"
+          }
+        ]
+      },
+      "mission_chapter_id": "connect-the-family",
+      "spanish_translation": "He is the brother. She is the sister. He is the father. She is the mother.",
+      "pedagogy_note": "Mission beat 06/24: He is the brother. She is the sister. He is the father. She is the mother.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M07",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "brothers",
+      "options": [
+        {
+          "id": "brothers",
+          "image_url": "",
+          "label": "Ce sont les frères."
+        },
+        {
+          "id": "sisters",
+          "image_url": "",
+          "label": "Ce sont les sœurs."
+        },
+        {
+          "id": "parents",
+          "image_url": "",
+          "label": "Ce sont les parents."
+        },
+        {
+          "id": "grandparents",
+          "image_url": "",
+          "label": "Ce sont les grands-parents."
+        }
+      ],
+      "audio_text": "Ce sont les frères. Ce sont les sœurs. Ce sont les parents. Ce sont les grands-parents.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_07_sibling_pairs.webp",
+      "correct_option_ids": [
+        "brothers",
+        "sisters",
+        "parents",
+        "grandparents"
+      ],
+      "audio_turns": [
+        {
+          "text": "Ce sont les frères.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_07_sibling_pairs.webp"
+        },
+        {
+          "text": "Ce sont les sœurs.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_07_sibling_pairs.webp"
+        },
+        {
+          "text": "Ce sont les parents.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_07_sibling_pairs.webp"
+        },
+        {
+          "text": "Ce sont les grands-parents.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_07_sibling_pairs.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "family-link",
+        "instruction_es": "Listen and tap the group.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "parents",
+            "label_es": "Couple",
+            "rect": {
+              "x": 0.19,
+              "y": 0.16999999999999998,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "parents"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.257,
+                "y": 0.075
+              },
+              {
+                "x": 0.297,
+                "y": 0.099
+              }
+            ]
+          },
+          {
+            "id": "grandparents",
+            "label_es": "Couple",
+            "rect": {
+              "x": 0.6000000000000001,
+              "y": 0.16499999999999998,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "grandparents"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.672,
+                "y": 0.097
+              },
+              {
+                "x": 0.732,
+                "y": 0.133
+              }
+            ]
+          },
+          {
+            "id": "brothers",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.3,
+              "y": 0.5950000000000001,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "brothers"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.361,
+                "y": 0.518
+              },
+              {
+                "x": 0.415,
+                "y": 0.53
+              }
+            ]
+          },
+          {
+            "id": "sisters",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.545,
+              "y": 0.5950000000000001,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "sisters"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.592,
+                "y": 0.527
+              },
+              {
+                "x": 0.644,
+                "y": 0.548
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "brothers",
+            "text": "Ce sont les frères.",
+            "answer_text": "Ce sont les frères.",
+            "target_id": "brothers",
+            "option_id": "brothers"
+          },
+          {
+            "id": "sisters",
+            "text": "Ce sont les sœurs.",
+            "answer_text": "Ce sont les sœurs.",
+            "target_id": "sisters",
+            "option_id": "sisters"
+          },
+          {
+            "id": "practice-parents",
+            "text": "Ce sont les parents.",
+            "answer_text": "Ce sont les parents.",
+            "target_id": "parents",
+            "option_id": "parents"
+          },
+          {
+            "id": "practice-grandparents",
+            "text": "Ce sont les grands-parents.",
+            "answer_text": "Ce sont les grands-parents.",
+            "target_id": "grandparents",
+            "option_id": "grandparents"
+          }
+        ]
+      },
+      "mission_chapter_id": "connect-the-family",
+      "spanish_translation": "They are the brothers. They are the sisters. They are the parents. They are the grandparents.",
+      "pedagogy_note": "Mission beat 07/24: They are the brothers. They are the sisters. They are the parents. They are the grandparents.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M08",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "father",
+      "options": [
+        {
+          "id": "father",
+          "image_url": "",
+          "label": "C'est le père."
+        },
+        {
+          "id": "mother",
+          "image_url": "",
+          "label": "C'est la mère."
+        },
+        {
+          "id": "parents",
+          "image_url": "",
+          "label": "Ce sont les parents."
+        },
+        {
+          "id": "children",
+          "image_url": "",
+          "label": "Ce sont les enfants."
+        }
+      ],
+      "audio_text": "C'est le père. C'est la mère. Ce sont les parents. Ce sont les enfants.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_08_parents.webp",
+      "correct_option_ids": [
+        "father",
+        "mother",
+        "parents",
+        "children"
+      ],
+      "audio_turns": [
+        {
+          "text": "C'est le père.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_08_parents.webp"
+        },
+        {
+          "text": "C'est la mère.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_08_parents.webp"
+        },
+        {
+          "text": "Ce sont les parents.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_08_parents.webp"
+        },
+        {
+          "text": "Ce sont les enfants.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_08_parents.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "family-link",
+        "instruction_es": "Listen and tap the person or the couple.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "father",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.16499999999999998,
+              "y": 0.26499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "father"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.276,
+                "y": 0.083
+              }
+            ]
+          },
+          {
+            "id": "mother",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.27499999999999997,
+              "y": 0.425,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "mother"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.353,
+                "y": 0.132
+              }
+            ]
+          },
+          {
+            "id": "parents",
+            "label_es": "Couple",
+            "rect": {
+              "x": 0.21999999999999997,
+              "y": 0.5750000000000001,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "parents"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.276,
+                "y": 0.083
+              },
+              {
+                "x": 0.353,
+                "y": 0.132
+              }
+            ],
+            "group_chest_anchor": {
+              "x": 0.3145,
+              "y": 0.34
+            }
+          },
+          {
+            "id": "children",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.635,
+              "y": 0.465,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "children"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.693,
+                "y": 0.245
+              },
+              {
+                "x": 0.768,
+                "y": 0.278
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "father",
+            "text": "C'est le père.",
+            "answer_text": "C'est le père.",
+            "target_id": "father",
+            "option_id": "father"
+          },
+          {
+            "id": "mother",
+            "text": "C'est la mère.",
+            "answer_text": "C'est la mère.",
+            "target_id": "mother",
+            "option_id": "mother"
+          },
+          {
+            "id": "parents",
+            "text": "Ce sont les parents.",
+            "answer_text": "Ce sont les parents.",
+            "target_id": "parents",
+            "option_id": "parents"
+          },
+          {
+            "id": "practice-children",
+            "text": "Ce sont les enfants.",
+            "answer_text": "Ce sont les enfants.",
+            "target_id": "children",
+            "option_id": "children"
+          }
+        ]
+      },
+      "mission_chapter_id": "connect-the-family",
+      "spanish_translation": "He is the father. She is the mother. They are the parents. They are the children.",
+      "pedagogy_note": "Mission beat 08/24: He is the father. She is the mother. They are the parents. They are the children.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M09",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "grandfather",
+      "options": [
+        {
+          "id": "grandfather",
+          "image_url": "",
+          "label": "C'est le grand-père."
+        },
+        {
+          "id": "grandmother",
+          "image_url": "",
+          "label": "C'est la grand-mère."
+        },
+        {
+          "id": "grandparents",
+          "image_url": "",
+          "label": "Ce sont les grands-parents."
+        },
+        {
+          "id": "grandchildren",
+          "image_url": "",
+          "label": "Ce sont les petits-enfants."
+        }
+      ],
+      "audio_text": "C'est le grand-père. C'est la grand-mère. Ce sont les grands-parents. Ce sont les petits-enfants.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_09_generations.webp",
+      "correct_option_ids": [
+        "grandfather",
+        "grandmother",
+        "grandparents",
+        "grandchildren"
+      ],
+      "audio_turns": [
+        {
+          "text": "C'est le grand-père.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_09_generations.webp"
+        },
+        {
+          "text": "C'est la grand-mère.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_09_generations.webp"
+        },
+        {
+          "text": "Ce sont les grands-parents.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_09_generations.webp"
+        },
+        {
+          "text": "Ce sont les petits-enfants.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_09_generations.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "family-link",
+        "instruction_es": "Listen and tap the person or the group.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "grandfather",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.05500000000000001,
+              "y": 0.39499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "grandfather"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.17,
+                "y": 0.064
+              }
+            ]
+          },
+          {
+            "id": "grandmother",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.20499999999999996,
+              "y": 0.415,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "grandmother"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.28,
+                "y": 0.123
+              }
+            ]
+          },
+          {
+            "id": "grandparents",
+            "label_es": "Couple",
+            "rect": {
+              "x": 0.12499999999999999,
+              "y": 0.795,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "grandparents"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.17,
+                "y": 0.064
+              },
+              {
+                "x": 0.28,
+                "y": 0.123
+              }
+            ],
+            "group_chest_anchor": {
+              "x": 0.225,
+              "y": 0.34
+            }
+          },
+          {
+            "id": "grandchildren",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.665,
+              "y": 0.465,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "grandchildren"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.61,
+                "y": 0.193
+              },
+              {
+                "x": 0.71,
+                "y": 0.215
+              },
+              {
+                "x": 0.809,
+                "y": 0.234
+              },
+              {
+                "x": 0.909,
+                "y": 0.267
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "grandfather",
+            "text": "C'est le grand-père.",
+            "answer_text": "C'est le grand-père.",
+            "target_id": "grandfather",
+            "option_id": "grandfather"
+          },
+          {
+            "id": "grandmother",
+            "text": "C'est la grand-mère.",
+            "answer_text": "C'est la grand-mère.",
+            "target_id": "grandmother",
+            "option_id": "grandmother"
+          },
+          {
+            "id": "grandparents",
+            "text": "Ce sont les grands-parents.",
+            "answer_text": "Ce sont les grands-parents.",
+            "target_id": "grandparents",
+            "option_id": "grandparents"
+          },
+          {
+            "id": "grandchildren",
+            "text": "Ce sont les petits-enfants.",
+            "answer_text": "Ce sont les petits-enfants.",
+            "target_id": "grandchildren",
+            "option_id": "grandchildren"
+          }
+        ]
+      },
+      "mission_chapter_id": "connect-the-family",
+      "spanish_translation": "He is the grandfather. She is the grandmother. They are the grandparents. They are the grandchildren.",
+      "pedagogy_note": "Mission beat 09/24: He is the grandfather. She is the grandmother. They are the grandparents. They are the grandchildren.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M10",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "eating",
+      "options": [
+        {
+          "id": "eating",
+          "image_url": "",
+          "label": "La mère mange."
+        },
+        {
+          "id": "drinking",
+          "image_url": "",
+          "label": "Le grand-père boit."
+        },
+        {
+          "id": "reading",
+          "image_url": "",
+          "label": "La fille lit."
+        },
+        {
+          "id": "sitting",
+          "image_url": "",
+          "label": "Le père est assis."
+        }
+      ],
+      "audio_text": "La mère mange. Le grand-père boit. La fille lit. Le père est assis.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_10_eat_drink.webp",
+      "correct_option_ids": [
+        "eating",
+        "drinking",
+        "reading",
+        "sitting"
+      ],
+      "audio_turns": [
+        {
+          "text": "La mère mange.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_10_eat_drink.webp"
+        },
+        {
+          "text": "Le grand-père boit.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_10_eat_drink.webp"
+        },
+        {
+          "text": "La fille lit.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_10_eat_drink.webp"
+        },
+        {
+          "text": "Le père est assis.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_10_eat_drink.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "action-hunt",
+        "instruction_es": "Listen and find who is doing the action.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "eating",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.15499999999999997,
+              "y": 0.26499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "eating"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.261,
+                "y": 0.086
+              }
+            ]
+          },
+          {
+            "id": "drinking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.675,
+              "y": 0.26499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "drinking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.725,
+                "y": 0.073
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.195,
+              "y": 0.635,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.256,
+                "y": 0.478
+              }
+            ]
+          },
+          {
+            "id": "sitting",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.635,
+              "y": 0.635,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "sitting"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.758,
+                "y": 0.456
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "eating",
+            "text": "La mère mange.",
+            "answer_text": "La mère mange.",
+            "target_id": "eating",
+            "option_id": "eating"
+          },
+          {
+            "id": "drinking",
+            "text": "Le grand-père boit.",
+            "answer_text": "Le grand-père boit.",
+            "target_id": "drinking",
+            "option_id": "drinking"
+          },
+          {
+            "id": "practice-reading",
+            "text": "La fille lit.",
+            "answer_text": "La fille lit.",
+            "target_id": "reading",
+            "option_id": "reading"
+          },
+          {
+            "id": "practice-sitting",
+            "text": "Le père est assis.",
+            "answer_text": "Le père est assis.",
+            "target_id": "sitting",
+            "option_id": "sitting"
+          }
+        ]
+      },
+      "mission_chapter_id": "follow-the-actions",
+      "spanish_translation": "The mother is eating. The grandfather is drinking. The girl is reading. The father is sitting.",
+      "pedagogy_note": "Mission beat 10/24: The mother is eating. The grandfather is drinking. The girl is reading. The father is sitting.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M11",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "reading",
+      "options": [
+        {
+          "id": "reading",
+          "image_url": "",
+          "label": "La grand-mère lit."
+        },
+        {
+          "id": "writing",
+          "image_url": "",
+          "label": "Le père écrit."
+        },
+        {
+          "id": "talking",
+          "image_url": "",
+          "label": "Elle parle."
+        },
+        {
+          "id": "drinking",
+          "image_url": "",
+          "label": "Il boit."
+        }
+      ],
+      "audio_text": "La grand-mère lit. Le père écrit. Elle parle. Il boit.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_11_read_write.webp",
+      "correct_option_ids": [
+        "reading",
+        "writing",
+        "talking",
+        "drinking"
+      ],
+      "audio_turns": [
+        {
+          "text": "La grand-mère lit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_11_read_write.webp"
+        },
+        {
+          "text": "Le père écrit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_11_read_write.webp"
+        },
+        {
+          "text": "Elle parle.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_11_read_write.webp"
+        },
+        {
+          "text": "Il boit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_11_read_write.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "action-hunt",
+        "instruction_es": "Listen and find who is doing the action.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "reading",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.045,
+              "y": 0.425,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.109,
+                "y": 0.36
+              }
+            ]
+          },
+          {
+            "id": "writing",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.27499999999999997,
+              "y": 0.425,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "writing"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.37,
+                "y": 0.32
+              }
+            ]
+          },
+          {
+            "id": "talking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.5650000000000001,
+              "y": 0.40499999999999997,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "talking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.628,
+                "y": 0.155
+              }
+            ]
+          },
+          {
+            "id": "drinking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.785,
+              "y": 0.38499999999999995,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "drinking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.906,
+                "y": 0.15
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "reading",
+            "text": "La grand-mère lit.",
+            "answer_text": "La grand-mère lit.",
+            "target_id": "reading",
+            "option_id": "reading"
+          },
+          {
+            "id": "writing",
+            "text": "Le père écrit.",
+            "answer_text": "Le père écrit.",
+            "target_id": "writing",
+            "option_id": "writing"
+          },
+          {
+            "id": "practice-talking",
+            "text": "Elle parle.",
+            "answer_text": "Elle parle.",
+            "target_id": "talking",
+            "option_id": "talking"
+          },
+          {
+            "id": "practice-drinking",
+            "text": "Il boit.",
+            "answer_text": "Il boit.",
+            "target_id": "drinking",
+            "option_id": "drinking"
+          }
+        ]
+      },
+      "mission_chapter_id": "follow-the-actions",
+      "spanish_translation": "The grandmother is reading. The father is writing. She is talking. He is drinking.",
+      "pedagogy_note": "Mission beat 11/24: The grandmother is reading. The father is writing. She is talking. He is drinking.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M12",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "running",
+      "options": [
+        {
+          "id": "running",
+          "image_url": "",
+          "label": "Elle court."
+        },
+        {
+          "id": "swimming",
+          "image_url": "",
+          "label": "Elle nage."
+        },
+        {
+          "id": "sitting",
+          "image_url": "",
+          "label": "Le garçon est assis."
+        },
+        {
+          "id": "talking",
+          "image_url": "",
+          "label": "Elle parle."
+        }
+      ],
+      "audio_text": "Elle court. Elle nage. Le garçon est assis. Elle parle.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_12_run_swim.webp",
+      "correct_option_ids": [
+        "running",
+        "swimming",
+        "sitting",
+        "talking"
+      ],
+      "audio_turns": [
+        {
+          "text": "Elle court.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_12_run_swim.webp"
+        },
+        {
+          "text": "Elle nage.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_12_run_swim.webp"
+        },
+        {
+          "text": "Le garçon est assis.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_12_run_swim.webp"
+        },
+        {
+          "text": "Elle parle.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_12_run_swim.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "action-hunt",
+        "instruction_es": "Listen and find who is doing the action.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "running",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.075,
+              "y": 0.39499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "running"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.15,
+                "y": 0.179
+              }
+            ]
+          },
+          {
+            "id": "swimming",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.365,
+              "y": 0.525,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "swimming"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.436,
+                "y": 0.529
+              }
+            ]
+          },
+          {
+            "id": "sitting",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.615,
+              "y": 0.435,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "sitting"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.709,
+                "y": 0.35
+              }
+            ]
+          },
+          {
+            "id": "talking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.795,
+              "y": 0.27499999999999997,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "talking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.899,
+                "y": 0.173
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "running",
+            "text": "Elle court.",
+            "answer_text": "Elle court.",
+            "target_id": "running",
+            "option_id": "running"
+          },
+          {
+            "id": "swimming",
+            "text": "Elle nage.",
+            "answer_text": "Elle nage.",
+            "target_id": "swimming",
+            "option_id": "swimming"
+          },
+          {
+            "id": "practice-sitting",
+            "text": "Le garçon est assis.",
+            "answer_text": "Le garçon est assis.",
+            "target_id": "sitting",
+            "option_id": "sitting"
+          },
+          {
+            "id": "practice-talking",
+            "text": "Elle parle.",
+            "answer_text": "Elle parle.",
+            "target_id": "talking",
+            "option_id": "talking"
+          }
+        ]
+      },
+      "mission_chapter_id": "follow-the-actions",
+      "spanish_translation": "She is running. She is swimming. The boy is sitting. She is talking.",
+      "pedagogy_note": "Mission beat 12/24: She is running. She is swimming. The boy is sitting. She is talking.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M13",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "sitting",
+      "options": [
+        {
+          "id": "sitting",
+          "image_url": "",
+          "label": "Il est assis."
+        },
+        {
+          "id": "sleeping",
+          "image_url": "",
+          "label": "Elle dort."
+        },
+        {
+          "id": "reading",
+          "image_url": "",
+          "label": "Il lit."
+        },
+        {
+          "id": "working",
+          "image_url": "",
+          "label": "Elle travaille."
+        }
+      ],
+      "audio_text": "Il est assis. Elle dort. Il lit. Elle travaille.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_13_sit_sleep.webp",
+      "correct_option_ids": [
+        "sitting",
+        "sleeping",
+        "reading",
+        "working"
+      ],
+      "audio_turns": [
+        {
+          "text": "Il est assis.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_13_sit_sleep.webp"
+        },
+        {
+          "text": "Elle dort.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_13_sit_sleep.webp"
+        },
+        {
+          "text": "Il lit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_13_sit_sleep.webp"
+        },
+        {
+          "text": "Elle travaille.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_13_sit_sleep.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "action-hunt",
+        "instruction_es": "Listen and find who is doing the action.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "sitting",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.085,
+              "y": 0.455,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "sitting"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.155,
+                "y": 0.451
+              }
+            ]
+          },
+          {
+            "id": "sleeping",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.345,
+              "y": 0.455,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "sleeping"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.38,
+                "y": 0.501
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.605,
+              "y": 0.445,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.731,
+                "y": 0.442
+              }
+            ]
+          },
+          {
+            "id": "working",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.8150000000000001,
+              "y": 0.435,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "working"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.882,
+                "y": 0.445
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "sitting",
+            "text": "Il est assis.",
+            "answer_text": "Il est assis.",
+            "target_id": "sitting",
+            "option_id": "sitting"
+          },
+          {
+            "id": "sleeping",
+            "text": "Elle dort.",
+            "answer_text": "Elle dort.",
+            "target_id": "sleeping",
+            "option_id": "sleeping"
+          },
+          {
+            "id": "practice-reading",
+            "text": "Il lit.",
+            "answer_text": "Il lit.",
+            "target_id": "reading",
+            "option_id": "reading"
+          },
+          {
+            "id": "practice-working",
+            "text": "Elle travaille.",
+            "answer_text": "Elle travaille.",
+            "target_id": "working",
+            "option_id": "working"
+          }
+        ]
+      },
+      "mission_chapter_id": "follow-the-actions",
+      "spanish_translation": "He is sitting. She is sleeping. He is reading. She is working.",
+      "pedagogy_note": "Mission beat 13/24: He is sitting. She is sleeping. He is reading. She is working.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M14",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "playing",
+      "options": [
+        {
+          "id": "playing",
+          "image_url": "",
+          "label": "Les bébés jouent."
+        },
+        {
+          "id": "studying",
+          "image_url": "",
+          "label": "La fille étudie."
+        },
+        {
+          "id": "reading",
+          "image_url": "",
+          "label": "Les parents lisent."
+        },
+        {
+          "id": "talking",
+          "image_url": "",
+          "label": "Elle parle."
+        }
+      ],
+      "audio_text": "Les bébés jouent. La fille étudie. Les parents lisent. Elle parle.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_14_play_study.webp",
+      "correct_option_ids": [
+        "playing",
+        "studying",
+        "reading",
+        "talking"
+      ],
+      "audio_turns": [
+        {
+          "text": "Les bébés jouent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_14_play_study.webp"
+        },
+        {
+          "text": "La fille étudie.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_14_play_study.webp"
+        },
+        {
+          "text": "Les parents lisent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_14_play_study.webp"
+        },
+        {
+          "text": "Elle parle.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_14_play_study.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "action-hunt",
+        "instruction_es": "Listen and find who is doing the action.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "playing",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.045,
+              "y": 0.48499999999999993,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "playing"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.044,
+                "y": 0.49
+              },
+              {
+                "x": 0.253,
+                "y": 0.481
+              }
+            ]
+          },
+          {
+            "id": "studying",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.305,
+              "y": 0.465,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "studying"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.403,
+                "y": 0.438
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.5650000000000001,
+              "y": 0.465,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.639,
+                "y": 0.39
+              },
+              {
+                "x": 0.72,
+                "y": 0.421
+              }
+            ]
+          },
+          {
+            "id": "talking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.795,
+              "y": 0.345,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "talking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.899,
+                "y": 0.287
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "playing",
+            "text": "Les bébés jouent.",
+            "answer_text": "Les bébés jouent.",
+            "target_id": "playing",
+            "option_id": "playing"
+          },
+          {
+            "id": "studying",
+            "text": "La fille étudie.",
+            "answer_text": "La fille étudie.",
+            "target_id": "studying",
+            "option_id": "studying"
+          },
+          {
+            "id": "practice-reading",
+            "text": "Les parents lisent.",
+            "answer_text": "Les parents lisent.",
+            "target_id": "reading",
+            "option_id": "reading"
+          },
+          {
+            "id": "practice-talking",
+            "text": "Elle parle.",
+            "answer_text": "Elle parle.",
+            "target_id": "talking",
+            "option_id": "talking"
+          }
+        ]
+      },
+      "mission_chapter_id": "follow-the-actions",
+      "spanish_translation": "The babies are playing. The girl is studying. The parents are reading. She is talking.",
+      "pedagogy_note": "Mission beat 14/24: The babies are playing. The girl is studying. The parents are reading. She is talking.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M15",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "working",
+      "options": [
+        {
+          "id": "working",
+          "image_url": "",
+          "label": "La grand-mère travaille."
+        },
+        {
+          "id": "cooking",
+          "image_url": "",
+          "label": "Le père cuisine."
+        },
+        {
+          "id": "talking",
+          "image_url": "",
+          "label": "Les sœurs parlent."
+        },
+        {
+          "id": "reading",
+          "image_url": "",
+          "label": "Le grand-père lit."
+        }
+      ],
+      "audio_text": "La grand-mère travaille. Le père cuisine. Les sœurs parlent. Le grand-père lit.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_15_work_cook_talk.webp",
+      "correct_option_ids": [
+        "working",
+        "cooking",
+        "talking",
+        "reading"
+      ],
+      "audio_turns": [
+        {
+          "text": "La grand-mère travaille.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_15_work_cook_talk.webp"
+        },
+        {
+          "text": "Le père cuisine.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_15_work_cook_talk.webp"
+        },
+        {
+          "text": "Les sœurs parlent.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_15_work_cook_talk.webp"
+        },
+        {
+          "text": "Le grand-père lit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_15_work_cook_talk.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "action-hunt",
+        "instruction_es": "Listen and find who is doing the action.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "working",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.03499999999999999,
+              "y": 0.435,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "working"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.141,
+                "y": 0.324
+              }
+            ]
+          },
+          {
+            "id": "cooking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.26499999999999996,
+              "y": 0.33499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "cooking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.369,
+                "y": 0.17
+              }
+            ]
+          },
+          {
+            "id": "talking",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.545,
+              "y": 0.38499999999999995,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "talking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.538,
+                "y": 0.293
+              },
+              {
+                "x": 0.647,
+                "y": 0.291
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.785,
+              "y": 0.435,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.879,
+                "y": 0.365
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "working",
+            "text": "La grand-mère travaille.",
+            "answer_text": "La grand-mère travaille.",
+            "target_id": "working",
+            "option_id": "working"
+          },
+          {
+            "id": "cooking",
+            "text": "Le père cuisine.",
+            "answer_text": "Le père cuisine.",
+            "target_id": "cooking",
+            "option_id": "cooking"
+          },
+          {
+            "id": "talking",
+            "text": "Les sœurs parlent.",
+            "answer_text": "Les sœurs parlent.",
+            "target_id": "talking",
+            "option_id": "talking"
+          },
+          {
+            "id": "practice-reading",
+            "text": "Le grand-père lit.",
+            "answer_text": "Le grand-père lit.",
+            "target_id": "reading",
+            "option_id": "reading"
+          }
+        ]
+      },
+      "mission_chapter_id": "follow-the-actions",
+      "spanish_translation": "The grandmother is working. The father is cooking. The sisters are talking. The grandfather is reading.",
+      "pedagogy_note": "Mission beat 15/24: The grandmother is working. The father is cooking. The sisters are talking. The grandfather is reading.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M16",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "not-eating",
+      "options": [
+        {
+          "id": "not-eating",
+          "image_url": "",
+          "label": "Il ne mange pas. Il boit."
+        },
+        {
+          "id": "eating",
+          "image_url": "",
+          "label": "Il mange."
+        },
+        {
+          "id": "reading",
+          "image_url": "",
+          "label": "Il lit."
+        },
+        {
+          "id": "sitting",
+          "image_url": "",
+          "label": "Il est assis."
+        }
+      ],
+      "audio_text": "Il ne mange pas. Il boit. Il mange. Il lit. Il est assis.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_16_not_eating_v2.webp",
+      "correct_option_ids": [
+        "not-eating",
+        "eating",
+        "reading",
+        "sitting"
+      ],
+      "audio_turns": [
+        {
+          "text": "Il ne mange pas. Il boit.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_16_not_eating_v2.webp"
+        },
+        {
+          "text": "Il mange.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_16_not_eating_v2.webp"
+        },
+        {
+          "text": "Il lit.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_16_not_eating_v2.webp"
+        },
+        {
+          "text": "Il est assis.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_16_not_eating_v2.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "contrast-hunt",
+        "instruction_es": "Listen to the whole sentence and find who it describes.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "drinking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.105,
+              "y": 0.39499999999999996,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "not-eating"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.211,
+                "y": 0.108
+              }
+            ]
+          },
+          {
+            "id": "eating",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.305,
+              "y": 0.415,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "eating"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.398,
+                "y": 0.139
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.525,
+              "y": 0.445,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.611,
+                "y": 0.182
+              }
+            ]
+          },
+          {
+            "id": "sitting",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.765,
+              "y": 0.555,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "sitting"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.856,
+                "y": 0.328
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "not-eating",
+            "text": "Il ne mange pas. Il boit.",
+            "answer_text": "Il ne mange pas. Il boit.",
+            "target_id": "drinking",
+            "option_id": "not-eating"
+          },
+          {
+            "id": "practice-eating",
+            "text": "Il mange.",
+            "answer_text": "Il mange.",
+            "target_id": "eating",
+            "option_id": "eating"
+          },
+          {
+            "id": "practice-reading",
+            "text": "Il lit.",
+            "answer_text": "Il lit.",
+            "target_id": "reading",
+            "option_id": "reading"
+          },
+          {
+            "id": "practice-sitting",
+            "text": "Il est assis.",
+            "answer_text": "Il est assis.",
+            "target_id": "sitting",
+            "option_id": "sitting"
+          }
+        ]
+      },
+      "mission_chapter_id": "repair-the-clues",
+      "spanish_translation": "He is not eating. He is drinking. He is eating. He is reading. He is sitting.",
+      "pedagogy_note": "Mission beat 16/24: He is not eating. He is drinking. He is eating. He is reading. He is sitting.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M17",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "not-reading",
+      "options": [
+        {
+          "id": "not-reading",
+          "image_url": "",
+          "label": "Elle ne lit pas. Elle écrit."
+        },
+        {
+          "id": "reading",
+          "image_url": "",
+          "label": "Elle lit."
+        },
+        {
+          "id": "talking",
+          "image_url": "",
+          "label": "Elle parle."
+        },
+        {
+          "id": "cooking",
+          "image_url": "",
+          "label": "Elle cuisine."
+        }
+      ],
+      "audio_text": "Elle ne lit pas. Elle écrit. Elle lit. Elle parle. Elle cuisine.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_17_not_reading.webp",
+      "correct_option_ids": [
+        "not-reading",
+        "reading",
+        "talking",
+        "cooking"
+      ],
+      "audio_turns": [
+        {
+          "text": "Elle ne lit pas. Elle écrit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_17_not_reading.webp"
+        },
+        {
+          "text": "Elle lit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_17_not_reading.webp"
+        },
+        {
+          "text": "Elle parle.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_17_not_reading.webp"
+        },
+        {
+          "text": "Elle cuisine.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_17_not_reading.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "contrast-hunt",
+        "instruction_es": "Listen to the whole sentence and find who it describes.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "writing",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.075,
+              "y": 0.38499999999999995,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "not-reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.151,
+                "y": 0.27
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.305,
+              "y": 0.38499999999999995,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "reading"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.41,
+                "y": 0.268
+              }
+            ]
+          },
+          {
+            "id": "talking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.535,
+              "y": 0.38499999999999995,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "talking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.62,
+                "y": 0.266
+              }
+            ]
+          },
+          {
+            "id": "cooking",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.765,
+              "y": 0.345,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "cooking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.855,
+                "y": 0.166
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "not-reading",
+            "text": "Elle ne lit pas. Elle écrit.",
+            "answer_text": "Elle ne lit pas. Elle écrit.",
+            "target_id": "writing",
+            "option_id": "not-reading"
+          },
+          {
+            "id": "practice-reading",
+            "text": "Elle lit.",
+            "answer_text": "Elle lit.",
+            "target_id": "reading",
+            "option_id": "reading"
+          },
+          {
+            "id": "practice-talking",
+            "text": "Elle parle.",
+            "answer_text": "Elle parle.",
+            "target_id": "talking",
+            "option_id": "talking"
+          },
+          {
+            "id": "practice-cooking",
+            "text": "Elle cuisine.",
+            "answer_text": "Elle cuisine.",
+            "target_id": "cooking",
+            "option_id": "cooking"
+          }
+        ]
+      },
+      "mission_chapter_id": "repair-the-clues",
+      "spanish_translation": "She is not reading. She is writing. She is reading. She is talking. She is cooking.",
+      "pedagogy_note": "Mission beat 17/24: She is not reading. She is writing. She is reading. She is talking. She is cooking.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M18",
+      "interaction_type": "mission-game",
+      "prompt": "",
+      "stage": "Listen",
+      "correct_option_id": "not-running",
+      "options": [
+        {
+          "id": "not-running",
+          "image_url": "",
+          "label": "Ils ne courent pas. Ils sont assis."
+        },
+        {
+          "id": "running",
+          "image_url": "",
+          "label": "Ils courent."
+        },
+        {
+          "id": "talking",
+          "image_url": "",
+          "label": "Ils parlent."
+        },
+        {
+          "id": "playing",
+          "image_url": "",
+          "label": "Ils jouent."
+        }
+      ],
+      "audio_text": "Ils ne courent pas. Ils sont assis. Ils courent. Ils parlent. Ils jouent.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_18_not_running.webp",
+      "correct_option_ids": [
+        "not-running",
+        "running",
+        "talking",
+        "playing"
+      ],
+      "audio_turns": [
+        {
+          "text": "Ils ne courent pas. Ils sont assis.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18_not_running.webp"
+        },
+        {
+          "text": "Ils courent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18_not_running.webp"
+        },
+        {
+          "text": "Ils parlent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18_not_running.webp"
+        },
+        {
+          "text": "Ils jouent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18_not_running.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "contrast-hunt",
+        "instruction_es": "Listen to the whole sentence and find the group.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "sitting",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.06499999999999999,
+              "y": 0.505,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "not-running"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.08,
+                "y": 0.479
+              },
+              {
+                "x": 0.174,
+                "y": 0.482
+              }
+            ]
+          },
+          {
+            "id": "running",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.285,
+              "y": 0.40499999999999997,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "running"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.323,
+                "y": 0.391
+              },
+              {
+                "x": 0.398,
+                "y": 0.407
+              }
+            ]
+          },
+          {
+            "id": "talking",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.515,
+              "y": 0.38499999999999995,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "talking"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.554,
+                "y": 0.377
+              },
+              {
+                "x": 0.627,
+                "y": 0.352
+              }
+            ]
+          },
+          {
+            "id": "playing",
+            "label_es": "Group",
+            "rect": {
+              "x": 0.755,
+              "y": 0.465,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "playing"
+            ],
+            "head_anchors": [
+              {
+                "x": 0.772,
+                "y": 0.426
+              },
+              {
+                "x": 0.943,
+                "y": 0.44
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "not-running",
+            "text": "Ils ne courent pas. Ils sont assis.",
+            "answer_text": "Ils ne courent pas. Ils sont assis.",
+            "target_id": "sitting",
+            "option_id": "not-running"
+          },
+          {
+            "id": "practice-running",
+            "text": "Ils courent.",
+            "answer_text": "Ils courent.",
+            "target_id": "running",
+            "option_id": "running"
+          },
+          {
+            "id": "practice-talking",
+            "text": "Ils parlent.",
+            "answer_text": "Ils parlent.",
+            "target_id": "talking",
+            "option_id": "talking"
+          },
+          {
+            "id": "practice-playing",
+            "text": "Ils jouent.",
+            "answer_text": "Ils jouent.",
+            "target_id": "playing",
+            "option_id": "playing"
+          }
+        ]
+      },
+      "mission_chapter_id": "repair-the-clues",
+      "spanish_translation": "They are not running. They are sitting. They are running. They are talking. They are playing.",
+      "pedagogy_note": "Mission beat 18/24: They are not running. They are sitting. They are running. They are talking. They are playing.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M19",
+      "interaction_type": "mission-game",
+      "prompt": "Le chien court. Le chat dort. Le lapin mange. L'oiseau boit.",
+      "stage": "Listen",
+      "correct_option_id": "pets-1",
+      "options": [
+        {
+          "id": "pets-1",
+          "image_url": "",
+          "label": "Le chien court."
+        },
+        {
+          "id": "pets-2",
+          "image_url": "",
+          "label": "Le chat dort."
+        },
+        {
+          "id": "pets-3",
+          "image_url": "",
+          "label": "Le lapin mange."
+        },
+        {
+          "id": "pets-4",
+          "image_url": "",
+          "label": "L'oiseau boit."
+        }
+      ],
+      "audio_text": "Le chien court. Le chat dort. Le lapin mange. L'oiseau boit.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_18a_pets.webp",
+      "correct_option_ids": [
+        "pets-1",
+        "pets-2",
+        "pets-3",
+        "pets-4"
+      ],
+      "audio_turns": [
+        {
+          "text": "Le chien court.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18a_pets.webp"
+        },
+        {
+          "text": "Le chat dort.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18a_pets.webp"
+        },
+        {
+          "text": "Le lapin mange.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18a_pets.webp"
+        },
+        {
+          "text": "L'oiseau boit.",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18a_pets.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "crowd-search",
+        "instruction_es": "Listen to one sentence at a time and tap who it describes.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "pets-1",
+            "label_es": "The dog is running.",
+            "accepted_option_ids": [
+              "pets-1"
+            ],
+            "rect": {
+              "x": 0.05,
+              "y": 0.42,
+              "width": 0.29,
+              "height": 0.43
+            },
+            "head_anchors": [
+              {
+                "x": 0.13,
+                "y": 0.44
+              }
+            ]
+          },
+          {
+            "id": "pets-2",
+            "label_es": "The cat is sleeping.",
+            "accepted_option_ids": [
+              "pets-2"
+            ],
+            "rect": {
+              "x": 0.34,
+              "y": 0.6,
+              "width": 0.25,
+              "height": 0.24
+            },
+            "head_anchors": [
+              {
+                "x": 0.52,
+                "y": 0.67
+              }
+            ]
+          },
+          {
+            "id": "pets-3",
+            "label_es": "The rabbit is eating.",
+            "accepted_option_ids": [
+              "pets-3"
+            ],
+            "rect": {
+              "x": 0.61,
+              "y": 0.57,
+              "width": 0.15,
+              "height": 0.3
+            },
+            "head_anchors": [
+              {
+                "x": 0.68,
+                "y": 0.58
+              }
+            ]
+          },
+          {
+            "id": "pets-4",
+            "label_es": "The bird is drinking.",
+            "accepted_option_ids": [
+              "pets-4"
+            ],
+            "rect": {
+              "x": 0.76,
+              "y": 0.42,
+              "width": 0.21,
+              "height": 0.43
+            },
+            "head_anchors": [
+              {
+                "x": 0.92,
+                "y": 0.43
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "cue-pets-1",
+            "text": "Le chien court.",
+            "answer_text": "Le chien court.",
+            "target_id": "pets-1",
+            "option_id": "pets-1"
+          },
+          {
+            "id": "cue-pets-2",
+            "text": "Le chat dort.",
+            "answer_text": "Le chat dort.",
+            "target_id": "pets-2",
+            "option_id": "pets-2"
+          },
+          {
+            "id": "cue-pets-3",
+            "text": "Le lapin mange.",
+            "answer_text": "Le lapin mange.",
+            "target_id": "pets-3",
+            "option_id": "pets-3"
+          },
+          {
+            "id": "cue-pets-4",
+            "text": "L'oiseau boit.",
+            "answer_text": "L'oiseau boit.",
+            "target_id": "pets-4",
+            "option_id": "pets-4"
+          }
+        ]
+      },
+      "mission_chapter_id": "pets-and-friends",
+      "spanish_translation": "The dog is running. The cat is sleeping. The rabbit is eating. The bird is drinking.",
+      "pedagogy_note": "Mission beat 19/24: The dog is running. The cat is sleeping. The rabbit is eating. The bird is drinking.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M20",
+      "interaction_type": "mission-game",
+      "prompt": "Le mari et la femme parlent. La personne est assise. Le fils et le chien courent. La fille et une amie jouent.",
+      "stage": "Listen",
+      "correct_option_id": "friends-1",
+      "options": [
+        {
+          "id": "friends-1",
+          "image_url": "",
+          "label": "Le mari et la femme parlent."
+        },
+        {
+          "id": "friends-2",
+          "image_url": "",
+          "label": "La personne est assise."
+        },
+        {
+          "id": "friends-3",
+          "image_url": "",
+          "label": "Le fils et le chien courent."
+        },
+        {
+          "id": "friends-4",
+          "image_url": "",
+          "label": "La fille et une amie jouent."
+        }
+      ],
+      "audio_text": "Le mari et la femme parlent. La personne est assise. Le fils et le chien courent. La fille et une amie jouent.",
+      "answer_audio_text": null,
+      "prompt_image_url": "/lesson-assets/a1_u1_reunion_18b_friends.webp",
+      "correct_option_ids": [
+        "friends-1",
+        "friends-2",
+        "friends-3",
+        "friends-4"
+      ],
+      "audio_turns": [
+        {
+          "text": "Le mari et la femme parlent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18b_friends.webp"
+        },
+        {
+          "text": "La personne est assise.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18b_friends.webp"
+        },
+        {
+          "text": "Le fils et le chien courent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18b_friends.webp"
+        },
+        {
+          "text": "La fille et une amie jouent.",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_18b_friends.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "crowd-search",
+        "instruction_es": "Listen to one sentence at a time and tap who it describes.",
+        "validation": "ordered",
+        "targets": [
+          {
+            "id": "friends-1",
+            "label_es": "The husband and the wife are talking.",
+            "accepted_option_ids": [
+              "friends-1"
+            ],
+            "rect": {
+              "x": 0.06,
+              "y": 0.2,
+              "width": 0.2,
+              "height": 0.66
+            },
+            "head_anchors": [
+              {
+                "x": 0.13,
+                "y": 0.21
+              },
+              {
+                "x": 0.2,
+                "y": 0.25
+              }
+            ]
+          },
+          {
+            "id": "friends-2",
+            "label_es": "The person is sitting.",
+            "accepted_option_ids": [
+              "friends-2"
+            ],
+            "rect": {
+              "x": 0.26,
+              "y": 0.39,
+              "width": 0.19,
+              "height": 0.3
+            },
+            "head_anchors": [
+              {
+                "x": 0.29,
+                "y": 0.4
+              }
+            ]
+          },
+          {
+            "id": "friends-3",
+            "label_es": "The son and the dog are running.",
+            "accepted_option_ids": [
+              "friends-3"
+            ],
+            "rect": {
+              "x": 0.5,
+              "y": 0.39,
+              "width": 0.21,
+              "height": 0.4
+            },
+            "head_anchors": [
+              {
+                "x": 0.66,
+                "y": 0.41
+              },
+              {
+                "x": 0.53,
+                "y": 0.6
+              }
+            ]
+          },
+          {
+            "id": "friends-4",
+            "label_es": "The daughter and a friend are playing.",
+            "accepted_option_ids": [
+              "friends-4"
+            ],
+            "rect": {
+              "x": 0.77,
+              "y": 0.41,
+              "width": 0.2,
+              "height": 0.25
+            },
+            "head_anchors": [
+              {
+                "x": 0.82,
+                "y": 0.43
+              },
+              {
+                "x": 0.9,
+                "y": 0.43
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "cue-friends-1",
+            "text": "Le mari et la femme parlent.",
+            "answer_text": "Le mari et la femme parlent.",
+            "target_id": "friends-1",
+            "option_id": "friends-1"
+          },
+          {
+            "id": "cue-friends-2",
+            "text": "La personne est assise.",
+            "answer_text": "La personne est assise.",
+            "target_id": "friends-2",
+            "option_id": "friends-2"
+          },
+          {
+            "id": "cue-friends-3",
+            "text": "Le fils et le chien courent.",
+            "answer_text": "Le fils et le chien courent.",
+            "target_id": "friends-3",
+            "option_id": "friends-3"
+          },
+          {
+            "id": "cue-friends-4",
+            "text": "La fille et une amie jouent.",
+            "answer_text": "La fille et une amie jouent.",
+            "target_id": "friends-4",
+            "option_id": "friends-4"
+          }
+        ]
+      },
+      "mission_chapter_id": "pets-and-friends",
+      "spanish_translation": "The husband and the wife are talking. The person is sitting. The son and the dog are running. The daughter and a friend are playing.",
+      "pedagogy_note": "Mission beat 20/24: The husband and the wife are talking. The person is sitting. The son and the dog are running. The daughter and a friend are playing.",
+      "audio_speaker": "fr-co-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M21",
+      "interaction_type": "mission-speak",
+      "prompt": "C'est le père.",
+      "stage": "Speak",
+      "correct_option_id": "father",
+      "options": [
+        {
+          "id": "father",
+          "image_url": "/lesson-assets/a1_u1_reunion_19_who_father.webp",
+          "label": "C'est le père."
+        }
+      ],
+      "audio_text": "C'est le père.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "audio_turns": [
+        {
+          "text": "Qui est-il?",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_19_question_father.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "voice-gate",
+        "instruction_es": "Listen and answer to open the gate.",
+        "validation": "single",
+        "targets": [
+          {
+            "id": "father",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.415,
+              "y": 0.415,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "father"
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "father",
+            "text": "Qui est-il?",
+            "answer_text": "C'est le père.",
+            "target_id": "father",
+            "option_id": "father"
+          }
+        ],
+        "cue_audio_text": "Qui est-il?"
+      },
+      "mission_chapter_id": "welcome-everyone",
+      "spanish_translation": "He is the father.",
+      "pedagogy_note": "Mission beat 21/24: He is the father.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M22",
+      "interaction_type": "mission-speak",
+      "prompt": "C'est la grand-mère.",
+      "stage": "Speak",
+      "correct_option_id": "grandmother",
+      "options": [
+        {
+          "id": "grandmother",
+          "image_url": "/lesson-assets/a1_u1_reunion_20_who_grandmother.webp",
+          "label": "C'est la grand-mère."
+        }
+      ],
+      "audio_text": "C'est la grand-mère.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "audio_turns": [
+        {
+          "text": "Qui est-elle?",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_20_question_grandmother.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "voice-gate",
+        "instruction_es": "Listen and answer to open the gate.",
+        "validation": "single",
+        "targets": [
+          {
+            "id": "grandmother",
+            "label_es": "Person",
+            "rect": {
+              "x": 0.415,
+              "y": 0.415,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "grandmother"
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "grandmother",
+            "text": "Qui est-elle?",
+            "answer_text": "C'est la grand-mère.",
+            "target_id": "grandmother",
+            "option_id": "grandmother"
+          }
+        ],
+        "cue_audio_text": "Qui est-elle?"
+      },
+      "mission_chapter_id": "welcome-everyone",
+      "spanish_translation": "She is the grandmother.",
+      "pedagogy_note": "Mission beat 22/24: She is the grandmother.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M23",
+      "interaction_type": "mission-speak",
+      "prompt": "Ce sont les parents.",
+      "stage": "Speak",
+      "correct_option_id": "parents",
+      "options": [
+        {
+          "id": "parents",
+          "image_url": "/lesson-assets/a1_u1_reunion_21_who_parents.webp",
+          "label": "Ce sont les parents."
+        }
+      ],
+      "audio_text": "Ce sont les parents.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "audio_turns": [
+        {
+          "text": "Qui sont-ils?",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_21_question_parents.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "voice-gate",
+        "instruction_es": "Listen and answer to open the gate.",
+        "validation": "single",
+        "targets": [
+          {
+            "id": "parents",
+            "label_es": "Couple",
+            "rect": {
+              "x": 0.415,
+              "y": 0.415,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "parents"
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "parents",
+            "text": "Qui sont-ils?",
+            "answer_text": "Ce sont les parents.",
+            "target_id": "parents",
+            "option_id": "parents"
+          }
+        ],
+        "cue_audio_text": "Qui sont-ils?"
+      },
+      "mission_chapter_id": "welcome-everyone",
+      "spanish_translation": "They are the parents.",
+      "pedagogy_note": "Mission beat 23/24: They are the parents.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    },
+    {
+      "slide_id": "M24",
+      "interaction_type": "mission-finale",
+      "prompt": "C'est une famille.",
+      "stage": "Speak",
+      "correct_option_id": "family",
+      "options": [
+        {
+          "id": "family",
+          "image_url": "/lesson-assets/a1_u1_reunion_22_family_arrival.webp",
+          "label": "C'est une famille."
+        }
+      ],
+      "audio_text": "C'est une famille.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "audio_turns": [
+        {
+          "text": "Qui sont-ils?",
+          "speaker_role": "fr-teacher",
+          "image_url": "/lesson-assets/a1_u1_reunion_22_question_family.webp"
+        }
+      ],
+      "mission_game": {
+        "kind": "voice-gate",
+        "instruction_es": "Listen and answer to open the celebration.",
+        "validation": "single",
+        "targets": [
+          {
+            "id": "family",
+            "label_es": "Family",
+            "rect": {
+              "x": 0.415,
+              "y": 0.415,
+              "width": 0.17,
+              "height": 0.17
+            },
+            "accepted_option_ids": [
+              "family"
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "id": "family",
+            "text": "Qui sont-ils?",
+            "answer_text": "C'est une famille.",
+            "target_id": "family",
+            "option_id": "family"
+          }
+        ],
+        "cue_audio_text": "Qui sont-ils?"
+      },
+      "mission_chapter_id": "welcome-everyone",
+      "spanish_translation": "They are a family.",
+      "pedagogy_note": "Mission beat 24/24: They are a family.",
+      "audio_speaker": "fr-teacher",
+      "target_language": "fr"
+    }
+  ]
+}

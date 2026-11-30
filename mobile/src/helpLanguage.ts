@@ -51,7 +51,7 @@ export function localizeLesson<T extends Lesson>(lesson: T, helpLanguage: UiLang
  * German and Spanish lessons explain in English (germanTeaching, spanishTeaching).
  */
 export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage {
-  return card.target_language === 'de' || card.target_language === 'es' ? 'en' : 'es';
+  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'fr' ? 'en' : 'es';
 }
 
 /**

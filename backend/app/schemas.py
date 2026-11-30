@@ -129,7 +129,7 @@ class LessonCard(BaseModel):
     context_es: str | None = Field(default=None, min_length=1, max_length=240)
     # Set only on German course cards (German grammar feedback in English);
     # omitted otherwise so English exports stay byte-identical.
-    target_language: Literal["de", "es"] | None = None
+    target_language: Literal["de", "es", "fr"] | None = None
     stage: str
     correct_option_id: str
     correct_option_ids: list[str] = Field(default_factory=list)

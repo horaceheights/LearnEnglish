@@ -134,13 +134,16 @@ def bank_fingerprint(card):
 # English sentence and action heuristics do not apply (German "was" is "what", not
 # English "was"; Spanish "Adiós" and "España" are one word each).
 GERMAN_TOKEN = re.compile(r"[^\W\d_]+|\d+")
+# French reading load: a hyphenated word is one word (dix-sept, petit-déjeuner),
+# an elision is the two words it stands for (j'écris = je écris, c'est = ce est).
+FRENCH_TOKEN = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+")
 
 
-def analyze_german_bank(labels):
+def analyze_german_bank(labels, token=GERMAN_TOKEN):
     hard, conflicts = [], {}
     pieces = [[s for s in re.split(r"[.!?;]+", label) if s.strip()] for label in labels]
-    forms = {"words" if all(len(GERMAN_TOKEN.findall(s)) == 1 for s in segs) else "phrases" for segs in pieces}
-    if len({tuple(GERMAN_TOKEN.findall(label.lower())) for label in labels}) != len(labels):
+    forms = {"words" if all(len(token.findall(s)) == 1 for s in segs) else "phrases" for segs in pieces}
+    if len({tuple(token.findall(label.lower())) for label in labels}) != len(labels):
         hard.append("duplicates an answer choice")
     if len({len(segs) for segs in pieces}) != 1:
         hard.append("mixes different numbers of sentences/utterances")
@@ -149,7 +152,7 @@ def analyze_german_bank(labels):
         conflicts["lexical-phrase"] = "mixes single words and natural multiword vocabulary"
     else:
         form = next(iter(forms))
-    counts = [len(GERMAN_TOKEN.findall(label)) for label in labels]
+    counts = [len(token.findall(label)) for label in labels]
     if max(counts) - min(counts) > max(2, min(counts) // 2):
         conflicts["reading-load"] = f"unequal reading load ({counts} words)"
     return form, hard, conflicts
@@ -168,6 +171,8 @@ def analyze_bank(card):
         return "invalid", ["missing option text or partially labeled image bank"], conflicts
     if value(card, "target_language") in ("de", "es"):
         return analyze_german_bank(labels)
+    if value(card, "target_language") == "fr":
+        return analyze_german_bank(labels, FRENCH_TOKEN)
     forms = {text_form(label) for label in labels}
     if "mixed" in forms or (forms & {"words", "phrases"} and forms & {"sentences", "utterances"}):
         hard.append("mixes vocabulary/fragment choices with complete sentences or responses")
