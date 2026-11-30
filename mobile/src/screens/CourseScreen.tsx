@@ -30,10 +30,12 @@ import { practiceAvailable } from '../lessonPractice';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { setDiagnosticContext } from '../diagnostics';
 import { lessonImageSource } from '../lessonImageSources';
+import { packedLessonImageReady } from '../packedLessonImages';
+import { CourseDownloadBanner, useContentDownloadsVersion } from '../components/CourseDownloadBanner';
 import { ui } from '../uiText';
 import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type UiLanguage } from '../uiLanguage';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
-import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCourseCatalogs } from '../previewLessons';
+import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCatalogsReady, previewCourseCatalogs } from '../previewLessons';
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
 import type { PracticeWeek } from '../practiceTime';
 import {
@@ -634,6 +636,11 @@ function lessonVisual(lesson?: LessonSummary) {
     description: content?.goal || lesson.description || lesson.unit_title || '' };
 }
 
+/** A thumbnail whose course pack is still downloading shows the bundled starter art (phase 4, PR 4). */
+function thumbnailSource(image: string) {
+  return lessonImageSource(`/lesson-assets/${packedLessonImageReady(image) ? image : DEFAULT_VISUAL.image}`);
+}
+
 function unitNumber(lesson?: LessonSummary): number {
   const match = (lesson?.sub_lesson_id || lesson?.unit_id?.split('-').pop() || '1').match(/\d+/);
   return Number(match?.[0] || 1);
@@ -644,6 +651,8 @@ export function CourseScreen({
   activeTarget, helpLanguage, onOpenLanguageMenu, practiceWeek,
 }: Props) {
   const { isUpdatePending } = Updates.useUpdates();
+  // Thumbnails and the download card follow downloads as they land.
+  useContentDownloadsVersion();
   const currentVersion = Constants.nativeAppVersion || Updates.runtimeVersion || '1.6.0';
   const isPreviewBuild = Updates.channel === 'preview';
   const { fontScale, height: viewportHeight, width: viewportWidth } = useWindowDimensions();
@@ -703,6 +712,8 @@ export function CourseScreen({
     setError('');
     try {
       if (profile.userId) void syncLocalLessonResults(profile.userId).catch(() => undefined);
+      // Preview reads the downloaded course catalogs (phase 4, PR 4); none yet means the backend.
+      await previewCatalogsReady();
       const [nextLessons, progressResult, localResults] = await Promise.all([
         getLessons().catch((loadError) => {
           const cached = mergePreviewLessonSummaries([]);
@@ -873,7 +884,7 @@ export function CourseScreen({
           )}
         </View>
         <View style={[styles.thumbnail, { backgroundColor: visual.color }]}>
-          <Image resizeMode="cover" source={lessonImageSource(`/lesson-assets/${visual.image}`)} style={styles.image} />
+          <Image resizeMode="cover" source={thumbnailSource(visual.image)} style={styles.image} />
         </View>
           <View style={styles.lessonCopy}>
           <View style={styles.lessonMeta}>
@@ -1101,7 +1112,7 @@ export function CourseScreen({
             <View style={[styles.continueImagePanel, { backgroundColor: currentVisual.color }]}>
               <Image
                 resizeMode="cover"
-                source={lessonImageSource(`/lesson-assets/${currentVisual.image}`)}
+                source={thumbnailSource(currentVisual.image)}
                 style={styles.image}
               />
             </View>
@@ -1120,6 +1131,7 @@ export function CourseScreen({
           </Pressable>
         ) : null}
 
+        {activeTarget ? <CourseDownloadBanner lang={lang} target={activeTarget} /> : null}
         {practiceWeek ? (
           <View accessibilityLabel={ui(lang, 'Meta diaria')} style={styles.goalCard}>
             <View style={styles.goalRow}>
@@ -1190,7 +1202,7 @@ export function CourseScreen({
                       style={({ pressed }) => [styles.unitCard, useTwoColumns ? styles.unitCardWide : null, isCurrentUnit ? styles.unitCardCurrent : null, pressed ? styles.pressed : null]}
                     >
                       <View style={[styles.unitCardImage, { backgroundColor: visual.color }]}>
-                        <Image resizeMode="cover" source={lessonImageSource(`/lesson-assets/${visual.image}`)} style={styles.image} />
+                        <Image resizeMode="cover" source={thumbnailSource(visual.image)} style={styles.image} />
                       </View>
                       <View style={styles.unitCardCopy}>
                         <Text style={styles.unitCardEyebrow}>UNIT {unitNumber(firstLesson)}</Text>

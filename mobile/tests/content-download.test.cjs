@@ -15,6 +15,7 @@ const mobile = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(mobile, relative), 'utf8');
 const index = JSON.parse(read('src/generated/bundled-image-packs.json'));
 const catalogs = JSON.parse(read('src/generated/course-catalogs.json'));
+const downloadIndex = JSON.parse(read('src/generated/content-index.json'));
 const plain = value => JSON.parse(JSON.stringify(value));
 function load(relative, modules) {
   const exports = {};
@@ -97,6 +98,7 @@ function store(t, { network = 'wifi', free = 10 * 1024 ** 3, corrupt = false } =
     './contentPlan': plan,
     './diagnostics': { addDiagnosticBreadcrumb: (name, data) => breadcrumbs.push([name, data]) },
     './generated/bundled-image-packs.json': fakeIndex,
+    './generated/content-index.json': downloadIndex,
     './lessonImagePacks': { LESSON_IMAGE_PACKS: { [key]: 1 } },
   });
   return { content, key, pack, downloads, breadcrumbs, root };
@@ -136,12 +138,65 @@ test('seeding copies bundled packs offline, even without Wi-Fi', async t => {
   assert.deepEqual(downloads, []);
 });
 
-test('the app seeds studied languages, images prefer the store, and QA can fetch again', () => {
-  assert.match(read('App.tsx'), /seedStudiedCoursePacks\(studiedKey\.split\(','\) as UiLanguage\[\]\)/);
-  assert.match(read('src/contentSeeding.ts'), /ensureCoursePacks\(keys, 'bundle'\)/);
+test('the app downloads studied languages on Wi-Fi, lessons wait for their packs, and QA can fetch again', () => {
+  assert.match(read('App.tsx'), /return autoDownloadStudied\(studiedKey\.split\(','\) as UiLanguage\[\]\)/);
+  assert.match(read('App.tsx'), /<LessonContentGate key=\{`gate-\$\{screen\.lessonId\}`\}[\s\S]*?<LessonScreen[\s\S]*?<\/LessonContentGate>/);
+  assert.match(read('src/components/LessonContentGate.tsx'), /ensureCoursePacks\(keys, 'network'/);
+  assert.match(read('src/screens/CourseScreen.tsx'), /<CourseDownloadBanner lang=\{lang\} target=\{activeTarget\} \/>/);
   assert.match(read('src/packedLessonImages.ts'), /storedPackUri\(entry\.pack\) \?\? localPacks\.get\(entry\.pack\)/);
   assert.match(read('src/screens/ProfileScreen.tsx'), /<ContentDownloadsPanel lang=\{lang\}/);
   assert.match(read('src/screens/EngineQAScreen.tsx'), /<ContentDownloadsPanel lang="es" qa/);
   assert.match(read('src/courseContent.ts'), /source === 'network' && !canDownload\(await NetInfo\.fetch\(\)\)/);
   assert.ok(Object.values(index.packs).every(pack => /^[0-9a-f]{32}$/.test(pack.md5)));
+});
+
+// PR 4: only the core packs and no lesson catalog ship inside the app.
+const bundledKeys = new Set(Object.keys(index.packs).filter(key => index.groups[index.packs[key].group].bundled));
+const variants = Object.fromEntries([...read('src/lessonImageSources.ts').matchAll(/'([^']+\.webp)': '([^']+\.webp)'/g)].map(match => [match[1], match[2]]));
+function imageNames(value, names = new Set()) {
+  if (typeof value === 'string') {
+    const name = value.split(/[?#]/, 1)[0].split('/').pop();
+    if (name.endsWith('.webp')) { names.add(name); if (variants[name]) names.add(variants[name]); }
+  } else if (value && typeof value === 'object') {
+    for (const item of Object.values(value)) imageNames(item, names);
+  }
+  return names;
+}
+
+test('every lesson lists the downloadable packs of every photo it shows; first units need none', () => {
+  const courses = JSON.parse(read('../backend/courses.json'));
+  for (const course of courses) {
+    const lessons = JSON.parse(fs.readFileSync(path.resolve(mobile, '..', course.catalogPath), 'utf8'));
+    const firstUnit = lessons[0].unit_id;
+    for (const lesson of lessons) {
+      const needed = downloadIndex.lessons[lesson.id];
+      assert.ok(Array.isArray(needed), `${lesson.id} is missing from content-index.json`);
+      for (const name of imageNames(lesson.cards).union(imageNames(lesson.mission ?? {}))) {
+        const entry = index.images[name];
+        if (!entry || bundledKeys.has(entry.pack)) continue;
+        assert.ok(needed.includes(entry.pack), `${lesson.id} shows ${name} but does not wait for ${entry.pack}`);
+      }
+      if (lesson.unit_id === firstUnit) assert.deepEqual(needed, [], `${lesson.id} is in the bundled first unit`);
+    }
+  }
+  const packRequires = read('src/lessonImagePacks.ts');
+  for (const [key, pack] of Object.entries(index.packs)) {
+    assert.equal(packRequires.includes(pack.file), bundledKeys.has(key), `${key} bundling`);
+  }
+  assert.doesNotMatch(read('src/previewLessons.ts'), /all-courses\.json/);
+});
+
+test('each course catalog in the index is the committed catalog byte for byte, and Preview downloads it', () => {
+  for (const [courseId, catalog] of Object.entries(downloadIndex.catalogs)) {
+    const bytes = Buffer.from(fs.readFileSync(path.resolve(mobile, '..', catalog.path), 'utf8').replace(/\r\n/g, '\n'));
+    assert.equal(bytes.length, catalog.size, courseId);
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), catalog.sha256, courseId);
+    assert.equal(crypto.createHash('md5').update(bytes).digest('hex'), catalog.md5, courseId);
+  }
+  const preview = plan.contentForTarget(index, downloadIndex, catalogs, 'de', true);
+  const production = plan.contentForTarget(index, downloadIndex, catalogs, 'de', false);
+  assert.deepEqual(plain(preview.filter(item => item.kind === 'catalog').map(item => item.id)), ['catalog:de-a1']);
+  assert.ok(production.every(item => item.kind === 'pack'));
+  assert.equal(plan.contentItemUrl('https://cdn.learnspanglish.app', preview.find(item => item.kind === 'catalog')),
+    `https://cdn.learnspanglish.app/content/catalogs/${downloadIndex.catalogs['de-a1'].sha256}.json`);
 });

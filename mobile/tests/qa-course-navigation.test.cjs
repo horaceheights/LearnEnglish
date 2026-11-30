@@ -34,7 +34,7 @@ const modules = {
     getItem: async () => stored, setItem: async (_key, value) => { stored = value; },
   } },
   '../api': { getLessons: async () => summaries, getLesson: async id => allLessons.find(l => l.id === id) },
-  '../previewLessons': { mergePreviewLessonSummaries: value => value, previewCourseCatalogs: catalogs },
+  '../previewLessons': { mergePreviewLessonSummaries: value => value, previewCatalogsReady: async () => undefined, previewCourseCatalogs: catalogs },
   '../diagnostics': { isCrashReportingConfigured: () => false, setDiagnosticContext() {}, captureDiagnosticError: e => { throw e; } },
   '../missionExperience': mission,
 };

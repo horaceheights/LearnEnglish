@@ -123,16 +123,18 @@ for (const surface of titleSurfaces) {
 console.log(`Verified ${titleSurfaces.length} globally unique 3:2 lesson and unit title images.`);
 
 assert.equal(
-  (courseScreen.match(/<Image resizeMode="cover" source=\{lessonImageSource\(`/g) || []).length,
+  // Thumbnails go through thumbnailSource, which shows starter art while a pack downloads (phase 4, PR 4).
+  (courseScreen.match(/<Image resizeMode="cover" source=\{thumbnailSource\(visual\.image\)\}/g) || []).length,
   2,
   'Mobile unit and lesson thumbnails must fill their clipped surfaces.',
 );
 assert.match(
   courseScreen,
-  /<Image[\s\S]*?resizeMode="cover"[\s\S]*?source=\{lessonImageSource\(`\/lesson-assets\/\$\{currentVisual\.image\}`\)\}/,
+  /<Image[\s\S]*?resizeMode="cover"[\s\S]*?source=\{thumbnailSource\(currentVisual\.image\)\}/,
   'The mobile continue-card thumbnail must fill its clipped surface.',
 );
-assert.doesNotMatch(courseScreen, /resizeMode="contain"[\s\S]*?lessonImageSource/, 'No mobile course thumbnail may use padded contain rendering.');
+assert.match(courseScreen, /return lessonImageSource\(`\/lesson-assets\/\$\{packedLessonImageReady\(image\) \? image : DEFAULT_VISUAL\.image\}`\);/);
+assert.doesNotMatch(courseScreen, /resizeMode="contain"[\s\S]*?(?:lessonImageSource|thumbnailSource)/, 'No mobile course thumbnail may use padded contain rendering.');
 assert.equal(
   (lessonPlayer.match(/objectFit: "cover"/g) || []).length >= 7,
   true,

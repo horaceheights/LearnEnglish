@@ -46,6 +46,19 @@ export function preparePackedLessonImages(): Promise<void> {
   return preparation;
 }
 
+/** Whether a still can be shown now: it is bundled, downloaded or already unpacked.
+ * Screens outside a lesson (the course home) use this to show starter art for a
+ * photo whose course pack is still downloading (multilingual phase 4, PR 4). */
+export function packedLessonImageReady(filename: string): boolean {
+  const entry = images[filename];
+  if (!entry) return true;
+  if (localPacks.has(entry.pack) || storedPackUri(entry.pack)) return true;
+  try {
+    const cached = new File(cacheDirectory, `${entry.sha256}.webp`);
+    return cached.exists && cached.size === entry.size;
+  } catch { return false; }
+}
+
 export function packedLessonImageSource(filename: string): ImageURISource | null {
   const entry = images[filename];
   if (!entry) return null;
@@ -56,8 +69,8 @@ export function packedLessonImageSource(filename: string): ImageURISource | null
     (checkedFiles.has(entry.sha256) && checkedFiles.get(entry.sha256) === destination.lastModified ||
       destination.md5 === entry.md5);
   if (!valid) {
-    // A verified pack in the device store wins (multilingual phase 4, 2026-11-29);
-    // the bundled pack remains the fallback until the bundle drops it.
+    // The bundle carries only the core packs (multilingual phase 4, PR 4); every
+    // other pack comes from the device store, which a lesson waits for.
     const packUri = storedPackUri(entry.pack) ?? localPacks.get(entry.pack);
     if (!packUri) throw new Error('Espera mientras se preparan las imágenes.');
     cacheDirectory.create({ idempotent: true, intermediates: true });
