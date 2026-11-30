@@ -48,12 +48,13 @@ export function localizeLesson<T extends Lesson>(lesson: T, helpLanguage: UiLang
 /**
  * The help language each hand-written mistake-explanation module is written in:
  * English lessons explain in Spanish (choiceTeaching, constructionTeaching);
- * German and Spanish lessons explain in English (germanTeaching, spanishTeaching).
+ * German, Spanish and Portuguese lessons explain in English (germanTeaching,
+ * spanishTeaching, portugueseTeaching). Italian lessons have no hand-written
+ * module (null): every pair shows the approved fallback.
  */
 export function writtenMistakeHelpLanguage(card: Pick<LessonCard, 'target_language'>): UiLanguage | null {
-  // Italian and Portuguese have no hand-written module: every pair uses the fallback.
-  if (card.target_language === 'it' || card.target_language === 'pt') return null;
-  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'fr' ? 'en' : 'es';
+  if (card.target_language === 'it') return null;
+  return card.target_language === 'de' || card.target_language === 'es' || card.target_language === 'fr' || card.target_language === 'pt' ? 'en' : 'es';
 }
 
 /**

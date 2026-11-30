@@ -1,5 +1,5 @@
 import type { LearnerLanguage } from './learnerLanguages';
-import type { TargetLanguage } from './uiText';
+import type { TargetLanguage, UiLanguage } from './uiText';
 
 export type TeachingClock = { hour: number; minute: number; label?: string };
 export type CourseDelivery = 'quick' | 'clear' | 'a1-pronunciation-v1';

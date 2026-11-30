@@ -3,6 +3,7 @@ import { spanishTranslationFor } from './sentenceTranslations';
 import { constructionMistakeHint, isOrderedCompletion } from './constructionTeaching';
 import { relationalChoiceHint } from './choiceTeaching';
 import { germanChoiceHint } from './germanTeaching';
+import { portugueseChoiceHint } from './portugueseTeaching';
 import { spanishChoiceHint } from './spanishTeaching';
 import { frenchChoiceHint } from './frenchTeaching';
 import { hasWrittenMistakeHelp } from './helpLanguage';
@@ -999,14 +1000,14 @@ export function fallbackMistakeHint(card: LessonCard, lang: UiLanguage): string 
 }
 
 export function lessonMistakeHint(card: LessonCard, selected?: string | string[] | null, helpLanguage?: UiLanguage | null): string {
-  // A pair without a written module (Italian, Portuguese) explains in English when no help language is given.
-  if (!hasWrittenMistakeHelp(card, helpLanguage)) return fallbackMistakeHint(card, helpLanguage || 'en');
+  if (!hasWrittenMistakeHelp(card, helpLanguage)) return fallbackMistakeHint(card, helpLanguage ?? 'en');
   const ids = card.correct_option_ids?.length ? card.correct_option_ids : [card.correct_option_id];
   const selectedIds = Array.isArray(selected) ? selected : selected ? [selected] : [];
   if (isOrderedCompletion(card)) return constructionMistakeHint(card, selectedIds);
   // German cards never fall through to the English/Spanish meaning rules below.
   if (card.target_language === 'de') return germanChoiceHint(card, selectedIds[0]);
   if (card.target_language === 'es') return spanishChoiceHint(card, selectedIds[0]);
+  if (card.target_language === 'pt') return portugueseChoiceHint(card, selectedIds[0]);
   if (card.target_language === 'fr') return frenchChoiceHint(card, selectedIds[0]);
   const slot = Math.max(0, ids.findIndex((id, index) => selectedIds[index] !== id));
   const labels = ids.map((id) => card.options.find((option) => option.id === id)?.label || '');

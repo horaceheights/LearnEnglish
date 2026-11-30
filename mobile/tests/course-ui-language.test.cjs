@@ -82,6 +82,7 @@ test('each course names the language it teaches and its complete help languages'
     'a1': ['en', ['es']], 'a1-plus': ['en', ['es']], 'de-a1': ['de', ['en']], 'es-a1': ['es', ['en']], 'es-a1-plus': ['es', ['en']],
     'fr-a1': ['fr', ['en']],
     'it-a1': ['it', ['en']],
+    'pt-a1': ['pt', ['en', 'es', 'de', 'fr']],
   });
 });
 
@@ -98,9 +99,9 @@ test('a help language is offered only once its screen text is complete', () => {
   for (const table of [UI_GERMAN, UI_FRENCH]) {
     assert.deepEqual(Object.keys(table).filter(key => !(key in UI_ENGLISH)), [], 'German and French use the English keys');
   }
-  // Until a table is written, its language reads English rather than Spanish.
-  assert.equal(ui('de', 'Continuar'), 'Continue');
-  assert.equal(ui('fr', 'Siguiente lección: {name}', { name: '1.2' }), 'Next lesson: 1.2');
+  // German and French have their own tables (2026-11-29).
+  assert.equal(ui('de', 'Continuar'), "Weiter");
+  assert.equal(ui('fr', 'Siguiente lección: {name}', { name: '1.2' }), "Leçon suivante : 1.2");
 });
 
 test('helpers with Spanish and English copy read English for any other help language', () => {

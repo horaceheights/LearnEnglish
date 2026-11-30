@@ -185,7 +185,7 @@ test('seeding copies bundled packs offline, even without Wi-Fi', async t => {
 });
 
 test('the app downloads studied languages on Wi-Fi, lessons wait for their packs, and QA can fetch again', () => {
-  assert.match(read('App.tsx'), /return autoDownloadStudied\(studiedKey\.split\(','\) as UiLanguage\[\]\)/);
+  assert.match(read('App.tsx'), /return autoDownloadStudied\(studiedKey\.split\(','\) as TargetLanguage\[\]\)/);
   assert.match(read('App.tsx'), /<LessonContentGate key=\{`gate-\$\{screen\.lessonId\}`\}[\s\S]*?<LessonScreen[\s\S]*?<\/LessonContentGate>/);
   assert.match(read('src/components/LessonContentGate.tsx'), /ensureCoursePacks\(keys, 'network'/);
   assert.match(read('src/screens/CourseScreen.tsx'), /<CourseDownloadBanner lang=\{lang\} target=\{activeTarget\} \/>/);
