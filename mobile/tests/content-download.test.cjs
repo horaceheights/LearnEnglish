@@ -35,7 +35,11 @@ test('each language needs only its groups; the bundled core is never downloaded'
   assert.ok(german.length && english.length);
   for (const key of [...german, ...english]) assert.equal(index.groups[index.packs[key].group].bundled, false);
   assert.ok(german.every(key => index.groups[index.packs[key].group].courses.includes('de-a1')));
-  assert.deepEqual(plain(plan.packsForCourses(index, plan.coursesForTargets(catalogs, ['fr']))), []);
+  // French (fr-a1, 2026-11-29) downloads only groups the French course uses, never the bundled core.
+  const french = plan.packsForCourses(index, plan.coursesForTargets(catalogs, ['fr']));
+  assert.ok(french.length);
+  assert.ok(french.every(key => !index.groups[index.packs[key].group].bundled
+    && index.groups[index.packs[key].group].courses.includes('fr-a1')));
   // German shares most photos with English A1, so far less than the whole course moves.
   const all = plan.packBytes(index, Object.keys(index.packs));
   assert.ok(plan.packBytes(index, german) < all * 0.8);
