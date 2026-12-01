@@ -9,6 +9,8 @@ export const colors = {
     sunken: '#f2ebde',
     disabled: '#f5f0e6',
     scrim: 'rgba(36, 51, 58, 0.4)',
+    // A near-white backing for a logo or label that sits on a photo.
+    veil: 'rgba(255, 255, 255, 0.92)',
   },
   ink: {
     primary: '#24333a',

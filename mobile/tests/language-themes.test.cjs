@@ -1,0 +1,101 @@
+// Per-language themes (approved 2026-12-01): an accent layer and place photos per
+// language. The cream page, the orange action, right/wrong and the lesson stage
+// colours never change.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const mobile = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(mobile, file), 'utf8');
+
+const luminance = (hex) => {
+  const channel = (index) => {
+    const value = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(0) + 0.7152 * channel(1) + 0.0722 * channel(2);
+};
+const contrast = (a, b) => {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+};
+// How red a colour is: red must stay the sign of a wrong answer.
+const isRed = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
+  return r > 150 && r > g * 1.6 && r > b * 1.6;
+};
+
+const themes = read('src/theme/languageThemes.ts');
+const targets = read('src/uiText.ts').match(/TARGET_LANGUAGES: readonly TargetLanguage\[\] = \[([^\]]+)\]/)[1]
+  .match(/[a-z]{2}/g);
+assert.ok(targets.length >= 6);
+
+const colours = read('src/theme/colors.ts');
+const statusBlock = colours.match(/status: \{([\s\S]*?)\}/)[1];
+const status = statusBlock.match(/#[0-9a-f]{6}/g);
+const action = colours.match(/action: \{([\s\S]*?)\}/)[1].match(/#[0-9a-f]{6}/g);
+
+const seen = new Set();
+for (const target of targets) {
+  const entry = themes.match(new RegExp(`\\b${target}: \\{ accent: '(#[0-9a-f]{6})', tint: '(#[0-9a-f]{6})', ink: '(#[0-9a-f]{6})' \\}`));
+  assert.ok(entry, `${target} has a theme with an accent, a tint and an ink`);
+  const [, accent, tint, ink] = entry;
+  assert.ok(contrast(accent, '#ffffff') >= 4.5, `white text must pass on the ${target} accent`);
+  assert.ok(contrast(ink, tint) >= 4.5, `the ${target} ink must pass on its tint`);
+  assert.ok(contrast(accent, '#fbf7ef') >= 3, `the ${target} accent must show as a ring on the page`);
+  assert.ok(!isRed(accent), `red means a wrong answer, so it is never the ${target} accent`);
+  for (const reserved of [...status, ...action]) {
+    assert.notEqual(accent, reserved, `the ${target} accent repeats a status or action colour`);
+  }
+  assert.ok(!seen.has(accent), `the ${target} accent repeats another language's accent`);
+  seen.add(accent);
+}
+assert.match(themes, /accent: colors\.teal\[600\]/, 'a screen with no language keeps the teal accent');
+
+// Shared controls read the accent; the primary and destructive actions never do.
+for (const file of ['Choice', 'Card', 'ProgressBar', 'Chip', 'Button']) {
+  assert.match(read(`src/ui/${file}.tsx`), /useLanguageTheme\(\)/, `${file} reads the language accent`);
+}
+const button = read('src/ui/Button.tsx');
+assert.match(button, /primary: \{ backgroundColor: colors\.action\[600\]/, 'the primary button stays orange');
+assert.match(button, /destructive: \{ backgroundColor: colors\.status\.errorTint \}/);
+
+// Photos: every language has a hero and a people photo, every course has a
+// place per listed unit, every file exists and stays small enough to bundle.
+const scenes = read('src/ui/languageScenes.ts');
+const files = [...scenes.matchAll(/require\('\.\.\/\.\.\/(assets\/themes\/[\w-]+\.webp)'\)/g)].map((match) => match[1]);
+assert.equal(new Set(files).size, files.length, 'no photo is listed twice');
+for (const file of files) {
+  const size = fs.statSync(path.join(mobile, file)).size;
+  assert.ok(size > 2000 && size < 90 * 1024, `${file} must be a real photo under 90 KB (${size} bytes)`);
+}
+assert.deepEqual(fs.readdirSync(path.join(mobile, 'assets/themes')).sort(), files.map((file) => path.basename(file)).sort(),
+  'assets/themes holds exactly the photos the registry lists');
+for (const target of targets) {
+  assert.ok(files.includes(`assets/themes/hero-${target}.webp`), `${target} has a hero photo`);
+  assert.ok(files.includes(`assets/themes/people-${target}.webp`), `${target} has a people photo`);
+}
+for (const course of JSON.parse(read('src/generated/course-catalogs.json'))) {
+  assert.match(scenes, new RegExp(`'${course.id}': \\[`), `course ${course.id} has unit places`);
+}
+
+// A photo is decoration: hidden from screen readers, never a touch target, and
+// its dissolve needs no native gradient module.
+const photo = read('src/ui/ScenePhoto.tsx');
+assert.match(photo, /importantForAccessibility="no-hide-descendants"/);
+assert.match(photo, /pointerEvents="none"/);
+assert.doesNotMatch(photo, /LinearGradient|GradientSurface/);
+
+// Where the themes show.
+assert.match(read('src/screens/LanguageMenuScreen.tsx'), /<LanguageThemeProvider key=\{language\.target\} target=\{language\.target\}>/);
+assert.match(read('src/screens/LanguageMenuScreen.tsx'), /scene=\{languageScene\(language\.target\)\?\.people\}/);
+assert.match(read('src/screens/OnboardingScreen.tsx'), /<LanguageThemeProvider target=\{target\}>/);
+const result = read('src/components/LessonResultScreen.tsx');
+assert.match(result, /targetLanguageForLesson\(result\.lessonId\)/);
+assert.match(result, /const scene = landscape \? null : languageScene\(target\);/);
+
+const guardrails = fs.readFileSync(path.resolve(mobile, '..', 'docs/product/project-guardrails.md'), 'utf8');
+assert.match(guardrails, /## Language themes: accent and place photos — approved 2026-12-01/);
+assert.match(guardrails, /mobile\/tests\/language-themes\.test\.cjs/);
+
+console.log('language themes ok');

@@ -4,6 +4,7 @@ import { ActivityIndicator, Animated, Pressable, StyleSheet, View, type StylePro
 
 import { colors, elevation, minTouchTarget, radii, spacing } from '../theme';
 import { AppText } from './AppText';
+import { useLanguageTheme } from './LanguageTheme';
 import { usePressFeedback } from './usePressFeedback';
 
 export type ButtonVariant = 'primary' | 'tonal' | 'outline' | 'ghost' | 'destructive';
@@ -23,11 +24,11 @@ type Props = {
   testID?: string;
 };
 
-const INK: Record<ButtonVariant, string> = {
+// Tonal and ghost buttons wear the language's accent; the orange primary
+// action and the red destructive action never change.
+const INK: Record<Exclude<ButtonVariant, 'tonal' | 'ghost'>, string> = {
   primary: colors.ink.inverse,
-  tonal: colors.teal[700],
   outline: colors.ink.primary,
-  ghost: colors.teal[600],
   destructive: colors.status.error,
 };
 
@@ -37,7 +38,8 @@ export function Button({
 }: Props) {
   const { onPressIn, onPressOut, pressStyle } = usePressFeedback();
   const inactive = disabled || loading;
-  const ink = INK[variant];
+  const theme = useLanguageTheme();
+  const ink = variant === 'tonal' ? theme.ink : variant === 'ghost' ? theme.accent : INK[variant];
   return (
     <Animated.View style={[pressStyle, style]}>
       <Pressable
@@ -49,7 +51,7 @@ export function Button({
         onPress={onPress}
         onPressIn={onPressIn}
         onPressOut={onPressOut}
-        style={[styles.base, styles[variant], inactive ? styles.inactive : null]}
+        style={[styles.base, styles[variant], variant === 'tonal' ? { backgroundColor: theme.tint === colors.teal[50] ? colors.teal[100] : theme.tint } : null, inactive ? styles.inactive : null]}
         testID={testID}
       >
         {loading ? <ActivityIndicator color={ink} /> : (
@@ -79,7 +81,7 @@ const styles = StyleSheet.create({
   },
   copy: { flexShrink: 1 },
   primary: { backgroundColor: colors.action[600], ...elevation.action },
-  tonal: { backgroundColor: colors.teal[100] },
+  tonal: {},
   outline: { borderColor: colors.line.strong, borderWidth: 1.5 },
   ghost: { minHeight: minTouchTarget, paddingHorizontal: spacing.lg },
   destructive: { backgroundColor: colors.status.errorTint },
