@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandHeader } from '../components/BrandHeader';
+import { BrandBar } from '../components/BrandHeader';
 import courseCatalogs from '../generated/course-catalogs.json';
 import {
   DAILY_MINUTE_CHOICES,
@@ -15,7 +15,9 @@ import {
   type CourseIndexEntry,
   type LearnerLanguage,
 } from '../learnerLanguages';
+import { colors, radii, spacing } from '../theme';
 import type { LearnerProfile } from '../types';
+import { AppText, Button, Choice } from '../ui';
 import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 // Onboarding (user decision 2026-11-28, docs/product/multilingual-architecture.md):
@@ -84,33 +86,41 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
     else onCancel?.();
   };
 
-  const choice = (key: string, label: string, selected: boolean, onPress: () => void, options?: { note?: string; disabled?: boolean }) => (
-    <Pressable
+  const choice = (key: string, label: string, selected: boolean, onPress: () => void,
+    options?: { note?: string; disabled?: boolean; flag?: string; layout?: 'row' | 'chip' }) => (
+    <Choice
       key={key}
-      accessibilityRole="radio"
-      accessibilityState={{ checked: selected, disabled: options?.disabled }}
       disabled={options?.disabled}
+      layout={options?.layout}
+      leading={options?.flag ? <View style={styles.flagTile}><AppText variant="title">{options.flag}</AppText></View> : undefined}
+      note={options?.note}
       onPress={onPress}
-      style={[styles.choice, selected ? styles.choiceSelected : null, options?.disabled ? styles.choiceDisabled : null]}>
-      <Text style={[styles.choiceLabel, selected ? styles.choiceLabelSelected : null]}>{label}</Text>
-      {options?.note ? <Text style={styles.choiceNote}>{options.note}</Text> : null}
-    </Pressable>
+      selected={selected}
+      title={label} />
   );
+  const stepLabel = ui(lang, 'Paso {step} de {total}', { step: stepIndex + 1, total: steps.length });
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.page}>
-        <BrandHeader compact title={ui(lang, 'Paso {step} de {total}', { step: stepIndex + 1, total: steps.length })} />
+        <View style={styles.top}>
+          <BrandBar note={stepLabel} />
+          <View accessibilityLabel={stepLabel} accessibilityRole="progressbar"
+            accessibilityValue={{ max: steps.length, min: 0, now: stepIndex + 1 }} style={styles.steps}>
+            {steps.map((name, index) => <View key={name} style={[styles.stepMark, index <= stepIndex ? styles.stepDone : null]} />)}
+          </View>
+        </View>
         {step === 'target' ? (
           <View style={styles.section}>
-            <Text accessibilityRole="header" style={styles.question}>{ui(lang, '¿Qué idioma quieres aprender?')}</Text>
+            <AppText accessibilityRole="header" variant="title">{ui(lang, '¿Qué idioma quieres aprender?')}</AppText>
             <View accessibilityRole="radiogroup" style={styles.choices}>
               {OFFERS.map(item => {
                 const unavailable = !item.help.length;
                 const already = studied.has(item.target);
-                return choice(item.target, `${LANGUAGE_FLAGS[item.target]}  ${LANGUAGE_NATIVE_NAMES[item.target]}`, item.target === target,
+                return choice(item.target, LANGUAGE_NATIVE_NAMES[item.target], item.target === target,
                   () => chooseTarget(item.target), {
                     disabled: unavailable || already,
+                    flag: LANGUAGE_FLAGS[item.target],
                     note: unavailable ? ui(lang, 'Próximamente') : already ? ui(lang, 'Ya lo estás aprendiendo') : undefined,
                   });
               })}
@@ -119,8 +129,8 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
         ) : null}
         {step === 'help' && offer ? (
           <View style={styles.section}>
-            <Text accessibilityRole="header" style={styles.question}>{ui(lang, '¿En qué idioma quieres la ayuda?')}</Text>
-            <Text style={styles.explanation}>{ui(lang, 'Las traducciones, las instrucciones y la ayuda aparecerán en este idioma.')}</Text>
+            <AppText accessibilityRole="header" variant="title">{ui(lang, '¿En qué idioma quieres la ayuda?')}</AppText>
+            <AppText color={colors.ink.secondary}>{ui(lang, 'Las traducciones, las instrucciones y la ayuda aparecerán en este idioma.')}</AppText>
             <View accessibilityRole="radiogroup" style={styles.choices}>
               {offer.help.map(language => choice(language, LANGUAGE_NATIVE_NAMES[language], language === help, () => setHelp(language)))}
             </View>
@@ -128,63 +138,52 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
         ) : null}
         {step === 'minutes' ? (
           <View style={styles.section}>
-            <Text accessibilityRole="header" style={styles.question}>{ui(lang, '¿Cuántos minutos al día quieres practicar?')}</Text>
+            <AppText accessibilityRole="header" variant="title">{ui(lang, '¿Cuántos minutos al día quieres practicar?')}</AppText>
             <View accessibilityRole="radiogroup" style={styles.chips}>
               {DAILY_MINUTE_CHOICES.map(minutes => choice(String(minutes), ui(lang, '{minutes} min', { minutes }),
-                minutes === dailyMinutes, () => setDailyMinutes(minutes)))}
+                minutes === dailyMinutes, () => setDailyMinutes(minutes), { layout: 'chip' }))}
             </View>
           </View>
         ) : null}
         {step === 'days' ? (
           <View style={styles.section}>
-            <Text accessibilityRole="header" style={styles.question}>{ui(lang, '¿Cuántos días por semana?')}</Text>
+            <AppText accessibilityRole="header" variant="title">{ui(lang, '¿Cuántos días por semana?')}</AppText>
             <View accessibilityRole="radiogroup" style={styles.chips}>
-              {DAY_CHOICES.map(days => choice(String(days), String(days), days === daysPerWeek, () => setDaysPerWeek(days)))}
+              {DAY_CHOICES.map(days => choice(String(days), String(days), days === daysPerWeek, () => setDaysPerWeek(days), { layout: 'chip' }))}
             </View>
-            <Text style={styles.explanation}>{ui(lang, 'Puedes cambiarlo cuando quieras en tu perfil.')}</Text>
+            <AppText color={colors.ink.secondary}>{ui(lang, 'Puedes cambiarlo cuando quieras en tu perfil.')}</AppText>
           </View>
         ) : null}
-        {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ disabled: !canContinue || isSaving }}
-          onPress={() => void next()}
-          style={[styles.primary, !canContinue || isSaving ? styles.disabled : null]}>
-          {isSaving ? <ActivityIndicator color="#fff" /> : (
-            <Text style={styles.primaryText}>{stepIndex === steps.length - 1 ? ui(lang, 'Empezar') : ui(lang, 'Continuar')}</Text>
-          )}
-        </Pressable>
-        {stepIndex > 0 || onCancel ? (
-          <Pressable accessibilityRole="button" onPress={back} style={styles.secondary}>
-            <Text style={styles.secondaryText}>{stepIndex > 0 ? ui(lang, 'Atrás') : ui(lang, 'Cancelar')}</Text>
-          </Pressable>
-        ) : null}
+        {error ? <AppText accessibilityRole="alert" align="center" color={colors.status.error} variant="label">{error}</AppText> : null}
+        <View style={styles.actions}>
+          <Button
+            disabled={!canContinue}
+            label={stepIndex === steps.length - 1 ? ui(lang, 'Empezar') : ui(lang, 'Continuar')}
+            loading={isSaving}
+            onPress={() => void next()} />
+          {stepIndex > 0 || onCancel ? (
+            <Button label={stepIndex > 0 ? ui(lang, 'Atrás') : ui(lang, 'Cancelar')} onPress={back} variant="ghost" />
+          ) : null}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: { backgroundColor: '#fbf7ef', flex: 1 },
-  page: { gap: 18, padding: 22, paddingBottom: 40 },
-  section: { gap: 12 },
-  question: { color: '#24333a', fontSize: 22, fontWeight: '900', textAlign: 'center' },
-  explanation: { color: '#5d6a70', fontSize: 15, lineHeight: 21, textAlign: 'center' },
-  choices: { gap: 10 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
-  choice: {
-    alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 16, borderWidth: 2,
-    justifyContent: 'center', minHeight: 56, minWidth: 64, paddingHorizontal: 18, paddingVertical: 12,
+  safeArea: { backgroundColor: colors.surface.page, flex: 1 },
+  // The page fills the screen so the actions rest at the bottom on a short step.
+  page: { flexGrow: 1, gap: spacing.xl, padding: spacing.xl, paddingBottom: spacing.xxl },
+  top: { gap: spacing.md },
+  steps: { flexDirection: 'row', gap: 6 },
+  stepMark: { backgroundColor: colors.line.soft, borderRadius: radii.pill, flex: 1, height: 6 },
+  stepDone: { backgroundColor: colors.teal[600] },
+  section: { gap: spacing.md },
+  choices: { gap: spacing.md },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  flagTile: {
+    alignItems: 'center', backgroundColor: colors.surface.sunken, borderRadius: radii.pill,
+    height: 40, justifyContent: 'center', width: 40,
   },
-  choiceSelected: { backgroundColor: '#e3f4f1', borderColor: '#16766f' },
-  choiceDisabled: { opacity: 0.55 },
-  choiceLabel: { color: '#24333a', fontSize: 18, fontWeight: '800' },
-  choiceLabelSelected: { color: '#0f5a54' },
-  choiceNote: { color: '#7a6a55', fontSize: 13, fontWeight: '700', marginTop: 2 },
-  error: { color: '#a34842', fontSize: 14, textAlign: 'center' },
-  primary: { alignItems: 'center', backgroundColor: '#c94d24', borderRadius: 15, justifyContent: 'center', minHeight: 54 },
-  primaryText: { color: '#fff', fontSize: 16, fontWeight: '900' },
-  disabled: { opacity: 0.5 },
-  secondary: { alignItems: 'center', justifyContent: 'center', minHeight: 48 },
-  secondaryText: { color: '#16766f', fontSize: 16, fontWeight: '800' },
+  actions: { gap: spacing.xs, marginTop: 'auto' },
 });

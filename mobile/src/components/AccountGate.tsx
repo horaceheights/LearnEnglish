@@ -5,7 +5,7 @@ import { useHostedAuth } from '@clerk/expo/hosted-auth';
 import { getNativeAuthRedirectUrl } from '../nativeAuthRedirect';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AppState, Pressable, Text, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import { BrandHeader } from './BrandHeader';
 import { PlayfulLoading } from './PlayfulLoading';
 import { LegacyProgressImportDialog } from './LegacyProgressImportDialog';
@@ -21,6 +21,8 @@ import type { AccountSnapshot } from '../accountSyncStore';
 import { DEFAULT_PROFILE } from '../profile';
 import type { LearnerProfile } from '../types';
 import { deviceHelpLanguage } from '../learnerLanguages';
+import { colors, minTouchTarget, spacing } from '../theme';
+import { AppText, Button } from '../ui';
 import { ui } from '../uiText';
 
 type Props = { children: (profile: LearnerProfile, signOut: () => Promise<void>) => ReactNode };
@@ -127,9 +129,9 @@ function Gate({ children }: Props) {
       importPending.current = null; setImporting(false);
     });
   };
-  if (!isLoaded || (busy && !snapshot)) return <View style={{ flex: 1, justifyContent: 'center' }}><PlayfulLoading label={ui(lang, 'Preparando tu cuenta…')} /></View>;
-  if (isSignedIn && snapshot) return <View style={{ flex: 1 }}>
-    {error ? <Pressable accessibilityRole="button" onPress={() => void restore()}><Text style={{ padding: 10, color: '#a34842' }}>{ui(lang, '{error} Toca para reintentar.', { error })}</Text></Pressable> : null}
+  if (!isLoaded || (busy && !snapshot)) return <View style={styles.loading}><PlayfulLoading label={ui(lang, 'Preparando tu cuenta…')} /></View>;
+  if (isSignedIn && snapshot) return <View style={styles.signedIn}>
+    {error ? <Pressable accessibilityRole="button" onPress={() => void restore()} style={styles.notice}><AppText color={colors.status.error} variant="label">{ui(lang, '{error} Toca para reintentar.', { error })}</AppText></Pressable> : null}
     <LegacyProgressImportDialog visible={!!legacyProfile} previousName={legacyProfile?.displayName || ''}
       accountName={snapshot.user.display_name === 'Student' ? '' : snapshot.user.display_name} importing={importing} error={importError}
       onImport={importPreviousProgress} onSkip={() => { if (!importPending.current) { setLegacyProfile(null); setImportError(''); } }} />
@@ -142,21 +144,27 @@ function Gate({ children }: Props) {
     catch { setError(ui(lang, 'No pudimos abrir el acceso a tu cuenta. Inténtalo otra vez.')); }
     finally { setBusy(false); }
   };
-  return <View style={{ flex: 1, justifyContent: 'center', padding: 28, gap: 18, backgroundColor: '#fbf7ef' }}>
+  return <View style={styles.page}>
     <BrandHeader title={ui(lang, 'Tu aprendizaje, contigo')} onLogoPress={() => setError('')} />
-    <Text>{ui(lang, 'Tu cuenta guarda tu aprendizaje para continuar en cualquier dispositivo.')}</Text>
-    {error ? <Text accessibilityRole="alert" style={{ color: '#a34842' }}>{error}</Text> : null}
-    <Pressable accessibilityRole="button" onPress={() => isSignedIn ? void restore() : void open('sign-in')} style={{ padding: 18, backgroundColor: '#c94d24', borderRadius: 14 }}>
-      <Text style={{ color: 'white', fontWeight: '800' }}>{isSignedIn ? ui(lang, 'Reintentar') : ui(lang, 'Iniciar sesión')}</Text>
-    </Pressable>
-    <Pressable accessibilityRole="button" onPress={() => isSignedIn ? void leave() : void open('sign-up')}>
-      <Text>{isSignedIn ? ui(lang, 'Cerrar sesión') : ui(lang, 'Crear cuenta')}</Text>
-    </Pressable>
-    <Text>{ui(lang, 'Verifica tu correo y recupera tu contraseña desde la pantalla de acceso.')}</Text>
+    <AppText align="center" color={colors.ink.secondary}>{ui(lang, 'Tu cuenta guarda tu aprendizaje para continuar en cualquier dispositivo.')}</AppText>
+    {error ? <AppText accessibilityRole="alert" align="center" color={colors.status.error} variant="label">{error}</AppText> : null}
+    <View style={styles.actions}>
+      <Button label={isSignedIn ? ui(lang, 'Reintentar') : ui(lang, 'Iniciar sesión')} onPress={() => isSignedIn ? void restore() : void open('sign-in')} />
+      <Button label={isSignedIn ? ui(lang, 'Cerrar sesión') : ui(lang, 'Crear cuenta')} onPress={() => isSignedIn ? void leave() : void open('sign-up')} variant="ghost" />
+    </View>
+    <AppText align="center" color={colors.ink.muted} variant="caption">{ui(lang, 'Verifica tu correo y recupera tu contraseña desde la pantalla de acceso.')}</AppText>
   </View>;
 }
 
 export function AccountGate(props: Props) {
-  if (!publishableKey) return <View style={{ flex: 1, justifyContent: 'center', padding: 24 }}><Text>El acceso a cuentas todavía no está disponible. Inténtalo más tarde.</Text></View>;
+  if (!publishableKey) return <View style={styles.page}><AppText align="center">El acceso a cuentas todavía no está disponible. Inténtalo más tarde.</AppText></View>;
   return <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache} __experimental_resourceCache={resourceCache}><Gate {...props} /></ClerkProvider>;
 }
+
+const styles = StyleSheet.create({
+  loading: { flex: 1, justifyContent: 'center' },
+  signedIn: { flex: 1 },
+  notice: { justifyContent: 'center', minHeight: minTouchTarget, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
+  page: { backgroundColor: colors.surface.page, flex: 1, gap: spacing.xl, justifyContent: 'center', padding: spacing.xl },
+  actions: { gap: spacing.xs },
+});
