@@ -181,4 +181,32 @@ assert.equal(walk(renderCourse(), element => element.type === 'Modal')[0].props.
 assert.equal(walk(renderCourse({ ...courseProps, onOpenQA: undefined }), byLabel('QA test')).length, 0,
   'Accounts without QA access must not see the shortcut.');
 
+// Lesson skip from inside the player (2026-12-01).
+const lessonScreenSource = fs.readFileSync(path.join(mobileRoot, 'src', 'screens', 'LessonScreen.tsx'), 'utf8');
+const appSource = fs.readFileSync(path.join(mobileRoot, 'App.tsx'), 'utf8');
+assert.match(
+  lessonScreenSource,
+  /qaPreviousLesson = qaMode && onQaLesson \? previousCourseLesson\(courseLessonSequence, lessonId\) : null;[\s\S]*?qaNextLesson = qaMode && onQaLesson \? followingLesson : null;/,
+  'The QA lesson arrows must follow the course sequence and exist only in QA mode.',
+);
+for (const [label, target] of [['Lección anterior', 'qaPreviousLesson'], ['Lección siguiente', 'qaNextLesson']]) {
+  assert.match(
+    lessonScreenSource,
+    new RegExp(`accessibilityLabel="${label}"[\\s\\S]{0,160}?disabled=\\{!${target}\\}[\\s\\S]{0,160}?onQaLesson\\?\\.\\(${target}\\.id\\)`),
+    `The QA toolbar must offer "${label}" and disable it at the end of the course.`,
+  );
+}
+assert.match(lessonScreenSource, /accessibilityLabel="Tarjeta anterior"/);
+assert.match(lessonScreenSource, /accessibilityLabel="Tarjeta siguiente"/);
+assert.match(
+  lessonScreenSource,
+  /qaToolbar: \{[^}]*minHeight: 54[^}]*\}/,
+  'The lesson arrows must fit inside the existing 54-point QA bar so QA layouts keep matching production.',
+);
+assert.match(
+  appSource,
+  /onQaLesson=\{\(lessonId\) => \{[\s\S]*?saveQaLocation\(\{ cardIndex: 0, lessonId \}\)[\s\S]*?setScreen\(\{ initialCardIndex: 0, lessonId, name: 'lesson', qaMode: true \}\)/,
+  'Skipping lessons must stay in QA mode and move the saved QA location to the new lesson.',
+);
+
 console.log('Engine QA keeps the complete course reachable through a compact, restorable location navigator.');

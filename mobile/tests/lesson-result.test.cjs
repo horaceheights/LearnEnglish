@@ -46,6 +46,11 @@ test('next lesson stays inside its own course and carries the course-menu name',
   assert.equal(model.nextCourseLesson(lessons,'plus-2'),null, 'the last A1+ lesson must not open German');
   assert.equal(model.nextCourseLesson(lessons,'legacy-a').id,'legacy-b', 'summaries without course_id group by level');
   assert.equal(model.nextCourseLesson(lessons,'missing'),null);
+  assert.equal(model.previousCourseLesson(lessons,'plus-2').id,'plus-1');
+  assert.equal(model.previousCourseLesson(lessons,'plus-1'),null, 'the first A1+ lesson must not open A1');
+  assert.equal(model.previousCourseLesson(lessons,'de-1'),null);
+  assert.equal(model.previousCourseLesson(lessons,'legacy-b').id,'legacy-a');
+  assert.equal(model.previousCourseLesson(lessons,'missing'),null);
   assert.equal(model.courseLessonName({title:'1.2 What people do',sub_lesson_id:'1.2',sub_lesson_title:'What people do'}),'1.2 What people do');
   assert.equal(model.courseLessonName({title:'2.1 Places Around Me',sub_lesson_id:'2.1'}),'2.1 Places Around Me');
   assert.equal(model.courseLessonName({title:'Final mission'}),'Final mission');
