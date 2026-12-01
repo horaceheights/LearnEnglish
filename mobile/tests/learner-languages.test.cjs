@@ -89,7 +89,7 @@ test('each session studies one language: the header flag leads to the language m
   assert.match(course, /LANGUAGE_FLAGS\[activeTarget\]/);
   const app = read('App.tsx');
   assert.match(app, /onOpenLanguageMenu=\{\(\) => setScreen\(\{ name: 'languages' \}\)\}/);
-  assert.match(app, /if \(screen\.name === 'languages'\) \{\s*return \(\s*<LanguageMenuScreen/);
+  assert.match(app, /if \(screen\.name === 'languages'\) \{\s*return \(\s*<ScreenTransition key="languages">\s*<LanguageMenuScreen/);
   assert.match(app, /onCancel=\{adding \? \(\) => setScreen\(\{ name: 'languages' \}\) : undefined\}/);
   assert.match(read('src/screens/LanguageMenuScreen.tsx'), /onPress=\{onAddLanguage\}/);
 });

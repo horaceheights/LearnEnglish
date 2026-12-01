@@ -49,6 +49,7 @@ import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { useAppFonts } from './src/theme/fonts';
 import type { LearnerProfile } from './src/types';
+import { ScreenTransition } from './src/ui/ScreenTransition';
 import {
   canUseEasUpdates,
   consumeCompletedUpdateMessage,
@@ -186,6 +187,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   if (!activeLanguage || screen.name === 'add-language') {
     const adding = Boolean(activeLanguage);
     return (
+      <ScreenTransition key="onboarding">
       <OnboardingScreen
         initialLanguage={activeLanguage?.help || deviceHelpLanguage()}
         mode={adding ? 'add' : 'first'}
@@ -196,6 +198,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         }}
         profile={profile}
       />
+      </ScreenTransition>
     );
   }
 
@@ -203,6 +206,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   // leaves it for this menu, where the learner picks a language or adds one.
   if (screen.name === 'languages') {
     return (
+      <ScreenTransition key="languages">
       <LanguageMenuScreen
         current={activeLanguage.target}
         lang={activeLanguage.help}
@@ -216,6 +220,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
           void saveLanguages(switched).catch(() => undefined);
         }}
       />
+      </ScreenTransition>
     );
   }
 
@@ -231,6 +236,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     // target language; QA checks do not.
     const lessonTarget = screen.qaMode ? null : targetLanguageForLesson(screen.lessonId);
     return (
+      <ScreenTransition key={`lesson-${screen.lessonId}`}>
       <UiLanguageContext.Provider value={lessonHelp}>
       <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
         lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
@@ -250,11 +256,13 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       </LessonContentGate>
       </LessonPracticeFrame>
       </UiLanguageContext.Provider>
+      </ScreenTransition>
     );
   }
 
   if (screen.name === 'profile') {
     return (
+      <ScreenTransition key="profile">
       <ProfileScreen
         lang={activeLanguage.help}
         onSaveLanguages={saveLanguages}
@@ -269,11 +277,13 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         }}
         profile={profile}
       />
+      </ScreenTransition>
     );
   }
 
   if (screen.name === 'qa' && hasQaAccess) {
     return (
+      <ScreenTransition key="qa">
       <EngineQAScreen
         helpLanguage={qaHelpLanguage}
         onHelpLanguageChange={setQaHelpLanguage}
@@ -281,10 +291,12 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         onOpenCard={(lessonId, initialCardIndex) =>
           setScreen({ initialCardIndex, lessonId, name: 'lesson', qaMode: true })}
       />
+      </ScreenTransition>
     );
   }
 
   return (
+    <ScreenTransition key="course">
     <CourseScreen
       activeTarget={activeLanguage.target}
       helpLanguage={activeLanguage.help}
@@ -301,6 +313,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       onViewProfile={() => setScreen({ name: 'profile' })}
       profile={profile}
     />
+    </ScreenTransition>
   );
 }
 
