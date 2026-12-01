@@ -11,7 +11,12 @@ const filesIn = (directory) => fs.readdirSync(path.join(mobile, directory))
 
 // Screens and components already moved to the design system. Add a file here in
 // the pull request that moves it; from then on it reads tokens only.
-const MIGRATED = [];
+const MIGRATED = [
+  'src/components/AccountGate.tsx',
+  'src/components/BrandHeader.tsx',
+  'src/screens/LanguageMenuScreen.tsx',
+  'src/screens/OnboardingScreen.tsx',
+];
 
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 const RAW_COLOUR = /\brgba?\(/g;

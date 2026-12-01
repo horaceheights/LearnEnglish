@@ -1,8 +1,10 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandHeader } from '../components/BrandHeader';
+import { BrandBar } from '../components/BrandHeader';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, type LearnerLanguage } from '../learnerLanguages';
+import { colors, radii, spacing } from '../theme';
+import { AppText, Button, Choice } from '../ui';
 import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 // Language menu (user decision 2026-11-29): each session studies one language. To
@@ -22,47 +24,32 @@ export function LanguageMenuScreen({ languages, current, lang, onChoose, onAddLa
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.page}>
-        <BrandHeader compact title={ui(lang, 'Tus idiomas')} />
-        <Text accessibilityRole="header" style={styles.question}>{ui(lang, '¿Qué idioma quieres estudiar ahora?')}</Text>
+        <BrandBar note={ui(lang, 'Tus idiomas')} />
+        <AppText accessibilityRole="header" variant="title">{ui(lang, '¿Qué idioma quieres estudiar ahora?')}</AppText>
         <View style={styles.choices}>
           {languages.map(language => (
-            <Pressable key={language.target} accessibilityRole="button"
+            <Choice key={language.target} role="button"
               accessibilityLabel={LANGUAGE_NATIVE_NAMES[language.target]}
+              leading={<View style={styles.flagTile}><AppText variant="title">{LANGUAGE_FLAGS[language.target]}</AppText></View>}
+              note={ui(lang, '{minutes} min al día · {days} días por semana',
+                { minutes: language.dailyMinutes, days: language.daysPerWeek })}
               onPress={() => onChoose(language.target)}
-              style={({ pressed }) => [styles.choice, language.target === current ? styles.choiceCurrent : null, pressed ? styles.pressed : null]}>
-              <Text style={styles.flag}>{LANGUAGE_FLAGS[language.target]}</Text>
-              <View style={styles.choiceCopy}>
-                <Text style={styles.choiceLabel}>{LANGUAGE_NATIVE_NAMES[language.target]}</Text>
-                <Text style={styles.choiceNote}>{ui(lang, '{minutes} min al día · {days} días por semana',
-                  { minutes: language.dailyMinutes, days: language.daysPerWeek })}</Text>
-              </View>
-            </Pressable>
+              selected={language.target === current}
+              title={LANGUAGE_NATIVE_NAMES[language.target]} />
           ))}
         </View>
-        <Pressable accessibilityRole="button" onPress={onAddLanguage}
-          style={({ pressed }) => [styles.secondary, pressed ? styles.pressed : null]}>
-          <Text style={styles.secondaryText}>{ui(lang, '+ Añadir idioma')}</Text>
-        </Pressable>
+        <Button label={ui(lang, '+ Añadir idioma')} onPress={onAddLanguage} variant="ghost" />
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: { backgroundColor: '#fbf7ef', flex: 1 },
-  page: { gap: 18, padding: 22, paddingBottom: 40 },
-  question: { color: '#24333a', fontSize: 22, fontWeight: '900', textAlign: 'center' },
-  choices: { gap: 12 },
-  choice: {
-    alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 18, borderWidth: 2,
-    flexDirection: 'row', gap: 14, minHeight: 72, paddingHorizontal: 18, paddingVertical: 12,
+  safeArea: { backgroundColor: colors.surface.page, flex: 1 },
+  page: { gap: spacing.xl, padding: spacing.xl, paddingBottom: spacing.xxl },
+  choices: { gap: spacing.md },
+  flagTile: {
+    alignItems: 'center', backgroundColor: colors.surface.sunken, borderRadius: radii.pill,
+    height: 44, justifyContent: 'center', width: 44,
   },
-  choiceCurrent: { borderColor: '#16766f' },
-  flag: { fontSize: 34 },
-  choiceCopy: { flex: 1, minWidth: 0 },
-  choiceLabel: { color: '#24333a', fontSize: 19, fontWeight: '900' },
-  choiceNote: { color: '#5d6a70', fontSize: 13, fontWeight: '700', marginTop: 2 },
-  secondary: { alignItems: 'center', justifyContent: 'center', minHeight: 52 },
-  secondaryText: { color: '#16766f', fontSize: 16, fontWeight: '900' },
-  pressed: { opacity: 0.72 },
 });

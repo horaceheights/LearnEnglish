@@ -1,4 +1,7 @@
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
+
+import { colors, spacing } from '../theme';
+import { AppText } from '../ui';
 
 type Props = {
   eyebrow?: string;
@@ -9,45 +12,47 @@ type Props = {
   onLogoPress?: () => void;
 };
 
+const LOGO = require('../../assets/neoglot-header-logo.png');
+
 export function BrandHeader({ eyebrow, title, subtitle, compact = false, prominentLogo = false, onLogoPress }: Props) {
   const logo = (
     <Image
       accessible={false}
       accessibilityIgnoresInvertColors
       resizeMode="cover"
-      source={require('../../assets/neoglot-header-logo.png')}
+      source={LOGO}
       style={[styles.logo, compact ? styles.logoCompact : null, prominentLogo ? styles.logoProminent : null]}
     />
   );
 
   return (
-    <View style={[styles.hero, compact ? styles.heroCompact : null, prominentLogo ? styles.heroProminent : null]}>
+    <View style={styles.hero}>
       {onLogoPress ? (
         <Pressable accessibilityLabel="Ir a Inicio" accessibilityRole="button" onPress={onLogoPress}>{logo}</Pressable>
       ) : logo}
-      {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
-      <Text accessibilityRole="header" style={[styles.title, compact ? styles.titleCompact : null]}>{title}</Text>
-      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+      {eyebrow ? <AppText align="center" color={colors.ink.muted} style={styles.eyebrow} variant="eyebrow">{eyebrow}</AppText> : null}
+      <AppText accessibilityRole="header" align="center" variant={compact ? 'title' : 'display'}>{title}</AppText>
+      {subtitle ? <AppText align="center" color={colors.ink.secondary}>{subtitle}</AppText> : null}
+    </View>
+  );
+}
+
+/** The slim top bar of a step screen: the logo on the left, a short note on the right. */
+export function BrandBar({ note }: { note?: string }) {
+  return (
+    <View style={styles.bar}>
+      <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.barLogo} />
+      {note ? <AppText color={colors.ink.secondary} variant="label">{note}</AppText> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: {
-    alignItems: 'center',
-    backgroundColor: '#fff1d8',
-    borderColor: '#dab277',
-    borderRadius: 26,
-    borderWidth: 1,
-    padding: 20,
-  },
-  heroCompact: { paddingBottom: 12, paddingTop: 10 },
-  heroProminent: { paddingHorizontal: 8 },
-  logo: { height: 82, marginBottom: 8, width: 250 },
-  logoCompact: { height: 54, marginBottom: 3, width: 170 },
-  logoProminent: { height: 108, marginBottom: 6, maxWidth: 340, width: '100%' },
-  eyebrow: { color: '#697177', fontSize: 11, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase' },
-  title: { color: '#24333a', fontSize: 28, fontWeight: '900', lineHeight: 34, marginTop: 4, textAlign: 'center' },
-  titleCompact: { fontSize: 22, lineHeight: 27 },
-  subtitle: { color: '#526168', fontSize: 15, lineHeight: 21, marginTop: 6, textAlign: 'center' },
+  hero: { alignItems: 'center', gap: spacing.xs },
+  logo: { height: 82, marginBottom: spacing.sm, width: 250 },
+  logoCompact: { height: 54, marginBottom: spacing.xs, width: 170 },
+  logoProminent: { height: 108, marginBottom: spacing.sm, maxWidth: 340, width: '100%' },
+  eyebrow: { textTransform: 'uppercase' },
+  bar: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  barLogo: { height: 40, width: 123 },
 });

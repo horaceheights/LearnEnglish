@@ -2,6 +2,7 @@ export { AppText } from './AppText';
 export { Button, type ButtonVariant } from './Button';
 export { Card } from './Card';
 export { Chip } from './Chip';
+export { Choice } from './Choice';
 export { GradientSurface } from './GradientSurface';
 export { tapHaptic } from './haptics';
 export { IconButton } from './IconButton';
