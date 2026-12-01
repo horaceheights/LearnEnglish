@@ -17,6 +17,11 @@ const MIGRATED = [
   'src/components/ContentDownloadsPanel.tsx',
   'src/components/CourseDownloadBanner.tsx',
   'src/components/LegacyProgressImportDialog.tsx',
+  'src/components/LessonPracticeEntry.tsx',
+  'src/components/LessonResultScreen.tsx',
+  'src/components/LessonSectionBriefing.tsx',
+  'src/components/LessonTutorSheet.tsx',
+  'src/components/MissionCompletion.tsx',
   'src/screens/LanguageMenuScreen.tsx',
   'src/screens/OnboardingScreen.tsx',
   'src/screens/ProfileScreen.tsx',
@@ -51,6 +56,16 @@ for (const face of typography.match(/PlusJakartaSans_\w+/g)) {
 }
 assert.match(fonts, /return loaded \|\| Boolean\(error\)/, 'a failed font load must not block the app');
 assert.match(read('App.tsx'), /const fontsReady = useAppFonts\(\);/);
+
+// Every screen arrives through the one transition, which reduced motion skips.
+const app = read('App.tsx');
+const screens = app.match(/<(OnboardingScreen|LanguageMenuScreen|LessonScreen|ProfileScreen|EngineQAScreen|CourseScreen)\r?\n/g) || [];
+assert.equal(screens.length, 6, 'App.tsx renders six screens');
+assert.equal((app.match(/<ScreenTransition key=/g) || []).length, screens.length, 'each screen in App.tsx sits in a keyed ScreenTransition');
+const transition = read('src/ui/ScreenTransition.tsx');
+assert.match(transition, /duration: motion\.screen/);
+assert.match(transition, /isReduceMotionEnabled/);
+assert.match(transition, /useNativeDriver: true/);
 
 // Touch targets keep the mobile floor.
 assert.match(read('src/theme/layout.ts'), /export const minTouchTarget = 48;/);
