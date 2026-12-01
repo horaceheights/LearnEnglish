@@ -1,6 +1,9 @@
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Modal, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+
+import { colors, elevation, radii, spacing } from '../theme';
+import { AppText, Button } from '../ui';
 
 type Props = {
   visible: boolean;
@@ -24,33 +27,28 @@ export function LegacyProgressImportDialog({ visible, previousName, accountName,
       <View accessibilityViewIsModal style={[styles.panel, { maxHeight: height - insets.top - insets.bottom - 32 }]}>
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
           <View style={styles.heading}>
-            <View accessible={false} style={styles.icon}><Ionicons name="cloud-upload-outline" size={28} color="#167f73" /></View>
-            <Text accessibilityRole="header" style={styles.title}>Tu progreso, contigo</Text>
-            <Text style={styles.body}>Guarda tu avance en tu cuenta.</Text>
+            <View accessible={false} style={styles.icon}><Ionicons name="cloud-upload-outline" size={28} color={colors.teal[600]} /></View>
+            <AppText accessibilityRole="header" align="center" variant="title">Tu progreso, contigo</AppText>
+            <AppText align="center" color={colors.ink.secondary}>Guarda tu avance en tu cuenta.</AppText>
           </View>
           <View style={styles.transfer}>
             <View style={styles.source}>
-              <Text style={styles.label}>Este dispositivo</Text>
-              <Text style={styles.name}>{previousName}</Text>
+              <AppText color={colors.ink.secondary} variant="caption">Este dispositivo</AppText>
+              <AppText variant="bodyStrong">{previousName}</AppText>
             </View>
-            <View accessible={false}><Ionicons name="arrow-forward" size={18} color="#7c9290" /></View>
+            <View accessible={false}><Ionicons name="arrow-forward" size={18} color={colors.ink.muted} /></View>
             <View style={styles.destination}>
-              <Text style={styles.label}>Tu cuenta</Text>
-              <Text style={styles.name}>{accountName || 'Cuenta actual'}</Text>
+              <AppText color={colors.ink.secondary} variant="caption">Tu cuenta</AppText>
+              <AppText variant="bodyStrong">{accountName || 'Cuenta actual'}</AppText>
             </View>
           </View>
-          {error ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}
+          {error ? <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" color={colors.status.error} style={styles.error}>{error}</AppText> : null}
           <View style={styles.actions}>
-            <Pressable accessibilityRole="button" disabled={importing} accessibilityState={{ disabled: importing, busy: importing }}
-              onPress={() => { if (!importing) onImport(); }} style={[styles.primary, importing && styles.disabled]}>
-              <Text style={styles.primaryText}>{importing ? 'Guardando progreso…' : error ? 'Reintentar' : 'Conservar progreso'}</Text>
-            </Pressable>
-            <Pressable accessibilityRole="button" disabled={importing} accessibilityState={{ disabled: importing }}
-              onPress={dismiss} style={[styles.secondary, importing && styles.disabled]}>
-              <Text style={styles.secondaryText}>Ahora no</Text>
-            </Pressable>
+            <Button disabled={importing} label={importing ? 'Guardando progreso…' : error ? 'Reintentar' : 'Conservar progreso'}
+              onPress={() => { if (!importing) onImport(); }} />
+            <Button disabled={importing} label="Ahora no" onPress={dismiss} variant="ghost" />
           </View>
-          <Text style={styles.hint}>Tu copia local se conserva.</Text>
+          <AppText align="center" color={colors.ink.muted} variant="label">Tu copia local se conserva.</AppText>
         </ScrollView>
       </View>
     </View>
@@ -58,25 +56,15 @@ export function LegacyProgressImportDialog({ visible, previousName, accountName,
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(13,34,31,0.4)' },
-  panel: { width: '100%', maxWidth: 420, borderRadius: 28, backgroundColor: '#fff', overflow: 'hidden', shadowColor: '#132f2b', shadowOffset: { width: 0, height: 16 }, shadowOpacity: 0.18, shadowRadius: 28, elevation: 18 },
+  backdrop: { alignItems: 'center', backgroundColor: colors.surface.scrim, flex: 1, justifyContent: 'center' },
+  panel: { backgroundColor: colors.surface.card, borderRadius: radii.lg, maxWidth: 420, overflow: 'hidden', width: '100%', ...elevation.raised },
   scroll: { flexGrow: 0, flexShrink: 1 },
-  content: { padding: 24, gap: 20 },
-  heading: { alignItems: 'center', gap: 10 },
-  icon: { width: 56, height: 56, borderRadius: 18, backgroundColor: '#e7f5f1', alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  title: { fontSize: 24, lineHeight: 30, fontWeight: '800', textAlign: 'center', color: '#24383a' },
-  body: { fontSize: 16, lineHeight: 23, textAlign: 'center', color: '#637477' },
-  transfer: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  source: { flex: 1, padding: 14, gap: 5, borderRadius: 16, backgroundColor: '#f3f6f5' },
-  destination: { flex: 1, padding: 14, gap: 5, borderRadius: 16, backgroundColor: '#e7f5f1' },
-  label: { fontSize: 12, lineHeight: 17, color: '#596c70' },
-  name: { fontSize: 16, lineHeight: 22, fontWeight: '700', color: '#24383a' },
-  actions: { gap: 4 },
-  hint: { fontSize: 13, lineHeight: 18, color: '#6b7779', textAlign: 'center', marginTop: -8 },
-  error: { fontSize: 15, lineHeight: 22, color: '#a34842', backgroundColor: '#fff2ee', padding: 12, borderRadius: 14 },
-  primary: { minHeight: 48, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 16, backgroundColor: '#167f73', justifyContent: 'center', alignItems: 'center' },
-  primaryText: { fontSize: 16, fontWeight: '700', textAlign: 'center', color: '#fff' },
-  secondary: { minHeight: 48, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
-  secondaryText: { fontSize: 15, fontWeight: '600', textAlign: 'center', color: '#637477' },
-  disabled: { opacity: 0.65 },
+  content: { gap: spacing.lg, padding: spacing.xl },
+  heading: { alignItems: 'center', gap: spacing.sm },
+  icon: { alignItems: 'center', backgroundColor: colors.teal[100], borderRadius: radii.md, height: 56, justifyContent: 'center', marginBottom: spacing.xs, width: 56 },
+  transfer: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
+  source: { backgroundColor: colors.surface.sunken, borderRadius: radii.md, flex: 1, gap: spacing.xs, padding: spacing.md },
+  destination: { backgroundColor: colors.teal[100], borderRadius: radii.md, flex: 1, gap: spacing.xs, padding: spacing.md },
+  actions: { gap: spacing.xs },
+  error: { backgroundColor: colors.status.errorTint, borderRadius: radii.sm, padding: spacing.md },
 });

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { ContentDownloadError } from '../courseContent';
 import { downloadLanguage, downloadProgress, languageStatus, subscribeContentDownloads } from '../contentDownloads';
 import { formatMegabytes } from '../contentPlan';
+import { colors, spacing } from '../theme';
+import { AppText, Button, Card } from '../ui';
 import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 /** Re-renders a screen whenever downloaded content changes. */
@@ -27,29 +29,22 @@ export function CourseDownloadBanner({ target, lang }: { target: TargetLanguage;
       ? ui(lang, error.message) : ui(lang, 'Algunas descargas fallaron. Intenta de nuevo.')));
   };
   return (
-    <View accessibilityLabel={ui(lang, 'Descargas')} style={styles.card}>
+    <Card accessibilityLabel={ui(lang, 'Descargas')} padding="md" style={styles.card}>
       <View style={styles.copy}>
-        <Text style={styles.text}>{status.running && progress?.target === target
+        <AppText variant="label">{status.running && progress?.target === target
           ? ui(lang, 'Descargando las fotos de este idioma… {done} de {total}', { done: progress.done, total: progress.total })
           : ui(lang, 'Fotos de este idioma: {stored} de {size}. Se descargan con Wi-Fi.', {
-            stored: formatMegabytes(status.stored), size: formatMegabytes(status.total) })}</Text>
-        {message ? <Text accessibilityLiveRegion="polite" style={styles.error}>{message}</Text> : null}
+            stored: formatMegabytes(status.stored), size: formatMegabytes(status.total) })}</AppText>
+        {message ? <AppText accessibilityLiveRegion="polite" color={colors.status.error} variant="label">{message}</AppText> : null}
       </View>
-      {status.running ? <ActivityIndicator color="#16766f" /> : (
-        <Pressable accessibilityRole="button" onPress={start} style={styles.action}>
-          <Text style={styles.actionText}>{ui(lang, 'Descargar')}</Text>
-        </Pressable>
+      {status.running ? <ActivityIndicator color={colors.teal[600]} /> : (
+        <Button label={ui(lang, 'Descargar')} onPress={start} variant="ghost" />
       )}
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 18, borderWidth: 1,
-    flexDirection: 'row', gap: 10, marginBottom: 12, padding: 14 },
-  copy: { flex: 1, minWidth: 0 },
-  text: { color: '#24333a', fontSize: 14, fontWeight: '700', lineHeight: 19 },
-  error: { color: '#a34842', fontSize: 13, marginTop: 4 },
-  action: { justifyContent: 'center', minHeight: 40, paddingHorizontal: 8 },
-  actionText: { color: '#16766f', fontSize: 15, fontWeight: '900' },
+  card: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
+  copy: { flex: 1, gap: spacing.xs, minWidth: 0 },
 });
