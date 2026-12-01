@@ -19,32 +19,32 @@ assert.match(
 );
 assert.match(
   source,
-  /lessonStepCurrent: \{ backgroundColor: '#e96f42' \}/,
+  /lessonStepCurrent: \{ backgroundColor: colors\.action\[500\] \}/,
   'The current lesson must use the orange numbered dot.',
 );
 assert.match(
   source,
-  /lessonRowCurrent: \{ backgroundColor: '#fff5e8', borderColor: '#e6a84a'/,
+  /lessonRowCurrent: \{ backgroundColor: colors\.action\[100\],/,
   'The current lesson row must use a warm orange accent.',
 );
 assert.match(
   source,
-  /lessonStatusCurrent: \{ color: '#c94d24' \}/,
+  /lessonStatusCurrent: \{ color: colors\.action\[600\] \}/,
   'The current Disponible label must be orange.',
 );
 assert.match(
   source,
-  /lessonStepCompleted: \{ backgroundColor: '#23856f' \}/,
+  /lessonStepCompleted: \{ backgroundColor: colors\.status\.success \}/,
   'Completed lesson badges must remain green.',
 );
 assert.match(
   source,
-  /lessonStatusCompleted: \{ color: '#16766f' \}/,
+  /lessonStatusCompleted: \{ color: colors\.teal\[600\] \}/,
   'Completed lesson status must remain green.',
 );
 assert.match(
   source,
-  /<MaterialIcons color="#fff" name="check" size=\{18\} \/>[\s\S]*?\{lessonStepNumber\}/,
+  /<MaterialIcons color=\{colors\.ink\.inverse\} name="check" size=\{18\} \/>[\s\S]*?\{lessonStepNumber\}/,
   'Only passed lessons should show a check; current lessons must retain their lesson number.',
 );
 

@@ -94,6 +94,19 @@ const result = read('src/components/LessonResultScreen.tsx');
 assert.match(result, /targetLanguageForLesson\(result\.lessonId\)/);
 assert.match(result, /const scene = landscape \? null : languageScene\(target\);/);
 
+// Course home: the accent and photos come from the active language, thumbnails
+// keep their sizes, and lesson status keeps its result colours.
+const course = read('src/screens/CourseScreen.tsx');
+assert.match(course, /const theme = languageTheme\(activeTarget\);/);
+assert.match(course, /<LanguageThemeProvider target=\{activeTarget\}>/);
+assert.match(course, /unitPlace\(activeCourseId, unitNumber\(firstLesson\)\)/);
+assert.match(course, /thumbnail: \{ borderRadius: 13, height: 62,[^}]*width: 68 \}/);
+assert.match(course, /continueImagePanel: \{ borderRadius: 16, height: 88, overflow: 'hidden', width: 94 \}/);
+assert.match(course, /unitCardImage: \{ borderRadius: 16, height: 102, overflow: 'hidden', width: 122 \}/);
+assert.match(course, /lessonStatusCompleted: \{ color: colors\.teal\[600\] \}/);
+const courseStyles = course.slice(course.indexOf('const styles = StyleSheet.create'));
+assert.deepEqual(courseStyles.match(/#[0-9a-fA-F]{3,8}\b|fontWeight\s*:|fontSize\s*:/g) || [], [], 'course home styles read tokens only');
+
 const guardrails = fs.readFileSync(path.resolve(mobile, '..', 'docs/product/project-guardrails.md'), 'utf8');
 assert.match(guardrails, /## Language themes: accent and place photos — approved 2026-12-01/);
 assert.match(guardrails, /mobile\/tests\/language-themes\.test\.cjs/);

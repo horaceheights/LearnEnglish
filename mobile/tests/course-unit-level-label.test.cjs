@@ -24,7 +24,7 @@ assert.doesNotMatch(
 );
 assert.match(
   source,
-  /unitLevel: \{ backgroundColor: '#fff7e9',[\s\S]*?fontWeight: '900'/,
+  /unitLevel: \{ \.\.\.typography\.eyebrow, backgroundColor: colors\.surface\.veil,/,
   'The unit-level label must retain a readable badge treatment.',
 );
 
