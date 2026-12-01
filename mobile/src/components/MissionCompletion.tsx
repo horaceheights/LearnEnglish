@@ -1,8 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
 import { lessonImageSource } from '../lessonImageSources';
+import { colors, radii, spacing } from '../theme';
 import type { MissionPresentation } from '../types';
+import { AppText, Button } from '../ui';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
@@ -18,10 +20,10 @@ export function MissionCompletion({ onContinue, presentation, finalImageUrl, fin
   return (
     <ScrollView contentContainerStyle={styles.page} style={styles.scroll}>
       <View style={styles.badge}>
-        <Ionicons color="#fff" name="sparkles" size={24} />
+        <Ionicons color={colors.ink.inverse} name="sparkles" size={24} />
       </View>
-      <Text style={styles.label}>{presentation.label}</Text>
-      <Text accessibilityRole="header" style={styles.title}>{presentation.completion_title}</Text>
+      <AppText align="center" color={colors.action.ink} variant="eyebrow">{presentation.label}</AppText>
+      <AppText accessibilityRole="header" align="center" variant="display">{presentation.completion_title}</AppText>
       {finalImageUrl ? <View style={styles.portraitFrame}>
         <Image
           accessibilityLabel={presentation.completion_title}
@@ -30,54 +32,51 @@ export function MissionCompletion({ onContinue, presentation, finalImageUrl, fin
           style={styles.portrait}
         />
         <View style={styles.stamp}>
-          <Ionicons color="#fff" name="checkmark" size={19} />
+          <Ionicons color={colors.ink.inverse} name="checkmark" size={19} />
         </View>
       </View> : null}
-      {finalPhrase ? <Text style={styles.finalLine}>{finalPhrase}</Text> : null}
-      <Text style={styles.message}>{presentation.completion_message}</Text>
+      {finalPhrase ? <AppText align="center" color={colors.teal[700]} variant="title">{finalPhrase}</AppText> : null}
+      <AppText align="center" color={colors.ink.secondary} style={styles.message}>{presentation.completion_message}</AppText>
       <View accessibilityLabel={ui(lang, 'Objetivos de la misión completados')} style={styles.restoredRow}>
         {presentation.objectives.map((label) => (
           <View key={label} style={styles.restoredChip}>
-            <Ionicons color="#24765f" name="checkmark-circle" size={16} />
-            <Text style={styles.restoredText}>{label}</Text>
+            <Ionicons color={colors.teal[600]} name="checkmark-circle" size={16} />
+            <AppText color={colors.teal[700]} variant="caption">{label}</AppText>
           </View>
         ))}
       </View>
-      <Pressable accessibilityRole="button" onPress={onContinue} style={styles.button}>
-        <Text style={styles.buttonText}>{ui(lang, 'Continuar')}</Text>
-        <Ionicons color="#fff" name="arrow-forward" size={20} />
-      </Pressable>
+      <Button icon="arrow-forward" label={ui(lang, 'Continuar')} onPress={onContinue} style={styles.action} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { backgroundColor: '#fbf7ef', flex: 1 },
+  scroll: { backgroundColor: colors.surface.page, flex: 1 },
   page: {
     alignItems: 'center',
     flexGrow: 1,
+    gap: spacing.sm,
     justifyContent: 'center',
-    paddingBottom: 28,
-    paddingHorizontal: 18,
-    paddingTop: 20,
+    paddingBottom: spacing.xl,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.xl,
   },
   badge: {
     alignItems: 'center',
-    backgroundColor: '#d88a2e',
-    borderRadius: 24,
+    backgroundColor: colors.status.warning,
+    borderRadius: radii.pill,
     height: 48,
     justifyContent: 'center',
     width: 48,
   },
-  label: { color: '#a2601c', fontSize: 11, fontWeight: '900', letterSpacing: 1.2, marginTop: 8 },
-  title: { color: '#26363b', fontSize: 29, fontWeight: '900', marginTop: 2, textAlign: 'center' },
+  // The restored picture keeps its wooden frame.
   portraitFrame: {
     aspectRatio: 3 / 2,
-    backgroundColor: '#ead9bd',
-    borderColor: '#70462a',
-    borderRadius: 22,
+    backgroundColor: colors.action[100],
+    borderColor: colors.action.ink,
+    borderRadius: radii.lg,
     borderWidth: 5,
-    marginTop: 14,
+    marginTop: spacing.sm,
     maxHeight: 390,
     maxWidth: 700,
     overflow: 'hidden',
@@ -87,9 +86,9 @@ const styles = StyleSheet.create({
   portrait: { height: '100%', width: '100%' },
   stamp: {
     alignItems: 'center',
-    backgroundColor: '#2f8f72',
-    borderColor: '#fff',
-    borderRadius: 22,
+    backgroundColor: colors.status.success,
+    borderColor: colors.surface.card,
+    borderRadius: radii.pill,
     borderWidth: 3,
     bottom: 10,
     height: 42,
@@ -98,31 +97,16 @@ const styles = StyleSheet.create({
     right: 10,
     width: 42,
   },
-  finalLine: { color: '#1c6858', fontSize: 25, fontWeight: '900', marginTop: 13, textAlign: 'center' },
-  message: { color: '#56656a', fontSize: 15, lineHeight: 21, marginTop: 6, maxWidth: 650, textAlign: 'center' },
-  restoredRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, justifyContent: 'center', marginTop: 13 },
+  message: { maxWidth: 650 },
+  restoredRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   restoredChip: {
     alignItems: 'center',
-    backgroundColor: '#e6f4ed',
-    borderColor: '#9dcbbd',
-    borderRadius: 999,
-    borderWidth: 1,
+    backgroundColor: colors.teal[100],
+    borderRadius: radii.pill,
     flexDirection: 'row',
-    gap: 4,
+    gap: spacing.xs,
     minHeight: 34,
-    paddingHorizontal: 10,
+    paddingHorizontal: spacing.md,
   },
-  restoredText: { color: '#24634f', fontSize: 11, fontWeight: '800' },
-  button: {
-    alignItems: 'center',
-    backgroundColor: '#e76f43',
-    borderRadius: 16,
-    flexDirection: 'row',
-    gap: 9,
-    justifyContent: 'center',
-    marginTop: 18,
-    minHeight: 54,
-    paddingHorizontal: 28,
-  },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '900' },
+  action: { marginTop: spacing.sm },
 });

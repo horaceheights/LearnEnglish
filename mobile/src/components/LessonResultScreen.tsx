@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Easing, ScrollView, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { resultSummary, remainingReviewCards, type LessonResult } from '../lessonResult';
+import { BrandBar } from './BrandHeader';
 import { LessonPracticeEntry } from './LessonPracticeEntry';
 import { practiceAfterLesson } from '../lessonPractice';
+import { colors, radii, spacing } from '../theme';
 import type { Lesson, LessonSummary } from '../types';
+import { AppText, Button, Card, Chip, type ButtonVariant } from '../ui';
 import { useMissionSoundEffects } from '../missionSoundEffects';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
@@ -12,6 +15,7 @@ import { useUiLanguage } from '../uiLanguage';
 const HAPPY = require('../../assets/mascots/serious/squirrel-professor-celebrating-v1.png');
 const FRIENDLY = require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png');
 export const GOODBYE_MESSAGE = 'Te espero pronto para seguir practicando.';
+const CONFETTI = [colors.status.warning, colors.action[600], colors.status.success];
 
 function ResultMascot({ happy, moving, size }: { happy: boolean; moving: boolean; size: number }) {
   const motion = useRef(new Animated.Value(0)).current;
@@ -28,7 +32,7 @@ function ResultMascot({ happy, moving, size }: { happy: boolean; moving: boolean
   }, [motion, moving]);
   return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
     style={[styles.mascotScene, { height: size + 18, width: size + 24 }]}>
-    <View style={[styles.halo, { width: size * .8, height: size * .8, borderRadius: size }]} />
+    <View style={[styles.halo, { width: size * .8, height: size * .8 }]} />
     <Animated.Image resizeMode="contain" source={happy ? HAPPY : FRIENDLY} style={{ width: size, height: size,
       transform: [{ translateY: motion.interpolate({ inputRange: [0, 1], outputRange: [0, -12] }) },
         { rotate: motion.interpolate({ inputRange: [0, 1], outputRange: ['0deg', happy ? '-4deg' : '4deg'] }) }] }} />
@@ -63,60 +67,61 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
     return () => { cancelled = true; stopMissionSound(); burst.stopAnimation(); };
   }, [active, burst, celebrate, playMissionSound, reduceMotion, stopMissionSound, summary.passed]);
   const actionsDisabled = saving || Boolean(error);
-  const button = (label: string, onPress: () => void, primary = false, recommended = false, detail = '') => (
-    <Pressable accessibilityRole="button" accessibilityLabel={[label, detail, recommended ? 'Recomendado' : ''].filter(Boolean).join('. ')}
-      disabled={actionsDisabled} onPress={onPress} style={[styles.button, primary ? styles.primary : null, actionsDisabled ? styles.disabled : null]}>
-      <Text style={[styles.buttonText, primary ? styles.primaryText : null]}>{label}</Text>
-      {detail ? <Text style={[styles.detail, primary ? styles.primaryText : null]}>{detail}</Text> : null}
-      {recommended ? <Text style={styles.recommended}>RECOMENDADO</Text> : null}
-    </Pressable>
+  const button = (label: string, onPress: () => void, variant: ButtonVariant = 'tonal', recommended = false, detail = '') => (
+    <Button accessibilityLabel={[label, detail, recommended ? 'Recomendado' : ''].filter(Boolean).join('. ')}
+      detail={detail || (recommended ? 'RECOMENDADO' : undefined)} disabled={actionsDisabled}
+      icon={detail ? 'arrow-forward' : undefined} label={label} onPress={onPress} variant={variant} />
+  );
+  const score = summary.pending ? null : (
+    <AppText color={summary.passed ? colors.teal[600] : colors.ink.primary} variant="numeral">{summary.percentage}%</AppText>
   );
   return <ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
     <View style={styles.brandRow}>
-      <Pressable accessibilityRole="button" disabled={actionsDisabled} accessibilityLabel={ui(lang, 'Neoglot. Volver a las lecciones')} onPress={onLessons} style={styles.brandButton}>
-        <Text style={styles.brand}>Neoglot</Text>
-      </Pressable>
-      <Text style={styles.location}>{lessonLabel}</Text>
+      <BrandBar disabled={actionsDisabled} logoLabel={ui(lang, 'Neoglot. Volver a las lecciones')} note={lessonLabel} onLogoPress={onLessons} />
     </View>
     <View style={[styles.body, landscape ? styles.landscape : null]}>
       <View style={styles.hero}>
         <ResultMascot happy={summary.passed} moving={active && celebrate && !reduceMotion} size={landscape ? Math.min(235, height * .48) : compact ? 130 : 185} />
         {summary.passed && celebrate && !reduceMotion ? <View pointerEvents="none" accessible={false} style={styles.confetti}>
           {Array.from({ length: 12 }, (_, index) => <Animated.View key={index} style={[styles.particle, {
-            left: `${8 + (index * 19) % 84}%`, backgroundColor: ['#e3b640', '#bd4226', '#369967'][index % 3],
+            left: `${8 + (index * 19) % 84}%`, backgroundColor: CONFETTI[index % 3],
             opacity: burst.interpolate({ inputRange: [0, .15, .85, 1], outputRange: [0, 1, 1, 0] }),
             transform: [{ translateY: burst.interpolate({ inputRange: [0, 1], outputRange: [0, 130] }) },
               { rotate: `${index * 37}deg` }],
           }]} />)}
         </View> : null}
-        <Text style={styles.eyebrow}>{summary.pending ? ui(lang, 'RESULTADO PENDIENTE') : summary.passed ? ui(lang, 'LECCIÓN APROBADA') : ui(lang, 'SIGAMOS PRACTICANDO')}</Text>
-        <Text accessibilityRole="header" style={[styles.title, compact ? styles.titleCompact : null]}>
+        <Chip label={summary.pending ? ui(lang, 'RESULTADO PENDIENTE') : summary.passed ? ui(lang, 'LECCIÓN APROBADA') : ui(lang, 'SIGAMOS PRACTICANDO')}
+          style={styles.status} tone={summary.passed ? 'success' : 'notice'} />
+        <AppText accessibilityRole="header" align="center" variant={compact ? 'title' : 'display'}>
           {summary.pending ? ui(lang, 'Sigamos aprendiendo') : summary.passed ? hasNext ? ui(lang, '¡Lo lograste!') : ui(lang, '¡Curso completado!') : ui(lang, '¡Tú puedes!')}
-        </Text>
-        {!landscape && !summary.pending ? <Text style={[styles.score, compact ? styles.scoreCompact : null, summary.passed ? styles.passedScore : null]}>{summary.percentage}%</Text> : null}
+        </AppText>
       </View>
       <View style={styles.controls}>
-        {landscape && !summary.pending ? <Text style={[styles.score, styles.scoreCompact, summary.passed ? styles.passedScore : null]}>{summary.percentage}%</Text> : null}
-        <Text style={styles.caption}>{summary.pending ? ui(lang, 'Falta evaluar algunas actividades.') : summary.afterReview ? ui(lang, 'Resultado después del repaso') : ui(lang, 'Aciertos al primer intento')}</Text>
-        <Text style={styles.message}>{summary.pending ? ui(lang, 'Puedes completarlas cuando tengas conexión.') : summary.passed ? ui(lang, 'Cada día hablas mejor.') : ui(lang, 'Un repaso te ayudará a mejorar.')}</Text>
-        {!summary.passed ? <Text style={styles.question}>{ui(lang, '¿Qué quieres hacer?')}</Text> : null}
+        <Card style={styles.scoreCard}>
+          {score}
+          <View style={styles.scoreCopy}>
+            <AppText color={colors.ink.secondary} variant="label">{summary.pending ? ui(lang, 'Falta evaluar algunas actividades.') : summary.afterReview ? ui(lang, 'Resultado después del repaso') : ui(lang, 'Aciertos al primer intento')}</AppText>
+            <AppText variant="bodyStrong">{summary.pending ? ui(lang, 'Puedes completarlas cuando tengas conexión.') : summary.passed ? ui(lang, 'Cada día hablas mejor.') : ui(lang, 'Un repaso te ayudará a mejorar.')}</AppText>
+          </View>
+        </Card>
+        {!summary.passed ? <AppText align="center" variant="heading">{ui(lang, '¿Qué quieres hacer?')}</AppText> : null}
         <View style={styles.actions}>
           {summary.passed ? <>
-            {hasNext ? button(ui(lang, 'Continuar'), onNext, true, false, nextLessonName ? ui(lang, 'Siguiente lección: {name}', { name: nextLessonName }) : '') : null}
-            {button(ui(lang, 'Volver a las lecciones'), onLessons, !hasNext)}
+            {hasNext ? button(ui(lang, 'Continuar'), onNext, 'primary', false, nextLessonName ? ui(lang, 'Siguiente lección: {name}', { name: nextLessonName }) : '') : null}
+            {button(ui(lang, 'Volver a las lecciones'), onLessons, hasNext ? 'tonal' : 'primary')}
             {summary.afterReview && remainingReviewCards(result).length ? button(ui(lang, 'Seguir repasando hasta el 100%'), onReview) : null}
           </> : <>
             {button(ui(lang, 'Reintentar toda la lección'), onRestart)}
-            {remainingReviewCards(result).length ? button(summary.pending ? ui(lang, 'Completar actividades pendientes') : ui(lang, 'Repasar solo los errores'), onReview, true, !summary.pending) : null}
+            {remainingReviewCards(result).length ? button(summary.pending ? ui(lang, 'Completar actividades pendientes') : ui(lang, 'Repasar solo los errores'), onReview, 'primary', !summary.pending) : null}
           </>}
-          <Pressable accessibilityRole="button" disabled={actionsDisabled} onPress={onExit} style={styles.exit}><Text style={styles.exitText}>{ui(lang, 'Salir')}</Text></Pressable>
+          <Button disabled={actionsDisabled} label={ui(lang, 'Salir')} onPress={onExit} variant="ghost" />
         </View>
         {!summary.pending && lesson && practiceAfterLesson(lesson, catalog) ? <LessonPracticeEntry lesson={lesson} scope={result.userId + ":" + result.id} active={active} disabled={actionsDisabled || offline} onOpen={stopMissionSound} /> : null}
-        {saving ? <ActivityIndicator accessibilityLabel="Guardando progreso" color="#2a8059" /> : null}
-        {offline && !saving && !error ? <Text style={styles.caption}>{ui(lang, 'Tu progreso está guardado en este dispositivo. Se sincronizará cuando vuelva la conexión.')}</Text> : null}
-        {result.reviewAvailable === false && !summary.passed ? <Text style={styles.caption}>{ui(lang, 'Este intento anterior no tiene el detalle de errores. Reintenta la lección para activar el repaso.')}</Text> : null}
-        {error ? <><Text accessibilityRole="alert" style={styles.error}>{error}</Text>
-          <Pressable accessibilityRole="button" disabled={saving} onPress={onRetrySave} style={styles.button}><Text style={styles.buttonText}>{ui(lang, 'Guardar de nuevo')}</Text></Pressable></> : null}
+        {saving ? <ActivityIndicator accessibilityLabel="Guardando progreso" color={colors.teal[600]} /> : null}
+        {offline && !saving && !error ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Tu progreso está guardado en este dispositivo. Se sincronizará cuando vuelva la conexión.')}</AppText> : null}
+        {result.reviewAvailable === false && !summary.passed ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Este intento anterior no tiene el detalle de errores. Reintenta la lección para activar el repaso.')}</AppText> : null}
+        {error ? <View style={styles.actions}><AppText accessibilityRole="alert" align="center" color={colors.status.error}>{error}</AppText>
+          <Button disabled={saving} label={ui(lang, 'Guardar de nuevo')} onPress={onRetrySave} variant="outline" /></View> : null}
       </View>
     </View>
   </ScrollView>;
@@ -143,37 +148,31 @@ export function LessonGoodbye({ onDone, width, height, active }: { onDone: () =>
   return <ScrollView style={styles.page} contentContainerStyle={[styles.goodbye, width > height ? styles.landscape : null]}>
     <ResultMascot happy={false} moving={active && !reduceMotion} size={Math.min(240, height * .35)} />
     <View style={styles.controls}>
-      <Text accessibilityRole="header" style={styles.title}>{ui(lang, '¡Nos vemos pronto!')}</Text>
-      <Text style={styles.goodbyeMessage}>{ui(lang, GOODBYE_MESSAGE)}</Text>
-      <Text style={styles.caption}>{ui(lang, 'Tu progreso está guardado.')}</Text>
-      {screenReader ? <Pressable accessibilityRole="button" onPress={onDone} style={[styles.button, styles.primary]}><Text style={[styles.buttonText, styles.primaryText]}>{ui(lang, 'Salir')}</Text></Pressable> : null}
+      <AppText accessibilityRole="header" align="center" variant="display">{ui(lang, '¡Nos vemos pronto!')}</AppText>
+      <AppText align="center" style={styles.goodbyeMessage} variant="reading">{ui(lang, GOODBYE_MESSAGE)}</AppText>
+      <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Tu progreso está guardado.')}</AppText>
+      {screenReader ? <Button label={ui(lang, 'Salir')} onPress={onDone} style={styles.goodbyeAction} /> : null}
     </View>
   </ScrollView>;
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#fbf7ef' },
-  pageContent: { flexGrow: 1, padding: 18, alignItems: 'center' },
-  brandRow: { width: '100%', maxWidth: 900, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
-  brandButton: { minHeight: 48, justifyContent: 'center' }, brand: { fontSize: 17, fontWeight: '800', color: '#24333a' },
-  location: { fontSize: 13, color: '#58656a', flexShrink: 1 },
-  body: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', width: '100%', maxWidth: 900, gap: 6, paddingVertical: 6 },
-  landscape: { flexDirection: 'row', gap: 24 }, hero: { alignItems: 'center', flexShrink: 1, position: 'relative' },
-  controls: { width: '100%', maxWidth: 380, flexShrink: 1, alignItems: 'center', gap: 5 },
-  mascotScene: { justifyContent: 'center', alignItems: 'center' }, halo: { position: 'absolute', backgroundColor: '#f8e8bf' },
-  confetti: { position: 'absolute', top: 0, width: '100%', height: 170 }, particle: { position: 'absolute', width: 7, height: 12, borderRadius: 2 },
-  eyebrow: { color: '#2a8059', fontSize: 12, fontWeight: '800', letterSpacing: 1, textAlign: 'center', marginVertical: 4 },
-  title: { fontSize: 30, fontWeight: '900', color: '#24333a', textAlign: 'center' }, titleCompact: { fontSize: 26 },
-  score: { fontSize: 64, fontWeight: '900', color: '#24333a', textAlign: 'center' }, scoreCompact: { fontSize: 48 }, passedScore: { color: '#2a8059' },
-  caption: { fontSize: 14, color: '#58656a', textAlign: 'center' }, message: { fontSize: 16, color: '#58656a', textAlign: 'center', marginVertical: 6 },
-  question: { fontSize: 19, fontWeight: '800', color: '#24333a', textAlign: 'center', marginVertical: 4 },
-  actions: { gap: 10, width: '100%', marginTop: 6 }, button: { minHeight: 50, borderWidth: 1.5, borderColor: '#dacdb6', borderRadius: 16, padding: 12, alignItems: 'center', justifyContent: 'center' },
-  primary: { backgroundColor: '#bd4226', borderColor: '#bd4226', borderBottomWidth: 4, borderBottomColor: '#94341e' },
-  buttonText: { fontSize: 16, fontWeight: '800', textAlign: 'center', color: '#24333a' }, primaryText: { color: '#fff' },
-  recommended: { fontSize: 11, fontWeight: '800', letterSpacing: .7, color: '#fff', marginTop: 3 },
-  detail: { fontSize: 14, fontWeight: '600', textAlign: 'center', color: '#58656a', marginTop: 3 },
-  exit: { minHeight: 48, justifyContent: 'center', alignItems: 'center' }, exitText: { fontSize: 16, fontWeight: '700', color: '#58656a' },
-  disabled: { opacity: .6 }, error: { color: '#94341e', fontSize: 16, textAlign: 'center' },
-  goodbye: { flexGrow: 1, padding: 24, alignItems: 'center', justifyContent: 'center', gap: 24 },
-  goodbyeMessage: { fontSize: 23, color: '#24333a', textAlign: 'center', marginVertical: 20 },
+  page: { backgroundColor: colors.surface.page, flex: 1 },
+  pageContent: { alignItems: 'center', flexGrow: 1, padding: spacing.lg },
+  brandRow: { maxWidth: 900, width: '100%' },
+  body: { alignItems: 'center', flexGrow: 1, gap: spacing.md, justifyContent: 'center', maxWidth: 900, paddingVertical: spacing.sm, width: '100%' },
+  landscape: { flexDirection: 'row', gap: spacing.xl },
+  hero: { alignItems: 'center', flexShrink: 1, gap: spacing.sm, position: 'relative' },
+  controls: { alignItems: 'stretch', flexShrink: 1, gap: spacing.sm, maxWidth: 380, width: '100%' },
+  mascotScene: { alignItems: 'center', justifyContent: 'center' },
+  halo: { backgroundColor: colors.action[100], borderRadius: radii.pill, position: 'absolute' },
+  confetti: { height: 170, position: 'absolute', top: 0, width: '100%' },
+  particle: { borderRadius: 2, height: 12, position: 'absolute', width: 7 },
+  status: { alignSelf: 'center' },
+  scoreCard: { alignItems: 'center', flexDirection: 'row', gap: spacing.lg },
+  scoreCopy: { flex: 1, gap: 2, minWidth: 0 },
+  actions: { gap: spacing.sm, marginTop: spacing.xs },
+  goodbye: { alignItems: 'center', flexGrow: 1, gap: spacing.xl, justifyContent: 'center', padding: spacing.xl },
+  goodbyeMessage: { marginVertical: spacing.md },
+  goodbyeAction: { marginTop: spacing.md },
 });

@@ -1,11 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { LESSON_STAGE_COLORS, lessonStageColorForSegment } from '../lessonStageTheme';
 import type { SectionBriefing } from '../lessonSectionBriefing';
+import { colors, elevation, radii, spacing } from '../theme';
 import type { LessonCard } from '../types';
+import { AppText, Card, Chip } from '../ui';
+import { usePressFeedback } from '../ui/usePressFeedback';
 import { StageJourney, stageIcon } from './StageJourney';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
@@ -21,13 +24,14 @@ const ENTRANCE_MS = 260;
 
 // Gold needs dark ink for contrast; every other journey colour carries white.
 function foregroundFor(color: string) {
-  return color === LESSON_STAGE_COLORS[4] ? '#3d2a00' : '#fff';
+  return color === LESSON_STAGE_COLORS[4] ? colors.ink.primary : colors.ink.inverse;
 }
 
 export function LessonSectionBriefing({ briefing, cards, lessonId, onContinue }: Props) {
   const lang = useUiLanguage();
   const reduceMotion = useReducedMotion();
   const entrance = useRef(new Animated.Value(0)).current;
+  const { onPressIn, onPressOut, pressStyle } = usePressFeedback();
   const isOpening = briefing.kind === 'opening';
 
   useEffect(() => {
@@ -72,12 +76,12 @@ export function LessonSectionBriefing({ briefing, cards, lessonId, onContinue }:
           },
         ]}
       >
-        <View style={[styles.panel, { borderColor: doneColor }]}>
-          <Text style={[styles.eyebrow, { color: doneColor }]}>
+        <Card style={[styles.panel, { borderColor: doneColor }]}>
+          <AppText align="center" color={doneColor} variant="eyebrow">
             {isOpening ? ui(lang, 'VAS A APRENDER') : ui(lang, 'LO QUE ACABAS DE PRACTICAR')}
-          </Text>
+          </AppText>
           {briefing.doneSummary ? (
-            <Text style={styles.summary}>{briefing.doneSummary}</Text>
+            <AppText align="center" variant="heading">{briefing.doneSummary}</AppText>
           ) : null}
           {briefing.doneChips.length > 0 ? (
             <View
@@ -86,97 +90,82 @@ export function LessonSectionBriefing({ briefing, cards, lessonId, onContinue }:
             >
               {briefing.doneChips.map((chip) => (
                 <View key={chip} style={[styles.chip, { borderColor: doneColor }]}>
-                  <Text style={styles.chipText}>{chip}</Text>
+                  <AppText variant="bodyStrong">{chip}</AppText>
                 </View>
               ))}
             </View>
           ) : null}
-        </View>
+        </Card>
 
-        <Ionicons color="#b3a894" name="arrow-down-circle" size={26} style={styles.divider} />
+        <Ionicons color={colors.line.strong} name="arrow-down-circle" size={26} />
 
-        <View style={[styles.panel, styles.nextPanel, { borderColor: nextColor }]}>
-          <Text style={[styles.eyebrow, { color: nextColor }]}>AHORA</Text>
+        <Card style={[styles.panel, { borderColor: nextColor }]}>
+          <AppText align="center" color={nextColor} variant="eyebrow">AHORA</AppText>
           <View style={styles.nextHeading}>
             <View style={[styles.stageBadge, { backgroundColor: nextColor }]}>
               <Ionicons color={foregroundFor(nextColor)} name={stageIcon(briefing.nextStage)} size={22} />
             </View>
-            <Text accessibilityRole="header" style={styles.nextTitle}>{briefing.nextLabel}</Text>
-            <View style={styles.countPill}>
-              <Text style={styles.countText}>{briefing.nextCount} tarjetas</Text>
-            </View>
+            <AppText accessibilityRole="header" style={styles.nextTitle} variant="title">{briefing.nextLabel}</AppText>
+            <Chip label={`${briefing.nextCount} tarjetas`} style={styles.count} />
           </View>
-          <Text style={styles.intro}>{briefing.nextIntro}</Text>
-          <Text style={[styles.mechanic, { color: nextColor }]}>{briefing.nextMechanic}</Text>
-        </View>
+          <AppText align="center" color={colors.ink.secondary}>{briefing.nextIntro}</AppText>
+          <AppText align="center" color={nextColor} variant="heading">{briefing.nextMechanic}</AppText>
+        </Card>
 
-        <Pressable accessibilityRole="button" onPress={onContinue} style={styles.button}>
-          <Text style={styles.buttonText}>{ui(lang, 'Continuar')}</Text>
-          <Ionicons color="#fff" name="arrow-forward" size={20} />
-        </Pressable>
+        <Animated.View style={[styles.action, pressStyle]}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={onContinue}
+            onPressIn={onPressIn}
+            onPressOut={onPressOut}
+            style={styles.button}
+          >
+            <AppText color={colors.ink.inverse} variant="button">{ui(lang, 'Continuar')}</AppText>
+            <Ionicons color={colors.ink.inverse} name="arrow-forward" size={22} />
+          </Pressable>
+        </Animated.View>
       </Animated.View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { backgroundColor: '#fbf7ef', flex: 1 },
+  scroll: { backgroundColor: colors.surface.page, flex: 1 },
   page: {
     alignItems: 'center',
     flexGrow: 1,
-    gap: 4,
+    gap: spacing.md,
     justifyContent: 'center',
-    paddingBottom: 26,
-    paddingHorizontal: 16,
-    paddingTop: 14,
+    paddingBottom: spacing.xl,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
   },
-  body: { alignItems: 'center', maxWidth: 720, width: '100%' },
-  panel: {
-    backgroundColor: '#fffdf8',
-    borderRadius: 22,
-    borderWidth: 2,
-    marginTop: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 13,
-    width: '100%',
-  },
-  nextPanel: { marginTop: 4 },
-  eyebrow: { fontSize: 11, fontWeight: '900', letterSpacing: 1.1, textAlign: 'center' },
-  summary: { color: '#3d4a50', fontSize: 16, fontWeight: '800', lineHeight: 22, marginTop: 6, textAlign: 'center' },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 9 },
+  body: { alignItems: 'center', gap: spacing.sm, maxWidth: 720, width: '100%' },
+  // The ring keeps the section's own colour from the journey strip.
+  panel: { gap: spacing.sm, width: '100%' },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   chip: {
-    backgroundColor: '#fff',
-    borderRadius: 999,
+    backgroundColor: colors.surface.card,
+    borderRadius: radii.pill,
     borderWidth: 1.5,
     justifyContent: 'center',
     minHeight: 34,
-    paddingHorizontal: 12,
+    paddingHorizontal: spacing.md,
   },
-  chipText: { color: '#24333a', fontSize: 16, fontWeight: '800' },
-  divider: { marginTop: 8 },
-  nextHeading: { alignItems: 'center', flexDirection: 'row', gap: 9, justifyContent: 'center', marginTop: 7 },
-  stageBadge: { alignItems: 'center', borderRadius: 19, height: 38, justifyContent: 'center', width: 38 },
-  nextTitle: { color: '#24333a', flexShrink: 1, fontSize: 24, fontWeight: '900' },
-  countPill: {
-    backgroundColor: '#f1ebdd',
-    borderRadius: 999,
-    justifyContent: 'center',
-    minHeight: 26,
-    paddingHorizontal: 10,
-  },
-  countText: { color: '#6d6152', fontSize: 12, fontWeight: '800' },
-  intro: { color: '#4b585e', fontSize: 16, lineHeight: 22, marginTop: 9, textAlign: 'center' },
-  mechanic: { fontSize: 16, fontWeight: '900', lineHeight: 22, marginTop: 7, textAlign: 'center' },
+  nextHeading: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm, justifyContent: 'center' },
+  stageBadge: { alignItems: 'center', borderRadius: radii.pill, height: 40, justifyContent: 'center', width: 40 },
+  nextTitle: { flexShrink: 1 },
+  count: { alignSelf: 'center' },
+  action: { marginTop: spacing.sm },
   button: {
     alignItems: 'center',
-    backgroundColor: '#c94d24',
-    borderRadius: 15,
+    backgroundColor: colors.action[600],
+    borderRadius: radii.md,
     flexDirection: 'row',
-    gap: 9,
+    gap: spacing.sm,
     justifyContent: 'center',
-    marginTop: 18,
     minHeight: 54,
-    paddingHorizontal: 30,
+    paddingHorizontal: spacing.xxl,
+    ...elevation.action,
   },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '900' },
 });

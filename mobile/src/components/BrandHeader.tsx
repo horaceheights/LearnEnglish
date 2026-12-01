@@ -1,6 +1,6 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
-import { colors, spacing } from '../theme';
+import { colors, minTouchTarget, spacing } from '../theme';
 import { AppText } from '../ui';
 
 type Props = {
@@ -38,11 +38,22 @@ export function BrandHeader({ eyebrow, title, subtitle, compact = false, promine
 }
 
 /** The slim top bar of a step screen: the logo on the left, a short note on the right. */
-export function BrandBar({ note }: { note?: string }) {
+export function BrandBar({ note, onLogoPress, logoLabel, disabled = false }: {
+  note?: string;
+  /** Makes the logo a button; `logoLabel` is its spoken name. */
+  onLogoPress?: () => void;
+  logoLabel?: string;
+  disabled?: boolean;
+}) {
+  const logo = <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.barLogo} />;
   return (
     <View style={styles.bar}>
-      <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.barLogo} />
-      {note ? <AppText color={colors.ink.secondary} variant="label">{note}</AppText> : null}
+      {onLogoPress ? (
+        <Pressable accessibilityLabel={logoLabel} accessibilityRole="button" disabled={disabled} onPress={onLogoPress} style={styles.barButton}>
+          {logo}
+        </Pressable>
+      ) : logo}
+      {note ? <AppText color={colors.ink.secondary} style={styles.barNote} variant="label">{note}</AppText> : null}
     </View>
   );
 }
@@ -53,6 +64,8 @@ const styles = StyleSheet.create({
   logoCompact: { height: 54, marginBottom: spacing.xs, width: 170 },
   logoProminent: { height: 108, marginBottom: spacing.sm, maxWidth: 340, width: '100%' },
   eyebrow: { textTransform: 'uppercase' },
-  bar: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  bar: { alignItems: 'center', flexDirection: 'row', gap: spacing.md, justifyContent: 'space-between' },
+  barButton: { justifyContent: 'center', minHeight: minTouchTarget },
+  barNote: { flexShrink: 1, textAlign: 'right' },
   barLogo: { height: 40, width: 123 },
 });

@@ -8,4 +8,5 @@ export { tapHaptic } from './haptics';
 export { IconButton } from './IconButton';
 export { ListRow } from './ListRow';
 export { ProgressBar } from './ProgressBar';
+export { ScreenTransition } from './ScreenTransition';
 export { Sheet } from './Sheet';

@@ -11,9 +11,13 @@ export const fontFamily = {
 
 // 12 is the smallest size on any screen.
 export const typography = {
+  // A single large figure, such as the lesson score.
+  numeral: { fontFamily: fontFamily.extrabold, fontSize: 52, lineHeight: 56 },
   display: { fontFamily: fontFamily.extrabold, fontSize: 30, lineHeight: 36 },
   title: { fontFamily: fontFamily.extrabold, fontSize: 22, lineHeight: 28 },
   heading: { fontFamily: fontFamily.bold, fontSize: 17, lineHeight: 22 },
+  // Several sentences read in a row, such as a tutor's explanation.
+  reading: { fontFamily: fontFamily.medium, fontSize: 17, lineHeight: 25 },
   body: { fontFamily: fontFamily.medium, fontSize: 15, lineHeight: 21 },
   bodyStrong: { fontFamily: fontFamily.bold, fontSize: 15, lineHeight: 21 },
   button: { fontFamily: fontFamily.bold, fontSize: 16, lineHeight: 22 },
