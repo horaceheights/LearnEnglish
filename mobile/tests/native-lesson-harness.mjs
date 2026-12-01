@@ -36,7 +36,7 @@ export function lessonHarness(viewport, options = {}) {
     Animated: { Value, ValueXY: Value, View: 'View', Text: 'Text' }, Easing: {}, PanResponder: { create: handlers => ({ panHandlers: handlers }) } };
   function load(file) {
     file = path.resolve(root, file);
-    if (!path.extname(file)) file = ['.ts', '.tsx', '.json'].map(ext => file + ext).find(fs.existsSync);
+    if (!path.extname(file)) file = ['.ts', '.tsx', '.json', '/index.ts'].map(ext => file + ext).find(fs.existsSync);
     if (!file) throw Error('Missing production dependency');
     if (modules.has(file)) return modules.get(file);
     const api = {}; modules.set(file, api);

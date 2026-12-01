@@ -14,8 +14,12 @@ const filesIn = (directory) => fs.readdirSync(path.join(mobile, directory))
 const MIGRATED = [
   'src/components/AccountGate.tsx',
   'src/components/BrandHeader.tsx',
+  'src/components/ContentDownloadsPanel.tsx',
+  'src/components/CourseDownloadBanner.tsx',
+  'src/components/LegacyProgressImportDialog.tsx',
   'src/screens/LanguageMenuScreen.tsx',
   'src/screens/OnboardingScreen.tsx',
+  'src/screens/ProfileScreen.tsx',
 ];
 
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;

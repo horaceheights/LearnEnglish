@@ -1,15 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   BackHandler,
   KeyboardAvoidingView,
   Linking,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
@@ -29,7 +26,9 @@ import {
   type CourseIndexEntry,
   type LearnerLanguage,
 } from '../learnerLanguages';
+import { colors, radii, spacing, typography } from '../theme';
 import type { LearnerProfile } from '../types';
+import { AppText, Button, Card, Choice } from '../ui';
 import { ui, type UiLanguage } from '../uiText';
 
 type Props = {
@@ -132,63 +131,55 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
   };
 
   const chip = (key: string, label: string, selected: boolean, onPress: () => void) => (
-    <Pressable key={key} accessibilityRole="radio" accessibilityState={{ checked: selected }} onPress={onPress}
-      style={[styles.chip, selected ? styles.chipSelected : null]}>
-      <Text style={[styles.chipText, selected ? styles.chipTextSelected : null]}>{label}</Text>
-    </Pressable>
+    <Choice key={key} layout="chip" onPress={onPress} selected={selected} title={label} />
   );
 
   const languagesSection = (
-    <View style={styles.profileDetails}>
-      <Text style={styles.sectionTitle}>{ui(lang, 'Mis idiomas')}</Text>
+    <View style={styles.section}>
+      <AppText accessibilityRole="header" variant="heading">{ui(lang, 'Mis idiomas')}</AppText>
       {learnerLanguages(profile).map(entry => {
         const editing = editingLanguage?.target === entry.target ? editingLanguage : null;
         const helpChoices = OFFERS.find(offer => offer.target === entry.target)?.help || [entry.help];
         return (
-          <View key={entry.target} style={styles.languageRow}>
+          <Card key={entry.target} style={styles.languageCard}>
             <View style={styles.languageHeader}>
               <View style={styles.languageCopy}>
-                <Text style={styles.detailValueLeft}>{LANGUAGE_NATIVE_NAMES[entry.target]}</Text>
-                <Text style={styles.detailLabel}>
+                <AppText variant="heading">{LANGUAGE_NATIVE_NAMES[entry.target]}</AppText>
+                <AppText color={colors.ink.secondary} variant="label">
                   {ui(lang, 'Ayuda en {language} · {minutes} min al día · {days} días por semana', {
                     language: LANGUAGE_NATIVE_NAMES[entry.help], minutes: entry.dailyMinutes, days: entry.daysPerWeek,
                   })}
-                </Text>
+                </AppText>
               </View>
               {!editing ? (
-                <Pressable accessibilityRole="button" onPress={() => { setLanguageError(''); setEditingLanguage(entry); }} style={styles.changeButton}>
-                  <Text style={styles.changeText}>{ui(lang, 'Cambiar')}</Text>
-                </Pressable>
+                <Button label={ui(lang, 'Cambiar')} onPress={() => { setLanguageError(''); setEditingLanguage(entry); }} variant="ghost" />
               ) : null}
             </View>
             {editing ? (
               <View style={styles.editor}>
-                <Text style={styles.detailLabel}>{ui(lang, '¿En qué idioma quieres la ayuda?')}</Text>
+                <AppText color={colors.ink.secondary} variant="label">{ui(lang, '¿En qué idioma quieres la ayuda?')}</AppText>
                 <View accessibilityRole="radiogroup" style={styles.chips}>
                   {helpChoices.map(language => chip(language, LANGUAGE_NATIVE_NAMES[language], editing.help === language,
                     () => setEditingLanguage({ ...editing, help: language })))}
                 </View>
-                <Text style={styles.detailLabel}>{ui(lang, '¿Cuántos minutos al día quieres practicar?')}</Text>
+                <AppText color={colors.ink.secondary} variant="label">{ui(lang, '¿Cuántos minutos al día quieres practicar?')}</AppText>
                 <View accessibilityRole="radiogroup" style={styles.chips}>
                   {DAILY_MINUTE_CHOICES.map(minutes => chip(String(minutes), ui(lang, '{minutes} min', { minutes }),
                     editing.dailyMinutes === minutes, () => setEditingLanguage({ ...editing, dailyMinutes: minutes })))}
                 </View>
-                <Text style={styles.detailLabel}>{ui(lang, '¿Cuántos días por semana?')}</Text>
+                <AppText color={colors.ink.secondary} variant="label">{ui(lang, '¿Cuántos días por semana?')}</AppText>
                 <View accessibilityRole="radiogroup" style={styles.chips}>
                   {DAY_CHOICES.map(days => chip(String(days), String(days), editing.daysPerWeek === days,
                     () => setEditingLanguage({ ...editing, daysPerWeek: days })))}
                 </View>
-                {languageError ? <Text accessibilityRole="alert" style={styles.error}>{languageError}</Text> : null}
-                <Pressable accessibilityRole="button" disabled={isSavingLanguage} onPress={() => void saveLanguage()}
-                  style={[styles.primary, isSavingLanguage ? styles.disabled : null]}>
-                  {isSavingLanguage ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{ui(lang, 'Guardar cambios')}</Text>}
-                </Pressable>
-                <Pressable accessibilityRole="button" disabled={isSavingLanguage} onPress={() => setEditingLanguage(null)} style={styles.secondary}>
-                  <Text style={styles.secondaryText}>{ui(lang, 'Cancelar')}</Text>
-                </Pressable>
+                {languageError ? <AppText accessibilityRole="alert" color={colors.status.error} variant="label">{languageError}</AppText> : null}
+                <View style={styles.actions}>
+                  <Button label={ui(lang, 'Guardar cambios')} loading={isSavingLanguage} onPress={() => void saveLanguage()} />
+                  <Button disabled={isSavingLanguage} label={ui(lang, 'Cancelar')} onPress={() => setEditingLanguage(null)} variant="ghost" />
+                </View>
               </View>
             ) : null}
-          </View>
+          </Card>
         );
       })}
     </View>
@@ -205,74 +196,51 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
             subtitle={isEditing ? ui(lang, 'Actualiza el nombre asociado con tu progreso.') : ui(lang, 'Consulta tu información de aprendizaje.')}
             title={isEditing ? ui(lang, 'Editar perfil') : ui(lang, 'Mi perfil')}
           />
-          <View style={styles.board}>
-            <View style={styles.identity}>
-              <View style={styles.avatar}>
-                <Text style={styles.avatarText}>{profile.displayName.trim().charAt(0).toUpperCase() || 'P'}</Text>
-              </View>
-              <View style={styles.identityCopy}>
-                <Text style={styles.identityEyebrow}>{ui(lang, 'ESTUDIANTE')}</Text>
-                <Text numberOfLines={1} style={styles.identityName}>{profile.displayName}</Text>
-              </View>
+          <Card style={styles.identity}>
+            <View style={styles.avatar}>
+              <AppText color={colors.ink.inverse} variant="title">{profile.displayName.trim().charAt(0).toUpperCase() || 'P'}</AppText>
             </View>
+            <View style={styles.identityCopy}>
+              <AppText color={colors.ink.muted} variant="eyebrow">{ui(lang, 'ESTUDIANTE')}</AppText>
+              <AppText numberOfLines={1} variant="title">{profile.displayName}</AppText>
+            </View>
+          </Card>
 
-            {isEditing ? (
-              <>
-                <Text style={styles.label}>{ui(lang, 'Nombre')}</Text>
-                <TextInput
-                  autoCapitalize="words"
-                  autoFocus
-                  onChangeText={setName}
-                  onSubmitEditing={save}
-                  returnKeyType="done"
-                  style={styles.input}
-                  value={name}
-                />
-                {error ? <Text style={styles.error}>{error}</Text> : null}
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={!name.trim() || isSaving || isDeleting}
-                  onPress={save}
-                  style={[styles.primary, !name.trim() || isSaving || isDeleting ? styles.disabled : null]}
-                >
-                  {isSaving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{ui(lang, 'Guardar cambios')}</Text>}
-                </Pressable>
-                <Pressable accessibilityRole="button" disabled={isSaving} onPress={cancelEditing} style={styles.secondary}>
-                  <Text style={styles.secondaryText}>{ui(lang, 'Cancelar edición')}</Text>
-                </Pressable>
-              </>
-            ) : (
-              <>
-                {languagesSection}
-                <ContentDownloadsPanel lang={lang} studied={learnerLanguages(profile).map(entry => entry.target)}
-                  targets={learnerLanguages(profile).map(entry => entry.target)} />
-                <Pressable accessibilityRole="button" onPress={() => setIsEditing(true)} style={styles.primary}>
-                  <Text style={styles.primaryText}>{ui(lang, 'Editar perfil')}</Text>
-                </Pressable>
-                <Pressable accessibilityRole="button" onPress={onCancel} style={styles.secondary}>
-                  <Text style={styles.secondaryText}>{ui(lang, 'Volver al curso')}</Text>
-                </Pressable>
-              </>
-            )}
-
-            {!isEditing ? (
-              <>
-                <View style={styles.legalLinks}>
-                  <Pressable onPress={() => void Linking.openURL(PRIVACY_POLICY_URL)}>
-                    <Text style={styles.legalText}>{ui(lang, 'Política de privacidad')}</Text>
-                  </Pressable>
-                  <Pressable onPress={() => void Linking.openURL(ACCOUNT_DELETION_URL)}>
-                    <Text style={styles.legalText}>{ui(lang, 'Información sobre eliminación de datos')}</Text>
-                  </Pressable>
-                </View>
-                <Pressable disabled={!profile.userId || isDeleting} onPress={confirmDelete} style={styles.deleteButton}>
-                  {isDeleting
-                    ? <ActivityIndicator color="#a34842" />
-                    : <Text style={styles.deleteText}>{ui(lang, 'Eliminar mi perfil y mis datos')}</Text>}
-                </Pressable>
-              </>
-            ) : null}
-          </View>
+          {isEditing ? (
+            <Card style={styles.form}>
+              <AppText variant="bodyStrong">{ui(lang, 'Nombre')}</AppText>
+              <TextInput
+                autoCapitalize="words"
+                autoFocus
+                onChangeText={setName}
+                onSubmitEditing={save}
+                returnKeyType="done"
+                style={styles.input}
+                value={name}
+              />
+              {error ? <AppText color={colors.status.error} variant="label">{error}</AppText> : null}
+              <View style={styles.actions}>
+                <Button disabled={!name.trim() || isDeleting} label={ui(lang, 'Guardar cambios')} loading={isSaving} onPress={save} />
+                <Button disabled={isSaving} label={ui(lang, 'Cancelar edición')} onPress={cancelEditing} variant="ghost" />
+              </View>
+            </Card>
+          ) : (
+            <>
+              {languagesSection}
+              <ContentDownloadsPanel lang={lang} studied={learnerLanguages(profile).map(entry => entry.target)}
+                targets={learnerLanguages(profile).map(entry => entry.target)} />
+              <View style={styles.actions}>
+                <Button label={ui(lang, 'Editar perfil')} onPress={() => setIsEditing(true)} />
+                <Button label={ui(lang, 'Volver al curso')} onPress={onCancel} variant="outline" />
+              </View>
+              <View style={styles.legalLinks}>
+                <Button label={ui(lang, 'Política de privacidad')} onPress={() => void Linking.openURL(PRIVACY_POLICY_URL)} variant="ghost" />
+                <Button label={ui(lang, 'Información sobre eliminación de datos')} onPress={() => void Linking.openURL(ACCOUNT_DELETION_URL)} variant="ghost" />
+              </View>
+              <Button disabled={!profile.userId} label={ui(lang, 'Eliminar mi perfil y mis datos')} loading={isDeleting}
+                onPress={confirmDelete} variant="destructive" />
+            </>
+          )}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -280,44 +248,23 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
 }
 
 const styles = StyleSheet.create({
-  safeArea: { backgroundColor: '#fbf7ef', flex: 1 },
+  safeArea: { backgroundColor: colors.surface.page, flex: 1 },
   page: { flex: 1 },
-  scrollContent: { alignSelf: 'center', gap: 18, maxWidth: 720, padding: 18, width: '100%' },
-  board: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 24, borderWidth: 1, padding: 20 },
-  identity: { alignItems: 'center', flexDirection: 'row', marginBottom: 20 },
-  avatar: { alignItems: 'center', backgroundColor: '#16766f', borderRadius: 27, height: 54, justifyContent: 'center', width: 54 },
-  avatarText: { color: '#fff', fontSize: 20, fontWeight: '900' },
-  identityCopy: { flex: 1, marginLeft: 13, minWidth: 0 },
-  identityEyebrow: { color: '#697177', fontSize: 9, fontWeight: '900', letterSpacing: 0.9 },
-  identityName: { color: '#24333a', fontSize: 22, fontWeight: '900', marginTop: 2 },
-  profileDetails: { backgroundColor: '#fbf7ef', borderRadius: 16, marginBottom: 4, paddingHorizontal: 14 },
-  detailRow: { alignItems: 'center', borderBottomColor: '#e7ded0', borderBottomWidth: 1, flexDirection: 'row', justifyContent: 'space-between', minHeight: 48 },
-  detailRowLast: { borderBottomWidth: 0 },
-  detailLabel: { color: '#697177', fontSize: 12, fontWeight: '800' },
-  detailValue: { color: '#24333a', flex: 1, fontSize: 13, fontWeight: '900', marginLeft: 16, textAlign: 'right', textTransform: 'capitalize' },
-  label: { color: '#24333a', fontSize: 15, fontWeight: '800', marginBottom: 8 },
-  input: { borderColor: '#ddd8cf', borderRadius: 15, borderWidth: 1, color: '#24333a', fontSize: 17, minHeight: 54, paddingHorizontal: 16 },
-  error: { color: '#b94b44', fontSize: 13, marginTop: 10 },
-  primary: { alignItems: 'center', backgroundColor: '#c94d24', borderRadius: 15, justifyContent: 'center', marginTop: 18, minHeight: 54 },
-  primaryText: { color: '#fff', fontSize: 16, fontWeight: '900' },
-  secondary: { alignItems: 'center', borderColor: '#ddd8cf', borderRadius: 15, borderWidth: 1, justifyContent: 'center', marginTop: 10, minHeight: 52 },
-  secondaryText: { color: '#24333a', fontSize: 16, fontWeight: '800' },
-  legalLinks: { alignItems: 'center', gap: 10, marginTop: 18 },
-  legalText: { color: '#176f73', fontSize: 13, fontWeight: '700', textDecorationLine: 'underline' },
-  deleteButton: { alignItems: 'center', borderColor: '#d9aaa6', borderRadius: 15, borderWidth: 1, justifyContent: 'center', marginTop: 22, minHeight: 50 },
-  deleteText: { color: '#a34842', fontSize: 14, fontWeight: '900' },
-  disabled: { opacity: 0.45 },
-  sectionTitle: { color: '#24333a', fontSize: 15, fontWeight: '900', paddingTop: 12 },
-  languageRow: { borderBottomColor: '#e7ded0', borderBottomWidth: 1, paddingVertical: 12 },
-  languageHeader: { alignItems: 'center', flexDirection: 'row', gap: 10 },
-  languageCopy: { flex: 1, gap: 3, minWidth: 0 },
-  detailValueLeft: { color: '#24333a', fontSize: 16, fontWeight: '900' },
-  changeButton: { borderColor: '#16766f', borderRadius: 12, borderWidth: 1, justifyContent: 'center', minHeight: 40, paddingHorizontal: 12 },
-  changeText: { color: '#16766f', fontSize: 13, fontWeight: '900' },
-  editor: { gap: 8, marginTop: 10 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { backgroundColor: '#fff', borderColor: '#ddd8cf', borderRadius: 12, borderWidth: 1, justifyContent: 'center', minHeight: 44, minWidth: 44, paddingHorizontal: 12 },
-  chipSelected: { backgroundColor: '#e3f4f1', borderColor: '#16766f' },
-  chipText: { color: '#24333a', fontSize: 14, fontWeight: '800', textAlign: 'center' },
-  chipTextSelected: { color: '#0f5a54' },
+  scrollContent: { alignSelf: 'center', gap: spacing.lg, maxWidth: 720, padding: spacing.lg, paddingBottom: spacing.xxl, width: '100%' },
+  identity: { alignItems: 'center', flexDirection: 'row', gap: spacing.md },
+  avatar: { alignItems: 'center', backgroundColor: colors.teal[600], borderRadius: radii.pill, height: 56, justifyContent: 'center', width: 56 },
+  identityCopy: { flex: 1, gap: 2, minWidth: 0 },
+  form: { gap: spacing.sm },
+  input: {
+    ...typography.heading, backgroundColor: colors.surface.card, borderColor: colors.line.strong, borderRadius: radii.md,
+    borderWidth: 1.5, color: colors.ink.primary, minHeight: 54, paddingHorizontal: spacing.lg,
+  },
+  section: { gap: spacing.md },
+  languageCard: { gap: spacing.md },
+  languageHeader: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
+  languageCopy: { flex: 1, gap: 2, minWidth: 0 },
+  editor: { gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  actions: { gap: spacing.sm, marginTop: spacing.sm },
+  legalLinks: { alignItems: 'center' },
 });

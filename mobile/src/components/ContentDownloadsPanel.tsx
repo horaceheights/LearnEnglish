@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { ContentDownloadError } from '../courseContent';
 import { deleteLanguage, downloadLanguage, downloadProgress, languageStatus } from '../contentDownloads';
 import { formatMegabytes } from '../contentPlan';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES } from '../learnerLanguages';
+import { colors, radii, spacing } from '../theme';
+import { AppText, Button, Card } from '../ui';
 import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 import { useContentDownloadsVersion } from './CourseDownloadBanner';
 
@@ -25,62 +27,48 @@ export function ContentDownloadsPanel({ lang, targets, studied, qa = false }: {
   };
 
   return (
-    <View style={styles.panel}>
-      <Text style={styles.title}>{ui(lang, 'Descargas')}</Text>
-      <Text style={styles.note}>{ui(lang, 'Las fotos de cada idioma se descargan solo con Wi-Fi. La primera unidad ya viene en la app.')}</Text>
+    <Card style={styles.panel}>
+      <AppText variant="heading">{ui(lang, 'Descargas')}</AppText>
+      <AppText color={colors.ink.secondary} variant="label">{ui(lang, 'Las fotos de cada idioma se descargan solo con Wi-Fi. La primera unidad ya viene en la app.')}</AppText>
       {targets.map(target => {
         const { total, stored, ready, running } = languageStatus(target);
         if (!total) return null;
         const busy = running && progress?.target === target ? progress : null;
         return (
           <View key={target} style={styles.row}>
-            <Text style={styles.flag}>{LANGUAGE_FLAGS[target]}</Text>
+            <View style={styles.flagTile}><AppText variant="title">{LANGUAGE_FLAGS[target]}</AppText></View>
             <View style={styles.copy}>
-              <Text style={styles.name}>{LANGUAGE_NATIVE_NAMES[target]}</Text>
-              <Text style={styles.status}>{busy
+              <AppText variant="bodyStrong">{LANGUAGE_NATIVE_NAMES[target]}</AppText>
+              <AppText color={colors.ink.secondary} variant="caption">{busy
                 ? ui(lang, 'Descargando {done} de {total}…', { done: busy.done, total: busy.total })
                 : ready ? ui(lang, 'Descargado · {size}', { size: formatMegabytes(total) })
-                  : ui(lang, '{stored} de {size} descargados', { stored: formatMegabytes(stored), size: formatMegabytes(total) })}</Text>
+                  : ui(lang, '{stored} de {size} descargados', { stored: formatMegabytes(stored), size: formatMegabytes(total) })}</AppText>
             </View>
-            {running ? <ActivityIndicator color="#16766f" /> : (
+            {running ? <ActivityIndicator color={colors.teal[600]} /> : (
               <View style={styles.actions}>
-                {!ready ? (
-                  <Pressable accessibilityRole="button" onPress={() => download(target, false)} style={styles.action}>
-                    <Text style={styles.actionText}>{ui(lang, 'Descargar')}</Text>
-                  </Pressable>
-                ) : null}
-                {qa ? (
-                  <Pressable accessibilityRole="button" onPress={() => download(target, true)} style={styles.action}>
-                    <Text style={styles.actionText}>{ui(lang, 'Volver a descargar')}</Text>
-                  </Pressable>
-                ) : null}
+                {!ready ? <Button label={ui(lang, 'Descargar')} onPress={() => download(target, false)} variant="ghost" /> : null}
+                {qa ? <Button label={ui(lang, 'Volver a descargar')} onPress={() => download(target, true)} variant="ghost" /> : null}
                 {stored > 0 ? (
-                  <Pressable accessibilityRole="button" onPress={() => deleteLanguage(target, studied, qa)} style={styles.action}>
-                    <Text style={styles.deleteText}>{ui(lang, 'Borrar')}</Text>
-                  </Pressable>
+                  <Button label={ui(lang, 'Borrar')} onPress={() => deleteLanguage(target, studied, qa)} style={styles.remove} variant="destructive" />
                 ) : null}
               </View>
             )}
           </View>
         );
       })}
-      {message ? <Text accessibilityLiveRegion="polite" style={styles.error}>{message}</Text> : null}
-    </View>
+      {message ? <AppText accessibilityLiveRegion="polite" color={colors.status.error} variant="label">{message}</AppText> : null}
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 18, borderWidth: 1, gap: 6, marginTop: 16, padding: 14 },
-  title: { color: '#24333a', fontSize: 17, fontWeight: '900' },
-  note: { color: '#5d6a70', fontSize: 13, lineHeight: 18 },
-  row: { alignItems: 'center', borderTopColor: '#efe8dc', borderTopWidth: 1, flexDirection: 'row', gap: 10, paddingVertical: 10 },
-  flag: { fontSize: 26 },
-  copy: { flex: 1, minWidth: 0 },
-  name: { color: '#24333a', fontSize: 15, fontWeight: '900' },
-  status: { color: '#5d6a70', fontSize: 12, fontWeight: '700', marginTop: 2 },
-  actions: { alignItems: 'flex-end', gap: 4 },
-  action: { justifyContent: 'center', minHeight: 36, paddingHorizontal: 6 },
-  actionText: { color: '#16766f', fontSize: 14, fontWeight: '900' },
-  deleteText: { color: '#a34842', fontSize: 14, fontWeight: '900' },
-  error: { color: '#a34842', fontSize: 13, marginTop: 4 },
+  panel: { gap: spacing.sm },
+  row: { alignItems: 'center', borderTopColor: colors.line.soft, borderTopWidth: 1, flexDirection: 'row', gap: spacing.md, paddingTop: spacing.md },
+  flagTile: {
+    alignItems: 'center', backgroundColor: colors.surface.sunken, borderRadius: radii.pill,
+    height: 40, justifyContent: 'center', width: 40,
+  },
+  copy: { flex: 1, gap: 2, minWidth: 0 },
+  actions: { alignItems: 'flex-end', gap: spacing.xs },
+  remove: { alignSelf: 'flex-end' },
 });
