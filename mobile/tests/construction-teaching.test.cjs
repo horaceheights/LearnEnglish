@@ -13,6 +13,7 @@ const { constructionTeachingPlan, constructionMistakeHint, isOrderedCompletion, 
 const { lessonMistakeHint } = require('../src/lessonMistakeHints.ts');
 const { sentenceHint } = require('../src/sentenceConstruction.ts');
 const { lessonHelpText } = require('../src/lessonHelp.ts');
+const { hasWrittenMistakeHelp } = require('../src/helpLanguage.ts');
 
 test('additional registered courses explain every reachable construction swap', () => {
   const root = path.resolve(__dirname, '../..');
@@ -20,7 +21,8 @@ test('additional registered courses explain every reachable construction swap', 
   for (const course of descriptors.slice(1)) {
     const lessons = JSON.parse(fs.readFileSync(path.join(root, course.catalogPath), 'utf8'));
     for (const lesson of lessons) for (const card of lesson.cards) {
-      if (!isOrderedCompletion(card)) continue;
+      // A pair without a written module launches on the approved fallback hint (user decision 2026-11-28).
+      if (!isOrderedCompletion(card) || !hasWrittenMistakeHelp(card)) continue;
       const context = `${lesson.id}/${card.slide_id}`;
       const plan = constructionTeachingPlan(card);
       assert.ok(plan.supported, `${context}: missing grammatical teaching plan`);

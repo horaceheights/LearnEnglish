@@ -182,9 +182,9 @@ function verifyReleaseIntegrity({
     // Multilingual app (user decision 2026-11-28): each course names the language it
     // teaches and the help languages whose content is complete; onboarding offers
     // only those pairs, and a course never helps in its own language.
-    // Portuguese is taught but is never a help language (2026-11-29).
+    // Italian and Portuguese are taught but never help languages (2026-11-29).
     const helpers = ['en', 'es', 'de', 'fr'];
-    const taught = [...helpers, 'pt'];
+    const taught = [...helpers, 'it', 'pt'];
     for (const course of registered) {
       const help = course.helpLanguages;
       if (!taught.includes(course.targetLanguage) || !Array.isArray(help) || help.length === 0

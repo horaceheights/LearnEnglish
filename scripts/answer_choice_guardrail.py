@@ -130,7 +130,7 @@ def bank_fingerprint(card):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-# German and Spanish course cards: words keep their umlauts, accents, ñ and ß, and the
+# German, Spanish, Italian and Portuguese course cards: words keep their umlauts, accents, ñ and ß, and the
 # English sentence and action heuristics do not apply (German "was" is "what", not
 # English "was"; Spanish "Adiós" and "España" are one word each).
 GERMAN_TOKEN = re.compile(r"[^\W\d_]+|\d+")
@@ -169,7 +169,7 @@ def analyze_bank(card):
         return "images", hard, conflicts
     if not all(labels):
         return "invalid", ["missing option text or partially labeled image bank"], conflicts
-    if value(card, "target_language") in ("de", "es", "pt"):
+    if value(card, "target_language") in ("de", "es", "it", "pt"):
         return analyze_german_bank(labels)
     if value(card, "target_language") == "fr":
         return analyze_german_bank(labels, FRENCH_TOKEN)

@@ -20,6 +20,9 @@ any of the other three as the **help language**.
   English as the help language. English is the common fallback, not a native
   requirement.
 - Help languages are limited to the four taught languages.
+- Target-only languages (user decision 2026-11-29): Italian (`it-a1`) is taught to
+  English speakers but is never a help language; Portuguese follows the same
+  pattern. See the "Italian course" guardrail.
 
 Four target languages give twelve pairs, but only four courses. A German lesson
 is the same German lesson whatever the help language; only the help layer

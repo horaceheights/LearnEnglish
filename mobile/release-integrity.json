@@ -146,6 +146,22 @@
       }
     },
     {
+      "courseId": "it-a1",
+      "path": "mobile/src/generated/it-a1-course.json",
+      "expectedGitBlob": "040295aaa6b01934e3bf87cfeb0a0bc60d141ff5",
+      "lessonCount": 107,
+      "unitCount": 7,
+      "lessonsByUnit": {
+        "it-a1-unit-1": 13,
+        "it-a1-unit-2": 15,
+        "it-a1-unit-3": 16,
+        "it-a1-unit-4": 17,
+        "it-a1-unit-5": 16,
+        "it-a1-unit-6": 15,
+        "it-a1-unit-7": 15
+      }
+    },
+    {
       "courseId": "pt-a1",
       "path": "mobile/src/generated/pt-a1-course.json",
       "expectedGitBlob": "00ce1973c9f0891b3831c982470cd1a2a0838262",
@@ -165,9 +181,9 @@
   "combinedCatalog": {
     "courseId": "complete-catalog",
     "path": "mobile/src/generated/all-courses.json",
-    "expectedGitBlob": "1a6b4492b79e12f67bd6ac22a56bf570e89cb1f8",
-    "lessonCount": 671,
-    "unitCount": 44,
+    "expectedGitBlob": "fedbeaa74eb5a22e4f05f9ecca53d5f323492ac3",
+    "lessonCount": 778,
+    "unitCount": 51,
     "lessonsByUnit": {
       "unit-1": 13,
       "unit-2": 15,
@@ -206,6 +222,13 @@
       "fr-a1-unit-5": 16,
       "fr-a1-unit-6": 15,
       "fr-a1-unit-7": 15,
+      "it-a1-unit-1": 13,
+      "it-a1-unit-2": 15,
+      "it-a1-unit-3": 16,
+      "it-a1-unit-4": 17,
+      "it-a1-unit-5": 16,
+      "it-a1-unit-6": 15,
+      "it-a1-unit-7": 15,
       "pt-a1-unit-1": 13,
       "pt-a1-unit-2": 15,
       "pt-a1-unit-3": 16,
@@ -217,6 +240,6 @@
   },
   "courseIndex": {
     "path": "mobile/src/generated/course-catalogs.json",
-    "expectedGitBlob": "4507d74fa22e3964e644cd010de746815a0c495a"
+    "expectedGitBlob": "080e57ee0fdea7a98a41bba8f7c4eb829be2170c"
   }
 }

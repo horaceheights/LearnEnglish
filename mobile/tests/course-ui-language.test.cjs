@@ -81,6 +81,7 @@ test('each course names the language it teaches and its complete help languages'
   assert.deepEqual(Object.fromEntries(courses.map(course => [course.id, [course.targetLanguage, course.helpLanguages]])), {
     'a1': ['en', ['es']], 'a1-plus': ['en', ['es']], 'de-a1': ['de', ['en']], 'es-a1': ['es', ['en']], 'es-a1-plus': ['es', ['en']],
     'fr-a1': ['fr', ['en']],
+    'it-a1': ['it', ['en']],
     'pt-a1': ['pt', ['en', 'es', 'de', 'fr']],
   });
 });

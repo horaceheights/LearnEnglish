@@ -30,8 +30,8 @@ export type LanguageOffer = {
   courseIds: string[];
 };
 
-/** Onboarding order: the taught languages. Portuguese (2026-11-29) is taught, never a help language. */
-export const TARGET_ORDER: readonly TargetLanguage[] = ['en', 'es', 'de', 'fr', 'pt'];
+/** Onboarding order: the taught languages. Italian and Portuguese (2026-11-29) are taught, never help languages. */
+export const TARGET_ORDER: readonly TargetLanguage[] = ['en', 'es', 'de', 'fr', 'it', 'pt'];
 
 /** The languages that can be help languages. */
 const HELP_ORDER: readonly UiLanguage[] = ['en', 'es', 'de', 'fr'];

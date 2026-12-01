@@ -30,6 +30,17 @@ The user decided that the app teaches English, Spanish, German and French, each 
 - Mistake help: each hand-written explanation module belongs to one pair. English lessons explain in Spanish (`choiceTeaching`, `constructionTeaching`); German and Spanish lessons explain in English (`germanTeaching`, `spanishTeaching`). Italian and Portuguese lessons have no module (`writtenMistakeHelpLanguage` returns null). Every other pair shows the correct answer with its help-language translation (`fallbackMistakeHint`), and a pair may launch on that fallback (user decision 2026-11-28). Every hint call passes the help language.
 - Goal, progress and price are per target language. Existing learners go through onboarding once and keep their progress. Starting level is not asked until content up to B2 exists.
 
+## Italian course (it-a1) — approved 2026-11-29
+
+The user asked for an Italian course "same as we did with German and Spanish up to level A1", approved every new image and every recording in advance, and asked for native ElevenLabs voices, one male and one female. This extends "Multilingual app" above: Italian is a fifth taught language.
+
+- Italian is a **target-only** language: `it-a1` ("Italiano A1 (beta)", `targetLanguage: "it"`, `helpLanguages: ["en"]`, `uiLanguage: "en"`, `speechLocale: "it-IT"`). Italian is never a help language. The app types this as `TargetLanguage = UiLanguage | 'it' | 'pt'` in `mobile/src/uiText.ts` (shape agreed with the parallel Portuguese course); onboarding lists Italian after French with the 🇮🇹 flag; the release verifier accepts `it` and `pt` as targets but only `en`, `es`, `de`, `fr` as help languages.
+- The course ports Spanish A1 (`es-a1`, Units 1–7, 107 lessons) card by card: same slides, stages, photos, English help and missions, with standard Italian (Italy) in place of the Spanish. Structure follows the Spanish choices (pro-drop, `stare` + gerund for "is …ing", short answers repeat the verb, `tu` except formal `Lei` for shop, café and ticket staff, prices in dollars because the photos show dollars). Where two Spanish choices say the same thing in Italian, the bank is rebuilt instead of showing two identical answers.
+- Sentence-building tiles are one word each, an elided article staying with its word (`L'uomo`, `c'è`). A sentence over 8 words, or one with `po'`, keeps two blanks; a two-word sentence is built whole. Repeated words are separate tiles.
+- Narration alternates two native Italian voices within each section, as in German and Spanish: odd cards Tiziana (`it-teacher`), even cards Carmelo La Rosa (`it-co-teacher`), with Violetta (`it-character`) for a second woman when two women talk. They were chosen from a ten-voice it-IT library audition in which every voice passed blind Gemini transcription; the user may still swap them after listening. Each take passes a blind Italian transcription before promotion.
+- Mistake help uses the approved fallback (the correct answer with its English translation): there is no hand-written Italian explanation module, and `writtenMistakeHelpLanguage` returns `null` for Italian.
+- A native Italian speaker checks the text before Italian content reaches Production, as for German.
+
 ## Course app language and the Spanish course — approved 2026-11-19
 
 SpanGlish teaches both ways. The user approved a Spanish course for English speakers (`es-a1`, Latin American Spanish from Mexico) that reuses the A1 structure and photos, with every translation, help text and app screen in English.

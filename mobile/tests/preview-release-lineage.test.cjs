@@ -116,7 +116,7 @@ test('additional courses cannot disappear from the release, aggregate, or naviga
   writeManifest(repositoryRoot, manifest);
   assert.doesNotThrow(() => verifyFixture(repositoryRoot));
   // A course must name what it teaches and help only in other taught languages.
-  for (const broken of [{targetLanguage: undefined}, {helpLanguages: []}, {helpLanguages: ['de']}, {helpLanguages: ['hi']}, {targetLanguage: 'it'}]) {
+  for (const broken of [{targetLanguage: undefined}, {helpLanguages: []}, {helpLanguages: ['de']}, {helpLanguages: ['hi']}, {targetLanguage: 'hi'}]) {
     writeFile(repositoryRoot, 'backend/courses.json', encode([registry[0], {...registry[1], ...broken}]));
     assert.throws(() => verifyFixture(repositoryRoot), /targetLanguage y helpLanguages/);
   }
