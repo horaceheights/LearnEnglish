@@ -34,6 +34,7 @@ import { packedLessonImageReady } from '../packedLessonImages';
 import { CourseDownloadBanner, useContentDownloadsVersion } from '../components/CourseDownloadBanner';
 import { ui, type TargetLanguage } from '../uiText';
 import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type UiLanguage } from '../uiLanguage';
+import { helpField } from '../helpLanguage';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, languageName } from '../learnerLanguages';
 import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCatalogsReady, previewCourseCatalogs } from '../previewLessons';
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
@@ -609,22 +610,24 @@ type Props = {
   practiceWeek?: PracticeWeek | null;
 };
 
-function lessonName(lesson: LessonSummary): string {
+function lessonName(lesson: LessonSummary, lang?: UiLanguage | null): string {
   const previewLesson = getPreviewLessonMetadata(lesson.id);
   const number = previewLesson?.sub_lesson_id || lesson.sub_lesson_id || '';
-  const title = previewLesson?.sub_lesson_title
-    || lesson.sub_lesson_title
-    || previewLesson?.title
+  const title = helpField(previewLesson, 'sub_lesson_title', lang)
+    || helpField(lesson, 'sub_lesson_title', lang)
+    || helpField(previewLesson, 'title', lang)
+    || helpField(lesson, 'title', lang)
     || lesson.title;
   return `${number} ${title}`.trim();
 }
 
-function unitName(lesson?: LessonSummary): string {
-  const title = lesson?.unit_title || 'People, Family, and Actions';
-  return title.replace(/^Unit\s+\d+\s*:\s*/i, '');
+function unitName(lesson?: LessonSummary, lang?: UiLanguage | null): string {
+  const title = helpField(lesson, 'unit_title', lang) || 'People, Family, and Actions';
+  // A translated title may say "Unidad 1:" instead of "Unit 1:".
+  return title.replace(/^(Unit|Unidad|Einheit|Unité)\s+\d+\s*:\s*/i, '');
 }
 
-function lessonVisual(lesson?: LessonSummary) {
+function lessonVisual(lesson?: LessonSummary, lang?: UiLanguage | null) {
   if (!lesson) return DEFAULT_VISUAL;
   const established = VISUALS[lesson.id] || UNIT_VISUALS[lesson.unit_id || 'unit-1'];
   if (established) return established;
@@ -633,7 +636,8 @@ function lessonVisual(lesson?: LessonSummary) {
     ...(card.audio_turns || []).map(turn => turn.image_url), ...card.options.map(option => option.image_url)])
     .find(image => Boolean(image));
   return { ...DEFAULT_VISUAL, image: (firstImage || lesson.thumbnail_image_url)?.split('/').pop() || DEFAULT_VISUAL.image,
-    description: content?.goal || lesson.description || lesson.unit_title || '' };
+    description: helpField(content, 'goal', lang) || helpField(lesson, 'description', lang)
+      || helpField(lesson, 'unit_title', lang) || '' };
 }
 
 /** A thumbnail whose course pack is still downloading shows the bundled starter art (phase 4, PR 4). */
@@ -696,7 +700,7 @@ export function CourseScreen({
     },
     [courseLessons, progressByLesson, recentLessonId],
   );
-  const currentVisual = lessonVisual(currentLesson);
+  const currentVisual = lessonVisual(currentLesson, lang);
   const unitGroups = useMemo(() => {
     const grouped = new Map<string, LessonSummary[]>();
     for (const lesson of courseLessons) {
@@ -849,7 +853,7 @@ export function CourseScreen({
   };
 
   const renderLessonRow = (lesson: LessonSummary) => {
-    const visual = lessonVisual(lesson);
+    const visual = lessonVisual(lesson, lang);
     const globalIndex = courseLessons.findIndex((candidate) => candidate.id === lesson.id);
     const isCurrent = lesson.id === currentLesson?.id;
     const progress = progressByLesson[lesson.id];
@@ -862,7 +866,7 @@ export function CourseScreen({
     return (
       <Pressable
         accessibilityHint={isLocked ? ui(lang, 'Completa la lección anterior con al menos 80 por ciento') : ui(lang, 'Abre esta lección')}
-        accessibilityLabel={`${lessonName(lesson)}. ${status}.${scoreLabel ? ` ${scoreLabel}.` : ''} ${visual.description}`}
+        accessibilityLabel={`${lessonName(lesson, lang)}. ${status}.${scoreLabel ? ` ${scoreLabel}.` : ''} ${visual.description}`}
         accessibilityRole="button"
         accessibilityState={{ disabled: isLocked }}
         disabled={isLocked}
@@ -897,7 +901,7 @@ export function CourseScreen({
                   : null,
             ]}>{status}</Text>
           </View>
-          <Text numberOfLines={2} style={styles.lessonTitle}>{lessonName(lesson)}</Text>
+          <Text numberOfLines={2} style={styles.lessonTitle}>{lessonName(lesson, lang)}</Text>
           <Text numberOfLines={1} style={progress ? styles.lessonScore : styles.lessonDescription}>{scoreLabel || visual.description}</Text>
         </View>
         {isLocked ? (
@@ -1104,7 +1108,7 @@ export function CourseScreen({
         {currentLesson ? (
           <Pressable
             accessibilityHint={ui(lang, 'Abre la lección donde continuaste la última vez')}
-            accessibilityLabel={ui(lang, 'Continuar con {name}', { name: lessonName(currentLesson) })}
+            accessibilityLabel={ui(lang, 'Continuar con {name}', { name: lessonName(currentLesson, lang) })}
             accessibilityRole="button"
             onPress={() => openLesson(currentLesson.id)}
             style={({ pressed }) => [styles.continueCard, pressed ? styles.pressed : null]}
@@ -1118,7 +1122,7 @@ export function CourseScreen({
             </View>
             <View style={styles.continueCopy}>
               <Text style={styles.continueEyebrow}>{recentLessonId ? ui(lang, 'CONTINUAR APRENDIENDO') : ui(lang, 'EMPIEZA AQUÍ')}</Text>
-              <Text numberOfLines={2} style={styles.continueTitle}>{lessonName(currentLesson)}</Text>
+              <Text numberOfLines={2} style={styles.continueTitle}>{lessonName(currentLesson, lang)}</Text>
               <Text numberOfLines={1} style={styles.continueDescription}>{currentVisual.description}</Text>
             </View>
             <View style={styles.continueButton}>
@@ -1166,7 +1170,7 @@ export function CourseScreen({
                     <Text style={styles.unitEyebrow}>UNIT {unitNumber(selectedUnit.lessons[0])}</Text>
                     <Text style={styles.unitLevel}>{selectedUnit.lessons[0].level}</Text>
                   </View>
-                  <Text numberOfLines={2} style={styles.unitTitle}>{unitName(selectedUnit.lessons[0])}</Text>
+                  <Text numberOfLines={2} style={styles.unitTitle}>{unitName(selectedUnit.lessons[0], lang)}</Text>
                   <Text style={styles.unitDescription}>{UNIT_VISUALS[selectedUnit.id]?.description}</Text>
                 </View>
                 <Text style={styles.lessonCount}>{ui(lang, '{count} lecciones', { count: selectedUnit.lessons.length })}</Text>
@@ -1190,12 +1194,12 @@ export function CourseScreen({
               <View style={[styles.unitCards, useTwoColumns ? styles.unitCardsWide : null]}>
                 {unitGroups.map((unit) => {
                   const firstLesson = unit.lessons[0];
-                  const visual = UNIT_VISUALS[unit.id] || lessonVisual(firstLesson);
+                  const visual = UNIT_VISUALS[unit.id] || lessonVisual(firstLesson, lang);
                   const completed = unit.lessons.filter((lesson) => progressByLesson[lesson.id]?.passed).length;
                   const isCurrentUnit = unit.id === currentLesson?.unit_id;
                   return (
                     <Pressable
-                      accessibilityLabel={ui(lang, 'Unit {number}. {name}. {completed} de {total} lecciones completadas.', { number: unitNumber(firstLesson), name: unitName(firstLesson), completed, total: unit.lessons.length })}
+                      accessibilityLabel={ui(lang, 'Unit {number}. {name}. {completed} de {total} lecciones completadas.', { number: unitNumber(firstLesson), name: unitName(firstLesson, lang), completed, total: unit.lessons.length })}
                       accessibilityRole="button"
                       key={unit.id}
                       onPress={() => setSelectedUnitId(unit.id)}
@@ -1206,7 +1210,7 @@ export function CourseScreen({
                       </View>
                       <View style={styles.unitCardCopy}>
                         <Text style={styles.unitCardEyebrow}>UNIT {unitNumber(firstLesson)}</Text>
-                        <Text numberOfLines={2} style={styles.unitCardTitle}>{unitName(firstLesson)}</Text>
+                        <Text numberOfLines={2} style={styles.unitCardTitle}>{unitName(firstLesson, lang)}</Text>
                         <Text numberOfLines={2} style={styles.unitCardDescription}>{visual.description}</Text>
                         <Text style={styles.unitCardProgress}>{ui(lang, '{completed}/{total} completadas', { completed, total: unit.lessons.length })}</Text>
                       </View>

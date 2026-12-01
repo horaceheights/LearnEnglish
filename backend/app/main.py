@@ -17,6 +17,7 @@ from .course_audio import audio_debug, ready_cue_wav
 from . import cloudflare_media
 from .data import ALL_LESSONS as LESSONS
 from .data import LESSONS as LEGACY_LESSONS, LESSON_COURSES, lesson_thumbnail_url
+from .help_translations import apply_help_translations, help_languages_with_tables, summary_help_translations
 from .legal import account_deletion_html, privacy_policy_html
 from .schemas import AzureAssessmentInterpretRequest, Lesson, LessonCard
 from .pronunciation import (
@@ -466,12 +467,12 @@ def read_admin_storage():
 
 
 @app.get("/api/lessons")
-def list_lessons(catalog_version: Annotated[int, Query(ge=1, le=2)] = 1) -> list[dict[str, str | int]]:
+def list_lessons(catalog_version: Annotated[int, Query(ge=1, le=2)] = 1) -> list[dict[str, object]]:
     # Existing installed clients keep their supported A1 catalog. A client
     # explicitly opts into the registered-course contract with its new build.
     lessons = LESSONS if catalog_version == 2 else LEGACY_LESSONS
     return [
-        {
+        summary_help_translations({
             "id": lesson.id,
             "title": lesson.title,
             "level": lesson.level,
@@ -485,7 +486,7 @@ def list_lessons(catalog_version: Annotated[int, Query(ge=1, le=2)] = 1) -> list
             "sub_lesson_id": lesson.sub_lesson_id,
             "sub_lesson_title": lesson.sub_lesson_title,
             "content_revision": lesson.content_revision,
-        }
+        }, LESSON_COURSES[lesson.id])
         for lesson in lessons.values()
     ]
 
@@ -495,7 +496,12 @@ def get_lesson(lesson_id: str):
     lesson = LESSONS.get(lesson_id)
     if lesson is None:
         raise HTTPException(status_code=404, detail="Lesson not found")
-    return lesson_for_delivery(lesson)
+    delivered = lesson_for_delivery(lesson)
+    course_id = LESSON_COURSES[lesson_id]
+    # Further help languages (phase 5) ride beside the reviewed help text.
+    if not help_languages_with_tables(course_id):
+        return delivered
+    return apply_help_translations(delivered.model_dump(mode="json"), course_id)
 
 
 def report_client_release(user_id: str, request: Request) -> None:
