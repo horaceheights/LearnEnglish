@@ -7,17 +7,23 @@ import { LessonPracticeEntry } from './LessonPracticeEntry';
 import { practiceAfterLesson } from '../lessonPractice';
 import { colors, radii, spacing } from '../theme';
 import type { Lesson, LessonSummary } from '../types';
-import { AppText, Button, Card, Chip, type ButtonVariant } from '../ui';
+import { AppText, Button, Card, Chip, LanguageThemeProvider, ScenePhoto, languageScene, useLanguageTheme, type ButtonVariant } from '../ui';
 import { useMissionSoundEffects } from '../missionSoundEffects';
 import { ui } from '../uiText';
-import { useUiLanguage } from '../uiLanguage';
+import { targetLanguageForLesson, useUiLanguage } from '../uiLanguage';
 
 const HAPPY = require('../../assets/mascots/serious/squirrel-professor-celebrating-v1.png');
 const FRIENDLY = require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png');
 export const GOODBYE_MESSAGE = 'Te espero pronto para seguir practicando.';
 const CONFETTI = [colors.status.warning, colors.action[600], colors.status.success];
 
-function ResultMascot({ happy, moving, size }: { happy: boolean; moving: boolean; size: number }) {
+/** The score, in the accent of the lesson's language once the lesson is passed. */
+function Score({ passed, percentage }: { passed: boolean; percentage: number }) {
+  const theme = useLanguageTheme();
+  return <AppText color={passed ? theme.accent : colors.ink.primary} variant="numeral">{percentage}%</AppText>;
+}
+
+function ResultMascot({ happy, moving, size, onPhoto = false }: { happy: boolean; moving: boolean; size: number; onPhoto?: boolean }) {
   const motion = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!moving) return;
@@ -32,7 +38,7 @@ function ResultMascot({ happy, moving, size }: { happy: boolean; moving: boolean
   }, [motion, moving]);
   return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
     style={[styles.mascotScene, { height: size + 18, width: size + 24 }]}>
-    <View style={[styles.halo, { width: size * .8, height: size * .8 }]} />
+    <View style={[styles.halo, onPhoto ? styles.haloOnPhoto : null, { width: size * .8, height: size * .8 }]} />
     <Animated.Image resizeMode="contain" source={happy ? HAPPY : FRIENDLY} style={{ width: size, height: size,
       transform: [{ translateY: motion.interpolate({ inputRange: [0, 1], outputRange: [0, -12] }) },
         { rotate: motion.interpolate({ inputRange: [0, 1], outputRange: ['0deg', happy ? '-4deg' : '4deg'] }) }] }} />
@@ -72,16 +78,18 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
       detail={detail || (recommended ? 'RECOMENDADO' : undefined)} disabled={actionsDisabled}
       icon={detail ? 'arrow-forward' : undefined} label={label} onPress={onPress} variant={variant} />
   );
-  const score = summary.pending ? null : (
-    <AppText color={summary.passed ? colors.teal[600] : colors.ink.primary} variant="numeral">{summary.percentage}%</AppText>
-  );
-  return <ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
+  const score = summary.pending ? null : <Score passed={summary.passed} percentage={summary.percentage} />;
+  // The lesson's language gives the screen its accent and, upright, its place.
+  const target = targetLanguageForLesson(result.lessonId);
+  const scene = landscape ? null : languageScene(target);
+  return <LanguageThemeProvider target={target}><ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
+    {scene ? <ScenePhoto fade="bottom" source={scene.hero} style={[styles.scene, { height: compact ? 240 : 330 }]} /> : null}
     <View style={styles.brandRow}>
-      <BrandBar disabled={actionsDisabled} logoLabel={ui(lang, 'Neoglot. Volver a las lecciones')} note={lessonLabel} onLogoPress={onLessons} />
+      <BrandBar disabled={actionsDisabled} onPhoto={Boolean(scene)} logoLabel={ui(lang, 'Neoglot. Volver a las lecciones')} note={lessonLabel} onLogoPress={onLessons} />
     </View>
     <View style={[styles.body, landscape ? styles.landscape : null]}>
       <View style={styles.hero}>
-        <ResultMascot happy={summary.passed} moving={active && celebrate && !reduceMotion} size={landscape ? Math.min(235, height * .48) : compact ? 130 : 185} />
+        <ResultMascot happy={summary.passed} moving={active && celebrate && !reduceMotion} onPhoto={Boolean(scene)} size={landscape ? Math.min(235, height * .48) : compact ? 130 : 185} />
         {summary.passed && celebrate && !reduceMotion ? <View pointerEvents="none" accessible={false} style={styles.confetti}>
           {Array.from({ length: 12 }, (_, index) => <Animated.View key={index} style={[styles.particle, {
             left: `${8 + (index * 19) % 84}%`, backgroundColor: CONFETTI[index % 3],
@@ -124,7 +132,7 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
           <Button disabled={saving} label={ui(lang, 'Guardar de nuevo')} onPress={onRetrySave} variant="outline" /></View> : null}
       </View>
     </View>
-  </ScrollView>;
+  </ScrollView></LanguageThemeProvider>;
 }
 
 export function LessonGoodbye({ onDone, width, height, active }: { onDone: () => void; width: number; height: number; active: boolean }) {
@@ -166,6 +174,8 @@ const styles = StyleSheet.create({
   controls: { alignItems: 'stretch', flexShrink: 1, gap: spacing.sm, maxWidth: 380, width: '100%' },
   mascotScene: { alignItems: 'center', justifyContent: 'center' },
   halo: { backgroundColor: colors.action[100], borderRadius: radii.pill, position: 'absolute' },
+  haloOnPhoto: { backgroundColor: colors.surface.veil },
+  scene: { left: 0, position: 'absolute', right: 0, top: 0 },
   confetti: { height: 170, position: 'absolute', top: 0, width: '100%' },
   particle: { borderRadius: 2, height: 12, position: 'absolute', width: 7 },
   status: { alignSelf: 'center' },

@@ -1,6 +1,6 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
-import { colors, minTouchTarget, spacing } from '../theme';
+import { colors, minTouchTarget, radii, spacing } from '../theme';
 import { AppText } from '../ui';
 
 type Props = {
@@ -38,14 +38,17 @@ export function BrandHeader({ eyebrow, title, subtitle, compact = false, promine
 }
 
 /** The slim top bar of a step screen: the logo on the left, a short note on the right. */
-export function BrandBar({ note, onLogoPress, logoLabel, disabled = false }: {
+export function BrandBar({ note, onLogoPress, logoLabel, disabled = false, onPhoto = false }: {
   note?: string;
   /** Makes the logo a button; `logoLabel` is its spoken name. */
   onLogoPress?: () => void;
   logoLabel?: string;
   disabled?: boolean;
+  /** The bar sits on a photo: the logo and the note get a near-white backing. */
+  onPhoto?: boolean;
 }) {
-  const logo = <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.barLogo} />;
+  const image = <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.barLogo} />;
+  const logo = onPhoto ? <View style={styles.veil}>{image}</View> : image;
   return (
     <View style={styles.bar}>
       {onLogoPress ? (
@@ -53,7 +56,7 @@ export function BrandBar({ note, onLogoPress, logoLabel, disabled = false }: {
           {logo}
         </Pressable>
       ) : logo}
-      {note ? <AppText color={colors.ink.secondary} style={styles.barNote} variant="label">{note}</AppText> : null}
+      {note ? <AppText color={colors.ink.secondary} style={[styles.barNote, onPhoto ? styles.veil : null]} variant="label">{note}</AppText> : null}
     </View>
   );
 }
@@ -68,4 +71,5 @@ const styles = StyleSheet.create({
   barButton: { justifyContent: 'center', minHeight: minTouchTarget },
   barNote: { flexShrink: 1, textAlign: 'right' },
   barLogo: { height: 40, width: 123 },
+  veil: { backgroundColor: colors.surface.veil, borderRadius: radii.pill, overflow: 'hidden', paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
 });

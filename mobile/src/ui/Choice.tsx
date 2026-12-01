@@ -1,18 +1,22 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ReactNode } from 'react';
-import { Animated, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Pressable, StyleSheet, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, elevation, radii, spacing } from '../theme';
 import { AppText } from './AppText';
+import { useLanguageTheme } from './LanguageTheme';
+import { ScenePhoto } from './ScenePhoto';
 import { usePressFeedback } from './usePressFeedback';
 
 type Props = {
   title: string;
   /** A smaller second line, such as why the choice is unavailable. */
   note?: string;
+  /** A photo on the right of a row, dissolving into the card; the row grows taller. */
+  scene?: ImageSourcePropType;
   /** Leading content of a row, such as a flag. */
   leading?: ReactNode;
-  /** The chosen or current item: a teal ring and, for a radio, a filled mark. */
+  /** The chosen or current item: a ring in the accent and, for a radio, a filled mark. */
   selected?: boolean;
   disabled?: boolean;
   onPress: () => void;
@@ -25,11 +29,13 @@ type Props = {
 };
 
 export function Choice({
-  title, note, leading, selected = false, disabled = false, onPress, layout = 'row', role = 'radio',
+  title, note, leading, scene, selected = false, disabled = false, onPress, layout = 'row', role = 'radio',
   accessibilityLabel, style,
 }: Props) {
   const { onPressIn, onPressOut, pressStyle } = usePressFeedback();
-  const ink = disabled ? colors.ink.muted : selected ? colors.teal[700] : colors.ink.primary;
+  const theme = useLanguageTheme();
+  // On a photo row the name always carries the language's ink.
+  const ink = disabled ? colors.ink.muted : selected || scene ? theme.ink : colors.ink.primary;
   return (
     <Animated.View style={[pressStyle, style]}>
       <Pressable
@@ -43,21 +49,23 @@ export function Choice({
         style={[
           styles.base,
           layout === 'chip' ? styles.chip : styles.row,
-          selected ? styles.selected : null,
+          scene ? styles.sceneRow : null,
+          selected ? { backgroundColor: scene ? colors.surface.card : theme.tint, borderColor: theme.accent } : null,
           disabled ? styles.disabled : null,
         ]}
       >
         {layout === 'chip' ? <AppText align="center" color={ink} variant="heading">{title}</AppText> : (
           <>
+            {scene ? <ScenePhoto fade="left" into={colors.surface.card} source={scene} style={styles.scene} /> : null}
             {leading}
             <View style={styles.copy}>
               <AppText color={ink} variant="heading">{title}</AppText>
               {note ? <AppText color={colors.ink.secondary} variant="label">{note}</AppText> : null}
             </View>
-            {disabled ? null : role === 'button' ? (
+            {disabled || scene ? null : role === 'button' ? (
               <Ionicons color={colors.ink.muted} name="chevron-forward" size={20} />
             ) : (
-              <View style={[styles.mark, selected ? styles.markOn : null]}>
+              <View style={[styles.mark, selected ? { backgroundColor: theme.accent, borderColor: theme.accent } : null]}>
                 {selected ? <Ionicons color={colors.ink.inverse} name="checkmark" size={16} /> : null}
               </View>
             )}
@@ -81,7 +89,13 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', gap: spacing.md, minHeight: 64, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
   chip: { justifyContent: 'center', minHeight: 56, minWidth: 64, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
-  selected: { backgroundColor: colors.teal[50], borderColor: colors.teal[600] },
+  sceneRow: { minHeight: 92 },
+  // Fills the right of the row behind the name, which sits on the dissolved part.
+  // It rounds its own corners: clipping the row would cut the row's shadow on iOS.
+  scene: {
+    borderBottomRightRadius: radii.md - 2, borderTopRightRadius: radii.md - 2,
+    bottom: 0, position: 'absolute', right: 0, top: 0, width: '58%',
+  },
   disabled: { backgroundColor: colors.surface.disabled, elevation: 0, shadowOpacity: 0 },
   copy: { flex: 1, gap: 2, minWidth: 0 },
   mark: {
@@ -93,5 +107,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 24,
   },
-  markOn: { backgroundColor: colors.teal[600], borderColor: colors.teal[600] },
 });

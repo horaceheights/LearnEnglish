@@ -17,7 +17,7 @@ import {
 } from '../learnerLanguages';
 import { colors, radii, spacing } from '../theme';
 import type { LearnerProfile } from '../types';
-import { AppText, Button, Choice } from '../ui';
+import { AppText, Button, Choice, LanguageThemeProvider, ScenePhoto, languageScene, useLanguageTheme } from '../ui';
 import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 // Onboarding (user decision 2026-11-28, docs/product/multilingual-architecture.md):
@@ -38,6 +38,17 @@ type Props = {
 
 const OFFERS = languageOffers(courseCatalogs as CourseIndexEntry[]);
 const DAY_CHOICES = [1, 2, 3, 4, 5, 6, 7];
+
+/** The step marks, in the accent of the language being chosen. */
+function StepMarks({ label, steps, current }: { label: string; steps: readonly string[]; current: number }) {
+  const theme = useLanguageTheme();
+  return (
+    <View accessibilityLabel={label} accessibilityRole="progressbar"
+      accessibilityValue={{ max: steps.length, min: 0, now: current + 1 }} style={styles.steps}>
+      {steps.map((name, index) => <View key={name} style={[styles.stepMark, index <= current ? { backgroundColor: theme.accent } : null]} />)}
+    </View>
+  );
+}
 
 export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onDone }: Props) {
   const studied = useMemo(() => new Set(learnerLanguages(profile).map(entry => entry.target)), [profile]);
@@ -99,16 +110,17 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
       title={label} />
   );
   const stepLabel = ui(lang, 'Paso {step} de {total}', { step: stepIndex + 1, total: steps.length });
+  // The photo and the accent follow the language the learner taps.
+  const scene = languageScene(target);
 
   return (
+    <LanguageThemeProvider target={target}>
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.page}>
+        {scene ? <ScenePhoto clear={0.3} fade="bottom" source={scene.hero} style={styles.scene} /> : null}
         <View style={styles.top}>
-          <BrandBar note={stepLabel} />
-          <View accessibilityLabel={stepLabel} accessibilityRole="progressbar"
-            accessibilityValue={{ max: steps.length, min: 0, now: stepIndex + 1 }} style={styles.steps}>
-            {steps.map((name, index) => <View key={name} style={[styles.stepMark, index <= stepIndex ? styles.stepDone : null]} />)}
-          </View>
+          <BrandBar note={stepLabel} onPhoto={Boolean(scene)} />
+          <StepMarks current={stepIndex} label={stepLabel} steps={steps} />
         </View>
         {step === 'target' ? (
           <View style={styles.section}>
@@ -167,6 +179,7 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
         </View>
       </ScrollView>
     </SafeAreaView>
+    </LanguageThemeProvider>
   );
 }
 
@@ -177,7 +190,8 @@ const styles = StyleSheet.create({
   top: { gap: spacing.md },
   steps: { flexDirection: 'row', gap: 6 },
   stepMark: { backgroundColor: colors.line.soft, borderRadius: radii.pill, flex: 1, height: 6 },
-  stepDone: { backgroundColor: colors.teal[600] },
+  // Behind the top bar only; the question below sits on the dissolved part.
+  scene: { height: 176, left: 0, position: 'absolute', right: 0, top: 0 },
   section: { gap: spacing.md },
   choices: { gap: spacing.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },

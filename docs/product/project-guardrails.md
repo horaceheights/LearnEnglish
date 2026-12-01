@@ -11,6 +11,20 @@ The user renamed the app from SpanGlish to **Neoglot** (neo + polyglot), a name 
 - The installed app's name on the phone changes only with a native build; app text and the logo ship as a normal update.
 - `mobile/tests/brand-name.test.cjs` fails when learner-facing text or the app name says SpanGlish again.
 
+## Language themes: accent and place photos — approved 2026-12-01
+
+The user asked for a different look per language that recalls its country, and approved the design board "Neoglot Language Themes" (https://claude.ai/artifact/5ZwFZqAkApxKXBuSMrnCU8) on 2026-12-01. This builds on the design system below and changes none of its rules.
+
+- **Accent layer only.** The cream page, the orange primary button, the right/wrong colours, the five lesson stage colours and the lesson cards never change. A language swaps the teal accent for a softened colour from its flag (`mobile/src/theme/languageThemes.ts`): rings, marks, progress, the success chip, tonal and ghost buttons. A screen that belongs to no language keeps teal.
+- **Countries.** English shows the United States, Spanish shows Mexico and Portuguese shows Brazil, because that is what the courses teach. German, French and Italian show their own country.
+- **Colour rules.** Red is never an accent, because red means a wrong answer. No accent equals a status or action colour, and no two languages share one. White text passes on every accent and every ink passes on its tint (4.5:1). Mexico, Italy and Brazil are all green, so each green has a different depth and tint.
+- **How a screen gets it.** `LanguageThemeProvider` (`mobile/src/ui/LanguageTheme.tsx`) wraps a screen, or one row, with a language; the shared controls read it through `useLanguageTheme`. A screen never picks an accent by hand.
+- **Photos.** Real photographs, never illustrations, dissolving into the surface behind the text (`ScenePhoto`, `mobile/src/ui/ScenePhoto.tsx`). Text sits only on the dissolved part; a logo or label that must sit on the photo gets a near-white backing. A photo is decoration: screen readers skip it and it never takes a tap. The dissolve is drawn with plain views, so it does not need the optional gradient module.
+- **Which photo where** (`mobile/src/ui/languageScenes.ts`). One landmark per language behind onboarding, the lesson result and the course home: Statue of Liberty, Ángel de la Independencia, Brandenburg Gate, Eiffel Tower, Colosseum, Christ the Redeemer. One photo of the country's people on each language menu row: ranch riders, mariachi, a Bavarian brass band, Breton dancers, a gondolier, a samba group. One place per unit for the unit cards of the course home. Spanish unit 2 is La Minerva in Guadalajara (user decision 2026-12-01).
+- **Files.** The photos are ordinary bundled images in `mobile/assets/themes/`, each under 90 KB, about 1.2 MB in all. They are made for the app's look, are not lesson content, and do not go through the lesson image packs. A unit without a photo simply shows none.
+- **Screens so far:** language menu, onboarding, lesson result. The course home follows in its own pull request.
+- `mobile/tests/language-themes.test.cjs` pins the colour rules, that every language and course has its photos, that every listed file exists, and that the photo stays decoration.
+
 ## Design system: tokens and shared components — approved 2026-11-30
 
 The user found the app's look dated and approved a refresh that keeps the identity (cream page, teal, orange, the squirrel) and rebuilds it as one system. The reference is the design board "Neoglot UI Refresh" (https://claude.ai/artifact/VC7VtxDsscWVYtiTdpWEbq), which the user approved on 2026-11-30 together with the seven changes listed below.

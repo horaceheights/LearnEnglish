@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BrandBar } from '../components/BrandHeader';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, type LearnerLanguage } from '../learnerLanguages';
 import { colors, radii, spacing } from '../theme';
-import { AppText, Button, Choice } from '../ui';
+import { AppText, Button, Choice, LanguageThemeProvider, languageScene } from '../ui';
 import { ui, type TargetLanguage, type UiLanguage } from '../uiText';
 
 // Language menu (user decision 2026-11-29): each session studies one language. To
@@ -28,14 +28,18 @@ export function LanguageMenuScreen({ languages, current, lang, onChoose, onAddLa
         <AppText accessibilityRole="header" variant="title">{ui(lang, '¿Qué idioma quieres estudiar ahora?')}</AppText>
         <View style={styles.choices}>
           {languages.map(language => (
-            <Choice key={language.target} role="button"
+            // Each row wears its own language: its accent and a photo of its people.
+            <LanguageThemeProvider key={language.target} target={language.target}>
+            <Choice role="button"
               accessibilityLabel={LANGUAGE_NATIVE_NAMES[language.target]}
               leading={<View style={styles.flagTile}><AppText variant="title">{LANGUAGE_FLAGS[language.target]}</AppText></View>}
               note={ui(lang, '{minutes} min al día · {days} días por semana',
                 { minutes: language.dailyMinutes, days: language.daysPerWeek })}
               onPress={() => onChoose(language.target)}
+              scene={languageScene(language.target)?.people}
               selected={language.target === current}
               title={LANGUAGE_NATIVE_NAMES[language.target]} />
+            </LanguageThemeProvider>
           ))}
         </View>
         <Button label={ui(lang, '+ Añadir idioma')} onPress={onAddLanguage} variant="ghost" />
