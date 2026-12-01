@@ -320,6 +320,9 @@ try {
   & node --test tests/bundled-unit2-images.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Falló la comprobación de imágenes empaquetadas de la unidad 2.' }
 
+  & node tests/design-tokens.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Design-system tokens and optional native modules failed.' }
+
   # This runner names every suite by hand, so a new test file joins the repository
   # already unenforced. That is how the mission audio guards sat red and unnoticed.
   # Fail loudly instead of letting the next one drift the same way.

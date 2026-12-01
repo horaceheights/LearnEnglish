@@ -47,6 +47,7 @@ import type { TargetLanguage } from './src/uiText';
 import { useConnectivity } from './src/hooks/useConnectivity';
 import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
+import { useAppFonts } from './src/theme/fonts';
 import type { LearnerProfile } from './src/types';
 import {
   canUseEasUpdates,
@@ -355,17 +356,26 @@ function StartupUpdateGate({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  // Design-system typeface (2026-11-30): screens render once its faces are
+  // registered, so no text flashes in the system font. A failed load still opens the app.
+  const fontsReady = useAppFonts();
   return (
     <SafeAreaProvider>
       <View style={styles.appFrame}>
         <ConnectivityBanner />
-        <AppErrorBoundary>
-          <StartupUpdateGate>
-            <BundledLessonImagesGate>
-              <AccountGate>{(profile, signOut) => <AppContent key={profile.userId} accountProfile={profile} signOut={signOut} />}</AccountGate>
-            </BundledLessonImagesGate>
-          </StartupUpdateGate>
-        </AppErrorBoundary>
+        {fontsReady ? (
+          <AppErrorBoundary>
+            <StartupUpdateGate>
+              <BundledLessonImagesGate>
+                <AccountGate>{(profile, signOut) => <AppContent key={profile.userId} accountProfile={profile} signOut={signOut} />}</AccountGate>
+              </BundledLessonImagesGate>
+            </StartupUpdateGate>
+          </AppErrorBoundary>
+        ) : (
+          <SafeAreaView style={styles.loading}>
+            <PlayfulLoading label="Preparando Neoglot…" />
+          </SafeAreaView>
+        )}
       </View>
     </SafeAreaProvider>
   );
