@@ -97,7 +97,11 @@ let stateIndex = 0;
 const native = Object.fromEntries(
   ['ActivityIndicator', 'Image', 'Modal', 'Pressable', 'ScrollView', 'Text', 'View'].map(name => [name, name]),
 );
+// Design tokens read as empty values here: this harness checks navigation, not looks.
+const tokens = new Proxy(function () {}, { get: (_target, key) => (key === Symbol.toPrimitive ? () => 0 : tokens), apply: () => tokens });
 const modules = {
+  '../theme': tokens,
+  '../ui': { LanguageThemeProvider: 'LanguageThemeProvider', ScenePhoto: 'ScenePhoto', languageScene: () => null, unitPlace: () => null },
   react: {
     useCallback: callback => callback,
     useEffect: () => {},

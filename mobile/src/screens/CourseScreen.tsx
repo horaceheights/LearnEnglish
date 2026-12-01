@@ -39,6 +39,8 @@ import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, languageName } from '../learnerL
 import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCatalogsReady, previewCourseCatalogs } from '../previewLessons';
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
 import type { PracticeWeek } from '../practiceTime';
+import { colors, elevation, languageTheme, minTouchTarget, radii, spacing, typography } from '../theme';
+import { LanguageThemeProvider, ScenePhoto, languageScene, unitPlace } from '../ui';
 import {
   canUseEasUpdates,
   releaseVersionLabel,
@@ -701,6 +703,10 @@ export function CourseScreen({
     [courseLessons, progressByLesson, recentLessonId],
   );
   const currentVisual = lessonVisual(currentLesson, lang);
+  // Per-language theme (2026-12-01): the accent, and upright the landmark behind the header.
+  const theme = languageTheme(activeTarget);
+  const scene = isLandscape ? null : languageScene(activeTarget);
+  const accentText = { color: theme.accent };
   const unitGroups = useMemo(() => {
     const grouped = new Map<string, LessonSummary[]>();
     for (const lesson of courseLessons) {
@@ -882,7 +888,7 @@ export function CourseScreen({
       >
         <View style={[styles.lessonStep, progress?.passed ? styles.lessonStepCompleted : isCurrent ? styles.lessonStepCurrent : null]}>
           {progress?.passed ? (
-            <MaterialIcons color="#fff" name="check" size={18} />
+            <MaterialIcons color={colors.ink.inverse} name="check" size={18} />
           ) : (
             <Text style={[styles.lessonStepText, isCurrent ? styles.lessonStepTextCurrent : null]}>{lessonStepNumber}</Text>
           )}
@@ -905,11 +911,11 @@ export function CourseScreen({
           <Text numberOfLines={1} style={progress ? styles.lessonScore : styles.lessonDescription}>{scoreLabel || visual.description}</Text>
         </View>
         {isLocked ? (
-          <MaterialIcons color="#9b958b" name="lock" size={19} />
+          <MaterialIcons color={colors.ink.muted} name="lock" size={20} />
         ) : loadingLessonId === lesson.id ? (
-          <ActivityIndicator color="#16766f" size="small" />
+          <ActivityIndicator color={theme.accent} size="small" />
         ) : (
-          <Text style={styles.rowArrow}>&gt;</Text>
+          <MaterialIcons color={colors.ink.muted} name="chevron-right" size={24} />
         )}
       </Pressable>
     );
@@ -917,11 +923,13 @@ export function CourseScreen({
 
   return (
     <UiLanguageContext.Provider value={lang}>
+    <LanguageThemeProvider target={activeTarget}>
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.page}>
+        {scene ? <ScenePhoto clear={0.3} fade="bottom" source={scene.hero} style={styles.scene} /> : null}
         {isPreviewBuild ? (
           <View accessibilityRole="alert" style={styles.previewBanner}>
-            <MaterialIcons color="#7a3e00" name="science" size={20} />
+            <MaterialIcons color={colors.action.ink} name="science" size={20} />
             <View style={styles.previewBannerCopy}>
               <Text style={styles.previewBannerTitle}>{ui(lang, 'VERSIÓN DE PRUEBA')}</Text>
               <Text style={styles.previewBannerText}>{ui(lang, 'Estos cambios todavía no se han enviado a los testers.')}</Text>
@@ -934,7 +942,7 @@ export function CourseScreen({
               accessibilityLabel={ui(lang, 'Ir a Inicio')}
               accessibilityRole="button"
               onPress={onHome}
-              style={({ pressed }) => pressed ? styles.pressed : null}
+              style={({ pressed }) => [scene ? styles.veil : null, pressed ? styles.pressed : null]}
             >
               <Image
                 accessible={false}
@@ -944,7 +952,7 @@ export function CourseScreen({
                 style={styles.logo}
               />
             </Pressable>
-            <View style={styles.greetingBlock}>
+            <View style={[styles.greetingBlock, scene ? styles.veil : null]}>
               <Text style={styles.routeLabel}>{ui(lang, 'TU RUTA DE {language}', {
                 language: languageName(activeTarget || targetLanguageForCourse(activeCourseId) || 'en', lang).toUpperCase(),
               })}</Text>
@@ -971,7 +979,7 @@ export function CourseScreen({
                 onPress={openQA}
                 style={({ pressed }) => [styles.qaButton, pressed ? styles.pressed : null]}
               >
-                <MaterialIcons color="#725095" name="science" size={20} />
+                <MaterialIcons color={colors.ink.secondary} name="science" size={20} />
                 <Text style={styles.qaButtonLabel}>QA test</Text>
               </Pressable>
             ) : null}
@@ -980,10 +988,10 @@ export function CourseScreen({
               accessibilityLabel={ui(lang, 'Opciones')}
               accessibilityRole="button"
               onPress={() => setIsAccountMenuOpen(true)}
-              style={({ pressed }) => [styles.settingsButton, isAccountMenuOpen ? styles.settingsButtonOpen : null, pressed ? styles.pressed : null]}
+              style={({ pressed }) => [styles.settingsButton, isAccountMenuOpen ? { backgroundColor: theme.accent } : null, pressed ? styles.pressed : null]}
             >
               <MaterialIcons
-                color={isAccountMenuOpen ? '#fff' : '#16766f'}
+                color={isAccountMenuOpen ? colors.ink.inverse : theme.accent}
                 name="settings"
                 size={25}
               />
@@ -1014,7 +1022,7 @@ export function CourseScreen({
               <View style={styles.menuPointer} />
               <ScrollView contentContainerStyle={styles.accountMenuContent} showsVerticalScrollIndicator={false}>
                 <View style={styles.menuIdentity}>
-                <View style={styles.menuAvatar}>
+                <View style={[styles.menuAvatar, { backgroundColor: theme.accent }]}>
                   <Text style={styles.menuAvatarText}>{profile.displayName.trim().charAt(0).toUpperCase() || 'P'}</Text>
                 </View>
                 <View style={styles.menuIdentityCopy}>
@@ -1022,17 +1030,17 @@ export function CourseScreen({
                   <Text numberOfLines={1} style={styles.menuName}>{profile.displayName}</Text>
                 </View>
                 <Pressable accessibilityLabel={ui(lang, 'Cerrar')} accessibilityRole="button" onPress={() => setIsAccountMenuOpen(false)} style={styles.menuClose}>
-                  <Text style={styles.menuCloseText}>×</Text>
+                  <MaterialIcons color={colors.ink.secondary} name="close" size={20} />
                 </Pressable>
               </View>
 
               <Pressable accessibilityRole="button" onPress={openProfile} style={({ pressed }) => [styles.menuOption, pressed ? styles.menuOptionPressed : null]}>
-                <View style={[styles.menuOptionMark, styles.menuOptionMarkProfile]}><Text style={styles.menuOptionMarkText}>P</Text></View>
+                <View style={[styles.menuOptionMark, { backgroundColor: theme.tint }]}><MaterialIcons color={theme.ink} name="person" size={20} /></View>
                 <View style={styles.menuOptionCopy}>
                   <Text style={styles.menuOptionTitle}>{ui(lang, 'Ver perfil')}</Text>
                   <Text style={styles.menuOptionDescription}>{ui(lang, 'Consulta tu información y preferencias.')}</Text>
                 </View>
-                <Text style={styles.menuOptionArrow}>&gt;</Text>
+                <MaterialIcons color={colors.ink.muted} name="chevron-right" size={22} />
               </Pressable>
 
               <Pressable
@@ -1046,10 +1054,10 @@ export function CourseScreen({
                   pressed ? styles.menuOptionPressed : null,
                 ]}
               >
-                <View style={[styles.menuOptionMark, styles.menuOptionMarkUpdate]}>
+                <View style={[styles.menuOptionMark, { backgroundColor: theme.tint }]}>
                   {updateStatus === 'idle'
-                    ? <Text style={styles.menuOptionMarkText}>A</Text>
-                    : <ActivityIndicator color="#16766f" size="small" />}
+                    ? <MaterialIcons color={theme.ink} name="system-update" size={20} />
+                    : <ActivityIndicator color={theme.accent} size="small" />}
                 </View>
                 <View style={styles.menuOptionCopy}>
                   <Text style={styles.menuOptionTitle}>{ui(lang, 'Actualizar')}</Text>
@@ -1064,22 +1072,22 @@ export function CourseScreen({
                         : ui(lang, 'Busca e instala la versión más reciente.')}
                   </Text>
                 </View>
-                {updateStatus === 'idle' ? <Text style={styles.menuOptionArrow}>&gt;</Text> : null}
+                {updateStatus === 'idle' ? <MaterialIcons color={colors.ink.muted} name="chevron-right" size={22} /> : null}
               </Pressable>
 
               <Pressable accessibilityRole="button" onPress={confirmSignOut} style={({ pressed }) => [styles.menuOption, pressed ? styles.menuOptionPressed : null]}>
                 <View style={[styles.menuOptionMark, styles.menuOptionMarkSignOut]}>
-                  <MaterialIcons color="#9b5d27" name="logout" size={18} />
+                  <MaterialIcons color={colors.action.ink} name="logout" size={20} />
                 </View>
                 <View style={styles.menuOptionCopy}>
                   <Text style={styles.menuOptionTitle}>{ui(lang, 'Cerrar sesión')}</Text>
                   <Text style={styles.menuOptionDescription}>{ui(lang, 'Vuelve a la pantalla de acceso.')}</Text>
                 </View>
-                <Text style={styles.menuOptionArrow}>&gt;</Text>
+                <MaterialIcons color={colors.ink.muted} name="chevron-right" size={22} />
               </Pressable>
 
               <Pressable accessibilityRole="button" onPress={confirmExit} style={({ pressed }) => [styles.menuOption, styles.menuOptionExit, pressed ? styles.menuOptionPressed : null]}>
-                <View style={[styles.menuOptionMark, styles.menuOptionMarkExit]}><Text style={styles.menuOptionMarkText}>X</Text></View>
+                <View style={[styles.menuOptionMark, styles.menuOptionMarkExit]}><MaterialIcons color={colors.status.error} name="exit-to-app" size={20} /></View>
                 <View style={styles.menuOptionCopy}>
                   <Text style={[styles.menuOptionTitle, styles.menuOptionTitleExit]}>{ui(lang, 'Salir')}</Text>
                   <Text style={styles.menuOptionDescription}>{ui(lang, 'Cierra la app y conserva este usuario.')}</Text>
@@ -1111,7 +1119,7 @@ export function CourseScreen({
             accessibilityLabel={ui(lang, 'Continuar con {name}', { name: lessonName(currentLesson, lang) })}
             accessibilityRole="button"
             onPress={() => openLesson(currentLesson.id)}
-            style={({ pressed }) => [styles.continueCard, pressed ? styles.pressed : null]}
+            style={({ pressed }) => [styles.continueCard, { backgroundColor: theme.accent }, pressed ? styles.pressed : null]}
           >
             <View style={[styles.continueImagePanel, { backgroundColor: currentVisual.color }]}>
               <Image
@@ -1127,9 +1135,9 @@ export function CourseScreen({
             </View>
             <View style={styles.continueButton}>
               {loadingLessonId === currentLesson.id ? (
-                <ActivityIndicator color="#fff" size="small" />
+                <ActivityIndicator color={colors.ink.inverse} size="small" />
               ) : (
-                <Text style={styles.continueArrow}>{ui(lang, 'Ir')}</Text>
+                <MaterialIcons color={colors.ink.inverse} name="arrow-forward" size={26} />
               )}
             </View>
           </Pressable>
@@ -1143,7 +1151,7 @@ export function CourseScreen({
               <Text style={styles.goalMinutes}>{ui(lang, '{done} de {goal} min', { done: Math.min(practiceWeek.todayMinutes, practiceWeek.goalMinutes), goal: practiceWeek.goalMinutes })}</Text>
             </View>
             <View style={styles.goalTrack}>
-              <View style={[styles.goalFill, { width: `${Math.min(100, Math.round(practiceWeek.todayMinutes / Math.max(1, practiceWeek.goalMinutes) * 100))}%` }]} />
+              <View style={[styles.goalFill, { backgroundColor: theme.accent, width: `${Math.min(100, Math.round(practiceWeek.todayMinutes / Math.max(1, practiceWeek.goalMinutes) * 100))}%` }]} />
             </View>
             <Text style={styles.goalWeek}>{ui(lang, 'Esta semana: {met} de {planned} días', { met: practiceWeek.daysMet, planned: practiceWeek.daysPlanned })}</Text>
           </View>
@@ -1152,18 +1160,18 @@ export function CourseScreen({
           {courses.map(course => <Pressable key={course.id} accessibilityRole="tab"
             accessibilityState={{ selected: course.id === activeCourseId }}
             onPress={() => { setSelectedCourseId(course.id); setSelectedUnitId(null); }}
-            style={[styles.courseChoice, course.id === activeCourseId && styles.courseChoiceSelected]}>
-            <Text style={styles.allUnitsButtonText}>{course.title}</Text>
+            style={[styles.courseChoice, course.id === activeCourseId && { backgroundColor: theme.tint, borderColor: theme.accent }]}>
+            <Text style={[styles.allUnitsButtonText, { color: course.id === activeCourseId ? theme.ink : colors.ink.secondary }]}>{course.title}</Text>
           </Pressable>)}
         </View> : null}
         {courseLessons.length ? (
           selectedUnit ? (
             <View style={styles.courseSection}>
               <Pressable accessibilityRole="button" onPress={() => setSelectedUnitId(null)} style={styles.allUnitsButton}>
-                <MaterialIcons color="#16766f" name="arrow-back" size={20} />
-                <Text style={styles.allUnitsButtonText}>{ui(lang, 'Todas las unidades')}</Text>
+                <MaterialIcons color={theme.accent} name="arrow-back" size={20} />
+                <Text style={[styles.allUnitsButtonText, accentText]}>{ui(lang, 'Todas las unidades')}</Text>
               </Pressable>
-              <View style={[styles.unitHeader, { backgroundColor: UNIT_VISUALS[selectedUnit.id]?.color || '#ffe1ad' }]}>
+              <View style={[styles.unitHeader, { backgroundColor: UNIT_VISUALS[selectedUnit.id]?.color || colors.tint.peach }]}>
                 <View style={styles.unitNumber}><Text style={styles.unitNumberText}>{unitNumber(selectedUnit.lessons[0])}</Text></View>
                 <View style={styles.unitCopy}>
                   <View style={styles.unitMeta}>
@@ -1186,7 +1194,7 @@ export function CourseScreen({
             <View style={styles.unitsSection}>
               <View style={styles.unitsHeading}>
                 <View>
-                  <Text style={styles.unitsEyebrow}>{ui(lang, 'CURSO {title}', { title: courses.find(course => course.id === activeCourseId)?.title ?? '' })}</Text>
+                  <Text style={[styles.unitsEyebrow, accentText]}>{ui(lang, 'CURSO {title}', { title: courses.find(course => course.id === activeCourseId)?.title ?? '' })}</Text>
                   <Text style={styles.unitsTitle}>{ui(lang, 'Elige una unidad')}</Text>
                 </View>
                 <Text style={styles.unitsCount}>{ui(lang, '{count} unidades', { count: unitGroups.length })}</Text>
@@ -1197,24 +1205,33 @@ export function CourseScreen({
                   const visual = UNIT_VISUALS[unit.id] || lessonVisual(firstLesson, lang);
                   const completed = unit.lessons.filter((lesson) => progressByLesson[lesson.id]?.passed).length;
                   const isCurrentUnit = unit.id === currentLesson?.unit_id;
+                  const place = activeCourseId ? unitPlace(activeCourseId, unitNumber(firstLesson)) : null;
                   return (
                     <Pressable
                       accessibilityLabel={ui(lang, 'Unit {number}. {name}. {completed} de {total} lecciones completadas.', { number: unitNumber(firstLesson), name: unitName(firstLesson, lang), completed, total: unit.lessons.length })}
                       accessibilityRole="button"
                       key={unit.id}
                       onPress={() => setSelectedUnitId(unit.id)}
-                      style={({ pressed }) => [styles.unitCard, useTwoColumns ? styles.unitCardWide : null, isCurrentUnit ? styles.unitCardCurrent : null, pressed ? styles.pressed : null]}
+                      style={({ pressed }) => [styles.unitCard, useTwoColumns ? styles.unitCardWide : null, isCurrentUnit ? { borderColor: theme.accent } : null, pressed ? styles.pressed : null]}
                     >
+                      {place ? (
+                        <View style={styles.unitPlace}>
+                          <ScenePhoto clear={0.45} fade="bottom" into={colors.surface.card} source={place.photo} style={styles.unitPlacePhoto} />
+                          <Text numberOfLines={1} style={styles.unitPlaceName}>{place.name}</Text>
+                        </View>
+                      ) : null}
+                      <View style={styles.unitCardRow}>
                       <View style={[styles.unitCardImage, { backgroundColor: visual.color }]}>
                         <Image resizeMode="cover" source={thumbnailSource(visual.image)} style={styles.image} />
                       </View>
                       <View style={styles.unitCardCopy}>
-                        <Text style={styles.unitCardEyebrow}>UNIT {unitNumber(firstLesson)}</Text>
+                        <Text style={[styles.unitCardEyebrow, accentText]}>UNIT {unitNumber(firstLesson)}</Text>
                         <Text numberOfLines={2} style={styles.unitCardTitle}>{unitName(firstLesson, lang)}</Text>
                         <Text numberOfLines={2} style={styles.unitCardDescription}>{visual.description}</Text>
-                        <Text style={styles.unitCardProgress}>{ui(lang, '{completed}/{total} completadas', { completed, total: unit.lessons.length })}</Text>
+                        <Text style={[styles.unitCardProgress, accentText]}>{ui(lang, '{completed}/{total} completadas', { completed, total: unit.lessons.length })}</Text>
                       </View>
-                      <MaterialIcons color="#16766f" name="chevron-right" size={26} />
+                      <MaterialIcons color={theme.accent} name="chevron-right" size={26} />
+                      </View>
                     </Pressable>
                   );
                 })}
@@ -1226,206 +1243,181 @@ export function CourseScreen({
         <Text style={styles.aiNote}>{ui(lang, 'Las voces de práctica pueden ser generadas con IA.')}</Text>
       </ScrollView>
     </SafeAreaView>
+    </LanguageThemeProvider>
     </UiLanguageContext.Provider>
   );
 }
 
 const styles = StyleSheet.create({
-  courseChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  courseChoice: { borderWidth: 1, borderColor: '#d9dfda', borderRadius: 16, paddingHorizontal: 18, paddingVertical: 12 },
-  courseChoiceSelected: { backgroundColor: '#d9eee8', borderColor: '#16766f' },
-  safeArea: { backgroundColor: '#fbf7ef', flex: 1 },
-  page: { alignSelf: 'center', gap: 12, maxWidth: 1080, padding: 14, paddingBottom: 28, width: '100%' },
+  courseChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  courseChoice: {
+    backgroundColor: colors.surface.card, borderColor: colors.line.soft, borderRadius: radii.md, borderWidth: 2,
+    justifyContent: 'center', minHeight: minTouchTarget, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm,
+  },
+  safeArea: { backgroundColor: colors.surface.page, flex: 1 },
+  page: { alignSelf: 'center', gap: spacing.md, maxWidth: 1080, padding: spacing.lg, paddingBottom: spacing.xxl, width: '100%' },
+  // The language's landmark behind the header and the continue card.
+  scene: { height: 300, left: 0, position: 'absolute', right: 0, top: 0 },
+  veil: { backgroundColor: colors.surface.veil, borderRadius: radii.md, overflow: 'hidden', paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
   previewBanner: {
     alignItems: 'center',
-    backgroundColor: '#fff0c7',
-    borderColor: '#e6a84a',
-    borderRadius: 16,
-    borderWidth: 2,
+    backgroundColor: colors.action[100],
+    borderRadius: radii.md,
     flexDirection: 'row',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
   },
-  previewBannerCopy: { flex: 1, marginLeft: 10 },
-  previewBannerTitle: { color: '#7a3e00', fontSize: 11, fontWeight: '900', letterSpacing: 1 },
-  previewBannerText: { color: '#7a4d1d', fontSize: 11, marginTop: 2 },
-  topBar: {
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderColor: '#e7ded0',
-    borderRadius: 20,
-    borderWidth: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    minHeight: 76,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  brandBlock: { alignItems: 'center', flex: 1, flexDirection: 'row', minWidth: 0 },
-  topBarWithQA: { flexWrap: 'wrap', gap: 12 },
+  previewBannerCopy: { flex: 1, marginLeft: spacing.sm },
+  previewBannerTitle: { ...typography.eyebrow, color: colors.action.ink },
+  previewBannerText: { ...typography.caption, color: colors.action.ink, marginTop: 2 },
+  // No white bar: the logo and the actions sit on the page, the name on its own line.
+  topBar: { alignItems: 'flex-start', flexDirection: 'row', justifyContent: 'space-between' },
+  brandBlock: { alignItems: 'flex-start', flex: 1, gap: spacing.sm, minWidth: 0 },
+  topBarWithQA: { flexWrap: 'wrap', gap: spacing.md },
   brandBlockWithQA: { flexBasis: 240 },
-  headerActions: { alignItems: 'center', flexDirection: 'row', justifyContent: 'flex-end', marginLeft: 'auto', maxWidth: '100%' },
+  headerActions: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm, justifyContent: 'flex-end', marginLeft: 'auto', maxWidth: '100%' },
   qaButton: {
     alignItems: 'center',
-    backgroundColor: '#eee3f7',
-    borderColor: '#d8c4e9',
-    borderRadius: 16,
-    borderWidth: 1,
+    backgroundColor: colors.tint.lilac,
+    borderRadius: radii.md,
     flexDirection: 'row',
     flexShrink: 1,
     gap: 6,
-    minHeight: 48,
-    minWidth: 48,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    minHeight: minTouchTarget,
+    minWidth: minTouchTarget,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
   },
-  qaButtonLabel: { color: '#725095', flexShrink: 1, fontSize: 13, fontWeight: '900' },
+  qaButtonLabel: { ...typography.label, color: colors.ink.secondary, flexShrink: 1 },
   logo: { height: 43, width: 132 },
-  greetingBlock: { borderLeftColor: '#e7ded0', borderLeftWidth: 1, flex: 1, marginLeft: 12, minWidth: 0, paddingLeft: 12 },
-  greeting: { color: '#24333a', fontSize: 18, fontWeight: '900', marginTop: 2 },
-  routeLabel: { color: '#697177', fontSize: 8, fontWeight: '900', letterSpacing: 0.8 },
+  greetingBlock: { alignSelf: 'flex-start', maxWidth: '100%', minWidth: 0 },
+  greeting: { ...typography.title, color: colors.ink.primary },
+  routeLabel: { ...typography.eyebrow, color: colors.ink.secondary },
   settingsButton: {
     alignItems: 'center',
-    backgroundColor: '#e3f4ef',
-    borderColor: '#b8ddd3',
-    borderRadius: 23,
-    borderWidth: 2,
-    height: 46,
+    backgroundColor: colors.surface.card,
+    borderRadius: radii.pill,
+    height: minTouchTarget,
     justifyContent: 'center',
-    marginLeft: 12,
-    width: 46,
+    width: minTouchTarget,
+    ...elevation.card,
   },
-  settingsButtonOpen: { backgroundColor: '#16766f', borderColor: '#16766f' },
-  accountMenuBackdrop: { alignItems: 'flex-end', backgroundColor: 'transparent', flex: 1, paddingRight: 14, paddingTop: 76 },
-  accountMenu: {
-    backgroundColor: '#fbf7ef',
-    borderColor: '#d9d0c5',
-    borderRadius: 20,
-    borderWidth: 1,
-    elevation: 12,
-    overflow: 'visible',
-    shadowColor: '#24333a',
-    shadowOffset: { height: 6, width: 0 },
-    shadowOpacity: 0.2,
-    shadowRadius: 14,
+  accountMenuBackdrop: { alignItems: 'flex-end', backgroundColor: 'transparent', flex: 1, paddingRight: spacing.lg, paddingTop: 76 },
+  accountMenu: { backgroundColor: colors.surface.page, borderRadius: radii.lg, overflow: 'visible', ...elevation.raised },
+  accountMenuContent: { padding: spacing.md, paddingBottom: spacing.lg },
+  menuPointer: { alignSelf: 'flex-end', backgroundColor: colors.surface.page, height: 14, marginRight: 16, marginTop: -6, position: 'absolute', transform: [{ rotate: '45deg' }], width: 14, zIndex: 2 },
+  menuIdentity: { alignItems: 'center', flexDirection: 'row', marginBottom: spacing.sm, padding: spacing.xs },
+  menuAvatar: { alignItems: 'center', borderRadius: radii.pill, height: 44, justifyContent: 'center', width: 44 },
+  menuAvatarText: { ...typography.heading, color: colors.ink.inverse },
+  menuIdentityCopy: { flex: 1, marginLeft: spacing.md, minWidth: 0 },
+  menuEyebrow: { ...typography.eyebrow, color: colors.ink.secondary },
+  menuName: { ...typography.heading, color: colors.ink.primary, marginTop: 2 },
+  menuClose: { alignItems: 'center', backgroundColor: colors.surface.sunken, borderRadius: radii.pill, height: minTouchTarget, justifyContent: 'center', width: minTouchTarget },
+  menuOption: {
+    alignItems: 'center', backgroundColor: colors.surface.card, borderRadius: radii.md, flexDirection: 'row',
+    marginTop: spacing.sm, minHeight: 60, padding: spacing.sm, ...elevation.card,
   },
-  accountMenuContent: { padding: 12, paddingBottom: 14 },
-  menuPointer: { alignSelf: 'flex-end', backgroundColor: '#fbf7ef', borderColor: '#d9d0c5', borderLeftWidth: 1, borderTopWidth: 1, height: 14, marginRight: 16, marginTop: -8, position: 'absolute', transform: [{ rotate: '45deg' }], width: 14, zIndex: 2 },
-  menuIdentity: { alignItems: 'center', flexDirection: 'row', marginBottom: 8, padding: 4 },
-  menuAvatar: { alignItems: 'center', backgroundColor: '#16766f', borderRadius: 21, height: 42, justifyContent: 'center', width: 42 },
-  menuAvatarText: { color: '#fff', fontSize: 16, fontWeight: '900' },
-  menuIdentityCopy: { flex: 1, marginLeft: 12, minWidth: 0 },
-  menuEyebrow: { color: '#697177', fontSize: 8, fontWeight: '900', letterSpacing: 0.9 },
-  menuName: { color: '#24333a', fontSize: 17, fontWeight: '900', marginTop: 2 },
-  menuClose: { alignItems: 'center', backgroundColor: '#eee8de', borderRadius: 16, height: 32, justifyContent: 'center', width: 32 },
-  menuCloseText: { color: '#526168', fontSize: 21, fontWeight: '500', lineHeight: 23 },
-  menuOption: { alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 13, borderWidth: 1, flexDirection: 'row', marginTop: 6, minHeight: 57, padding: 8 },
   menuOptionPressed: { opacity: 0.68 },
   menuOptionDisabled: { opacity: 0.72 },
-  menuOptionMark: { alignItems: 'center', borderRadius: 11, height: 36, justifyContent: 'center', width: 36 },
-  menuOptionMarkProfile: { backgroundColor: '#dff4ef' },
-  menuOptionMarkUpdate: { backgroundColor: '#dff4ef' },
-  menuOptionMarkSignOut: { backgroundColor: '#ffe8c7' },
-  menuOptionMarkExit: { backgroundColor: '#fbeceb' },
-  menuOptionMarkText: { color: '#46565c', fontSize: 11, fontWeight: '900' },
-  menuOptionCopy: { flex: 1, marginHorizontal: 11, minWidth: 0 },
-  menuOptionTitle: { color: '#24333a', fontSize: 14, fontWeight: '900' },
-  menuOptionTitleExit: { color: '#a34842' },
-  menuOptionDescription: { color: '#697177', fontSize: 10, marginTop: 3 },
-  menuVersion: { color: '#16766f', fontSize: 11, fontWeight: '900', marginTop: 2 },
-  menuOptionArrow: { color: '#b0a79b', fontSize: 20, fontWeight: '700' },
-  menuOptionExit: { marginTop: 10 },
-  continueCard: {
-    alignItems: 'center',
-    backgroundColor: '#16766f',
-    borderRadius: 22,
-    flexDirection: 'row',
-    minHeight: 112,
-    padding: 10,
-  },
+  menuOptionMark: { alignItems: 'center', borderRadius: radii.sm, height: 40, justifyContent: 'center', width: 40 },
+  menuOptionMarkSignOut: { backgroundColor: colors.action[100] },
+  menuOptionMarkExit: { backgroundColor: colors.status.errorTint },
+  menuOptionCopy: { flex: 1, marginHorizontal: spacing.md, minWidth: 0 },
+  menuOptionTitle: { ...typography.bodyStrong, color: colors.ink.primary },
+  menuOptionTitleExit: { color: colors.status.error },
+  menuOptionDescription: { ...typography.caption, color: colors.ink.secondary, marginTop: 2 },
+  menuVersion: { ...typography.caption, color: colors.ink.secondary, marginTop: 2 },
+  menuOptionExit: { marginTop: spacing.md },
+  continueCard: { alignItems: 'center', borderRadius: radii.lg, flexDirection: 'row', minHeight: 112, padding: spacing.sm, ...elevation.raised },
   continueImagePanel: { borderRadius: 16, height: 88, overflow: 'hidden', width: 94 },
-  continueCopy: { flex: 1, marginHorizontal: 13, minWidth: 0 },
-  continueEyebrow: { color: '#bde7df', fontSize: 10, fontWeight: '900', letterSpacing: 1.1 },
-  continueTitle: { color: '#fff', fontSize: 21, fontWeight: '900', lineHeight: 25, marginTop: 4 },
-  continueDescription: { color: '#d7f1ed', fontSize: 11, marginTop: 4 },
-  continueButton: { alignItems: 'center', backgroundColor: '#e96f42', borderRadius: 18, height: 54, justifyContent: 'center', width: 54 },
-  continueArrow: { color: '#fff', fontSize: 13, fontWeight: '900' },
+  continueCopy: { flex: 1, marginHorizontal: spacing.md, minWidth: 0 },
+  continueEyebrow: { ...typography.eyebrow, color: colors.ink.inverse, opacity: 0.86 },
+  continueTitle: { ...typography.title, color: colors.ink.inverse, marginTop: 2 },
+  continueDescription: { ...typography.caption, color: colors.ink.inverse, marginTop: 2, opacity: 0.9 },
+  continueButton: { alignItems: 'center', backgroundColor: colors.action[600], borderRadius: radii.pill, height: 54, justifyContent: 'center', width: 54 },
   image: { height: '100%', width: '100%' },
-  unitsSection: { gap: 10 },
-  unitsHeading: { alignItems: 'flex-end', flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4, paddingTop: 4 },
-  unitsEyebrow: { color: '#16766f', fontSize: 9, fontWeight: '900', letterSpacing: 1.1 },
-  unitsTitle: { color: '#24333a', fontSize: 22, fontWeight: '900', marginTop: 2 },
-  unitsCount: { color: '#697177', fontSize: 10, fontWeight: '800' },
-  unitCards: { gap: 10 },
+  unitsSection: { gap: spacing.md },
+  unitsHeading: { alignItems: 'flex-end', flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: spacing.xs, paddingTop: spacing.xs },
+  unitsEyebrow: { ...typography.eyebrow },
+  unitsTitle: { ...typography.title, color: colors.ink.primary, marginTop: 2 },
+  unitsCount: { ...typography.caption, color: colors.ink.secondary },
+  unitCards: { gap: spacing.md },
   unitCardsWide: { flexDirection: 'row', flexWrap: 'wrap' },
-  unitCard: { alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 20, borderWidth: 1, flexDirection: 'row', minHeight: 126, padding: 10 },
+  // The transparent border reserves the ring of the current unit.
+  unitCard: { backgroundColor: colors.surface.card, borderColor: 'transparent', borderRadius: radii.lg, borderWidth: 2, ...elevation.card },
   unitCardWide: { flexGrow: 1, width: '48%' },
-  unitCardCurrent: { borderColor: '#79b8aa', borderWidth: 2 },
+  // The unit's place, dissolving into the card above the thumbnail row.
+  unitPlace: { height: 72 },
+  unitPlacePhoto: { borderTopLeftRadius: radii.lg - 2, borderTopRightRadius: radii.lg - 2, height: 72 },
+  unitPlaceName: {
+    ...typography.caption, backgroundColor: colors.surface.veil, borderRadius: radii.pill, color: colors.ink.secondary,
+    maxWidth: '70%', overflow: 'hidden', paddingHorizontal: spacing.sm, paddingVertical: 3, position: 'absolute', right: spacing.sm, top: spacing.sm,
+  },
+  unitCardRow: { alignItems: 'center', flexDirection: 'row', minHeight: 122, padding: spacing.sm },
   unitCardImage: { borderRadius: 16, height: 102, overflow: 'hidden', width: 122 },
-  unitCardCopy: { flex: 1, marginHorizontal: 12, minWidth: 0 },
-  unitCardEyebrow: { color: '#16766f', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
-  unitCardTitle: { color: '#24333a', fontSize: 17, fontWeight: '900', lineHeight: 21, marginTop: 2 },
-  unitCardDescription: { color: '#697177', fontSize: 10, lineHeight: 14, marginTop: 3 },
-  unitCardProgress: { color: '#16766f', fontSize: 10, fontWeight: '900', marginTop: 5 },
-  courseSection: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 22, borderWidth: 1, overflow: 'hidden' },
-  allUnitsButton: { alignItems: 'center', backgroundColor: '#f4f1eb', flexDirection: 'row', gap: 7, minHeight: 44, paddingHorizontal: 14 },
-  allUnitsButtonText: { color: '#16766f', fontSize: 12, fontWeight: '900' },
-  unitHeader: { alignItems: 'center', backgroundColor: '#ffe1ad', flexDirection: 'row', minHeight: 98, padding: 14 },
-  unitNumber: { alignItems: 'center', backgroundColor: '#fff7e9', borderRadius: 18, height: 56, justifyContent: 'center', width: 56 },
-  unitNumberText: { color: '#c94d24', fontSize: 24, fontWeight: '900' },
-  unitCopy: { flex: 1, marginHorizontal: 12, minWidth: 0 },
-  unitMeta: { alignItems: 'center', flexDirection: 'row', gap: 7 },
-  unitEyebrow: { color: '#8a5a20', fontSize: 9, fontWeight: '900', letterSpacing: 1.2 },
-  unitLevel: { backgroundColor: '#fff7e9', borderRadius: 5, color: '#8a5a20', fontSize: 8, fontWeight: '900', overflow: 'hidden', paddingHorizontal: 6, paddingVertical: 2 },
-  unitTitle: { color: '#24333a', fontSize: 18, fontWeight: '900', lineHeight: 22, marginTop: 2 },
-  unitDescription: { color: '#6f604e', fontSize: 11, marginTop: 3 },
-  lessonCount: { color: '#8a5a20', fontSize: 9, fontWeight: '900' },
-  lessonList: { padding: 10 },
-  lessonGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  unitCardCopy: { flex: 1, marginHorizontal: spacing.md, minWidth: 0 },
+  unitCardEyebrow: { ...typography.eyebrow },
+  unitCardTitle: { ...typography.heading, color: colors.ink.primary, marginTop: 2 },
+  unitCardDescription: { ...typography.caption, color: colors.ink.secondary, marginTop: 2 },
+  unitCardProgress: { ...typography.label, marginTop: spacing.xs },
+  courseSection: { backgroundColor: colors.surface.card, borderRadius: radii.lg, overflow: 'hidden' },
+  allUnitsButton: { alignItems: 'center', backgroundColor: colors.surface.sunken, flexDirection: 'row', gap: spacing.sm, minHeight: minTouchTarget, paddingHorizontal: spacing.lg },
+  allUnitsButtonText: { ...typography.label },
+  unitHeader: { alignItems: 'center', backgroundColor: colors.tint.peach, flexDirection: 'row', minHeight: 98, padding: spacing.lg },
+  unitNumber: { alignItems: 'center', backgroundColor: colors.surface.veil, borderRadius: radii.md, height: 56, justifyContent: 'center', width: 56 },
+  unitNumberText: { ...typography.title, color: colors.action[600] },
+  unitCopy: { flex: 1, marginHorizontal: spacing.md, minWidth: 0 },
+  unitMeta: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
+  unitEyebrow: { ...typography.eyebrow, color: colors.action.ink },
+  unitLevel: { ...typography.eyebrow, backgroundColor: colors.surface.veil, borderRadius: 6, color: colors.action.ink, overflow: 'hidden', paddingHorizontal: 6, paddingVertical: 2 },
+  unitTitle: { ...typography.heading, color: colors.ink.primary, marginTop: 2 },
+  unitDescription: { ...typography.caption, color: colors.ink.secondary, marginTop: 2 },
+  lessonCount: { ...typography.caption, color: colors.action.ink },
+  lessonList: { padding: spacing.sm },
+  lessonGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   lessonRow: {
     alignItems: 'center',
-    borderBottomColor: '#eee8de',
+    borderBottomColor: colors.line.soft,
     borderBottomWidth: 1,
     flexDirection: 'row',
     minHeight: 88,
     paddingHorizontal: 6,
-    paddingVertical: 8,
+    paddingVertical: spacing.sm,
   },
-  lessonRowGrid: { borderColor: '#eee8de', borderRadius: 16, borderWidth: 1, flexGrow: 1, width: '48%' },
-  lessonRowCurrent: { backgroundColor: '#fff5e8', borderColor: '#e6a84a', borderRadius: 16, borderWidth: 1 },
-  lessonRowLocked: { backgroundColor: '#f4f1eb', opacity: 0.68 },
-  lessonStep: { alignItems: 'center', backgroundColor: '#f2ebde', borderRadius: 15, height: 30, justifyContent: 'center', width: 30 },
-  lessonStepCurrent: { backgroundColor: '#e96f42' },
-  lessonStepCompleted: { backgroundColor: '#23856f' },
-  lessonStepText: { color: '#697177', fontSize: 12, fontWeight: '900' },
-  lessonStepTextCurrent: { color: '#fff' },
-  thumbnail: { borderRadius: 13, height: 62, marginLeft: 8, overflow: 'hidden', width: 68 },
-  lessonCopy: { flex: 1, marginHorizontal: 10, minWidth: 0 },
-  lessonMeta: { alignItems: 'center', flexDirection: 'row', gap: 7 },
-  lessonStatus: { color: '#8a8176', fontSize: 9, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
-  lessonStatusCurrent: { color: '#c94d24' },
-  lessonStatusCompleted: { color: '#16766f' },
-  lessonTitle: { color: '#24333a', fontSize: 15, fontWeight: '900', lineHeight: 18, marginTop: 3 },
-  lessonDescription: { color: '#697177', fontSize: 10, marginTop: 3 },
-  lessonScore: { color: '#16766f', fontSize: 11, fontWeight: '900', marginTop: 3 },
-  rowArrow: { color: '#b0a79b', fontSize: 22, fontWeight: '700', marginRight: 4 },
-  errorPanel: { alignItems: 'center', backgroundColor: '#fbeceb', borderRadius: 16, padding: 15 },
-  error: { color: '#a34842', textAlign: 'center' },
-  loadingPanel: { alignItems: 'center', paddingVertical: 12 },
-  retryButton: { alignItems: 'center', justifyContent: 'center', marginTop: 8, minHeight: 44, minWidth: 96 },
-  retry: { color: '#a34842', fontWeight: '900' },
-  aiNote: { color: '#8a8176', fontSize: 9, textAlign: 'center' },
+  lessonRowGrid: { borderColor: colors.line.soft, borderRadius: radii.md, borderWidth: 1, flexGrow: 1, width: '48%' },
+  lessonRowCurrent: { backgroundColor: colors.action[100], borderBottomWidth: 0, borderRadius: radii.md },
+  lessonRowLocked: { backgroundColor: colors.surface.disabled, opacity: 0.68 },
+  lessonStep: { alignItems: 'center', backgroundColor: colors.surface.sunken, borderRadius: radii.pill, height: 30, justifyContent: 'center', width: 30 },
+  lessonStepCurrent: { backgroundColor: colors.action[500] },
+  lessonStepCompleted: { backgroundColor: colors.status.success },
+  lessonStepText: { ...typography.label, color: colors.ink.secondary },
+  lessonStepTextCurrent: { color: colors.ink.inverse },
+  thumbnail: { borderRadius: 13, height: 62, marginLeft: spacing.sm, overflow: 'hidden', width: 68 },
+  lessonCopy: { flex: 1, marginHorizontal: spacing.sm, minWidth: 0 },
+  lessonMeta: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
+  lessonStatus: { ...typography.eyebrow, color: colors.ink.muted, textTransform: 'uppercase' },
+  lessonStatusCurrent: { color: colors.action[600] },
+  lessonStatusCompleted: { color: colors.teal[600] },
+  lessonTitle: { ...typography.bodyStrong, color: colors.ink.primary, marginTop: 2 },
+  lessonDescription: { ...typography.caption, color: colors.ink.secondary, marginTop: 2 },
+  lessonScore: { ...typography.label, color: colors.teal[600], marginTop: 2 },
+  errorPanel: { alignItems: 'center', backgroundColor: colors.status.errorTint, borderRadius: radii.md, padding: spacing.lg },
+  error: { ...typography.body, color: colors.status.error, textAlign: 'center' },
+  loadingPanel: { alignItems: 'center', paddingVertical: spacing.md },
+  retryButton: { alignItems: 'center', justifyContent: 'center', marginTop: spacing.sm, minHeight: minTouchTarget, minWidth: 96 },
+  retry: { ...typography.button, color: colors.status.error },
+  aiNote: { ...typography.caption, color: colors.ink.muted, textAlign: 'center' },
   pressed: { opacity: 0.72 },
-  goalCard: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 18, borderWidth: 1, marginBottom: 12, padding: 14 },
+  goalCard: { backgroundColor: colors.surface.card, borderRadius: radii.lg, padding: spacing.lg, ...elevation.card },
   goalRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  goalTitle: { color: '#244c45', flexShrink: 1, fontSize: 15, fontWeight: '900' },
-  goalMinutes: { color: '#5d6b6f', fontSize: 13, fontWeight: '800', marginLeft: 8 },
-  goalTrack: { backgroundColor: '#efe8dc', borderRadius: 6, height: 8, marginTop: 9, overflow: 'hidden' },
-  goalFill: { backgroundColor: '#2f8f7a', borderRadius: 6, height: 8 },
-  goalWeek: { color: '#5d6b6f', fontSize: 12, fontWeight: '700', marginTop: 8 },
+  goalTitle: { ...typography.bodyStrong, color: colors.ink.primary, flexShrink: 1 },
+  goalMinutes: { ...typography.label, color: colors.ink.secondary, marginLeft: spacing.sm },
+  goalTrack: { backgroundColor: colors.surface.sunken, borderRadius: radii.pill, height: 8, marginTop: spacing.sm, overflow: 'hidden' },
+  goalFill: { borderRadius: radii.pill, height: 8 },
+  goalWeek: { ...typography.label, color: colors.ink.secondary, marginTop: spacing.sm },
   flagButton: {
-    alignItems: 'center', backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 16, borderWidth: 1,
-    justifyContent: 'center', marginRight: 8, minHeight: 48, minWidth: 48,
+    alignItems: 'center', backgroundColor: colors.surface.card, borderRadius: radii.md,
+    justifyContent: 'center', minHeight: minTouchTarget, minWidth: minTouchTarget, ...elevation.card,
   },
-  flagText: { fontSize: 26 },
+  flagText: { ...typography.title },
 });
