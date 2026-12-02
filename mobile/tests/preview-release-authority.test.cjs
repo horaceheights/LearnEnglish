@@ -641,7 +641,7 @@ test('main is the only active integration and release branch', () => {
   // The audio catalog is bound to the candidate's content, never to a commit ID
   // that a squash merge would leave unreachable from main.
   assert.match(audioExporterSource, /DEFAULT_SOURCE_REF = "working-tree"/);
-  assert.match(audioExporterSource, /"source_sha256": source_sha256\(/);
+  assert.match(audioExporterSource, /"source_sha256": source_sha256\(lessons_text\)/);
   assert.doesNotMatch(audioExporterSource, /"source_commit"/);
   assert.match(hygieneScriptSource, /fully merged\/superseded; delete remote branch/);
   assert.match(agentsSource, /Every task branch must target a pull request into current `main`/);

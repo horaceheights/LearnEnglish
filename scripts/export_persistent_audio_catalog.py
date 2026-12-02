@@ -33,19 +33,15 @@ def git_text(ref: str, path: str) -> str:
     )
 
 
-def source_sha256(manifest_text: str, lessons_text: str) -> str:
-    """Identify the exact course content the catalog was exported from.
+def source_sha256(lessons_text: str) -> str:
+    """Identify the exact lesson content the catalog was exported from.
 
-    The hash covers the release manifest and the complete lesson catalog it
-    names, with CRLF normalized to LF, so the same content has one identity on
-    every checkout and survives a squash merge unchanged.
+    The hash covers the complete lesson catalog only, with CRLF normalized to
+    LF, so the same content has one identity on every checkout and survives a
+    squash merge. The release manifest is left out on purpose: it also pins UI
+    source files, and a UI-only change must not invalidate the audio catalog.
     """
-    digest = hashlib.sha256()
-    for text in (manifest_text, lessons_text):
-        data = text.replace("\r\n", "\n").encode("utf-8")
-        digest.update(len(data).to_bytes(8, "big"))
-        digest.update(data)
-    return digest.hexdigest()
+    return hashlib.sha256(lessons_text.replace("\r\n", "\n").encode("utf-8")).hexdigest()
 
 
 def build_catalog(source_ref: str) -> dict[str, object]:
@@ -104,7 +100,7 @@ def build_catalog(source_ref: str) -> dict[str, object]:
     return {
         "schema_version": 1,
         "profile_id": profiles.pop(),
-        "source_sha256": source_sha256(manifest_text, lessons_text),
+        "source_sha256": source_sha256(lessons_text),
         "lesson_count": len(lessons),
         "asset_count": len(assets),
         "registry_asset_count": sum(asset_id in bindings for asset_id in assets),
