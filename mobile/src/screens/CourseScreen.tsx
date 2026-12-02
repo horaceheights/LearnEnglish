@@ -948,7 +948,7 @@ export function CourseScreen({
                 accessible={false}
                 accessibilityIgnoresInvertColors
                 resizeMode="cover"
-                source={require('../../assets/neoglot-header-logo.png')}
+                source={require('../../assets/neoglot-logo-trimmed.png')}
                 style={styles.logo}
               />
             </Pressable>
@@ -1289,7 +1289,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   qaButtonLabel: { ...typography.label, color: colors.ink.secondary, flexShrink: 1 },
-  logo: { height: 43, width: 132 },
+  logo: { height: 40, width: 160 },
   greetingBlock: { alignSelf: 'flex-start', maxWidth: '100%', minWidth: 0 },
   greeting: { ...typography.title, color: colors.ink.primary },
   routeLabel: { ...typography.eyebrow, color: colors.ink.secondary },

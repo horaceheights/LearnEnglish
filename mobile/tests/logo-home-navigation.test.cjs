@@ -22,7 +22,7 @@ assert.match(appSource, /<CourseScreen[\s\S]*?onHome=\{\(\) => setScreen\(\{ nam
 assert.match(accountSource, /<BrandHeader[\s\S]*?onLogoPress=/);
 assert.match(profileSource, /<BrandHeader[\s\S]*?onLogoPress=\{onCancel\}/);
 assert.match(brandHeaderSource, /accessibilityLabel="Ir a Inicio"/);
-assert.match(courseSource, /accessibilityLabel=\{ui\(lang, 'Ir a Inicio'\)\}[\s\S]*?onPress=\{onHome\}[\s\S]*?neoglot-header-logo/);
+assert.match(courseSource, /accessibilityLabel=\{ui\(lang, 'Ir a Inicio'\)\}[\s\S]*?onPress=\{onHome\}[\s\S]*?neoglot-logo-trimmed/);
 
 assert.match(lessonSource, /accessibilityLabel=\{ui\(lang, 'Salir de la lección e ir a Inicio'\)\}/);
 assert.match(lessonSource, /'¿Salir de la lección\?'/);
