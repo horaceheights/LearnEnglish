@@ -57,10 +57,28 @@ test('the week counts days that met the goal since Monday against the planned da
     { target: 'de', day: '2026-11-22', seconds: 900 }, // last week
     { target: 'de', day: '2026-11-28', seconds: 250 },
   ];
-  assert.deepEqual(plain(time.practiceWeek(entries, german, '2026-11-28')),
-    { todayMinutes: 4, goalMinutes: 10, goalMet: false, daysMet: 2, daysPlanned: 3 });
+  const week = plain(time.practiceWeek(entries, german, '2026-11-28'));
+  assert.deepEqual({ ...week, days: undefined }, { todayMinutes: 4, goalMinutes: 10, goalMet: false, daysMet: 2, daysPlanned: 3, streak: 0, days: undefined });
+  // The goal card's week strip: Monday first, met days, today, and the days still ahead.
+  assert.deepEqual(week.days.map(day => [day.day.slice(8), day.met, day.today, day.future]), [
+    ['23', true, false, false], ['24', false, false, false], ['25', false, false, false], ['26', true, false, false],
+    ['27', false, false, false], ['28', false, true, false], ['29', false, false, true]]);
+  assert.equal(time.practiceWeek(entries, german, '2026-11-26').streak, 1);
   assert.equal(time.practiceWeek(entries, german, '2026-11-26').goalMet, true);
   assert.equal(time.practiceWeek(entries, german, '2026-11-30').daysMet, 0);
+});
+
+test('the streak counts goal days in a row across weeks, and today not met yet keeps it alive', () => {
+  const day = (d, seconds = 600) => ({ target: 'de', day: d, seconds });
+  const entries = [day('2026-11-27'), day('2026-11-28'), day('2026-11-29'), day('2026-11-30'), day('2026-11-25'),
+    { target: 'es', day: '2026-11-26', seconds: 900 }];
+  // Friday to Monday across the week boundary; Wednesday is cut off by Thursday.
+  assert.equal(time.practiceWeek(entries, german, '2026-11-30').streak, 4);
+  // Tuesday with only a little practice: yesterday's run still counts.
+  assert.equal(time.practiceWeek([...entries, day('2026-12-01', 120)], german, '2026-12-01').streak, 4);
+  assert.equal(time.practiceWeek([...entries, day('2026-12-01')], german, '2026-12-01').streak, 5);
+  // A missed day ends it.
+  assert.equal(time.practiceWeek(entries, german, '2026-12-02').streak, 0);
 });
 
 test('the goal is celebrated once, on the tick that reaches it', () => {
@@ -94,6 +112,14 @@ test('the app counts learner lessons, not QA, and the home shows the week', () =
   assert.match(frame, /pointerEvents="none"/);
   assert.match(frame, /onStartShouldSetResponderCapture=\{touch\}/);
   assert.match(read('src/hooks/usePracticeTimer.ts'), /return false;/);
-  assert.match(read('src/screens/CourseScreen.tsx'), /Esta semana: \{met\} de \{planned\} días/);
+  // The home's goal card (2026-12-02): a ring, this week's days and the streak.
+  assert.match(read('src/screens/CourseScreen.tsx'), /<DailyGoalCard lang=\{lang\} week=\{practiceWeek\} \/>/);
+  const card = read('src/components/DailyGoalCard.tsx');
+  assert.match(card, /Esta semana: \{met\} de \{planned\} días/);
+  assert.match(card, /<ProgressRing /);
+  assert.match(card, /week\.days\.map/);
+  assert.match(card, /week\.streak >= 2/);
+  assert.match(card, /if \(!week\.goalMet \|\| reduceMotion \|\| celebratedDay === today\) return;/, 'the bounce plays once a day and never with reduced motion');
+  assert.doesNotMatch(read('src/ui/ProgressRing.tsx'), /react-native-svg|LinearGradient/, 'the ring needs no native module');
   assert.match(read('src/accountSync.ts'), /practiceDays\.importRemote\(scope, snapshot\.practice \|\| \[\]\)/);
 });
