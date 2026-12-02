@@ -1282971,6 +1282971,69 @@
         },
         "generation_delivery": "a1-pronunciation-v1"
       }
+    },
+    "582de77687c330e716bc1fa7eb64256559700b73f6224475e599b9e0558c9794": {
+      "file": "takes/582de77687c330e716bc1fa7eb64256559700b73f6224475e599b9e0558c9794.mp3",
+      "audio_sha256": "582de77687c330e716bc1fa7eb64256559700b73f6224475e599b9e0558c9794",
+      "bytes": 26792,
+      "text": "She wants the red ones.",
+      "compatible_speaker_roles": [
+        "answer"
+      ],
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "compatible_modes": [
+        "prompt"
+      ],
+      "compatible_variants": [
+        "answer"
+      ],
+      "provenance": {
+        "source": "elevenlabs-offline-render",
+        "provider": "elevenlabs-premium",
+        "model_id": "eleven_v4",
+        "narrator": "female-teacher",
+        "voice_id": "XfNU2rGpBa01ckF309OY",
+        "provider_output_format": "mp3_44100_128",
+        "seed": 1101,
+        "settings": {
+          "stability": 0.55,
+          "similarity_boost": 0.8
+        },
+        "stored_media": {
+          "container": "mp3",
+          "codec": "mp3float",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "bit_rate_bps": 128000
+        },
+        "processing": [
+          "Original ElevenLabs v4 provider bytes; no post-processing."
+        ],
+        "generated_at": "2026-12-02T01:14:21.254398+00:00",
+        "approved_at": "2026-12-02T01:33:15.948471+00:00",
+        "request_id": "yLLZBAkUGy7G9BmpNGOt",
+        "trace_id": "a76ba46a732d2a54a925c86bb8f16554",
+        "character_cost": 10,
+        "incremental_character_cost": 10,
+        "provider_requests": [
+          {
+            "model_id": "eleven_v4",
+            "text": "She wants the red ones.",
+            "character_cost": 10,
+            "incremental_character_cost": 10,
+            "character_cost_source": "provider-header",
+            "character_cost_header": "10",
+            "staged_reuse": false,
+            "request_id": "yLLZBAkUGy7G9BmpNGOt",
+            "trace_id": "a76ba46a732d2a54a925c86bb8f16554"
+          }
+        ],
+        "review": {
+          "status": "operator-listening-approved",
+          "audio_sha256": "582de77687c330e716bc1fa7eb64256559700b73f6224475e599b9e0558c9794",
+          "basis": "Operator explicitly confirmed this recording's natural pronunciation with --reviewed-take."
+        }
+      }
     }
   },
   "bindings": {
@@ -1292607,6 +1292670,16 @@
       "approved_at": "2026-11-20T03:34:34.940974+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
     },
+    "a1plus-unit-2-lesson-2-10-c005-answer-ffb978d5c65eb1b584f5": {
+      "take_id": "e2a5959e58387a99184ff68d64054d0a3d103ae93c23c1d86ffb89a9fbb4b65f",
+      "approved_at": "2026-11-20T03:40:57.649777+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
+    "a1plus-unit-2-lesson-2-10-c005-prompt-827300b408133e1a1e3b": {
+      "take_id": "9291c5da2952e82b686c925687cba928338cae5e7b12b752341910824e6da9ef",
+      "approved_at": "2026-11-20T03:39:02.005972+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
     "a1plus-unit-2-lesson-2-10-c006-answer-c7546d10f41a8fc9545a": {
       "take_id": "e2a5959e58387a99184ff68d64054d0a3d103ae93c23c1d86ffb89a9fbb4b65f",
       "approved_at": "2026-11-20T03:40:57.649777+00:00",
@@ -1292627,6 +1292700,11 @@
       "approved_at": "2026-11-20T03:34:34.940974+00:00",
       "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
     },
+    "a1plus-unit-2-lesson-2-10-c007-answer-62217ddf81cf1d89af6a": {
+      "take_id": "777dd5784b96d7a146647fe0098143ec73669099a91495c2e706da4ff63e399d",
+      "approved_at": "2026-11-20T03:38:42.917538+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
     "a1plus-unit-2-lesson-2-10-c007-answer-70dc7811eb4b7ebb0790": {
       "take_id": "e91f51411b2fc1a00fd3ea94988af5f05ba2af941664e70aeecc309429405d72",
       "approved_at": "2026-11-20T03:41:16.672857+00:00",
@@ -1292636,6 +1292714,11 @@
       "take_id": "5fa459827631c29e570cb1414f421235e6a1c3612b8d8f15112495086781c2e0",
       "approved_at": "2026-11-20T03:37:45.840164+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
+    },
+    "a1plus-unit-2-lesson-2-10-c007-prompt-e9ffcb162609f150a781": {
+      "take_id": "cad4ee1bed1b78476bc24d967c2830057821d90f5cc60a3816da94a975794cce",
+      "approved_at": "2026-12-02T00:21:44.959506+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
     },
     "a1plus-unit-2-lesson-2-10-c008-answer-6acba23ec50ad7e7108f": {
       "take_id": "082466e0705e7a975c33f410515fbd7f3727c395e9d68a6e2a38f63309c5a49f",
@@ -1292647,10 +1292730,20 @@
       "approved_at": "2026-12-02T00:21:36.118773+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
     },
+    "a1plus-unit-2-lesson-2-10-c008-prompt-460a19f6cc5090d21fdc": {
+      "take_id": "1933f34525ebe199d6328f497ad9413ca9aa9d8f8b02ecbaddd73a371a3c853f",
+      "approved_at": "2026-11-20T03:35:31.944462+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
     "a1plus-unit-2-lesson-2-10-c008-prompt-acffb47abc3c46de61e1": {
       "take_id": "2ed337dc5af875b13cac00ffe7dcdbcb65b9f6e53ab2fd4dc0c43cc3f5fda221",
       "approved_at": "2026-11-20T03:36:09.602991+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
+    },
+    "a1plus-unit-2-lesson-2-10-c009-answer-18ad4aad7239d08b1aaa": {
+      "take_id": "082466e0705e7a975c33f410515fbd7f3727c395e9d68a6e2a38f63309c5a49f",
+      "approved_at": "2026-11-20T03:33:56.378522+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
     },
     "a1plus-unit-2-lesson-2-10-c009-answer-3a180eaf8d0a162bfaea": {
       "take_id": "c8dca99b986a73d536d10d8cb5def847bae9501f6d5314f3970b42cbf5a672c5",
@@ -1292667,9 +1292760,19 @@
       "approved_at": "2026-11-20T03:40:37.522208+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
     },
+    "a1plus-unit-2-lesson-2-10-c009-prompt-ac0338c5361da4d43439": {
+      "take_id": "953fa3960a9e7a22a7838af9ed40b53721729aee75bd630368c4a9fc9710fd4a",
+      "approved_at": "2026-12-02T00:21:36.118773+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
     "a1plus-unit-2-lesson-2-10-c010-answer-9a2750bcc2d9deca66f5": {
       "take_id": "e91f51411b2fc1a00fd3ea94988af5f05ba2af941664e70aeecc309429405d72",
       "approved_at": "2026-11-20T03:41:16.672857+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
+    "a1plus-unit-2-lesson-2-10-c010-prompt-3d2d607f22dc68bac2b2": {
+      "take_id": "2ed337dc5af875b13cac00ffe7dcdbcb65b9f6e53ab2fd4dc0c43cc3f5fda221",
+      "approved_at": "2026-11-20T03:36:09.602991+00:00",
       "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
     },
     "a1plus-unit-2-lesson-2-10-c010-prompt-a7f66ec6c9a161efebed": {
@@ -1292692,9 +1292795,24 @@
       "approved_at": "2026-11-20T03:40:57.649777+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
     },
+    "a1plus-unit-2-lesson-2-10-c011-answer-54f87e17113a07afa487": {
+      "take_id": "e91f51411b2fc1a00fd3ea94988af5f05ba2af941664e70aeecc309429405d72",
+      "approved_at": "2026-11-20T03:41:16.672857+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
+    "a1plus-unit-2-lesson-2-10-c011-prompt-2564817903bdfa88d921": {
+      "take_id": "5fa459827631c29e570cb1414f421235e6a1c3612b8d8f15112495086781c2e0",
+      "approved_at": "2026-11-20T03:37:45.840164+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
+    },
     "a1plus-unit-2-lesson-2-10-c011-prompt-68c1354157c883c5f918": {
       "take_id": "9291c5da2952e82b686c925687cba928338cae5e7b12b752341910824e6da9ef",
       "approved_at": "2026-11-20T03:39:02.005972+00:00",
+      "approval_note": "Installed after explicit listening review of these exact bytes."
+    },
+    "a1plus-unit-2-lesson-2-10-c012-answer-9f7b6eca632686f39f7d": {
+      "take_id": "582de77687c330e716bc1fa7eb64256559700b73f6224475e599b9e0558c9794",
+      "approved_at": "2026-12-02T01:33:15.948471+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
     },
     "a1plus-unit-2-lesson-2-10-c012-answer-f4977694ae20db4abcb1": {
@@ -1292706,6 +1292824,11 @@
       "take_id": "3268e39efdee3e723d3d88fa7fc836b5863a0271d58b07d24c5954fed2a1885f",
       "approved_at": "2026-11-20T03:36:28.942027+00:00",
       "approval_note": "Installed after explicit listening review of these exact bytes."
+    },
+    "a1plus-unit-2-lesson-2-10-c013-answer-185ce8c5fb30f7a689b2": {
+      "take_id": "1540c402d9b0745a122d7288bb8f091f8935c80ea29e4c9cb4865f001cf6f579",
+      "approved_at": "2026-11-20T03:34:53.935671+00:00",
+      "approval_note": "Reuse the exact reviewed take for the same pinned voice and spoken text."
     },
     "a1plus-unit-2-lesson-2-10-c013-answer-864f8a7556e41e4b9c42": {
       "take_id": "1933f34525ebe199d6328f497ad9413ca9aa9d8f8b02ecbaddd73a371a3c853f",
