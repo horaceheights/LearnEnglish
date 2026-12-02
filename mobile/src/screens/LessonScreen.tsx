@@ -99,6 +99,8 @@ import {
 import { accountCheckpoints, loadAccountCheckpoint, scheduleAccountSync } from '../accountSync';
 import { progressScope } from '../accountSession';
 import { lessonStageColorForCard } from '../lessonStageTheme';
+import { LANGUAGE_FLAGS } from '../learnerLanguages';
+import { useLanguageTheme } from '../ui/LanguageTheme';
 import { sectionBriefingForBoundary, type SectionBriefing } from '../lessonSectionBriefing';
 import { LessonSectionBriefing } from '../components/LessonSectionBriefing';
 import { MissionChapterBreak } from '../components/MissionChapterBreak';
@@ -136,7 +138,7 @@ import { learnTranslationText, useLearnTranslationPreview } from '../hooks/useLe
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../optionTranslations';
 import { ui } from '../uiText';
-import { uiLanguageForLesson, useUiLanguage } from '../uiLanguage';
+import { targetLanguageForLesson, uiLanguageForLesson, useUiLanguage } from '../uiLanguage';
 import { localizeLesson } from '../helpLanguage';
 import type { LearnerProfile, Lesson, LessonCard } from '../types';
 
@@ -277,6 +279,11 @@ export function LessonScreen({
 }: Props) {
   // A course taught to English speakers runs this screen in English (2026-11-19).
   const lang = useUiLanguage();
+  // Language theme (2026-12-02): the header panel wears the tint, ring and flag of
+  // the language taught; the section name keeps its stage colour.
+  const languageTheme = useLanguageTheme();
+  const lessonTargetLanguage = targetLanguageForLesson(lessonId);
+  const languageFlag = lessonTargetLanguage ? LANGUAGE_FLAGS[lessonTargetLanguage] : null;
   // Keep one observed player for every ordinary lesson clip. Creating a new
   // native player per prompt/answer retains dozens of players by Completa and
   // can exhaust playback resources before the lesson screen is closed.
@@ -3547,11 +3554,12 @@ export function LessonScreen({
           styles.hero,
           useCompactPhoneLayout ? styles.heroCompact : null,
           isPortrait ? styles.heroPortrait : null,
+          { backgroundColor: languageTheme.tint, borderColor: languageTheme.accent },
         ]}>
           {isPortrait ? (
             <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-              <View style={styles.heroGlowCoral} />
-              <View style={styles.heroGlowMint} />
+              <View style={[styles.heroGlowCoral, { backgroundColor: languageTheme.accent }]} />
+              <View style={[styles.heroGlowMint, { backgroundColor: languageTheme.accent }]} />
               <View style={styles.heroGlowGold} />
             </View>
           ) : null}
@@ -3562,7 +3570,7 @@ export function LessonScreen({
                   accessibilityLabel={ui(lang, 'Volver a lecciones')}
                   accessibilityRole="button"
                   onPress={() => confirmLessonExit('previous')}
-                  style={styles.backButton}
+                  style={[styles.backButton, { borderColor: languageTheme.accent }]}
                 >
                   <BackArrowIcon />
                 </Pressable>
@@ -3578,7 +3586,7 @@ export function LessonScreen({
                   accessibilityLabel={ui(lang, 'Volver a lecciones')}
                   accessibilityRole="button"
                   onPress={() => confirmLessonExit('previous')}
-                  style={[styles.backButton, useCompactPhoneLayout ? styles.backButtonCompact : null]}
+                  style={[styles.backButton, useCompactPhoneLayout ? styles.backButtonCompact : null, { borderColor: languageTheme.accent }]}
                 >
                   <BackArrowIcon />
                 </Pressable>
@@ -3619,6 +3627,7 @@ export function LessonScreen({
               onPress={help.open}
               style={[
                 styles.helpButton,
+                { borderColor: languageTheme.accent },
                 useCompactPhoneLayout ? styles.helpButtonCompact : null,
                 showHelp ? styles.helpButtonActive : null,
               ]}
@@ -3656,7 +3665,8 @@ export function LessonScreen({
           ) : null}
           {!missionExperience ? <View style={styles.lessonContext}>
             <Text numberOfLines={1} style={styles.lessonLocation}>
-              {lessonLocation}
+              {languageFlag ? <Text accessible={false}>{languageFlag}{'  '}</Text> : null}
+              <Text style={{ color: languageTheme.ink }}>{lessonLocation}</Text>
             </Text>
             <Text accessibilityRole="header" style={[
               styles.stage,
@@ -3696,6 +3706,7 @@ export function LessonScreen({
       {usesLessonPhoneLandscape ? <LessonLandscapeRail
         location={lessonLocation} stage={lessonStageLabel(lesson.id, currentCard.stage, lang)}
         color={activeStageColor || '#279487'} progress={`${cardIndex + 1} / ${lesson.cards.length}`}
+        flag={languageFlag} theme={languageTheme}
         onBack={() => confirmLessonExit('previous')} onHome={() => confirmLessonExit('home')}
         onMenu={() => setShowMissionLandscapeMenu(true)}
         imageUrl={isSentenceCard ? activeTurnImageUrl || currentCard.prompt_image_url : null} clockCues={isSentenceCard ? visualClockCues : undefined}
@@ -4059,8 +4070,8 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 7,
   },
-  heroGlowCoral: { backgroundColor: '#f7b7a7', borderRadius: 90, height: 150, left: -45, opacity: 0.24, position: 'absolute', top: -65, width: 150 },
-  heroGlowMint: { backgroundColor: '#a9dfcf', borderRadius: 100, bottom: -75, height: 180, opacity: 0.3, position: 'absolute', right: -55, width: 180 },
+  heroGlowCoral: { backgroundColor: '#f7b7a7', borderRadius: 90, height: 150, left: -45, opacity: 0.1, position: 'absolute', top: -65, width: 150 },
+  heroGlowMint: { backgroundColor: '#a9dfcf', borderRadius: 100, bottom: -75, height: 180, opacity: 0.12, position: 'absolute', right: -55, width: 180 },
   heroGlowGold: { backgroundColor: '#f4cf72', borderRadius: 65, height: 110, opacity: 0.2, position: 'absolute', right: 75, top: -55, width: 110 },
   heroTop: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
   heroTopPortrait: { minHeight: 48, position: 'relative' },

@@ -50,6 +50,7 @@ import { ProfileScreen } from './src/screens/ProfileScreen';
 import { useAppFonts } from './src/theme/fonts';
 import type { LearnerProfile } from './src/types';
 import { ScreenTransition } from './src/ui/ScreenTransition';
+import { LanguageThemeProvider } from './src/ui/LanguageTheme';
 import {
   canUseEasUpdates,
   consumeCompletedUpdateMessage,
@@ -238,6 +239,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     return (
       <ScreenTransition key={`lesson-${screen.lessonId}`}>
       <UiLanguageContext.Provider value={lessonHelp}>
+      <LanguageThemeProvider target={targetLanguageForLesson(screen.lessonId)}>
       <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
         lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
       <LessonContentGate key={`gate-${screen.lessonId}`} lang={lessonHelp} lessonId={screen.lessonId}
@@ -260,6 +262,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       />
       </LessonContentGate>
       </LessonPracticeFrame>
+      </LanguageThemeProvider>
       </UiLanguageContext.Provider>
       </ScreenTransition>
     );
