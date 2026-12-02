@@ -2,7 +2,7 @@
   "schema_version": 2,
   "provider": "ElevenLabs Sound Effects",
   "generated_on": "2026-09-07",
-  "provider_generation_count": 8,
+  "provider_generation_count": 14,
   "generation_settings": {
     "duration_seconds": "2.2 for frequent cues, 3.2 for opening, 4.2 for finale",
     "prompt_influence_percent": 30,
@@ -97,6 +97,18 @@
       "peak_dbfs": -5.5,
       "rms_dbfs": -24.2,
       "prompt": "Real family courtyard celebration ambience, gentle handclaps and joyful movement, warm acoustic guitar and marimba flourish resolving brightly, heartfelt polished ending. No speech, no crowd chant, no electronic bleeps."
+    },
+    {
+      "file": "rule-buzz-v1.mp3",
+      "role": "prohibit sign: a rule someone is told not to break (Don't ...), before the line is spoken",
+      "duration_seconds": 1.26,
+      "source_variation": 2,
+      "sha256": "7bd077af480b6698ddaa75650be265d8cd0058f0dc817457c68c49199a5f37ae",
+      "peak_dbfs": -4.0,
+      "rms_dbfs": -12.8,
+      "generated_on": "2026-12-01",
+      "prompt": "Game show wrong answer buzzer pressed twice: one short low buzz, half a second of silence, then a second longer low buzz. Round and warm, like a friendly quiz show telling a player no. Clean and dry, no voice, no music, no siren, no high beeps.",
+      "edit": "Every take returned one blast, so two ElevenLabs takes of this prompt (1.8 s, prompt influence 85%) were joined: the first 0.40 s of take 2 (short baang, 0-0.33 s), then the first 0.62 s of take 1 (long baaang) starting at 0.52 s, each with a short fade, peak-matched to -4 dBFS. No synthesized sound was added. The sign blinks on these two blasts (RULE_BUZZ_HITS in mobile/src/prohibitSign.ts)."
     }
   ]
 }

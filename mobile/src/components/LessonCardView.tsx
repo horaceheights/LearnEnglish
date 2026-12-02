@@ -20,6 +20,7 @@ import type { ChoiceOption, LessonCard, TeachingClock } from '../types';
 import { visibleClockCues } from '../teachingClock';
 import { teachingOptionImageUrl, visibleTurnImageUrl } from '../lessonTurnImages';
 import { timelineFocus } from '../photoTimeline';
+import { learnProhibitSign } from '../prohibitSign';
 import { optionSpeaker } from '../speakerBubble';
 import {
   LESSON_MEDIA_FRAME_STYLE,
@@ -74,6 +75,8 @@ type Props = {
   /** Who is talking in the card's own photo now, and whether their voice is playing. */
   speakerRole?: string | null;
   speaking?: boolean;
+  /** Bumped when the rule buzzer starts, so a Learn photo's prohibit sign blinks with it. */
+  prohibitBlinkKey?: number;
   card: LessonCard;
   level: string;
   lessonId: string;
@@ -116,6 +119,7 @@ export function LessonCardView({
   clockCues,
   speakerRole = null,
   speaking = false,
+  prohibitBlinkKey = 0,
   card,
   level,
   lessonId,
@@ -154,6 +158,7 @@ export function LessonCardView({
   const reduceMotion = useReducedMotion();
   const isPronunciation = card.stage === 'Pronunciation Practice' || card.stage === 'Speak';
   const teachingImageUrl = teachingOptionImageUrl(card, playingTurnImageUrl);
+  const learnSign = useMemo(() => learnProhibitSign(card), [card]);
   const activeTurnImageUrl = teachingImageUrl ? null : visibleTurnImageUrl(card, playingTurnImageUrl);
   const isMissionVoiceGate = Boolean(missionVoiceGate);
   const isGrammar = card.stage === 'Grammar' || card.stage === 'New Grammar' || card.stage === 'Use';
@@ -781,6 +786,8 @@ export function LessonCardView({
                             clockCues={visibleClockCues(card, card.options.length === 1 ? clockCues : option.clock_cues, result === 'correct')}
                             speakerRole={card.options.length === 1 ? speakerRole : optionSpeaker(card, option.image_url)}
                             speaking={card.options.length === 1 && speaking}
+                            prohibitSign={learnSign && (teachingImageUrl || option.image_url) === learnSign.imageUrl
+                              ? { anchor: learnSign.anchor, blinkKey: prohibitBlinkKey } : null}
                             onLoad={card.stage === 'Learn' && card.options.length === 1 ? onTeachingImageReady : undefined}
                             sourceOverride={card.options.length === 2 ? actionVideo?.posterSource : undefined}
                           />}

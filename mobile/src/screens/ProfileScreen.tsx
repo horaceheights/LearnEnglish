@@ -20,6 +20,7 @@ import { persistProfile, profileFromUser } from '../profile';
 import courseCatalogs from '../generated/course-catalogs.json';
 import {
   DAILY_MINUTE_CHOICES,
+  LANGUAGE_FLAGS,
   LANGUAGE_NATIVE_NAMES,
   languageOffers,
   learnerLanguages,
@@ -28,7 +29,7 @@ import {
 } from '../learnerLanguages';
 import { colors, radii, spacing, typography } from '../theme';
 import type { LearnerProfile } from '../types';
-import { AppText, Button, Card, Choice } from '../ui';
+import { AppText, Button, Card, Choice, LanguageThemeProvider, useLanguageTheme } from '../ui';
 import { ui, type UiLanguage } from '../uiText';
 
 type Props = {
@@ -141,8 +142,10 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
         const editing = editingLanguage?.target === entry.target ? editingLanguage : null;
         const helpChoices = OFFERS.find(offer => offer.target === entry.target)?.help || [entry.help];
         return (
-          <Card key={entry.target} style={styles.languageCard}>
+          <LanguageThemeProvider key={entry.target} target={entry.target}>
+          <Card selected={Boolean(editing)} style={styles.languageCard}>
             <View style={styles.languageHeader}>
+              <LanguageFlag flag={LANGUAGE_FLAGS[entry.target]} />
               <View style={styles.languageCopy}>
                 <AppText variant="heading">{LANGUAGE_NATIVE_NAMES[entry.target]}</AppText>
                 <AppText color={colors.ink.secondary} variant="label">
@@ -180,6 +183,7 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
               </View>
             ) : null}
           </Card>
+          </LanguageThemeProvider>
         );
       })}
     </View>
@@ -247,6 +251,17 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
   );
 }
 
+// Each language card shows its flag on the language's tint and ring (2026-12-02).
+function LanguageFlag({ flag }: { flag: string }) {
+  const theme = useLanguageTheme();
+  return (
+    <View accessible={false} importantForAccessibility="no-hide-descendants"
+      style={[styles.flagTile, { backgroundColor: theme.tint, borderColor: theme.accent }]}>
+      <AppText variant="title">{flag}</AppText>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   safeArea: { backgroundColor: colors.surface.page, flex: 1 },
   page: { flex: 1 },
@@ -263,6 +278,7 @@ const styles = StyleSheet.create({
   languageCard: { gap: spacing.md },
   languageHeader: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
   languageCopy: { flex: 1, gap: 2, minWidth: 0 },
+  flagTile: { alignItems: 'center', borderRadius: radii.pill, borderWidth: 2, height: 44, justifyContent: 'center', width: 44 },
   editor: { gap: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   actions: { gap: spacing.sm, marginTop: spacing.sm },
