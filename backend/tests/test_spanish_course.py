@@ -102,7 +102,8 @@ class SpanishA1PlusTests(unittest.TestCase):
         self.assertNotIn("está yendo", " ".join(o.label for o in self.card2(1, "A2").options))
         # Short answers repeat the verb of the question, and "Yes, I do. I have headphones." says it once.
         self.assertEqual(self.card2(3, "A2").audio_text, "¿Tienes audífonos? Sí, tengo audífonos.")
-        self.assertEqual(self.card2(3, "A6").audio_text, "Sí, él tiene un reloj.")
+        # Listen plays the question before a short answer (user decision 2026-12-01).
+        self.assertEqual(self.card2(3, "A6").audio_text, "¿Luis tiene un reloj? Sí, él tiene un reloj.")
 
     def test_unit_2_uses_the_es_a1_mexican_words(self):
         text = " ".join(c.audio_text or "" for l in self.lessons.values() if l.unit_id == "es-a1-plus-unit-2" for c in l.cards)

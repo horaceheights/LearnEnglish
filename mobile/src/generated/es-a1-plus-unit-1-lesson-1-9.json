@@ -1147,24 +1147,48 @@
           "spanish_translation": "No, she doesn't."
         }
       ],
-      "audio_text": "No, \u00e9l no toma t\u00e9.",
+      "audio_text": "\u00bfTu abuelo toma t\u00e9? No, \u00e9l no toma t\u00e9.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "No, he doesn't.",
       "pedagogy_note": "Story beat 03: No, he doesn't.",
-      "audio_speaker": "es-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "\u00bfTu abuelo toma t\u00e9?",
+          "speaker_role": "es-co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+        },
+        {
+          "text": "No, \u00e9l no toma t\u00e9.",
+          "speaker_role": "es-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-dff933acca293da378c1",
-          "purpose": "prompt",
+          "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-turn-1-c2cb47570b443109eb1f",
+          "purpose": "prompt-turn-1",
+          "text": "\u00bfTu abuelo toma t\u00e9?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
+          "semantic_role": "question",
+          "speaker_role": "es-co-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-turn-2-7e0e0fcb721588734947",
+          "purpose": "prompt-turn-2",
           "text": "No, \u00e9l no toma t\u00e9.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:a1e2c44a5cbc1b54c50c",
+          "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
           "semantic_role": "teacher",
           "speaker_role": "es-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
