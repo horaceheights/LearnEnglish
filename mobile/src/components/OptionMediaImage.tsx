@@ -1,8 +1,10 @@
 import { Image, StyleSheet, type ImageSourcePropType } from 'react-native';
 
 import { lessonOptionImageSource } from '../lessonImageSources';
+import type { ProhibitAnchor } from '../prohibitSign';
 import { speakerAnchor } from '../speakerBubble';
 import type { TeachingClock } from '../types';
+import { ProhibitSign } from './ProhibitSign';
 import { SpeakerBubble } from './SpeakerBubble';
 import { TeachingClocks } from './TeachingClocks';
 
@@ -18,6 +20,7 @@ export function OptionMediaImage({
   clockCues,
   speakerRole,
   speaking = false,
+  prohibitSign = null,
 }: {
   accessibilityLabel?: string;
   imageUrl: string;
@@ -28,6 +31,8 @@ export function OptionMediaImage({
   /** Who is talking in this photo now; a bubble marks them, alone or with others. */
   speakerRole?: string | null;
   speaking?: boolean;
+  /** The prohibit sign over the forbidden action, and the blink that rings with its buzzer. */
+  prohibitSign?: { anchor: ProhibitAnchor; blinkKey: number } | null;
 }) {
   const source = sourceOverride ?? lessonOptionImageSource(imageUrl);
   const resolvedSource = Image.resolveAssetSource(source);
@@ -52,6 +57,7 @@ export function OptionMediaImage({
       onLoad={onLoad}
       style={[styles.fill, poster ? styles.poster : null]}
     /><TeachingClocks cues={clockCues} />
+    {sourceIsThreeByTwo && prohibitSign ? <ProhibitSign anchor={prohibitSign.anchor} blinkKey={prohibitSign.blinkKey} /> : null}
     {sourceIsThreeByTwo ? <SpeakerBubble anchor={speakerAnchor(imageUrl, speakerRole)} speaking={speaking} /> : null}</>
   );
 }
