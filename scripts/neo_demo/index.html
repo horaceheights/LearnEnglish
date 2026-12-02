@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo face comparison</title>
+<style>
+  :root { --bg:#fbf6ec; --card:#fff; --ink:#1f2a37; --muted:#667085; --line:#e6dfd0; --orange:#f28c28; --blue:#2b6cb0; --bad:#b42318; --ok:#067647; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding:20px 16px 4px; max-width:1180px; margin:0 auto; }
+  h1 { margin:0; font-size:24px; } h1 b { color:var(--orange); }
+  header p { margin:6px 0 0; color:var(--muted); max-width:70ch; }
+  main { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; padding:16px; max-width:1180px; margin:0 auto; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; min-width:0; }
+  h2 { margin:0; font-size:18px; } h2 small { font-weight:400; color:var(--muted); font-size:13px; }
+  .stage { position:relative; aspect-ratio:4/3; background:#11161d; border-radius:10px; overflow:hidden; display:grid; place-items:center; color:#9aa4b2; }
+  .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
+  label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); flex:1 1 130px; min-width:0; }
+  label.check { flex-direction:row; align-items:center; gap:6px; flex:0 0 auto; font-size:13px; }
+  select { font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); min-width:0; }
+  button { font:inherit; font-weight:600; padding:9px 16px; border-radius:9px; border:0; background:var(--blue); color:#fff; cursor:pointer; }
+  button.stop { background:var(--bad); } button:disabled { opacity:.45; cursor:not-allowed; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+  .stat { background:var(--bg); border-radius:9px; padding:8px; text-align:center; min-width:0; }
+  .stat b { display:block; font-size:17px; font-variant-numeric:tabular-nums; } .stat span { font-size:11px; color:var(--muted); }
+  .note { font-size:13px; color:var(--muted); margin:0; } .note.bad { color:var(--bad); } .note.ok { color:var(--ok); }
+  .log { height:170px; overflow:auto; background:var(--bg); border-radius:9px; padding:8px 10px; font-size:14px; }
+  .log p { margin:0 0 6px; } .log .you { color:var(--blue); } .log .neo b { color:var(--orange); }
+  details { font-size:12px; color:var(--muted); } details pre { max-height:160px; overflow:auto; white-space:pre-wrap; word-break:break-word; margin:6px 0 0; }
+  footer { max-width:1180px; margin:0 auto; padding:0 16px 24px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><b>Neo</b> face comparison</h1>
+  <p>Talk to the same Neo with two different live faces. Both use the same ElevenLabs conversation, reviewing <strong id="unit">the unit</strong>. One face runs at a time. Neo is an AI; cost figures are estimates.</p>
+</header>
+<main>
+  <section id="liveavatar">
+    <h2>HeyGen LiveAvatar <small>official ElevenLabs pairing</small></h2>
+    <div class="stage"><span>Not started</span><video autoplay playsinline></video><audio autoplay></audio></div>
+    <div class="row">
+      <label>Face<select data-face></select></label>
+      <label>Voice<select data-voice></select></label>
+      <label class="check"><input type="checkbox" data-sandbox> Free test face (1 minute)</label>
+    </div>
+    <div class="row"><button data-start disabled>Start</button><button class="stop" data-stop disabled>Stop</button></div>
+    <p class="note" data-note>Loading the course…</p>
+    <div class="stats">
+      <div class="stat"><b data-time>0:00</b><span>time</span></div>
+      <div class="stat"><b data-cost>$0.00</b><span>est. cost</span></div>
+      <div class="stat"><b data-delay>–</b><span>reply delay</span></div>
+      <div class="stat"><b data-replies>0</b><span>your replies</span></div>
+    </div>
+    <div class="log" data-log></div>
+    <details><summary>Raw events</summary><pre data-raw></pre></details>
+  </section>
+  <section id="simli">
+    <h2>Simli <small>cheaper face</small></h2>
+    <div class="stage"><span>Not started</span><video autoplay playsinline></video><audio autoplay></audio></div>
+    <div class="row">
+      <label>Face<select data-face></select></label>
+      <label>Voice<select data-voice></select></label>
+    </div>
+    <div class="row"><button data-start disabled>Start</button><button class="stop" data-stop disabled>Stop</button></div>
+    <p class="note" data-note>Loading the course…</p>
+    <div class="stats">
+      <div class="stat"><b data-time>0:00</b><span>time</span></div>
+      <div class="stat"><b data-cost>$0.00</b><span>est. cost</span></div>
+      <div class="stat"><b data-delay>–</b><span>reply delay</span></div>
+      <div class="stat"><b data-replies>0</b><span>your replies</span></div>
+    </div>
+    <div class="log" data-log></div>
+    <details><summary>Raw events</summary><pre data-raw></pre></details>
+  </section>
+</main>
+<footer>Reply delay = from the moment you stop talking to the moment Neo is heard, measured in this browser (average of the session, last value in brackets). Use headphones for a clean measurement.</footer>
+
+<script type="module">
+const LIVEKIT = 'https://esm.sh/livekit-client@2';
+const SIMLI = 'https://esm.sh/simli-client@3';
+let config = { cost_per_minute: {}, reply_limit: 6 };
+let active = null;
+
+async function post(path, body) {
+  const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+  return data;
+}
+
+// Finds a value by key anywhere in a provider event, because the wrappers differ per provider.
+function dig(value, key) {
+  if (!value || typeof value !== 'object') return undefined;
+  if (typeof value[key] === 'string') return value[key];
+  for (const child of Object.values(value)) { const found = dig(child, key); if (found !== undefined) return found; }
+  return undefined;
+}
+
+function fill(select, items, first) {
+  select.replaceChildren();
+  if (first) select.add(new Option(first, ''));
+  for (const item of items) select.add(new Option(item.name, item.id));
+}
+
+// Measures the pause between the learner going quiet and Neo becoming audible.
+class DelayMeter {
+  constructor(onDelay) { this.onDelay = onDelay; this.context = new AudioContext(); this.values = []; }
+  analyser(track) {
+    const node = this.context.createAnalyser(); node.fftSize = 1024;
+    this.context.createMediaStreamSource(new MediaStream([track])).connect(node);
+    return node;
+  }
+  level(node) {
+    if (!node) return 0;
+    const data = new Float32Array(node.fftSize); node.getFloatTimeDomainData(data);
+    let sum = 0; for (const sample of data) sum += sample * sample;
+    return Math.sqrt(sum / data.length);
+  }
+  watchMic(track) { this.mic = this.analyser(track); this.run(); }
+  watchOutput(track) { this.out = this.analyser(track); }
+  // Fallback when the face's audio is not exposed as a stream.
+  outputStarted() { if (!this.out) this.mark(performance.now()); }
+  mark(now) {
+    if (this.userSpoke && now - this.lastUser < 15000) {
+      this.values.push(now - this.lastUser);
+      this.onDelay(this.values);
+    }
+    this.userSpoke = false;
+  }
+  run() {
+    this.timer = setInterval(() => {
+      const now = performance.now();
+      const outLoud = this.level(this.out) > 0.02;
+      if (outLoud) {
+        if (!this.outWasLoud && now - (this.lastOut || 0) > 500) this.mark(now);
+        this.lastOut = now;
+      } else if (now - (this.lastOut || 0) > 300 && this.level(this.mic) > 0.03) {
+        // Mic is ignored while Neo talks, so speaker echo is not counted as the learner.
+        this.lastUser = now; this.userSpoke = true;
+      }
+      this.outWasLoud = outLoud;
+    }, 40);
+  }
+  close() { clearInterval(this.timer); this.context.close().catch(() => {}); }
+}
+
+class Panel {
+  constructor(id) {
+    this.id = id; this.root = document.getElementById(id);
+    const pick = (name) => this.root.querySelector(`[data-${name}]`);
+    Object.assign(this, { face: pick('face'), voice: pick('voice'), startButton: pick('start'), stopButton: pick('stop'),
+      note: pick('note'), time: pick('time'), cost: pick('cost'), delay: pick('delay'), replies: pick('replies'),
+      log: pick('log'), raw: pick('raw'), video: this.root.querySelector('video'), audio: this.root.querySelector('audio'),
+      placeholder: this.root.querySelector('.stage span') });
+    this.startButton.onclick = () => this.start();
+    this.stopButton.onclick = () => this.stop('Stopped.');
+  }
+  say(text, kind = '') { this.note.textContent = text; this.note.className = 'note ' + kind; }
+  line(who, text) {
+    if (!text) return;
+    const row = document.createElement('p'); row.className = who;
+    const name = document.createElement('b'); name.textContent = who === 'you' ? 'You: ' : 'Neo: ';
+    row.append(name, text); this.log.append(row); this.log.scrollTop = this.log.scrollHeight;
+    if (who === 'you') this.replies.textContent = `${++this.count}/${config.reply_limit}`;
+  }
+  event(type, body) {
+    const text = `${type} ${JSON.stringify(body ?? '').slice(0, 220)}\n`;
+    this.raw.textContent = (this.raw.textContent + text).slice(-9000);
+  }
+  async start() {
+    if (active) return;
+    active = this; this.count = 0; this.log.replaceChildren(); this.raw.textContent = '';
+    this.replies.textContent = '0'; this.delay.textContent = '–';
+    document.querySelectorAll('[data-start]').forEach((button) => { button.disabled = true; });
+    this.say('Connecting…');
+    try {
+      this.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      this.meter = new DelayMeter((values) => {
+        const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+        this.delay.textContent = `${(average / 1000).toFixed(1)}s (${(values.at(-1) / 1000).toFixed(1)})`;
+      });
+      this.meter.watchMic(this.micStream.getAudioTracks()[0]);
+      await this.connect();
+      this.placeholder.hidden = true; this.stopButton.disabled = false;
+      this.began = performance.now();
+      this.clock = setInterval(() => {
+        const seconds = (performance.now() - this.began) / 1000;
+        this.time.textContent = `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+        this.cost.textContent = '$' + (seconds / 60 * (config.cost_per_minute[this.id] || 0)).toFixed(2);
+      }, 500);
+      this.say('Live. Say hello to Neo.', 'ok');
+    } catch (error) {
+      await this.stop(error.message || String(error), 'bad');
+    }
+  }
+  async stop(message, kind = '') {
+    if (active !== this) return;
+    clearInterval(this.clock);
+    try { await this.disconnect(); } catch (error) { console.warn(error); }
+    this.meter?.close(); this.meter = null;
+    this.micStream?.getTracks().forEach((track) => track.stop()); this.micStream = null;
+    this.video.srcObject = null; this.placeholder.hidden = false;
+    this.stopButton.disabled = true; active = null;
+    refreshButtons(); this.say(message, kind);
+  }
+}
+
+class LiveAvatarPanel extends Panel {
+  async connect() {
+    const { Room, RoomEvent, Track } = await import(LIVEKIT);
+    const sandbox = this.root.querySelector('[data-sandbox]').checked;
+    const session = await post('/session/liveavatar', { avatar_id: this.face.value, voice_id: this.voice.value, sandbox });
+    this.sessionId = session.session_id;
+    this.room = new Room({ adaptiveStream: true });
+    this.room.on(RoomEvent.TrackSubscribed, (track) => {
+      if (track.kind === Track.Kind.Video) track.attach(this.video);
+      if (track.kind === Track.Kind.Audio) { track.attach(this.audio); this.meter?.watchOutput(track.mediaStreamTrack); }
+    });
+    this.room.on(RoomEvent.DataReceived, (payload, participant, kind, topic) => {
+      let message; try { message = JSON.parse(new TextDecoder().decode(payload)); } catch { return; }
+      const type = message.elevenlabs_event_type || message.event_type || topic;
+      this.event(type, message.data ?? message);
+      if (type === 'user_transcript') this.line('you', dig(message, 'user_transcript'));
+      if (type === 'agent_response') this.line('neo', dig(message, 'agent_response'));
+      if (/session[._]stopped/.test(type)) this.stop('Session ended: ' + (dig(message, 'stop_reason') || dig(message, 'end_reason') || 'closed'));
+    });
+    this.room.on(RoomEvent.Disconnected, () => this.stop('Disconnected.'));
+    await this.room.connect(session.livekit_url, session.livekit_token);
+    await this.room.localParticipant.setMicrophoneEnabled(true);
+  }
+  async disconnect() {
+    const room = this.room; this.room = null;
+    if (room) { room.removeAllListeners(); await room.disconnect(); }
+    if (this.sessionId) { const id = this.sessionId; this.sessionId = null; await post('/session/liveavatar/stop', { session_id: id }).catch(() => {}); }
+  }
+}
+
+const WORKLET = `registerProcessor('pcm', class extends AudioWorkletProcessor {
+  process(inputs) { const channel = inputs[0][0]; if (channel) this.port.postMessage(channel.slice(0)); return true; } });`;
+const toBase64 = (bytes) => { let text = ''; for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(text); };
+const fromBase64 = (text) => Uint8Array.from(atob(text), (char) => char.charCodeAt(0));
+
+class SimliPanel extends Panel {
+  async connect() {
+    const { SimliClient, LogLevel } = await import(SIMLI);
+    const session = await post('/session/simli', { face_id: this.face.value });
+    // The face starts first so Neo's greeting is not lost.
+    this.simli = new SimliClient(session.simli_token, this.video, this.audio, null, LogLevel.ERROR);
+    this.simli.on('error', (detail) => this.stop('Simli error: ' + detail, 'bad'));
+    await this.simli.start();
+    const track = this.audio.srcObject?.getAudioTracks?.()[0];
+    if (track) this.meter.watchOutput(track);
+    await new Promise((resolve, reject) => {
+      this.socket = new WebSocket(session.signed_url);
+      this.socket.onerror = () => reject(new Error('Could not reach the ElevenLabs agent.'));
+      this.socket.onopen = () => {
+        const init = { type: 'conversation_initiation_client_data', dynamic_variables: session.dynamic_variables };
+        if (this.voice.value) init.conversation_config_override = { tts: { voice_id: this.voice.value } };
+        this.socket.send(JSON.stringify(init)); resolve();
+      };
+    });
+    this.socket.onclose = (event) => this.stop('Conversation ended' + (event.reason ? ': ' + event.reason : '.'));
+    this.socket.onmessage = (event) => this.handle(JSON.parse(event.data));
+  }
+  handle(message) {
+    if (message.type === 'audio') {
+      if (this.quiet) { this.quiet = false; this.meter?.outputStarted(); }
+      this.simli?.sendAudioData(fromBase64(message.audio_event.audio_base_64));
+      return;
+    }
+    if (message.type === 'ping') { this.socket.send(JSON.stringify({ type: 'pong', event_id: message.ping_event.event_id })); return; }
+    this.event(message.type, message);
+    if (message.type === 'conversation_initiation_metadata') {
+      const formats = message.conversation_initiation_metadata_event;
+      if (formats.agent_output_audio_format !== 'pcm_16000' || formats.user_input_audio_format !== 'pcm_16000') {
+        this.stop('The Simli agent must use 16 kHz audio. Run setup_agent.py again.', 'bad'); return;
+      }
+      this.capture();
+    }
+    if (message.type === 'user_transcript') { this.quiet = true; this.line('you', dig(message, 'user_transcript')); }
+    if (message.type === 'agent_response') this.line('neo', dig(message, 'agent_response'));
+    if (message.type === 'interruption') { this.quiet = true; this.simli?.ClearBuffer(); }
+    if (message.type === 'client_error') this.stop('ElevenLabs: ' + (dig(message, 'message') || 'error'), 'bad');
+  }
+  async capture() {
+    this.context = new AudioContext({ sampleRate: 16000 });
+    await this.context.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' })));
+    const node = new AudioWorkletNode(this.context, 'pcm');
+    let pending = [];
+    node.port.onmessage = ({ data }) => {
+      pending.push(data);
+      if (pending.length < 12 || this.socket?.readyState !== WebSocket.OPEN) return; // ~100 ms per message
+      const pcm = new Int16Array(pending.reduce((total, chunk) => total + chunk.length, 0));
+      let offset = 0;
+      for (const chunk of pending) for (const sample of chunk) pcm[offset++] = Math.max(-1, Math.min(1, sample)) * 0x7fff;
+      pending = [];
+      this.socket.send(JSON.stringify({ user_audio_chunk: toBase64(new Uint8Array(pcm.buffer)) }));
+    };
+    this.context.createMediaStreamSource(this.micStream).connect(node);
+  }
+  async disconnect() {
+    const { socket, simli, context } = this;
+    this.socket = this.simli = this.context = null; this.quiet = true;
+    if (socket) { socket.onclose = null; socket.close(); }
+    await context?.close().catch(() => {});
+    await simli?.stop?.().catch(() => {});
+  }
+}
+
+const panels = { liveavatar: new LiveAvatarPanel('liveavatar'), simli: new SimliPanel('simli') };
+
+function refreshButtons() {
+  for (const [id, panel] of Object.entries(panels)) panel.startButton.disabled = Boolean(active) || (config[id]?.missing || []).length > 0;
+}
+
+window.addEventListener('pagehide', () => {
+  if (active?.sessionId) navigator.sendBeacon('/session/liveavatar/stop', new Blob([JSON.stringify({ session_id: active.sessionId })], { type: 'application/json' }));
+});
+
+try {
+  config = await (await fetch('/config')).json();
+  document.getElementById('unit').textContent = config.unit_title;
+  for (const [id, panel] of Object.entries(panels)) {
+    fill(panel.voice, config.voices, 'Agent default');
+    const missing = config[id].missing;
+    panel.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
+  }
+  fill(panels.liveavatar.face, config.liveavatar.avatars);
+  if (config.liveavatar.default_avatar) panels.liveavatar.face.value = config.liveavatar.default_avatar;
+  fill(panels.simli.face, config.simli.faces);
+} catch (error) {
+  for (const panel of Object.values(panels)) panel.say('Could not load the demo settings.', 'bad');
+}
+refreshButtons();
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Local page for comparing two live lip-synced faces for Neo. Never deployed.
+
+    python scripts/neo_demo/server.py            # then open http://127.0.0.1:8765
+
+Provider keys stay in this process; the page only receives short-lived session tokens.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+import httpx
+import uvicorn
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import neo_common as neo
+
+app = FastAPI(title="Neo avatar demo", docs_url=None, redoc_url=None, openapi_url=None)
+PAGE = Path(__file__).with_name("index.html")
+state: dict = {}
+
+
+def variables() -> dict:
+    if "variables" not in state:
+        state["variables"] = neo.unit_variables()
+    return state["variables"]
+
+
+def missing(provider: str) -> list[str]:
+    needed = {"liveavatar": ["LIVEAVATAR_API_KEY", "LIVEAVATAR_ELEVENLABS_SECRET_ID"],
+              "simli": ["SIMLI_API_KEY"]}[provider]
+    names = [name for name in needed if not os.getenv(name)]
+    if not neo.elevenlabs_key():
+        names.insert(0, "ELEVENLABS_AGENTS_API_KEY")
+    return names
+
+
+def provider_error(response: httpx.Response, what: str):
+    # Provider text only; request headers (the keys) are never echoed.
+    raise HTTPException(502, f"{what}: HTTP {response.status_code} {response.text[:300]}")
+
+
+async def agent_id(provider: str) -> str:
+    agents = state.setdefault("agents", {})
+    if provider not in agents:
+        async with httpx.AsyncClient(timeout=20) as client:
+            response = await client.get(f"{neo.ELEVENLABS_API}/v1/convai/agents",
+                                        headers={"xi-api-key": neo.elevenlabs_key()},
+                                        params={"search": "Neo demo", "page_size": 100})
+        if response.status_code != 200:
+            provider_error(response, "ElevenLabs agent lookup")
+        for item in response.json().get("agents", []):
+            for name in neo.AGENT_FORMATS:
+                if item["name"] == neo.agent_name(name):
+                    agents[name] = item["agent_id"]
+    if provider not in agents:
+        raise HTTPException(409, "Run python scripts/neo_demo/setup_agent.py first.")
+    return agents[provider]
+
+
+def ready(provider: str):
+    names = missing(provider)
+    if names:
+        raise HTTPException(409, "Missing in backend/.env: " + ", ".join(names))
+
+
+@app.get("/")
+def page():
+    return FileResponse(PAGE, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/config")
+async def config():
+    avatars = []
+    if os.getenv("LIVEAVATAR_API_KEY"):
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                response = await client.get(f"{neo.LIVEAVATAR_API}/v1/avatars/public",
+                                            headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]},
+                                            params={"page_size": 100})
+            if response.status_code == 200:
+                avatars = [{"id": item["id"], "name": item.get("name") or item["id"],
+                            "preview": item.get("preview_url")}
+                           for item in response.json()["data"]["results"] if item.get("status") == "ACTIVE"]
+        except (httpx.HTTPError, KeyError, TypeError, ValueError):
+            avatars = []
+    return {
+        "unit_title": variables()["unit_title"],
+        "reply_limit": neo.REPLY_LIMIT,
+        "voices": neo.voices(),
+        "cost_per_minute": neo.COST_PER_MINUTE,
+        "liveavatar": {"missing": missing("liveavatar"), "avatars": avatars,
+                       "default_avatar": os.getenv("LIVEAVATAR_AVATAR_ID", "")},
+        "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES},
+    }
+
+
+class LiveAvatarStart(BaseModel):
+    avatar_id: str = Field(default="", max_length=80)
+    voice_id: str = Field(default="", max_length=80)
+    sandbox: bool = False
+
+
+@app.post("/session/liveavatar")
+async def start_liveavatar(payload: LiveAvatarStart):
+    ready("liveavatar")
+    agent = {"secret_id": os.environ["LIVEAVATAR_ELEVENLABS_SECRET_ID"],
+             "agent_id": await agent_id("liveavatar"), "dynamic_variables": variables()}
+    if payload.voice_id:
+        agent["voice_id"] = payload.voice_id
+    avatar = neo.LIVEAVATAR_SANDBOX_AVATAR if payload.sandbox else payload.avatar_id
+    if not avatar:
+        raise HTTPException(422, "Choose a face first.")
+    body = {"mode": "LITE", "avatar_id": avatar, "is_sandbox": payload.sandbox,
+            "max_session_duration": neo.MAX_SESSION_SECONDS, "elevenlabs_agent_config": agent}
+    async with httpx.AsyncClient(timeout=40) as client:
+        token = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/token", json=body,
+                                  headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]})
+        if token.status_code >= 300:
+            provider_error(token, "LiveAvatar session token")
+        session = token.json()["data"]
+        started = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/start",
+                                    headers={"Authorization": f"Bearer {session['session_token']}"})
+        if started.status_code >= 300:
+            provider_error(started, "LiveAvatar session start")
+    data = started.json()["data"]
+    return {"session_id": session["session_id"], "livekit_url": data["livekit_url"],
+            "livekit_token": data["livekit_client_token"]}
+
+
+class LiveAvatarStop(BaseModel):
+    session_id: str = Field(min_length=1, max_length=80)
+
+
+@app.post("/session/liveavatar/stop")
+async def stop_liveavatar(payload: LiveAvatarStop):
+    ready("liveavatar")
+    async with httpx.AsyncClient(timeout=20) as client:
+        response = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/stop",
+                                     headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]},
+                                     json={"session_id": payload.session_id, "reason": "USER_CLOSED"})
+    return {"stopped": response.status_code < 300}
+
+
+class SimliStart(BaseModel):
+    face_id: str = Field(min_length=1, max_length=80)
+
+
+@app.post("/session/simli")
+async def start_simli(payload: SimliStart):
+    ready("simli")
+    agent = await agent_id("simli")
+    async with httpx.AsyncClient(timeout=40) as client:
+        token = await client.post(f"{neo.SIMLI_API}/compose/token",
+                                  headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
+                                  json={"faceId": payload.face_id, "handleSilence": True,
+                                        "maxSessionLength": neo.MAX_SESSION_SECONDS, "maxIdleTime": 180})
+        if token.status_code >= 300:
+            provider_error(token, "Simli session token")
+        signed = await client.get(f"{neo.ELEVENLABS_API}/v1/convai/conversation/get-signed-url",
+                                  headers={"xi-api-key": neo.elevenlabs_key()}, params={"agent_id": agent})
+        if signed.status_code != 200:
+            provider_error(signed, "ElevenLabs signed URL")
+    return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
+            "dynamic_variables": variables()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--env", help="path to the .env file (default: backend/.env)")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    loaded = neo.load_env(args.env)
+    print(f"Keys file: {loaded or 'none found'}")
+    print(f"Open http://127.0.0.1:{args.port}")
+    # Loopback only: this page can start paid sessions.
+    uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
+
+
+if __name__ == "__main__":
+    main()

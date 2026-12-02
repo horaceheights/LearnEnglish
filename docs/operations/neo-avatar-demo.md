@@ -1,0 +1,76 @@
+# Neo avatar demo — local comparison of two live faces
+
+**Status, 2026-12-01:** evaluation only. Nothing here is deployed or reachable by learners.
+
+## Why
+
+The drawn Liam portrait (mouth opening with loudness) did not feel good. Neo is its successor: a realistic face with true lip sync that a premium learner can talk to. ElevenLabs' own Avatars product only makes pre-rendered videos, so a live Neo needs two parts:
+
+- **ElevenLabs Agents** listens, writes the reply and speaks it.
+- **A face provider** turns that speech into live lip-synced video.
+
+The demo runs the same Neo with two face providers so the owner can judge look, delay and cost before any app work.
+
+| | HeyGen LiveAvatar | Simli |
+|---|---|---|
+| Relation to ElevenLabs | Documented integration | Sample project |
+| Rough cost per minute, all-in | about $0.17 | about $0.09 |
+| How it connects | LiveAvatar joins the agent itself; the page only joins a video room | The page talks to the agent and forwards its audio to the face |
+| Free allowance | 10 minutes; a free one-minute test face | check the Simli dashboard |
+
+Costs are estimates (ElevenLabs agent $0.08/min plus the face). Read the real figures from each dashboard after a few sessions.
+
+## Keys
+
+Add to the local `backend/.env`. None of these go to Render.
+
+```
+ELEVENLABS_AGENTS_API_KEY=        # paid plan; ElevenLabs Agents read and write
+LIVEAVATAR_API_KEY=
+LIVEAVATAR_ELEVENLABS_SECRET_ID=  # printed by the setup step below
+SIMLI_API_KEY=
+```
+
+Optional: `LIVEAVATAR_AVATAR_ID` (default face), `LIVEAVATAR_ELEVENLABS_KEY` (a narrower ElevenLabs key for LiveAvatar with only `convai_read`, `user_read`, `voices_read`), `NEO_DEMO_VOICE_ID`, `NEO_DEMO_LLM`, `NEO_DEMO_TTS_MODEL`.
+
+## Run
+
+```
+python scripts/neo_demo/setup_agent.py
+python scripts/neo_demo/setup_agent.py --register-liveavatar-secret
+python scripts/neo_demo/server.py
+```
+
+1. The first command creates or updates two ElevenLabs agents named `Neo demo (liveavatar)` and `Neo demo (simli)`. They differ only in audio format (24 kHz and 16 kHz).
+2. The second hands an ElevenLabs key to LiveAvatar, which stores it encrypted, and prints the `LIVEAVATAR_ELEVENLABS_SECRET_ID` line. This is how their integration works; use the narrower key if you prefer.
+3. The third starts the page at `http://127.0.0.1:8765`. The first load takes a while because it reads the whole course.
+
+One face runs at a time. Use headphones so Neo is not picked up by the microphone.
+
+## What Neo does
+
+- Reviews Unit 1 only. The taught words and sentences are built on the server by the same code as the Liam review (`backend/app/lesson_practice.py`) and passed to the agent for each session.
+- Speaks short A1 English, gives a Spanish hint when the learner is stuck, and corrects at most one thing per turn.
+- After six learner replies, names one thing done well and one thing to practise, then says goodbye.
+- Says it is an AI when asked, and never comments on pronunciation.
+
+Neo's greeting names the unit. If Neo says "your unit" instead of the real title, the face provider did not pass the per-session content through.
+
+## Safety and limits
+
+- The server listens on `127.0.0.1` only; the page can start paid sessions.
+- Provider keys stay in the server process. The page receives only short-lived session tokens.
+- Agents require a signed URL, allow 2 conversations at once and 40 a day, and end after 10 minutes.
+- Sessions use stock faces. A custom Neo face is a paid add-on and is chosen after a provider wins.
+
+## Questions the demo answers
+
+- Does Neo look and feel right?
+- Reply delay per provider (shown on the page).
+- Lip-sync quality in English and in the Spanish hints.
+- Whether LiveAvatar passes the unit content per session.
+- Real cost per minute.
+
+## Before any learner sees Neo
+
+Each needs its own approval: provider choice, Neo's face and voice, a native app build (live video libraries, new microphone wording), premium entitlement, durable per-account usage limits, provider spending limits, and telling learners Neo is an AI. ElevenLabs does not allow apps aimed at under-18s without written approval, and keeps conversations for two years unless retention is changed.
