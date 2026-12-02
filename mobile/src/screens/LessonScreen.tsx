@@ -1733,6 +1733,14 @@ export function LessonScreen({
     const closing = missionChapterBreakForAdvance(lesson, previousIndex, cardIndex);
     if (closing) setMissionChapterBreak(closing);
   }, [cardIndex, lesson]);
+  // No voice may start under the act card: the learner is reading it and the bar
+  // promises the next act begins when it fills. The break is set by the effect
+  // above, one render after the step, so that render also counts as held, or the
+  // next beat's voice would slip in before the card appears.
+  const missionChapterBreakFrom = missionChapterBreakFromRef.current;
+  const missionChapterBreakHoldsAudio = Boolean(missionChapterBreak)
+    || (missionChapterBreakFrom !== null && missionChapterBreakFrom !== cardIndex
+      && Boolean(missionChapterBreakForAdvance(lesson, missionChapterBreakFrom, cardIndex)));
 
   const introduceHelp = completedLessonMode === 'standard' && !qaMode
     && isFirstSectionHelpIntroduction(lesson, cardIndex);
@@ -1766,7 +1774,7 @@ export function LessonScreen({
       || isPageTurning
       || showMissionKickoff
       // A clue that starts under the act card is a clue nobody hears.
-      || missionChapterBreak
+      || missionChapterBreakHoldsAudio
       || result !== null
       || !isAppActive
       || decisionHelpPaused
@@ -1774,7 +1782,7 @@ export function LessonScreen({
     ) return undefined;
     const timer = setTimeout(() => playMissionCueAt(missionCuePosition.current.card === cardIndex ? missionCuePosition.current.index : 0), 180);
     return () => clearTimeout(timer);
-  }, [cardAudio.ready, cardIndex, currentCard?.mission_game, isAppActive, isPageTurning, missionChapterBreak, missionExperience, playMissionCueAt, result, showMissionKickoff, usesMissionGameSurface, decisionHelpPaused]);
+  }, [cardAudio.ready, cardIndex, currentCard?.mission_game, isAppActive, isPageTurning, missionChapterBreakHoldsAudio, missionExperience, playMissionCueAt, result, showMissionKickoff, usesMissionGameSurface, decisionHelpPaused]);
 
   const helpVisibleRef = useRef(showHelp);
   helpVisibleRef.current = showHelp || tutor.visible;
@@ -1941,6 +1949,7 @@ export function LessonScreen({
       !isAppActive
       || isCompletedSectionPicker
       || isPageTurning
+      || missionChapterBreakHoldsAudio
       || sectionBriefing
       || !currentCard
       || isPronunciation
@@ -1994,7 +2003,7 @@ export function LessonScreen({
       promptAutoplayFallbackTimerRef.current = null;
       promptAutoplayAwaitingRef.current = false;
     };
-  }, [cardAudio.ready, cardIndex, completionPromptSource, currentCard, isAppActive, isAutomaticSingleCard, isCompletedSectionPicker, isPageTurning, isPronunciation, missionExperience, playAudio, playAudioSequence, playAudioSource, promptAudio, promptHasVisualBlank, promptTurnSequence, result, sectionBriefing, withRuleBuzz]);
+  }, [cardAudio.ready, cardIndex, completionPromptSource, currentCard, isAppActive, isAutomaticSingleCard, isCompletedSectionPicker, isPageTurning, isPronunciation, missionChapterBreakHoldsAudio, missionExperience, playAudio, playAudioSequence, playAudioSource, promptAudio, promptHasVisualBlank, promptTurnSequence, result, sectionBriefing, withRuleBuzz]);
 
   useEffect(() => {
     if (!promptAutoplayAwaitingRef.current) return;
@@ -3802,7 +3811,7 @@ export function LessonScreen({
             level={lesson.level}
             lessonId={lesson.id}
             isAppActive={isAppActive && cardAudio.ready}
-            pronunciationAutoplayReady={!isPageTurning}
+            pronunciationAutoplayReady={!isPageTurning && !missionChapterBreakHoldsAudio}
             isOffline={isOffline}
             offlinePronunciationPracticeEnabled={isOffline && offlinePronunciationAccepted}
             optionsInteractive={!isAutomaticSingleCard && !replyScenePending}
