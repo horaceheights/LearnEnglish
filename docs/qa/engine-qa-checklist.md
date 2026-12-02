@@ -6,7 +6,7 @@ lesson player but does not create learner sessions or card-attempt records.
 ## Permanent QA parity guardrail
 
 - Production lesson behavior is the single source of truth; QA must render the same lesson player and card components.
-- QA may only add diagnostics, direct card/stage navigation, restart controls, and analytics isolation.
+- QA may only add diagnostics, direct card/stage/lesson navigation, restart controls, and analytics isolation.
 - **Auto ON** is the QA default and must reproduce the normal production timing, transitions, audio, swipe rules, help, translations, surveys, and responsive layouts.
 - **Auto OFF** may pause transitions for inspection, but it must not substitute an older lesson flow.
 - Every learner-facing change is incomplete until it is verified in both the normal lesson entry and Engine QA.
@@ -59,6 +59,8 @@ For every defect, capture:
 - [ ] QA header shows the live first-attempt score
 - [ ] Previous opens the prior card
 - [ ] Next opens the following card
+- [ ] `«` / `»` open the previous / next lesson of the same course at its first card, stay in QA mode, and are disabled at the course's first / last lesson
+- [ ] After a lesson skip, leaving the lesson returns to Engine QA on the lesson skipped to
 - [ ] Restart resets the current card
 - [ ] Auto OFF keeps a correct card open for inspection
 - [ ] Auto ON performs the normal production transition
