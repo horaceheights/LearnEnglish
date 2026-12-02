@@ -1094,24 +1094,48 @@
           "spanish_translation": "Yes, she does."
         }
       ],
-      "audio_text": "S\u00ed, \u00e9l tiene un reloj.",
+      "audio_text": "\u00bfLuis tiene un reloj? S\u00ed, \u00e9l tiene un reloj.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Yes, he does.",
       "pedagogy_note": "Story beat 06: Yes, he does.",
-      "audio_speaker": "es-co-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "\u00bfLuis tiene un reloj?",
+          "speaker_role": "es-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp"
+        },
+        {
+          "text": "S\u00ed, \u00e9l tiene un reloj.",
+          "speaker_role": "es-co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-da97d367083e6b63baa1",
-          "purpose": "prompt",
+          "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-turn-1-313926d5b8817927b33e",
+          "purpose": "prompt-turn-1",
+          "text": "\u00bfLuis tiene un reloj?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp",
+          "semantic_role": "question",
+          "speaker_role": "es-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-turn-2-6a002c6205081bdd5d90",
+          "purpose": "prompt-turn-2",
           "text": "S\u00ed, \u00e9l tiene un reloj.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:b9760b9ad83fb203c457",
+          "image_ref": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp",
           "semantic_role": "teacher",
           "speaker_role": "es-co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

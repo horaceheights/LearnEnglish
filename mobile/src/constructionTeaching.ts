@@ -1624,6 +1624,13 @@ function teachClause(text: string): ClausePlan {
     teach(2, keys.length, '“do you want” va después: “do” antes de “you”, y al final “want”, lo que quieres.');
     return { explanations, relations, supported: explanations.every(Boolean) };
   }
+  // A1+ 2.10 revision 2 (2026-12-01): the same choice asked with the thing's name (Which shoes do you want?).
+  const whichThing = /^which ([a-z]+) do you want$/.exec(joined);
+  if (whichThing && text.trim().endsWith('?') && nominal(1, 2)) {
+    teach(0, 2, `“Which” pregunta cuál o cuáles y va antes de ${quote(tokens[1])}; juntos van primero, antes de “do you want”.`);
+    teach(2, keys.length, '“do you want” va después: “do” antes de “you”, y al final “want”, lo que quieres.');
+    return { explanations, relations, supported: explanations.every(Boolean) };
+  }
   // A1+ 4.13 (2026-11-21): It's on March fifth. answers When is …?
   if (keys[0] === "it's" && keys.length === 4 && keys[1] === 'on' && MONTHS.has(keys[2]) && DATE_ORDINALS.has(keys[3])
     && !text.trim().endsWith('?')) {

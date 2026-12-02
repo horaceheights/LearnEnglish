@@ -1,0 +1,37 @@
+{
+ "status": "image_saved",
+ "generation_requests_sent": 1,
+ "automatic_retries": 0,
+ "asset_id": "d09-diego-sits-hands-on-desk",
+ "generator": "one-off script in the 2026-12-01 mockup session: the same endpoint, model and 3:2 setting as scripts/render_gemini_stills.py, without its pack reservation",
+ "started_at": "2026-12-01",
+ "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+ "request": {
+  "model": "gemini-2.5-flash-image",
+  "prompt": "Edit this photo. Keep everything identical: the same man, same clothes, same classroom, same desk, same chair, same closed notebook, same camera position, framing and light. Change only his pose: he is now SITTING on that chair at the desk, back upright, both hands resting flat and empty on top of the desk, not writing, holding nothing, looking calmly toward the front of the room. Photorealistic photo, no text, no arrows.",
+  "image_config": {
+   "aspectRatio": "3:2"
+  }
+ },
+ "reference": {
+  "path": "Lessons/Lesson1/images/course-photoreal-sources/a1plus-unit-2-lesson-v2121/d08-diego-stands-by-chair.png",
+  "sha256": "c4152ff74efb0a325783386598747c4b7692e0fbf9119116794611e358ab4318"
+ },
+ "human_approval": "The user approved the change panels built from this photo in a phone-size mockup (2026-12-02: \"Yes, put them in\").",
+ "usage": {
+  "totalTokenCount": 1641,
+  "note": "Only the total was kept; a Gemini 2.5 Flash Image output is 1290 image tokens."
+ },
+ "cost": {
+  "usd": "0.039",
+  "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "basis": "About US$0.039 per Gemini 2.5 Flash image (1290 output tokens at list price, checked 2026-11-16); before tax, not an invoice."
+ },
+ "sha256": "10ecd9c8bc39d9c072ac367e331e9f8c7f15dc4520e06daf2485adc242f83079",
+ "byte_count": 1931153,
+ "pixel_size": [
+  1248,
+  832
+ ],
+ "returned_mime_type": "image/png"
+}

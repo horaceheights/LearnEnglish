@@ -94,6 +94,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Yesterday, today, tomorrow photo timeline rules failed.' }
   & node --test tests/speaker-bubble.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Speaker bubble rules, crop geometry or reviewed photo speakers failed.' }
+  & node --test tests/prohibit-sign.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Prohibit sign rules, reviewed sign placements or rule buzzer order failed.' }
   & node --test tests/mission-photo-edits.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Mission photo edit and reviewed marker bindings failed.' }
   & node tests/mission-phone-landscape.test.cjs

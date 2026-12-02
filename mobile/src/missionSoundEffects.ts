@@ -13,7 +13,8 @@ export type MissionSoundEvent =
   | 'voice-stamp'
   | 'mission-finale'
   | 'lesson-passed'
-  | 'try-again';
+  | 'try-again'
+  | 'rule-buzz';
 
 const MISSION_SOUND_SOURCES: Record<MissionSoundEvent, AudioSource> = {
   'mission-start': require('../assets/sfx/mission-start-v2.mp3'),
@@ -24,6 +25,8 @@ const MISSION_SOUND_SOURCES: Record<MissionSoundEvent, AudioSource> = {
   'mission-finale': require('../assets/sfx/mission-finale-v2.mp3'),
   'lesson-passed': require('../assets/sfx/mission-finale-v2.mp3'),
   'try-again': require('../assets/sfx/try-again-v3.mp3'),
+  // Rings with the prohibit sign before a Don't line; the voice waits for it (prohibitSign.ts).
+  'rule-buzz': require('../assets/sfx/rule-buzz-v1.mp3'),
 };
 
 const SAME_EVENT_DEBOUNCE_MS = 140;
@@ -36,6 +39,7 @@ const MISSION_SOUND_VOLUMES: Record<MissionSoundEvent, number> = {
   'mission-finale': 0.58,
   'lesson-passed': 0.58,
   'try-again': 0.5,
+  'rule-buzz': 0.45,
 };
 
 void Promise.all(Object.values(MISSION_SOUND_SOURCES).map((source) => preload(source))).catch(

@@ -1045,24 +1045,48 @@
           "spanish_translation": "S\u00ed, por favor."
         }
       ],
-      "audio_text": "Yes, please.",
+      "audio_text": "Would you like a piece of cake? Yes, please.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 04: Yes, please.",
-      "audio_speaker": "diego",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Would you like a piece of cake?",
+          "speaker_role": "sofia",
+          "image_url": "/lesson-assets/a1plus-unit-5-t06-54600056b775678d.webp"
+        },
+        {
+          "text": "Yes, please.",
+          "speaker_role": "diego",
+          "image_url": "/lesson-assets/a1plus-unit-5-t06-54600056b775678d.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-5-lesson-5-14-c021-prompt-6f95dbf7f32f7afb50a2",
-          "purpose": "prompt",
+          "id": "a1plus-unit-5-lesson-5-14-c021-prompt-turn-1-312c8f422473abbc12c9",
+          "purpose": "prompt-turn-1",
+          "text": "Would you like a piece of cake?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-5-t06-54600056b775678d.webp",
+          "semantic_role": "question",
+          "speaker_role": "sofia",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-5-lesson-5-14-c021-prompt-turn-2-b6afa3c94a7a1c897414",
+          "purpose": "prompt-turn-2",
           "text": "Yes, please.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:0defc7529c4253657f55",
+          "image_ref": "/lesson-assets/a1plus-unit-5-t06-54600056b775678d.webp",
           "semantic_role": "teacher",
           "speaker_role": "diego",
           "profile_id": "a1-elevenlabs-character-cast-v1",

@@ -1070,24 +1070,48 @@
           "spanish_translation": "S\u00ed. Es el morado."
         }
       ],
-      "audio_text": "No, it isn't. It's yellow.",
+      "audio_text": "Is your favorite color purple? No, it isn't. It's yellow.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 05: No, it isn't. It's yellow.",
-      "audio_speaker": "luis",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Is your favorite color purple?",
+          "speaker_role": "ana",
+          "image_url": "/lesson-assets/a1plus-unit-2-v02-1222fc9a470f7645.webp"
+        },
+        {
+          "text": "No, it isn't. It's yellow.",
+          "speaker_role": "luis",
+          "image_url": "/lesson-assets/a1plus-unit-2-v02-1222fc9a470f7645.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-8-c020-prompt-fbbd09586d2aabbef3b7",
-          "purpose": "prompt",
+          "id": "a1plus-unit-2-lesson-2-8-c020-prompt-turn-1-bb2b8336adc07680cddb",
+          "purpose": "prompt-turn-1",
+          "text": "Is your favorite color purple?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-v02-1222fc9a470f7645.webp",
+          "semantic_role": "question",
+          "speaker_role": "ana",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-8-c020-prompt-turn-2-00290dd99f45d4dc5d72",
+          "purpose": "prompt-turn-2",
           "text": "No, it isn't. It's yellow.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:514add637fa4f1c95173",
+          "image_ref": "/lesson-assets/a1plus-unit-2-v02-1222fc9a470f7645.webp",
           "semantic_role": "teacher",
           "speaker_role": "luis",
           "profile_id": "a1-elevenlabs-character-cast-v1",
