@@ -323107,8 +323107,9 @@
     "lesson_title": "On the second floor",
     "sub_lesson_id": "2.6",
     "sub_lesson_title": "On the second floor",
-    "goal": "Say which floor a place is on with second, third, fourth and fifth (The gym is on the second floor. / Where is the pool? It is on the fifth floor.).",
+    "goal": "Say which floor a place is on with first, second, third, fourth and fifth (The pharmacy is on the first floor. / Where is the pool? It is on the fifth floor.).",
     "vocabulary": [
+      "first",
       "second",
       "third",
       "fourth",
@@ -323125,16 +323126,17 @@
       "store",
       "restaurant",
       "pool",
-      "first"
+      "pharmacy"
     ],
-    "grammar_function": "A follow-up of A1 2.6 Numbers 1-5: A1 counts one to five; A1+ 2.6 puts things in order with the ordinal numbers second, third, fourth and fifth, after the + before a noun (the second floor). A1 already says First, \u2026 for the first step of a routine. Each photo shows the elevator lobby of one floor of a building, with the floor number on the wall and the place behind a glass wall: the gym on 2, a store on 3, a restaurant on 4 and a pool on 5.",
-    "prerequisite": "A1 2.6 one to five; A1 4.6 First, \u2026; A1 4.15 the floor; A1 2.1 store, restaurant; A1+ 2.1 gym, pool; A1 Where is \u2026?",
-    "speaking_outcome": "Say second with a clear d, third with th and a long er, fourth with th at the end, fifth with f-th at the end. Do not require native-like speed.",
+    "grammar_function": "A follow-up of A1 2.6 Numbers 1-5: A1 counts one to five; A1+ 2.6 puts things in order with the ordinal numbers first, second, third, fourth and fifth, after the + before a noun (the second floor). A1 already says First, \u2026 for the first step of a routine; here first also names a floor (the first floor, el primer piso). Each photo shows the elevator lobby of one floor of a building, with the floor number on the wall and the place behind a glass wall: a pharmacy on 1, the gym on 2, a store on 3, a restaurant on 4 and a pool on 5.",
+    "prerequisite": "A1 2.6 one to five; A1 4.6 First, \u2026; A1 4.15 the floor; A1 2.1 store, restaurant; A1+ 2.1 gym, pool; A1 Where is \u2026?; A1 6.1 pharmacy",
+    "speaking_outcome": "Say first with a long er and a clear st at the end, second with a clear d, third with th and a long er, fourth with th at the end, fifth with f-th at the end. Do not require native-like speed.",
     "purposeful_review_slides": [
       "L1",
       "L2",
       "L3",
       "L4",
+      "L5",
       "R1",
       "R2",
       "R3",
@@ -323173,10 +323175,48 @@
       "U7",
       "U8"
     ],
-    "content_revision": 1,
+    "content_revision": 2,
     "cards": [
       {
         "slide_id": "L1",
+        "interaction_type": "teach",
+        "prompt": "The pharmacy is on the first floor.",
+        "stage": "Learn",
+        "correct_option_id": "the-pharmacy-is-on-the-first-floor-learn",
+        "options": [
+          {
+            "id": "the-pharmacy-is-on-the-first-floor-learn",
+            "image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+            "label": "The pharmacy is on the first floor."
+          }
+        ],
+        "audio_text": "The pharmacy is on the first floor.",
+        "answer_audio_text": null,
+        "prompt_image_url": "",
+        "spanish_translation": "La farmacia est\u00e1 en el primer piso.",
+        "pedagogy_note": "Story beat 01: The pharmacy is on the first floor.",
+        "audio_speaker": "co-teacher",
+        "answer_audio_speaker": null,
+        "answer_audio_policy": "authored-only",
+        "audio_revision": 1,
+        "answer_audio_revision": 1,
+        "audio_assets": [
+          {
+            "id": "a1plus-unit-2-lesson-2-6-c001-prompt-5fc935ff814eb0891b0a",
+            "purpose": "prompt",
+            "text": "The pharmacy is on the first floor.",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+            "semantic_role": "teacher",
+            "speaker_role": "co-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          }
+        ]
+      },
+      {
+        "slide_id": "L2",
         "interaction_type": "teach",
         "prompt": "The gym is on the second floor.",
         "stage": "Learn",
@@ -323192,7 +323232,7 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "El gimnasio est\u00e1 en el segundo piso.",
-        "pedagogy_note": "Story beat 01: The gym is on the second floor.",
+        "pedagogy_note": "Story beat 02: The gym is on the second floor.",
         "audio_speaker": "teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -323200,7 +323240,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c001-prompt-d7fa461c4a1af85ed156",
+            "id": "a1plus-unit-2-lesson-2-6-c002-prompt-2f8d004c4ac6e81521f9",
             "purpose": "prompt",
             "text": "The gym is on the second floor.",
             "mode": "prompt",
@@ -323214,7 +323254,7 @@
         ]
       },
       {
-        "slide_id": "L2",
+        "slide_id": "L3",
         "interaction_type": "teach",
         "prompt": "The store is on the third floor.",
         "stage": "Learn",
@@ -323230,7 +323270,7 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "La tienda est\u00e1 en el tercer piso.",
-        "pedagogy_note": "Story beat 02: The store is on the third floor.",
+        "pedagogy_note": "Story beat 03: The store is on the third floor.",
         "audio_speaker": "co-teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -323238,7 +323278,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c002-prompt-8fb036823440fdc2764d",
+            "id": "a1plus-unit-2-lesson-2-6-c003-prompt-77ca9f84c083dbe69747",
             "purpose": "prompt",
             "text": "The store is on the third floor.",
             "mode": "prompt",
@@ -323252,7 +323292,7 @@
         ]
       },
       {
-        "slide_id": "L3",
+        "slide_id": "L4",
         "interaction_type": "teach",
         "prompt": "The restaurant is on the fourth floor.",
         "stage": "Learn",
@@ -323268,7 +323308,7 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "El restaurante est\u00e1 en el cuarto piso.",
-        "pedagogy_note": "Story beat 03: The restaurant is on the fourth floor.",
+        "pedagogy_note": "Story beat 04: The restaurant is on the fourth floor.",
         "audio_speaker": "teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -323276,7 +323316,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c003-prompt-87cc666f1b1fc2b8084f",
+            "id": "a1plus-unit-2-lesson-2-6-c004-prompt-2106aaf8b0652298f5b5",
             "purpose": "prompt",
             "text": "The restaurant is on the fourth floor.",
             "mode": "prompt",
@@ -323290,7 +323330,7 @@
         ]
       },
       {
-        "slide_id": "L4",
+        "slide_id": "L5",
         "interaction_type": "teach",
         "prompt": "The pool is on the fifth floor.",
         "stage": "Learn",
@@ -323306,7 +323346,7 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "La piscina est\u00e1 en el quinto piso.",
-        "pedagogy_note": "Story beat 04: The pool is on the fifth floor.",
+        "pedagogy_note": "Story beat 05: The pool is on the fifth floor.",
         "audio_speaker": "co-teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -323314,7 +323354,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c004-prompt-bdb0e26841d2c051bff9",
+            "id": "a1plus-unit-2-lesson-2-6-c005-prompt-db3429c6c85f6cf029b6",
             "purpose": "prompt",
             "text": "The pool is on the fifth floor.",
             "mode": "prompt",
@@ -323357,7 +323397,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c005-prompt-08e2f38fa6cef67ba5c1",
+            "id": "a1plus-unit-2-lesson-2-6-c006-prompt-38f6334a47831b971138",
             "purpose": "prompt",
             "text": "It is the second floor.",
             "mode": "prompt",
@@ -323402,7 +323442,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c006-answer-89b4814372da8cbfcef4",
+            "id": "a1plus-unit-2-lesson-2-6-c007-answer-3955ac3c82c03bf4e5c3",
             "purpose": "answer",
             "text": "The store is on the third floor.",
             "mode": "prompt",
@@ -323445,7 +323485,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c007-prompt-35d19f5f9d47f1a7ff45",
+            "id": "a1plus-unit-2-lesson-2-6-c008-prompt-9283d9231830d414c420",
             "purpose": "prompt",
             "text": "It is the fifth floor.",
             "mode": "prompt",
@@ -323490,7 +323530,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c008-prompt-7256c8999aeca1bb8762",
+            "id": "a1plus-unit-2-lesson-2-6-c009-prompt-b86582e2170571f8aa38",
             "purpose": "prompt",
             "text": "Where is the restaurant?",
             "mode": "prompt",
@@ -323502,7 +323542,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c008-answer-8fed851a3a3d1cd98ab3",
+            "id": "a1plus-unit-2-lesson-2-6-c009-answer-2efaeedb40086e656555",
             "purpose": "answer",
             "text": "It is on the fourth floor.",
             "mode": "prompt",
@@ -323517,41 +323557,43 @@
       },
       {
         "slide_id": "R5",
-        "interaction_type": "t2i2",
-        "prompt": "It is the fourth floor.",
+        "interaction_type": "i2t2",
+        "prompt": "",
         "stage": "Recognize",
-        "correct_option_id": "it-is-the-fourth-floor-r5",
+        "correct_option_id": "the-pharmacy-is-on-the-first-floor-r5",
         "options": [
           {
-            "id": "it-is-the-third-floor-r5",
-            "image_url": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
-            "label": null
+            "id": "the-pharmacy-is-on-the-second-floor-r5",
+            "image_url": "",
+            "label": "The pharmacy is on the second floor.",
+            "spanish_translation": "La farmacia est\u00e1 en el segundo piso."
           },
           {
-            "id": "it-is-the-fourth-floor-r5",
-            "image_url": "/lesson-assets/a1plus-unit-2-g04-e9e0b48d24552a25.webp",
-            "label": null
+            "id": "the-pharmacy-is-on-the-first-floor-r5",
+            "image_url": "",
+            "label": "The pharmacy is on the first floor.",
+            "spanish_translation": "La farmacia est\u00e1 en el primer piso."
           }
         ],
-        "audio_text": "It is the fourth floor.",
-        "answer_audio_text": null,
-        "prompt_image_url": "",
-        "spanish_translation": "Es el cuarto piso.",
-        "pedagogy_note": "Story beat 05: It is the fourth floor.",
-        "audio_speaker": "co-teacher",
-        "answer_audio_speaker": null,
+        "audio_text": "",
+        "answer_audio_text": "The pharmacy is on the first floor.",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+        "spanish_translation": "Elige la frase correcta.",
+        "pedagogy_note": "Story beat 05: The pharmacy is on the first floor.",
+        "audio_speaker": null,
+        "answer_audio_speaker": "co-teacher",
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c009-prompt-e866e0dbd37c57dac5d0",
-            "purpose": "prompt",
-            "text": "It is the fourth floor.",
+            "id": "a1plus-unit-2-lesson-2-6-c010-answer-002da2953376d809804c",
+            "purpose": "answer",
+            "text": "The pharmacy is on the first floor.",
             "mode": "prompt",
-            "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-g04-e9e0b48d24552a25.webp",
-            "semantic_role": "teacher",
+            "variant": "answer",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+            "semantic_role": "answer",
             "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
@@ -323596,7 +323638,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c010-answer-ed8b010ed61d16d4ae2e",
+            "id": "a1plus-unit-2-lesson-2-6-c011-answer-da70a1fcdbda5f23ad93",
             "purpose": "answer",
             "text": "The gym is on the second floor.",
             "mode": "prompt",
@@ -323649,7 +323691,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c011-prompt-5581ff50658522421080",
+            "id": "a1plus-unit-2-lesson-2-6-c012-prompt-f91d723c1328f527a49f",
             "purpose": "prompt",
             "text": "It is the third floor.",
             "mode": "prompt",
@@ -323665,21 +323707,21 @@
       {
         "slide_id": "R8",
         "interaction_type": "i2t3",
-        "prompt": "Where is the store?",
+        "prompt": "Where is the pharmacy?",
         "stage": "Recognize",
-        "correct_option_id": "it-is-on-the-third-floor-r8",
+        "correct_option_id": "it-is-on-the-first-floor-r8",
         "options": [
-          {
-            "id": "it-is-on-the-fourth-floor-r8",
-            "image_url": "",
-            "label": "It is on the fourth floor.",
-            "spanish_translation": "Est\u00e1 en el cuarto piso."
-          },
           {
             "id": "it-is-on-the-third-floor-r8",
             "image_url": "",
             "label": "It is on the third floor.",
             "spanish_translation": "Est\u00e1 en el tercer piso."
+          },
+          {
+            "id": "it-is-on-the-first-floor-r8",
+            "image_url": "",
+            "label": "It is on the first floor.",
+            "spanish_translation": "Est\u00e1 en el primer piso."
           },
           {
             "id": "it-is-on-the-second-floor-r8",
@@ -323688,11 +323730,11 @@
             "spanish_translation": "Est\u00e1 en el segundo piso."
           }
         ],
-        "audio_text": "Where is the store?",
-        "answer_audio_text": "It is on the third floor.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
-        "spanish_translation": "\u00bfD\u00f3nde est\u00e1 la tienda?",
-        "pedagogy_note": "Story beat 08: It is on the third floor.",
+        "audio_text": "Where is the pharmacy?",
+        "answer_audio_text": "It is on the first floor.",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+        "spanish_translation": "\u00bfD\u00f3nde est\u00e1 la farmacia?",
+        "pedagogy_note": "Story beat 08: It is on the first floor.",
         "audio_speaker": "teacher",
         "answer_audio_speaker": "co-teacher",
         "answer_audio_policy": "authored-only",
@@ -323700,24 +323742,24 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c012-prompt-0cb0173094b380a9876d",
+            "id": "a1plus-unit-2-lesson-2-6-c013-prompt-944ce30b201cc89a160e",
             "purpose": "prompt",
-            "text": "Where is the store?",
+            "text": "Where is the pharmacy?",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "semantic_role": "question",
             "speaker_role": "teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c012-answer-c5acd4412a6b4e2fba00",
+            "id": "a1plus-unit-2-lesson-2-6-c013-answer-102949b2c5a00d697128",
             "purpose": "answer",
-            "text": "It is on the third floor.",
+            "text": "It is on the first floor.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "semantic_role": "answer",
             "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -323763,7 +323805,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c013-answer-2a51e5a58d6251e46f91",
+            "id": "a1plus-unit-2-lesson-2-6-c014-answer-af8279706dd669bcddc8",
             "purpose": "answer",
             "text": "The pool is on the fifth floor.",
             "mode": "prompt",
@@ -323814,7 +323856,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c014-prompt-6de286af2b410ef5755a",
+            "id": "a1plus-unit-2-lesson-2-6-c015-prompt-53deb61d4c781b7f15d7",
             "purpose": "prompt",
             "text": "Where is the gym?",
             "mode": "prompt",
@@ -323826,7 +323868,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c014-answer-f4bc9ed8face56ecd250",
+            "id": "a1plus-unit-2-lesson-2-6-c015-answer-f6e37bf046a61f61889a",
             "purpose": "answer",
             "text": "It is on the second floor.",
             "mode": "prompt",
@@ -323877,7 +323919,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c015-answer-84cc410f23050e3a50ee",
+            "id": "a1plus-unit-2-lesson-2-6-c016-answer-439c67de7708fc7217f5",
             "purpose": "answer",
             "text": "The restaurant is on the fourth floor.",
             "mode": "prompt",
@@ -323920,7 +323962,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c016-prompt-987a7ae75e269e4f5764",
+            "id": "a1plus-unit-2-lesson-2-6-c017-prompt-0d84ffc0515c8f731f5e",
             "purpose": "prompt",
             "text": "It is the fourth floor.",
             "mode": "prompt",
@@ -323965,7 +324007,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c017-prompt-e72c47528905cb5f4577",
+            "id": "a1plus-unit-2-lesson-2-6-c018-prompt-1298d8998bc042450370",
             "purpose": "prompt",
             "text": "It is on the second floor.",
             "mode": "prompt",
@@ -324010,7 +324052,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c018-prompt-75822c45d2dc2e76698c",
+            "id": "a1plus-unit-2-lesson-2-6-c019-prompt-0d04b49b4135216dbc13",
             "purpose": "prompt",
             "text": "The pool is on the fifth floor.",
             "mode": "prompt",
@@ -324028,24 +324070,24 @@
         "interaction_type": "a2i2",
         "prompt": "Listen and choose.",
         "stage": "Listen",
-        "correct_option_id": "it-is-the-second-floor-a4",
+        "correct_option_id": "it-is-the-first-floor-a4",
         "options": [
           {
-            "id": "it-is-the-third-floor-a4",
-            "image_url": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
+            "id": "it-is-the-fifth-floor-a4",
+            "image_url": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
             "label": null
           },
           {
-            "id": "it-is-the-second-floor-a4",
-            "image_url": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
+            "id": "it-is-the-first-floor-a4",
+            "image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "label": null
           }
         ],
-        "audio_text": "It is the second floor.",
+        "audio_text": "It is the first floor.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Escucha y elige.",
-        "pedagogy_note": "Story beat 04: It is the second floor.",
+        "pedagogy_note": "Story beat 04: It is the first floor.",
         "audio_speaker": null,
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -324053,12 +324095,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c019-prompt-31bf7626bc9413fcff31",
+            "id": "a1plus-unit-2-lesson-2-6-c020-prompt-fbf96df460d8faf34c73",
             "purpose": "prompt",
-            "text": "It is the second floor.",
+            "text": "It is the first floor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "semantic_role": "teacher",
             "speaker_role": "teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -324098,7 +324140,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c020-prompt-c79cfc7cf072a6a8f148",
+            "id": "a1plus-unit-2-lesson-2-6-c021-prompt-82116f92d8d92ef5b1ef",
             "purpose": "prompt",
             "text": "It is on the fourth floor.",
             "mode": "prompt",
@@ -324149,7 +324191,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c021-prompt-bddf32c3b5d683c55664",
+            "id": "a1plus-unit-2-lesson-2-6-c022-prompt-f99c4c111e5c8480cd65",
             "purpose": "prompt",
             "text": "The store is on the third floor.",
             "mode": "prompt",
@@ -324170,8 +324212,8 @@
         "correct_option_id": "it-is-the-fifth-floor-a7",
         "options": [
           {
-            "id": "it-is-the-second-floor-a7",
-            "image_url": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
+            "id": "it-is-the-third-floor-a7",
+            "image_url": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
             "label": null
           },
           {
@@ -324185,8 +324227,8 @@
             "label": null
           },
           {
-            "id": "it-is-the-third-floor-a7",
-            "image_url": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
+            "id": "it-is-the-first-floor-a7",
+            "image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "label": null
           }
         ],
@@ -324202,7 +324244,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c022-prompt-95f86d82361224f2a6f2",
+            "id": "a1plus-unit-2-lesson-2-6-c023-prompt-9b774c097edba09ee8a0",
             "purpose": "prompt",
             "text": "It is the fifth floor.",
             "mode": "prompt",
@@ -324220,13 +324262,13 @@
         "interaction_type": "a2t3",
         "prompt": "Listen and choose.",
         "stage": "Listen",
-        "correct_option_id": "it-is-on-the-fifth-floor-a8",
+        "correct_option_id": "it-is-on-the-first-floor-a8",
         "options": [
           {
-            "id": "it-is-on-the-fifth-floor-a8",
+            "id": "it-is-on-the-first-floor-a8",
             "image_url": "",
-            "label": "It is on the fifth floor.",
-            "spanish_translation": "Est\u00e1 en el quinto piso."
+            "label": "It is on the first floor.",
+            "spanish_translation": "Est\u00e1 en el primer piso."
           },
           {
             "id": "it-is-on-the-second-floor-a8",
@@ -324241,11 +324283,11 @@
             "spanish_translation": "Est\u00e1 en el tercer piso."
           }
         ],
-        "audio_text": "It is on the fifth floor.",
+        "audio_text": "It is on the first floor.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Escucha y elige.",
-        "pedagogy_note": "Story beat 08: It is on the fifth floor.",
+        "pedagogy_note": "Story beat 08: It is on the first floor.",
         "audio_speaker": "co-teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -324253,12 +324295,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c023-prompt-85f6bf75fdc61c4fc457",
+            "id": "a1plus-unit-2-lesson-2-6-c024-prompt-c6e9b3496eede1203ed2",
             "purpose": "prompt",
-            "text": "It is on the fifth floor.",
+            "text": "It is on the first floor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:72693531cb7ff29aa906",
+            "image_ref": "text-only:6d50327bddb55a7bc78b",
             "semantic_role": "teacher",
             "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -324304,7 +324346,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c024-prompt-da14052ea00d5cf596c0",
+            "id": "a1plus-unit-2-lesson-2-6-c025-prompt-fbed258d74432bbba5a4",
             "purpose": "prompt",
             "text": "The gym is on the second floor.",
             "mode": "prompt",
@@ -324357,7 +324399,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c025-prompt-dd98428fa9bebbad6ac8",
+            "id": "a1plus-unit-2-lesson-2-6-c026-prompt-57f65383614200f75900",
             "purpose": "prompt",
             "text": "It is the third floor.",
             "mode": "prompt",
@@ -324373,6 +324415,53 @@
       {
         "slide_id": "S1",
         "interaction_type": "speak",
+        "prompt": "The pharmacy is on the first floor.",
+        "stage": "Speak",
+        "correct_option_id": "the-pharmacy-is-on-the-first-floor-speak",
+        "options": [
+          {
+            "id": "the-pharmacy-is-on-the-first-floor-speak",
+            "image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+            "label": "The pharmacy is on the first floor."
+          }
+        ],
+        "audio_text": "The pharmacy is on the first floor.",
+        "answer_audio_text": null,
+        "prompt_image_url": "",
+        "spanish_translation": "La farmacia est\u00e1 en el primer piso.",
+        "pedagogy_note": "Story beat 01: The pharmacy is on the first floor.",
+        "audio_speaker": null,
+        "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "The pharmacy is on the first floor.",
+            "speaker_role": "co-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+            "delivery": "a1-pronunciation-v1"
+          }
+        ],
+        "answer_audio_policy": "authored-only",
+        "audio_revision": 1,
+        "answer_audio_revision": 1,
+        "audio_assets": [
+          {
+            "id": "a1plus-unit-2-lesson-2-6-c027-prompt-turn-1-752d60658bd8e5acf6b8",
+            "purpose": "prompt-turn-1",
+            "text": "The pharmacy is on the first floor.",
+            "mode": "pronunciation_slow",
+            "variant": "split-ing",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+            "semantic_role": "teacher",
+            "speaker_role": "co-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1,
+            "delivery": "a1-pronunciation-v1"
+          }
+        ]
+      },
+      {
+        "slide_id": "S2",
+        "interaction_type": "speak",
         "prompt": "The gym is on the second floor.",
         "stage": "Speak",
         "correct_option_id": "the-gym-is-on-the-second-floor-speak",
@@ -324387,13 +324476,13 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "El gimnasio est\u00e1 en el segundo piso.",
-        "pedagogy_note": "Story beat 01: The gym is on the second floor.",
+        "pedagogy_note": "Story beat 02: The gym is on the second floor.",
         "audio_speaker": null,
         "answer_audio_speaker": null,
         "audio_turns": [
           {
             "text": "The gym is on the second floor.",
-            "speaker_role": "co-teacher",
+            "speaker_role": "teacher",
             "image_url": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
             "delivery": "a1-pronunciation-v1"
           }
@@ -324403,14 +324492,14 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c026-prompt-turn-1-c29bbec48711fa64ec96",
+            "id": "a1plus-unit-2-lesson-2-6-c028-prompt-turn-1-0cf377b883a04523c0ce",
             "purpose": "prompt-turn-1",
             "text": "The gym is on the second floor.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
             "image_ref": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
             "semantic_role": "teacher",
-            "speaker_role": "co-teacher",
+            "speaker_role": "teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1,
             "delivery": "a1-pronunciation-v1"
@@ -324418,7 +324507,7 @@
         ]
       },
       {
-        "slide_id": "S2",
+        "slide_id": "S3",
         "interaction_type": "speak",
         "prompt": "The store is on the third floor.",
         "stage": "Speak",
@@ -324434,13 +324523,13 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "La tienda est\u00e1 en el tercer piso.",
-        "pedagogy_note": "Story beat 02: The store is on the third floor.",
+        "pedagogy_note": "Story beat 03: The store is on the third floor.",
         "audio_speaker": null,
         "answer_audio_speaker": null,
         "audio_turns": [
           {
             "text": "The store is on the third floor.",
-            "speaker_role": "teacher",
+            "speaker_role": "co-teacher",
             "image_url": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
             "delivery": "a1-pronunciation-v1"
           }
@@ -324450,14 +324539,14 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c027-prompt-turn-1-f4e4b07c819b83c41202",
+            "id": "a1plus-unit-2-lesson-2-6-c029-prompt-turn-1-1575e8f989376064650e",
             "purpose": "prompt-turn-1",
             "text": "The store is on the third floor.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
             "image_ref": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
             "semantic_role": "teacher",
-            "speaker_role": "teacher",
+            "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1,
             "delivery": "a1-pronunciation-v1"
@@ -324465,7 +324554,7 @@
         ]
       },
       {
-        "slide_id": "S3",
+        "slide_id": "S4",
         "interaction_type": "speak",
         "prompt": "The restaurant is on the fourth floor.",
         "stage": "Speak",
@@ -324481,13 +324570,13 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "El restaurante est\u00e1 en el cuarto piso.",
-        "pedagogy_note": "Story beat 03: The restaurant is on the fourth floor.",
+        "pedagogy_note": "Story beat 04: The restaurant is on the fourth floor.",
         "audio_speaker": null,
         "answer_audio_speaker": null,
         "audio_turns": [
           {
             "text": "The restaurant is on the fourth floor.",
-            "speaker_role": "co-teacher",
+            "speaker_role": "teacher",
             "image_url": "/lesson-assets/a1plus-unit-2-g04-e9e0b48d24552a25.webp",
             "delivery": "a1-pronunciation-v1"
           }
@@ -324497,14 +324586,14 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c028-prompt-turn-1-e0a91e17390fe25b2208",
+            "id": "a1plus-unit-2-lesson-2-6-c030-prompt-turn-1-1148e62c99bc1ae4c6bd",
             "purpose": "prompt-turn-1",
             "text": "The restaurant is on the fourth floor.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
             "image_ref": "/lesson-assets/a1plus-unit-2-g04-e9e0b48d24552a25.webp",
             "semantic_role": "teacher",
-            "speaker_role": "co-teacher",
+            "speaker_role": "teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1,
             "delivery": "a1-pronunciation-v1"
@@ -324512,7 +324601,7 @@
         ]
       },
       {
-        "slide_id": "S4",
+        "slide_id": "S5",
         "interaction_type": "speak",
         "prompt": "The pool is on the fifth floor.",
         "stage": "Speak",
@@ -324528,13 +324617,13 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "La piscina est\u00e1 en el quinto piso.",
-        "pedagogy_note": "Story beat 04: The pool is on the fifth floor.",
+        "pedagogy_note": "Story beat 05: The pool is on the fifth floor.",
         "audio_speaker": null,
         "answer_audio_speaker": null,
         "audio_turns": [
           {
             "text": "The pool is on the fifth floor.",
-            "speaker_role": "teacher",
+            "speaker_role": "co-teacher",
             "image_url": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
             "delivery": "a1-pronunciation-v1"
           }
@@ -324544,14 +324633,14 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c029-prompt-turn-1-ee4de2d229f6fc6e3d97",
+            "id": "a1plus-unit-2-lesson-2-6-c031-prompt-turn-1-1745f3b702f0a2830784",
             "purpose": "prompt-turn-1",
             "text": "The pool is on the fifth floor.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
             "image_ref": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
             "semantic_role": "teacher",
-            "speaker_role": "teacher",
+            "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1,
             "delivery": "a1-pronunciation-v1"
@@ -324559,7 +324648,7 @@
         ]
       },
       {
-        "slide_id": "S5",
+        "slide_id": "S6",
         "interaction_type": "speak",
         "prompt": "Where is the gym?",
         "stage": "Speak",
@@ -324575,13 +324664,13 @@
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "\u00bfD\u00f3nde est\u00e1 el gimnasio?",
-        "pedagogy_note": "Story beat 05: Where is the gym?",
+        "pedagogy_note": "Story beat 06: Where is the gym?",
         "audio_speaker": null,
         "answer_audio_speaker": null,
         "audio_turns": [
           {
             "text": "Where is the gym?",
-            "speaker_role": "co-teacher",
+            "speaker_role": "teacher",
             "image_url": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
             "delivery": "a1-pronunciation-v1"
           }
@@ -324591,59 +324680,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c030-prompt-turn-1-dc20f81c37816d1e4ba7",
+            "id": "a1plus-unit-2-lesson-2-6-c032-prompt-turn-1-8bb030d7c12759e9738f",
             "purpose": "prompt-turn-1",
             "text": "Where is the gym?",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
             "image_ref": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
-            "semantic_role": "question",
-            "speaker_role": "co-teacher",
-            "profile_id": "a1-elevenlabs-character-cast-v1",
-            "revision": 1,
-            "delivery": "a1-pronunciation-v1"
-          }
-        ]
-      },
-      {
-        "slide_id": "S6",
-        "interaction_type": "speak",
-        "prompt": "Where is the pool?",
-        "stage": "Speak",
-        "correct_option_id": "where-is-the-pool-speak",
-        "options": [
-          {
-            "id": "where-is-the-pool-speak",
-            "image_url": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
-            "label": "Where is the pool?"
-          }
-        ],
-        "audio_text": "Where is the pool?",
-        "answer_audio_text": null,
-        "prompt_image_url": "",
-        "spanish_translation": "\u00bfD\u00f3nde est\u00e1 la piscina?",
-        "pedagogy_note": "Story beat 06: Where is the pool?",
-        "audio_speaker": null,
-        "answer_audio_speaker": null,
-        "audio_turns": [
-          {
-            "text": "Where is the pool?",
-            "speaker_role": "teacher",
-            "image_url": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
-            "delivery": "a1-pronunciation-v1"
-          }
-        ],
-        "answer_audio_policy": "authored-only",
-        "audio_revision": 1,
-        "answer_audio_revision": 1,
-        "audio_assets": [
-          {
-            "id": "a1plus-unit-2-lesson-2-6-c031-prompt-turn-1-18029eb7441c3ff62a24",
-            "purpose": "prompt-turn-1",
-            "text": "Where is the pool?",
-            "mode": "pronunciation_slow",
-            "variant": "split-ing",
-            "image_ref": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
             "semantic_role": "question",
             "speaker_role": "teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -324685,7 +324727,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c032-prompt-turn-1-9315957d88b00f37aa81",
+            "id": "a1plus-unit-2-lesson-2-6-c033-prompt-turn-1-4f30c2b2501165700816",
             "purpose": "prompt-turn-1",
             "text": "It is the third floor.",
             "mode": "pronunciation_slow",
@@ -324732,7 +324774,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c033-prompt-turn-1-2a34368d5530ed7aa864",
+            "id": "a1plus-unit-2-lesson-2-6-c034-prompt-turn-1-0d4c1acda3d38b5432d9",
             "purpose": "prompt-turn-1",
             "text": "It is the fourth floor.",
             "mode": "pronunciation_slow",
@@ -324780,7 +324822,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c034-prompt-6ffe1cd6bc55e80603fd",
+            "id": "a1plus-unit-2-lesson-2-6-c035-prompt-94f165ce392b8ec8526a",
             "purpose": "prompt",
             "text": "The gym is on the second floor.",
             "mode": "prompt",
@@ -324792,7 +324834,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c034-answer-a4208380b0a1ffca34ad",
+            "id": "a1plus-unit-2-lesson-2-6-c035-answer-c9eb27011328d9215015",
             "purpose": "answer",
             "text": "The gym is on the second floor.",
             "mode": "prompt",
@@ -324839,7 +324881,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c035-prompt-7a17e06045f60f53f1eb",
+            "id": "a1plus-unit-2-lesson-2-6-c036-prompt-78fab6c6cc104dfb0bdd",
             "purpose": "prompt",
             "text": "It is the third floor.",
             "mode": "prompt",
@@ -324851,7 +324893,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c035-answer-9dc452f1b9e9e7c4b765",
+            "id": "a1plus-unit-2-lesson-2-6-c036-answer-7283b636fb3b51dc5a1e",
             "purpose": "answer",
             "text": "It is the third floor.",
             "mode": "prompt",
@@ -324898,7 +324940,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c036-prompt-2f94ccbe5c30c3d0e4f6",
+            "id": "a1plus-unit-2-lesson-2-6-c037-prompt-18f8ec6ae6df486ba106",
             "purpose": "prompt",
             "text": "Where is the restaurant?",
             "mode": "prompt",
@@ -324910,7 +324952,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c036-answer-9ff86ce2cad434569349",
+            "id": "a1plus-unit-2-lesson-2-6-c037-answer-bae79521722ee7b991fe",
             "purpose": "answer",
             "text": "Where is the restaurant?",
             "mode": "prompt",
@@ -324957,7 +324999,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c037-prompt-707593ff985539692d56",
+            "id": "a1plus-unit-2-lesson-2-6-c038-prompt-96beae8d5f9b28d8eccc",
             "purpose": "prompt",
             "text": "The pool is on the fifth floor.",
             "mode": "prompt",
@@ -324969,7 +325011,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c037-answer-90c4297553c7d4ad24d3",
+            "id": "a1plus-unit-2-lesson-2-6-c038-answer-4ba59f05332fb880fd1a",
             "purpose": "answer",
             "text": "The pool is on the fifth floor.",
             "mode": "prompt",
@@ -324985,7 +325027,7 @@
       {
         "slide_id": "U5",
         "interaction_type": "complete-sentence",
-        "prompt": "___ ___ ___ ___ ___.",
+        "prompt": "___ ___ ___ ___ ___ ___ ___.",
         "stage": "Use",
         "correct_option_id": "word-1",
         "correct_option_ids": [
@@ -324993,40 +325035,52 @@
           "word-2",
           "word-3",
           "word-4",
-          "word-5"
+          "word-5",
+          "word-6",
+          "word-7"
         ],
         "options": [
           {
             "id": "word-2",
             "image_url": "",
-            "label": "is"
+            "label": "pharmacy"
           },
           {
             "id": "word-4",
             "image_url": "",
-            "label": "second"
+            "label": "on"
+          },
+          {
+            "id": "word-6",
+            "image_url": "",
+            "label": "first"
           },
           {
             "id": "word-1",
             "image_url": "",
-            "label": "It"
+            "label": "The"
           },
           {
             "id": "word-3",
             "image_url": "",
-            "label": "the"
+            "label": "is"
           },
           {
             "id": "word-5",
             "image_url": "",
+            "label": "the"
+          },
+          {
+            "id": "word-7",
+            "image_url": "",
             "label": "floor"
           }
         ],
-        "audio_text": "It is the second floor.",
-        "answer_audio_text": "It is the second floor.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
-        "spanish_translation": "Es el segundo piso.",
-        "pedagogy_note": "Story beat 05: It is the second floor.",
+        "audio_text": "The pharmacy is on the first floor.",
+        "answer_audio_text": "The pharmacy is on the first floor.",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+        "spanish_translation": "La farmacia est\u00e1 en el primer piso.",
+        "pedagogy_note": "Story beat 05: The pharmacy is on the first floor.",
         "audio_speaker": "co-teacher",
         "answer_audio_speaker": "co-teacher",
         "answer_audio_policy": "authored-only",
@@ -325034,24 +325088,24 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c038-prompt-986b771b3e923e88f9eb",
+            "id": "a1plus-unit-2-lesson-2-6-c039-prompt-1788adf31c4cf2ef111b",
             "purpose": "prompt",
-            "text": "It is the second floor.",
+            "text": "The pharmacy is on the first floor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "semantic_role": "teacher",
             "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c038-answer-301c6ede8b32b2ae09c2",
+            "id": "a1plus-unit-2-lesson-2-6-c039-answer-2eefd9d1c3067d860922",
             "purpose": "answer",
-            "text": "It is the second floor.",
+            "text": "The pharmacy is on the first floor.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "semantic_role": "answer",
             "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -325105,7 +325159,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c039-prompt-419dacfedcbb9d3f6180",
+            "id": "a1plus-unit-2-lesson-2-6-c040-prompt-843e56a5b351f1432a17",
             "purpose": "prompt",
             "text": "Where is the store?",
             "mode": "prompt",
@@ -325117,7 +325171,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c039-answer-2752819e878909e808ac",
+            "id": "a1plus-unit-2-lesson-2-6-c040-answer-bc56c47044c9ddb12a8d",
             "purpose": "answer",
             "text": "Where is the store?",
             "mode": "prompt",
@@ -325194,7 +325248,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c040-prompt-5cc4bdd92c1c4595f22e",
+            "id": "a1plus-unit-2-lesson-2-6-c041-prompt-bb26d575568a12645865",
             "purpose": "prompt",
             "text": "The restaurant is on the fourth floor.",
             "mode": "prompt",
@@ -325206,7 +325260,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c040-answer-7812125042ebc0a0be3e",
+            "id": "a1plus-unit-2-lesson-2-6-c041-answer-21eb2a00c4104bd549c9",
             "purpose": "answer",
             "text": "The restaurant is on the fourth floor.",
             "mode": "prompt",
@@ -325271,7 +325325,7 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-6-c041-prompt-e2276ee70defb0363313",
+            "id": "a1plus-unit-2-lesson-2-6-c042-prompt-01659bf3edaae4b7f0c7",
             "purpose": "prompt",
             "text": "It is the fifth floor.",
             "mode": "prompt",
@@ -325283,7 +325337,7 @@
             "revision": 1
           },
           {
-            "id": "a1plus-unit-2-lesson-2-6-c041-answer-c8e864b3128f41463f5d",
+            "id": "a1plus-unit-2-lesson-2-6-c042-answer-5485a63e670b8d656261",
             "purpose": "answer",
             "text": "It is the fifth floor.",
             "mode": "prompt",
@@ -325336,7 +325390,9 @@
       "in",
       "Canada",
       "it",
-      "is"
+      "is",
+      "first",
+      "pharmacy"
     ],
     "grammar_function": "A follow-up of A1 2.7 Numbers 6-10: A1 counts six to ten; A1+ 2.7 adds the ordinal numbers sixth to tenth, in the order of A1+ 2.6's second to fifth (the seventh floor), about where people live (I live on the seventh floor.), with A1+ 1.9's Where does \u2026 live?. Each cast member stands by the elevator on the floor where they live, with the floor number on the wall: Ana on 6, Diego on 7, Luis on 8 and Sofia on 9; Diego's office (A1+ 2.1) is on 10.",
     "prerequisite": "A1 2.7 six to ten; A1+ 2.6 second to fifth; A1 4.15 floor; A1+ 1.4 lives in, aunt; A1+ 1.9 Where does \u2026 live?; A1+ 2.1 office.",
@@ -325385,7 +325441,7 @@
       "U7",
       "U8"
     ],
-    "content_revision": 1,
+    "content_revision": 2,
     "cards": [
       {
         "slide_id": "L1",
@@ -326106,32 +326162,32 @@
         "interaction_type": "i2t3",
         "prompt": "",
         "stage": "Recognize",
-        "correct_option_id": "sofia-lives-on-the-ninth-floor-r11",
+        "correct_option_id": "the-pharmacy-is-on-the-first-floor-r11",
         "options": [
           {
-            "id": "sofia-lives-on-the-sixth-floor-r11",
+            "id": "the-pharmacy-is-on-the-sixth-floor-r11",
             "image_url": "",
-            "label": "Sofia lives on the sixth floor.",
-            "spanish_translation": "Sof\u00eda vive en el sexto piso."
+            "label": "The pharmacy is on the sixth floor.",
+            "spanish_translation": "La farmacia est\u00e1 en el sexto piso."
           },
           {
-            "id": "sofia-lives-on-the-seventh-floor-r11",
+            "id": "the-pharmacy-is-on-the-seventh-floor-r11",
             "image_url": "",
-            "label": "Sofia lives on the seventh floor.",
-            "spanish_translation": "Sof\u00eda vive en el s\u00e9ptimo piso."
+            "label": "The pharmacy is on the seventh floor.",
+            "spanish_translation": "La farmacia est\u00e1 en el s\u00e9ptimo piso."
           },
           {
-            "id": "sofia-lives-on-the-ninth-floor-r11",
+            "id": "the-pharmacy-is-on-the-first-floor-r11",
             "image_url": "",
-            "label": "Sofia lives on the ninth floor.",
-            "spanish_translation": "Sof\u00eda vive en el noveno piso."
+            "label": "The pharmacy is on the first floor.",
+            "spanish_translation": "La farmacia est\u00e1 en el primer piso."
           }
         ],
         "audio_text": "",
-        "answer_audio_text": "Sofia lives on the ninth floor.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-f09-d011daa457df1b6d.webp",
+        "answer_audio_text": "The pharmacy is on the first floor.",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
         "spanish_translation": "Elige la frase correcta.",
-        "pedagogy_note": "Story beat 11: Sofia lives on the ninth floor.",
+        "pedagogy_note": "Story beat 11: The pharmacy is on the first floor.",
         "audio_speaker": null,
         "answer_audio_speaker": "co-teacher",
         "answer_audio_policy": "authored-only",
@@ -326139,12 +326195,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-2-lesson-2-7-c016-answer-dacdd751637cf732d2b6",
+            "id": "a1plus-unit-2-lesson-2-7-c016-answer-bae734a3cd27184250e4",
             "purpose": "answer",
-            "text": "Sofia lives on the ninth floor.",
+            "text": "The pharmacy is on the first floor.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-f09-d011daa457df1b6d.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
             "semantic_role": "answer",
             "speaker_role": "co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",

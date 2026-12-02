@@ -5,7 +5,7 @@
     "lesson": "2.7",
     "title": "Numbers 6-10"
   },
-  "note": "A1+ Unit 2 Lesson 2.7, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Each cast member stands beside the elevator on the floor where they live, with the floor number large on the wall: Ana (6), Diego (7), Luis (8), Sofia (9); an empty office lobby shows 10. The person in the photo says I live on …; the teacher asks Where does … live? and the co-teacher answers; Where do you live? is asked by the other voice pair. Sentence banks keep the person and change only the floor. A Listen card brings back A1+ 1.4's aunt and 1.9's Where does … live? (Where does your aunt live? She lives in Canada.).",
+  "note": "A1+ Unit 2 Lesson 2.7, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Each cast member stands beside the elevator on the floor where they live, with the floor number large on the wall: Ana (6), Diego (7), Luis (8), Sofia (9); an empty office lobby shows 10. The person in the photo says I live on …; the teacher asks Where does … live? and the co-teacher answers; Where do you live? is asked by the other voice pair. Sentence banks keep the person and change only the floor. A Listen card brings back A1+ 1.4's aunt and 1.9's Where does … live? (Where does your aunt live? She lives in Canada.). Revised on 2026-12-01: after first floor joined 2.6 (the user's \"Add to 2.6\"), one Recognize card looks back at 2.6's floor-1 pharmacy photo (The pharmacy is on the first floor.) so that first returns in a second later lesson.",
   "target": "backend/lessons/a1_plus/unit_2/a1plus-unit-2-lesson-2-7.yaml",
   "captions": false,
   "narrators": [
@@ -52,12 +52,14 @@
       "in",
       "Canada",
       "it",
-      "is"
+      "is",
+      "first",
+      "pharmacy"
     ],
     "grammar_function": "A follow-up of A1 2.7 Numbers 6-10: A1 counts six to ten; A1+ 2.7 adds the ordinal numbers sixth to tenth, in the order of A1+ 2.6's second to fifth (the seventh floor), about where people live (I live on the seventh floor.), with A1+ 1.9's Where does … live?. Each cast member stands by the elevator on the floor where they live, with the floor number on the wall: Ana on 6, Diego on 7, Luis on 8 and Sofia on 9; Diego's office (A1+ 2.1) is on 10.",
     "prerequisite": "A1 2.7 six to ten; A1+ 2.6 second to fifth; A1 4.15 floor; A1+ 1.4 lives in, aunt; A1+ 1.9 Where does … live?; A1+ 2.1 office.",
     "speaking_outcome": "Say sixth with x-th at the end, seventh with three syllables (SEV-en-th), eighth like eight + th, ninth with a long i, tenth with th at the end. Do not require native-like speed.",
-    "content_revision": 1,
+    "content_revision": 2,
     "learn_context_groups": [
       {
         "kind": "sequence",
@@ -644,6 +646,20 @@
         "aunt",
         "lives"
       ]
+    },
+    {
+      "id": "w-first",
+      "text": "The pharmacy is on the first floor.",
+      "es": "La farmacia está en el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "pharmacy",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "prefer": [
+        "The pharmacy is on the sixth floor.",
+        "The pharmacy is on the seventh floor."
+      ]
     }
   ],
   "pool": [
@@ -917,6 +933,20 @@
       "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
       "kind": "aunt",
       "image_choices": false
+    },
+    {
+      "text": "The pharmacy is on the sixth floor.",
+      "es": "La farmacia está en el sexto piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "pharmacy",
+      "image_choices": false
+    },
+    {
+      "text": "The pharmacy is on the seventh floor.",
+      "es": "La farmacia está en el séptimo piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "pharmacy",
+      "image_choices": false
     }
   ],
   "layout": {
@@ -944,7 +974,7 @@
       "y-f06",
       "d-f06",
       "r-office",
-      "n-f09"
+      "w-first"
     ],
     "Listen": [
       "i-f06",

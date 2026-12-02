@@ -106,8 +106,8 @@ const COMPARATIVES: Record<string, string> = {
 };
 // A1+ 2.13 (2026-11-20): light or dark before a color (light blue, a dark blue bag).
 const SHADES: Record<string, string> = { light: 'claro', dark: 'oscuro' };
-// A1+ 2.6 and 2.7 (2026-11-19): ordinal numbers between "the" and a noun (the second floor).
-const ORDINALS = set('second third fourth fifth sixth seventh eighth ninth tenth');
+// A1+ 2.6 and 2.7 (2026-11-19): ordinal numbers between "the" and a noun (the second floor); first joined on 2026-12-01.
+const ORDINALS = set('first second third fourth fifth sixth seventh eighth ninth tenth');
 for (const noun of words('address')) NOUNS.add(noun);
 const COMPOUND_NOUNS: Record<string, string> = { 'post office': 'oficina de correos', 'movie theater': 'cine', 'bus stop': 'parada de autobús', 'next stop': 'próxima parada', 'police officer': 'policía' };
 // A1+ 6.1 (2026-11-20): two more places named with two words (Is there a gas station near here?).

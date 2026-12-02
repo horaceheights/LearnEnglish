@@ -107,7 +107,8 @@ const MEANINGS: Record<string, string> = {
   twins: 'gemelos o gemelas', both: 'los dos o las dos', speaks: 'habla', english: 'inglés', language: 'idioma',
   drives: 'maneja',
   // A1+ 2.6-2.10 (2026-11-19): ordinal numbers, the -es and irregular plurals, favorite and ones.
-  second: 'segundo', third: 'tercero', fourth: 'cuarto', fifth: 'quinto', sixth: 'sexto', seventh: 'séptimo',
+  // first joined on 2026-12-01 (the first floor, el primer piso).
+  first: 'primero', second: 'segundo', third: 'tercero', fourth: 'cuarto', fifth: 'quinto', sixth: 'sexto', seventh: 'séptimo',
   eighth: 'octavo', ninth: 'noveno', tenth: 'décimo',
   buses: 'autobuses', watches: 'relojes', men: 'hombres', women: 'mujeres',
   favorite: 'favorito', ones: 'los, las (más de uno)',
@@ -874,7 +875,9 @@ function imageOptionConcept(id: string): string {
  * used when the run has no other taught phrase. */
 function firstTaughtPhrase(words: string[]): string {
   const functionWords = new Set(['a', 'an', 'the', 'is', 'am', 'are', 'do', 'yes', 'no', 'this', 'that', 'these', 'those',
-    'it', 'i', 'you', 'we', 'they', 'he', 'she']);
+    'it', 'i', 'you', 'we', 'they', 'he', 'she',
+    // 2026-12-01: "first" gained a gloss for the first floor; in a routine step ("First, I wake up") the action explains the step.
+    'first']);
   for (const contentFirst of [true, false]) {
     for (let start = 0; start < words.length; start += 1) {
       if (contentFirst && functionWords.has(words[start])) continue;
