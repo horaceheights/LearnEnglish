@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -8,7 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "backend" / "approved-course-audio" / "catalog.json"
-DEFAULT_SOURCE_REF = "main"
+# The catalog describes the checked-out candidate and is bound to that content,
+# never to a commit ID: a squash merge would leave a branch commit unreachable.
+DEFAULT_SOURCE_REF = "working-tree"
 COURSE_JSON_PATH = "mobile/src/generated/a1-course.json"
 RELEASE_MANIFEST_PATH = "mobile/release-integrity.json"
 REGISTRY_PATH = ROOT / "backend" / "approved-course-audio" / "registry.json"
@@ -30,21 +33,27 @@ def git_text(ref: str, path: str) -> str:
     )
 
 
-def git_commit(ref: str) -> str:
-    if ref == "working-tree":
-        ref = "HEAD"
-    return subprocess.check_output(
-        ["git", "rev-parse", ref],
-        cwd=ROOT,
-        text=True,
-        encoding="utf-8",
-    ).strip()
+def source_sha256(manifest_text: str, lessons_text: str) -> str:
+    """Identify the exact course content the catalog was exported from.
+
+    The hash covers the release manifest and the complete lesson catalog it
+    names, with CRLF normalized to LF, so the same content has one identity on
+    every checkout and survives a squash merge unchanged.
+    """
+    digest = hashlib.sha256()
+    for text in (manifest_text, lessons_text):
+        data = text.replace("\r\n", "\n").encode("utf-8")
+        digest.update(len(data).to_bytes(8, "big"))
+        digest.update(data)
+    return digest.hexdigest()
 
 
 def build_catalog(source_ref: str) -> dict[str, object]:
-    manifest = json.loads(git_text(source_ref, RELEASE_MANIFEST_PATH))
+    manifest_text = git_text(source_ref, RELEASE_MANIFEST_PATH)
+    manifest = json.loads(manifest_text)
     descriptor = manifest.get("combinedCatalog", manifest["catalog"])
-    lessons = json.loads(git_text(source_ref, descriptor["path"]))
+    lessons_text = git_text(source_ref, descriptor["path"])
+    lessons = json.loads(lessons_text)
     # The release manifest at the same commit pins the complete course's size.
     expected = descriptor["lessonCount"]
     if not isinstance(lessons, list) or len(lessons) != expected:
@@ -95,8 +104,7 @@ def build_catalog(source_ref: str) -> dict[str, object]:
     return {
         "schema_version": 1,
         "profile_id": profiles.pop(),
-        "source_ref": source_ref,
-        "source_commit": git_commit(source_ref),
+        "source_sha256": source_sha256(manifest_text, lessons_text),
         "lesson_count": len(lessons),
         "asset_count": len(assets),
         "registry_asset_count": sum(asset_id in bindings for asset_id in assets),
@@ -107,7 +115,7 @@ def build_catalog(source_ref: str) -> dict[str, object]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Export immutable audio contracts from the canonical main lesson content."
+        description="Export immutable audio contracts from the checked-out lesson content."
     )
     parser.add_argument("--source-ref", default=DEFAULT_SOURCE_REF)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
@@ -120,8 +128,8 @@ def main() -> int:
         encoding="utf-8",
     )
     print(
-        f"Exported {catalog['asset_count']} immutable assets from "
-        f"{catalog['source_commit']} to {args.output.relative_to(ROOT)}"
+        f"Exported {catalog['asset_count']} immutable assets from {args.source_ref} "
+        f"(content {catalog['source_sha256'][:12]}) to {args.output.relative_to(ROOT)}"
     )
     return 0
 
