@@ -32,6 +32,7 @@ import { setDiagnosticContext } from '../diagnostics';
 import { lessonImageSource } from '../lessonImageSources';
 import { packedLessonImageReady } from '../packedLessonImages';
 import { CourseDownloadBanner, useContentDownloadsVersion } from '../components/CourseDownloadBanner';
+import { DailyGoalCard } from '../components/DailyGoalCard';
 import { ui, type TargetLanguage } from '../uiText';
 import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type UiLanguage } from '../uiLanguage';
 import { helpField } from '../helpLanguage';
@@ -1144,18 +1145,7 @@ export function CourseScreen({
         ) : null}
 
         {activeTarget ? <CourseDownloadBanner lang={lang} target={activeTarget} /> : null}
-        {practiceWeek ? (
-          <View accessibilityLabel={ui(lang, 'Meta diaria')} style={styles.goalCard}>
-            <View style={styles.goalRow}>
-              <Text style={styles.goalTitle}>{practiceWeek.goalMet ? ui(lang, '¡Meta de hoy cumplida!') : ui(lang, 'Meta de hoy')}</Text>
-              <Text style={styles.goalMinutes}>{ui(lang, '{done} de {goal} min', { done: Math.min(practiceWeek.todayMinutes, practiceWeek.goalMinutes), goal: practiceWeek.goalMinutes })}</Text>
-            </View>
-            <View style={styles.goalTrack}>
-              <View style={[styles.goalFill, { backgroundColor: theme.accent, width: `${Math.min(100, Math.round(practiceWeek.todayMinutes / Math.max(1, practiceWeek.goalMinutes) * 100))}%` }]} />
-            </View>
-            <Text style={styles.goalWeek}>{ui(lang, 'Esta semana: {met} de {planned} días', { met: practiceWeek.daysMet, planned: practiceWeek.daysPlanned })}</Text>
-          </View>
-        ) : null}
+        {practiceWeek ? <DailyGoalCard lang={lang} week={practiceWeek} /> : null}
                 {courses.length > 1 ? <View accessibilityRole="tablist" style={styles.courseChoices}>
           {courses.map(course => <Pressable key={course.id} accessibilityRole="tab"
             accessibilityState={{ selected: course.id === activeCourseId }}
@@ -1408,13 +1398,6 @@ const styles = StyleSheet.create({
   retry: { ...typography.button, color: colors.status.error },
   aiNote: { ...typography.caption, color: colors.ink.muted, textAlign: 'center' },
   pressed: { opacity: 0.72 },
-  goalCard: { backgroundColor: colors.surface.card, borderRadius: radii.lg, padding: spacing.lg, ...elevation.card },
-  goalRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  goalTitle: { ...typography.bodyStrong, color: colors.ink.primary, flexShrink: 1 },
-  goalMinutes: { ...typography.label, color: colors.ink.secondary, marginLeft: spacing.sm },
-  goalTrack: { backgroundColor: colors.surface.sunken, borderRadius: radii.pill, height: 8, marginTop: spacing.sm, overflow: 'hidden' },
-  goalFill: { borderRadius: radii.pill, height: 8 },
-  goalWeek: { ...typography.label, color: colors.ink.secondary, marginTop: spacing.sm },
   flagButton: {
     alignItems: 'center', backgroundColor: colors.surface.card, borderRadius: radii.md,
     justifyContent: 'center', minHeight: minTouchTarget, minWidth: minTouchTarget, ...elevation.card,

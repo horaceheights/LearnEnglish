@@ -45,6 +45,8 @@ export const colors = {
     lilac: '#f1e4fa',
     peach: '#ffe8c7',
     sky: '#e5eefb',
+    // The daily goal card once today's goal is met (2026-12-02).
+    gold: '#fff4dc',
   },
   shadow: '#3c2d14',
   // Lesson stages keep their approved palette and its single home.

@@ -10,6 +10,7 @@ export { languageScene, unitPlace } from './languageScenes';
 export { LanguageThemeProvider, useLanguageTheme } from './LanguageTheme';
 export { ListRow } from './ListRow';
 export { ProgressBar } from './ProgressBar';
+export { ProgressRing } from './ProgressRing';
 export { ScenePhoto } from './ScenePhoto';
 export { ScreenTransition } from './ScreenTransition';
 export { Sheet } from './Sheet';
