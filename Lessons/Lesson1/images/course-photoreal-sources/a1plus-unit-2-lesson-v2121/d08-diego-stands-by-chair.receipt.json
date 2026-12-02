@@ -1,0 +1,40 @@
+{
+ "status": "image_saved",
+ "generation_requests_sent": 1,
+ "automatic_retries": 0,
+ "asset_id": "d08-diego-stands-by-chair",
+ "generator": "one-off script in the 2026-12-01 mockup session: the same endpoint, model and 3:2 setting as scripts/render_gemini_stills.py, without its pack reservation",
+ "started_at": "2026-12-01",
+ "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+ "request": {
+  "model": "gemini-2.5-flash-image",
+  "prompt": "Edit this photo. Keep exactly the same man: same face, curly black hair, short beard, burgundy button-up shirt with sleeves rolled to the forearm, the same khaki trousers. Keep the same classroom, the same wooden student desk with the same spiral notebook now lying closed on it, the same whiteboard, windows, other desks, camera position, framing and soft daylight. Photorealistic photo, no text, no arrows. Change only his pose: he is now STANDING fully upright on the floor beside his desk, next to his empty chair, which is pulled out from the desk. His body is visible from head to shoes, arms relaxed at his sides, hands empty, no pencil. He looks calmly toward the front of the room. Nobody is sitting on the chair.",
+  "image_config": {
+   "aspectRatio": "3:2"
+  }
+ },
+ "reference": {
+  "path": "Lessons/Lesson1/images/a1plus-unit-2-d01-110b987720f6a165.webp",
+  "sha256": "110b987720f6a165784e8bd0adcfe0cef6b01be55ed36502f25f2961fd56597f",
+  "sent_as": "PNG decoded from that WebP",
+  "sent_sha256": "2bd1d97d677ba2499120e5f07bde6bc9b89477661aced09d92c66b07b9bf141e",
+  "original_source": "Lessons/Lesson1/images/course-photoreal-sources/a1plus-unit-2-lesson-v2120/d01-diego-sits-at-desk.png"
+ },
+ "human_approval": "The user approved the change panels built from this photo in a phone-size mockup (2026-12-02: \"Yes, put them in\").",
+ "usage": {
+  "totalTokenCount": 1704,
+  "note": "Only the total was kept; a Gemini 2.5 Flash Image output is 1290 image tokens."
+ },
+ "cost": {
+  "usd": "0.039",
+  "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "basis": "About US$0.039 per Gemini 2.5 Flash image (1290 output tokens at list price, checked 2026-11-16); before tax, not an invoice."
+ },
+ "sha256": "c4152ff74efb0a325783386598747c4b7692e0fbf9119116794611e358ab4318",
+ "byte_count": 1907285,
+ "pixel_size": [
+  1248,
+  832
+ ],
+ "returned_mime_type": "image/png"
+}
