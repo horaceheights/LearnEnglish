@@ -86,7 +86,7 @@ function validStoredLocation(value: string | null): QaLocation | null {
   }
 }
 
-function saveQaLocation(location: QaLocation) {
+export function saveQaLocation(location: QaLocation) {
   return AsyncStorage.setItem(QA_LOCATION_STORAGE_KEY, JSON.stringify(location));
 }
 
@@ -328,7 +328,7 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
           <Text style={styles.instructionsTitle}>Flujo recomendado</Text>
           <Text style={styles.instructionsText}>
             Elige curso, unidad, lección, {groupSingular} y tarjeta. Dentro de la lección usa Anterior, Reiniciar,
-            Siguiente y Auto para probar cada transición.
+            Siguiente y Auto para probar cada transición; « y » cambian de lección.
           </Text>
           <View style={styles.reportingPanel}>
             <View style={styles.reportingCopy}>
