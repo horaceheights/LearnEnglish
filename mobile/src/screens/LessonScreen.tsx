@@ -116,6 +116,7 @@ import { missionSuccessSoundEvent, useMissionSoundEffects } from '../missionSoun
 import { useLessonPageTurn } from '../hooks/useLessonPageTurn';
 import { LessonPageCurl } from '../components/LessonPageCurl';
 import { missionCueOrder } from '../missionTargetInteraction';
+import { learnProhibitSign, missionProhibitSign, PROHIBIT_LEAD_MS } from '../prohibitSign';
 import { createDecisionPlaybackGate } from '../missionConversationDecision';
 import { MissionLandscapeHeader } from '../components/MissionLandscapeHeader';
 import {
@@ -350,6 +351,10 @@ export function LessonScreen({
   const missionCueAwaitingRef = useRef(false);
   const missionCueWasPlayingRef = useRef(false);
   const missionCueRequestRef = useRef(0);
+  // The rule buzzer rings before a Don't line; the voice waits for this timer (prohibitSign.ts).
+  const prohibitLeadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [learnProhibitBlinkKey, setLearnProhibitBlinkKey] = useState(0);
+  const [missionProhibitBlink, setMissionProhibitBlink] = useState<{ cueIndex: number; key: number } | null>(null);
   const decisionPlaybackRef = useRef<{
     gate: ReturnType<typeof createDecisionPlaybackGate>;
     timer: ReturnType<typeof setTimeout>;
@@ -1535,6 +1540,21 @@ export function LessonScreen({
     );
   }, [completionPromptSource, currentCard, isPronunciation, playAudio, playAudioSequence, playAudioSource, promptHasVisualBlank, promptTurnSequence, visiblePromptAudio]);
 
+  // A Learn photo of someone breaking a rule rings the rule buzzer and blinks its prohibit sign
+  // before the line; the voice starts once the buzzer has rung out, never over it.
+  const withRuleBuzz = useCallback((speak: () => void) => {
+    if (prohibitLeadTimerRef.current) clearTimeout(prohibitLeadTimerRef.current);
+    prohibitLeadTimerRef.current = null;
+    if (!learnProhibitSign(currentCard)) { speak(); return; }
+    setLearnProhibitBlinkKey(key => key + 1);
+    if (reduceMotion || !isAppActive) { speak(); return; }
+    playMissionSound('rule-buzz');
+    prohibitLeadTimerRef.current = setTimeout(() => {
+      prohibitLeadTimerRef.current = null;
+      speak();
+    }, PROHIBIT_LEAD_MS);
+  }, [currentCard, isAppActive, playMissionSound, reduceMotion]);
+
   const playDecisionSequence = useCallback((purpose: 'prompt' | 'answer'): Promise<boolean> => {
     const previous = decisionPlaybackRef.current;
     if (previous) { clearTimeout(previous.timer); previous.gate.fail(); }
@@ -1630,6 +1650,16 @@ export function LessonScreen({
       replayPrompt();
       return;
     }
+    // A rule's clue shows its prohibit sign and rings the buzzer first; the voice waits until the
+    // buzzer has rung out, so the two never overlap.
+    const ruleCue = currentCard?.mission_game?.cues[missionOrder[cueIndex] ?? cueIndex];
+    const ruleSign = missionProhibitSign(currentCard, ruleCue);
+    const ruleBuzzStartedAt = Date.now();
+    const ruleBuzzLead = ruleSign && !reduceMotion && isAppActive ? PROHIBIT_LEAD_MS : 0;
+    if (ruleSign) {
+      setMissionProhibitBlink({ cueIndex, key: ruleBuzzStartedAt });
+      if (ruleBuzzLead) playMissionSound('rule-buzz');
+    }
 
     void (async () => {
       // Prefer the app-owned local copy. Awaiting this specific asset prevents
@@ -1648,6 +1678,12 @@ export function LessonScreen({
         return;
       }
 
+      const buzzRemaining = ruleBuzzLead - (Date.now() - ruleBuzzStartedAt);
+      if (buzzRemaining > 0) await new Promise(resolve => setTimeout(resolve, buzzRemaining));
+      if (
+        !audioPlayerActiveRef.current
+        || missionCueRequestRef.current !== requestId
+      ) return;
       await setAudioModeAsync({
         allowsRecording: false,
         playsInSilentMode: true,
@@ -1679,7 +1715,7 @@ export function LessonScreen({
       setMissionCueUnavailable(true);
       setMissionInteractionReady(true);
     });
-  }, [cardIndex, ensureAudioPreloaded, isOffline, isMissionDecision, missionCueAsset, missionCuePlayer, missionOrder, playDecisionSequence, promptTurnSequence, replayPrompt, stopMissionSound]);
+  }, [cardIndex, currentCard, ensureAudioPreloaded, isAppActive, isOffline, isMissionDecision, missionCueAsset, missionCuePlayer, missionOrder, playDecisionSequence, playMissionSound, promptTurnSequence, reduceMotion, replayPrompt, stopMissionSound]);
 
   useEffect(() => {
     if (!showMissionKickoff || !isAppActive || !cardAudio.ready) return undefined;
@@ -1818,8 +1854,8 @@ export function LessonScreen({
       playAudio(correctRecognizeReplayText, 'prompt', 'answer');
       return;
     }
-    replayPrompt();
-  }, [correctRecognizeReplayText, currentCard, help.interact, isPronunciation, phraseReplayAvailable, playAudio, playAudioSequence, replayPrompt]);
+    withRuleBuzz(replayPrompt);
+  }, [correctRecognizeReplayText, currentCard, help.interact, isPronunciation, phraseReplayAvailable, playAudio, playAudioSequence, replayPrompt, withRuleBuzz]);
 
   useEffect(() => {
     if (translationHideTimerRef.current) clearTimeout(translationHideTimerRef.current);
@@ -1880,6 +1916,9 @@ export function LessonScreen({
     missionCueAwaitingRef.current = false;
     missionCueWasPlayingRef.current = false;
     missionCueRequestRef.current += 1;
+    if (prohibitLeadTimerRef.current) clearTimeout(prohibitLeadTimerRef.current);
+    prohibitLeadTimerRef.current = null;
+    setMissionProhibitBlink(null);
     setMissionInteractionReady(false);
     setMissionCueUnavailable(false);
     setPromptAutoplayFinished(false);
@@ -1928,7 +1967,7 @@ export function LessonScreen({
       if (!replyImageAfterPrompt(currentCard)) promptAutoplayAwaitingRef.current = false;
       setPromptAutoplayFinished(true);
     }, COURSE_AUDIO_FALLBACK_MS);
-    const timer = setTimeout(() => {
+    const timer = setTimeout(() => withRuleBuzz(() => {
       singleCardAudioAwaitingRef.current = isAutomaticSingleCard;
       singleCardAudioWasPlayingRef.current = false;
       if (currentCard.audio_turns?.length) {
@@ -1946,14 +1985,16 @@ export function LessonScreen({
           promptAudio.trim().toLowerCase() === 'what is it?' ? 'question' : 'prompt',
         );
       }
-    }, 120);
+    }), 120);
     return () => {
       clearTimeout(timer);
+      if (prohibitLeadTimerRef.current) clearTimeout(prohibitLeadTimerRef.current);
+      prohibitLeadTimerRef.current = null;
       if (promptAutoplayFallbackTimerRef.current) clearTimeout(promptAutoplayFallbackTimerRef.current);
       promptAutoplayFallbackTimerRef.current = null;
       promptAutoplayAwaitingRef.current = false;
     };
-  }, [cardAudio.ready, cardIndex, completionPromptSource, currentCard, isAppActive, isAutomaticSingleCard, isCompletedSectionPicker, isPageTurning, isPronunciation, missionExperience, playAudio, playAudioSequence, playAudioSource, promptAudio, promptHasVisualBlank, promptTurnSequence, result, sectionBriefing]);
+  }, [cardAudio.ready, cardIndex, completionPromptSource, currentCard, isAppActive, isAutomaticSingleCard, isCompletedSectionPicker, isPageTurning, isPronunciation, missionExperience, playAudio, playAudioSequence, playAudioSource, promptAudio, promptHasVisualBlank, promptTurnSequence, result, sectionBriefing, withRuleBuzz]);
 
   useEffect(() => {
     if (!promptAutoplayAwaitingRef.current) return;
@@ -3722,6 +3763,7 @@ export function LessonScreen({
                 />
               ) : null}
               onCueRequest={playMissionCueAt}
+              prohibitBlink={missionProhibitBlink}
               paused={!isAppActive || showHelp || tutor.visible || isPageTurning}
               decisionImageUrl={activeTurnImageUrl || currentCard.prompt_image_url}
               decisionClockCues={visualClockCues}
@@ -3748,6 +3790,7 @@ export function LessonScreen({
             clockCues={visualClockCues}
             speakerRole={visualSpeakerRole}
             speaking={visualSpeakerTalking}
+            prohibitBlinkKey={learnProhibitBlinkKey}
             allowVerticalGrowth={needsTextAnswerScrolling}
             audioProvider={audioProvider}
             audioVoice={audioVoice}

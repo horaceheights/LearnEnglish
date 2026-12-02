@@ -21,6 +21,7 @@ EXPECTED_SFX = (
     "person-found-v2.mp3",
     "speaking-turn-v3.mp3",
     "voice-confirm-v2.mp3",
+    "rule-buzz-v1.mp3",
 )
 LEGACY_MOBILE_SFX = (
     "ready-cue.wav",
