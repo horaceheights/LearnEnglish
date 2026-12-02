@@ -19402,24 +19402,48 @@
             "spanish_translation": "No, she doesn't."
           }
         ],
-        "audio_text": "No, \u00e9l no toma t\u00e9.",
+        "audio_text": "\u00bfTu abuelo toma t\u00e9? No, \u00e9l no toma t\u00e9.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "No, he doesn't.",
         "pedagogy_note": "Story beat 03: No, he doesn't.",
-        "audio_speaker": "es-teacher",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfTu abuelo toma t\u00e9?",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+          },
+          {
+            "text": "No, \u00e9l no toma t\u00e9.",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+          }
+        ],
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-dff933acca293da378c1",
-            "purpose": "prompt",
+            "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-turn-1-c2cb47570b443109eb1f",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfTu abuelo toma t\u00e9?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-co-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-turn-2-7e0e0fcb721588734947",
+            "purpose": "prompt-turn-2",
             "text": "No, \u00e9l no toma t\u00e9.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:a1e2c44a5cbc1b54c50c",
+            "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -36722,24 +36746,48 @@
             "spanish_translation": "Yes, she does."
           }
         ],
-        "audio_text": "S\u00ed, \u00e9l tiene un reloj.",
+        "audio_text": "\u00bfLuis tiene un reloj? S\u00ed, \u00e9l tiene un reloj.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Yes, he does.",
         "pedagogy_note": "Story beat 06: Yes, he does.",
-        "audio_speaker": "es-co-teacher",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfLuis tiene un reloj?",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp"
+          },
+          {
+            "text": "S\u00ed, \u00e9l tiene un reloj.",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp"
+          }
+        ],
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-da97d367083e6b63baa1",
-            "purpose": "prompt",
+            "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-turn-1-313926d5b8817927b33e",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfLuis tiene un reloj?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-turn-2-6a002c6205081bdd5d90",
+            "purpose": "prompt-turn-2",
             "text": "S\u00ed, \u00e9l tiene un reloj.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:b9760b9ad83fb203c457",
+            "image_ref": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -40338,9 +40386,6 @@
       "no",
       "roja",
       "silla",
-      "s\u00ed",
-      "tienes",
-      "una",
       "verde"
     ],
     "grammar_function": "este/esta, ese/esa (agreeing) with and without the noun; pero.",
@@ -40389,7 +40434,7 @@
       "U7",
       "U8"
     ],
-    "content_revision": 1,
+    "content_revision": 2,
     "cards": [
       {
         "slide_id": "L1",
@@ -41456,26 +41501,26 @@
         "prompt": "Listen and choose.",
         "target_language": "es",
         "stage": "Listen",
-        "correct_option_id": "si-esta-es-roja",
+        "correct_option_id": "esta-es-roja",
         "options": [
           {
-            "id": "si-esa-es-roja",
+            "id": "esa-es-roja",
             "image_url": "",
-            "label": "S\u00ed. Esa es roja.",
-            "spanish_translation": "Yes, I do. That one is red."
+            "label": "Esa es roja.",
+            "spanish_translation": "That one is red."
           },
           {
-            "id": "si-esta-es-roja",
+            "id": "esta-es-roja",
             "image_url": "",
-            "label": "S\u00ed. Esta es roja.",
-            "spanish_translation": "Yes, I do. This one is red."
+            "label": "Esta es roja.",
+            "spanish_translation": "This one is red."
           }
         ],
-        "audio_text": "S\u00ed. Esta es roja.",
+        "audio_text": "Esta es roja.",
         "answer_audio_text": null,
         "prompt_image_url": "",
-        "spanish_translation": "Yes, I do. This one is red.",
-        "pedagogy_note": "Story beat 04: Yes, I do. This one is red.",
+        "spanish_translation": "This one is red.",
+        "pedagogy_note": "Story beat 04: This one is red.",
         "audio_speaker": "es-teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -41483,12 +41528,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-5-c019-prompt-8563e61e367d40c4ee16",
+            "id": "es-a1-plus-unit-2-lesson-2-5-c019-prompt-1a24b3ea9113f65ef246",
             "purpose": "prompt",
-            "text": "S\u00ed. Esta es roja.",
+            "text": "Esta es roja.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:045481b7667d322350bf",
+            "image_ref": "text-only:844b882243dbf98e9731",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -41695,32 +41740,32 @@
         "prompt": "Listen and choose.",
         "target_language": "es",
         "stage": "Listen",
-        "correct_option_id": "si-esta-es-verde",
+        "correct_option_id": "esta-es-verde",
         "options": [
           {
-            "id": "si-esta-es-verde",
+            "id": "esta-es-verde",
             "image_url": "",
-            "label": "S\u00ed. Esta es verde.",
-            "spanish_translation": "Yes, I do. This one is green."
+            "label": "Esta es verde.",
+            "spanish_translation": "This one is green."
           },
           {
-            "id": "si-esa-es-verde",
+            "id": "esa-es-verde",
             "image_url": "",
-            "label": "S\u00ed. Esa es verde.",
-            "spanish_translation": "Yes, I do. That one is green."
+            "label": "Esa es verde.",
+            "spanish_translation": "That one is green."
           },
           {
-            "id": "si-esta-es-roja",
+            "id": "esta-es-negra",
             "image_url": "",
-            "label": "S\u00ed. Esta es roja.",
-            "spanish_translation": "Yes, I do. This one is red."
+            "label": "Esta es negra.",
+            "spanish_translation": "This one is black."
           }
         ],
-        "audio_text": "S\u00ed. Esta es verde.",
+        "audio_text": "Esta es verde.",
         "answer_audio_text": null,
         "prompt_image_url": "",
-        "spanish_translation": "Yes, I do. This one is green.",
-        "pedagogy_note": "Story beat 08: Yes, I do. This one is green.",
+        "spanish_translation": "This one is green.",
+        "pedagogy_note": "Story beat 08: This one is green.",
         "audio_speaker": "es-co-teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -41728,12 +41773,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-5-c023-prompt-7cadcd59888021d0036d",
+            "id": "es-a1-plus-unit-2-lesson-2-5-c023-prompt-490432f463d480aa70d3",
             "purpose": "prompt",
-            "text": "S\u00ed. Esta es verde.",
+            "text": "Esta es verde.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:b6ce9a596d45f90568cd",
+            "image_ref": "text-only:1bc81bd391574e985f9c",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -42035,29 +42080,29 @@
       {
         "slide_id": "S4",
         "interaction_type": "speak",
-        "prompt": "\u00bfTienes una bolsa roja?",
+        "prompt": "Esta es negra.",
         "target_language": "es",
         "stage": "Speak",
-        "correct_option_id": "do-you-have-a-red-bag-speak",
+        "correct_option_id": "this-one-is-black-speak",
         "options": [
           {
-            "id": "do-you-have-a-red-bag-speak",
-            "image_url": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
-            "label": "\u00bfTienes una bolsa roja?"
+            "id": "this-one-is-black-speak",
+            "image_url": "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp",
+            "label": "Esta es negra."
           }
         ],
-        "audio_text": "\u00bfTienes una bolsa roja?",
+        "audio_text": "Esta es negra.",
         "answer_audio_text": null,
         "prompt_image_url": "",
-        "spanish_translation": "Do you have a red bag?",
-        "pedagogy_note": "Story beat 04: Do you have a red bag?",
+        "spanish_translation": "This one is black.",
+        "pedagogy_note": "Story beat 04: This one is black.",
         "audio_speaker": "es-co-teacher",
         "answer_audio_speaker": null,
         "audio_turns": [
           {
-            "text": "\u00bfTienes una bolsa roja?",
+            "text": "Esta es negra.",
             "speaker_role": "es-co-teacher",
-            "image_url": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp",
             "delivery": "a1-pronunciation-v1"
           }
         ],
@@ -42066,13 +42111,13 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-5-c029-prompt-turn-1-87b72809d687da9a9116",
+            "id": "es-a1-plus-unit-2-lesson-2-5-c029-prompt-turn-1-bd55e9a47b69f521f819",
             "purpose": "prompt-turn-1",
-            "text": "\u00bfTienes una bolsa roja?",
+            "text": "Esta es negra.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
-            "image_ref": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
-            "semantic_role": "question",
+            "image_ref": "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp",
+            "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1,
@@ -56751,7 +56796,7 @@
         "options": [
           {
             "id": "sit-down-learn",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "label": "Si\u00e9ntate."
           }
         ],
@@ -56767,12 +56812,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c001-prompt-60ff51d221bf8122560e",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c001-prompt-ec4e63739d2a95829c90",
             "purpose": "prompt",
             "text": "Si\u00e9ntate.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -56790,7 +56835,7 @@
         "options": [
           {
             "id": "stand-up-learn",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "label": "Lev\u00e1ntate."
           }
         ],
@@ -56806,12 +56851,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c002-prompt-53422fb725a01b94fe5c",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c002-prompt-1748e7c31b1c3997d27f",
             "purpose": "prompt",
             "text": "Lev\u00e1ntate.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57036,12 +57081,12 @@
         "options": [
           {
             "id": "please-sit-down-r3",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "label": null
           },
           {
             "id": "please-stand-up-r3",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "label": null
           }
         ],
@@ -57057,12 +57102,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c008-prompt-61686235b6251281241d",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c008-prompt-a1efb309fc0bbd5b2b10",
             "purpose": "prompt",
             "text": "Si\u00e9ntate, por favor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57093,7 +57138,7 @@
         ],
         "audio_text": "",
         "answer_audio_text": "Lev\u00e1ntate, por favor.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
         "spanish_translation": "Please stand up.",
         "pedagogy_note": "Story beat 04: Please stand up.",
         "audio_speaker": "es-co-teacher",
@@ -57103,12 +57148,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c009-answer-bd0a928dc5612b273b4f",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c009-answer-728dfc9feee8fcaf83b1",
             "purpose": "answer",
             "text": "Lev\u00e1ntate, por favor.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "semantic_role": "answer",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57189,7 +57234,7 @@
         ],
         "audio_text": "",
         "answer_audio_text": "Diego se sienta.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
         "spanish_translation": "Diego sits down.",
         "pedagogy_note": "Story beat 06: Diego sits down.",
         "audio_speaker": "es-co-teacher",
@@ -57199,12 +57244,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c011-answer-63703733ea66344736c7",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c011-answer-0886b4c154c2b048948d",
             "purpose": "answer",
             "text": "Diego se sienta.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "answer",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57214,30 +57259,25 @@
       },
       {
         "slide_id": "R7",
-        "interaction_type": "t2i4",
+        "interaction_type": "t2i3",
         "prompt": "Lev\u00e1ntate, por favor.",
         "target_language": "es",
         "stage": "Recognize",
         "correct_option_id": "please-stand-up-r7",
         "options": [
           {
-            "id": "write-your-name-r7",
-            "image_url": "/lesson-assets/a1plus-unit-2-d03-45466f9472cdeab7.webp",
-            "label": null
-          },
-          {
-            "id": "don't-eat-in-the-classroom-r7",
-            "image_url": "/lesson-assets/a1plus-unit-2-d05-0976d3d94fe8568e.webp",
-            "label": null
-          },
-          {
             "id": "please-stand-up-r7",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "label": null
           },
           {
             "id": "please-sit-down-r7",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
+            "label": null
+          },
+          {
+            "id": "write-your-name-r7",
+            "image_url": "/lesson-assets/a1plus-unit-2-d03-45466f9472cdeab7.webp",
             "label": null
           }
         ],
@@ -57253,12 +57293,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c012-prompt-341db4f219bf54a3e28f",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c012-prompt-2500a6cf7c0660d5ffc4",
             "purpose": "prompt",
             "text": "Lev\u00e1ntate, por favor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57295,7 +57335,7 @@
         ],
         "audio_text": "",
         "answer_audio_text": "Si\u00e9ntate, por favor.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
         "spanish_translation": "Please sit down.",
         "pedagogy_note": "Story beat 08: Please sit down.",
         "audio_speaker": "es-co-teacher",
@@ -57305,12 +57345,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c013-answer-a032a9bff0299fc3d1b5",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c013-answer-8b2a2d6e6959831f8d6d",
             "purpose": "answer",
             "text": "Si\u00e9ntate, por favor.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "answer",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57332,8 +57372,8 @@
             "label": null
           },
           {
-            "id": "please-stand-up-r9",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "id": "write-your-name-r9",
+            "image_url": "/lesson-assets/a1plus-unit-2-d03-45466f9472cdeab7.webp",
             "label": null
           },
           {
@@ -57420,25 +57460,20 @@
       },
       {
         "slide_id": "R11",
-        "interaction_type": "t2i4",
+        "interaction_type": "t2i3",
         "prompt": "Escribe tu nombre.",
         "target_language": "es",
         "stage": "Recognize",
         "correct_option_id": "write-your-name-r11",
         "options": [
           {
-            "id": "please-stand-up-r11",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
-            "label": null
-          },
-          {
             "id": "don't-eat-in-the-classroom-r11",
             "image_url": "/lesson-assets/a1plus-unit-2-d05-0976d3d94fe8568e.webp",
             "label": null
           },
           {
-            "id": "please-sit-down-r11",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "id": "don't-use-your-phone-r11",
+            "image_url": "/lesson-assets/a1plus-unit-2-d06-8a0fa0ebd33f20f1.webp",
             "label": null
           },
           {
@@ -57526,12 +57561,12 @@
         "options": [
           {
             "id": "please-sit-down-a2",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "label": null
           },
           {
             "id": "please-stand-up-a2",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "label": null
           }
         ],
@@ -57547,12 +57582,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c018-prompt-ef46f47beac6105b2f80",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c018-prompt-fa0cb13575fab0a718df",
             "purpose": "prompt",
             "text": "Si\u00e9ntate, por favor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57757,8 +57792,8 @@
         "correct_option_id": "don't-use-your-phone-a7",
         "options": [
           {
-            "id": "please-stand-up-a7",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "id": "write-your-name-a7",
+            "image_url": "/lesson-assets/a1plus-unit-2-d03-45466f9472cdeab7.webp",
             "label": null
           },
           {
@@ -57804,25 +57839,20 @@
       },
       {
         "slide_id": "A8",
-        "interaction_type": "a2i4",
+        "interaction_type": "a2i3",
         "prompt": "Listen and choose.",
         "target_language": "es",
         "stage": "Listen",
         "correct_option_id": "please-stand-up-a8",
         "options": [
           {
-            "id": "don't-eat-in-the-classroom-a8",
-            "image_url": "/lesson-assets/a1plus-unit-2-d05-0976d3d94fe8568e.webp",
-            "label": null
-          },
-          {
             "id": "please-stand-up-a8",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "label": null
           },
           {
             "id": "please-sit-down-a8",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "label": null
           },
           {
@@ -57843,12 +57873,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c024-prompt-ca0a355b461b4e9df0b5",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c024-prompt-56d46b8b9f3552ea13d3",
             "purpose": "prompt",
             "text": "Lev\u00e1ntate, por favor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -57904,25 +57934,20 @@
       },
       {
         "slide_id": "A10",
-        "interaction_type": "a2i4",
+        "interaction_type": "a2i3",
         "prompt": "Listen and choose.",
         "target_language": "es",
         "stage": "Listen",
         "correct_option_id": "write-your-name-a10",
         "options": [
           {
-            "id": "please-stand-up-a10",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
-            "label": null
-          },
-          {
             "id": "don't-eat-in-the-classroom-a10",
             "image_url": "/lesson-assets/a1plus-unit-2-d05-0976d3d94fe8568e.webp",
             "label": null
           },
           {
-            "id": "please-sit-down-a10",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "id": "don't-use-your-phone-a10",
+            "image_url": "/lesson-assets/a1plus-unit-2-d06-8a0fa0ebd33f20f1.webp",
             "label": null
           },
           {
@@ -57966,7 +57991,7 @@
         "options": [
           {
             "id": "please-sit-down-speak",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "label": "Si\u00e9ntate, por favor."
           }
         ],
@@ -57981,7 +58006,7 @@
           {
             "text": "Si\u00e9ntate, por favor.",
             "speaker_role": "es-teacher",
-            "image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "delivery": "a1-pronunciation-v1"
           }
         ],
@@ -57990,12 +58015,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c027-prompt-turn-1-3f42a954869432b7db6a",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c027-prompt-turn-1-c9fb25f95c895386e7ca",
             "purpose": "prompt-turn-1",
             "text": "Si\u00e9ntate, por favor.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -58014,7 +58039,7 @@
         "options": [
           {
             "id": "please-stand-up-speak",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "label": "Lev\u00e1ntate, por favor."
           }
         ],
@@ -58029,7 +58054,7 @@
           {
             "text": "Lev\u00e1ntate, por favor.",
             "speaker_role": "es-co-teacher",
-            "image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "delivery": "a1-pronunciation-v1"
           }
         ],
@@ -58038,12 +58063,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c028-prompt-turn-1-f9edff7b77b42b532447",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c028-prompt-turn-1-ec6e94ff8431a954f2ad",
             "purpose": "prompt-turn-1",
             "text": "Lev\u00e1ntate, por favor.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -58611,7 +58636,7 @@
         ],
         "audio_text": "Si\u00e9ntate, por favor.",
         "answer_audio_text": "Si\u00e9ntate, por favor.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
         "spanish_translation": "Please sit down.",
         "pedagogy_note": "Story beat 05: Please sit down.",
         "audio_speaker": "es-teacher",
@@ -58621,24 +58646,24 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c039-prompt-b9034d3091632b936f2c",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c039-prompt-1359fcfca1a9e0557e4c",
             "purpose": "prompt",
             "text": "Si\u00e9ntate, por favor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           },
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c039-answer-f615af1230ab0f1db2d9",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c039-answer-9efc0fe08ed35c90f3f0",
             "purpose": "answer",
             "text": "Si\u00e9ntate, por favor.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d01-110b987720f6a165.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d10-017d31e5bd93d732.webp",
             "semantic_role": "answer",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -58677,7 +58702,7 @@
         ],
         "audio_text": "Lev\u00e1ntate, por favor.",
         "answer_audio_text": "Lev\u00e1ntate, por favor.",
-        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+        "prompt_image_url": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
         "spanish_translation": "Please stand up.",
         "pedagogy_note": "Story beat 06: Please stand up.",
         "audio_speaker": "es-co-teacher",
@@ -58687,24 +58712,24 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c040-prompt-da51a0fc64ea002610fc",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c040-prompt-291086ccc7a944a36e4c",
             "purpose": "prompt",
             "text": "Lev\u00e1ntate, por favor.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           },
           {
-            "id": "es-a1-plus-unit-2-lesson-2-12-c040-answer-a597e8f8b5dab2c6b54d",
+            "id": "es-a1-plus-unit-2-lesson-2-12-c040-answer-8f5fb7a4c7e3be999352",
             "purpose": "answer",
             "text": "Lev\u00e1ntate, por favor.",
             "mode": "prompt",
             "variant": "answer",
-            "image_ref": "/lesson-assets/a1plus-unit-2-d02-fe0357705f102836.webp",
+            "image_ref": "/lesson-assets/a1plus-unit-2-d11-dccef8356fdd2951.webp",
             "semantic_role": "answer",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -62649,24 +62674,48 @@
             "spanish_translation": "No, she doesn't."
           }
         ],
-        "audio_text": "S\u00ed, ella tiene una c\u00e1mara.",
+        "audio_text": "\u00bfElla tiene una c\u00e1mara? S\u00ed, ella tiene una c\u00e1mara.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Yes, she does.",
         "pedagogy_note": "Story beat 14: Yes, she does.",
-        "audio_speaker": "es-co-teacher",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfElla tiene una c\u00e1mara?",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+          },
+          {
+            "text": "S\u00ed, ella tiene una c\u00e1mara.",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+          }
+        ],
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-37c6e6241915642a3e3c",
-            "purpose": "prompt",
+            "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-turn-1-95f2c84245c304d64028",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfElla tiene una c\u00e1mara?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-turn-2-839823b06514f1feb0c0",
+            "purpose": "prompt-turn-2",
             "text": "S\u00ed, ella tiene una c\u00e1mara.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:3baa400a9aeccb600fb7",
+            "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",

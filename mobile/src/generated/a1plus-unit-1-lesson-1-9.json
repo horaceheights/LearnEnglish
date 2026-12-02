@@ -1129,24 +1129,48 @@
           "spanish_translation": "No, ella no lo toma."
         }
       ],
-      "audio_text": "No, he doesn't.",
+      "audio_text": "Does your grandfather drink tea? No, he doesn't.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 03: No, he doesn't.",
-      "audio_speaker": "ana",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Does your grandfather drink tea?",
+          "speaker_role": "luis",
+          "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+        },
+        {
+          "text": "No, he doesn't.",
+          "speaker_role": "ana",
+          "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-1-lesson-1-9-c019-prompt-aee9241793c630eee549",
-          "purpose": "prompt",
+          "id": "a1plus-unit-1-lesson-1-9-c019-prompt-turn-1-0f5ac7cae167b51ff6ec",
+          "purpose": "prompt-turn-1",
+          "text": "Does your grandfather drink tea?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
+          "semantic_role": "question",
+          "speaker_role": "luis",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-1-lesson-1-9-c019-prompt-turn-2-ae011004abe918fb88f8",
+          "purpose": "prompt-turn-2",
           "text": "No, he doesn't.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:c17e82911032aabdd2c4",
+          "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
           "semantic_role": "teacher",
           "speaker_role": "ana",
           "profile_id": "a1-elevenlabs-character-cast-v1",
