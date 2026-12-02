@@ -2782,42 +2782,43 @@
         "audio_speaker": "diego"
       },
       "R1": {
-        "audio_speaker": "sofia"
-      },
-      "R2": {},
-      "R3": {
-        "audio_speaker": "luis"
-      },
-      "R4": {
-        "answer_audio_speaker": "diego",
-        "audio_speaker": "sofia"
-      },
-      "R5": {
-        "audio_speaker": "diego"
-      },
-      "R6": {
-        "answer_audio_speaker": "co-teacher"
-      },
-      "R7": {
-        "audio_speaker": "ana"
-      },
-      "R8": {
-        "answer_audio_speaker": "ana",
-        "audio_speaker": "luis"
-      },
-      "R9": {},
-      "R10": {
         "answer_audio_speaker": "sofia",
         "audio_speaker": "diego"
       },
-      "R11": {
+      "R2": {
+        "answer_audio_speaker": "sofia"
+      },
+      "R3": {
+        "answer_audio_speaker": "ana",
+        "audio_speaker": "luis"
+      },
+      "R4": {},
+      "R5": {
+        "answer_audio_speaker": "luis",
+        "audio_speaker": "ana"
+      },
+      "R6": {
+        "answer_audio_speaker": "luis"
+      },
+      "R7": {
+        "answer_audio_speaker": "diego",
+        "audio_speaker": "sofia"
+      },
+      "R8": {
+        "answer_audio_speaker": "diego"
+      },
+      "R9": {
         "answer_audio_speaker": "co-teacher"
       },
+      "R10": {
+        "answer_audio_speaker": "ana"
+      },
+      "R11": {},
       "A1": {
         "audio_turns": [
           {
             "speaker_role": "luis",
-            "text": "Which ones do you want?"
+            "text": "Which apples do you want?"
           },
           {
             "speaker_role": "ana",
@@ -2828,8 +2829,13 @@
       "A2": {
         "audio_speaker": "luis"
       },
-      "A3": {},
+      "A3": {
+        "audio_speaker": "co-teacher"
+      },
       "A4": {
+        "audio_speaker": "sofia"
+      },
+      "A5": {
         "audio_turns": [
           {
             "speaker_role": "diego",
@@ -2841,13 +2847,14 @@
           }
         ]
       },
-      "A5": {
-        "audio_speaker": "sofia"
-      },
       "A6": {
-        "audio_speaker": "co-teacher"
+        "audio_speaker": "diego"
       },
-      "A7": {
+      "A7": {},
+      "A8": {
+        "audio_speaker": "ana"
+      },
+      "A9": {
         "audio_turns": [
           {
             "speaker_role": "sofia",
@@ -2859,10 +2866,7 @@
           }
         ]
       },
-      "A8": {
-        "audio_speaker": "ana"
-      },
-      "A9": {
+      "A10": {
         "audio_turns": [
           {
             "speaker_role": "ana",
@@ -2874,10 +2878,15 @@
           }
         ]
       },
-      "A10": {
-        "audio_speaker": "diego"
-      },
       "S1": {
+        "audio_turns": [
+          {
+            "speaker_role": "diego",
+            "text": "Which shoes do you want?"
+          }
+        ]
+      },
+      "S2": {
         "audio_turns": [
           {
             "speaker_role": "sofia",
@@ -2885,31 +2894,7 @@
           }
         ]
       },
-      "S2": {
-        "audio_turns": [
-          {
-            "speaker_role": "ana",
-            "text": "I want the green ones."
-          }
-        ]
-      },
       "S3": {
-        "audio_turns": [
-          {
-            "speaker_role": "luis",
-            "text": "I want the blue one."
-          }
-        ]
-      },
-      "S4": {
-        "audio_turns": [
-          {
-            "speaker_role": "diego",
-            "text": "I want the white ones."
-          }
-        ]
-      },
-      "S5": {
         "audio_turns": [
           {
             "speaker_role": "diego",
@@ -2917,58 +2902,74 @@
           }
         ]
       },
+      "S4": {
+        "audio_turns": [
+          {
+            "speaker_role": "ana",
+            "text": "I want the green ones."
+          }
+        ]
+      },
+      "S5": {
+        "audio_turns": [
+          {
+            "speaker_role": "luis",
+            "text": "I want the blue one."
+          }
+        ]
+      },
       "S6": {
         "audio_turns": [
           {
-            "speaker_role": "teacher",
-            "text": "She wants the red ones."
+            "speaker_role": "sofia",
+            "text": "Which cups do you want?"
           }
         ]
       },
       "S7": {
         "audio_turns": [
           {
-            "speaker_role": "co-teacher",
-            "text": "He wants the white ones."
+            "speaker_role": "diego",
+            "text": "I want the white ones."
           }
         ]
       },
       "S8": {
         "audio_turns": [
           {
-            "speaker_role": "teacher",
-            "text": "She wants the green ones."
+            "speaker_role": "co-teacher",
+            "text": "She wants the red ones."
           }
         ]
       },
       "U1": {
+        "answer_audio_speaker": "diego",
+        "audio_speaker": "diego"
+      },
+      "U2": {
         "answer_audio_speaker": "sofia",
         "audio_speaker": "sofia"
       },
-      "U2": {
-        "answer_audio_speaker": "co-teacher",
-        "audio_speaker": "co-teacher"
-      },
-      "U3": {
+      "U3": {},
+      "U4": {
         "answer_audio_speaker": "diego",
         "audio_speaker": "diego"
       },
-      "U4": {
+      "U5": {
         "answer_audio_speaker": "luis",
         "audio_speaker": "luis"
       },
-      "U5": {},
       "U6": {
-        "answer_audio_speaker": "ana",
-        "audio_speaker": "ana"
+        "answer_audio_speaker": "sofia",
+        "audio_speaker": "sofia"
       },
       "U7": {
-        "answer_audio_speaker": "co-teacher",
-        "audio_speaker": "co-teacher"
-      },
-      "U8": {
         "answer_audio_speaker": "diego",
         "audio_speaker": "diego"
+      },
+      "U8": {
+        "answer_audio_speaker": "co-teacher",
+        "audio_speaker": "co-teacher"
       }
     },
     "a1plus-unit-2-lesson-2-11": {
