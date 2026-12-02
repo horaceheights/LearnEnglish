@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "description": "Where the prohibit sign goes in each reviewed photo of someone breaking a rule (user decision 2026-12-01). The sign is a large, see-through red circle with a slash drawn over the forbidden action, never over a face. `x`, `y` is the centre and `r` the radius, as fractions of the complete 3:2 runtime image (`r` of its width), bound to the image's sha256. A Learn photo has one sign, `line`, shown with the card's own Don't/No line; a mission photo has one sign per target id, shown only while that target's rule is the clue. Rules: mobile/src/prohibitSign.ts; checks: mobile/tests/prohibit-sign.test.cjs.",
+  "photos": {
+    "/lesson-assets/a1plus-unit-2-d05-0976d3d94fe8568e.webp": {
+      "sha256": "0976d3d94fe8568ec5c92d5a9ba49f2f1f05c188b42e2f84202a457507692874",
+      "observed": "Luis eats a sandwich at a classroom desk; the sign sits on the sandwich, below his face.",
+      "signs": { "line": { "x": 0.47, "y": 0.575, "r": 0.085 } }
+    },
+    "/lesson-assets/a1plus-unit-2-d07-e9f9a5daf07e3e8d.webp": {
+      "sha256": "e9f9a5daf07e3e8d5af6e0f71da5134531e0577a8e6ef4cc7c404c8781aa4149",
+      "observed": "Sofia scribbles with a pencil on the desk; the sign sits on the scribbles.",
+      "signs": { "line": { "x": 0.45, "y": 0.84, "r": 0.09 } }
+    },
+    "/lesson-assets/a1plus-unit-2-v07-321c3aea6987603d.webp": {
+      "sha256": "321c3aea6987603dcfc8509ea29182c5310f8b33b28cacad679f4a64189d0e20",
+      "observed": "A teenage boy uses his phone at a classroom desk; the sign sits on the phone and his hands.",
+      "signs": { "line": { "x": 0.45, "y": 0.68, "r": 0.075 } }
+    },
+    "/lesson-assets/a1plus-unit-2-w05-b11854e2ef7aebbd.webp": {
+      "sha256": "b11854e2ef7aebbd5832f4fed343d6691b55951f43702401ec1895e5cbf1634c",
+      "observed": "Park rules mission (A1+ 2.15, English and Spanish): the water beside the swimming boy, the chalk flowers on the wall, the tabletop the man sits on, and the football.",
+      "signs": {
+        "swim": { "x": 0.15, "y": 0.66, "r": 0.058 },
+        "wall": { "x": 0.445, "y": 0.6, "r": 0.055 },
+        "table": { "x": 0.665, "y": 0.575, "r": 0.048 },
+        "football": { "x": 0.827, "y": 0.665, "r": 0.045 }
+      }
+    }
+  }
+}

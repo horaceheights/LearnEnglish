@@ -7,6 +7,8 @@ import { fitMissionHeadScene, type HeadMarker } from '../missionTargetInteractio
 import { missionChallengeLabel } from '../missionPresentation';
 import type { LessonCard, MissionGame, MissionGameTarget, TeachingClock } from '../types';
 import { OptionMediaImage } from './OptionMediaImage';
+import { ProhibitSign } from './ProhibitSign';
+import { missionProhibitSign } from '../prohibitSign';
 import { TutorButton } from './TutorButton';
 import { useMissionTransition } from '../hooks/useMissionTransition';
 import type { TutorMissionFocus } from '../lessonTutor';
@@ -27,6 +29,8 @@ type Props = {
   onTutorFocus?: (focus: TutorMissionFocus) => void;
   landscapeHeader?: ReactNode;
   onCueRequest: (cueIndex: number) => void;
+  /** Set when the rule buzzer starts for a clue: that clue's prohibit sign shows and blinks. */
+  prohibitBlink?: { cueIndex: number; key: number } | null;
   onMisstep: (optionIds: string[]) => void;
   onTargetFound: () => void;
   onSubmit: (optionIds: string[]) => void;
@@ -144,6 +148,7 @@ export function MissionGameSurface({
   onTutorFocus,
   onTutorInset,
   onCueRequest,
+  prohibitBlink = null,
   onMisstep,
   onTargetFound,
   onSubmit,
@@ -168,6 +173,9 @@ export function MissionGameSurface({
   const selectionLockRef = useRef(false);
   const currentCue = game.cues[cueOrder[cueIndex] ?? cueIndex] ?? game.cues[0];
   const completionScene = showCompletionScene ? game.completion_scene : undefined;
+  // A rule's sign shows only once its own clue has started, never ahead of the answer.
+  const prohibitAnchor = !completionScene && prohibitBlink?.cueIndex === cueIndex
+    ? missionProhibitSign(card, currentCue) : null;
   const heroImageUrl = completionScene?.image_url || card.prompt_image_url
     || card.options.find((option) => option.image_url)?.image_url
     || '';
@@ -357,6 +365,7 @@ export function MissionGameSurface({
             }]}>
               <View style={styles.sceneCanvas}>
               <OptionMediaImage accessibilityLabel={completionScene?.context_es || ui(lang, 'Escena de la misión')} imageUrl={heroImageUrl} />
+              <ProhibitSign anchor={prohibitAnchor} blinkKey={prohibitBlink?.key ?? 0} />
 
               {!completionScene && !useLandscapeGameRail && !interactionReady && !feedback && !cueUnavailable ? (
                 <View pointerEvents="none" style={styles.listeningBadge}>
