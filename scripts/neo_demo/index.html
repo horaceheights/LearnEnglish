@@ -177,12 +177,13 @@ class Panel {
     document.querySelectorAll('[data-start]').forEach((button) => { button.disabled = true; });
     this.say('Connecting…');
     try {
-      this.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      // Without a microphone Neo still greets you, which is enough to judge the face.
+      this.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).catch(() => null);
       this.meter = new DelayMeter((values) => {
         const average = values.reduce((sum, value) => sum + value, 0) / values.length;
         this.delay.textContent = `${(average / 1000).toFixed(1)}s (${(values.at(-1) / 1000).toFixed(1)})`;
       });
-      this.meter.watchMic(this.micStream.getAudioTracks()[0]);
+      if (this.micStream) this.meter.watchMic(this.micStream.getAudioTracks()[0]);
       await this.connect();
       this.placeholder.hidden = true; this.stopButton.disabled = false;
       this.began = performance.now();
@@ -191,7 +192,7 @@ class Panel {
         this.time.textContent = `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
         this.cost.textContent = '$' + (seconds / 60 * (config.cost_per_minute[this.id] || 0)).toFixed(2);
       }, 500);
-      this.say('Live. Say hello to Neo.', 'ok');
+      this.say(this.micStream ? 'Live. Say hello to Neo.' : 'Live, but this browser blocked the microphone: Neo cannot hear you. Open the page in Chrome to talk.', this.micStream ? 'ok' : 'bad');
     } catch (error) {
       await this.stop(error.message || String(error), 'bad');
     }
@@ -229,7 +230,7 @@ class LiveAvatarPanel extends Panel {
     });
     this.room.on(RoomEvent.Disconnected, () => this.stop('Disconnected.'));
     await this.room.connect(session.livekit_url, session.livekit_token);
-    await this.room.localParticipant.setMicrophoneEnabled(true);
+    if (this.micStream) await this.room.localParticipant.setMicrophoneEnabled(true);
   }
   async disconnect() {
     const room = this.room; this.room = null;
@@ -286,6 +287,7 @@ class SimliPanel extends Panel {
     if (message.type === 'client_error') this.stop('ElevenLabs: ' + (dig(message, 'message') || 'error'), 'bad');
   }
   async capture() {
+    if (!this.micStream) return;
     this.context = new AudioContext({ sampleRate: 16000 });
     await this.context.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' })));
     const node = new AudioWorkletNode(this.context, 'pcm');
