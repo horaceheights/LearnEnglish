@@ -19402,24 +19402,48 @@
             "spanish_translation": "No, she doesn't."
           }
         ],
-        "audio_text": "No, \u00e9l no toma t\u00e9.",
+        "audio_text": "\u00bfTu abuelo toma t\u00e9? No, \u00e9l no toma t\u00e9.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "No, he doesn't.",
         "pedagogy_note": "Story beat 03: No, he doesn't.",
-        "audio_speaker": "es-teacher",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfTu abuelo toma t\u00e9?",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+          },
+          {
+            "text": "No, \u00e9l no toma t\u00e9.",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp"
+          }
+        ],
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-dff933acca293da378c1",
-            "purpose": "prompt",
+            "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-turn-1-c2cb47570b443109eb1f",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfTu abuelo toma t\u00e9?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-co-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-plus-unit-1-lesson-1-9-c019-prompt-turn-2-7e0e0fcb721588734947",
+            "purpose": "prompt-turn-2",
             "text": "No, \u00e9l no toma t\u00e9.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:a1e2c44a5cbc1b54c50c",
+            "image_ref": "/lesson-assets/a1plus-unit-1-f02-edea3fd93197a36c.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -36722,24 +36746,48 @@
             "spanish_translation": "Yes, she does."
           }
         ],
-        "audio_text": "S\u00ed, \u00e9l tiene un reloj.",
+        "audio_text": "\u00bfLuis tiene un reloj? S\u00ed, \u00e9l tiene un reloj.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Yes, he does.",
         "pedagogy_note": "Story beat 06: Yes, he does.",
-        "audio_speaker": "es-co-teacher",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfLuis tiene un reloj?",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp"
+          },
+          {
+            "text": "S\u00ed, \u00e9l tiene un reloj.",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp"
+          }
+        ],
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-da97d367083e6b63baa1",
-            "purpose": "prompt",
+            "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-turn-1-313926d5b8817927b33e",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfLuis tiene un reloj?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-plus-unit-2-lesson-2-3-c021-prompt-turn-2-6a002c6205081bdd5d90",
+            "purpose": "prompt-turn-2",
             "text": "S\u00ed, \u00e9l tiene un reloj.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:b9760b9ad83fb203c457",
+            "image_ref": "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -40338,9 +40386,6 @@
       "no",
       "roja",
       "silla",
-      "s\u00ed",
-      "tienes",
-      "una",
       "verde"
     ],
     "grammar_function": "este/esta, ese/esa (agreeing) with and without the noun; pero.",
@@ -40389,7 +40434,7 @@
       "U7",
       "U8"
     ],
-    "content_revision": 1,
+    "content_revision": 2,
     "cards": [
       {
         "slide_id": "L1",
@@ -41456,26 +41501,26 @@
         "prompt": "Listen and choose.",
         "target_language": "es",
         "stage": "Listen",
-        "correct_option_id": "si-esta-es-roja",
+        "correct_option_id": "esta-es-roja",
         "options": [
           {
-            "id": "si-esa-es-roja",
+            "id": "esa-es-roja",
             "image_url": "",
-            "label": "S\u00ed. Esa es roja.",
-            "spanish_translation": "Yes, I do. That one is red."
+            "label": "Esa es roja.",
+            "spanish_translation": "That one is red."
           },
           {
-            "id": "si-esta-es-roja",
+            "id": "esta-es-roja",
             "image_url": "",
-            "label": "S\u00ed. Esta es roja.",
-            "spanish_translation": "Yes, I do. This one is red."
+            "label": "Esta es roja.",
+            "spanish_translation": "This one is red."
           }
         ],
-        "audio_text": "S\u00ed. Esta es roja.",
+        "audio_text": "Esta es roja.",
         "answer_audio_text": null,
         "prompt_image_url": "",
-        "spanish_translation": "Yes, I do. This one is red.",
-        "pedagogy_note": "Story beat 04: Yes, I do. This one is red.",
+        "spanish_translation": "This one is red.",
+        "pedagogy_note": "Story beat 04: This one is red.",
         "audio_speaker": "es-teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -41483,12 +41528,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-5-c019-prompt-8563e61e367d40c4ee16",
+            "id": "es-a1-plus-unit-2-lesson-2-5-c019-prompt-1a24b3ea9113f65ef246",
             "purpose": "prompt",
-            "text": "S\u00ed. Esta es roja.",
+            "text": "Esta es roja.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:045481b7667d322350bf",
+            "image_ref": "text-only:844b882243dbf98e9731",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -41695,32 +41740,32 @@
         "prompt": "Listen and choose.",
         "target_language": "es",
         "stage": "Listen",
-        "correct_option_id": "si-esta-es-verde",
+        "correct_option_id": "esta-es-verde",
         "options": [
           {
-            "id": "si-esta-es-verde",
+            "id": "esta-es-verde",
             "image_url": "",
-            "label": "S\u00ed. Esta es verde.",
-            "spanish_translation": "Yes, I do. This one is green."
+            "label": "Esta es verde.",
+            "spanish_translation": "This one is green."
           },
           {
-            "id": "si-esa-es-verde",
+            "id": "esa-es-verde",
             "image_url": "",
-            "label": "S\u00ed. Esa es verde.",
-            "spanish_translation": "Yes, I do. That one is green."
+            "label": "Esa es verde.",
+            "spanish_translation": "That one is green."
           },
           {
-            "id": "si-esta-es-roja",
+            "id": "esta-es-negra",
             "image_url": "",
-            "label": "S\u00ed. Esta es roja.",
-            "spanish_translation": "Yes, I do. This one is red."
+            "label": "Esta es negra.",
+            "spanish_translation": "This one is black."
           }
         ],
-        "audio_text": "S\u00ed. Esta es verde.",
+        "audio_text": "Esta es verde.",
         "answer_audio_text": null,
         "prompt_image_url": "",
-        "spanish_translation": "Yes, I do. This one is green.",
-        "pedagogy_note": "Story beat 08: Yes, I do. This one is green.",
+        "spanish_translation": "This one is green.",
+        "pedagogy_note": "Story beat 08: This one is green.",
         "audio_speaker": "es-co-teacher",
         "answer_audio_speaker": null,
         "answer_audio_policy": "authored-only",
@@ -41728,12 +41773,12 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-5-c023-prompt-7cadcd59888021d0036d",
+            "id": "es-a1-plus-unit-2-lesson-2-5-c023-prompt-490432f463d480aa70d3",
             "purpose": "prompt",
-            "text": "S\u00ed. Esta es verde.",
+            "text": "Esta es verde.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:b6ce9a596d45f90568cd",
+            "image_ref": "text-only:1bc81bd391574e985f9c",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -42035,29 +42080,29 @@
       {
         "slide_id": "S4",
         "interaction_type": "speak",
-        "prompt": "\u00bfTienes una bolsa roja?",
+        "prompt": "Esta es negra.",
         "target_language": "es",
         "stage": "Speak",
-        "correct_option_id": "do-you-have-a-red-bag-speak",
+        "correct_option_id": "this-one-is-black-speak",
         "options": [
           {
-            "id": "do-you-have-a-red-bag-speak",
-            "image_url": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
-            "label": "\u00bfTienes una bolsa roja?"
+            "id": "this-one-is-black-speak",
+            "image_url": "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp",
+            "label": "Esta es negra."
           }
         ],
-        "audio_text": "\u00bfTienes una bolsa roja?",
+        "audio_text": "Esta es negra.",
         "answer_audio_text": null,
         "prompt_image_url": "",
-        "spanish_translation": "Do you have a red bag?",
-        "pedagogy_note": "Story beat 04: Do you have a red bag?",
+        "spanish_translation": "This one is black.",
+        "pedagogy_note": "Story beat 04: This one is black.",
         "audio_speaker": "es-co-teacher",
         "answer_audio_speaker": null,
         "audio_turns": [
           {
-            "text": "\u00bfTienes una bolsa roja?",
+            "text": "Esta es negra.",
             "speaker_role": "es-co-teacher",
-            "image_url": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
+            "image_url": "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp",
             "delivery": "a1-pronunciation-v1"
           }
         ],
@@ -42066,13 +42111,13 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-5-c029-prompt-turn-1-87b72809d687da9a9116",
+            "id": "es-a1-plus-unit-2-lesson-2-5-c029-prompt-turn-1-bd55e9a47b69f521f819",
             "purpose": "prompt-turn-1",
-            "text": "\u00bfTienes una bolsa roja?",
+            "text": "Esta es negra.",
             "mode": "pronunciation_slow",
             "variant": "split-ing",
-            "image_ref": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
-            "semantic_role": "question",
+            "image_ref": "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp",
+            "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1,
@@ -62649,24 +62694,48 @@
             "spanish_translation": "No, she doesn't."
           }
         ],
-        "audio_text": "S\u00ed, ella tiene una c\u00e1mara.",
+        "audio_text": "\u00bfElla tiene una c\u00e1mara? S\u00ed, ella tiene una c\u00e1mara.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Yes, she does.",
         "pedagogy_note": "Story beat 14: Yes, she does.",
-        "audio_speaker": "es-co-teacher",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfElla tiene una c\u00e1mara?",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+          },
+          {
+            "text": "S\u00ed, ella tiene una c\u00e1mara.",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+          }
+        ],
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-37c6e6241915642a3e3c",
-            "purpose": "prompt",
+            "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-turn-1-95f2c84245c304d64028",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfElla tiene una c\u00e1mara?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-turn-2-839823b06514f1feb0c0",
+            "purpose": "prompt-turn-2",
             "text": "S\u00ed, ella tiene una c\u00e1mara.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:3baa400a9aeccb600fb7",
+            "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",

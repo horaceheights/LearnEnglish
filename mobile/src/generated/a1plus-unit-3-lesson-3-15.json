@@ -1098,24 +1098,48 @@
           "spanish_translation": "No."
         }
       ],
-      "audio_text": "No, he isn't.",
+      "audio_text": "Is he cooking? No, he isn't.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 06: No, he isn't.",
-      "audio_speaker": "co-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Is he cooking?",
+          "speaker_role": "teacher",
+          "image_url": "/lesson-assets/a1plus-unit-3-v02-fbcc8d3cdf51cf26.webp"
+        },
+        {
+          "text": "No, he isn't.",
+          "speaker_role": "co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-3-v02-fbcc8d3cdf51cf26.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-3-lesson-3-15-c022-prompt-0fb2b9e2d39dc33260a9",
-          "purpose": "prompt",
+          "id": "a1plus-unit-3-lesson-3-15-c022-prompt-turn-1-c547773ee8571d51bc5e",
+          "purpose": "prompt-turn-1",
+          "text": "Is he cooking?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-3-v02-fbcc8d3cdf51cf26.webp",
+          "semantic_role": "question",
+          "speaker_role": "teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-3-lesson-3-15-c022-prompt-turn-2-59f725b23784c45b3e83",
+          "purpose": "prompt-turn-2",
           "text": "No, he isn't.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:2ca614a80e44a5d691a3",
+          "image_ref": "/lesson-assets/a1plus-unit-3-v02-fbcc8d3cdf51cf26.webp",
           "semantic_role": "teacher",
           "speaker_role": "co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
