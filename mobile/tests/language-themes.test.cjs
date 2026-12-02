@@ -121,6 +121,13 @@ const profile = read('src/screens/ProfileScreen.tsx');
 assert.match(profile, /<LanguageThemeProvider key=\{entry\.target\} target=\{entry\.target\}>/);
 assert.match(profile, /<LanguageFlag flag=\{LANGUAGE_FLAGS\[entry\.target\]\} \/>/);
 
+// Logo size (2026-12-02): bar logos match the lesson header's visible logo.
+assert.match(read('src/components/BrandHeader.tsx'), /resizeMode="cover" source=\{BAR_LOGO\} style=\{styles\.barLogo\}/);
+assert.match(read('src/components/BrandHeader.tsx'), /barLogo: \{ height: 40, width: 160 \}/);
+assert.match(course, /source=\{require\('\.\.\/\.\.\/assets\/neoglot-logo-trimmed\.png'\)\}/);
+assert.match(course, /  logo: \{ height: 40, width: 160 \},/);
+assert.match(read('src/screens/LessonScreen.tsx'), /logoPill: \{ height: 50, overflow: 'hidden', width: 205 \}/, 'the lesson logo keeps its size');
+
 const guardrails = fs.readFileSync(path.resolve(mobile, '..', 'docs/product/project-guardrails.md'), 'utf8');
 assert.match(guardrails, /## Language themes: accent and place photos — approved 2026-12-01/);
 assert.match(guardrails, /mobile\/tests\/language-themes\.test\.cjs/);
