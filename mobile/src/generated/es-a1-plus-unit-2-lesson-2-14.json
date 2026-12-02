@@ -1507,24 +1507,48 @@
           "spanish_translation": "No, she doesn't."
         }
       ],
-      "audio_text": "S\u00ed, ella tiene una c\u00e1mara.",
+      "audio_text": "\u00bfElla tiene una c\u00e1mara? S\u00ed, ella tiene una c\u00e1mara.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Yes, she does.",
       "pedagogy_note": "Story beat 14: Yes, she does.",
-      "audio_speaker": "es-co-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "\u00bfElla tiene una c\u00e1mara?",
+          "speaker_role": "es-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+        },
+        {
+          "text": "S\u00ed, ella tiene una c\u00e1mara.",
+          "speaker_role": "es-co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-37c6e6241915642a3e3c",
-          "purpose": "prompt",
+          "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-turn-1-95f2c84245c304d64028",
+          "purpose": "prompt-turn-1",
+          "text": "\u00bfElla tiene una c\u00e1mara?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
+          "semantic_role": "question",
+          "speaker_role": "es-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "es-a1-plus-unit-2-lesson-2-14-c030-prompt-turn-2-839823b06514f1feb0c0",
+          "purpose": "prompt-turn-2",
           "text": "S\u00ed, ella tiene una c\u00e1mara.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:3baa400a9aeccb600fb7",
+          "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
           "semantic_role": "teacher",
           "speaker_role": "es-co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

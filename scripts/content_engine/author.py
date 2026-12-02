@@ -172,6 +172,25 @@ def _voice(spec: dict, item: dict, *, answer: bool = False) -> dict:
     return spec
 
 
+SHORT_ANSWER = re.compile(r"^\s*(?:yes|no)\s*,", re.IGNORECASE)
+
+
+def short_answer(item: dict) -> bool:
+    """A Yes/No short answer ("Yes, I do.", "No, thank you.") answers a question and
+    cannot stand alone; a one-word "Yes." or "No." taught on its own picture can."""
+    return bool(SHORT_ANSWER.match(item["text"]))
+
+
+def heard_exchange(item: dict) -> list[dict] | None:
+    """The question and its reply, as Listen plays a short answer (user decision 2026-12-01):
+    the asker's line over the question picture, then the item's own line or turns."""
+    if not (item.get("question") and item.get("question_speaker") and (item.get("speaker") or item.get("turns"))):
+        return None
+    reply = item.get("turns") or [{"text": item["text"], "speaker": item["speaker"], "image": item["image"]}]
+    return [{"text": item["question"], "speaker": item["question_speaker"],
+             "image": item.get("question_image") or item["image"]}, *reply]
+
+
 def _option(item: dict, *, image: bool, suffix: str, captions: bool = True) -> dict:
     return {"id": f"{slug(item['text'])}-{suffix}", "image_url": item["image"] if image else "",
             "label": item["text"] if captions or not image else None}
@@ -201,12 +220,13 @@ def _choice(slide: str, stage: str, item: dict, pool: list[dict], count: int, *,
         if image and not captions:
             spec["audio_text"] = item["text"]  # caption-free pictures: the spoken cue is authored
         _voice(spec, item)
-        if stage == "Listen" and item.get("listening_turns"):
+        heard = item.get("listening_turns") or (heard_exchange(item) if short_answer(item) else None)
+        if heard:
             spec.pop("audio_speaker", None)  # an exchange has per-turn voices
             spec["audio_turns"] = [
                 {"text": turn["text"], "speaker_role": turn["speaker"], "image_url": turn["image"]}
-                for turn in item["listening_turns"]]
-            spec["audio_text"] = " ".join(turn["text"] for turn in item["listening_turns"])
+                for turn in heard]
+            spec["audio_text"] = " ".join(turn["text"] for turn in heard)
     elif image:
         spec["spanish_translation"] = item["es"]
         if not captions:
@@ -529,6 +549,10 @@ def propose_lesson(brief: dict, standards: dict, rejected_pairs=frozenset()) -> 
         cards.append(spec)
         banks.append(bank)
     for index, item in enumerate(section("Listen", choosable)):
+        if short_answer(item) and not item.get("listening_turns") and not heard_exchange(item):
+            # A short answer is never a Listen cue on its own (user decision 2026-12-01).
+            raise BriefError(f"Listen plays {item['text']!r} with its question: give it a `question`, "
+                             "`question_es`, `question_speaker` and `speaker`, or `listening_turns`.")
         practised(item)
         image = (index % 3 != 2 or item.get("text_choices", True) is False) and item.get("image_choices", True) is not False
         if item.get("image_choices") is False:
