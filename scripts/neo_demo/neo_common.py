@@ -22,6 +22,8 @@ AGENT_FORMATS = {"liveavatar": "pcm_24000", "simli": "pcm_16000"}
 REVIEW_UNIT = "unit-1"
 REPLY_LIMIT = 6  # same length as the extended Liam review
 MAX_SESSION_SECONDS = 600
+TURN_TIMEOUT_SECONDS = 30
+OPEN_AGENTS = {"liveavatar"}
 
 # Published stock faces, so the demo needs no paid custom avatar.
 LIVEAVATAR_SANDBOX_AVATAR = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a"  # "Wayne": free, ~1 minute sessions
@@ -155,11 +157,15 @@ def agent_body(provider: str, variables: dict) -> dict:
             },
             "tts": tts,
             "asr": {"user_input_audio_format": audio_format},
+            # Beginners need time to build a sentence before Neo asks again (default is 7 s).
+            "turn": {"turn_timeout": TURN_TIMEOUT_SECONDS},
             "conversation": {"max_duration_seconds": MAX_SESSION_SECONDS},
         },
         "platform_settings": {
             # Signed URLs only: nobody can start a paid conversation with just the agent ID.
-            "auth": {"enable_auth": True},
+            # LiveAvatar connects with the agent ID alone, so its copy has to stay open
+            # (user decision 2026-12-03); the call limits below still bound the spend.
+            "auth": {"enable_auth": provider not in OPEN_AGENTS},
             "overrides": {"conversation_config_override": {"tts": {"voice_id": True}}},
             "call_limits": {"agent_concurrency_limit": 2, "daily_limit": 40, "bursting_enabled": False},
         },
