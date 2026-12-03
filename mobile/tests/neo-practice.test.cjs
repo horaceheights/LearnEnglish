@@ -1,0 +1,48 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const ts=require('typescript');
+const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+const neo={};new Function('exports',ts.transpileModule(read('src/neoPractice.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(neo);
+
+test('Neo pilot is offered for English A1 Unit 1 only, after the unit\'s last lesson',()=>{
+ assert.deepEqual([...neo.NEO_PILOT_UNITS],['unit-1']);
+ const catalog=require('../src/generated/all-courses.json');
+ const units=new Set(catalog.filter(lesson=>neo.neoUnit(lesson)).map(lesson=>lesson.unit_id));
+ assert.deepEqual([...units],['unit-1']);
+ const unit=catalog.filter(lesson=>lesson.unit_id==='unit-1');
+ assert.ok(unit.length>1);
+ assert.deepEqual(catalog.filter(lesson=>neo.neoAfterLesson(lesson,catalog)).map(lesson=>lesson.id),[unit.at(-1).id]);
+ assert.equal(neo.neoUnit(),'');
+ assert.equal(neo.neoUnit({id:'x',unit_id:'a1plus-unit-1'}),'');
+});
+test('the entry needs the server\'s yes and stays closed with no conversations left',()=>{
+ assert.equal(neo.neoVisible(null),false);
+ assert.equal(neo.neoVisible({available:false,remaining:2,limit:2,reply_limit:6}),false);
+ assert.equal(neo.neoCanStart({available:true,remaining:1,limit:2,reply_limit:6}),true);
+ assert.equal(neo.neoVisible({available:true,remaining:0,limit:2,reply_limit:6}),true);
+ assert.equal(neo.neoCanStart({available:true,remaining:0,limit:2,reply_limit:6}),false);
+ assert.equal(neo.neoText(neo.NEO_COPY.es.left,{remaining:1,limit:2}),'Te quedan 1 de 2 conversaciones esta semana.');
+ assert.equal(neo.neoText(neo.NEO_COPY.en.title,{n:neo.neoUnitNumber('unit-1')}),'Practice Unit 1 with Neo');
+});
+test('both languages tell the learner Neo is an AI',()=>{
+ assert.match(neo.NEO_COPY.es.body,/Neo es una IA/);
+ assert.match(neo.NEO_COPY.en.body,/Neo is an AI/);
+ assert.deepEqual(Object.keys(neo.NEO_COPY.es),Object.keys(neo.NEO_COPY.en));
+});
+test('the entry is Preview-only, opens a browser tab and adds no native dependency',()=>{
+ const entry=read('src/components/NeoPracticeEntry.tsx');
+ assert.match(entry,/Updates\.channel === 'preview'/);
+ assert.match(entry,/if \(!preview \|\| !neoVisible\(status\)\) return null/);
+ assert.match(entry,/WebBrowser\.openBrowserAsync/);
+ const api=read('src/neoApi.ts');
+ assert.match(api,/\/api\/account\/neo\//);
+ assert.match(api,/startsWith\('\/neo\/practice#t='\)/);
+ assert.doesNotMatch(entry+api+read('src/neoPractice.ts'),/ELEVENLABS|SIMLI|xi-api-key/i);
+ const pkg=JSON.parse(read('package.json'));
+ assert.ok(pkg.dependencies['expo-web-browser']);
+ for(const name of ['react-native-webview','@livekit/react-native','react-native-webrtc']) assert.equal(pkg.dependencies[name],undefined,name);
+ assert.match(read('src/screens/CourseScreen.tsx'),/neoUnit\(selectedUnit\.lessons\[0\]\) \? <NeoPracticeEntry/);
+ assert.match(read('src/components/LessonResultScreen.tsx'),/neoAfterLesson\(lesson, catalog\) \? <NeoPracticeEntry/);
+});

@@ -71,7 +71,7 @@ try {
   & node --test tests/dictation.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Optional end-of-lesson dictation failed.' }
 
-  & node --test tests/lesson-practice.test.cjs tests/lesson-tutor.test.cjs tests/lesson-tutor-native.test.mjs tests/lesson-tutor-voice.test.cjs tests/mission-tutor.test.cjs tests/tutor-transport.test.cjs
+  & node --test tests/lesson-practice.test.cjs tests/neo-practice.test.cjs tests/lesson-tutor.test.cjs tests/lesson-tutor-native.test.mjs tests/lesson-tutor-voice.test.cjs tests/mission-tutor.test.cjs tests/tutor-transport.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Lesson tutor lifecycle or native layout failed.' }
 
   & node --test tests/manual-sentence-translation.test.cjs tests/web-legacy-completion-translation.test.cjs tests/reply-image-sequence.test.cjs

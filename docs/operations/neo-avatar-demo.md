@@ -77,6 +77,10 @@ Neo's greeting names the unit. If Neo says "your unit" instead of the real title
 - Whether LiveAvatar passes the unit content per session.
 - Real cost per minute.
 
+## Verdict (2026-12-03)
+
+The user chose Simli: fast and natural, at about half LiveAvatar's cost. LiveAvatar articulates best; the stock 3D head was clearly worse. The app pilot is described in [Neo pilot](neo-pilot.md).
+
 ## Before any learner sees Neo
 
 Each needs its own approval: provider choice, Neo's face and voice, a native app build (live video libraries, new microphone wording), premium entitlement, durable per-account usage limits, provider spending limits, and telling learners Neo is an AI. ElevenLabs does not allow apps aimed at under-18s without written approval, and keeps conversations for two years unless retention is changed.

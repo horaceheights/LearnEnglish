@@ -40,7 +40,7 @@ Recent delivery: standard lessons now open with a section briefing and show anot
 
 Recent delivery: the approved Lesson 1.1 Completa progression extends to 28 eligible final-section cards in Lessons 1.2–1.9. Earlier guided completion and out-of-range targets remain intact; installed-device review of the new long-word banks remains part of Preview testing. See `docs/qa/unit-1-completa-rollout.md`.
 
-Deferred after MVP (user decision, 2026-10-19): remove Liam's avatar/conversation review from the app so it does not delay the MVP. Both clients' unit-menu and lesson-result entries are disabled. Preserve the local shoulders-up HTML prototype and Unit 1 POC for a separately approved later phase; no further avatar, conversation or premium-tier expansion belongs to the current MVP. The existing card tutor and ordinary course practice remain unchanged. Historical POC evidence: `docs/qa/liam-unit-1-review.md`; deferral verification: `docs/qa/liam-mvp-deferral.md`. Update 2026-12-01: the user asked for a successor, "Neo", a live lip-synced avatar for premium conversation practice. Only a local comparison of two face providers is approved (`docs/operations/neo-avatar-demo.md`); it is an evaluation, not a learner feature, and the deferral stands for the app.
+Deferred after MVP (user decision, 2026-10-19): remove Liam's avatar/conversation review from the app so it does not delay the MVP. Both clients' unit-menu and lesson-result entries are disabled. Preserve the local shoulders-up HTML prototype and Unit 1 POC for a separately approved later phase; no further avatar, conversation or premium-tier expansion belongs to the current MVP. The existing card tutor and ordinary course practice remain unchanged. Historical POC evidence: `docs/qa/liam-unit-1-review.md`; deferral verification: `docs/qa/liam-mvp-deferral.md`. Update 2026-12-01: the user asked for a successor, "Neo", a live lip-synced avatar for premium conversation practice. Only a local comparison of two face providers is approved (`docs/operations/neo-avatar-demo.md`); it is an evaluation, not a learner feature, and the deferral stands for the app. Update 2026-12-03: the user chose Simli at two conversations a week and approved a QA-only Preview pilot for English A1 Unit 1 (`docs/operations/neo-pilot.md`); learners in Production still see nothing.
 
 ## Engine-first strategy
 
@@ -393,7 +393,7 @@ operations: [`../operations/lesson-dictation.md`](../operations/lesson-dictation
 - [ ] Responses matched to learner level and confidence
 - [ ] Safe recovery when the learner does not understand
 - [ ] Pronunciation coaching within conversations
-- [ ] Optional animated-avatar conversations (2026-12-01: "Neo", a live lip-synced face, is under local evaluation; see `docs/operations/neo-avatar-demo.md`)
+- [ ] Optional animated-avatar conversations (2026-12-01: "Neo", a live lip-synced face, is under local evaluation; see `docs/operations/neo-avatar-demo.md`; 2026-12-03: QA-only Preview pilot, `docs/operations/neo-pilot.md`)
 
 ### P8 dependency
 
