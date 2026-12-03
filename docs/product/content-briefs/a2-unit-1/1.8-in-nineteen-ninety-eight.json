@@ -1,0 +1,706 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.8. years; eight new Gemini Flash numeral-card photos (y00-y07). The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-8.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-8",
+    "title": "1.8 In nineteen ninety-eight",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-8",
+    "lesson_title": "In nineteen ninety-eight",
+    "sub_lesson_id": "1.8",
+    "sub_lesson_title": "In nineteen ninety-eight",
+    "goal": "Say and ask the year someone was born (She was born in nineteen ninety-eight. / What year were you born?).",
+    "vocabulary": [
+      "thousand",
+      "nineteen ninety-eight",
+      "two thousand ten",
+      "What year"
+    ],
+    "review_vocabulary": [
+      "was born",
+      "were born",
+      "one",
+      "hundred",
+      "nineteen",
+      "two",
+      "ten",
+      "fifteen",
+      "sixty",
+      "seventy",
+      "eighty",
+      "ninety",
+      "I",
+      "he",
+      "she",
+      "you",
+      "Ana",
+      "Luis",
+      "in",
+      "were",
+      "was"
+    ],
+    "grammar_function": "The grammar step: saying years. A year before 2000 is said in two halves (nineteen | ninety-eight); from 2000 it is said as a number with thousand (two thousand ten). What year opens the 1.5 question (What year were you born?). Every year is shown as a numeral on the card the person holds, as A1 shows numbers, and is written in words in the sentence, as A1 3.13 writes house numbers. Ana is twenty and Luis eighteen (A1 3.x), so they were born in 2006 and 2008. Wrong options are years that sound close (fifteen / fifty, two thousand six / sixteen, ninety-eight / eighty-nine).",
+    "prerequisite": "A2 1.5 was born, When were you born?; A1+ 5.12 21–99; A1 5.12 one hundred",
+    "speaking_outcome": "A year before 2000 has two beats of stress: NINE-teen NINE-ty-EIGHT; two THOU-sand TEN. fifTEEN stresses the end, FIF-ty the start. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "thousand"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "One thousand."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "nineteen ninety-eight"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "She was born in nineteen ninety-eight."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "two thousand ten"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "She was born in two thousand ten."
+          }
+        ]
+      },
+      {
+        "kind": "exchange",
+        "targets": [
+          "What year"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "What year were you born? I was born in two thousand six.",
+            "turns": [
+              "What year were you born?",
+              "I was born in two thousand six."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-thousand",
+      "text": "One thousand.",
+      "es": "Mil.",
+      "image": "/lesson-assets/a2-unit-1-y00-abc40b6005b9ec73.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-1998",
+      "text": "She was born in nineteen ninety-eight.",
+      "es": "Nació en mil novecientos noventa y ocho.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-2010",
+      "text": "She was born in two thousand ten.",
+      "es": "Nació en dos mil diez.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-year",
+      "text": "What year were you born? I was born in two thousand six.",
+      "es": "¿En qué año naciste? Nací en dos mil seis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "What year were you born?",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp"
+        },
+        {
+          "text": "I was born in two thousand six.",
+          "speaker": "ana",
+          "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp"
+        }
+      ]
+    },
+    {
+      "id": "p-1998",
+      "text": "She was born in nineteen ninety-eight.",
+      "es": "Nació en mil novecientos noventa y ocho.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "pic-she",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "action-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "conversational-response": "A picture bank shows the same kind of card; only the year on it changes.",
+        "reading-load": "A picture bank shows the same kind of card; only the year on it changes."
+      }
+    },
+    {
+      "id": "p-2010",
+      "text": "She was born in two thousand ten.",
+      "es": "Nació en dos mil diez.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "pic-she",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "action-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "conversational-response": "A picture bank shows the same kind of card; only the year on it changes.",
+        "reading-load": "A picture bank shows the same kind of card; only the year on it changes."
+      }
+    },
+    {
+      "id": "p-1966",
+      "text": "She was born in nineteen sixty-six.",
+      "es": "Nació en mil novecientos sesenta y seis.",
+      "image": "/lesson-assets/a2-unit-1-y05-fe701e4b4fa61a9b.webp",
+      "kind": "pic-she",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "action-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "conversational-response": "A picture bank shows the same kind of card; only the year on it changes.",
+        "reading-load": "A picture bank shows the same kind of card; only the year on it changes."
+      }
+    },
+    {
+      "id": "p-1985",
+      "text": "He was born in nineteen eighty-five.",
+      "es": "Nació en mil novecientos ochenta y cinco.",
+      "image": "/lesson-assets/a2-unit-1-y01-b42f5d2892c50441.webp",
+      "kind": "pic-he",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "action-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "conversational-response": "A picture bank shows the same kind of card; only the year on it changes.",
+        "reading-load": "A picture bank shows the same kind of card; only the year on it changes."
+      }
+    },
+    {
+      "id": "p-2015",
+      "text": "He was born in two thousand fifteen.",
+      "es": "Nació en dos mil quince.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "pic-he",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "action-variety": "A picture bank shows the same kind of card; only the year on it changes.",
+        "conversational-response": "A picture bank shows the same kind of card; only the year on it changes.",
+        "reading-load": "A picture bank shows the same kind of card; only the year on it changes."
+      }
+    },
+    {
+      "id": "t-1000",
+      "text": "One thousand.",
+      "es": "Mil.",
+      "image": "/lesson-assets/a2-unit-1-y00-abc40b6005b9ec73.webp",
+      "kind": "t-t-1000",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "t-1998",
+      "text": "She was born in nineteen ninety-eight.",
+      "es": "Nació en mil novecientos noventa y ocho.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "t-t-1998",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "in",
+        "nineteen"
+      ]
+    },
+    {
+      "id": "t-2010",
+      "text": "She was born in two thousand ten.",
+      "es": "Nació en dos mil diez.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "t-t-2010",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "two",
+        "thousand"
+      ]
+    },
+    {
+      "id": "t-1966",
+      "text": "She was born in nineteen sixty-six.",
+      "es": "Nació en mil novecientos sesenta y seis.",
+      "image": "/lesson-assets/a2-unit-1-y05-fe701e4b4fa61a9b.webp",
+      "kind": "t-t-1966",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "t-1985",
+      "text": "He was born in nineteen eighty-five.",
+      "es": "Nació en mil novecientos ochenta y cinco.",
+      "image": "/lesson-assets/a2-unit-1-y01-b42f5d2892c50441.webp",
+      "kind": "t-t-1985",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "in",
+        "nineteen"
+      ]
+    },
+    {
+      "id": "t-2015",
+      "text": "He was born in two thousand fifteen.",
+      "es": "Nació en dos mil quince.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "t-t-2015",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "t-ana",
+      "text": "Ana was born in two thousand six.",
+      "es": "Ana nació en dos mil seis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "t-t-ana",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "two",
+        "thousand"
+      ]
+    },
+    {
+      "id": "t-luis",
+      "text": "Luis was born in two thousand eight.",
+      "es": "Luis nació en dos mil ocho.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "t-t-luis",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-year",
+      "text": "What year were you born?",
+      "es": "¿En qué año naciste?",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-year2",
+      "text": "What year were you born?",
+      "es": "¿En qué año naciste?",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-she",
+      "text": "What year was she born?",
+      "es": "¿En qué año nació ella?",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-he",
+      "text": "What year was he born?",
+      "es": "¿En qué año nació él?",
+      "image": "/lesson-assets/a2-unit-1-y01-b42f5d2892c50441.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "r-ana",
+      "text": "I was born in two thousand six.",
+      "es": "Nací en dos mil seis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "r-r-ana",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "What year were you born?",
+      "question_es": "¿En qué año naciste?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-luis",
+      "text": "I was born in two thousand eight.",
+      "es": "Nací en dos mil ocho.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "r-r-luis",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "question": "What year were you born?",
+      "question_es": "¿En qué año naciste?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-she",
+      "text": "She was born in two thousand ten.",
+      "es": "Nació en dos mil diez.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "r-r-she",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "What year was she born?",
+      "question_es": "¿En qué año nació ella?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-1998",
+      "text": "She was born in nineteen ninety-eight.",
+      "es": "Nació en mil novecientos noventa y ocho.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "r-r-1998",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "What year was she born?",
+      "question_es": "¿En qué año nació ella?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-he",
+      "text": "He was born in two thousand fifteen.",
+      "es": "Nació en dos mil quince.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "r-r-he",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "What year was he born?",
+      "question_es": "¿En qué año nació él?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "u-ana",
+      "text": "I was born in two thousand six.",
+      "es": "Nací en dos mil seis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "two",
+        "thousand"
+      ]
+    },
+    {
+      "id": "u-luis",
+      "text": "I was born in two thousand eight.",
+      "es": "Nací en dos mil ocho.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "luis"
+    }
+  ],
+  "pool": [
+    {
+      "text": "One hundred.",
+      "es": "Cien.",
+      "image": "/lesson-assets/a2-unit-1-y00-abc40b6005b9ec73.webp",
+      "kind": "t-t-1000",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in nineteen eighty-nine.",
+      "es": "Nació en mil novecientos ochenta y nueve.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "t-t-1998",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in two thousand eight.",
+      "es": "Nació en dos mil ocho.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "t-t-1998",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in two thousand two.",
+      "es": "Nació en dos mil dos.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "t-t-2010",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in nineteen ten.",
+      "es": "Nació en mil novecientos diez.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "t-t-2010",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in nineteen seventy-six.",
+      "es": "Nació en mil novecientos setenta y seis.",
+      "image": "/lesson-assets/a2-unit-1-y05-fe701e4b4fa61a9b.webp",
+      "kind": "t-t-1966",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in nineteen sixty.",
+      "es": "Nació en mil novecientos sesenta.",
+      "image": "/lesson-assets/a2-unit-1-y05-fe701e4b4fa61a9b.webp",
+      "kind": "t-t-1966",
+      "image_choices": false
+    },
+    {
+      "text": "He was born in nineteen fifty-eight.",
+      "es": "Nació en mil novecientos cincuenta y ocho.",
+      "image": "/lesson-assets/a2-unit-1-y01-b42f5d2892c50441.webp",
+      "kind": "t-t-1985",
+      "image_choices": false
+    },
+    {
+      "text": "He was born in nineteen eighty-nine.",
+      "es": "Nació en mil novecientos ochenta y nueve.",
+      "image": "/lesson-assets/a2-unit-1-y01-b42f5d2892c50441.webp",
+      "kind": "t-t-1985",
+      "image_choices": false
+    },
+    {
+      "text": "He was born in two thousand fifty.",
+      "es": "Nació en dos mil cincuenta.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "t-t-2015",
+      "image_choices": false
+    },
+    {
+      "text": "He was born in two thousand five.",
+      "es": "Nació en dos mil cinco.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "t-t-2015",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was born in two thousand sixteen.",
+      "es": "Ana nació en dos mil dieciséis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "t-t-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was born in nineteen ninety-six.",
+      "es": "Ana nació en mil novecientos noventa y seis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "t-t-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born in two thousand eighteen.",
+      "es": "Luis nació en dos mil dieciocho.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "t-t-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born in nineteen eighty-eight.",
+      "es": "Luis nació en mil novecientos ochenta y ocho.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "t-t-luis",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in two thousand sixteen.",
+      "es": "Nací en dos mil dieciséis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in nineteen ninety-six.",
+      "es": "Nací en mil novecientos noventa y seis.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in two thousand eighteen.",
+      "es": "Nací en dos mil dieciocho.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "r-r-luis",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in nineteen eighty-eight.",
+      "es": "Nací en mil novecientos ochenta y ocho.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "r-r-luis",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in two thousand two.",
+      "es": "Nació en dos mil dos.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "r-r-she",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in nineteen ten.",
+      "es": "Nació en mil novecientos diez.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "r-r-she",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in nineteen eighty-nine.",
+      "es": "Nació en mil novecientos ochenta y nueve.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "r-r-1998",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in two thousand eight.",
+      "es": "Nació en dos mil ocho.",
+      "image": "/lesson-assets/a2-unit-1-y02-ad4094e12d3b30cc.webp",
+      "kind": "r-r-1998",
+      "image_choices": false
+    },
+    {
+      "text": "He was born in two thousand fifty.",
+      "es": "Nació en dos mil cincuenta.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "r-r-he",
+      "image_choices": false
+    },
+    {
+      "text": "He was born in two thousand five.",
+      "es": "Nació en dos mil cinco.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "r-r-he",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 12,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-1998",
+      "t-1000",
+      "p-1985",
+      "t-2010",
+      "p-2010",
+      "t-ana",
+      "p-2015",
+      "t-1998",
+      "r-ana",
+      "t-luis",
+      "r-she",
+      "t-1966"
+    ],
+    "Listen": [
+      "p-1966",
+      "t-2015",
+      "p-1998",
+      "r-luis",
+      "t-1985",
+      "r-he",
+      "r-1998",
+      "t-1998",
+      "p-2010",
+      "t-2010"
+    ],
+    "Speak": [
+      "q-year",
+      "r-ana",
+      "q-she",
+      "t-1998",
+      "q-he",
+      "t-1985",
+      "q-year2",
+      "t-2010"
+    ],
+    "Use": [
+      "q-year",
+      "q-she",
+      "q-he",
+      "u-ana",
+      "u-luis",
+      "t-ana",
+      "t-2010",
+      "t-2015"
+    ]
+  }
+}

@@ -5,7 +5,7 @@
     "lesson": "2.10",
     "title": "These and Those"
   },
-  "note": "A1+ Unit 2 Lesson 2.10, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Each cast member holds the group they choose, and the other color of the same thing stays beside them: Sofia a red shoe (black shoes beside her), Ana green apples (red apples), Diego two white cups (two black cups). Luis holds one blue book (two red books beside him), so his line keeps A1's one. The other voice pair asks Which ones do you want?; the person in the photo answers The red ones.; reply banks set the other color and one against ones. Nobody points: the hands show the choice.",
+  "note": "A1+ Unit 2 Lesson 2.10, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Each cast member holds the group they choose, and the other color of the same thing stays beside them: Sofia a red shoe (black shoes beside her), Ana green apples (red apples), Diego two white cups (two black cups). Luis holds one blue book (two red books beside him), so his line keeps A1's one. The other voice pair asks Which ones do you want?; the person in the photo answers The red ones.; reply banks set the other color and one against ones. Nobody points: the hands show the choice. Revision 2 (2026-12-01, the user after a Preview test: \"alternate which? question with answers not one question and many answers ... use the objects in some of the questions, like which shoes do you want\"): the questions now alternate between the thing's name and ones (Which shoes / apples / cups / book do you want? and Which ones / Which one do you want?), Recognize alternates a question card with an answer card, and Speak and Use practise asking the question as well as answering it.",
   "target": "backend/lessons/a1_plus/unit_2/a1plus-unit-2-lesson-2-10.yaml",
   "captions": false,
   "narrators": [
@@ -25,7 +25,7 @@
     "lesson_title": "Which ones?",
     "sub_lesson_id": "2.10",
     "sub_lesson_title": "Which ones?",
-    "goal": "Choose between two groups with ones (Which ones do you want? The red ones. / I want the green ones.), next to A1's one (Which one? The blue one.).",
+    "goal": "Choose between two groups with ones (Which ones do you want? The red ones. / I want the green ones.), next to A1's one (Which one? The blue one.), and answer the same choice asked with the thing's name (Which shoes do you want? The red ones.).",
     "vocabulary": [
       "ones",
       "Which ones"
@@ -45,12 +45,16 @@
       "black",
       "green",
       "blue",
-      "white"
+      "white",
+      "shoes",
+      "apples",
+      "cups",
+      "book"
     ],
     "grammar_function": "A follow-up of A1 2.10 These and Those: A1 asks Which one? and answers The blue one.; A1+ 2.10 adds the plural ones for more than one thing (Which ones do you want? The red ones.). Each cast member holds the group they want while the other color stays beside them: Sofia red shoes (black beside her), Ana green apples (red), Diego white cups (black). Luis holds one blue book, so his line keeps A1's one (Which one do you want? The blue one.) next to the plural.",
     "prerequisite": "A1 2.10 Which one? The blue one.; A1 5.x I want, he wants; A1 7.3 shoes; A1 5.x apples; A1 5.14 cup; A1 2.3 book; A1 colors.",
     "speaking_outcome": "Say ones like 'wunz', linked to the color (the RED ones). Do not require native-like speed.",
-    "content_revision": 1,
+    "content_revision": 2,
     "learn_context_groups": [
       {
         "kind": "exchange",
@@ -106,13 +110,13 @@
       "use": false,
       "image_choices": false,
       "speaker": "sofia",
-      "question": "Which ones do you want?",
-      "question_es": "¿Cuáles quieres?",
+      "question": "Which shoes do you want?",
+      "question_es": "¿Qué zapatos quieres?",
       "question_speaker": "diego",
       "accepts": {
-        "subject-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "action-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "conversational-response": "Listen asks which ones; the answer names the group in the speaker's hands."
+        "subject-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "action-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "conversational-response": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands."
       },
       "prefer": [
         "The black ones.",
@@ -183,9 +187,9 @@
       "question_es": "¿Cuáles quieres?",
       "question_speaker": "luis",
       "accepts": {
-        "subject-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "action-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "conversational-response": "Listen asks which ones; the answer names the group in the speaker's hands."
+        "subject-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "action-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "conversational-response": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands."
       },
       "prefer": [
         "The red ones.",
@@ -210,7 +214,7 @@
       ],
       "listening_turns": [
         {
-          "text": "Which ones do you want?",
+          "text": "Which apples do you want?",
           "speaker": "luis",
           "image": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp"
         },
@@ -252,13 +256,13 @@
       "use": false,
       "image_choices": false,
       "speaker": "luis",
-      "question": "Which one do you want?",
-      "question_es": "¿Cuál quieres?",
+      "question": "Which book do you want?",
+      "question_es": "¿Qué libro quieres?",
       "question_speaker": "ana",
       "accepts": {
-        "subject-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "action-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "conversational-response": "Listen asks which ones; the answer names the group in the speaker's hands."
+        "subject-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "action-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "conversational-response": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands."
       },
       "prefer": [
         "The red one.",
@@ -329,9 +333,9 @@
       "question_es": "¿Cuáles quieres?",
       "question_speaker": "sofia",
       "accepts": {
-        "subject-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "action-variety": "Listen asks which ones; the answer names the group in the speaker's hands.",
-        "conversational-response": "Listen asks which ones; the answer names the group in the speaker's hands."
+        "subject-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "action-variety": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands.",
+        "conversational-response": "Listen asks which ones (or which shoes, apples, cups or book); the answer names the group in the speaker's hands."
       },
       "prefer": [
         "The black ones.",
@@ -386,6 +390,34 @@
       "prefer": [
         "He wants the black ones.",
         "He wants the white one."
+      ]
+    },
+    {
+      "id": "q-shoes",
+      "text": "Which shoes do you want?",
+      "es": "¿Qué zapatos quieres?",
+      "image": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "diego",
+      "blanks": [
+        "Which",
+        "shoes"
+      ]
+    },
+    {
+      "id": "q-cups",
+      "text": "Which cups do you want?",
+      "es": "¿Qué tazas quieres?",
+      "image": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "sofia",
+      "blanks": [
+        "Which",
+        "cups"
       ]
     },
     {
@@ -572,48 +604,48 @@
     ],
     "Recognize": [
       "i-w01",
-      "t-w02",
-      "i-w03",
-      "a-w04",
-      "i-w04",
-      "t-w01",
-      "i-w02",
       "a-w02",
-      "t-w03",
+      "i-w03",
       "a-w01",
-      "t-w04"
+      "i-w02",
+      "a-w03",
+      "i-w04",
+      "a-w04",
+      "t-w01",
+      "t-w02",
+      "t-w03"
     ],
     "Listen": [
       "i-w02",
       "a-w03",
       "t-w04",
-      "i-w01",
       "a-w01",
+      "i-w01",
+      "a-w04",
       "t-w03",
-      "i-w04",
       "a-w02",
-      "i-w03",
-      "a-w04"
+      "i-w04",
+      "i-w03"
     ],
     "Speak": [
+      "q-shoes",
       "i-w01",
+      "q-ones",
       "i-w02",
       "i-w03",
+      "q-cups",
       "i-w04",
-      "q-ones",
-      "t-w01",
-      "t-w04",
-      "t-w02"
+      "t-w01"
     ],
     "Use": [
+      "q-shoes",
       "i-w01",
       "t-w02",
       "q-ones",
       "i-w03",
-      "t-w04",
-      "i-w02",
-      "t-w01",
-      "i-w04"
+      "q-cups",
+      "i-w04",
+      "t-w04"
     ]
   }
 }

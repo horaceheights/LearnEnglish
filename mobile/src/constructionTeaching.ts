@@ -106,8 +106,8 @@ const COMPARATIVES: Record<string, string> = {
 };
 // A1+ 2.13 (2026-11-20): light or dark before a color (light blue, a dark blue bag).
 const SHADES: Record<string, string> = { light: 'claro', dark: 'oscuro' };
-// A1+ 2.6 and 2.7 (2026-11-19): ordinal numbers between "the" and a noun (the second floor).
-const ORDINALS = set('second third fourth fifth sixth seventh eighth ninth tenth');
+// A1+ 2.6 and 2.7 (2026-11-19): ordinal numbers between "the" and a noun (the second floor); first joined on 2026-12-01.
+const ORDINALS = set('first second third fourth fifth sixth seventh eighth ninth tenth');
 for (const noun of words('address')) NOUNS.add(noun);
 const COMPOUND_NOUNS: Record<string, string> = { 'post office': 'oficina de correos', 'movie theater': 'cine', 'bus stop': 'parada de autobús', 'next stop': 'próxima parada', 'police officer': 'policía' };
 // A1+ 6.1 (2026-11-20): two more places named with two words (Is there a gas station near here?).
@@ -136,6 +136,8 @@ for (const description of words('good bad great fine sick angry afraid warm')) D
 for (const description of words('excited worried wet')) DESCRIPTIONS.add(description);
 // A1+ 2.8 (2026-11-19): favorite before a noun (my favorite color).
 DESCRIPTIONS.add('favorite');
+// A2 1.6-1.7 (2026-12-03): what people are like (My sister is funny. / His brother is lazy.).
+for (const description of words('funny quiet shy kind friendly serious lazy polite')) DESCRIPTIONS.add(description);
 // A1+ 5.11 (2026-11-20): the cheaper bag; The red one is cheaper.
 DESCRIPTIONS.add('cheaper');
 // A1+ 3.8 (2026-11-20): a nationality before a noun (a Mexican teacher, two Spanish men).
@@ -208,6 +210,38 @@ const TIME_TAILS: Record<string, string> = {
   'once a week': 'una vez por semana', 'twice a week': 'dos veces por semana', 'every weekend': 'todos los fines de semana',
   'last week': 'la semana pasada', 'last month': 'el mes pasado', 'last year': 'el año pasado',
 };
+// A2 1.1-1.4 (2026-12-03): Were you at the party? / Where were you last night?
+NOUNS.add('party');
+TIME_TAILS['last night'] = 'anoche';
+// A2 1.9 (2026-12-03): I have a good life here.
+NOUNS.add('life');
+// A2 1.8 (2026-12-03): a year said as words (two thousand six = 2006, nineteen ninety-eight = 1998).
+const SMALL_NUMBERS: string[] = words('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen');
+const TEN_VALUES: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const upToNinetyNine = (parts: string[]): number => {
+  if (parts.length === 1 && SMALL_NUMBERS.indexOf(parts[0]) > 0) return SMALL_NUMBERS.indexOf(parts[0]);
+  if (parts.length === 1 && TEN_VALUES[parts[0]]) return TEN_VALUES[parts[0]];
+  if (parts.length === 2 && TEN_VALUES[parts[0]] && SMALL_NUMBERS.indexOf(parts[1]) > 0 && SMALL_NUMBERS.indexOf(parts[1]) < 10) {
+    return TEN_VALUES[parts[0]] + SMALL_NUMBERS.indexOf(parts[1]);
+  }
+  return -1;
+};
+const yearValue = (parts: string[]): number => {
+  if (parts[0] === 'two' && parts[1] === 'thousand') {
+    if (parts.length === 2) return 2000;
+    const rest = upToNinetyNine(parts.slice(2));
+    return rest > 0 ? 2000 + rest : -1;
+  }
+  if (parts[0] === 'nineteen' && parts.length > 1) {
+    const rest = upToNinetyNine(parts.slice(1));
+    return rest >= 10 ? 1900 + rest : -1;
+  }
+  return -1;
+};
+// A tens-and-units number is written with a hyphen (ninety-eight), though the tokenizer splits it.
+const hyphenate = (value: string) => value.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety) (one|two|three|four|five|six|seven|eight|nine)\b/gi, '$1-$2');
+// A2 1.10 (2026-12-03): how long ago something happened (He was born eleven years ago. / … a long time ago.).
+const AGO_UNITS: Record<string, string> = { years: 'años', days: 'días', months: 'meses', weeks: 'semanas' };
 // A1+ 4.13 (2026-11-21): a date is on + a month + an ordinal number (It's on March fifth.).
 const MONTHS = set('january february march april may june july august september october november december');
 const DATE_ORDINALS = set('first second third fourth fifth sixth seventh eighth ninth tenth');
@@ -371,8 +405,44 @@ function teachClause(text: string): ClausePlan {
       if (end - start >= size && keys.slice(end - size, end).join(' ') === time) {
         const at = end - size;
         teach(at, end, `${quote(phrase(at, end))} (${meaning}) va al final, después de ${quote(at > start ? phrase(start, at) : anchor)}, y dice ${time.startsWith('last') ? 'cuándo pasó' : 'con qué frecuencia pasa'}.`);
+        // A2 1.4 (2026-12-03): a place before last night (I was at the library last night.).
+        if (time === 'last night' && at > start) relations.push({ start, end,
+          explanation: `${quote(phrase(start, at))} dice dónde; “last night” (anoche) va después, al final, y dice cuándo.` });
         return at === start || complement(start, at, anchor);
       }
+    }
+    // A2 1.10 (2026-12-03): two days ago / eleven years ago / a long time ago closes the sentence.
+    const longAgo = end - start >= 4 && keys.slice(end - 4, end).join(' ') === 'a long time ago';
+    const countedAgo = end - start >= 3 && keys[end - 1] === 'ago' && NUMBERS.has(keys[end - 3]) && AGO_UNITS[keys[end - 2]];
+    if (longAgo || countedAgo) {
+      const at = end - (longAgo ? 4 : 3);
+      const before = at > start ? phrase(start, at) : anchor;
+      teach(at, end, longAgo
+        ? `“a long time ago” (hace mucho tiempo) va al final, después de ${quote(before)}, y dice cuándo pasó.`
+        : `${quote(phrase(at, end))} (hace ${upToNinetyNine([keys[at]])} ${AGO_UNITS[keys[end - 2]]}) va al final, después de ${quote(before)}: primero cuánto tiempo y después “ago”.`);
+      if (at > start) relations.push({ start, end,
+        explanation: `${quote(phrase(start, at))} va primero; ${quote(phrase(at, end))} va después, al final, y dice cuándo pasó.` });
+      return at === start || complement(start, at, anchor);
+    }
+    // A2 1.8 (2026-12-03): in + a year (She was born in two thousand ten.).
+    const year = keys[start] === 'in' && end - start > 2 ? yearValue(keys.slice(start + 1, end)) : -1;
+    if (year > 0) {
+      const said = hyphenate(phrase(start + 1, end));
+      teach(start, start + 1, `“in” va después de ${quote(anchor)} y antes del año: ${quote('in ' + said)}.`);
+      teach(start + 1, end, year >= 2000
+        ? `${quote(said)} es el año ${year}: primero “two thousand” (dos mil) y después ${year > 2000 ? quote(hyphenate(phrase(start + 3, end))) : 'nada más'}.`
+        : `${quote(said)} es el año ${year}: se dice en dos partes, primero “nineteen” (19) y después ${quote(hyphenate(phrase(start + 2, end)))} (${year - 1900}).`);
+      return true;
+    }
+    // A2 1.6-1.7 (2026-12-03): very before a description (My teacher was very serious.).
+    if (keys[start] === 'very' && STATES.has(keys[start + 1]) && end > start + 1) {
+      teach(start, start + 2, `“very” (muy) va antes de ${quote(tokens[start + 1])}, la palabra que describe; juntos van después de ${quote(anchor)}.`);
+      return end === start + 2 || complement(start + 2, end, phrase(start, start + 2));
+    }
+    // A2 1.5 (2026-12-03): born after be, then where or when (I was born in Spain. / … born in May.).
+    if (keys[start] === 'born' && BE.has(anchor.toLowerCase().replace(/ not$/, ''))) {
+      teach(start, start + 1, `“born” (nacido o nacida) va después de ${quote(anchor)}; después va dónde o cuándo nació.`);
+      return end === start + 1 || complement(start + 1, end, 'born');
     }
     // A1+ 4.14 (2026-11-23): last + a month closes the sentence (Diego painted last August.).
     if (end - start >= 2 && keys[end - 2] === 'last' && MONTHS.has(keys[end - 1])) {
@@ -570,7 +640,8 @@ function teachClause(text: string): ClausePlan {
     if (prep) {
       const length = words(prep[1]).length;
       const nounStart = start + length;
-      const nextPrep = keys.findIndex((key, index) => index > nounStart && index < end && ['at', 'in', 'on', 'every', 'by', 'before', 'after', 'today'].includes(key));
+      // A2 1.1 (2026-12-03): yesterday may close a place (She was at the gym yesterday.).
+      const nextPrep = keys.findIndex((key, index) => index > nounStart && index < end && ['at', 'in', 'on', 'every', 'by', 'before', 'after', 'today', 'yesterday'].includes(key));
       const nounEnd = nextPrep < 0 ? end : nextPrep;
       const location = phrase(nounStart, nounEnd);
       const relation = prep[1] === 'by' ? 'el medio de transporte'
@@ -585,14 +656,17 @@ function teachClause(text: string): ClausePlan {
       teach(start, nounEnd, `${quote(phrase(start, nounStart))} va antes de ${quote(location)}: introduce ${relation}. Juntos completan ${quote(anchor)}.`);
       const clockTime = nounEnd === nounStart + 2 && NUMBERS.has(keys[nounStart]) && keys[nounStart + 1] === "o'clock";
       // A1+ 1.11 (2026-11-18): after "with", him, her and them stand for the person (She reads with them.).
-      const objectPronoun = prep[1] === 'with' && nounEnd === nounStart + 1 && ['him', 'her', 'them'].includes(keys[nounStart]);
-      if (objectPronoun) teach(nounStart, nounEnd, `${quote(tokens[nounStart])} reemplaza a ${keys[nounStart] === 'them' ? 'las personas' : 'la persona'} y va después de “with”: ${quote(phrase(start, nounEnd))} significa ${({ him: 'con él', her: 'con ella', them: 'con ellos o con ellas' } as Record<string, string>)[keys[nounStart]]}.`);
+      // A2 1.4 (2026-12-03): me and you after with (Luis was with me. / Who was with you?).
+      const objectPronoun = prep[1] === 'with' && nounEnd === nounStart + 1 && ['him', 'her', 'them', 'me', 'you'].includes(keys[nounStart]);
+      if (objectPronoun) teach(nounStart, nounEnd, `${quote(tokens[nounStart])} reemplaza a ${keys[nounStart] === 'them' ? 'las personas' : keys[nounStart] === 'me' ? 'la persona que habla' : keys[nounStart] === 'you' ? 'la persona con quien hablamos' : 'la persona'} y va después de “with”: ${quote(phrase(start, nounEnd))} significa ${({ him: 'con él', her: 'con ella', them: 'con ellos o con ellas', me: 'conmigo', you: 'contigo' } as Record<string, string>)[keys[nounStart]]}.`);
       // A1+ 6.4 (2026-11-20): platform four, gate twelve; A1+ 6.1: on Park Street; near here.
       const numbered = nounEnd === nounStart + 2 && ['platform', 'gate'].includes(keys[nounStart]) && NUMBERS.has(keys[nounStart + 1]);
       if (numbered) teach(nounStart, nounEnd, `En ${quote(location)}, el número va después de ${quote(tokens[nounStart])}, sin “the”.`);
       const streetName = nounEnd === nounStart + 2 && keys[nounStart + 1] === 'street' && !DETERMINERS.has(keys[nounStart]);
       if (streetName) teach(nounStart, nounEnd, `${quote(location)} es el nombre de la calle: el nombre va antes de “Street”.`);
       const valid = clockTime || objectPronoun || numbered || streetName || (nounEnd === nounStart + 1 && (NUMBERS.has(keys[nounStart]) || ['left', 'right', 'there', 'here'].includes(keys[nounStart]))) || nominal(nounStart, nounEnd);
+      if (keys[nextPrep] === 'yesterday') relations.push({ start, end,
+        explanation: `${quote(phrase(start, nounEnd))} dice dónde; “yesterday” (ayer) va después, al final, y dice cuándo.` });
       return valid && (nextPrep < 0 || complement(nextPrep, end, phrase(start, nounEnd)));
     }
     if (tail === 'every day') {
@@ -612,7 +686,8 @@ function teachClause(text: string): ClausePlan {
       return true;
     }
     // Lesson 7.4 says when the weather holds: "sunny today", "cold in the morning".
-    if (end - start > 1 && STATES.has(keys[start]) && (keys[start + 1] === 'today' || keys[start + 1] === 'in')) {
+    // A2 1.6 (2026-12-03) adds at + a place (Ana was quiet at the library.).
+    if (end - start > 1 && STATES.has(keys[start]) && (keys[start + 1] === 'today' || keys[start + 1] === 'in' || keys[start + 1] === 'at')) {
       teach(start, start + 1, `${quote(tokens[start])} describe cómo es o cómo está; va después de ${quote(anchor)}.`);
       if (keys[start + 1] === 'today') {
         teach(start + 1, end, `“Today” va al final, después de ${quote(tokens[start])}, e indica cuándo: hoy.`);
@@ -651,10 +726,12 @@ function teachClause(text: string): ClausePlan {
   const joined = keys.join(' ');
   // A1+ 4.7-4.9 (2026-11-20): the past with -ed is the same for every person (She cleaned the table yesterday.).
   const PAST_ED: Record<string, string> = { cleaned: 'clean', washed: 'wash', opened: 'open', worked: 'work', watched: 'watch', painted: 'paint' };
+  // A2 1.9 (2026-12-03): life events (Ana moved to the United States. / They lived in a small house.).
+  Object.assign(PAST_ED, { moved: 'move', stayed: 'stay', traveled: 'travel', lived: 'live' });
   const pastVerb = keys.findIndex((key, index) => index > 0 && PAST_ED[key]);
   if (pastVerb > 0 && !text.trim().endsWith('?') && !keys.includes("didn't") && !keys.includes('and') && subject(0, pastVerb)) {
     teach(0, pastVerb, `En esta afirmación, ${quote(phrase(0, pastVerb))} dice quién lo hizo y va antes de ${quote(tokens[pastVerb])}.`);
-    teach(pastVerb, pastVerb + 1, `${quote(tokens[pastVerb])} es el pasado de ${quote(PAST_ED[keys[pastVerb]])}: la terminación -ed dice que ya pasó y es igual con todas las personas.`);
+    teach(pastVerb, pastVerb + 1, `${quote(tokens[pastVerb])} es el pasado de ${quote(PAST_ED[keys[pastVerb]])}: la terminación ${PAST_ED[keys[pastVerb]].endsWith('e') ? '-d' : '-ed'} dice que ya pasó y es igual con todas las personas.`);
     const supported = pastVerb + 1 === keys.length || complement(pastVerb + 1, keys.length, tokens[pastVerb]);
     return { explanations, relations, supported: supported && explanations.every(Boolean) };
   }
@@ -1136,7 +1213,50 @@ function teachClause(text: string): ClausePlan {
       : '“good at” va al final: pregunta para qué es buena la persona.');
     return { explanations, relations, supported: true };
   }
+  // A2 1.7 (2026-12-03): What is she like? / What was he like? asks what a person is like (¿Cómo es?).
+  const whatLike = /^what (am|is|are) (.+) like$/.exec(joined);
+  if (whatLike && text.trim().endsWith('?') && keys.length > 3) {
+    const who = phrase(2, keys.length - 1);
+    teach(0, 1, '“What” abre la pregunta, antes del verbo.');
+    teach(1, 2, `${quote(tokens[1])} va después de “What” y antes de ${quote(who)}.`);
+    teach(2, keys.length - 1, `${quote(who)} es la persona por quien preguntamos; va entre ${quote(tokens[1])} y “like”.`);
+    teach(keys.length - 1, keys.length, `“like” cierra la pregunta: ${quote(phrase(0, keys.length))} pregunta cómo es la persona (¿Cómo es?), no qué le gusta.`);
+    return { explanations, relations, supported: subject(2, keys.length - 1) && explanations.every(Boolean) };
+  }
+  // A2 1.8 (2026-12-03): What year were you born?
+  const yearQuestion = /^what year (am|is|are) (.+) born$/.exec(joined);
+  if (yearQuestion && text.trim().endsWith('?')) {
+    const who = phrase(3, keys.length - 1);
+    teach(0, 2, '“What year” (qué año) abre la pregunta, antes del verbo.');
+    teach(2, 3, `${quote(tokens[2])} va después de “What year” y antes de ${quote(who)}.`);
+    teach(3, keys.length - 1, `${quote(who)} es la persona por quien preguntamos; va entre ${quote(tokens[2])} y “born”.`);
+    teach(keys.length - 1, keys.length, `“born” (nacido o nacida) cierra la pregunta, después de ${quote(who)}: así preguntamos el año en que nació la persona.`);
+    return { explanations, relations, supported: subject(3, keys.length - 1) && explanations.every(Boolean) };
+  }
   // A1+ 4.13 (2026-11-21) adds When is your birthday?
+  // A2 1.4-1.5 (2026-12-03): where or when someone was, and who was with them (Where were you last night? /
+  // When was Sofia born? / Who was with you?). The past forms reach this rule as is/are (see pastBePlan).
+  const wasQuestion = /^(where|when|who) (am|is|are) (.+)$/.exec(joined);
+  if (wasQuestion && text.trim().endsWith('?')) {
+    if (wasQuestion[1] === 'who' && keys[2] === 'with' && keys.length > 3) {
+      teach(0, 1, '“Who” pregunta por la persona y abre la pregunta, antes del verbo.');
+      teach(1, 2, `${quote(tokens[1])} va después de “Who” y antes de ${quote(phrase(2, keys.length))}.`);
+      const supported = complement(2, keys.length, phrase(0, 2));
+      relations.push({ start: 0, end: keys.length, explanation: `En esta pregunta, primero “Who”, luego ${quote(tokens[1])} y después ${quote(phrase(2, keys.length))}.` });
+      return { explanations, relations, supported: supported && explanations.every(Boolean) };
+    }
+    const closer = joined.endsWith(' last night') ? 2 : ['yesterday', 'born'].includes(keys[keys.length - 1]) ? 1 : 0;
+    const subjectEnd = keys.length - closer;
+    if (closer && wasQuestion[1] !== 'who' && subjectEnd > 2) {
+      const who = phrase(2, subjectEnd);
+      teach(0, subjectEnd, `En esta pregunta, primero ${quote(tokens[0])}, luego ${quote(tokens[1])} y después ${quote(who)}. El verbo va antes de quien preguntamos.`);
+      teach(subjectEnd, keys.length, keys[subjectEnd] === 'born'
+        ? `“born” (nacido o nacida) cierra la pregunta, después de ${quote(who)}: así preguntamos ${keys[0] === 'where' ? 'dónde' : 'cuándo'} nació.`
+        : `${quote(phrase(subjectEnd, keys.length))} (${closer === 2 ? 'anoche' : 'ayer'}) cierra la pregunta, después de ${quote(who)}, y dice cuándo.`);
+      relations.push({ start: 2, end: keys.length, explanation: `${quote(phrase(subjectEnd, keys.length))} va al final, después de ${quote(who)}.` });
+      return { explanations, relations, supported: subject(2, subjectEnd) && explanations.every(Boolean) };
+    }
+  }
   const question = /^(who|what number|what color|what time|what day|what|where|when|how old|how much|how) (am|is|are) (.+)$/.exec(joined);
   if (question && text.trim().endsWith('?')) {
     const verbIndex = words(question[1]).length;
@@ -1624,6 +1744,13 @@ function teachClause(text: string): ClausePlan {
     teach(2, keys.length, '“do you want” va después: “do” antes de “you”, y al final “want”, lo que quieres.');
     return { explanations, relations, supported: explanations.every(Boolean) };
   }
+  // A1+ 2.10 revision 2 (2026-12-01): the same choice asked with the thing's name (Which shoes do you want?).
+  const whichThing = /^which ([a-z]+) do you want$/.exec(joined);
+  if (whichThing && text.trim().endsWith('?') && nominal(1, 2)) {
+    teach(0, 2, `“Which” pregunta cuál o cuáles y va antes de ${quote(tokens[1])}; juntos van primero, antes de “do you want”.`);
+    teach(2, keys.length, '“do you want” va después: “do” antes de “you”, y al final “want”, lo que quieres.');
+    return { explanations, relations, supported: explanations.every(Boolean) };
+  }
   // A1+ 4.13 (2026-11-21): It's on March fifth. answers When is …?
   if (keys[0] === "it's" && keys.length === 4 && keys[1] === 'on' && MONTHS.has(keys[2]) && DATE_ORDINALS.has(keys[3])
     && !text.trim().endsWith('?')) {
@@ -1775,7 +1902,7 @@ export function constructionTeachingPlan(card: LessonCard) {
     tokenCount += words(part).length;
     return part;
   }).join('');
-  const { explanations, relations, supported } = shortBePlan(target);
+  const { explanations, relations, supported } = pastBePlan(target);
   return {
     target,
     labels,
@@ -1872,6 +1999,97 @@ function shortBePlan(target: string): ClausePlan {
     explanation: requote(relation.explanation, relation.start),
   }));
   return { explanations, relations, supported: plan.supported && explanations.every(Boolean) };
+}
+
+// A2 1.1-1.5 (2026-12-03): was/were, wasn't/weren't, Were you …?, last night and was born are taught
+// through the present forms the patterns above already explain (was = am or is, were = are), the way
+// the short forms of be are; the past word is quoted in place of the present one, and the past word's
+// own tile says which present form it is the past of.
+const PAST_BE: Record<string, string> = { was: 'is', were: 'are', "wasn't": 'is not', "weren't": 'are not' };
+
+function pastBePlan(target: string): ClausePlan {
+  const pattern = /\b(?:was|were|wasn't|weren't)\b/i;
+  if (!pattern.test(target.replace(/’/g, "'"))) return shortBePlan(target);
+  const map: number[] = []; // present-form word index -> past-form word index
+  const pasts: { index: number; label: string; present: string[]; from: number }[] = [];
+  let wordIndex = 0;
+  let previous = '';
+  const present = target.replace(/’/g, "'").replace(/[a-z]+(?:'[a-z]+)?/gi, (word: string) => {
+    const key = word.toLowerCase();
+    let replacement = PAST_BE[key];
+    if (!replacement) {
+      map.push(wordIndex++);
+      previous = key;
+      return word;
+    }
+    // I was = I am; a question's "Was I …?" never occurs in A2.
+    if (previous === 'i' && key.startsWith('was')) replacement = replacement.replace('is', 'am');
+    const parts = replacement.split(' ');
+    if (/^[A-Z]/.test(word)) parts[0] = parts[0][0].toUpperCase() + parts[0].slice(1);
+    pasts.push({ index: wordIndex, label: word, present: parts, from: map.length });
+    for (let i = 0; i < parts.length; i++) map.push(wordIndex);
+    wordIndex++;
+    previous = key;
+    return parts.join(' ');
+  });
+  const plan = shortBePlan(present);
+  const nearest = (position: number, verb: string) => pasts
+    .filter(item => item.present[0].toLowerCase() === verb)
+    .sort((a, b) => Math.abs(a.from - position) - Math.abs(b.from - position))[0];
+  const requote = (why: string, position: number) => why.replace(/“([^”]+)”/g, (match: string, quoted: string) => {
+    const parts = quoted.split(' ');
+    const out: string[] = [];
+    for (let i = 0; i < parts.length; i++) {
+      const word = parts[i].toLowerCase();
+      const past = ['am', 'is', 'are'].includes(word) && nearest(position, word);
+      if (past) {
+        out.push(past.label);
+        if (past.present[1] === 'not' && (parts[i + 1] || '').toLowerCase() === 'not') i++;
+        continue;
+      }
+      out.push(parts[i]);
+    }
+    const rebuilt = out.join(' ');
+    return rebuilt === quoted ? match : quote(rebuilt);
+  });
+  const explanations: string[] = Array.from({ length: wordIndex }, () => '');
+  plan.explanations.forEach((why, position) => {
+    if (!explanations[map[position]]) explanations[map[position]] = why ? requote(why, position) : '';
+  });
+  for (const item of pasts) {
+    const [verb, not] = item.present;
+    explanations[item.index] = not
+      ? `${quote(item.label)} es la forma corta de “${item.label.slice(0, -3)} not”, el pasado de “${verb.toLowerCase()} not”: niega lo que pasó y va en el mismo lugar.`
+      : `${quote(item.label)} es el pasado de “${verb.toLowerCase()}” y va en el mismo lugar: dice cómo o dónde ${item.label.toLowerCase() === 'was' ? 'estaba o era' : 'estaban o eran'} antes.`;
+  }
+  // wasn't and weren't are one tile, so a present-form explanation about a separate "not" never reaches the learner.
+  const negative = pasts.find(item => item.present[1] === 'not');
+  const separateNot = /“not”|“Not”/;
+  const pastWords = tokensOf(target);
+  // The short answer "No, I wasn't." repeats the subject and the negative past verb in one word.
+  const adapt = (why: string) => negative
+    ? why.replace('el sujeto, el verbo y “not”', `el sujeto y ${quote(negative.label)}, que niega en una sola palabra`)
+    : why;
+  explanations.forEach((why, index) => {
+    explanations[index] = adapt(why);
+    if (negative && separateNot.test(explanations[index])) explanations[index] = negative.index > 0
+      ? `${quote(negative.label)} niega en pasado y va justo después de ${quote(pastWords[negative.index - 1])}.`
+      : '';
+  });
+  const relations = plan.relations.map(relation => ({
+    start: map[relation.start],
+    end: map[Math.max(relation.start, relation.end - 1)] + 1,
+    explanation: adapt(requote(relation.explanation, relation.start)),
+  })).filter(relation => !(negative && separateNot.test(relation.explanation)));
+  if (negative && negative.index > 0 && negative.index < pastWords.length - 1) relations.push({
+    start: negative.index, end: negative.index + 2,
+    explanation: `${quote(negative.label)} (${negative.label.toLowerCase() === "wasn't" ? 'no estaba' : 'no estaban'}) va justo después de ${quote(pastWords.slice(0, negative.index).join(' '))} y antes de ${quote(pastWords.slice(negative.index + 1).join(' '))}.`,
+  });
+  return { explanations, relations, supported: plan.supported && explanations.every(Boolean) };
+}
+
+function tokensOf(text: string): string[] {
+  return Array.from(text.replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)?/gi) || []);
 }
 
 export function constructionMistakeHint(card: LessonCard, selected: string[]): string {

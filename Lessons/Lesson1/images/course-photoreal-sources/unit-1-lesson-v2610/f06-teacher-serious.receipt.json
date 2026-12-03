@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "a6f7e8f7-5cb9-4ef3-9193-97e3f8c81eff",
+  "asset_id": "f06-teacher-serious",
+  "pack_sha256": "1d93473fce3d9350374ff79599dff5adb753bffb1493a3c4813e42526575ab08",
+  "started_at": "2026-12-03T19:40:59.194816+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThe person's character must be obvious at a glance from what they are doing and their face; nothing in the photo suggests a different trait.\n\nCreate a photograph in a plain school classroom. A male teacher of about fifty-five with short grey hair, rectangular glasses, a white shirt, a dark tie and a grey vest stands in front of a completely blank dark-green chalkboard with his arms crossed. He looks straight ahead at the class (slightly off camera) with a very serious face: no smile, straight mouth, eyebrows slightly lowered. He is not angry, just strict and serious. The tops of two students' heads are softly out of focus in the lower foreground. The board has no writing at all.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "ycURa-GPCPmcz7IPhKioyQo",
+  "usage": {
+    "promptTokenCount": 317,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1607,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 317
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038795",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 317,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 8.1,
+  "output": "output/imagegen/unit-1-lesson-v2610/f06-teacher-serious.png",
+  "sha256": "1bf893a713dd139cb60cf54f3729d2f9de6986a3ff6bcd9a38ea213e5e3efdef",
+  "byte_count": 1266337,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

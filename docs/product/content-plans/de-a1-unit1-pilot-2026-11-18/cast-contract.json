@@ -10545,7 +10545,18 @@
         "audio_speaker": "de-co-teacher"
       },
       "N15": {
-        "audio_speaker": "de-teacher"
+        "audio_turns": [
+          {
+            "speaker_role": "de-co-teacher",
+            "text": "Möchten Sie eine Tüte?"
+          },
+          {
+            "speaker_role": "de-teacher",
+            "text": "Nein, danke."
+          }
+        ],
+        "audio_speaker": null,
+        "answer_audio_speaker": "de-teacher"
       },
       "N16": {
         "audio_turns": [
@@ -12589,6 +12600,10 @@
       },
       "A3": {
         "audio_turns": [
+          {
+            "speaker_role": "de-teacher",
+            "text": "Kannst du mir helfen?"
+          },
           {
             "speaker_role": "de-teacher",
             "text": "Nein, tut mir leid."
@@ -17912,7 +17927,18 @@
         "answer_audio_speaker": "de-co-teacher"
       },
       "A4": {
-        "audio_speaker": "de-co-teacher"
+        "audio_turns": [
+          {
+            "speaker_role": "de-teacher",
+            "text": "Möchtest du Fußball spielen?"
+          },
+          {
+            "speaker_role": "de-co-teacher",
+            "text": "Nein, tut mir leid. Ich bin müde."
+          }
+        ],
+        "audio_speaker": null,
+        "answer_audio_speaker": "de-co-teacher"
       },
       "A5": {
         "audio_turns": [

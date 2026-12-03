@@ -45,6 +45,10 @@ jobs:
         shell: pwsh
         run: node mobile/scripts/verify-release-integrity.cjs --repository-root .
 
+      - name: Require every regenerated catalog and pack in the upload record
+        shell: pwsh
+        run: python scripts/check_content_upload_record.py
+
       - name: Install backend dependencies
         shell: pwsh
         run: |

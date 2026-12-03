@@ -5,7 +5,7 @@
     "lesson": "2.9",
     "title": "Count and Describe"
   },
-  "note": "A1+ Unit 2 Lesson 2.9, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Learn plays the singular and the plural as two lines with their own photos (One bus. over A1's bus photo, then Two buses. over two buses at a stop; one watch from A1+ 2.3, then three watches; A1's man and woman, then two men walking and three women on a park bench). Picture cards set the singular photo against the plural photo (It is a bus. / They are buses.), so the plural form is what decides; count cards change only the number; How many …? replies change only the number.",
+  "note": "A1+ Unit 2 Lesson 2.9, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Learn plays the singular and the plural as two lines with their own photos (One bus. over A1's bus photo, then Two buses. over two buses at a stop; one watch from A1+ 2.3, then three watches; A1's man and woman, then two men walking and three women on a park bench). Picture cards set the singular photo against the plural photo (It is a bus. / They are buses.), so the plural form is what decides; count cards change only the number; How many …? replies change only the number. Revised on 2026-12-01 at the user's request: \"bus stop\" was not taught yet, so the bus line became Two white buses are on the street.; practice sentences now grow from short (They are men.) to long descriptions with taught colors, actions and places (Two men are walking on the street., Three women are sitting in the park., One watch is white and one watch is black.). Learn stays short.",
   "target": "backend/lessons/a1_plus/unit_2/a1plus-unit-2-lesson-2-9.yaml",
   "captions": false,
   "narrators": [
@@ -51,16 +51,20 @@
       "on",
       "in",
       "the",
-      "bus stop",
       "table",
       "street",
       "park",
-      "how many"
+      "how many",
+      "white",
+      "black",
+      "and",
+      "walking",
+      "sitting"
     ],
-    "grammar_function": "A follow-up of A1 2.9 Count and Describe: A1 adds -s for more than one (two books, three cars); A1+ 2.9 adds the two plural spellings it left out: -es after s and ch (bus, buses; watch, watches) and the irregular man, men and woman, women. Learn sets each singular photo against its plural photo (One bus. / Two buses.), and practice says They are …, the count, and where they are.",
-    "prerequisite": "A1 2.9 plural -s; A1 2.2 bus; A1+ 2.3 watch; A1 1.1 man, woman; A1 2.6-2.7 numbers; A1+ 1.5 How many …?",
+    "grammar_function": "A follow-up of A1 2.9 Count and Describe: A1 adds -s for more than one (two books, three cars); A1+ 2.9 adds the two plural spellings it left out: -es after s and ch (bus, buses; watch, watches) and the irregular man, men and woman, women. Learn sets each singular photo against its plural photo (One bus. / Two buses.), and practice says They are …, the count, and where they are, growing to longer lines with a color or an action.",
+    "prerequisite": "A1 2.9 plural -s; A1 2.2 bus; A1+ 2.3 watch; A1 1.1 man, woman; A1 2.6-2.7 numbers; A1+ 1.5 How many …?; A1 2.7 white, black; A1 1.3 sitting; A1 2.1 walking",
     "speaking_outcome": "Say buses and watches with an extra syllable (BUS-iz, WATCH-iz); say men like 'men' and women like 'WIM-in'. Do not require native-like speed.",
-    "content_revision": 1,
+    "content_revision": 2,
     "learn_context_groups": [
       {
         "kind": "contrast",
@@ -181,8 +185,8 @@
     },
     {
       "id": "p-bus",
-      "text": "Two buses are at the bus stop.",
-      "es": "Dos autobuses están en la parada.",
+      "text": "Two white buses are on the street.",
+      "es": "Dos autobuses blancos están en la calle.",
       "image": "/lesson-assets/a1plus-unit-2-b01-5a93fac99eddffbe.webp",
       "kind": "place",
       "learn": false,
@@ -191,7 +195,7 @@
         "action-variety": "The lesson sets one thing against several: a bank keeps the sentence frame and changes the number."
       },
       "blanks": [
-        "Two",
+        "white",
         "buses"
       ]
     },
@@ -279,6 +283,23 @@
       ]
     },
     {
+      "id": "d-watch",
+      "text": "One watch is white and one watch is black.",
+      "es": "Un reloj es blanco y un reloj es negro.",
+      "image": "/lesson-assets/a1plus-unit-2-b02-e8e7ff09d096abd2.webp",
+      "kind": "color",
+      "learn": false,
+      "accepts": {
+        "subject-variety": "The lesson sets one thing against several: a bank keeps the sentence frame and changes the number.",
+        "action-variety": "The lesson sets one thing against several: a bank keeps the sentence frame and changes the number."
+      },
+      "blanks": [
+        "is",
+        "black"
+      ],
+      "image_choices": false
+    },
+    {
       "id": "c-watch",
       "text": "Three watches.",
       "es": "Tres relojes.",
@@ -347,8 +368,8 @@
     },
     {
       "id": "p-man",
-      "text": "Two men are on the street.",
-      "es": "Dos hombres están en la calle.",
+      "text": "Two men are walking on the street.",
+      "es": "Dos hombres están caminando en la calle.",
       "image": "/lesson-assets/a1plus-unit-2-b03-fd757f42ae43be4a.webp",
       "kind": "place",
       "learn": false,
@@ -357,8 +378,8 @@
         "action-variety": "The lesson sets one thing against several: a bank keeps the sentence frame and changes the number."
       },
       "blanks": [
-        "Two",
-        "men"
+        "are",
+        "walking"
       ]
     },
     {
@@ -430,8 +451,8 @@
     },
     {
       "id": "p-woman",
-      "text": "Three women are in the park.",
-      "es": "Tres mujeres están en el parque.",
+      "text": "Three women are sitting in the park.",
+      "es": "Tres mujeres están sentadas en el parque.",
       "image": "/lesson-assets/a1plus-unit-2-b04-4d1ef9d1ea104365.webp",
       "kind": "place",
       "learn": false,
@@ -440,8 +461,8 @@
         "action-variety": "The lesson sets one thing against several: a bank keeps the sentence frame and changes the number."
       },
       "blanks": [
-        "Three",
-        "women"
+        "are",
+        "sitting"
       ]
     },
     {
@@ -471,8 +492,8 @@
       "use": false,
       "image_choices": false,
       "speaker": "co-teacher",
-      "question": "How many buses are at the bus stop?",
-      "question_es": "¿Cuántos autobuses están en la parada?",
+      "question": "How many white buses are on the street?",
+      "question_es": "¿Cuántos autobuses blancos están en la calle?",
       "question_speaker": "teacher",
       "accepts": {
         "subject-variety": "Listen asks how many; the answer is what was heard.",
@@ -515,8 +536,8 @@
       "use": false,
       "image_choices": false,
       "speaker": "co-teacher",
-      "question": "How many women are in the park?",
-      "question_es": "¿Cuántas mujeres están en el parque?",
+      "question": "How many women are sitting in the park?",
+      "question_es": "¿Cuántas mujeres están sentadas en el parque?",
       "question_speaker": "teacher",
       "accepts": {
         "subject-variety": "Listen asks how many; the answer is what was heard.",
@@ -577,6 +598,27 @@
       "image": "/lesson-assets/a1plus-unit-2-b04-4d1ef9d1ea104365.webp",
       "kind": "howmany-woman",
       "image_choices": false
+    },
+    {
+      "text": "One watch is red and one watch is blue.",
+      "es": "Un reloj es rojo y un reloj es azul.",
+      "image": "/lesson-assets/a1plus-unit-2-b02-e8e7ff09d096abd2.webp",
+      "kind": "color",
+      "image_choices": false
+    },
+    {
+      "text": "One watch is green and one watch is red.",
+      "es": "Un reloj es verde y un reloj es rojo.",
+      "image": "/lesson-assets/a1plus-unit-2-b02-e8e7ff09d096abd2.webp",
+      "kind": "color",
+      "image_choices": false
+    },
+    {
+      "text": "One watch is blue and one watch is green.",
+      "es": "Un reloj es azul y un reloj es verde.",
+      "image": "/lesson-assets/a1plus-unit-2-b02-e8e7ff09d096abd2.webp",
+      "kind": "color",
+      "image_choices": false
     }
   ],
   "layout": {
@@ -595,47 +637,47 @@
     "Recognize": [
       "kp-bus",
       "c-watch",
-      "p-man",
       "ks-woman",
       "c-bus",
       "kp-watch",
-      "p-woman",
       "c-man",
       "kp-man",
       "ks-bus",
-      "c-woman"
+      "p-man",
+      "c-woman",
+      "p-woman"
     ],
     "Listen": [
       "kp-woman",
-      "p-bus",
-      "r-watch",
       "ks-man",
       "kp-bus",
-      "r-woman",
-      "p-watch",
-      "r-bus",
+      "r-watch",
       "kp-watch",
-      "p-man"
+      "r-woman",
+      "p-bus",
+      "r-bus",
+      "p-man",
+      "d-watch"
     ],
     "Speak": [
       "kp-bus",
       "kp-watch",
       "kp-man",
       "kp-woman",
+      "p-watch",
       "p-bus",
       "p-man",
-      "p-woman",
-      "p-watch"
+      "p-woman"
     ],
     "Use": [
       "kp-bus",
-      "p-watch",
       "kp-man",
-      "p-woman",
-      "kp-watch",
-      "p-bus",
       "kp-woman",
-      "p-man"
+      "kp-watch",
+      "p-watch",
+      "p-bus",
+      "p-man",
+      "p-woman"
     ]
   }
 }

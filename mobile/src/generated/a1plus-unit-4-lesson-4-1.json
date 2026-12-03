@@ -1103,24 +1103,48 @@
           "spanish_translation": "No."
         }
       ],
-      "audio_text": "No, she isn't.",
+      "audio_text": "Is the grandmother upstairs? No, she isn't.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 06: No, she isn't.",
-      "audio_speaker": "teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Is the grandmother upstairs?",
+          "speaker_role": "co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-4-u02-b701ea72b6315c0a.webp"
+        },
+        {
+          "text": "No, she isn't.",
+          "speaker_role": "teacher",
+          "image_url": "/lesson-assets/a1plus-unit-4-u02-b701ea72b6315c0a.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-4-lesson-4-1-c020-prompt-4d67fd5194b32ffbdc69",
-          "purpose": "prompt",
+          "id": "a1plus-unit-4-lesson-4-1-c020-prompt-turn-1-19f9baa46687319ff0fb",
+          "purpose": "prompt-turn-1",
+          "text": "Is the grandmother upstairs?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-4-u02-b701ea72b6315c0a.webp",
+          "semantic_role": "question",
+          "speaker_role": "co-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-4-lesson-4-1-c020-prompt-turn-2-0758d745b9ec82b780d9",
+          "purpose": "prompt-turn-2",
           "text": "No, she isn't.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:4eff25cdd30cb0b5f2eb",
+          "image_ref": "/lesson-assets/a1plus-unit-4-u02-b701ea72b6315c0a.webp",
           "semantic_role": "teacher",
           "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

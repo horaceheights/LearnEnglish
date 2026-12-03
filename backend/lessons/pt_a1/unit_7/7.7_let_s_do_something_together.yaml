@@ -833,18 +833,31 @@
           "label": null
         }
       ],
-      "audio_text": "Desculpe, não. Estou cansado.",
+      "audio_text": "Você quer jogar futebol? Desculpe, não. Estou cansado.",
       "answer_audio_text": null,
       "prompt_image_url": "",
+      "audio_turns": [
+        {
+          "text": "Você quer jogar futebol?",
+          "speaker_role": "pt-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+        },
+        {
+          "text": "Desculpe, não. Estou cansado.",
+          "speaker_role": "pt-co-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+        }
+      ],
       "spanish_translation": "Sorry, no. I am tired.",
-      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired.",
-      "audio_speaker": "pt-co-teacher",
+      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
       "target_language": "pt",
       "spanish_translation_i18n": {
         "es": "Lo siento, no. Estoy cansado.",
         "de": "Tut mir leid, nein. Ich bin müde.",
         "fr": "Désolé, non. Je suis fatigué."
-      }
+      },
+      "answer_audio_speaker": "pt-co-teacher"
     },
     {
       "slide_id": "A5",

@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "efea4ca8-1823-404c-8cb5-a2bcf3385e3f",
+  "asset_id": "f01-sister-funny",
+  "pack_sha256": "1d93473fce3d9350374ff79599dff5adb753bffb1493a3c4813e42526575ab08",
+  "started_at": "2026-12-03T19:39:39.885859+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThe person's character must be obvious at a glance from what they are doing and their face; nothing in the photo suggests a different trait.\n\nImage 1 shows Ana (left) and her younger sister (right). Keep both faces, hair, skin tones and builds exactly, and their clothes: Ana's sage-green overshirt over a white top, the sister's coral T-shirt and long black ponytail. Create a new photograph in their bright family living room in the afternoon. The younger sister wears big round toy party glasses with a pink plastic nose and a black fake mustache attached, and makes a silly face with her eyebrows raised and her cheeks puffed. Ana, sitting next to her on the sofa, laughs out loud with her head tilted back and one hand on her chest. Both are seen from the head to the waist, faces in three-quarter view and sharp. Only these two people are in the photo.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-g03-8a7645cb8c2f616c.webp",
+    "sha256": "8a7645cb8c2f616cacfa6397ddfcdb06e05e8b34c1c670fd96d43bd21a3b7e08"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "esURa8T2Eo6sz7IP2q2R8Qc",
+  "usage": {
+    "promptTokenCount": 619,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1909,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 361
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038886",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 619,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 13.42,
+  "output": "output/imagegen/unit-1-lesson-v2610/f01-sister-funny.png",
+  "sha256": "f4fd7ce125422707b4202aa6facb9f62247f720ca90f6138a00b638bb6c7ac80",
+  "byte_count": 1424644,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

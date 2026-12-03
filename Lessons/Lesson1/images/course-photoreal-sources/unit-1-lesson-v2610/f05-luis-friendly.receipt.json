@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "38e02dd7-1e29-40d4-8a9a-015e87e6b37a",
+  "asset_id": "f05-luis-friendly",
+  "pack_sha256": "1d93473fce3d9350374ff79599dff5adb753bffb1493a3c4813e42526575ab08",
+  "started_at": "2026-12-03T19:40:46.075343+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThe person's character must be obvious at a glance from what they are doing and their face; nothing in the photo suggests a different trait.\n\nImage 1 shows Luis. Keep his face, short black hair, skin tone and build exactly, and his navy crew-neck T-shirt. Create a new photograph on a quiet sunny street with small front gardens. Luis stands at the low white picket fence of his front garden and gives a big open-hand wave and a wide warm smile to a couple of new neighbors walking past on the sidewalk with a small brown dog; the neighbors (a man and a woman of about forty, seen in three-quarter view) smile and wave back. Luis is in the center, seen from the head to the knees. Only these three people and the dog are in the photo.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-6-p03-8512e54e83af7341.webp",
+    "sha256": "8512e54e83af7341f9f0f1ecf52dab962102f1eca05c8819a5521800bbbe0419"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "vcURa7rOHJuhz7IP6ZusiAs",
+  "usage": {
+    "promptTokenCount": 596,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1886,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 338
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038879",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 596,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 12.75,
+  "output": "output/imagegen/unit-1-lesson-v2610/f05-luis-friendly.png",
+  "sha256": "6bec4d05231977492ee11c66da4d4c4bdf57dd2026504b82fcdaefefc21d7a44",
+  "byte_count": 1729885,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

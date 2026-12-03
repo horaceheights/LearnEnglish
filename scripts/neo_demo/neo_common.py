@@ -22,6 +22,8 @@ AGENT_FORMATS = {"liveavatar": "pcm_24000", "simli": "pcm_16000"}
 REVIEW_UNIT = "unit-1"
 REPLY_LIMIT = 6  # same length as the extended Liam review
 MAX_SESSION_SECONDS = 600
+TURN_TIMEOUT_SECONDS = 30
+OPEN_AGENTS: set[str] = set()
 
 # Published stock faces, so the demo needs no paid custom avatar.
 LIVEAVATAR_SANDBOX_AVATAR = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a"  # "Wayne": free, ~1 minute sessions
@@ -32,7 +34,17 @@ SIMLI_FACES = [
     {"id": "084479bf-de7c-4df0-8d9c-5484193ecd27", "name": "Mei"},
 ]
 # Rough all-in cost per minute (voice agent + face), shown as an estimate on the page.
-COST_PER_MINUTE = {"liveavatar": 0.17, "simli": 0.09}
+# 3D heads are drawn in the browser by the open-source TalkingHead library (MIT); the mouth
+# follows the sound through HeadAudio (MIT). The files load from public CDNs and are not copied
+# into this repository. Only the CC0 head may ever ship; the other is for a private look.
+HEAD_FACES = [
+    {"id": "https://cdn.jsdelivr.net/gh/met4citizen/TalkingHead@1.8/avatars/brunette.glb",
+     "name": "Stylised head (evaluation only, non-commercial)", "body": "F"},
+    {"id": "https://raw.githubusercontent.com/met4citizen/TalkingHead/v1.8.2/avatars/mpfb.glb",
+     "name": "Plain head (free licence, 37 MB)", "body": "F"},
+]
+# The 3D head has no face fee: only the ElevenLabs conversation is billed.
+COST_PER_MINUTE = {"liveavatar": 0.17, "simli": 0.09, "head": 0.08}
 
 PROMPT = """You are Neo, the friendly AI conversation partner of the Neoglot language app.
 You are talking out loud with a Spanish-speaking beginner (level A1) who is reviewing one unit of an English course.
@@ -155,11 +167,15 @@ def agent_body(provider: str, variables: dict) -> dict:
             },
             "tts": tts,
             "asr": {"user_input_audio_format": audio_format},
+            # Beginners need time to build a sentence before Neo asks again (default is 7 s).
+            "turn": {"turn_timeout": TURN_TIMEOUT_SECONDS},
             "conversation": {"max_duration_seconds": MAX_SESSION_SECONDS},
         },
         "platform_settings": {
             # Signed URLs only: nobody can start a paid conversation with just the agent ID.
-            "auth": {"enable_auth": True},
+            # LiveAvatar connects with the agent ID alone, so its copy must be listed in
+            # OPEN_AGENTS to run. It was open for the 2026-12-03 comparison and locked again after.
+            "auth": {"enable_auth": provider not in OPEN_AGENTS},
             "overrides": {"conversation_config_override": {"tts": {"voice_id": True}}},
             "call_limits": {"agent_concurrency_limit": 2, "daily_limit": 40, "bursting_enabled": False},
         },

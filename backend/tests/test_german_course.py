@@ -29,7 +29,7 @@ class GermanCourseTests(unittest.TestCase):
     def test_course_speech_locale_is_allow_listed_and_english_courses_declare_none(self):
         self.assertIn(self.descriptor()["speechLocale"], COURSE_SPEECH_LOCALES)
         courses = json.loads((ROOT / "backend/courses.json").read_text(encoding="utf-8"))
-        self.assertEqual([c["id"] for c in courses if "speechLocale" not in c], ["a1", "a1-plus"])
+        self.assertEqual([c["id"] for c in courses if "speechLocale" not in c], ["a1", "a1-plus", "a2"])
 
     def test_german_narration_alternates_carola_and_the_male_co_teacher_with_german_feedback(self):
         # User decisions 2026-11-18 (Carola) and 2026-11-19 (male co-teacher, alternating

@@ -7,9 +7,15 @@ import type { TargetLanguage } from './uiText';
 
 export type PracticeDay = { target: TargetLanguage; day: string; seconds: number };
 export type PracticeEntry = PracticeDay & { dirty?: boolean };
+/** One day of the current week, Monday first (2026-12-02 goal card). */
+export type PracticeWeekDay = { day: string; met: boolean; today: boolean; future: boolean };
 export type PracticeWeek = {
   todayMinutes: number; goalMinutes: number; goalMet: boolean;
   daysMet: number; daysPlanned: number;
+  /** Monday to Sunday of this week. */
+  days: PracticeWeekDay[];
+  /** Days in a row that met the goal, up to today; a day not yet met today keeps yesterday's run alive. */
+  streak: number;
 };
 
 /** Time without a tap after which the timer stops counting. */
@@ -54,16 +60,26 @@ function mondayOf(day: string): Date {
 export function practiceWeek(entries: PracticeDay[], language: LearnerLanguage, today = localDay()): PracticeWeek {
   const goalSeconds = language.dailyMinutes * 60;
   const monday = mondayOf(today);
+  const met = (key: string) => practiceSeconds(entries, language.target, key) >= goalSeconds;
   let daysMet = 0;
+  const days: PracticeWeekDay[] = [];
   for (let offset = 0; offset < 7; offset += 1) {
     const day = new Date(monday); day.setDate(monday.getDate() + offset);
     const key = localDay(day);
-    if (key > today) break;
-    if (practiceSeconds(entries, language.target, key) >= goalSeconds) daysMet += 1;
+    const future = key > today;
+    const dayMet = !future && met(key);
+    if (dayMet) daysMet += 1;
+    days.push({ day: key, met: dayMet, today: key === today, future });
   }
   const todaySeconds = practiceSeconds(entries, language.target, today);
+  const goalMet = todaySeconds >= goalSeconds;
+  let streak = 0;
+  const [year, month, date] = today.split('-').map(Number);
+  const cursor = new Date(year, month - 1, date);
+  if (!goalMet) cursor.setDate(cursor.getDate() - 1);
+  while (streak < 3650 && met(localDay(cursor))) { streak += 1; cursor.setDate(cursor.getDate() - 1); }
   return { todayMinutes: Math.floor(todaySeconds / 60), goalMinutes: language.dailyMinutes,
-    goalMet: todaySeconds >= goalSeconds, daysMet, daysPlanned: language.daysPerWeek };
+    goalMet, daysMet, daysPlanned: language.daysPerWeek, days, streak };
 }
 
 /** True only on the tick that carries today's total across the goal. */

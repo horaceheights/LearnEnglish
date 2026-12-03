@@ -195323,37 +195323,61 @@
             "spanish_translation": "Here you are."
           }
         ],
-        "audio_text": "No, gracias.",
+        "audio_text": "\u00bfQuiere una bolsa? No, gracias.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "No, thank you.",
-        "pedagogy_note": "audio-to-English retrieval without a picture",
-        "audio_speaker": "es-teacher",
+        "pedagogy_note": "audio-to-English retrieval without a picture (the question plays first, 2026-12-03)",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfQuiere una bolsa?",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+          },
+          {
+            "text": "No, gracias.",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+          }
+        ],
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-unit-5-lesson-5-15-c034-prompt-1b0ed75aae54d10505d3",
-            "purpose": "prompt",
+            "id": "es-a1-unit-5-lesson-5-15-c034-prompt-turn-1-b72e097b0f448a4cb239",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfQuiere una bolsa?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-co-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-unit-5-lesson-5-15-c034-prompt-turn-2-c10af4dfed994c22ba20",
+            "purpose": "prompt-turn-2",
             "text": "No, gracias.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:91bf2d6e431c02059528",
+            "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
             "semantic_role": "teacher",
             "speaker_role": "es-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           },
           {
-            "id": "es-a1-unit-5-lesson-5-15-c034-answer-f592c8bfc16cfd8109dd",
+            "id": "es-a1-unit-5-lesson-5-15-c034-answer-85ea5676ab7e5dd76b85",
             "purpose": "answer",
             "text": "No, gracias.",
             "mode": "prompt",
             "variant": "answer",
             "image_ref": "text-only:91bf2d6e431c02059528",
             "semantic_role": "answer",
-            "speaker_role": "es-teacher",
+            "speaker_role": "answer",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           }
@@ -224838,14 +224862,19 @@
             "spanish_translation": "I need water."
           }
         ],
-        "audio_text": "Lo siento, no. Necesito ayuda.",
+        "audio_text": "Disculpa. \u00bfMe puedes ayudar? Lo siento, no. Necesito ayuda.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Sorry, no. I need help.",
-        "pedagogy_note": "Story beat 03: I need help.",
+        "pedagogy_note": "Story beat 03: I need help (the question plays first, 2026-12-03)",
         "audio_speaker": "es-teacher",
         "answer_audio_speaker": null,
         "audio_turns": [
+          {
+            "text": "Disculpa. \u00bfMe puedes ayudar?",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp"
+          },
           {
             "text": "Lo siento, no.",
             "speaker_role": "es-teacher",
@@ -224861,8 +224890,20 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-19d68e76b9483bc4ad06",
+            "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-9a136939832b77b4c4ec",
             "purpose": "prompt-turn-1",
+            "text": "Disculpa. \u00bfMe puedes ayudar?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-929f4550debbd387b6de",
+            "purpose": "prompt-turn-2",
             "text": "Lo siento, no.",
             "mode": "prompt",
             "variant": "prompt",
@@ -224873,8 +224914,8 @@
             "revision": 1
           },
           {
-            "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-bab1a21e235ac3c62eed",
-            "purpose": "prompt-turn-2",
+            "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-3-70bb2f5fc6a152a467f0",
+            "purpose": "prompt-turn-3",
             "text": "Necesito ayuda.",
             "mode": "prompt",
             "variant": "prompt",
@@ -258713,36 +258754,48 @@
             "label": null
           }
         ],
-        "audio_text": "Lo siento, no. Estoy cansado.",
+        "audio_text": "\u00bfQuieres jugar f\u00fatbol? Lo siento, no. Estoy cansado.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Sorry, no. I am tired.",
-        "pedagogy_note": "Approved beat decline: Sorry, no. I am tired.",
-        "audio_speaker": "es-co-teacher",
+        "pedagogy_note": "Approved beat decline: Sorry, no. I am tired (the question plays first, 2026-12-03)",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "\u00bfQuieres jugar f\u00fatbol?",
+            "speaker_role": "es-teacher",
+            "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+          },
+          {
+            "text": "Lo siento, no. Estoy cansado.",
+            "speaker_role": "es-co-teacher",
+            "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+          }
+        ],
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "es-a1-unit-7-lesson-7-7-c020-prompt-08ee7566d22eece89aeb",
-            "purpose": "prompt",
+            "id": "es-a1-unit-7-lesson-7-7-c020-prompt-turn-1-208cb3ea79954abc19bc",
+            "purpose": "prompt-turn-1",
+            "text": "\u00bfQuieres jugar f\u00fatbol?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "es-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "es-a1-unit-7-lesson-7-7-c020-prompt-turn-2-c165f9ad5424fec6a607",
+            "purpose": "prompt-turn-2",
             "text": "Lo siento, no. Estoy cansado.",
             "mode": "prompt",
             "variant": "prompt",
             "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
             "semantic_role": "teacher",
-            "speaker_role": "es-co-teacher",
-            "profile_id": "a1-elevenlabs-character-cast-v1",
-            "revision": 1
-          },
-          {
-            "id": "es-a1-unit-7-lesson-7-7-c020-answer-ee5a91683c239e73d4c5",
-            "purpose": "answer",
-            "text": "Lo siento, no. Estoy cansado.",
-            "mode": "prompt",
-            "variant": "answer",
-            "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-            "semantic_role": "answer",
             "speaker_role": "es-co-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1

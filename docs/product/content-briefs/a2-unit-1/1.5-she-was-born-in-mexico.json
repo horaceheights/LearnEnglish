@@ -1,0 +1,786 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.5. was born and were born; every photo is reused from A1+ (no new photo). The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-5.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-5",
+    "title": "1.5 She was born in Mexico",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-5",
+    "lesson_title": "She was born in Mexico",
+    "sub_lesson_id": "1.5",
+    "sub_lesson_title": "She was born in Mexico",
+    "goal": "Say and ask where and when people were born (Ana was born in Mexico. / When were you born? I was born in May.).",
+    "vocabulary": [
+      "was born",
+      "were born",
+      "Where were you born?",
+      "When were you born?"
+    ],
+    "review_vocabulary": [
+      "was",
+      "were",
+      "in",
+      "Mexico",
+      "Spain",
+      "Canada",
+      "May",
+      "July",
+      "October",
+      "December",
+      "her",
+      "his",
+      "uncle",
+      "aunt",
+      "brother",
+      "my",
+      "Where",
+      "When",
+      "I",
+      "she",
+      "and"
+    ],
+    "grammar_function": "was born is learned as one phrase: English says it with was or were (Ana was born in Mexico. Diego and his brother were born in Spain.), where Spanish uses one verb (nació). Where and When come before were you born as in 1.4. Every fact matches the cast: Ana is from Mexico and Diego from Spain (A1 3.10), and each birthday month falls in the season A1+ Unit 7 gave that person, so wrong months come from other seasons only.",
+    "prerequisite": "A2 1.1–1.4; A1 3.7–3.10 countries; A1+ 7 birthdays and seasons, months",
+    "speaking_outcome": "born is one beat (BORN); was born links (wuz-BORN). Where and When questions fall at the end. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "was born"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Ana was born in Mexico."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "were born"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "Diego and his brother were born in Spain."
+          }
+        ]
+      },
+      {
+        "kind": "exchange",
+        "targets": [
+          "Where were you born?"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "Where were you born? I was born in Spain.",
+            "turns": [
+              "Where were you born?",
+              "I was born in Spain."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "exchange",
+        "targets": [
+          "When were you born?"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "When were you born? I was born in May.",
+            "turns": [
+              "When were you born?",
+              "I was born in May."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-was-born",
+      "text": "Ana was born in Mexico.",
+      "es": "Ana nació en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-were-born",
+      "text": "Diego and his brother were born in Spain.",
+      "es": "Diego y su hermano nacieron en España.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-where",
+      "text": "Where were you born? I was born in Spain.",
+      "es": "¿Dónde naciste? Nací en España.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "Where were you born?",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp"
+        },
+        {
+          "text": "I was born in Spain.",
+          "speaker": "diego",
+          "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp"
+        }
+      ]
+    },
+    {
+      "id": "l-when",
+      "text": "When were you born? I was born in May.",
+      "es": "¿Cuándo naciste? Nací en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "When were you born?",
+          "speaker": "co-teacher",
+          "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp"
+        },
+        {
+          "text": "I was born in May.",
+          "speaker": "ana",
+          "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp"
+        }
+      ]
+    },
+    {
+      "id": "q-where",
+      "text": "Where were you born?",
+      "es": "¿Dónde naciste?",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-when",
+      "text": "When were you born?",
+      "es": "¿Cuándo naciste?",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-diego",
+      "text": "Where was Diego born?",
+      "es": "¿Dónde nació Diego?",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-sofia",
+      "text": "When was Sofia born?",
+      "es": "¿Cuándo nació Sofía?",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "c-ana",
+      "text": "Ana was born in Mexico.",
+      "es": "Ana nació en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "c-ana",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "was",
+        "born"
+      ]
+    },
+    {
+      "id": "c-two",
+      "text": "Ana and her uncle were born in Mexico.",
+      "es": "Ana y su tío nacieron en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "c-two",
+      "learn": false,
+      "image_choices": false
+    },
+    {
+      "id": "c-diego",
+      "text": "Diego and his brother were born in Spain.",
+      "es": "Diego y su hermano nacieron en España.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "c-diego",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "were",
+        "born"
+      ]
+    },
+    {
+      "id": "c-aunt",
+      "text": "Her aunt was born in Canada.",
+      "es": "Su tía nació en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "c-aunt",
+      "learn": false,
+      "image_choices": false
+    },
+    {
+      "id": "m-luis",
+      "text": "Luis was born in July.",
+      "es": "Luis nació en julio.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "m-luis",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "was",
+        "born"
+      ]
+    },
+    {
+      "id": "m-sofia",
+      "text": "Sofia was born in October.",
+      "es": "Sofía nació en octubre.",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "m-sofia",
+      "learn": false,
+      "image_choices": false
+    },
+    {
+      "id": "m-diego",
+      "text": "Diego was born in December.",
+      "es": "Diego nació en diciembre.",
+      "image": "/lesson-assets/a1plus-unit-7-b04-60e33e557ff83660.webp",
+      "kind": "m-diego",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "was",
+        "born"
+      ]
+    },
+    {
+      "id": "r-diego",
+      "text": "I was born in Spain.",
+      "es": "Nací en España.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "r-r-diego",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "diego",
+      "question": "Where were you born?",
+      "question_es": "¿Dónde naciste?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-ana",
+      "text": "I was born in Mexico.",
+      "es": "Nací en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-ana",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Where were you born?",
+      "question_es": "¿Dónde naciste?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-ana-when",
+      "text": "I was born in May.",
+      "es": "Nací en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "r-r-ana-when",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "When were you born?",
+      "question_es": "¿Cuándo naciste?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-luis-when",
+      "text": "I was born in July.",
+      "es": "Nací en julio.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "r-r-luis-when",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "question": "When were you born?",
+      "question_es": "¿Cuándo naciste?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-sofia-when",
+      "text": "I was born in October.",
+      "es": "Nací en octubre.",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "r-r-sofia-when",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "sofia",
+      "question": "When were you born?",
+      "question_es": "¿Cuándo naciste?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-ana-uncle",
+      "text": "My uncle and I were born in Mexico.",
+      "es": "Mi tío y yo nacimos en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-ana-uncle",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Where were you born?",
+      "question_es": "¿Dónde naciste?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "p-ana",
+      "text": "Ana was born in Mexico.",
+      "es": "Ana nació en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "pic-ana",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "p-luis",
+      "text": "Luis was born in July.",
+      "es": "Luis nació en julio.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "pic-luis",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "p-diego",
+      "text": "Diego was born in December.",
+      "es": "Diego nació en diciembre.",
+      "image": "/lesson-assets/a1plus-unit-7-b04-60e33e557ff83660.webp",
+      "kind": "pic-diego",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "lw-where",
+      "text": "Where were you born?",
+      "es": "¿Dónde naciste?",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "heard-where",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "action-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "conversational-response": "Listen sets the past against the present; the answer is what was heard.",
+        "reading-load": "Listen sets the past against the present; the answer is what was heard."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "lw-when",
+      "text": "When were you born?",
+      "es": "¿Cuándo naciste?",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "heard-when",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "action-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "conversational-response": "Listen sets the past against the present; the answer is what was heard.",
+        "reading-load": "Listen sets the past against the present; the answer is what was heard."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "u-spain",
+      "text": "I was born in Spain.",
+      "es": "Nací en España.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "diego",
+      "blanks": [
+        "was",
+        "born"
+      ]
+    },
+    {
+      "id": "u-may",
+      "text": "I was born in May.",
+      "es": "Nací en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    }
+  ],
+  "pool": [
+    {
+      "text": "Ana was born in Canada.",
+      "es": "Ana nació en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "pic-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was born in the United States.",
+      "es": "Ana nació en los Estados Unidos.",
+      "image": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+      "kind": "pic-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born in December.",
+      "es": "Luis nació en diciembre.",
+      "image": "/lesson-assets/a1plus-unit-7-b04-60e33e557ff83660.webp",
+      "kind": "pic-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born in October.",
+      "es": "Luis nació en octubre.",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "pic-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was born in May.",
+      "es": "Diego nació en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "pic-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was born in July.",
+      "es": "Diego nació en julio.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "pic-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Where are you now?",
+      "es": "¿Dónde estás ahora?",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "heard-where",
+      "image_choices": false
+    },
+    {
+      "text": "When is your birthday?",
+      "es": "¿Cuándo es tu cumpleaños?",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "heard-when",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was born in Canada.",
+      "es": "Ana nació en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "c-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was born in Spain.",
+      "es": "Ana nació en España.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "c-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Ana and her uncle were born in Spain.",
+      "es": "Ana y su tío nacieron en España.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "c-two",
+      "image_choices": false
+    },
+    {
+      "text": "Ana and her uncle were born in Canada.",
+      "es": "Ana y su tío nacieron en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "c-two",
+      "image_choices": false
+    },
+    {
+      "text": "Diego and his brother were born in Mexico.",
+      "es": "Diego y su hermano nacieron en México.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "c-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Diego and his brother were born in Canada.",
+      "es": "Diego y su hermano nacieron en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "c-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Her aunt was born in Mexico.",
+      "es": "Su tía nació en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "c-aunt",
+      "image_choices": false
+    },
+    {
+      "text": "Her aunt was born in Spain.",
+      "es": "Su tía nació en España.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "c-aunt",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born in December.",
+      "es": "Luis nació en diciembre.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "m-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born in October.",
+      "es": "Luis nació en octubre.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "m-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia was born in May.",
+      "es": "Sofía nació en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "m-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia was born in July.",
+      "es": "Sofía nació en julio.",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "m-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was born in July.",
+      "es": "Diego nació en julio.",
+      "image": "/lesson-assets/a1plus-unit-7-b04-60e33e557ff83660.webp",
+      "kind": "m-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was born in May.",
+      "es": "Diego nació en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b04-60e33e557ff83660.webp",
+      "kind": "m-diego",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in Mexico.",
+      "es": "Nací en México.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in Canada.",
+      "es": "Nací en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in Spain.",
+      "es": "Nací en España.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in Canada.",
+      "es": "Nací en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in October.",
+      "es": "Nací en octubre.",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "r-r-ana-when",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in December.",
+      "es": "Nací en diciembre.",
+      "image": "/lesson-assets/a1plus-unit-7-b01-5edfbe496b658a49.webp",
+      "kind": "r-r-ana-when",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in December.",
+      "es": "Nací en diciembre.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "r-r-luis-when",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in May.",
+      "es": "Nací en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b02-aabe1c2c431257c8.webp",
+      "kind": "r-r-luis-when",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in May.",
+      "es": "Nací en mayo.",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "r-r-sofia-when",
+      "image_choices": false
+    },
+    {
+      "text": "I was born in July.",
+      "es": "Nací en julio.",
+      "image": "/lesson-assets/a1plus-unit-7-b03-91df4deadaeabb33.webp",
+      "kind": "r-r-sofia-when",
+      "image_choices": false
+    },
+    {
+      "text": "My uncle and I were born in Spain.",
+      "es": "Mi tío y yo nacimos en España.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-ana-uncle",
+      "image_choices": false
+    },
+    {
+      "text": "My uncle and I were born in Canada.",
+      "es": "Mi tío y yo nacimos en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-ana-uncle",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 12,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-ana",
+      "r-diego",
+      "p-luis",
+      "r-ana-when",
+      "p-diego",
+      "r-ana",
+      "c-two",
+      "r-luis-when",
+      "c-diego",
+      "r-sofia-when",
+      "c-aunt",
+      "r-ana-uncle"
+    ],
+    "Listen": [
+      "p-luis",
+      "lw-where",
+      "r-ana-uncle",
+      "p-ana",
+      "lw-when",
+      "m-sofia",
+      "p-diego",
+      "r-diego",
+      "c-diego",
+      "r-ana-when"
+    ],
+    "Speak": [
+      "q-where",
+      "u-spain",
+      "q-when",
+      "u-may",
+      "q-diego",
+      "c-two",
+      "q-sofia",
+      "m-sofia"
+    ],
+    "Use": [
+      "q-where",
+      "q-when",
+      "q-diego",
+      "q-sofia",
+      "u-spain",
+      "u-may",
+      "c-diego",
+      "c-aunt"
+    ]
+  }
+}

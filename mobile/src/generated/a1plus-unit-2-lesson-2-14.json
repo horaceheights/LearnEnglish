@@ -1456,24 +1456,48 @@
           "spanish_translation": "No."
         }
       ],
-      "audio_text": "Yes, she does.",
+      "audio_text": "Does she have a camera? Yes, she does.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 14: Yes, she does.",
-      "audio_speaker": "co-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Does she have a camera?",
+          "speaker_role": "teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+        },
+        {
+          "text": "Yes, she does.",
+          "speaker_role": "co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-14-c030-prompt-068739925a1b9e3d59dd",
-          "purpose": "prompt",
+          "id": "a1plus-unit-2-lesson-2-14-c030-prompt-turn-1-25c0b250ad027a8293e4",
+          "purpose": "prompt-turn-1",
+          "text": "Does she have a camera?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
+          "semantic_role": "question",
+          "speaker_role": "teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-14-c030-prompt-turn-2-b5ff00ed5c6ad0f6645b",
+          "purpose": "prompt-turn-2",
           "text": "Yes, she does.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:d888ca23271c515a7d4f",
+          "image_ref": "/lesson-assets/a1plus-unit-2-v03-4b4a8c04b79473a8.webp",
           "semantic_role": "teacher",
           "speaker_role": "co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

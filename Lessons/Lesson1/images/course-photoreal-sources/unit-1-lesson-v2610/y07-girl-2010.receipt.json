@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "d9d30f67-b953-41f3-91cb-504b15d64da5",
+  "asset_id": "y07-girl-2010",
+  "pack_sha256": "ca8e8c1470faf47c6e2b0dd6c90c5c33fe8ea95b44146b8e861d5160937061d5",
+  "started_at": "2026-12-03T19:42:48.939403+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail; NOT an illustration, 3D render, collage, split panel or app UI. Full-bleed 3:2 landscape; no frames, padding, vignette, watermark or captions. The ONLY writing anywhere in the photo is the four-digit year on the card, printed exactly as given, in one line, in large bold black digits that fill most of the card's width, with nothing else on the card (no words, no other numbers). No signs, posters, logos or text in the background. Every visible hand has five natural fingers.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nImage 1 shows a girl of sixteen. Keep her face, big curly black hair, skin tone and build exactly, and her purple T-shirt. Create a new photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind; there is no cake. The girl stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 2010, printed as the four digits 2 0 1 0 in large bold black type across the card. She is seen from the head to the waist and the card is sharp and fully visible.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u3_age_16_girl_v1.webp",
+    "sha256": "03410f22547ddcf3a9589f69ec0eeafcb9ed91e280d690cc98ded69caaa1409e"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "N8YRa43VDPChz7IPyL_MiAY",
+  "usage": {
+    "promptTokenCount": 580,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1870,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 322
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038874",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 580,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 10.69,
+  "output": "output/imagegen/unit-1-lesson-v2610/y07-girl-2010.png",
+  "sha256": "c6f9cf4b1d270e6d0f770e5a08a57cc07d9afb2baf280cebdc42e69cf29d7bb9",
+  "byte_count": 1258895,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

@@ -1074,24 +1074,48 @@
           "spanish_translation": "S\u00ed, ella tiene."
         }
       ],
-      "audio_text": "Yes, he does.",
+      "audio_text": "Does Diego have a wallet? Yes, he does.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 06: Yes, he does.",
-      "audio_speaker": "co-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Does Diego have a wallet?",
+          "speaker_role": "teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-h02-84caaeda1eaf7f4f.webp"
+        },
+        {
+          "text": "Yes, he does.",
+          "speaker_role": "co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-2-h02-84caaeda1eaf7f4f.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-3-c021-prompt-031bbd13b5caff45ee41",
-          "purpose": "prompt",
+          "id": "a1plus-unit-2-lesson-2-3-c021-prompt-turn-1-c3a58afa8d61d89afa46",
+          "purpose": "prompt-turn-1",
+          "text": "Does Diego have a wallet?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-h02-84caaeda1eaf7f4f.webp",
+          "semantic_role": "question",
+          "speaker_role": "teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-3-c021-prompt-turn-2-5f9fe2732e8d62f7e596",
+          "purpose": "prompt-turn-2",
           "text": "Yes, he does.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:88444c423a7c050316b4",
+          "image_ref": "/lesson-assets/a1plus-unit-2-h02-84caaeda1eaf7f4f.webp",
           "semantic_role": "teacher",
           "speaker_role": "co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

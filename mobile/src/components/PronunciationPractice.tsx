@@ -379,8 +379,10 @@ export function PronunciationPractice({
   const overallScore = interpreted?.pedagogicalScore ?? (result ? paceIndependentAccuracy(result) : undefined);
   const accuracy = interpreted?.soundAccuracy ?? overallScore;
   const completeness = interpreted?.completeness ?? result?.text_score?.azure_scores?.completeness;
-  const passAccuracy = level.toUpperCase().includes('A1') ? 30 : 65;
-  const minimumCompleteness = level.toUpperCase().includes('A1') ? 60 : 75;
+  // A2 keeps the A1 and A1+ marks until the user has tried it on the phone (user decision, 2026-12-03).
+  const beginnerMarks = level.toUpperCase().includes('A1') || level.trim().toUpperCase() === 'A2';
+  const passAccuracy = beginnerMarks ? 30 : 65;
+  const minimumCompleteness = beginnerMarks ? 60 : 75;
   const passed = interpreted?.passed ?? (
     typeof accuracy === 'number'
     && accuracy >= passAccuracy

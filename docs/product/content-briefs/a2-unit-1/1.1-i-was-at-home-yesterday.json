@@ -1,0 +1,546 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.1. was and were with places the learner knows; every photo is reused from A1 and A1+ (no new photo). The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-1.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-1",
+    "title": "1.1 I was at home yesterday",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-1",
+    "lesson_title": "I was at home yesterday",
+    "sub_lesson_id": "1.1",
+    "sub_lesson_title": "I was at home yesterday",
+    "goal": "Say where people were yesterday with was and were (Ana was at the park yesterday. / Sofia and Luis were at the pool.).",
+    "vocabulary": [
+      "was",
+      "were"
+    ],
+    "review_vocabulary": [
+      "yesterday",
+      "at",
+      "home",
+      "the park",
+      "the restaurant",
+      "the hospital",
+      "the library",
+      "the gym",
+      "the pool",
+      "is",
+      "are",
+      "I",
+      "we",
+      "he",
+      "she",
+      "they",
+      "Did",
+      "work",
+      "No",
+      "today",
+      "on Sunday",
+      "on Saturday",
+      "and"
+    ],
+    "grammar_function": "A2 opens the past of be. The one new grammar relationship is was / were as the past of am, is and are: I, he and she take was (Ana was at the park yesterday.), we, you and they take were (We were at the pool.). A1+ already said yesterday with the regular -ed past (She cleaned the table yesterday.) and Did…? (A1+ 4.8); here Did Luis work on Sunday? is answered with where he was (No, he was at home.). A photo cannot show yesterday: every photo shows its person at the place the sentence names, and Listen sets was and were against is and are.",
+    "prerequisite": "A1 2.1 and 6.1 places, 4.9 days; A1+ 2.1 gym and pool, 4.7 yesterday, 4.8 Did…?",
+    "speaking_outcome": "was is one beat with a soft w (WUZ); were is one beat (WER), never two syllables. Say the whole sentence; do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "was"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Ana was at the park yesterday."
+          }
+        ]
+      },
+      {
+        "kind": "contrast",
+        "targets": [
+          "was"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "Luis is at home. Luis was at home.",
+            "turns": [
+              "Luis is at home.",
+              "Luis was at home."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "were"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "Sofia and Luis were at the park yesterday."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "were"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "We were at the pool yesterday."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-was",
+      "text": "Ana was at the park yesterday.",
+      "es": "Ana estuvo en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-is-was",
+      "text": "Luis is at home. Luis was at home.",
+      "es": "Luis está en casa. Luis estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "contrast",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "Luis is at home.",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp"
+        },
+        {
+          "text": "Luis was at home.",
+          "speaker": "co-teacher",
+          "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp"
+        }
+      ]
+    },
+    {
+      "id": "l-were",
+      "text": "Sofia and Luis were at the park yesterday.",
+      "es": "Sofía y Luis estuvieron en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-we",
+      "text": "We were at the pool yesterday.",
+      "es": "Estuvimos en la piscina ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "sofia"
+    },
+    {
+      "id": "p-ana-park",
+      "text": "Ana was at the park yesterday.",
+      "es": "Ana estuvo en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "was-place",
+      "learn": false,
+      "blanks": [
+        "was",
+        "at"
+      ]
+    },
+    {
+      "id": "p-luis-home",
+      "text": "Luis was at home yesterday.",
+      "es": "Luis estuvo en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "was-place",
+      "learn": false
+    },
+    {
+      "id": "p-diego-rest",
+      "text": "Diego was at the restaurant yesterday.",
+      "es": "Diego estuvo en el restaurante ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "was-place",
+      "learn": false,
+      "blanks": [
+        "was",
+        "at"
+      ]
+    },
+    {
+      "id": "p-sofia-hosp",
+      "text": "Sofia was at the hospital yesterday.",
+      "es": "Sofía estuvo en el hospital ayer.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "was-place",
+      "learn": false
+    },
+    {
+      "id": "p-ana-lib",
+      "text": "Ana was at the library yesterday.",
+      "es": "Ana estuvo en la biblioteca ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "was-place",
+      "learn": false
+    },
+    {
+      "id": "p-luis-gym",
+      "text": "Luis was at the gym yesterday.",
+      "es": "Luis estuvo en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "was-place",
+      "learn": false
+    },
+    {
+      "id": "w-park",
+      "text": "Sofia and Luis were at the park yesterday.",
+      "es": "Sofía y Luis estuvieron en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "were-place",
+      "learn": false,
+      "blanks": [
+        "were",
+        "at"
+      ]
+    },
+    {
+      "id": "w-pool",
+      "text": "Sofia and Luis were at the pool yesterday.",
+      "es": "Sofía y Luis estuvieron en la piscina ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "were-place",
+      "learn": false
+    },
+    {
+      "id": "w-home",
+      "text": "Luis and Ana were at home yesterday.",
+      "es": "Luis y Ana estuvieron en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-05-5f0e93499fa3f0fc.webp",
+      "kind": "were-place",
+      "learn": false,
+      "blanks": [
+        "were",
+        "at"
+      ]
+    },
+    {
+      "id": "f-gym",
+      "text": "I was at the gym yesterday.",
+      "es": "Estuve en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "i-was",
+      "learn": false,
+      "speaker": "luis"
+    },
+    {
+      "id": "f-lib",
+      "text": "I was at the library yesterday.",
+      "es": "Estuve en la biblioteca ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "i-was",
+      "learn": false,
+      "speaker": "ana",
+      "blanks": [
+        "was",
+        "at"
+      ]
+    },
+    {
+      "id": "f-rest",
+      "text": "I was at the restaurant yesterday.",
+      "es": "Estuve en el restaurante ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "i-was",
+      "learn": false,
+      "speaker": "diego"
+    },
+    {
+      "id": "f-we",
+      "text": "We were at the pool yesterday.",
+      "es": "Estuvimos en la piscina ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "we-were",
+      "learn": false,
+      "speaker": "sofia",
+      "blanks": [
+        "were",
+        "at"
+      ]
+    },
+    {
+      "id": "h-luis",
+      "text": "Luis was at home yesterday.",
+      "es": "Luis estuvo en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "heard-luis",
+      "learn": false,
+      "image_choices": false,
+      "use": false
+    },
+    {
+      "id": "h-they",
+      "text": "They were at the park yesterday.",
+      "es": "Estuvieron en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "heard-they",
+      "learn": false,
+      "image_choices": false,
+      "use": false
+    },
+    {
+      "id": "h-diego",
+      "text": "Diego was at the restaurant yesterday.",
+      "es": "Diego estuvo en el restaurante ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "heard-diego",
+      "learn": false,
+      "image_choices": false,
+      "use": false
+    },
+    {
+      "id": "r-luis",
+      "text": "No, he was at home.",
+      "es": "No, estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "reply-he",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "question": "Did Luis work on Sunday?",
+      "question_es": "¿Luis trabajó el domingo?",
+      "question_speaker": "teacher",
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "r-ana",
+      "text": "No, she was at the park.",
+      "es": "No, estuvo en el parque.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "reply-she",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "question": "Did Ana work yesterday?",
+      "question_es": "¿Ana trabajó ayer?",
+      "question_speaker": "co-teacher",
+      "speaker": "teacher"
+    },
+    {
+      "id": "r-they",
+      "text": "No, they were at the pool.",
+      "es": "No, estuvieron en la piscina.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "reply-they",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "question": "Did Sofia and Luis work on Saturday?",
+      "question_es": "¿Sofía y Luis trabajaron el sábado?",
+      "question_speaker": "teacher",
+      "speaker": "co-teacher"
+    }
+  ],
+  "pool": [
+    {
+      "text": "Ana was at the gym yesterday.",
+      "es": "Ana estuvo en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "was-place",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was at the park yesterday.",
+      "es": "Luis estuvo en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "was-place",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was at the hospital yesterday.",
+      "es": "Diego estuvo en el hospital ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "was-place",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia was at the library yesterday.",
+      "es": "Sofía estuvo en la biblioteca ayer.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "was-place",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was at the restaurant yesterday.",
+      "es": "Ana estuvo en el restaurante ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "was-place",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was at the library yesterday.",
+      "es": "Luis estuvo en la biblioteca ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "was-place",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia and Luis were at the gym yesterday.",
+      "es": "Sofía y Luis estuvieron en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "were-place",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia and Luis were at the library yesterday.",
+      "es": "Sofía y Luis estuvieron en la biblioteca ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "were-place",
+      "image_choices": false
+    },
+    {
+      "text": "Luis and Ana were at the park yesterday.",
+      "es": "Luis y Ana estuvieron en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-05-5f0e93499fa3f0fc.webp",
+      "kind": "were-place",
+      "image_choices": false
+    },
+    {
+      "text": "I was at the park yesterday.",
+      "es": "Estuve en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "i-was",
+      "image_choices": false
+    },
+    {
+      "text": "I was at home yesterday.",
+      "es": "Estuve en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "i-was",
+      "image_choices": false
+    },
+    {
+      "text": "We were at the park yesterday.",
+      "es": "Estuvimos en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "we-were",
+      "image_choices": false
+    },
+    {
+      "text": "We were at the gym yesterday.",
+      "es": "Estuvimos en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "we-were",
+      "image_choices": false
+    },
+    {
+      "text": "Luis is at home today.",
+      "es": "Luis está en casa hoy.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "heard-luis",
+      "image_choices": false
+    },
+    {
+      "text": "They are at the park today.",
+      "es": "Están en el parque hoy.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "heard-they",
+      "image_choices": false
+    },
+    {
+      "text": "Diego is at the restaurant today.",
+      "es": "Diego está en el restaurante hoy.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "heard-diego",
+      "image_choices": false
+    },
+    {
+      "text": "No, he was at the gym.",
+      "es": "No, estuvo en el gimnasio.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "reply-he",
+      "image_choices": false
+    },
+    {
+      "text": "No, he was at the park.",
+      "es": "No, estuvo en el parque.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "reply-he",
+      "image_choices": false
+    },
+    {
+      "text": "No, she was at home.",
+      "es": "No, estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "reply-she",
+      "image_choices": false
+    },
+    {
+      "text": "No, she was at the library.",
+      "es": "No, estuvo en la biblioteca.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "reply-she",
+      "image_choices": false
+    },
+    {
+      "text": "No, they were at the park.",
+      "es": "No, estuvieron en el parque.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "reply-they",
+      "image_choices": false
+    },
+    {
+      "text": "No, they were at home.",
+      "es": "No, estuvieron en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "reply-they",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 11,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-luis-home",
+      "p-diego-rest",
+      "p-sofia-hosp",
+      "p-ana-lib",
+      "p-luis-gym",
+      "w-park",
+      "w-pool",
+      "w-home",
+      "f-gym",
+      "f-we",
+      "r-they"
+    ]
+  }
+}

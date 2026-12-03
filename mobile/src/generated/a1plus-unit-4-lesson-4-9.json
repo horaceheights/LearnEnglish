@@ -1177,24 +1177,48 @@
           "spanish_translation": "S\u00ed."
         }
       ],
-      "audio_text": "Yes, he did.",
+      "audio_text": "Did Diego paint on Sunday? Yes, he did.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 09: Yes, he did.",
-      "audio_speaker": "co-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Did Diego paint on Sunday?",
+          "speaker_role": "teacher",
+          "image_url": "/lesson-assets/a1plus-unit-3-c07-5a554636e3669bf8.webp"
+        },
+        {
+          "text": "Yes, he did.",
+          "speaker_role": "co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-3-c07-5a554636e3669bf8.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-4-lesson-4-9-c023-prompt-7c302789e6d110d9aa6e",
-          "purpose": "prompt",
+          "id": "a1plus-unit-4-lesson-4-9-c023-prompt-turn-1-c9cc4e86a597f633eee9",
+          "purpose": "prompt-turn-1",
+          "text": "Did Diego paint on Sunday?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-3-c07-5a554636e3669bf8.webp",
+          "semantic_role": "question",
+          "speaker_role": "teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-4-lesson-4-9-c023-prompt-turn-2-305db073a135053cd839",
+          "purpose": "prompt-turn-2",
           "text": "Yes, he did.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:4aadb2231cfb7d2c55cb",
+          "image_ref": "/lesson-assets/a1plus-unit-3-c07-5a554636e3669bf8.webp",
           "semantic_role": "teacher",
           "speaker_role": "co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
