@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "50ed8349-20bf-47f6-8248-c13cc028c20b",
+  "asset_id": "f03-boy-shy",
+  "pack_sha256": "1d93473fce3d9350374ff79599dff5adb753bffb1493a3c4813e42526575ab08",
+  "started_at": "2026-12-03T19:40:11.275897+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThe person's character must be obvious at a glance from what they are doing and their face; nothing in the photo suggests a different trait.\n\nCreate a photograph at the front door of a family home on a sunny day. A boy of about five with short brown hair, a yellow T-shirt and blue shorts hides behind his father's legs and peeks out shyly with only half of his face showing, his chin down and his hands holding his father's trousers. His father (about thirty-five, short black hair, grey T-shirt, jeans) stands relaxed and smiles. A friendly woman neighbor in a green dress, seen from the side on the left, bends down a little and waves hello to the boy. The boy's shy face is the clearest thing in the photo. Only these three people are in the photo.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "mcURa-jSDLKVmtkPrufm8AE",
+  "usage": {
+    "promptTokenCount": 345,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1635,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 345
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038804",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 345,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 23.87,
+  "output": "output/imagegen/unit-1-lesson-v2610/f03-boy-shy.png",
+  "sha256": "753ba9b3447926df903ed8bab7e110a0fd4de91dc6648ed2f2243b4c647d4950",
+  "byte_count": 1734314,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

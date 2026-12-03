@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "5a1ba69f-4ccd-4a6b-a08b-45e28246ca94",
+  "asset_id": "m02-long-ago-photo",
+  "pack_sha256": "ca8e8c1470faf47c6e2b0dd6c90c5c33fe8ea95b44146b8e861d5160937061d5",
+  "started_at": "2026-12-03T19:43:00.371615+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nCreate a photograph of a pair of old wrinkled hands (a woman of about eighty) holding an old, faded black-and-white paper photo with a white border and slightly bent corners, over a wooden table. The old photo fills the middle of the frame and clearly shows a young couple in their twenties, in 1960s clothes (she in a simple light dress, he in a white shirt and dark trousers), standing proudly in front of a small whitewashed adobe house with a wooden door and a potted plant, in a sunny village street. The color photograph around it is warm and sharp; the old photo inside is clearly black and white and old. No writing on the photo or the table.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "QsYRa7WxEYfnqtsPj6v46AU",
+  "usage": {
+    "promptTokenCount": 316,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1606,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 316
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038795",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 316,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 6.43,
+  "output": "output/imagegen/unit-1-lesson-v2610/m02-long-ago-photo.png",
+  "sha256": "e2fa0dd74953e07a4130a4f310070a7d3ce5879ae42ecbbec17cd41f99811f9f",
+  "byte_count": 1496112,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

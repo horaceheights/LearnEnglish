@@ -1,0 +1,575 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.10. ago and a long time ago; reuses the 1.8 year cards and the 1.9 moving photo, and one new photo (m02). The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-10.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-10",
+    "title": "1.10 Ten years ago",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-10",
+    "lesson_title": "Ten years ago",
+    "sub_lesson_id": "1.10",
+    "sub_lesson_title": "Ten years ago",
+    "goal": "Say how long ago something happened (Ana moved to the United States two years ago. / a long time ago).",
+    "vocabulary": [
+      "ago",
+      "a long time ago"
+    ],
+    "review_vocabulary": [
+      "was born",
+      "moved to",
+      "lived",
+      "small",
+      "house",
+      "party",
+      "airport",
+      "two",
+      "three",
+      "eleven",
+      "sixteen",
+      "eighteen",
+      "twenty",
+      "sixty",
+      "years",
+      "days",
+      "When",
+      "were",
+      "was",
+      "my",
+      "grandparents",
+      "young",
+      "here",
+      "they",
+      "this",
+      "did",
+      "live"
+    ],
+    "grammar_function": "The grammar step: a length of time + ago puts an event in the past (two years ago = hace dos años); ago goes after the time, at the end. The year cards from 1.8 fix every age as A1 showed the people (Ana twenty, Luis eighteen, the girl sixteen, the boy eleven, the woman sixty), so born … years ago always matches the card. Listen sets sixteen years ago against in two thousand sixteen. a long time ago is learned as one phrase over an old black-and-white photo.",
+    "prerequisite": "A2 1.8 years, 1.9 moved to; A1+ 4.x Did…? with live",
+    "speaking_outcome": "ago is two beats with the stress at the end (a-GO); a LONG time a-GO. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "ago"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Ana moved to the United States two years ago."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "a long time ago"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "They lived in a small house a long time ago."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-ago",
+      "text": "Ana moved to the United States two years ago.",
+      "es": "Ana se mudó a los Estados Unidos hace dos años.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-long",
+      "text": "They lived in a small house a long time ago.",
+      "es": "Vivían en una casa pequeña hace mucho tiempo.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "p-girl",
+      "text": "She was born sixteen years ago.",
+      "es": "Nació hace dieciséis años.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "pic-she",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "action-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "conversational-response": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "reading-load": "A picture bank shows people with their year cards; the number of years ago names one of them."
+      }
+    },
+    {
+      "id": "p-woman",
+      "text": "She was born sixty years ago.",
+      "es": "Nació hace sesenta años.",
+      "image": "/lesson-assets/a2-unit-1-y05-fe701e4b4fa61a9b.webp",
+      "kind": "pic-she",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "action-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "conversational-response": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "reading-load": "A picture bank shows people with their year cards; the number of years ago names one of them."
+      }
+    },
+    {
+      "id": "p-ana",
+      "text": "She was born twenty years ago.",
+      "es": "Nació hace veinte años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "pic-she",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "action-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "conversational-response": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "reading-load": "A picture bank shows people with their year cards; the number of years ago names one of them."
+      }
+    },
+    {
+      "id": "p-boy",
+      "text": "He was born eleven years ago.",
+      "es": "Nació hace once años.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "pic-he",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "action-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "conversational-response": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "reading-load": "A picture bank shows people with their year cards; the number of years ago names one of them."
+      }
+    },
+    {
+      "id": "p-luis",
+      "text": "He was born eighteen years ago.",
+      "es": "Nació hace dieciocho años.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "pic-he",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "action-variety": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "conversational-response": "A picture bank shows people with their year cards; the number of years ago names one of them.",
+        "reading-load": "A picture bank shows people with their year cards; the number of years ago names one of them."
+      }
+    },
+    {
+      "id": "t-ana",
+      "text": "Ana was born twenty years ago.",
+      "es": "Ana nació hace veinte años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "t-t-ana",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "years",
+        "ago"
+      ]
+    },
+    {
+      "id": "t-luis",
+      "text": "Luis was born eighteen years ago.",
+      "es": "Luis nació hace dieciocho años.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "t-t-luis",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "t-boy",
+      "text": "He was born eleven years ago.",
+      "es": "Nació hace once años.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "t-t-boy",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "years",
+        "ago"
+      ]
+    },
+    {
+      "id": "t-moved",
+      "text": "Ana moved to the United States two years ago.",
+      "es": "Ana se mudó a los Estados Unidos hace dos años.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "t-t-moved",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "t-long",
+      "text": "They lived in a small house a long time ago.",
+      "es": "Vivían en una casa pequeña hace mucho tiempo.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "t-t-long",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "t-party",
+      "text": "Luis was at a party two days ago.",
+      "es": "Luis estuvo en una fiesta hace dos días.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "t-t-party",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "days",
+        "ago"
+      ]
+    },
+    {
+      "id": "t-airport",
+      "text": "Diego was at the airport three days ago.",
+      "es": "Diego estuvo en el aeropuerto hace tres días.",
+      "image": "/lesson-assets/a1plus-unit-6-y04-9c0e4345e1a43e62.webp",
+      "kind": "t-t-airport",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "r-ana",
+      "text": "She was born twenty years ago.",
+      "es": "Nació hace veinte años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "r-r-ana",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "When was Ana born?",
+      "question_es": "¿Cuándo nació Ana?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-luis",
+      "text": "I was born eighteen years ago.",
+      "es": "Nací hace dieciocho años.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "r-r-luis",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "question": "When were you born?",
+      "question_es": "¿Cuándo naciste?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-party",
+      "text": "Two days ago.",
+      "es": "Hace dos días.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "r-r-party",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "question": "When were you at the party?",
+      "question_es": "¿Cuándo estuviste en la fiesta?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-long",
+      "text": "A long time ago.",
+      "es": "Hace mucho tiempo.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "r-r-long",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "When did they live in this house?",
+      "question_es": "¿Cuándo vivieron en esta casa?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "h-ago",
+      "text": "She was born sixteen years ago.",
+      "es": "Nació hace dieciséis años.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "heard-ago",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-ana",
+      "text": "I moved here two years ago.",
+      "es": "Me mudé aquí hace dos años.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "years",
+        "ago"
+      ]
+    },
+    {
+      "id": "u-born",
+      "text": "I was born twenty years ago.",
+      "es": "Nací hace veinte años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    },
+    {
+      "id": "u-long",
+      "text": "My grandparents were young a long time ago.",
+      "es": "Mis abuelos eran jóvenes hace mucho tiempo.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "long",
+        "time"
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "text": "Ana was born two years ago.",
+      "es": "Ana nació hace dos años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "t-t-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was born twelve years ago.",
+      "es": "Ana nació hace doce años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "t-t-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born eight years ago.",
+      "es": "Luis nació hace ocho años.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "t-t-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was born eighty years ago.",
+      "es": "Luis nació hace ochenta años.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "t-t-luis",
+      "image_choices": false
+    },
+    {
+      "text": "He was born seven years ago.",
+      "es": "Nació hace siete años.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "t-t-boy",
+      "image_choices": false
+    },
+    {
+      "text": "He was born fifty years ago.",
+      "es": "Nació hace cincuenta años.",
+      "image": "/lesson-assets/a2-unit-1-y06-0030a146d886e0c5.webp",
+      "kind": "t-t-boy",
+      "image_choices": false
+    },
+    {
+      "text": "Ana moved to Canada two years ago.",
+      "es": "Ana se mudó a Canadá hace dos años.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "t-t-moved",
+      "image_choices": false
+    },
+    {
+      "text": "Ana moved to Mexico two years ago.",
+      "es": "Ana se mudó a México hace dos años.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "t-t-moved",
+      "image_choices": false
+    },
+    {
+      "text": "They lived in a big house a long time ago.",
+      "es": "Vivían en una casa grande hace mucho tiempo.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "t-t-long",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was at the airport two days ago.",
+      "es": "Luis estuvo en el aeropuerto hace dos días.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "t-t-party",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was at the library two days ago.",
+      "es": "Luis estuvo en la biblioteca hace dos días.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "t-t-party",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was at a party three days ago.",
+      "es": "Diego estuvo en una fiesta hace tres días.",
+      "image": "/lesson-assets/a1plus-unit-6-y04-9c0e4345e1a43e62.webp",
+      "kind": "t-t-airport",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was at the library three days ago.",
+      "es": "Diego estuvo en la biblioteca hace tres días.",
+      "image": "/lesson-assets/a1plus-unit-6-y04-9c0e4345e1a43e62.webp",
+      "kind": "t-t-airport",
+      "image_choices": false
+    },
+    {
+      "text": "She was born two years ago.",
+      "es": "Nació hace dos años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "She was born twelve years ago.",
+      "es": "Nació hace doce años.",
+      "image": "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "I was born eight years ago.",
+      "es": "Nací hace ocho años.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "r-r-luis",
+      "image_choices": false
+    },
+    {
+      "text": "I was born eighty years ago.",
+      "es": "Nací hace ochenta años.",
+      "image": "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp",
+      "kind": "r-r-luis",
+      "image_choices": false
+    },
+    {
+      "text": "A long time ago.",
+      "es": "Hace mucho tiempo.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "r-r-party",
+      "image_choices": false
+    },
+    {
+      "text": "Two days ago.",
+      "es": "Hace dos días.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "r-r-long",
+      "image_choices": false
+    },
+    {
+      "text": "She was born in two thousand sixteen.",
+      "es": "Nació en dos mil dieciséis.",
+      "image": "/lesson-assets/a2-unit-1-y07-dfbf9cae043fdaba.webp",
+      "kind": "heard-ago",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 13,
+    "Listen": 11,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-girl",
+      "t-ana",
+      "p-boy",
+      "t-moved",
+      "p-woman",
+      "t-long",
+      "p-luis",
+      "t-party",
+      "r-ana",
+      "t-airport",
+      "r-long",
+      "t-luis",
+      "t-boy"
+    ],
+    "Listen": [
+      "p-ana",
+      "h-ago",
+      "p-luis",
+      "t-boy",
+      "r-luis",
+      "p-girl",
+      "t-moved",
+      "r-long",
+      "t-party",
+      "p-boy",
+      "t-long"
+    ],
+    "Speak": [
+      "t-moved",
+      "t-long",
+      "t-ana",
+      "u-born",
+      "t-party",
+      "r-party",
+      "t-airport",
+      "u-long"
+    ],
+    "Use": [
+      "t-ana",
+      "t-boy",
+      "t-party",
+      "t-luis",
+      "u-ana",
+      "u-born",
+      "u-long",
+      "t-airport"
+    ]
+  }
+}
