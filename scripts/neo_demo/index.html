@@ -198,7 +198,8 @@ class Panel {
         this.time.textContent = `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
         this.cost.textContent = '$' + (seconds / 60 * (config.cost_per_minute[this.id] || 0)).toFixed(2);
       }, 500);
-      this.say(this.micStream ? 'Live. Say hello to Neo.' : 'Live, but this browser blocked the microphone: Neo cannot hear you. Open the page in Chrome to talk.', this.micStream ? 'ok' : 'bad');
+      const limit = this.maxSeconds && this.maxSeconds < 600 ? ` This plan ends the session after ${this.maxSeconds} seconds.` : '';
+      this.say(this.micStream ? 'Live. Say hello to Neo.' + limit : 'Live, but this browser blocked the microphone: Neo cannot hear you. Open the page in Chrome to talk.', this.micStream ? 'ok' : 'bad');
     } catch (error) {
       await this.stop(error.message || String(error), 'bad');
     }
@@ -221,6 +222,7 @@ class LiveAvatarPanel extends Panel {
     const sandbox = this.root.querySelector('[data-sandbox]').checked;
     const session = await post('/session/liveavatar', { avatar_id: this.face.value, voice_id: this.voice.value, sandbox });
     this.sessionId = session.session_id;
+    this.maxSeconds = session.max_seconds;
     this.room = new Room({ adaptiveStream: true });
     this.room.on(RoomEvent.TrackSubscribed, (track) => {
       if (track.kind === Track.Kind.Video) track.attach(this.video);

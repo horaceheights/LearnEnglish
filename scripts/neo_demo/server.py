@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -118,12 +119,17 @@ async def start_liveavatar(payload: LiveAvatarStart):
     if not avatar:
         raise HTTPException(422, "Choose a face first.")
     body = {"mode": "LITE", "avatar_id": avatar, "is_sandbox": payload.sandbox,
-            # LiveAvatar refuses a free test session longer than one minute.
-            "max_session_duration": 60 if payload.sandbox else neo.MAX_SESSION_SECONDS,
-            "elevenlabs_agent_config": agent}
+            "max_session_duration": neo.MAX_SESSION_SECONDS, "elevenlabs_agent_config": agent}
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/token", json=body,
                                   headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]})
+        # The longest session depends on the LiveAvatar plan (60 s for the free test face,
+        # 120 s on the free plan), and the refusal names the limit: ask again with it.
+        allowed = re.search(r"maximum allowed \((\d+)s\)", token.text) if token.status_code == 400 else None
+        if allowed:
+            body["max_session_duration"] = int(allowed.group(1))
+            token = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/token", json=body,
+                                      headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]})
         if token.status_code >= 300:
             provider_error(token, "LiveAvatar session token")
         session = token.json()["data"]
@@ -133,7 +139,7 @@ async def start_liveavatar(payload: LiveAvatarStart):
             provider_error(started, "LiveAvatar session start")
     data = started.json()["data"]
     return {"session_id": session["session_id"], "livekit_url": data["livekit_url"],
-            "livekit_token": data["livekit_client_token"]}
+            "livekit_token": data["livekit_client_token"], "max_seconds": body["max_session_duration"]}
 
 
 class LiveAvatarStop(BaseModel):
