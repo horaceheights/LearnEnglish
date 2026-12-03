@@ -20,6 +20,8 @@ BRIEF = ROOT / "docs/product/content-briefs/a1plus-unit-6/6.9-can-i-swim-here.js
 CHECKED_COURSES = {
     "backend/lessons/a1_plus": re.compile(r"^\s*(?:yes|no)\s*,", re.IGNORECASE),
     "backend/lessons/es_a1_plus": re.compile(r"^\s*(?:s[ií]|no)\s*,", re.IGNORECASE),
+    # German A1 5.15 N15, 6.10 A3 and 7.7 A4 (user request 2026-12-02).
+    "backend/lessons/de_a1": re.compile(r"^\s*(?:ja|nein)\s*,", re.IGNORECASE),
 }
 
 
@@ -82,9 +84,12 @@ class ListenShortAnswerTests(unittest.TestCase):
                     if card.get("stage") != "Listen" or card.get("interaction_type") == "mission-game":
                         continue
                     lines = heard_lines(card)
-                    if opener.match(lines[-1]) and not any(line.rstrip().endswith("?") for line in lines[:-1]):
+                    # A reply needs the line it answers before it: the question, or an
+                    # offer such as "Lass uns fernsehen." German 6.10 A3 opened on
+                    # "Nein, tut mir leid." and ended on another line.
+                    if opener.match(lines[0]):
                         self.fail(f"{path.relative_to(ROOT).as_posix()} {card['slide_id']}: "
-                                  f"Listen plays {lines[-1]!r} without its question.")
+                                  f"Listen plays {lines[0]!r} without its question.")
 
 
 if __name__ == "__main__":

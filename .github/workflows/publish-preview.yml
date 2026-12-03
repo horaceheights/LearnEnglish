@@ -59,6 +59,8 @@ jobs:
     timeout-minutes: 120
     environment:
       name: preview-release
+    outputs:
+      superseded_by: ${{ steps.checkpoint1.outputs.superseded_by || steps.checkpoint2.outputs.superseded_by || steps.checkpoint3.outputs.superseded_by || steps.checkpoint4.outputs.superseded_by }}
     env:
       CI: 'true'
       EXPO_PUBLIC_RELEASE_COMMIT: ${{ github.sha }}
@@ -70,7 +72,13 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.sha }}
 
+      - name: Stop if main has moved (start)
+        id: checkpoint1
+        shell: pwsh
+        run: ./mobile/scripts/preview-main-checkpoint.ps1 -Stage 'start'
+
       - name: Set up Python
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -78,6 +86,7 @@ jobs:
           cache-dependency-path: backend/requirements.txt
 
       - name: Set up Node.js
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.3.0'
@@ -85,35 +94,53 @@ jobs:
           cache-dependency-path: mobile/package-lock.json
 
       - name: Verify versioned release integrity
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         shell: pwsh
         run: node mobile/scripts/verify-release-integrity.cjs --repository-root .
 
       - name: Install backend dependencies
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
           python -m pip install --requirement backend/requirements.txt
 
       - name: Install mobile dependencies
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         working-directory: mobile
         shell: pwsh
         run: npm ci
 
+      - name: Stop if main has moved (backend tests)
+        id: checkpoint2
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
+        shell: pwsh
+        run: ./mobile/scripts/preview-main-checkpoint.ps1 -Stage 'backend tests'
+
       - name: Run backend test suite
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         shell: pwsh
         run: python -m unittest discover -s backend/tests -p "test_*.py"
 
       - name: Run complete Preview verification
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         working-directory: mobile
         shell: pwsh
         run: npm run verify:preview
 
+      - name: Stop if main has moved (Cloudflare verification)
+        id: checkpoint3
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
+        shell: pwsh
+        run: ./mobile/scripts/preview-main-checkpoint.ps1 -Stage 'Cloudflare verification'
+
       - name: Verify every Cloudflare course media and audio object
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         shell: pwsh
         run: python scripts/verify_cloudflare_media.py
 
       - name: Report Production readiness and affected image reviews
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.PREVIEW_SUPERSEDED_BY == '' }}
         shell: pwsh
         run: python scripts/report_release_readiness.py --output-directory "${{ runner.temp }}/release-readiness" --summary "$env:GITHUB_STEP_SUMMARY" --verification-status "${{ job.status }}"
 
@@ -125,13 +152,21 @@ jobs:
           path: ${{ runner.temp }}/release-readiness
           if-no-files-found: ignore
 
+      - name: Stop if main has moved (Expo publication)
+        id: checkpoint4
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
+        shell: pwsh
+        run: ./mobile/scripts/preview-main-checkpoint.ps1 -Stage 'Expo publication'
+
       - name: Set up authenticated EAS CLI
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         uses: expo/expo-github-action@eab7a230208c952974db8c3245cfd78402c7b385 # v9
         with:
           eas-version: 21.4.0
           token: ${{ secrets.EXPO_TOKEN }}
 
       - name: Publish and verify the exact GitHub commit
+        if: ${{ env.PREVIEW_SUPERSEDED_BY == '' }}
         working-directory: mobile
         shell: pwsh
         env:
@@ -141,3 +176,45 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           SHARED_BACKEND_STATUS_URL: https://learnenglish-fxki.onrender.com/api/release/status
         run: .\scripts\publish-preview.ps1 -Message $env:RELEASE_MESSAGE -Delivery $env:RELEASE_DELIVERY -NativePlatform $env:RELEASE_NATIVE_PLATFORM
+
+  follow-main:
+    # Publishes the newer head when main moved during this run, so a merge
+    # during publication costs a requeue instead of a failed hour. It never
+    # publishes anything itself: it dispatches this same protected workflow
+    # from main, which repeats every check on the new head.
+    name: Publish the newer main head
+    needs: publish
+    if: ${{ always() && (needs.publish.outputs.superseded_by != '' || needs.publish.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch Preview for the current main head
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CANDIDATE: ${{ github.sha }}
+          RELEASE_MESSAGE: ${{ inputs.message }}
+          RELEASE_DELIVERY: ${{ inputs.delivery }}
+          RELEASE_NATIVE_PLATFORM: ${{ inputs.native_platform }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [ "$head" = "$CANDIDATE" ]; then
+            echo "main is still ${CANDIDATE:0:7}; this run failed for its own reasons, so nothing is requeued."
+            exit 0
+          fi
+          active=$(gh api "repos/$GH_REPO/actions/workflows/publish-preview.yml/runs?branch=main&head_sha=$head&per_page=20" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$active" != "0" ]; then
+            echo "Preview for main ${head:0:7} is already queued or running."
+            exit 0
+          fi
+          message=$(printf '%s' "$RELEASE_MESSAGE" | sed -E 's/ \(follows main [0-9a-f]{7}\)$//')
+          message="$message (follows main ${head:0:7})"
+          gh workflow run publish-preview.yml --ref main \
+            -f message="$message" -f delivery="$RELEASE_DELIVERY" -f native_platform="$RELEASE_NATIVE_PLATFORM"
+          echo "Dispatched Preview for main ${head:0:7}." | tee -a "$GITHUB_STEP_SUMMARY"

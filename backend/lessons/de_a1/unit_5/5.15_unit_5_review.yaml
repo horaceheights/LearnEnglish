@@ -974,12 +974,25 @@
           "spanish_translation": "Here you are."
         }
       ],
-      "audio_text": "Nein, danke.",
+      "audio_text": "Möchten Sie eine Tüte? Nein, danke.",
       "answer_audio_text": "Nein, danke.",
       "prompt_image_url": "",
       "spanish_translation": "No, thank you.",
-      "pedagogy_note": "audio-to-German retrieval without a picture",
-      "audio_speaker": "de-teacher",
+      "pedagogy_note": "audio-to-German retrieval; the offer plays before the reply (2026-12-02)",
+      "audio_turns": [
+        {
+          "text": "Möchten Sie eine Tüte?",
+          "speaker_role": "de-co-teacher",
+          "image_url": "a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "Nein, danke.",
+          "speaker_role": "de-teacher",
+          "image_url": "a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
+      "audio_speaker": null,
+      "answer_audio_speaker": "de-teacher",
       "target_language": "de"
     },
     {
