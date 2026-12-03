@@ -1,6 +1,6 @@
 # A2 Course Design
 
-Date: 2026-12-03. Status: **course spine approved; every unit's lesson map is proposed** and waits for the user's approval unit by unit. Nothing in this document authorizes building lessons, photos or audio.
+Date: 2026-12-03. Status: **course spine approved 2026-12-02; the lesson maps of all seven units approved by the user 2026-12-03.** An approved map fixes what a unit teaches and in what order; building its lessons, photos and audio still needs the user's go-ahead and the open items under "Needs approval before building".
 
 Audience: Spanish-speaking learners who finished A1 and A1+. English first; the German, Spanish, French, Italian and Portuguese courses adapt this map afterwards.
 
@@ -22,7 +22,7 @@ Audience: Spanish-speaking learners who finished A1 and A1+. English first; the 
 
 By the end of A2 a learner can:
 
-- say where they were and what happened, with `was/were` and about forty common irregular past verbs;
+- say where they were and what happened, with `was/were` and more than thirty common irregular past verbs;
 - ask and answer past questions (`Where did you go?`, `Who was with you?`);
 - talk about plans with `going to` and about what comes later with `will / won't`;
 - compare with `more … than`, `the most`, `better/best`, `worse/worst` and `as … as`;
@@ -100,7 +100,7 @@ Lesson format: `X.Y Title — new: items. Step: the one grammar step, or "words 
 
 ### Unit 1: People, Family and Life Stories
 
-Status: proposed. Revisits A1 and A1+ Unit 1 (people, family, habits).
+Status: lesson map approved by the user 2026-12-03 ("Approve Unit 1"). Revisits A1 and A1+ Unit 1 (people, family, habits).
 
 Goal: Say where people were, what they were like and what happened in their lives.
 
@@ -129,7 +129,7 @@ A1+ items that return: family words, `older / younger`, `lives in`, `with him / 
 
 ### Unit 2: Places and Things, Compared
 
-Status: proposed. Revisits A1 and A1+ Unit 2 (places, objects, numbers, colors).
+Status: lesson map approved by the user 2026-12-03 ("Approve Unit 2"). Revisits A1 and A1+ Unit 2 (places, objects, numbers, colors).
 
 Goal: Describe and compare things and places, and say what was there before.
 
@@ -158,7 +158,7 @@ A1+ items that return: `taller than`, `cheaper`, `more expensive`, `the biggest`
 
 ### Unit 3: Personal Information, Work and Messages
 
-Status: proposed. Revisits A1 and A1+ Unit 3 (personal information, jobs, meeting people).
+Status: lesson map approved by the user 2026-12-03. Revisits A1 and A1+ Unit 3 (personal information, jobs, meeting people).
 
 Goal: Fill out a form, talk about work and what it requires, and keep in touch by phone and online.
 
@@ -188,7 +188,7 @@ A1+ items that return: `What do you do?`, `works in`, `want to be`, `start work 
 
 ### Unit 4: Daily Life: Last Week and Next Week
 
-Status: proposed. Revisits A1 and A1+ Unit 4 (home and daily life).
+Status: lesson map approved by the user 2026-12-03 ("Approve Unit 4"). The photo timeline for the `going to` lessons (4.8–4.12) is still an open decision. Revisits A1 and A1+ Unit 4 (home and daily life).
 
 Goal: Tell what happened yesterday and last week with everyday verbs, and say what you are going to do.
 
@@ -217,7 +217,7 @@ A1+ items that return: the regular past (`cleaned`, `washed`, `worked`, `watched
 
 ### Unit 5: Food, Restaurants and Shopping
 
-Status: proposed. Revisits A1 and A1+ Unit 5 (food, drinks and shopping).
+Status: lesson map approved by the user 2026-12-03 ("Approve Unit 5"). Revisits A1 and A1+ Unit 5 (food, drinks and shopping).
 
 Goal: Follow a recipe, eat out, and buy, try on and return things.
 
@@ -245,7 +245,7 @@ A1+ items that return: `a lot of / a few / a little`, `How much…?`, `I'd like`
 
 ### Unit 6: Trips and Travel
 
-Status: proposed. Revisits A1 and A1+ Unit 6 (around town and traveling).
+Status: lesson map approved by the user 2026-12-03 ("Approve Unit 6"). Revisits A1 and A1+ Unit 6 (around town and traveling).
 
 Goal: Tell about a trip, manage a hotel and an airport, and say what will happen.
 
@@ -273,7 +273,7 @@ A1+ items that return: `platform`, `gate`, `passport`, `suitcase`, `one-way / ro
 
 ### Unit 7: Health, Weather and Free Time
 
-Status: proposed. Revisits A1 and A1+ Unit 7 (everyday needs, plans and free time).
+Status: lesson map approved by the user 2026-12-03 ("Approve Unit 7"). Revisits A1 and A1+ Unit 7 (everyday needs, plans and free time).
 
 Goal: See a doctor and follow advice, talk about the weather to come, make plans, and use past, present and future together.
 
@@ -332,7 +332,7 @@ Every item of the benchmark's A2 grammar row and A2 topic column has a first les
 | Courses, studying, adult education | 7.16 |
 | Internet, apps, online forms | 2.12, 3.8, 3.14 |
 
-Size: 114 lessons (100 teaching lessons, 7 reviews, 7 missions) and about 440 new items, of which 41 are irregular past forms.
+Size: 114 lessons (100 teaching lessons, 7 reviews, 7 missions) and 423 new items, of which more than thirty are irregular past forms.
 
 ## Left for A2+
 
@@ -340,7 +340,7 @@ A2+ X.Y follows A2 X.Y. Besides the grammar kept for it above, A2+ takes: more i
 
 ## Needs approval before building
 
-1. **Each unit's lesson map** above.
+1. ~~Each unit's lesson map above.~~ Done: all seven unit maps approved 2026-12-03. What stays open is the go-ahead to build each unit.
 2. **The proposed rule** on regular `-ed` and `-er / -est` forms.
 3. **Photo timeline for the future.** `scripts/content_engine/author.py` accepts only yesterday or today as the bigger photo, and the app fades tomorrow. Lessons 4.8–4.12 need tomorrow unfaded and selectable as the bigger photo. This is a change to shared lesson behavior and is not designed around here.
 4. **Pronunciation pass marks.** Any level that is not A1 gets the stricter marks today (65% accuracy and 75% completeness, against 30% and 60% in A1 and A1+). A2 would get them automatically.
