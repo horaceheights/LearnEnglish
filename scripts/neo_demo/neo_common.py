@@ -22,6 +22,7 @@ AGENT_FORMATS = {"liveavatar": "pcm_24000", "simli": "pcm_16000"}
 REVIEW_UNIT = "unit-1"
 REPLY_LIMIT = 6  # same length as the extended Liam review
 MAX_SESSION_SECONDS = 600
+TURN_TIMEOUT_SECONDS = 30
 
 # Published stock faces, so the demo needs no paid custom avatar.
 LIVEAVATAR_SANDBOX_AVATAR = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a"  # "Wayne": free, ~1 minute sessions
@@ -155,6 +156,8 @@ def agent_body(provider: str, variables: dict) -> dict:
             },
             "tts": tts,
             "asr": {"user_input_audio_format": audio_format},
+            # Beginners need time to build a sentence before Neo asks again (default is 7 s).
+            "turn": {"turn_timeout": TURN_TIMEOUT_SECONDS},
             "conversation": {"max_duration_seconds": MAX_SESSION_SECONDS},
         },
         "platform_settings": {

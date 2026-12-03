@@ -47,6 +47,8 @@ python scripts/neo_demo/server.py
 
 One face runs at a time. Use headphones so Neo is not picked up by the microphone.
 
+The Simli panel has two ways of talking. **Hold to talk** (the default) only lets Neo hear you while the button or the space bar is held, so a learner can think without being answered; the reply delay is counted from letting go. **Hands-free** leaves the microphone open and Neo decides when you have finished. Neo waits 30 seconds of silence before asking again.
+
 ## What Neo does
 
 - Reviews Unit 1 only. The taught words and sentences are built on the server by the same code as the Liam review (`backend/app/lesson_practice.py`) and passed to the agent for each session.
