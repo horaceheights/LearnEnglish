@@ -5,7 +5,7 @@
     "lesson": "2.6",
     "title": "Numbers 1-5"
   },
-  "note": "A1+ Unit 2 Lesson 2.6, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Each photo is the elevator lobby of one floor, with a large floor number on the wall beside the elevator and the place behind a glass wall: a gym (2), a clothing store (3), a restaurant (4) and an indoor pool (5). Nobody is in the photos, so the teacher and the co-teacher read every line. Picture cards choose the floor by its number (It is the fourth floor.); sentence cards keep the place and change only the floor; Where is the …? replies change only the floor. An earlier plan with five cars at a traffic light was dropped because the image tool drew four cars, not five.",
+  "note": "A1+ Unit 2 Lesson 2.6, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Batch B (2.6-2.10) was started on the user's \"Start Batch B\". Each photo is the elevator lobby of one floor, with a large floor number on the wall beside the elevator and the place behind a glass wall: a gym (2), a clothing store (3), a restaurant (4) and an indoor pool (5). Nobody is in the photos, so the teacher and the co-teacher read every line. Picture cards choose the floor by its number (It is the fourth floor.); sentence cards keep the place and change only the floor; Where is the …? replies change only the floor. An earlier plan with five cars at a traffic light was dropped because the image tool drew four cars, not five. Revised on 2026-12-01: looking at 2.6 in Preview the user asked where the first floor is taught and then said \"Add to 2.6\". First floor is a fifth new item, on a new Gemini 2.5 Flash photo of the same lobby with a large 1 and a pharmacy behind the glass (A1 6.1 pharmacy). It is translated el primer piso, as the other floors are translated literally (segundo, tercer…).",
   "target": "backend/lessons/a1_plus/unit_2/a1plus-unit-2-lesson-2-6.yaml",
   "captions": false,
   "narrators": [
@@ -25,8 +25,9 @@
     "lesson_title": "On the second floor",
     "sub_lesson_id": "2.6",
     "sub_lesson_title": "On the second floor",
-    "goal": "Say which floor a place is on with second, third, fourth and fifth (The gym is on the second floor. / Where is the pool? It is on the fifth floor.).",
+    "goal": "Say which floor a place is on with first, second, third, fourth and fifth (The pharmacy is on the first floor. / Where is the pool? It is on the fifth floor.).",
     "vocabulary": [
+      "first",
       "second",
       "third",
       "fourth",
@@ -43,13 +44,25 @@
       "store",
       "restaurant",
       "pool",
-      "first"
+      "pharmacy"
     ],
-    "grammar_function": "A follow-up of A1 2.6 Numbers 1-5: A1 counts one to five; A1+ 2.6 puts things in order with the ordinal numbers second, third, fourth and fifth, after the + before a noun (the second floor). A1 already says First, … for the first step of a routine. Each photo shows the elevator lobby of one floor of a building, with the floor number on the wall and the place behind a glass wall: the gym on 2, a store on 3, a restaurant on 4 and a pool on 5.",
-    "prerequisite": "A1 2.6 one to five; A1 4.6 First, …; A1 4.15 the floor; A1 2.1 store, restaurant; A1+ 2.1 gym, pool; A1 Where is …?",
-    "speaking_outcome": "Say second with a clear d, third with th and a long er, fourth with th at the end, fifth with f-th at the end. Do not require native-like speed.",
-    "content_revision": 1,
+    "grammar_function": "A follow-up of A1 2.6 Numbers 1-5: A1 counts one to five; A1+ 2.6 puts things in order with the ordinal numbers first, second, third, fourth and fifth, after the + before a noun (the second floor). A1 already says First, … for the first step of a routine; here first also names a floor (the first floor, el primer piso). Each photo shows the elevator lobby of one floor of a building, with the floor number on the wall and the place behind a glass wall: a pharmacy on 1, the gym on 2, a store on 3, a restaurant on 4 and a pool on 5.",
+    "prerequisite": "A1 2.6 one to five; A1 4.6 First, …; A1 4.15 the floor; A1 2.1 store, restaurant; A1+ 2.1 gym, pool; A1 Where is …?; A1 6.1 pharmacy",
+    "speaking_outcome": "Say first with a long er and a clear st at the end, second with a clear d, third with th and a long er, fourth with th at the end, fifth with f-th at the end. Do not require native-like speed.",
+    "content_revision": 2,
     "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "first"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "The pharmacy is on the first floor."
+          }
+        ]
+      },
       {
         "kind": "sequence",
         "targets": [
@@ -57,7 +70,7 @@
         ],
         "models": [
           {
-            "slide_id": "L1",
+            "slide_id": "L2",
             "text": "The gym is on the second floor."
           }
         ]
@@ -69,7 +82,7 @@
         ],
         "models": [
           {
-            "slide_id": "L2",
+            "slide_id": "L3",
             "text": "The store is on the third floor."
           }
         ]
@@ -81,7 +94,7 @@
         ],
         "models": [
           {
-            "slide_id": "L3",
+            "slide_id": "L4",
             "text": "The restaurant is on the fourth floor."
           }
         ]
@@ -93,7 +106,7 @@
         ],
         "models": [
           {
-            "slide_id": "L4",
+            "slide_id": "L5",
             "text": "The pool is on the fifth floor."
           }
         ]
@@ -101,6 +114,16 @@
     ]
   },
   "items": [
+    {
+      "id": "l-first",
+      "text": "The pharmacy is on the first floor.",
+      "es": "La farmacia está en el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
     {
       "id": "l-second",
       "text": "The gym is on the second floor.",
@@ -110,6 +133,36 @@
       "choices": false,
       "use": false,
       "speaker": "teacher"
+    },
+    {
+      "id": "l-third",
+      "text": "The store is on the third floor.",
+      "es": "La tienda está en el tercer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-fourth",
+      "text": "The restaurant is on the fourth floor.",
+      "es": "El restaurante está en el cuarto piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g04-e9e0b48d24552a25.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-fifth",
+      "text": "The pool is on the fifth floor.",
+      "es": "La piscina está en el quinto piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
     },
     {
       "id": "s-g02",
@@ -185,16 +238,6 @@
       ]
     },
     {
-      "id": "l-third",
-      "text": "The store is on the third floor.",
-      "es": "La tienda está en el tercer piso.",
-      "image": "/lesson-assets/a1plus-unit-2-g03-ccb0dd75588a3828.webp",
-      "kind": "model",
-      "choices": false,
-      "use": false,
-      "speaker": "co-teacher"
-    },
-    {
       "id": "s-g03",
       "text": "The store is on the third floor.",
       "es": "La tienda está en el tercer piso.",
@@ -266,16 +309,6 @@
         "Where",
         "is"
       ]
-    },
-    {
-      "id": "l-fourth",
-      "text": "The restaurant is on the fourth floor.",
-      "es": "El restaurante está en el cuarto piso.",
-      "image": "/lesson-assets/a1plus-unit-2-g04-e9e0b48d24552a25.webp",
-      "kind": "model",
-      "choices": false,
-      "use": false,
-      "speaker": "teacher"
     },
     {
       "id": "s-g04",
@@ -351,16 +384,6 @@
       ]
     },
     {
-      "id": "l-fifth",
-      "text": "The pool is on the fifth floor.",
-      "es": "La piscina está en el quinto piso.",
-      "image": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
-      "kind": "model",
-      "choices": false,
-      "use": false,
-      "speaker": "co-teacher"
-    },
-    {
       "id": "s-g05",
       "text": "The pool is on the fifth floor.",
       "es": "La piscina está en el quinto piso.",
@@ -425,6 +448,79 @@
       "text": "Where is the pool?",
       "es": "¿Dónde está la piscina?",
       "image": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "blanks": [
+        "Where",
+        "is"
+      ]
+    },
+    {
+      "id": "s-g01",
+      "text": "The pharmacy is on the first floor.",
+      "es": "La farmacia está en el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "where",
+      "learn": false,
+      "image_choices": false,
+      "accepts": {
+        "subject-variety": "The lesson puts places on floors: a bank keeps the place and changes only the floor.",
+        "action-variety": "The lesson puts places on floors: a bank keeps the place and changes only the floor."
+      },
+      "blanks": [
+        "first",
+        "floor"
+      ],
+      "prefer": [
+        "The pharmacy is on the second floor.",
+        "The pharmacy is on the third floor."
+      ]
+    },
+    {
+      "id": "o-g01",
+      "text": "It is the first floor.",
+      "es": "Es el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "floor",
+      "learn": false,
+      "accepts": {
+        "subject-variety": "The lesson puts places on floors: a bank keeps the place and changes only the floor.",
+        "action-variety": "The lesson puts places on floors: a bank keeps the place and changes only the floor."
+      },
+      "blanks": [
+        "first",
+        "floor"
+      ]
+    },
+    {
+      "id": "r-g01",
+      "text": "It is on the first floor.",
+      "es": "Está en el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "reply",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "Where is the pharmacy?",
+      "question_es": "¿Dónde está la farmacia?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "subject-variety": "Listen asks where a place is; the banks keep It is on the … floor and change only the floor.",
+        "action-variety": "Listen asks where a place is; the banks keep It is on the … floor and change only the floor.",
+        "conversational-response": "Listen asks where a place is; the banks keep It is on the … floor and change only the floor."
+      },
+      "prefer": [
+        "It is on the second floor.",
+        "It is on the third floor."
+      ]
+    },
+    {
+      "id": "q-g01",
+      "text": "Where is the pharmacy?",
+      "es": "¿Dónde está la farmacia?",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
       "kind": "question",
       "learn": false,
       "choices": false,
@@ -546,6 +642,48 @@
       "image": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
       "kind": "reply",
       "image_choices": false
+    },
+    {
+      "text": "The pharmacy is on the second floor.",
+      "es": "La farmacia está en el segundo piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "where",
+      "image_choices": false
+    },
+    {
+      "text": "The pharmacy is on the third floor.",
+      "es": "La farmacia está en el tercer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "where",
+      "image_choices": false
+    },
+    {
+      "text": "The pharmacy is on the fourth floor.",
+      "es": "La farmacia está en el cuarto piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g01-53a8f000504d0ec6.webp",
+      "kind": "where",
+      "image_choices": false
+    },
+    {
+      "text": "The gym is on the first floor.",
+      "es": "El gimnasio está en el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
+      "kind": "where",
+      "image_choices": false
+    },
+    {
+      "text": "The pool is on the first floor.",
+      "es": "La piscina está en el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g05-698bddc661c2769a.webp",
+      "kind": "where",
+      "image_choices": false
+    },
+    {
+      "text": "It is on the first floor.",
+      "es": "Está en el primer piso.",
+      "image": "/lesson-assets/a1plus-unit-2-g02-019f9656dc184dfa.webp",
+      "kind": "reply",
+      "image_choices": false
     }
   ],
   "layout": {
@@ -556,6 +694,7 @@
   },
   "stage_sequences": {
     "Learn": [
+      "l-first",
       "l-second",
       "l-third",
       "l-fourth",
@@ -566,10 +705,10 @@
       "s-g03",
       "o-g05",
       "r-g04",
-      "o-g04",
+      "s-g01",
       "s-g02",
       "o-g03",
-      "r-g03",
+      "r-g01",
       "s-g05",
       "r-g02",
       "s-g04"
@@ -578,21 +717,21 @@
       "o-g04",
       "r-g02",
       "s-g05",
-      "o-g02",
+      "o-g01",
       "r-g04",
       "s-g03",
       "o-g05",
-      "r-g05",
+      "r-g01",
       "s-g02",
       "o-g03"
     ],
     "Speak": [
+      "s-g01",
       "s-g02",
       "s-g03",
       "s-g04",
       "s-g05",
       "q-g02",
-      "q-g05",
       "o-g03",
       "o-g04"
     ],
@@ -601,7 +740,7 @@
       "o-g03",
       "q-g04",
       "s-g05",
-      "o-g02",
+      "s-g01",
       "q-g03",
       "s-g04",
       "o-g05"

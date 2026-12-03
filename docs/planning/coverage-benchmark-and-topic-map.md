@@ -140,3 +140,4 @@ In [`coverage-benchmark-data/`](coverage-benchmark-data/):
 - `missing-oxford-a1-a2.csv`: Oxford A1 and A2 words we do not teach, with topic.
 - `topic-coverage.csv`: coverage and missing words for each Cambridge topic.
 - `inventory.py`, `compare.py`: the scripts that produced them. The outside lists themselves are not stored in the repository.
+- Added 2026-12-03 for the A2 design: `our-words-after-a1plus.csv` and `missing-oxford-a1-a2-after-a1plus.csv` (the same two lists measured after all of A1 and A1+: 781 word forms taught, 1,130 Oxford A1 and A2 words still open), `gap_after_a1plus.py` (produces them) and `check_a2_design.py` (checks `docs/product/course-design-a2.md`).
