@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -34,7 +35,7 @@ def variables() -> dict:
 
 def missing(provider: str) -> list[str]:
     needed = {"liveavatar": ["LIVEAVATAR_API_KEY", "LIVEAVATAR_ELEVENLABS_SECRET_ID"],
-              "simli": ["SIMLI_API_KEY"]}[provider]
+              "simli": ["SIMLI_API_KEY"], "head": []}[provider]
     names = [name for name in needed if not os.getenv(name)]
     if not neo.elevenlabs_key():
         names.insert(0, "ELEVENLABS_AGENTS_API_KEY")
@@ -98,6 +99,7 @@ async def config():
         "liveavatar": {"missing": missing("liveavatar"), "avatars": avatars,
                        "default_avatar": os.getenv("LIVEAVATAR_AVATAR_ID", "")},
         "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES},
+        "head": {"missing": missing("head"), "faces": neo.HEAD_FACES},
     }
 
 
@@ -122,6 +124,13 @@ async def start_liveavatar(payload: LiveAvatarStart):
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/token", json=body,
                                   headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]})
+        # The longest session depends on the LiveAvatar plan (60 s for the free test face,
+        # 120 s on the free plan), and the refusal names the limit: ask again with it.
+        allowed = re.search(r"maximum allowed \((\d+)s\)", token.text) if token.status_code == 400 else None
+        if allowed:
+            body["max_session_duration"] = int(allowed.group(1))
+            token = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/token", json=body,
+                                      headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]})
         if token.status_code >= 300:
             provider_error(token, "LiveAvatar session token")
         session = token.json()["data"]
@@ -131,7 +140,7 @@ async def start_liveavatar(payload: LiveAvatarStart):
             provider_error(started, "LiveAvatar session start")
     data = started.json()["data"]
     return {"session_id": session["session_id"], "livekit_url": data["livekit_url"],
-            "livekit_token": data["livekit_client_token"]}
+            "livekit_token": data["livekit_client_token"], "max_seconds": body["max_session_duration"]}
 
 
 class LiveAvatarStop(BaseModel):
@@ -169,6 +178,20 @@ async def start_simli(payload: SimliStart):
             provider_error(signed, "ElevenLabs signed URL")
     return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
             "dynamic_variables": variables()}
+
+
+@app.post("/session/head")
+async def start_head():
+    """The 3D head is drawn in the browser, so it only needs the conversation."""
+    ready("head")
+    # Same 16 kHz agent as Simli: the browser plays its audio and moves the mouth from it.
+    agent = await agent_id("simli")
+    async with httpx.AsyncClient(timeout=40) as client:
+        signed = await client.get(f"{neo.ELEVENLABS_API}/v1/convai/conversation/get-signed-url",
+                                  headers={"xi-api-key": neo.elevenlabs_key()}, params={"agent_id": agent})
+    if signed.status_code != 200:
+        provider_error(signed, "ElevenLabs signed URL")
+    return {"signed_url": signed.json()["signed_url"], "dynamic_variables": variables()}
 
 
 def main():
