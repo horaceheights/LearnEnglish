@@ -995,12 +995,23 @@
           "spanish_translation": "Aquí tienes."
         }
       ],
-      "audio_text": "No, thank you.",
+      "audio_text": "Do you want a bag? No, thank you.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "No, gracias.",
-      "pedagogy_note": "audio-to-English retrieval without a picture",
-      "audio_speaker": "female-character"
+      "audio_turns": [
+        {
+          "text": "Do you want a bag?",
+          "speaker_role": "male-character",
+          "image_url": "a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "No, thank you.",
+          "speaker_role": "female-character",
+          "image_url": "a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
+      "pedagogy_note": "audio-to-English retrieval without a picture (the question plays first, 2026-12-03)"
     },
     {
       "slide_id": "N16",
