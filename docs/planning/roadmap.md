@@ -148,7 +148,7 @@ languages adapt the map afterwards.
 - [x] Course design: spine approved 2026-12-02; all seven unit maps approved 2026-12-03 (114 lessons)
 - [x] A2 pronunciation pass marks (kept at the A1 values) and the regular `-ed` / `-er` / `-est` rule, approved 2026-12-03
 - [ ] Decide the photo timeline for the future (needed before Unit 4)
-- [ ] Register the `a2` course and build Unit 1 (registered with 1.1–1.5; 1.6–1.16 next)
+- [ ] Register the `a2` course and build Unit 1 (registered with 1.1–1.5; 1.6–1.10 added 2026-12-03; 1.11–1.16 next)
 - [ ] Units 2–7
 - [ ] A2+ map, following A2 by lesson number
 

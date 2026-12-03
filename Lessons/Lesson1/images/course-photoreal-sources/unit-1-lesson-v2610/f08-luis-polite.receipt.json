@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "0bd02436-064c-4331-96ba-93a6602c493d",
+  "asset_id": "f08-luis-polite",
+  "pack_sha256": "1d93473fce3d9350374ff79599dff5adb753bffb1493a3c4813e42526575ab08",
+  "started_at": "2026-12-03T19:41:18.776070+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThe person's character must be obvious at a glance from what they are doing and their face; nothing in the photo suggests a different trait.\n\nImage 1 shows Luis. Keep his face, short black hair, skin tone and build exactly. He wears a light-blue button shirt tucked into dark trousers. Create a new photograph at the open front door of an older woman's home. Luis, standing on the doorstep and holding a small bouquet of flowers in his left hand, bows his head slightly and shakes the hand of the woman (about seventy, short white hair, lavender cardigan) with his right hand, with a respectful, warm smile. She smiles back, pleased. Both faces are in three-quarter view, seen from the head to the waist. Only these two people are in the photo.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-6-p03-8512e54e83af7341.webp",
+    "sha256": "8512e54e83af7341f9f0f1ecf52dab962102f1eca05c8819a5521800bbbe0419"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "3cURa5-WA5fUz7IPt5S28QM",
+  "usage": {
+    "promptTokenCount": 594,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1884,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 336
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038878",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 594,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 10.34,
+  "output": "output/imagegen/unit-1-lesson-v2610/f08-luis-polite.png",
+  "sha256": "03432a9a4767eb1bb7fe85e68c7ced084c76024c146cf5ac054f12c54e10e30e",
+  "byte_count": 1547815,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

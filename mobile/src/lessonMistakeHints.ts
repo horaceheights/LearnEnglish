@@ -281,6 +281,11 @@ const MEANINGS: Record<string, string> = {
   // A1+ 7.2, 7.3, 7.4 and 7.13 (2026-11-24): the words added after the Unit 7 review.
   excited: 'emocionado o emocionada', worried: 'preocupado o preocupada', jeans: 'jeans',
   shining: 'brillando', wet: 'mojado o mojada', basketball: 'básquetbol', piano: 'piano',
+  // A2 1.6-1.10 (2026-12-03): what people are like, years and life events.
+  funny: 'divertido o divertida', quiet: 'callado o callada', shy: 'tímido o tímida', kind: 'amable',
+  friendly: 'simpático o simpática', serious: 'serio o seria', lazy: 'perezoso o perezosa',
+  polite: 'educado o educada', moved: 'se mudó', 'moved to': 'se mudó a', 'lived in': 'vivía en', stayed: 'se quedó', traveled: 'viajó', life: 'vida',
+  ago: 'hace (tiempo)', thousand: 'mil',
   // A1+ 7.8 (2026-11-20): polite repair and asking what a word means.
   means: 'significa', mean: 'significar',
   grandchildren: 'nietos',
@@ -638,6 +643,13 @@ function grammarChoiceContrast(correct: string, wrong: string): string {
   const selected = normalized(wrong);
   const past = pastTenseContrast(expected, selected);
   if (past) return past;
+  // A2 1.7 (2026-12-03): What is she like? (¿Cómo es?) against What does she like? (¿Qué le gusta?).
+  const description = /^what (is|was) (he|she|it|they|your \w+|\w+) like$/;
+  const likes = /^what (does|do|did) (he|she|it|they|your \w+|\w+) like$/;
+  const [asksWhatLike, asksLikes] = [description.exec(expected.replace(/\?$/, '')), likes.exec(selected.replace(/\?$/, ''))];
+  if (asksWhatLike && asksLikes) {
+    return `“${correct}” pregunta cómo es una persona (¿Cómo ${asksWhatLike[1] === 'was' ? 'era' : 'es'}?); “${wrong}” pregunta qué le gusta.`;
+  }
   // A yes/no question answered both ways: only the short answer changes.
   const answer = /^(.+\?)\s*(yes|no),/;
   const [expectedAnswer, selectedAnswer] = [answer.exec(expected), answer.exec(selected)];

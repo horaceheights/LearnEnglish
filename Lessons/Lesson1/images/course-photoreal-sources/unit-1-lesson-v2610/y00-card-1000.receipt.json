@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "1240183a-2ea8-47d9-bdab-dc5a52009de0",
+  "asset_id": "y00-card-1000",
+  "pack_sha256": "1d93473fce3d9350374ff79599dff5adb753bffb1493a3c4813e42526575ab08",
+  "started_at": "2026-12-03T19:41:29.717851+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail; NOT an illustration, 3D render, collage, split panel or app UI. Full-bleed 3:2 landscape; no frames, padding, vignette, watermark or captions. The ONLY writing anywhere in the photo is the four-digit year on the card, printed exactly as given, in one line, in large bold black digits that fill most of the card's width, with nothing else on the card (no words, no other numbers). No signs, posters, logos or text in the background. Every visible hand has five natural fingers.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nImage 1 shows a man holding a numeral card. Keep the man, his face, hair, beard, light-blue shirt, the pose of his hands, the white card's size and position, and the whole community-center lobby with the people behind him exactly as they are. Change only the writing on the card: it now shows the number 1000, printed as the four digits 1 0 0 0 in large bold black type across the card, with no comma or space.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_number_card_07_v1.webp",
+    "sha256": "203098ea994540222d35bbafb53f5bd3bf0e4a4aaa467817d8820e01cf5e8492"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "6MURa46PHKSHz7IPqsibgQg",
+  "usage": {
+    "promptTokenCount": 551,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1841,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 293
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038865",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 551,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 13.18,
+  "output": "output/imagegen/unit-1-lesson-v2610/y00-card-1000.png",
+  "sha256": "5a9e0d940fa342f16cf6e1667e600540675d93606835b1472cba4f5d843fdf77",
+  "byte_count": 1295653,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

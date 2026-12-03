@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "89d285f1-13cb-4a06-b8a0-5afd382f5c38",
+  "asset_id": "f07-brother-lazy",
+  "pack_sha256": "1d93473fce3d9350374ff79599dff5adb753bffb1493a3c4813e42526575ab08",
+  "started_at": "2026-12-03T19:41:07.962695+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThe person's character must be obvious at a glance from what they are doing and their face; nothing in the photo suggests a different trait.\n\nImage 1 shows Diego (left) and his brother (right). Keep both faces, hair, skin tones and builds exactly. Diego wears his burgundy button shirt (no blazer); his brother wears his loose white linen shirt and grey trousers. Create a new photograph in a messy living room on a Saturday morning. The brother lies stretched out on the sofa with his bare feet up on the armrest, holding a TV remote on his chest and yawning; empty snack bags, a pizza box and clothes are on the floor and the coffee table. Diego stands next to the sofa holding a vacuum cleaner and a full laundry basket, looking down at his brother with an annoyed, tired face. Both are fully visible. Only these two people are in the photo. The TV screen is not visible.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-g07-a86a53af0604c407.webp",
+    "sha256": "a86a53af0604c407c82d1b48964bece550a3c50a50d1c9925fb240b69111f843"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "0sURa8WrEPWdz7IPuLKzgQo",
+  "usage": {
+    "promptTokenCount": 617,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1907,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 359
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038885",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 617,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 10.13,
+  "output": "output/imagegen/unit-1-lesson-v2610/f07-brother-lazy.png",
+  "sha256": "685f7b20f28a21c88813a16328c90d4c8b56495860d25752f3cfe775aeb97f07",
+  "byte_count": 1524503,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "03aab167-76bb-44f7-9a8f-e19fabfc3aa1",
+  "asset_id": "y03-ana-2006",
+  "pack_sha256": "ca8e8c1470faf47c6e2b0dd6c90c5c33fe8ea95b44146b8e861d5160937061d5",
+  "started_at": "2026-12-03T19:42:07.730894+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail; NOT an illustration, 3D render, collage, split panel or app UI. Full-bleed 3:2 landscape; no frames, padding, vignette, watermark or captions. The ONLY writing anywhere in the photo is the four-digit year on the card, printed exactly as given, in one line, in large bold black digits that fill most of the card's width, with nothing else on the card (no words, no other numbers). No signs, posters, logos or text in the background. Every visible hand has five natural fingers.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nImage 1 shows Ana. Keep her face, long dark wavy hair, skin tone and build exactly, and her sage-green overshirt over a white top. Create a new photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind. Ana stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 2006, printed as the four digits 2 0 0 6 in large bold black type across the card. She is seen from the head to the waist and the card is sharp and fully visible.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+    "sha256": "e2dd0a3d8734b085493a513a04ccf32c5c90849cef81308c2a30dc26291987e9"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "DsYRa4u2BNSV6dkPyr-rqAE",
+  "usage": {
+    "promptTokenCount": 576,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1866,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 318
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038873",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 576,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.78,
+  "output": "output/imagegen/unit-1-lesson-v2610/y03-ana-2006.png",
+  "sha256": "08b9b100fe41c0150074313de69e5b19866f55cd78cda5bf304545646055c190",
+  "byte_count": 1239282,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
