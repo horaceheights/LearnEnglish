@@ -39,6 +39,9 @@ export const UNIT_PLACES: Readonly<Record<string, readonly UnitPlace[]>> = {
     { name: 'New Orleans', photo: require('../../assets/themes/unit-a1-plus-6.webp') },
     { name: 'Seattle', photo: require('../../assets/themes/unit-a1-plus-7.webp') },
   ],
+  'a2': [
+    { name: 'Statue of Liberty', photo: require('../../assets/themes/unit-a2-1.webp') },
+  ],
   'es-a1': [
     { name: 'Bellas Artes', photo: require('../../assets/themes/unit-es-a1-1.webp') },
     { name: 'La Minerva', photo: require('../../assets/themes/unit-es-a1-2.webp') },

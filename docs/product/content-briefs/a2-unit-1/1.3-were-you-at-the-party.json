@@ -1,0 +1,869 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.3. Questions with was and were and short answers; every photo is reused from A1+ (no new photo). The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-3.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-3",
+    "title": "1.3 Were you at the party?",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-3",
+    "lesson_title": "Were you at the party?",
+    "sub_lesson_id": "1.3",
+    "sub_lesson_title": "Were you at the party?",
+    "goal": "Ask where someone was with Were you…? and Was she…?, and answer with Yes, I was. / No, I wasn't.",
+    "vocabulary": [
+      "Were you",
+      "Was she",
+      "Yes, I was",
+      "No, I wasn't"
+    ],
+    "review_vocabulary": [
+      "was",
+      "were",
+      "wasn't",
+      "weren't",
+      "yesterday",
+      "at",
+      "the party",
+      "home",
+      "work",
+      "the gym",
+      "the park",
+      "the pool",
+      "the restaurant",
+      "the hospital",
+      "he",
+      "she",
+      "they",
+      "Yes",
+      "No"
+    ],
+    "grammar_function": "Questions with was and were: the verb moves before the person (You were at the party. → Were you at the party?), as with Are you…? in A1. The short answer repeats only was or were (Yes, I was. / No, I wasn't.). Every reply card plays the question first, and its photo shows which answer is true; a No answer then says where the person was instead.",
+    "prerequisite": "A2 1.1 was and were, 1.2 wasn't and weren't; A1 Are you…? Yes, I am.",
+    "speaking_outcome": "The question rises at the end (Were you at the PARty?); the short answer falls (Yes, I WAS.). Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "exchange",
+        "targets": [
+          "Were you",
+          "Yes, I was"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Were you at the party? Yes, I was.",
+            "turns": [
+              "Were you at the party?",
+              "Yes, I was."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "exchange",
+        "targets": [
+          "Was she"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "Was she at home? No, she wasn't.",
+            "turns": [
+              "Was she at home?",
+              "No, she wasn't."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "exchange",
+        "targets": [
+          "No, I wasn't"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "Were you at work yesterday? No, I wasn't.",
+            "turns": [
+              "Were you at work yesterday?",
+              "No, I wasn't."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-were-you",
+      "text": "Were you at the party? Yes, I was.",
+      "es": "¿Estuviste en la fiesta? Sí, estuve.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "Were you at the party?",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp"
+        },
+        {
+          "text": "Yes, I was.",
+          "speaker": "luis",
+          "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp"
+        }
+      ]
+    },
+    {
+      "id": "l-was-she",
+      "text": "Was she at home? No, she wasn't.",
+      "es": "¿Estuvo ella en casa? No, no estuvo.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "Was she at home?",
+          "speaker": "co-teacher",
+          "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp"
+        },
+        {
+          "text": "No, she wasn't.",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp"
+        }
+      ]
+    },
+    {
+      "id": "l-no-i-wasnt",
+      "text": "Were you at work yesterday? No, I wasn't.",
+      "es": "¿Estuviste en el trabajo ayer? No, no estuve.",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "Were you at work yesterday?",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp"
+        },
+        {
+          "text": "No, I wasn't.",
+          "speaker": "ana",
+          "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp"
+        }
+      ]
+    },
+    {
+      "id": "q-party",
+      "text": "Were you at the party?",
+      "es": "¿Estuviste en la fiesta?",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-work",
+      "text": "Were you at work yesterday?",
+      "es": "¿Estuviste en el trabajo ayer?",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-she",
+      "text": "Was she at home yesterday?",
+      "es": "¿Estuvo ella en casa ayer?",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-diego",
+      "text": "Was Diego at the party?",
+      "es": "¿Estuvo Diego en la fiesta?",
+      "image": "/lesson-assets/a1plus-unit-4-y03-922f716aba71649a.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-they",
+      "text": "Were they at the pool?",
+      "es": "¿Estuvieron en la piscina?",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-luis",
+      "text": "Was Luis at the gym yesterday?",
+      "es": "¿Estuvo Luis en el gimnasio ayer?",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "a-luis",
+      "text": "Yes, I was.",
+      "es": "Sí, estuve.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "r-a-luis",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "question": "Were you at the party, Luis?",
+      "question_es": "¿Estuviste en la fiesta, Luis?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-ana",
+      "text": "No, I wasn't. I was at home.",
+      "es": "No, no estuve. Estuve en casa.",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "r-a-ana",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Were you at work yesterday, Ana?",
+      "question_es": "¿Estuviste en el trabajo ayer, Ana?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-luis-gym",
+      "text": "No, I wasn't. I was at the gym.",
+      "es": "No, no estuve. Estuve en el gimnasio.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "r-a-luis-gym",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "question": "Were you at the park yesterday, Luis?",
+      "question_es": "¿Estuviste en el parque ayer, Luis?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-diego",
+      "text": "No, I wasn't. I was at the restaurant.",
+      "es": "No, no estuve. Estuve en el restaurante.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "r-a-diego",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "diego",
+      "question": "Were you at home yesterday, Diego?",
+      "question_es": "¿Estuviste en casa ayer, Diego?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-sofia-work",
+      "text": "Yes, I was. I was at work.",
+      "es": "Sí, estuve. Estuve en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "r-a-sofia-work",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "sofia",
+      "question": "Were you at the hospital yesterday, Sofia?",
+      "question_es": "¿Estuviste en el hospital ayer, Sofía?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-sofia",
+      "text": "Yes, she was.",
+      "es": "Sí, estuvo.",
+      "image": "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp",
+      "kind": "r-a-sofia",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "Was she at the party?",
+      "question_es": "¿Estuvo ella en la fiesta?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-sofia-hosp",
+      "text": "No, she wasn't. She was at the hospital.",
+      "es": "No, no estuvo. Estuvo en el hospital.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "r-a-sofia-hosp",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "Was she at home yesterday?",
+      "question_es": "¿Estuvo ella en casa ayer?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-diego-party",
+      "text": "Yes, he was.",
+      "es": "Sí, estuvo.",
+      "image": "/lesson-assets/a1plus-unit-4-y03-922f716aba71649a.webp",
+      "kind": "r-a-diego-party",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "Was Diego at the party?",
+      "question_es": "¿Estuvo Diego en la fiesta?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-luis-home",
+      "text": "No, he wasn't. He was at home.",
+      "es": "No, no estuvo. Estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "r-a-luis-home",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "Was Luis at work yesterday?",
+      "question_es": "¿Estuvo Luis en el trabajo ayer?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-they",
+      "text": "Yes, they were.",
+      "es": "Sí, estuvieron.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "r-a-they",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "Were Sofia and Luis at the pool?",
+      "question_es": "¿Estuvieron Sofía y Luis en la piscina?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "a-they-park",
+      "text": "No, they weren't. They were at the park.",
+      "es": "No, no estuvieron. Estuvieron en el parque.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "r-a-they-park",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "Were they at work yesterday?",
+      "question_es": "¿Estuvieron en el trabajo ayer?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the question and changes Yes against No; work is a place here, not a second action.",
+        "conversational-response": "Yes against No to one question: the photo shows which answer is true."
+      }
+    },
+    {
+      "id": "p-luis",
+      "text": "Luis was at the party yesterday.",
+      "es": "Luis estuvo en la fiesta ayer.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "pic-luis",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "p-diego",
+      "text": "Diego was at the party yesterday.",
+      "es": "Diego estuvo en la fiesta ayer.",
+      "image": "/lesson-assets/a1plus-unit-4-y03-922f716aba71649a.webp",
+      "kind": "pic-diego",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "p-sofia",
+      "text": "Sofia wasn't at the party. She was at the hospital.",
+      "es": "Sofía no estuvo en la fiesta. Estuvo en el hospital.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "pic-sofia",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "lw-party",
+      "text": "Were you at the party yesterday?",
+      "es": "¿Estuviste en la fiesta ayer?",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "heard-party",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "action-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "conversational-response": "Listen sets the past against the present; the answer is what was heard.",
+        "reading-load": "Listen sets the past against the present; the answer is what was heard."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "lw-she",
+      "text": "Was she at home yesterday?",
+      "es": "¿Estuvo ella en casa ayer?",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "heard-she",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "action-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "conversational-response": "Listen sets the past against the present; the answer is what was heard.",
+        "reading-load": "Listen sets the past against the present; the answer is what was heard."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "lw-they",
+      "text": "Were they at the pool yesterday?",
+      "es": "¿Estuvieron en la piscina ayer?",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "heard-they",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "action-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "conversational-response": "Listen sets the past against the present; the answer is what was heard.",
+        "reading-load": "Listen sets the past against the present; the answer is what was heard."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-yes",
+      "text": "Yes, I was.",
+      "es": "Sí, estuve.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "luis",
+      "blanks": [
+        "I",
+        "was"
+      ]
+    },
+    {
+      "id": "u-no",
+      "text": "No, I wasn't.",
+      "es": "No, no estuve.",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    },
+    {
+      "id": "u-she",
+      "text": "Yes, she was.",
+      "es": "Sí, estuvo.",
+      "image": "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "q-she2",
+      "text": "Was she at the party?",
+      "es": "¿Estuvo ella en la fiesta?",
+      "image": "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-yes-work",
+      "text": "Yes, I was. I was at work.",
+      "es": "Sí, estuve. Estuve en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "sofia"
+    },
+    {
+      "id": "u-home",
+      "text": "No, I wasn't. I was at home.",
+      "es": "No, no estuve. Estuve en casa.",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    }
+  ],
+  "pool": [
+    {
+      "text": "Luis was at the gym yesterday.",
+      "es": "Luis estuvo en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "pic-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Luis was at home yesterday.",
+      "es": "Luis estuvo en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "pic-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was at the restaurant yesterday.",
+      "es": "Diego estuvo en el restaurante ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "pic-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Diego was at work yesterday.",
+      "es": "Diego estuvo en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p02-4f9df2712ec9cb2c.webp",
+      "kind": "pic-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia wasn't at the hospital. She was at the party.",
+      "es": "Sofía no estuvo en el hospital. Estuvo en la fiesta.",
+      "image": "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp",
+      "kind": "pic-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia wasn't at the hospital. She was at the park.",
+      "es": "Sofía no estuvo en el hospital. Estuvo en el parque.",
+      "image": "/lesson-assets/a1plus-unit-2-p03-fd066bfcbd288353.webp",
+      "kind": "pic-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Are you at the party today?",
+      "es": "¿Estás en la fiesta hoy?",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "heard-party",
+      "image_choices": false
+    },
+    {
+      "text": "Is she at home today?",
+      "es": "¿Está ella en casa hoy?",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "heard-she",
+      "image_choices": false
+    },
+    {
+      "text": "Are they at the pool today?",
+      "es": "¿Están en la piscina hoy?",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "heard-they",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I am.",
+      "es": "Sí, estoy.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "r-a-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, she is.",
+      "es": "Sí, está.",
+      "image": "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp",
+      "kind": "r-a-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, he is.",
+      "es": "Sí, está.",
+      "image": "/lesson-assets/a1plus-unit-4-y03-922f716aba71649a.webp",
+      "kind": "r-a-diego-party",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, they are.",
+      "es": "Sí, están.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "r-a-they",
+      "image_choices": false
+    },
+    {
+      "text": "No, I wasn't.",
+      "es": "No, no estuve.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "r-a-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I was. I was at work.",
+      "es": "Sí, estuve. Estuve en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "r-a-ana",
+      "image_choices": false
+    },
+    {
+      "text": "No, I wasn't. I was at the gym.",
+      "es": "No, no estuve. Estuve en el gimnasio.",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "r-a-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I was. I was at the park.",
+      "es": "Sí, estuve. Estuve en el parque.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "r-a-luis-gym",
+      "image_choices": false
+    },
+    {
+      "text": "No, I wasn't. I was at home.",
+      "es": "No, no estuve. Estuve en casa.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "r-a-luis-gym",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I was. I was at home.",
+      "es": "Sí, estuve. Estuve en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "r-a-diego",
+      "image_choices": false
+    },
+    {
+      "text": "No, I wasn't. I was at the hospital.",
+      "es": "No, no estuve. Estuve en el hospital.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "r-a-diego",
+      "image_choices": false
+    },
+    {
+      "text": "No, I wasn't. I was at home.",
+      "es": "No, no estuve. Estuve en casa.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "r-a-sofia-work",
+      "image_choices": false
+    },
+    {
+      "text": "No, I wasn't. I was at the park.",
+      "es": "No, no estuve. Estuve en el parque.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "r-a-sofia-work",
+      "image_choices": false
+    },
+    {
+      "text": "No, she wasn't.",
+      "es": "No, no estuvo.",
+      "image": "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp",
+      "kind": "r-a-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, she was. She was at home.",
+      "es": "Sí, estuvo. Estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "r-a-sofia-hosp",
+      "image_choices": false
+    },
+    {
+      "text": "No, she wasn't. She was at the park.",
+      "es": "No, no estuvo. Estuvo en el parque.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "r-a-sofia-hosp",
+      "image_choices": false
+    },
+    {
+      "text": "No, he wasn't.",
+      "es": "No, no estuvo.",
+      "image": "/lesson-assets/a1plus-unit-4-y03-922f716aba71649a.webp",
+      "kind": "r-a-diego-party",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, he was. He was at work.",
+      "es": "Sí, estuvo. Estuvo en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "r-a-luis-home",
+      "image_choices": false
+    },
+    {
+      "text": "No, he wasn't. He was at the gym.",
+      "es": "No, no estuvo. Estuvo en el gimnasio.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "r-a-luis-home",
+      "image_choices": false
+    },
+    {
+      "text": "No, they weren't.",
+      "es": "No, no estuvieron.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "r-a-they",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, they were. They were at work.",
+      "es": "Sí, estuvieron. Estuvieron en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "r-a-they-park",
+      "image_choices": false
+    },
+    {
+      "text": "No, they weren't. They were at the pool.",
+      "es": "No, no estuvieron. Estuvieron en la piscina.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "r-a-they-park",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 12,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-luis",
+      "a-luis",
+      "p-diego",
+      "a-ana",
+      "p-sofia",
+      "a-sofia",
+      "a-luis-gym",
+      "a-diego-party",
+      "a-sofia-hosp",
+      "a-they",
+      "a-luis-home",
+      "a-sofia-work"
+    ],
+    "Listen": [
+      "p-sofia",
+      "lw-party",
+      "a-diego",
+      "p-luis",
+      "a-they-park",
+      "lw-she",
+      "p-diego",
+      "a-sofia-work",
+      "lw-they",
+      "a-ana"
+    ],
+    "Speak": [
+      "q-party",
+      "u-yes",
+      "q-work",
+      "u-no",
+      "q-she",
+      "u-she",
+      "q-she2",
+      "u-yes-work"
+    ],
+    "Use": [
+      "q-party",
+      "q-work",
+      "q-she",
+      "u-yes",
+      "u-yes-work",
+      "u-no",
+      "q-they",
+      "u-home"
+    ]
+  }
+}

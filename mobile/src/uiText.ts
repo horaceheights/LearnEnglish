@@ -438,6 +438,7 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   'TU CAMINO': 'YOUR PATH',
   'Principiante': 'Beginner',
   'Sigue creciendo': 'Keep growing',
+  'Elemental': 'Elementary',
   '{percent}% · {count} unidades': '{percent}% · {count} units',
   '{level}: {percent}% · {count} unidades': '{level}: {percent}% · {count} units',
   // Daily goal card (2026-12-02)
@@ -827,6 +828,7 @@ export const UI_GERMAN: Readonly<Record<string, string>> = {
   "TU CAMINO": "DEIN WEG",
   "Principiante": "Anfänger",
   "Sigue creciendo": "Weiter wachsen",
+  "Elemental": "Grundstufe",
   "{percent}% · {count} unidades": "{percent}% · {count} Einheiten",
   "{level}: {percent}% · {count} unidades": "{level}: {percent}% · {count} Einheiten",
   "¡Vas a la mitad!": "Halb geschafft!",
@@ -1231,6 +1233,7 @@ export const UI_FRENCH: Readonly<Record<string, string>> = {
   "TU CAMINO": "TON PARCOURS",
   "Principiante": "Débutant",
   "Sigue creciendo": "Continue de progresser",
+  "Elemental": "Élémentaire",
   "{percent}% · {count} unidades": "{percent}% · {count} unités",
   "{level}: {percent}% · {count} unidades": "{level}: {percent}% · {count} unités",
   "¡Vas a la mitad!": "À mi-chemin !",

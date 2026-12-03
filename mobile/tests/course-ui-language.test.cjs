@@ -64,7 +64,7 @@ test('only courses for English speakers declare an English app language', () => 
     assert.equal(exported.uiLanguage, course.uiLanguage, course.id);
   }
   assert.equal(courses.find(course => course.id === 'de-a1').uiLanguage, 'en');
-  assert.deepEqual(courses.filter(course => !course.uiLanguage).map(course => course.id), ['a1', 'a1-plus']);
+  assert.deepEqual(courses.filter(course => !course.uiLanguage).map(course => course.id), ['a1', 'a1-plus', 'a2']);
 });
 
 test('each course names the language it teaches and its complete help languages', () => {
@@ -79,7 +79,7 @@ test('each course names the language it teaches and its complete help languages'
     assert.ok(course.helpLanguages.includes(course.uiLanguage || 'es'), `${course.id} must offer its default help language`);
   }
   assert.deepEqual(Object.fromEntries(courses.map(course => [course.id, [course.targetLanguage, course.helpLanguages]])), {
-    'a1': ['en', ['es']], 'a1-plus': ['en', ['es']], 'de-a1': ['de', ['en']], 'es-a1': ['es', ['en']], 'es-a1-plus': ['es', ['en']],
+    'a1': ['en', ['es']], 'a1-plus': ['en', ['es']], 'a2': ['en', ['es']], 'de-a1': ['de', ['en']], 'es-a1': ['es', ['en']], 'es-a1-plus': ['es', ['en']],
     'fr-a1': ['fr', ['en']],
     'it-a1': ['it', ['en']],
     'pt-a1': ['pt', ['en', 'es', 'de', 'fr']],
