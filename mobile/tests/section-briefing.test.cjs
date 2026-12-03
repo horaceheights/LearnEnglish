@@ -173,7 +173,7 @@ test('briefings follow forward progress only', () => {
     /openingBriefingShownRef\.current = Boolean\(savedRun\) \|\| nextCardIndex > 0 \|\| Boolean\(previouslyCompleted\)/,
     'A restored run resumes on its card instead of reopening the lesson briefing.',
   );
-  assert.match(screen, /\|\| isPageTurning\s+\|\| sectionBriefing/, 'Prompt audio waits behind a briefing.');
+  assert.match(screen, /\|\| isPageTurning\s+(?:\|\| missionChapterBreakHoldsAudio\s+)?\|\| sectionBriefing/, 'Prompt audio waits behind a briefing.');
   assert.match(
     screen,
     /if \(sectionBriefingRef\.current\) return;/,

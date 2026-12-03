@@ -163,7 +163,7 @@ test('every native prompt and microphone waits for the turn; only actual changes
   assert.match(screen, /onFinish: stopMissionSound/);
   assert.match(screen, /!usesMissionGameSurface\s+\|\| isPageTurning/);
   assert.match(screen, /isCompletedSectionPicker\s+\|\| isPageTurning/);
-  assert.match(screen, /pronunciationAutoplayReady=\{!isPageTurning\}/);
+  assert.match(screen, /pronunciationAutoplayReady=\{!isPageTurning && !missionChapterBreakHoldsAudio\}/);
   assert.match(screen, /accessibilityElementsHidden=\{isPageTurning\}/);
   assert.match(screen, /importantForAccessibility=\{isPageTurning \? 'no-hide-descendants' : 'auto'\}/);
   assert.match(screen, /isAppActive=\{isAppActive && cardAudio\.ready\}/);
