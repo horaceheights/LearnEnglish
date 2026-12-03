@@ -74,7 +74,9 @@ def normalize_learner_level(level: str | None) -> LearnerLevel:
     normalized = (level or "A1").upper().replace("-", "_").replace(" ", "_")
     if "PRE_A1" in normalized or "PREA1" in normalized:
         return "PRE_A1"
-    if "A1" in normalized:
+    # A2 keeps the beginner marks of A1 and A1+ until the user has tried it on the phone
+    # (user decision, 2026-12-03); A2+ and later levels get the stricter marks.
+    if "A1" in normalized or normalized == "A2":
         return "A1"
     return "A2_PLUS"
 
