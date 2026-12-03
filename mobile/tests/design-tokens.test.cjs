@@ -16,6 +16,7 @@ const MIGRATED = [
   'src/components/BrandHeader.tsx',
   'src/components/ContentDownloadsPanel.tsx',
   'src/components/DailyGoalCard.tsx',
+  'src/components/CourseLevelCards.tsx',
   'src/components/CourseDownloadBanner.tsx',
   'src/components/LegacyProgressImportDialog.tsx',
   'src/components/LessonPracticeEntry.tsx',
