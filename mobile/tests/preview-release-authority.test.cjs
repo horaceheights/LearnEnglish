@@ -152,6 +152,9 @@ test('main runs full integrity checks on pull requests and pushes', () => {
   assert.match(integritySource, new RegExp(`actions/setup-python@${pinnedActions.setupPython} # v6`));
   assert.match(integritySource, new RegExp(`actions/setup-node@${pinnedActions.setupNode} # v6`));
   assert.match(integritySource, /node mobile\/scripts\/verify-release-integrity\.cjs --repository-root \./);
+  // The upload record is checked in seconds, before any install (2026-12-02).
+  const recordCheck = integritySource.indexOf('python scripts/check_content_upload_record.py');
+  assert.ok(recordCheck > 0 && recordCheck < integritySource.indexOf('Install backend dependencies'));
   assert.match(integritySource, /python -m pip install --requirement backend\/requirements\.txt/);
   assert.match(integritySource, /working-directory: mobile[\s\S]*?run: npm ci/);
   assert.match(integritySource, /python -m unittest discover -s backend\/tests/);
@@ -686,6 +689,7 @@ test('CODEOWNERS protects the complete mobile release trust boundary', () => {
     '/docs/product/course-audio-upload-manifest.json',
     '/docs/product/media-upload-manifest.json',
     '/scripts/verify_cloudflare_media.py',
+    '/scripts/check_content_upload_record.py',
     '/backend/tests/test_release_status.py',
     '/mobile/tests/four-card-media-review.test.cjs',
     '/mobile/tests/preview-release-authority.test.cjs',
