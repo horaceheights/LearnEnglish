@@ -5,6 +5,8 @@ import { resultSummary, remainingReviewCards, type LessonResult } from '../lesso
 import { BrandBar } from './BrandHeader';
 import { LessonPracticeEntry } from './LessonPracticeEntry';
 import { practiceAfterLesson } from '../lessonPractice';
+import { NeoPracticeEntry } from './NeoPracticeEntry';
+import { neoAfterLesson } from '../neoPractice';
 import { colors, radii, spacing } from '../theme';
 import type { Lesson, LessonSummary } from '../types';
 import { AppText, Button, Card, Chip, LanguageThemeProvider, ScenePhoto, languageScene, useLanguageTheme, type ButtonVariant } from '../ui';
@@ -125,6 +127,7 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
           <Button disabled={actionsDisabled} label={ui(lang, 'Salir')} onPress={onExit} variant="ghost" />
         </View>
         {!summary.pending && lesson && practiceAfterLesson(lesson, catalog) ? <LessonPracticeEntry lesson={lesson} scope={result.userId + ":" + result.id} active={active} disabled={actionsDisabled || offline} onOpen={stopMissionSound} /> : null}
+        {!summary.pending && lesson && neoAfterLesson(lesson, catalog) ? <NeoPracticeEntry unitId={neoAfterLesson(lesson, catalog)} disabled={actionsDisabled || offline} onOpen={stopMissionSound} /> : null}
         {saving ? <ActivityIndicator accessibilityLabel="Guardando progreso" color={colors.teal[600]} /> : null}
         {offline && !saving && !error ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Tu progreso está guardado en este dispositivo. Se sincronizará cuando vuelva la conexión.')}</AppText> : null}
         {result.reviewAvailable === false && !summary.passed ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Este intento anterior no tiene el detalle de errores. Reintenta la lección para activar el repaso.')}</AppText> : null}
