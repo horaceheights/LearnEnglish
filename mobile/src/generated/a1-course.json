@@ -193850,37 +193850,61 @@
             "spanish_translation": "Aqu\u00ed tienes."
           }
         ],
-        "audio_text": "No, thank you.",
+        "audio_text": "Do you want a bag? No, thank you.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "No, gracias.",
-        "pedagogy_note": "audio-to-English retrieval without a picture",
-        "audio_speaker": "female-character",
+        "pedagogy_note": "audio-to-English retrieval without a picture (the question plays first, 2026-12-03)",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "Do you want a bag?",
+            "speaker_role": "male-character",
+            "image_url": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+          },
+          {
+            "text": "No, thank you.",
+            "speaker_role": "female-character",
+            "image_url": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+          }
+        ],
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "lesson-5-9-unit-5-review-c034-prompt-4f59fa4ed590c2660790",
-            "purpose": "prompt",
+            "id": "lesson-5-9-unit-5-review-c034-prompt-turn-1-9e6a53f0c511d7d789ed",
+            "purpose": "prompt-turn-1",
+            "text": "Do you want a bag?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "male-character",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "lesson-5-9-unit-5-review-c034-prompt-turn-2-6850768442921d39594b",
+            "purpose": "prompt-turn-2",
             "text": "No, thank you.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:d01b96e60f94ef219884",
+            "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
             "semantic_role": "teacher",
             "speaker_role": "female-character",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           },
           {
-            "id": "lesson-5-9-unit-5-review-c034-answer-1e1196a3af851b1858d9",
+            "id": "lesson-5-9-unit-5-review-c034-answer-e926de4102510ba0854a",
             "purpose": "answer",
             "text": "No, thank you.",
             "mode": "prompt",
             "variant": "answer",
             "image_ref": "text-only:d01b96e60f94ef219884",
             "semantic_role": "answer",
-            "speaker_role": "female-character",
+            "speaker_role": "answer",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1
           }
@@ -222714,14 +222738,19 @@
             "spanish_translation": "Necesito agua."
           }
         ],
-        "audio_text": "Sorry, no. I need help.",
+        "audio_text": "Excuse me. Can you help me? Sorry, no. I need help.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Escucha y elige.",
-        "pedagogy_note": "Story beat 03: I need help.",
+        "pedagogy_note": "Story beat 03: I need help (the question plays first, 2026-12-03)",
         "audio_speaker": null,
         "answer_audio_speaker": null,
         "audio_turns": [
+          {
+            "text": "Excuse me. Can you help me?",
+            "speaker_role": "ana",
+            "image_url": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp"
+          },
           {
             "text": "Sorry, no.",
             "speaker_role": "female-character",
@@ -222737,8 +222766,20 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "lesson-6-7-simple-requests-c016-prompt-turn-1-afb98a9dfec5435303b1",
+            "id": "lesson-6-7-simple-requests-c016-prompt-turn-1-c334dfedcd1f5b206032",
             "purpose": "prompt-turn-1",
+            "text": "Excuse me. Can you help me?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "ana",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "lesson-6-7-simple-requests-c016-prompt-turn-2-cb00d1a50613c5b6ce61",
+            "purpose": "prompt-turn-2",
             "text": "Sorry, no.",
             "mode": "prompt",
             "variant": "prompt",
@@ -222749,8 +222790,8 @@
             "revision": 1
           },
           {
-            "id": "lesson-6-7-simple-requests-c016-prompt-turn-2-e1a55479c7913b02b110",
-            "purpose": "prompt-turn-2",
+            "id": "lesson-6-7-simple-requests-c016-prompt-turn-3-b60a3fbb2583c2ec18c3",
+            "purpose": "prompt-turn-3",
             "text": "I need help.",
             "mode": "prompt",
             "variant": "prompt",
@@ -256103,36 +256144,48 @@
             "label": null
           }
         ],
-        "audio_text": "Sorry, no. I am tired.",
+        "audio_text": "Do you want to play football? Sorry, no. I am tired.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Lo siento, no. Estoy cansado.",
-        "pedagogy_note": "Approved beat decline: Sorry, no. I am tired.",
-        "audio_speaker": "luis",
+        "pedagogy_note": "Approved beat decline: Sorry, no. I am tired (the question plays first, 2026-12-03)",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "Do you want to play football?",
+            "speaker_role": "sofia",
+            "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+          },
+          {
+            "text": "Sorry, no. I am tired.",
+            "speaker_role": "luis",
+            "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+          }
+        ],
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "lesson-7-7-invitations-and-responses-c020-prompt-d8ef6d48043a7884cf12",
-            "purpose": "prompt",
+            "id": "lesson-7-7-invitations-and-responses-c020-prompt-turn-1-6157082fb51e0099660d",
+            "purpose": "prompt-turn-1",
+            "text": "Do you want to play football?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "sofia",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "lesson-7-7-invitations-and-responses-c020-prompt-turn-2-da40535ac58231e3315d",
+            "purpose": "prompt-turn-2",
             "text": "Sorry, no. I am tired.",
             "mode": "prompt",
             "variant": "prompt",
             "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
             "semantic_role": "teacher",
-            "speaker_role": "luis",
-            "profile_id": "a1-elevenlabs-character-cast-v1",
-            "revision": 1
-          },
-          {
-            "id": "lesson-7-7-invitations-and-responses-c020-answer-01e609d390f3716fa4e0",
-            "purpose": "answer",
-            "text": "Sorry, no. I am tired.",
-            "mode": "prompt",
-            "variant": "answer",
-            "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-            "semantic_role": "answer",
             "speaker_role": "luis",
             "profile_id": "a1-elevenlabs-character-cast-v1",
             "revision": 1

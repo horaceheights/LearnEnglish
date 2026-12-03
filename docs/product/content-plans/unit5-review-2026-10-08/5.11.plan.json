@@ -1030,9 +1030,34 @@
         }
       ],
       "spanish_translation": "No, gracias.",
-      "pedagogy_note": "audio-to-English retrieval without a picture",
-      "audio_speaker": "female-character",
-      "answer": 1
+      "audio_turns": [
+        {
+          "text": "Do you want a bag?",
+          "speaker_role": "male-character",
+          "image_url": "a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "No, thank you.",
+          "speaker_role": "female-character",
+          "image_url": "a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
+      "pedagogy_note": "audio-to-English retrieval without a picture (the question plays first, 2026-12-03)",
+      "answer": 1,
+      "field_order": [
+        "slide_id",
+        "interaction_type",
+        "prompt",
+        "stage",
+        "correct_option_id",
+        "options",
+        "audio_text",
+        "answer_audio_text",
+        "prompt_image_url",
+        "spanish_translation",
+        "audio_turns",
+        "pedagogy_note"
+      ]
     },
     {
       "recipe": "choice",

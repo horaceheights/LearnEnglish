@@ -10676,7 +10676,18 @@
         "audio_speaker": "pt-teacher"
       },
       "N15": {
-        "audio_speaker": "pt-teacher"
+        "audio_turns": [
+          {
+            "speaker_role": "pt-co-teacher",
+            "text": "Você quer uma bolsa?"
+          },
+          {
+            "speaker_role": "pt-teacher",
+            "text": "Não, obrigado."
+          }
+        ],
+        "audio_speaker": null,
+        "answer_audio_speaker": "pt-teacher"
       },
       "N16": {
         "audio_turns": [
@@ -12833,6 +12844,10 @@
       },
       "A3": {
         "audio_turns": [
+          {
+            "speaker_role": "pt-teacher",
+            "text": "Com licença. Você pode me ajudar?"
+          },
           {
             "speaker_role": "pt-teacher",
             "text": "Desculpe, não."
@@ -18485,7 +18500,18 @@
         "answer_audio_speaker": "pt-co-teacher"
       },
       "A4": {
-        "audio_speaker": "pt-co-teacher"
+        "audio_turns": [
+          {
+            "speaker_role": "pt-teacher",
+            "text": "Você quer jogar futebol?"
+          },
+          {
+            "speaker_role": "pt-co-teacher",
+            "text": "Desculpe, não. Estou cansado."
+          }
+        ],
+        "audio_speaker": null,
+        "answer_audio_speaker": "pt-co-teacher"
       },
       "A5": {
         "audio_turns": [

@@ -1919,37 +1919,61 @@
           "spanish_translation": "Aqu\u00ed tienes."
         }
       ],
-      "audio_text": "No, thank you.",
+      "audio_text": "Do you want a bag? No, thank you.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "No, gracias.",
-      "pedagogy_note": "audio-to-English retrieval without a picture",
-      "audio_speaker": "female-character",
+      "pedagogy_note": "audio-to-English retrieval without a picture (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Do you want a bag?",
+          "speaker_role": "male-character",
+          "image_url": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "No, thank you.",
+          "speaker_role": "female-character",
+          "image_url": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "lesson-5-9-unit-5-review-c034-prompt-4f59fa4ed590c2660790",
-          "purpose": "prompt",
+          "id": "lesson-5-9-unit-5-review-c034-prompt-turn-1-9e6a53f0c511d7d789ed",
+          "purpose": "prompt-turn-1",
+          "text": "Do you want a bag?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "male-character",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "lesson-5-9-unit-5-review-c034-prompt-turn-2-6850768442921d39594b",
+          "purpose": "prompt-turn-2",
           "text": "No, thank you.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:d01b96e60f94ef219884",
+          "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
           "semantic_role": "teacher",
           "speaker_role": "female-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "lesson-5-9-unit-5-review-c034-answer-1e1196a3af851b1858d9",
+          "id": "lesson-5-9-unit-5-review-c034-answer-e926de4102510ba0854a",
           "purpose": "answer",
           "text": "No, thank you.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "text-only:d01b96e60f94ef219884",
           "semantic_role": "answer",
-          "speaker_role": "female-character",
+          "speaker_role": "answer",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }

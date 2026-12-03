@@ -90,9 +90,11 @@ EXACT_ROLE_CHANGES = {}
 # 2026-11-15: coverage-gap lessons 5.13 More Food and 5.14 At the Table (Ana and narrator fields).
 # 2026-11-16: the last seven gap lessons (3.14, 6.13, 7.9 to 7.13) and their review cards (+189).
 # 2026-11-18: 7.9 gained good and bad (It is a good/bad day.); its Ana and Luis lines moved (-3).
-EXPECTED_EXPLICIT_ASSIGNMENT_COUNT = 2906
+# 2026-12-03: 5.9 N15 and 7.7 A4 play the question before the reply as turns, so their
+# single audio_speaker goes (-2).
+EXPECTED_EXPLICIT_ASSIGNMENT_COUNT = 2904
 EXPECTED_FINAL_ASSIGNMENTS_SHA256 = (
-    "cf6344def3e3c3a81ba1662f5c415e13736e8333505c21993366834adc45217f"
+    "7349edf58532922f3fc73ebd10608fcfb240e471a90f070afd47a3e8083bc55b"
 )
 
 

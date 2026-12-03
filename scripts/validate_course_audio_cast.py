@@ -354,7 +354,7 @@ ASSIGNMENT_GROUPS: dict[str, list[tuple[str, str, str]]] = {
     "lesson-5-9-unit-5-review": [
         ('answer_audio_speaker', 'female-character', 'R4 U2 U7'),
         ('answer_audio_speaker', 'male-character', 'R3 R10 R11 U4 U8'),
-        ('audio_speaker', 'female-character', 'L5 L8 R3 R5 R10 N3 N9 N11 N14 N15 N17 N18 N19 S4 S5 S7 U2 U7'),
+        ('audio_speaker', 'female-character', 'L5 L8 R3 R5 R10 N3 N9 N11 N14 N17 N18 N19 S4 S5 S7 U2 U7'),
         ('audio_speaker', 'luis', 'R9'),
         ('audio_speaker', 'male-character', 'L6 L7 N5 N7 N8 S3 S6 U4 U6 U8'),
     ],
@@ -513,7 +513,7 @@ ASSIGNMENT_GROUPS: dict[str, list[tuple[str, str, str]]] = {
         ('answer_audio_speaker', 'luis', 'U2 U4 U6 U7'),
         ('answer_audio_speaker', 'sofia', 'U3 U5 U8'),
         ('audio_speaker', 'ana', 'L1 R1 R2 S1 U1'),
-        ('audio_speaker', 'luis', 'L2 L5 R4 R7 R9 A4 S2 S4 S6 S7 S9 U2 U4 U6 U7'),
+        ('audio_speaker', 'luis', 'L2 L5 R4 R7 R9 S2 S4 S6 S7 S9 U2 U4 U6 U7'),
         ('audio_speaker', 'sofia', 'L3 L4 L6 L7 R3 R5 R6 R8 S3 S5 S8 U3 U5 U8'),
     ],
     'lesson-7-8-help-and-important-phrases': [

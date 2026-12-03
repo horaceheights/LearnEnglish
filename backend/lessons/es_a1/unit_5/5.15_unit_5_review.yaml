@@ -1010,12 +1010,24 @@
           "spanish_translation": "Here you are."
         }
       ],
-      "audio_text": "No, gracias.",
+      "audio_text": "¿Quiere una bolsa? No, gracias.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "No, thank you.",
-      "pedagogy_note": "audio-to-English retrieval without a picture",
-      "audio_speaker": "es-teacher",
+      "audio_turns": [
+        {
+          "text": "¿Quiere una bolsa?",
+          "speaker_role": "es-co-teacher",
+          "image_url": "a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "No, gracias.",
+          "speaker_role": "es-teacher",
+          "image_url": "a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
+      "pedagogy_note": "audio-to-English retrieval without a picture (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
       "target_language": "es"
     },
     {
