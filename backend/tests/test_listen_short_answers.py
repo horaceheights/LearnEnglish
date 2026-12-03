@@ -17,11 +17,20 @@ from scripts.content_engine.plan import compose_lesson
 ROOT = Path(__file__).resolve().parents[2]
 BRIEF = ROOT / "docs/product/content-briefs/a1plus-unit-6/6.9-can-i-swim-here.json"
 # The courses whose Listen cards were fixed; a reply opener in each target language.
+# A reply is "Yes, …", "No, …" or "Sorry, …" in each language: a negative sentence
+# ("No me gusta la leche.") has no comma and stands on its own.
 CHECKED_COURSES = {
-    "backend/lessons/a1_plus": re.compile(r"^\s*(?:yes|no)\s*,", re.IGNORECASE),
-    "backend/lessons/es_a1_plus": re.compile(r"^\s*(?:s[ií]|no)\s*,", re.IGNORECASE),
+    "backend/lessons/a1_plus": re.compile(r"^\s*(?:yes|no|sorry)\s*,", re.IGNORECASE),
+    "backend/lessons/es_a1_plus": re.compile(r"^\s*(?:s[ií]|no|lo siento)\s*,", re.IGNORECASE),
     # German A1 5.15 N15, 6.10 A3 and 7.7 A4 (user request 2026-12-02).
-    "backend/lessons/de_a1": re.compile(r"^\s*(?:ja|nein)\s*,", re.IGNORECASE),
+    "backend/lessons/de_a1": re.compile(r"^\s*(?:ja|nein|tut mir leid)\s*,", re.IGNORECASE),
+    # English A1 5.9 N15, 6.7 A3, 7.7 A4 and the same three cards in Spanish, French,
+    # Italian and Portuguese A1 (user request 2026-12-03).
+    "backend/lessons/unit_*": re.compile(r"^\s*(?:yes|no|sorry)\s*,", re.IGNORECASE),
+    "backend/lessons/es_a1": re.compile(r"^\s*(?:s[ií]|no|lo siento)\s*,", re.IGNORECASE),
+    "backend/lessons/fr_a1": re.compile(r"^\s*(?:oui|non|d[ée]sol[ée]e?)\s*,", re.IGNORECASE),
+    "backend/lessons/it_a1": re.compile(r"^\s*(?:s[ìi]|no|mi dispiace)\s*,", re.IGNORECASE),
+    "backend/lessons/pt_a1": re.compile(r"^\s*(?:sim|n[ãa]o|desculpe)\s*,", re.IGNORECASE),
 }
 
 
@@ -73,10 +82,11 @@ class ListenShortAnswerTests(unittest.TestCase):
         self.assertFalse(short_answer({"text": "No."}))
         self.assertTrue(short_answer({"text": "No, thank you."}))
         self.assertTrue(short_answer({"text": "Yes, I do. This one is red."}))
+        self.assertTrue(short_answer({"text": "Sorry, I'm busy today."}))
 
     def test_installed_listen_cards_never_play_a_bare_short_answer(self):
         for root, opener in CHECKED_COURSES.items():
-            paths = sorted((ROOT / root).rglob("*.yaml"))
+            paths = sorted(path for folder in ROOT.glob(root) for path in folder.rglob("*.yaml"))
             self.assertGreater(len(paths), 10, root)
             for path in paths:
                 lesson = yaml.safe_load(path.read_text(encoding="utf-8"))
