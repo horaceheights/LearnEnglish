@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "pack": "a2-unit-1-lessons-1-6-1-10-photos",
+  "revision": 1,
+  "output_namespace": "unit-1-lesson-v2610",
+  "authorization": "2026-12-03: the user asked to build A2 Unit 1 (\"yes lets build it, we can use elevenlabs v4 for audio ... for image we have credit for gemini flash\") and then to \"continue with batch B, lessons 1.6 to 1.10\". Gemini 2.5 Flash is the approved image model for every photo (2026-11-17).",
+  "image_settings": {
+    "provider": "google-gemini",
+    "model": "gemini-2.5-flash-image",
+    "aspect_ratio": "3:2",
+    "image_size": "1K",
+    "runtime_size": "1536x1024",
+    "runtime_format": "webp",
+    "n": 1
+  },
+  "production": {
+    "price_per_image_usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+    "planned_images": 18,
+    "expected_cost_usd": "0.70",
+    "requested_ceiling_usd": "1.20",
+    "ceiling_note": "The renderer reserves US$0.20 before each request; the expected spend is about US$0.70, with room for at most a few remakes.",
+    "no_automatic_retries": true,
+    "order": "Personality photos first (f01-f08), then the year cards (y00-y07), then m01 and m02; inspect each at 900/360/250/180 px and in the centered 4:5 crop. stayed (Ana with her uncle, grandparents and aunt, A1+ 1.x k01/k02/k04), traveled (A1+ 6 airport and station photos), life and Sofia's friendly welcome (A1+ 7 i01) are reused photos."
+  },
+  "shared_prompts": {
+    "photo": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.",
+    "numeral_photo": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail; NOT an illustration, 3D render, collage, split panel or app UI. Full-bleed 3:2 landscape; no frames, padding, vignette, watermark or captions. The ONLY writing anywhere in the photo is the four-digit year on the card, printed exactly as given, in one line, in large bold black digits that fill most of the card's width, with nothing else on the card (no words, no other numbers). No signs, posters, logos or text in the background. Every visible hand has five natural fingers.",
+    "safe_center": "Keep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.",
+    "one_trait": "The person's character must be obvious at a glance from what they are doing and their face; nothing in the photo suggests a different trait."
+  },
+  "assets": [
+    {
+      "id": "f01-sister-funny",
+      "order": 1,
+      "item": "My sister is funny. (1.6, 1.7: What is your sister like? She is funny.)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Image 1 shows Ana (left) and her younger sister (right). Keep both faces, hair, skin tones and builds exactly, and their clothes: Ana's sage-green overshirt over a white top, the sister's coral T-shirt and long black ponytail. Create a new photograph in their bright family living room in the afternoon. The younger sister wears big round toy party glasses with a pink plastic nose and a black fake mustache attached, and makes a silly face with her eyebrows raised and her cheeks puffed. Ana, sitting next to her on the sofa, laughs out loud with her head tilted back and one hand on her chest. Both are seen from the head to the waist, faces in three-quarter view and sharp. Only these two people are in the photo.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-1-g03-8a7645cb8c2f616c.webp",
+        "sha256": "8a7645cb8c2f616cacfa6397ddfcdb06e05e8b34c1c670fd96d43bd21a3b7e08",
+        "observed_description": "A1+ 1.5's Ana (left: long dark wavy hair, sage-green overshirt over a white top, jeans) with her arm around her younger sister (right: teenager, long black ponytail, coral T-shirt, jeans) in a sunny garden with a white fence."
+      }
+    },
+    {
+      "id": "f02-diego-quiet",
+      "order": 2,
+      "item": "Diego is quiet. (1.6)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Image 1 shows Diego. Keep his face, dark wavy hair, full dark beard, skin tone and build exactly, and his burgundy button shirt. Create a new photograph at a busy outdoor cafe table in the evening. Three friends (two women and a man, none of them looking like Diego) talk loudly at the same time with big open mouths and waving hands. Diego sits at the same table in the middle of the photo, completely calm: his mouth is closed, he holds a white coffee cup in both hands and simply listens with a small gentle smile. Diego is in sharp focus; the friends are lively and slightly softer. Everybody is seen from the head to the waist.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+        "sha256": "c38f57d7dfd479f05dfd3d6fbe9d58aba6e4369b543fc5f891f629186bf7a210",
+        "observed_description": "Diego alone in a white hallway: short dark wavy hair, full dark beard, burgundy button shirt, a grey backpack over one shoulder, smiling."
+      }
+    },
+    {
+      "id": "f03-boy-shy",
+      "order": 3,
+      "item": "The boy is shy. (1.6)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Create a photograph at the front door of a family home on a sunny day. A boy of about five with short brown hair, a yellow T-shirt and blue shorts hides behind his father's legs and peeks out shyly with only half of his face showing, his chin down and his hands holding his father's trousers. His father (about thirty-five, short black hair, grey T-shirt, jeans) stands relaxed and smiles. A friendly woman neighbor in a green dress, seen from the side on the left, bends down a little and waves hello to the boy. The boy's shy face is the clearest thing in the photo. Only these three people are in the photo."
+    },
+    {
+      "id": "f04-grandfather-kind",
+      "order": 4,
+      "item": "My grandfather is kind. (1.6)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Image 1 shows Ana's grandfather. Keep his face, white hair, skin tone and build exactly, and his white guayabera shirt and brown trousers. Create a new photograph on the sunny sidewalk in front of his orange house with green doors. A girl of about seven fell off her small blue bicycle; the bicycle lies on the sidewalk next to her. The grandfather has put his wooden cane against the wall and bends down beside her; he gently holds her hand to help her stand up and gives her a warm, caring smile. The girl looks up at him, no longer crying. Both are seen full length and large in the frame. Only these two people are in the photo.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-1-p05-de544823923ab1f0.webp",
+        "sha256": "de544823923ab1f0ee5bd3ed5b9a864c9f6fda88d596fd4a411ec6a8be63c872",
+        "observed_description": "Ana's grandfather sits on a wooden bench in front of an orange house with green doors: white hair, white guayabera shirt, brown trousers, both hands on a wooden cane, smiling."
+      }
+    },
+    {
+      "id": "f05-luis-friendly",
+      "order": 5,
+      "item": "Luis is friendly. (1.6)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Image 1 shows Luis. Keep his face, short black hair, skin tone and build exactly, and his navy crew-neck T-shirt. Create a new photograph on a quiet sunny street with small front gardens. Luis stands at the low white picket fence of his front garden and gives a big open-hand wave and a wide warm smile to a couple of new neighbors walking past on the sidewalk with a small brown dog; the neighbors (a man and a woman of about forty, seen in three-quarter view) smile and wave back. Luis is in the center, seen from the head to the knees. Only these three people and the dog are in the photo.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-6-p03-8512e54e83af7341.webp",
+        "sha256": "8512e54e83af7341f9f0f1ecf52dab962102f1eca05c8819a5521800bbbe0419",
+        "observed_description": "Luis at a cash machine in a grey stone wall: short black hair, clean-shaven, navy crew-neck T-shirt, taking banknotes, smiling at the camera."
+      }
+    },
+    {
+      "id": "f06-teacher-serious",
+      "order": 6,
+      "item": "The teacher was serious. (1.6, 1.7: What was your teacher like? He was serious.)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Create a photograph in a plain school classroom. A male teacher of about fifty-five with short grey hair, rectangular glasses, a white shirt, a dark tie and a grey vest stands in front of a completely blank dark-green chalkboard with his arms crossed. He looks straight ahead at the class (slightly off camera) with a very serious face: no smile, straight mouth, eyebrows slightly lowered. He is not angry, just strict and serious. The tops of two students' heads are softly out of focus in the lower foreground. The board has no writing at all."
+    },
+    {
+      "id": "f07-brother-lazy",
+      "order": 7,
+      "item": "His brother is lazy. (1.7)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Image 1 shows Diego (left) and his brother (right). Keep both faces, hair, skin tones and builds exactly. Diego wears his burgundy button shirt (no blazer); his brother wears his loose white linen shirt and grey trousers. Create a new photograph in a messy living room on a Saturday morning. The brother lies stretched out on the sofa with his bare feet up on the armrest, holding a TV remote on his chest and yawning; empty snack bags, a pizza box and clothes are on the floor and the coffee table. Diego stands next to the sofa holding a vacuum cleaner and a full laundry basket, looking down at his brother with an annoyed, tired face. Both are fully visible. Only these two people are in the photo. The TV screen is not visible.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-1-g07-a86a53af0604c407.webp",
+        "sha256": "a86a53af0604c407c82d1b48964bece550a3c50a50d1c9925fb240b69111f843",
+        "observed_description": "Diego (left: dark wavy hair, full beard, navy blazer over a burgundy shirt) with his arm around his brother (right: short dark hair, light stubble, loose white linen shirt, grey trousers) in a sunny Spanish street."
+      }
+    },
+    {
+      "id": "f08-luis-polite",
+      "order": 8,
+      "item": "Luis is polite. (1.7)",
+      "shared": [
+        "photo",
+        "safe_center",
+        "one_trait"
+      ],
+      "prompt": "Image 1 shows Luis. Keep his face, short black hair, skin tone and build exactly. He wears a light-blue button shirt tucked into dark trousers. Create a new photograph at the open front door of an older woman's home. Luis, standing on the doorstep and holding a small bouquet of flowers in his left hand, bows his head slightly and shakes the hand of the woman (about seventy, short white hair, lavender cardigan) with his right hand, with a respectful, warm smile. She smiles back, pleased. Both faces are in three-quarter view, seen from the head to the waist. Only these two people are in the photo.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-6-p03-8512e54e83af7341.webp",
+        "sha256": "8512e54e83af7341f9f0f1ecf52dab962102f1eca05c8819a5521800bbbe0419",
+        "observed_description": "Luis at a cash machine in a grey stone wall: short black hair, clean-shaven, navy crew-neck T-shirt, taking banknotes, smiling at the camera."
+      }
+    },
+    {
+      "id": "y00-card-1000",
+      "order": 9,
+      "item": "One thousand. (1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows a man holding a numeral card. Keep the man, his face, hair, beard, light-blue shirt, the pose of his hands, the white card's size and position, and the whole community-center lobby with the people behind him exactly as they are. Change only the writing on the card: it now shows the number 1000, printed as the four digits 1 0 0 0 in large bold black type across the card, with no comma or space.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_number_card_07_v1.webp",
+        "sha256": "203098ea994540222d35bbafb53f5bd3bf0e4a4aaa467817d8820e01cf5e8492",
+        "observed_description": "A1's numeral card: a man of about forty (short dark hair, trimmed beard, light-blue button shirt) holds one white card with a large black 7 at chest height in a bright community-center lobby; people wait at a desk behind him."
+      }
+    },
+    {
+      "id": "y01-card-1985",
+      "order": 10,
+      "item": "He was born in nineteen eighty-five. (1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows a man holding a numeral card. Keep the man, his face, hair, beard, light-blue shirt, the pose of his hands, the white card's size and position, and the whole community-center lobby with the people behind him exactly as they are. Change only the writing on the card: it now shows the year 1985, printed as the four digits 1 9 8 5 in large bold black type across the card.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_number_card_07_v1.webp",
+        "sha256": "203098ea994540222d35bbafb53f5bd3bf0e4a4aaa467817d8820e01cf5e8492",
+        "observed_description": "A1's numeral card: a man of about forty (short dark hair, trimmed beard, light-blue button shirt) holds one white card with a large black 7 at chest height in a bright community-center lobby; people wait at a desk behind him."
+      }
+    },
+    {
+      "id": "y02-card-1998",
+      "order": 11,
+      "item": "She was born in nineteen ninety-eight. (1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Create a photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind. A woman of about twenty-eight with shoulder-length straight brown hair, a mustard-yellow sweater and small gold earrings stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 1998, printed as the four digits 1 9 9 8 in large bold black type across the card. She is seen from the head to the waist and the card is sharp and fully visible."
+    },
+    {
+      "id": "y03-ana-2006",
+      "order": 12,
+      "item": "I was born in two thousand six. (Ana, 1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows Ana. Keep her face, long dark wavy hair, skin tone and build exactly, and her sage-green overshirt over a white top. Create a new photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind. Ana stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 2006, printed as the four digits 2 0 0 6 in large bold black type across the card. She is seen from the head to the waist and the card is sharp and fully visible.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+        "sha256": "e2dd0a3d8734b085493a513a04ccf32c5c90849cef81308c2a30dc26291987e9",
+        "observed_description": "Ana alone in a sunny park, looking back over her shoulder: long dark wavy hair, sage-green overshirt with rolled sleeves, jeans, smiling."
+      }
+    },
+    {
+      "id": "y04-luis-2008",
+      "order": 13,
+      "item": "I was born in two thousand eight. (Luis, 1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows Luis. Keep his face, short black hair, skin tone and build exactly, and his navy crew-neck T-shirt. Create a new photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind. Luis stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 2008, printed as the four digits 2 0 0 8 in large bold black type across the card. He is seen from the head to the waist and the card is sharp and fully visible.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-6-p03-8512e54e83af7341.webp",
+        "sha256": "8512e54e83af7341f9f0f1ecf52dab962102f1eca05c8819a5521800bbbe0419",
+        "observed_description": "Luis at a cash machine in a grey stone wall: short black hair, clean-shaven, navy crew-neck T-shirt, taking banknotes, smiling at the camera."
+      }
+    },
+    {
+      "id": "y05-woman-1966",
+      "order": 14,
+      "item": "She was born in nineteen sixty-six. (1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows a woman of sixty. Keep her face, short curly grey hair, skin tone and build exactly, and her cream cable-knit cardigan over a floral blouse. Create a new photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind; there is no cake. She stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 1966, printed as the four digits 1 9 6 6 in large bold black type across the card. She is seen from the head to the waist and the card is sharp and fully visible.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u5_tens_age_60_v1.webp",
+        "sha256": "4954a9b86beb6780af404b34b3688e293c6b644d8842806c34199288ac76e660",
+        "observed_description": "A1 5.12's woman of sixty: short curly grey hair, cream cable-knit cardigan over a floral blouse, smiling behind a white cake with blue 6 and 0 candles at a dining table."
+      }
+    },
+    {
+      "id": "y06-boy-2015",
+      "order": 15,
+      "item": "He was born in two thousand fifteen. (1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows a boy of eleven. Keep his face, short straight black hair, skin tone and build exactly, and his green T-shirt. Create a new photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind; there is no cake. The boy stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 2015, printed as the four digits 2 0 1 5 in large bold black type across the card. He is seen from the head to the waist and the card is sharp and fully visible.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u3_age_11_boy_v1.webp",
+        "sha256": "c906187b7b160e642cec90c05c1f34d6413bbe304e1ab931bf621f6ed4520fd1",
+        "observed_description": "A1 3.5's boy of eleven: short straight black hair, green T-shirt, smiling behind a white cake with blue 1 and 1 candles at a wooden dining table."
+      }
+    },
+    {
+      "id": "y07-girl-2010",
+      "order": 16,
+      "item": "She was born in two thousand ten. (1.8)",
+      "shared": [
+        "numeral_photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows a girl of sixteen. Keep her face, big curly black hair, skin tone and build exactly, and her purple T-shirt. Create a new photograph in a bright community-center lobby with a reception desk and a few people waiting, softly out of focus behind; there is no cake. The girl stands facing the camera, smiling, and holds one white card at chest height with both hands. The card shows the year 2010, printed as the four digits 2 0 1 0 in large bold black type across the card. She is seen from the head to the waist and the card is sharp and fully visible.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u3_age_16_girl_v1.webp",
+        "sha256": "03410f22547ddcf3a9589f69ec0eeafcb9ed91e280d690cc98ded69caaa1409e",
+        "observed_description": "A1 3.6's girl of sixteen: big curly black hair, purple T-shirt, smiling behind a white cake with blue 1 and 6 candles at a wooden dining table."
+      }
+    },
+    {
+      "id": "m01-aunt-moved-canada",
+      "order": 17,
+      "item": "Her aunt moved to Canada. (1.9, 1.10: She moved to Canada sixteen years ago.)",
+      "shared": [
+        "photo",
+        "safe_center"
+      ],
+      "prompt": "Image 1 shows Ana's aunt (right) in front of her house in Canada, with Ana (left). Use only the aunt: keep her face, shoulder-length dark hair, skin tone and build exactly, but make her look about fifteen years younger, with no grey in her hair; she wears jeans and a plain burgundy sweater. Keep the red-brick house with the white porch and the Canadian flag by the door, but the tree is green (summer) and the front garden is bare and new. Create a new photograph of moving day: a plain white moving truck with no writing is parked at the curb with its back door open, and the aunt carries a big closed cardboard moving box up the path to the porch, smiling with excitement. Three more closed cardboard boxes and a rolled rug wait on the grass. Nobody else is in the photo. The boxes have no writing.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+        "sha256": "74c66f74ce4ad390a132a28be8e6112b4f8f0504ee26f2dc016c39093f34295b",
+        "observed_description": "Ana (left, sage overshirt, navy suitcase) visits her aunt (right: shoulder-length dark hair with grey strands, burgundy cardigan over a cream blouse, dark trousers) in front of a red-brick house with a white porch and a Canadian flag, red autumn tree."
+      }
+    },
+    {
+      "id": "m02-long-ago-photo",
+      "order": 18,
+      "item": "They lived in Mexico a long time ago. (1.10)",
+      "shared": [
+        "photo",
+        "safe_center"
+      ],
+      "prompt": "Create a photograph of a pair of old wrinkled hands (a woman of about eighty) holding an old, faded black-and-white paper photo with a white border and slightly bent corners, over a wooden table. The old photo fills the middle of the frame and clearly shows a young couple in their twenties, in 1960s clothes (she in a simple light dress, he in a white shirt and dark trousers), standing proudly in front of a small whitewashed adobe house with a wooden door and a potted plant, in a sunny village street. The color photograph around it is warm and sharp; the old photo inside is clearly black and white and old. No writing on the photo or the table."
+    }
+  ]
+}

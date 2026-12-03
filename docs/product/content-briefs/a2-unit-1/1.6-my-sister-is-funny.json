@@ -1,0 +1,731 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.6. six character words; six new Gemini Flash photos (pack a2-unit-1-lessons-1-6-1-10-photos) and Sofia's welcome from A1+ 7. The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-6.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-6",
+    "title": "1.6 My sister is funny",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-6",
+    "lesson_title": "My sister is funny",
+    "sub_lesson_id": "1.6",
+    "sub_lesson_title": "My sister is funny",
+    "goal": "Say what people are like with six words for character (My sister is funny. / Diego is quiet.).",
+    "vocabulary": [
+      "funny",
+      "quiet",
+      "shy",
+      "kind",
+      "friendly",
+      "serious"
+    ],
+    "review_vocabulary": [
+      "my",
+      "sister",
+      "grandfather",
+      "teacher",
+      "boy",
+      "is",
+      "was",
+      "Is",
+      "Was",
+      "he",
+      "she",
+      "Yes",
+      "No",
+      "very",
+      "Diego",
+      "Luis",
+      "Sofia",
+      "the"
+    ],
+    "grammar_function": "Words only: six adjectives after is or was, as in A1 (She is tall.). Each photo shows one character at a glance (the sister in joke glasses, Diego calm among loud friends, a boy hiding behind his father, the grandfather helping a girl who fell, Luis waving to new neighbors, a strict teacher). Confusable words are never options in one bank: kind / friendly, and shy / quiet / serious.",
+    "prerequisite": "A2 1.1–1.5 (was); A1 1.x family, A1+ 1.5 Ana's younger sister, A1+ 1.x the grandfather",
+    "speaking_outcome": "FUN-ny and FRIEND-ly stress the first syllable; SE-ri-ous has three; shy and kind are one beat. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "funny"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "My sister is funny."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "quiet"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "Diego is quiet."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "shy"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "The boy is shy."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "kind"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "My grandfather is kind."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "friendly"
+        ],
+        "models": [
+          {
+            "slide_id": "L5",
+            "text": "Luis is friendly."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "serious"
+        ],
+        "models": [
+          {
+            "slide_id": "L6",
+            "text": "The teacher was serious."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-funny",
+      "text": "My sister is funny.",
+      "es": "Mi hermana es divertida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "ana"
+    },
+    {
+      "id": "l-quiet",
+      "text": "Diego is quiet.",
+      "es": "Diego es callado.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-shy",
+      "text": "The boy is shy.",
+      "es": "El niño es tímido.",
+      "image": "/lesson-assets/a2-unit-1-f03-e8d8dc905e3f47bf.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-kind",
+      "text": "My grandfather is kind.",
+      "es": "Mi abuelo es amable.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "ana"
+    },
+    {
+      "id": "l-friendly",
+      "text": "Luis is friendly.",
+      "es": "Luis es simpático.",
+      "image": "/lesson-assets/a2-unit-1-f05-ca5f9860828b729d.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-serious",
+      "text": "The teacher was serious.",
+      "es": "El maestro era serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "p-funny",
+      "text": "My sister is funny.",
+      "es": "Mi hermana es divertida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": []
+    },
+    {
+      "id": "p-quiet",
+      "text": "Diego is quiet.",
+      "es": "Diego es callado.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "The boy is shy.",
+        "The teacher was serious."
+      ]
+    },
+    {
+      "id": "p-shy",
+      "text": "The boy is shy.",
+      "es": "El niño es tímido.",
+      "image": "/lesson-assets/a2-unit-1-f03-e8d8dc905e3f47bf.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "Diego is quiet.",
+        "The teacher was serious."
+      ]
+    },
+    {
+      "id": "p-kind",
+      "text": "My grandfather is kind.",
+      "es": "Mi abuelo es amable.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "Luis is friendly.",
+        "Sofia is friendly."
+      ]
+    },
+    {
+      "id": "p-friendly",
+      "text": "Luis is friendly.",
+      "es": "Luis es simpático.",
+      "image": "/lesson-assets/a2-unit-1-f05-ca5f9860828b729d.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "My grandfather is kind."
+      ]
+    },
+    {
+      "id": "p-serious",
+      "text": "The teacher was serious.",
+      "es": "El maestro era serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "Diego is quiet.",
+        "The boy is shy."
+      ]
+    },
+    {
+      "id": "p-sofia",
+      "text": "Sofia is friendly.",
+      "es": "Sofía es simpática.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "My grandfather is kind."
+      ]
+    },
+    {
+      "id": "t-funny",
+      "text": "My sister is funny.",
+      "es": "Mi hermana es divertida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "t-t-funny",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "is",
+        "funny"
+      ]
+    },
+    {
+      "id": "t-quiet",
+      "text": "Diego is quiet.",
+      "es": "Diego es callado.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "t-t-quiet",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "is",
+        "quiet"
+      ]
+    },
+    {
+      "id": "t-shy",
+      "text": "The boy is shy.",
+      "es": "El niño es tímido.",
+      "image": "/lesson-assets/a2-unit-1-f03-e8d8dc905e3f47bf.webp",
+      "kind": "t-t-shy",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "is",
+        "shy"
+      ]
+    },
+    {
+      "id": "t-kind",
+      "text": "My grandfather is kind.",
+      "es": "Mi abuelo es amable.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "t-t-kind",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "is",
+        "kind"
+      ]
+    },
+    {
+      "id": "t-friendly",
+      "text": "Luis is friendly.",
+      "es": "Luis es simpático.",
+      "image": "/lesson-assets/a2-unit-1-f05-ca5f9860828b729d.webp",
+      "kind": "t-t-friendly",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "is",
+        "friendly"
+      ]
+    },
+    {
+      "id": "t-serious",
+      "text": "The teacher was serious.",
+      "es": "El maestro era serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "t-t-serious",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "was",
+        "serious"
+      ]
+    },
+    {
+      "id": "t-ana",
+      "text": "Ana was quiet at the library.",
+      "es": "Ana estuvo callada en la biblioteca.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "t-t-ana",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "t-sofia",
+      "text": "Sofia is friendly.",
+      "es": "Sofía es simpática.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "t-t-sofia",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "r-sister",
+      "text": "No, she is funny.",
+      "es": "No, es divertida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Is your sister shy?",
+      "question_es": "¿Tu hermana es tímida?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-boy",
+      "text": "No, he is shy.",
+      "es": "No, es tímido.",
+      "image": "/lesson-assets/a2-unit-1-f03-e8d8dc905e3f47bf.webp",
+      "kind": "r-r-boy",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "Is the boy friendly?",
+      "question_es": "¿El niño es simpático?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-grandpa",
+      "text": "Yes, he is very kind.",
+      "es": "Sí, es muy amable.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "r-r-grandpa",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Is your grandfather kind?",
+      "question_es": "¿Tu abuelo es amable?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-sofia",
+      "text": "Yes, she is very friendly.",
+      "es": "Sí, es muy simpática.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "r-r-sofia",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "Is Sofia friendly?",
+      "question_es": "¿Sofía es simpática?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-teacher",
+      "text": "No, he was serious.",
+      "es": "No, era serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "r-r-teacher",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Was the teacher funny?",
+      "question_es": "¿El maestro era divertido?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "u-grandpa",
+      "text": "My grandfather was very kind yesterday.",
+      "es": "Mi abuelo fue muy amable ayer.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "very",
+        "kind"
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "text": "My sister is shy.",
+      "es": "Mi hermana es tímida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "t-t-funny",
+      "image_choices": false
+    },
+    {
+      "text": "My sister is serious.",
+      "es": "Mi hermana es seria.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "t-t-funny",
+      "image_choices": false
+    },
+    {
+      "text": "Diego is funny.",
+      "es": "Diego es divertido.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "t-t-quiet",
+      "image_choices": false
+    },
+    {
+      "text": "The boy is funny.",
+      "es": "El niño es divertido.",
+      "image": "/lesson-assets/a2-unit-1-f03-e8d8dc905e3f47bf.webp",
+      "kind": "t-t-shy",
+      "image_choices": false
+    },
+    {
+      "text": "The boy is friendly.",
+      "es": "El niño es simpático.",
+      "image": "/lesson-assets/a2-unit-1-f03-e8d8dc905e3f47bf.webp",
+      "kind": "t-t-shy",
+      "image_choices": false
+    },
+    {
+      "text": "My grandfather is shy.",
+      "es": "Mi abuelo es tímido.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "t-t-kind",
+      "image_choices": false
+    },
+    {
+      "text": "My grandfather is serious.",
+      "es": "Mi abuelo es serio.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "t-t-kind",
+      "image_choices": false
+    },
+    {
+      "text": "Luis is shy.",
+      "es": "Luis es tímido.",
+      "image": "/lesson-assets/a2-unit-1-f05-ca5f9860828b729d.webp",
+      "kind": "t-t-friendly",
+      "image_choices": false
+    },
+    {
+      "text": "Luis is serious.",
+      "es": "Luis es serio.",
+      "image": "/lesson-assets/a2-unit-1-f05-ca5f9860828b729d.webp",
+      "kind": "t-t-friendly",
+      "image_choices": false
+    },
+    {
+      "text": "The teacher was funny.",
+      "es": "El maestro era divertido.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "t-t-serious",
+      "image_choices": false
+    },
+    {
+      "text": "The teacher was friendly.",
+      "es": "El maestro era simpático.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "t-t-serious",
+      "image_choices": false
+    },
+    {
+      "text": "Ana was funny at the library.",
+      "es": "Ana estuvo divertida en la biblioteca.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "t-t-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia is shy.",
+      "es": "Sofía es tímida.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "t-t-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia is serious.",
+      "es": "Sofía es seria.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "t-t-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "No, she is serious.",
+      "es": "No, es seria.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister",
+      "image_choices": false
+    },
+    {
+      "text": "No, she is quiet.",
+      "es": "No, es callada.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister",
+      "image_choices": false
+    },
+    {
+      "text": "No, he is funny.",
+      "es": "No, es divertido.",
+      "image": "/lesson-assets/a2-unit-1-f03-e8d8dc905e3f47bf.webp",
+      "kind": "r-r-boy",
+      "image_choices": false
+    },
+    {
+      "text": "No, he is serious.",
+      "es": "No, es serio.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "r-r-grandpa",
+      "image_choices": false
+    },
+    {
+      "text": "No, he is shy.",
+      "es": "No, es tímido.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "r-r-grandpa",
+      "image_choices": false
+    },
+    {
+      "text": "No, she is shy.",
+      "es": "No, es tímida.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "r-r-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "No, she is serious.",
+      "es": "No, es seria.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "r-r-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, he was funny.",
+      "es": "Sí, era divertido.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "r-r-teacher",
+      "image_choices": false
+    },
+    {
+      "text": "No, he was friendly.",
+      "es": "No, era simpático.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "r-r-teacher",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 11,
+    "Listen": 10,
+    "Speak": 7,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-funny",
+      "t-quiet",
+      "p-shy",
+      "t-kind",
+      "p-friendly",
+      "t-serious",
+      "r-sister",
+      "r-teacher",
+      "t-shy",
+      "r-grandpa",
+      "t-ana"
+    ],
+    "Listen": [
+      "p-quiet",
+      "r-boy",
+      "p-kind",
+      "t-funny",
+      "p-serious",
+      "r-sofia",
+      "t-friendly",
+      "p-shy",
+      "r-teacher",
+      "t-kind"
+    ],
+    "Speak": [
+      "t-funny",
+      "t-quiet",
+      "t-shy",
+      "t-kind",
+      "t-friendly",
+      "t-serious",
+      "r-sofia"
+    ],
+    "Use": [
+      "t-funny",
+      "t-quiet",
+      "t-shy",
+      "t-kind",
+      "t-friendly",
+      "t-serious",
+      "t-ana",
+      "u-grandpa"
+    ]
+  }
+}

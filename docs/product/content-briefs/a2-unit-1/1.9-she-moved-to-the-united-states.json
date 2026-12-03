@@ -1,0 +1,621 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.9. moved to, stayed, traveled, life; one new Gemini Flash photo (m03), A1+ visit, train and home photos. The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-9.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-9",
+    "title": "1.9 She moved to the United States",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-9",
+    "lesson_title": "She moved to the United States",
+    "sub_lesson_id": "1.9",
+    "sub_lesson_title": "She moved to the United States",
+    "goal": "Tell the main moves of a life (Ana moved to the United States. / She stayed with her uncle. / She traveled by train.).",
+    "vocabulary": [
+      "moved to",
+      "stayed",
+      "traveled",
+      "life"
+    ],
+    "review_vocabulary": [
+      "Ana",
+      "the United States",
+      "Mexico",
+      "Canada",
+      "uncle",
+      "aunt",
+      "grandparents",
+      "her",
+      "my",
+      "with",
+      "by train",
+      "by bus",
+      "by car",
+      "good",
+      "has",
+      "have",
+      "here",
+      "lived",
+      "small",
+      "big",
+      "house",
+      "they",
+      "Where",
+      "were",
+      "you",
+      "in",
+      "July",
+      "December",
+      "How",
+      "was",
+      "your",
+      "trip",
+      "I",
+      "she"
+    ],
+    "grammar_function": "Words only: three regular past verbs and a noun for telling a life. moved to names the new country, stayed with names the people (Spanish se quedó con), traveled by names the transport. Ana's story matches the cast: she was born in Mexico (1.5) and lives in the United States (A1+ 1.4); the A1+ photos of her visits with a suitcase show where she stayed. Listen sets moved against lived, which A1+ taught as a regular past.",
+    "prerequisite": "A2 1.5 born, 1.1–1.4 was/were; A1+ 1.4 where my family lives; A1+ 4.x regular past; A1+ 6 by train, trip",
+    "speaking_outcome": "moved is one beat (MOOVD), stayed one beat (STAYD), traveled two (TRA-veld): never say the -ed as a separate syllable. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "moved to"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Ana moved to the United States."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "stayed"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "Ana stayed with her uncle."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "traveled"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "Ana traveled by train."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "life"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "Ana has a good life."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-moved",
+      "text": "Ana moved to the United States.",
+      "es": "Ana se mudó a los Estados Unidos.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-stayed",
+      "text": "Ana stayed with her uncle.",
+      "es": "Ana se quedó con su tío.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-traveled",
+      "text": "Ana traveled by train.",
+      "es": "Ana viajó en tren.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-life",
+      "text": "Ana has a good life.",
+      "es": "Ana tiene una buena vida.",
+      "image": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "p-moved",
+      "text": "Ana moved to the United States.",
+      "es": "Ana se mudó a los Estados Unidos.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "pic-ana",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "action-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "conversational-response": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "reading-load": "A picture bank shows Ana at different moments; the sentence names one of them."
+      },
+      "avoid": []
+    },
+    {
+      "id": "p-uncle",
+      "text": "Ana stayed with her uncle in Mexico.",
+      "es": "Ana se quedó con su tío en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "pic-ana",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "action-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "conversational-response": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "reading-load": "A picture bank shows Ana at different moments; the sentence names one of them."
+      },
+      "avoid": [
+        "Ana traveled by train."
+      ]
+    },
+    {
+      "id": "p-aunt",
+      "text": "Ana stayed with her aunt in Canada.",
+      "es": "Ana se quedó con su tía en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "pic-ana",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "action-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "conversational-response": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "reading-load": "A picture bank shows Ana at different moments; the sentence names one of them."
+      },
+      "avoid": [
+        "Ana traveled by train."
+      ]
+    },
+    {
+      "id": "p-train",
+      "text": "Ana traveled by train.",
+      "es": "Ana viajó en tren.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "pic-ana",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "action-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "conversational-response": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "reading-load": "A picture bank shows Ana at different moments; the sentence names one of them."
+      },
+      "avoid": [
+        "Ana stayed with her uncle in Mexico.",
+        "Ana stayed with her aunt in Canada.",
+        "Ana stayed with her grandparents."
+      ]
+    },
+    {
+      "id": "p-life",
+      "text": "Ana has a good life in the United States.",
+      "es": "Ana tiene una buena vida en los Estados Unidos.",
+      "image": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+      "kind": "pic-ana",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "action-variety": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "conversational-response": "A picture bank shows Ana at different moments; the sentence names one of them.",
+        "reading-load": "A picture bank shows Ana at different moments; the sentence names one of them."
+      },
+      "avoid": [
+        "Ana moved to the United States."
+      ]
+    },
+    {
+      "id": "t-moved",
+      "text": "Ana moved to the United States.",
+      "es": "Ana se mudó a los Estados Unidos.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "t-t-moved",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "moved",
+        "to"
+      ]
+    },
+    {
+      "id": "t-uncle",
+      "text": "Ana stayed with her uncle in Mexico.",
+      "es": "Ana se quedó con su tío en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "t-t-uncle",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "stayed",
+        "with"
+      ]
+    },
+    {
+      "id": "t-aunt",
+      "text": "Ana stayed with her aunt in Canada.",
+      "es": "Ana se quedó con su tía en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "t-t-aunt",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "t-grandparents",
+      "text": "Ana stayed with her grandparents.",
+      "es": "Ana se quedó con sus abuelos.",
+      "image": "/lesson-assets/a1plus-unit-1-k04-a3ea44bdfdd04521.webp",
+      "kind": "t-t-grandparents",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "stayed",
+        "with"
+      ]
+    },
+    {
+      "id": "t-train",
+      "text": "Ana traveled by train.",
+      "es": "Ana viajó en tren.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "t-t-train",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "traveled",
+        "by"
+      ]
+    },
+    {
+      "id": "t-life",
+      "text": "Ana has a good life in the United States.",
+      "es": "Ana tiene una buena vida en los Estados Unidos.",
+      "image": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+      "kind": "t-t-life",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "good",
+        "life"
+      ]
+    },
+    {
+      "id": "t-lived",
+      "text": "They lived in a small house.",
+      "es": "Vivían en una casa pequeña.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "t-t-lived",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "r-aunt",
+      "text": "I stayed with my aunt in Canada.",
+      "es": "Me quedé con mi tía en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "r-r-aunt",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Where were you in July?",
+      "question_es": "¿Dónde estuviste en julio?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-uncle",
+      "text": "I stayed with my uncle in Mexico.",
+      "es": "Me quedé con mi tío en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-uncle",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Where were you in December?",
+      "question_es": "¿Dónde estuviste en diciembre?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-trip",
+      "text": "Yes, I traveled by train.",
+      "es": "Sí, viajé en tren.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "r-r-trip",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Was your trip good?",
+      "question_es": "¿Tu viaje estuvo bien?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "h-moved",
+      "text": "She moved to the United States.",
+      "es": "Se mudó a los Estados Unidos.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "heard-moved",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-moved",
+      "text": "I moved to the United States.",
+      "es": "Me mudé a los Estados Unidos.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "moved",
+        "to"
+      ]
+    },
+    {
+      "id": "u-life",
+      "text": "I have a good life here.",
+      "es": "Tengo una buena vida aquí.",
+      "image": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    }
+  ],
+  "pool": [
+    {
+      "text": "Ana moved to Canada.",
+      "es": "Ana se mudó a Canadá.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "t-t-moved",
+      "image_choices": false
+    },
+    {
+      "text": "Ana moved to Mexico.",
+      "es": "Ana se mudó a México.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "t-t-moved",
+      "image_choices": false
+    },
+    {
+      "text": "Ana stayed with her aunt in Mexico.",
+      "es": "Ana se quedó con su tía en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "t-t-uncle",
+      "image_choices": false
+    },
+    {
+      "text": "Ana stayed with her grandparents in Canada.",
+      "es": "Ana se quedó con sus abuelos en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "t-t-uncle",
+      "image_choices": false
+    },
+    {
+      "text": "Ana stayed with her uncle in Canada.",
+      "es": "Ana se quedó con su tío en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "t-t-aunt",
+      "image_choices": false
+    },
+    {
+      "text": "Ana stayed with her aunt in Mexico.",
+      "es": "Ana se quedó con su tía en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "t-t-aunt",
+      "image_choices": false
+    },
+    {
+      "text": "Ana stayed with her uncle.",
+      "es": "Ana se quedó con su tío.",
+      "image": "/lesson-assets/a1plus-unit-1-k04-a3ea44bdfdd04521.webp",
+      "kind": "t-t-grandparents",
+      "image_choices": false
+    },
+    {
+      "text": "Ana stayed with her aunt.",
+      "es": "Ana se quedó con su tía.",
+      "image": "/lesson-assets/a1plus-unit-1-k04-a3ea44bdfdd04521.webp",
+      "kind": "t-t-grandparents",
+      "image_choices": false
+    },
+    {
+      "text": "Ana traveled by bus.",
+      "es": "Ana viajó en autobús.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "t-t-train",
+      "image_choices": false
+    },
+    {
+      "text": "Ana traveled by car.",
+      "es": "Ana viajó en carro.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "t-t-train",
+      "image_choices": false
+    },
+    {
+      "text": "Ana has a good life in Canada.",
+      "es": "Ana tiene una buena vida en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+      "kind": "t-t-life",
+      "image_choices": false
+    },
+    {
+      "text": "Ana has a good life in Mexico.",
+      "es": "Ana tiene una buena vida en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+      "kind": "t-t-life",
+      "image_choices": false
+    },
+    {
+      "text": "They lived in a big house.",
+      "es": "Vivían en una casa grande.",
+      "image": "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp",
+      "kind": "t-t-lived",
+      "image_choices": false
+    },
+    {
+      "text": "I stayed with my uncle in Canada.",
+      "es": "Me quedé con mi tío en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "r-r-aunt",
+      "image_choices": false
+    },
+    {
+      "text": "I stayed with my aunt in Mexico.",
+      "es": "Me quedé con mi tía en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp",
+      "kind": "r-r-aunt",
+      "image_choices": false
+    },
+    {
+      "text": "I stayed with my aunt in Mexico.",
+      "es": "Me quedé con mi tía en México.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-uncle",
+      "image_choices": false
+    },
+    {
+      "text": "I stayed with my uncle in Canada.",
+      "es": "Me quedé con mi tío en Canadá.",
+      "image": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+      "kind": "r-r-uncle",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I traveled by bus.",
+      "es": "Sí, viajé en autobús.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "r-r-trip",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I traveled by car.",
+      "es": "Sí, viajé en carro.",
+      "image": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+      "kind": "r-r-trip",
+      "image_choices": false
+    },
+    {
+      "text": "She lived in the United States.",
+      "es": "Vivía en los Estados Unidos.",
+      "image": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+      "kind": "heard-moved",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 12,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-moved",
+      "t-uncle",
+      "p-train",
+      "t-moved",
+      "p-aunt",
+      "t-life",
+      "p-life",
+      "t-train",
+      "r-aunt",
+      "t-grandparents",
+      "r-trip",
+      "t-lived"
+    ],
+    "Listen": [
+      "p-uncle",
+      "h-moved",
+      "p-life",
+      "r-uncle",
+      "t-aunt",
+      "p-train",
+      "r-trip",
+      "t-moved",
+      "p-moved",
+      "t-life"
+    ],
+    "Speak": [
+      "t-moved",
+      "r-aunt",
+      "t-train",
+      "u-life",
+      "t-uncle",
+      "r-trip",
+      "t-life",
+      "u-moved"
+    ],
+    "Use": [
+      "t-moved",
+      "t-uncle",
+      "t-train",
+      "t-lived",
+      "u-moved",
+      "u-life",
+      "t-grandparents",
+      "t-aunt"
+    ]
+  }
+}

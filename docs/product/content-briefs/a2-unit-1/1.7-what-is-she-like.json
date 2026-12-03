@@ -1,0 +1,770 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.7. What … like?, lazy and polite; two new Gemini Flash photos (f07, f08) and the 1.6 photos. The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-7.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-7",
+    "title": "1.7 What is she like?",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-7",
+    "lesson_title": "What is she like?",
+    "sub_lesson_id": "1.7",
+    "sub_lesson_title": "What is she like?",
+    "goal": "Ask and say what someone is like (What is your sister like? She is funny. / What was your teacher like?).",
+    "vocabulary": [
+      "What is she like?",
+      "What was he like?",
+      "lazy",
+      "polite"
+    ],
+    "review_vocabulary": [
+      "funny",
+      "quiet",
+      "shy",
+      "kind",
+      "friendly",
+      "serious",
+      "my",
+      "your",
+      "his",
+      "sister",
+      "brother",
+      "grandfather",
+      "teacher",
+      "is",
+      "was",
+      "he",
+      "she",
+      "very",
+      "Diego",
+      "Luis",
+      "Sofia",
+      "What",
+      "does",
+      "like"
+    ],
+    "grammar_function": "The grammar step: What … like? asks for a description, Spanish ¿Cómo es? / ¿Cómo era?; the answer uses the 1.6 words. Listen sets it against What does she like? (A1), which asks about likes. What was he like? asks about someone in the past (a teacher you had). lazy and polite are new words; Luis is both friendly and polite, so a Luis bank never offers the other.",
+    "prerequisite": "A2 1.6 character words, 1.1–1.4 was; A1 4.x like and does",
+    "speaking_outcome": "What is she like? links into WHAT-iz-she-LIKE, with the stress on like; LA-zy and po-LITE. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "exchange",
+        "targets": [
+          "What is she like?"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "What is she like? She is friendly.",
+            "turns": [
+              "What is she like?",
+              "She is friendly."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "exchange",
+        "targets": [
+          "What was he like?"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "What was he like? He was serious.",
+            "turns": [
+              "What was he like?",
+              "He was serious."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "lazy"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "My brother is lazy."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "polite"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "Luis is polite."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-she",
+      "text": "What is she like? She is friendly.",
+      "es": "¿Cómo es ella? Es simpática.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "What is she like?",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp"
+        },
+        {
+          "text": "She is friendly.",
+          "speaker": "co-teacher",
+          "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp"
+        }
+      ]
+    },
+    {
+      "id": "l-he",
+      "text": "What was he like? He was serious.",
+      "es": "¿Cómo era él? Era serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "What was he like?",
+          "speaker": "co-teacher",
+          "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp"
+        },
+        {
+          "text": "He was serious.",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp"
+        }
+      ]
+    },
+    {
+      "id": "l-lazy",
+      "text": "My brother is lazy.",
+      "es": "Mi hermano es perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "diego"
+    },
+    {
+      "id": "l-polite",
+      "text": "Luis is polite.",
+      "es": "Luis es educado.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-she",
+      "text": "What is she like?",
+      "es": "¿Cómo es ella?",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "luis"
+    },
+    {
+      "id": "q-she2",
+      "text": "What is she like?",
+      "es": "¿Cómo es ella?",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-he",
+      "text": "What was he like?",
+      "es": "¿Cómo era él?",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "q-brother",
+      "text": "What is your brother like?",
+      "es": "¿Cómo es tu hermano?",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "question",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "r-sister",
+      "text": "She is funny.",
+      "es": "Es divertida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "What is she like?",
+      "question_es": "¿Cómo es ella?",
+      "question_speaker": "luis"
+    },
+    {
+      "id": "r-brother",
+      "text": "He is lazy.",
+      "es": "Es perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "r-r-brother",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "diego",
+      "question": "What is your brother like?",
+      "question_es": "¿Cómo es tu hermano?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-luis",
+      "text": "He was very polite.",
+      "es": "Fue muy educado.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "r-r-luis",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "What was he like?",
+      "question_es": "¿Cómo era él?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-teacher",
+      "text": "He was serious.",
+      "es": "Era serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "r-r-teacher",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "What was he like?",
+      "question_es": "¿Cómo era él?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-grandpa",
+      "text": "He is kind.",
+      "es": "Es amable.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "r-r-grandpa",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "What is your grandfather like?",
+      "question_es": "¿Cómo es tu abuelo?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-diego",
+      "text": "He is quiet.",
+      "es": "Es callado.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "r-r-diego",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "What is Diego like?",
+      "question_es": "¿Cómo es Diego?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-sister2",
+      "text": "She is very funny.",
+      "es": "Es muy divertida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister2",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "What is she like?",
+      "question_es": "¿Cómo es ella?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-diego2",
+      "text": "He was quiet.",
+      "es": "Estuvo callado.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "r-r-diego2",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "What was he like?",
+      "question_es": "¿Cómo estuvo él?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-sofia",
+      "text": "She is friendly.",
+      "es": "Es simpática.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "r-r-sofia",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "What is she like?",
+      "question_es": "¿Cómo es ella?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "p-lazy",
+      "text": "His brother is lazy.",
+      "es": "Su hermano es perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": []
+    },
+    {
+      "id": "p-polite",
+      "text": "Luis is polite.",
+      "es": "Luis es educado.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "My grandfather is kind.",
+        "Sofia is friendly."
+      ]
+    },
+    {
+      "id": "p-funny",
+      "text": "My sister is funny.",
+      "es": "Mi hermana es divertida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": []
+    },
+    {
+      "id": "p-serious",
+      "text": "The teacher was serious.",
+      "es": "El maestro era serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "Diego is quiet."
+      ]
+    },
+    {
+      "id": "p-kind",
+      "text": "My grandfather is kind.",
+      "es": "Mi abuelo es amable.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "pic-trait",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "action-variety": "A picture bank shows people with different characters; the sentence names one of them.",
+        "conversational-response": "A picture bank shows people with different characters; the sentence names one of them.",
+        "reading-load": "A picture bank shows people with different characters; the sentence names one of them."
+      },
+      "avoid": [
+        "Luis is polite.",
+        "Sofia is friendly."
+      ]
+    },
+    {
+      "id": "t-lazy",
+      "text": "His brother is lazy.",
+      "es": "Su hermano es perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "t-t-lazy",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "is",
+        "lazy"
+      ]
+    },
+    {
+      "id": "t-polite",
+      "text": "Luis is polite.",
+      "es": "Luis es educado.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "t-t-polite",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "is",
+        "polite"
+      ]
+    },
+    {
+      "id": "h-she",
+      "text": "What is she like?",
+      "es": "¿Cómo es ella?",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "heard-h-she",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets What is she like? against What does she like?; the voice decides.",
+        "action-variety": "Listen sets What is she like? against What does she like?; the voice decides.",
+        "conversational-response": "Listen sets What is she like? against What does she like?; the voice decides.",
+        "reading-load": "Listen sets What is she like? against What does she like?; the voice decides."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "h-he",
+      "text": "What was he like?",
+      "es": "¿Cómo era él?",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "heard-h-he",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets What is she like? against What does she like?; the voice decides.",
+        "action-variety": "Listen sets What is she like? against What does she like?; the voice decides.",
+        "conversational-response": "Listen sets What is she like? against What does she like?; the voice decides.",
+        "reading-load": "Listen sets What is she like? against What does she like?; the voice decides."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "u-lazy",
+      "text": "My brother is very lazy.",
+      "es": "Mi hermano es muy perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "diego",
+      "blanks": [
+        "very",
+        "lazy"
+      ]
+    },
+    {
+      "id": "u-teacher",
+      "text": "My teacher was very serious.",
+      "es": "Mi maestro era muy serio.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "very",
+        "serious"
+      ]
+    },
+    {
+      "id": "u-polite",
+      "text": "Luis was very polite.",
+      "es": "Luis fue muy educado.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "very",
+        "polite"
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "text": "She is shy.",
+      "es": "Es tímida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister",
+      "image_choices": false
+    },
+    {
+      "text": "She is lazy.",
+      "es": "Es perezosa.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister",
+      "image_choices": false
+    },
+    {
+      "text": "He is polite.",
+      "es": "Es educado.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "r-r-brother",
+      "image_choices": false
+    },
+    {
+      "text": "He is funny.",
+      "es": "Es divertido.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "r-r-brother",
+      "image_choices": false
+    },
+    {
+      "text": "He was very lazy.",
+      "es": "Fue muy perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "r-r-luis",
+      "image_choices": false
+    },
+    {
+      "text": "He was very shy.",
+      "es": "Fue muy tímido.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "r-r-luis",
+      "image_choices": false
+    },
+    {
+      "text": "He was funny.",
+      "es": "Era divertido.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "r-r-teacher",
+      "image_choices": false
+    },
+    {
+      "text": "He was lazy.",
+      "es": "Era perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "r-r-teacher",
+      "image_choices": false
+    },
+    {
+      "text": "He is lazy.",
+      "es": "Es perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "r-r-grandpa",
+      "image_choices": false
+    },
+    {
+      "text": "He is serious.",
+      "es": "Es serio.",
+      "image": "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp",
+      "kind": "r-r-grandpa",
+      "image_choices": false
+    },
+    {
+      "text": "He is funny.",
+      "es": "Es divertido.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "He is lazy.",
+      "es": "Es perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "She is lazy.",
+      "es": "Es perezosa.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "r-r-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "He was funny.",
+      "es": "Estuvo divertido.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "r-r-diego2",
+      "image_choices": false
+    },
+    {
+      "text": "He was lazy.",
+      "es": "Estuvo perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp",
+      "kind": "r-r-diego2",
+      "image_choices": false
+    },
+    {
+      "text": "She is very shy.",
+      "es": "Es muy tímida.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister2",
+      "image_choices": false
+    },
+    {
+      "text": "She is very lazy.",
+      "es": "Es muy perezosa.",
+      "image": "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp",
+      "kind": "r-r-sister2",
+      "image_choices": false
+    },
+    {
+      "text": "She is shy.",
+      "es": "Es tímida.",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "r-r-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "His brother is polite.",
+      "es": "Su hermano es educado.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "t-t-lazy",
+      "image_choices": false
+    },
+    {
+      "text": "His brother is funny.",
+      "es": "Su hermano es divertido.",
+      "image": "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp",
+      "kind": "t-t-lazy",
+      "image_choices": false
+    },
+    {
+      "text": "Luis is lazy.",
+      "es": "Luis es perezoso.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "t-t-polite",
+      "image_choices": false
+    },
+    {
+      "text": "Luis is funny.",
+      "es": "Luis es divertido.",
+      "image": "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp",
+      "kind": "t-t-polite",
+      "image_choices": false
+    },
+    {
+      "text": "What does she like?",
+      "es": "¿Qué le gusta a ella?",
+      "image": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "kind": "heard-h-she",
+      "image_choices": false
+    },
+    {
+      "text": "What does he like?",
+      "es": "¿Qué le gusta a él?",
+      "image": "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp",
+      "kind": "heard-h-he",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 12,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-lazy",
+      "r-sister",
+      "p-polite",
+      "r-brother",
+      "t-lazy",
+      "r-luis",
+      "p-funny",
+      "r-teacher",
+      "t-polite",
+      "r-grandpa",
+      "r-diego2",
+      "r-sofia"
+    ],
+    "Listen": [
+      "h-she",
+      "r-sofia",
+      "r-sister2",
+      "r-brother",
+      "h-he",
+      "r-luis",
+      "p-lazy",
+      "r-teacher",
+      "p-polite",
+      "r-sister"
+    ],
+    "Speak": [
+      "q-she",
+      "r-sister",
+      "q-he",
+      "r-teacher",
+      "q-brother",
+      "u-lazy",
+      "q-she2",
+      "u-polite"
+    ],
+    "Use": [
+      "q-she",
+      "q-he",
+      "q-brother",
+      "u-teacher",
+      "u-lazy",
+      "u-polite",
+      "t-lazy",
+      "t-polite"
+    ]
+  }
+}

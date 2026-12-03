@@ -9,6 +9,7 @@ User decisions of 2026-12-03, recorded in docs/product/project-guardrails.md
   changes the spelling (studied, stopped, bigger) is still taught or declared.
 """
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -63,6 +64,24 @@ class A2CourseTest(unittest.TestCase):
 
     def test_only_a2_turns_the_rule_on(self):
         self.assertFalse(load_standards(ROOT, "a1-plus").get("regular_inflections_known", False))
+
+    def test_close_personality_words_are_never_options_against_each_other(self):
+        # A2 1.6-1.7 (2026-12-03): one photo cannot prove kind against friendly or polite, or shy against
+        # quiet or serious, so a wrong option never uses a word of the right answer's group.
+        groups = ({"kind", "friendly", "polite"}, {"shy", "quiet", "serious"})
+        checked = 0
+        for path in sorted((ROOT / "backend/lessons/a2").glob("unit_*/*.yaml")):
+            for card in json.loads(path.read_text(encoding="utf-8"))["cards"]:
+                correct = set(card.get("correct_option_ids") or [card.get("correct_option_id")])
+                right, wrong = set(), set()
+                for option in card.get("options") or []:
+                    found = set(re.findall(r"[a-z]+", str(option.get("label") or "").lower()))
+                    (right if option.get("id") in correct else wrong).update(found)
+                for group in groups:
+                    if right & group:
+                        checked += 1
+                        self.assertFalse((wrong & group) - right, f"{path.name} {card.get('slide_id')}")
+        self.assertTrue(checked)
 
 
 if __name__ == "__main__":
