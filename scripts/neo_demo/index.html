@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neo face comparison</title>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186/build/three.module.js/+esm",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186/examples/jsm/",
+  "talkinghead": "https://cdn.jsdelivr.net/gh/met4citizen/TalkingHead@1.8/modules/talkinghead.mjs",
+  "headaudio": "https://cdn.jsdelivr.net/npm/@met4citizen/headaudio@1.1/dist/headaudio.min.mjs"
+} }
+</script>
 <style>
   :root { --bg:#fbf6ec; --card:#fff; --ink:#1f2a37; --muted:#667085; --line:#e6dfd0; --orange:#f28c28; --blue:#2b6cb0; --bad:#b42318; --ok:#067647; }
   * { box-sizing:border-box; }
@@ -16,6 +24,8 @@
   h2 { margin:0; font-size:18px; } h2 small { font-weight:400; color:var(--muted); font-size:13px; }
   .stage { position:relative; aspect-ratio:4/3; background:#11161d; border-radius:10px; overflow:hidden; display:grid; place-items:center; color:#9aa4b2; }
   .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .stage [data-head] { position:absolute; inset:0; background:linear-gradient(#e9eef5, #c9d3e0); }
+  [hidden] { display:none !important; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
   label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); flex:1 1 130px; min-width:0; }
   label.check { flex-direction:row; align-items:center; gap:6px; flex:0 0 auto; font-size:13px; }
@@ -37,7 +47,7 @@
 <body>
 <header>
   <h1><b>Neo</b> face comparison</h1>
-  <p>Talk to the same Neo with two different live faces. Both use the same ElevenLabs conversation, reviewing <strong id="unit">the unit</strong>. One face runs at a time. Neo is an AI; cost figures are estimates.</p>
+  <p>Talk to the same Neo with three different live faces. All use the same ElevenLabs conversation, reviewing <strong id="unit">the unit</strong>. One face runs at a time. Neo is an AI; cost figures are estimates.</p>
 </header>
 <main>
   <section id="liveavatar">
@@ -79,12 +89,33 @@
     <div class="log" data-log></div>
     <details><summary>Raw events</summary><pre data-raw></pre></details>
   </section>
+  <section id="head">
+    <h2>3D character <small>drawn on this device, no face fee</small></h2>
+    <div class="stage"><span>Not started</span><div data-head hidden></div><video hidden></video><audio hidden></audio></div>
+    <div class="row">
+      <label>Face<select data-face></select></label>
+      <label>Voice<select data-voice></select></label>
+      <label>Talking<select data-mode><option value="open">Hands-free</option><option value="hold">Hold to talk</option></select></label>
+    </div>
+    <div class="row"><button data-start disabled>Start</button><button class="stop" data-stop disabled>Stop</button></div>
+    <div class="row"><button class="talk" data-talk disabled>Hold to talk</button></div>
+    <p class="note" data-note>Loading the course…</p>
+    <div class="stats">
+      <div class="stat"><b data-time>0:00</b><span>time</span></div>
+      <div class="stat"><b data-cost>$0.00</b><span>est. cost</span></div>
+      <div class="stat"><b data-delay>–</b><span>reply delay</span></div>
+      <div class="stat"><b data-replies>0</b><span>your replies</span></div>
+    </div>
+    <div class="log" data-log></div>
+    <details><summary>Raw events</summary><pre data-raw></pre></details>
+  </section>
 </main>
 <footer>Reply delay = from the moment you stop talking to the moment Neo is heard, measured in this browser (average of the session, last value in brackets). With hold to talk it counts from releasing the button, and Neo only hears you while the button (or the space bar) is held. Use headphones for a clean measurement.</footer>
 
 <script type="module">
 const LIVEKIT = 'https://esm.sh/livekit-client@2';
 const SIMLI = 'https://esm.sh/simli-client@3';
+const HEADAUDIO = 'https://cdn.jsdelivr.net/npm/@met4citizen/headaudio@1.1/dist/';
 let config = { cost_per_minute: {}, reply_limit: 6 };
 let active = null;
 
@@ -252,7 +283,8 @@ const WORKLET = `registerProcessor('pcm', class extends AudioWorkletProcessor {
 const toBase64 = (bytes) => { let text = ''; for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(text); };
 const fromBase64 = (text) => Uint8Array.from(atob(text), (char) => char.charCodeAt(0));
 
-class SimliPanel extends Panel {
+// A face that is fed the audio of an ElevenLabs conversation held by this page.
+class AgentPanel extends Panel {
   constructor(id) {
     super(id);
     this.mode = this.root.querySelector('[data-mode]'); this.talk = this.root.querySelector('[data-talk]');
@@ -282,14 +314,9 @@ class SimliPanel extends Panel {
     if (!down) { this.openUntil = performance.now() + 250; this.meter?.released(); } // keep the last syllable
   }
   async connect() {
-    const { SimliClient, LogLevel } = await import(SIMLI);
-    const session = await post('/session/simli', { face_id: this.face.value });
+    const session = await this.openSession();
     // The face starts first so Neo's greeting is not lost.
-    this.simli = new SimliClient(session.simli_token, this.video, this.audio, null, LogLevel.ERROR);
-    this.simli.on('error', (detail) => this.stop('Simli error: ' + detail, 'bad'));
-    await this.simli.start();
-    const track = this.audio.srcObject?.getAudioTracks?.()[0];
-    if (track) this.meter.watchOutput(track);
+    await this.openFace(session);
     await new Promise((resolve, reject) => {
       this.socket = new WebSocket(session.signed_url);
       this.socket.onerror = () => reject(new Error('Could not reach the ElevenLabs agent.'));
@@ -305,7 +332,7 @@ class SimliPanel extends Panel {
   handle(message) {
     if (message.type === 'audio') {
       if (this.quiet) { this.quiet = false; this.meter?.outputStarted(); }
-      this.simli?.sendAudioData(fromBase64(message.audio_event.audio_base_64));
+      this.faceAudio(fromBase64(message.audio_event.audio_base_64));
       return;
     }
     if (message.type === 'ping') { this.socket.send(JSON.stringify({ type: 'pong', event_id: message.ping_event.event_id })); return; }
@@ -313,13 +340,13 @@ class SimliPanel extends Panel {
     if (message.type === 'conversation_initiation_metadata') {
       const formats = message.conversation_initiation_metadata_event;
       if (formats.agent_output_audio_format !== 'pcm_16000' || formats.user_input_audio_format !== 'pcm_16000') {
-        this.stop('The Simli agent must use 16 kHz audio. Run setup_agent.py again.', 'bad'); return;
+        this.stop('This agent must use 16 kHz audio. Run setup_agent.py again.', 'bad'); return;
       }
       this.capture();
     }
     if (message.type === 'user_transcript') { this.quiet = true; this.line('you', dig(message, 'user_transcript')); }
     if (message.type === 'agent_response') this.line('neo', dig(message, 'agent_response'));
-    if (message.type === 'interruption') { this.quiet = true; this.simli?.ClearBuffer(); }
+    if (message.type === 'interruption') { this.quiet = true; this.faceClear(); }
     if (message.type === 'client_error') this.stop('ElevenLabs: ' + (dig(message, 'message') || 'error'), 'bad');
   }
   async capture() {
@@ -343,16 +370,73 @@ class SimliPanel extends Panel {
     this.applyMode();
   }
   async disconnect() {
-    const { socket, simli, context } = this;
-    this.socket = this.simli = this.context = null; this.quiet = true;
+    const { socket, context } = this;
+    this.socket = this.context = null; this.quiet = true;
     this.hold(false); this.talk.disabled = true;
     if (socket) { socket.onclose = null; socket.close(); }
     await context?.close().catch(() => {});
-    await simli?.stop?.().catch(() => {});
+    await this.closeFace();
   }
 }
 
-const panels = { liveavatar: new LiveAvatarPanel('liveavatar'), simli: new SimliPanel('simli') };
+class SimliPanel extends AgentPanel {
+  openSession() { return post('/session/simli', { face_id: this.face.value }); }
+  async openFace(session) {
+    const { SimliClient, LogLevel } = await import(SIMLI);
+    this.simli = new SimliClient(session.simli_token, this.video, this.audio, null, LogLevel.ERROR);
+    this.simli.on('error', (detail) => this.stop('Simli error: ' + detail, 'bad'));
+    await this.simli.start();
+    const track = this.audio.srcObject?.getAudioTracks?.()[0];
+    if (track) this.meter.watchOutput(track);
+  }
+  faceAudio(bytes) { this.simli?.sendAudioData(bytes); }
+  faceClear() { this.simli?.ClearBuffer(); }
+  async closeFace() { const simli = this.simli; this.simli = null; await simli?.stop?.().catch(() => {}); }
+}
+
+// A 3D head drawn by this browser. HeadAudio listens to Neo's voice and picks the mouth shapes.
+class HeadPanel extends AgentPanel {
+  openSession() { return post('/session/head', {}); }
+  async openFace() {
+    const stage = this.root.querySelector('[data-head]');
+    stage.hidden = false; // the renderer reads the size when it is created
+    if (!this.head) {
+      this.say('Loading the 3D engine…');
+      const [{ TalkingHead }, { HeadAudio }] = await Promise.all([import('talkinghead'), import('headaudio')]);
+      // 16 kHz from the start: TalkingHead rebuilds its audio (and drops the listener) on a rate change.
+      this.head = new TalkingHead(stage, { audioCtx: new AudioContext({ sampleRate: 16000 }), ttsEndpoint: 'N/A',
+        lipsyncModules: [], cameraView: 'head', cameraRotateEnable: false, cameraZoomEnable: false, cameraPanEnable: false });
+      await this.head.audioCtx.audioWorklet.addModule(HEADAUDIO + 'headworklet.min.mjs');
+      this.ears = new HeadAudio(this.head.audioCtx, { visemeMinMs: 120 });
+      await this.ears.loadModel(HEADAUDIO + 'model-en-mixed.bin');
+      this.head.audioSpeechGainNode.connect(this.ears);
+      this.ears.onvalue = (key, value) => { const shape = this.head.mtAvatar?.[key]; if (shape) Object.assign(shape, { newvalue: value, needsUpdate: true }); };
+      this.head.opt.update = this.ears.update.bind(this.ears);
+      this.heard = this.head.audioCtx.createMediaStreamDestination();
+      this.head.audioSpeechGainNode.connect(this.heard);
+    }
+    if (this.loaded !== this.face.value) {
+      const face = config.head.faces.find((item) => item.id === this.face.value);
+      await this.head.showAvatar({ url: face.id, body: face.body || 'F', avatarMood: 'neutral' },
+        (event) => { if (event.lengthComputable) this.say(`Loading the character… ${Math.round(event.loaded / event.total * 100)}%`); });
+      this.loaded = this.face.value;
+    }
+    this.head.start?.();
+    await this.head.audioCtx.resume();
+    await this.head.streamStart({ sampleRate: 16000, lipsyncType: 'visemes', waitForAudioChunks: false });
+    this.meter.watchOutput(this.heard.stream.getAudioTracks()[0]);
+  }
+  faceAudio(bytes) { this.head?.streamAudio({ audio: bytes }); }
+  faceClear() { this.head?.streamInterrupt(); }
+  async closeFace() {
+    if (!this.head) return;
+    try { this.head.streamStop(); } catch (error) { console.warn(error); }
+    this.head.stop?.(); this.root.querySelector('[data-head]').hidden = true;
+  }
+}
+
+const panels = { liveavatar: new LiveAvatarPanel('liveavatar'), simli: new SimliPanel('simli'), head: new HeadPanel('head') };
+window.neoPanels = panels; // for checks from the browser console
 
 function refreshButtons() {
   for (const [id, panel] of Object.entries(panels)) panel.startButton.disabled = Boolean(active) || (config[id]?.missing || []).length > 0;
@@ -373,6 +457,8 @@ try {
   fill(panels.liveavatar.face, config.liveavatar.avatars);
   if (config.liveavatar.default_avatar) panels.liveavatar.face.value = config.liveavatar.default_avatar;
   fill(panels.simli.face, config.simli.faces);
+  fill(panels.head.face, config.head.faces);
+  panels.head.applyMode();
 } catch (error) {
   for (const panel of Object.values(panels)) panel.say('Could not load the demo settings.', 'bad');
 }
