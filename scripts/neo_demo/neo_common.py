@@ -23,7 +23,7 @@ REVIEW_UNIT = "unit-1"
 REPLY_LIMIT = 6  # same length as the extended Liam review
 MAX_SESSION_SECONDS = 600
 TURN_TIMEOUT_SECONDS = 30
-OPEN_AGENTS = {"liveavatar"}
+OPEN_AGENTS: set[str] = set()
 
 # Published stock faces, so the demo needs no paid custom avatar.
 LIVEAVATAR_SANDBOX_AVATAR = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a"  # "Wayne": free, ~1 minute sessions
@@ -173,8 +173,8 @@ def agent_body(provider: str, variables: dict) -> dict:
         },
         "platform_settings": {
             # Signed URLs only: nobody can start a paid conversation with just the agent ID.
-            # LiveAvatar connects with the agent ID alone, so its copy has to stay open
-            # (user decision 2026-12-03); the call limits below still bound the spend.
+            # LiveAvatar connects with the agent ID alone, so its copy must be listed in
+            # OPEN_AGENTS to run. It was open for the 2026-12-03 comparison and locked again after.
             "auth": {"enable_auth": provider not in OPEN_AGENTS},
             "overrides": {"conversation_config_override": {"tts": {"voice_id": True}}},
             "call_limits": {"agent_concurrency_limit": 2, "daily_limit": 40, "bursting_enabled": False},
