@@ -34,11 +34,13 @@ class PersistentAudioCompatibilityTests(unittest.TestCase):
     def test_catalog_is_the_complete_preview_candidate_contract(self):
         catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 
-        # Bind the full catalog to its exact immutable source snapshot, not a
-        # previously released commit/count. Protected CI fetches full history.
-        self.assertRegex(catalog["source_commit"], r"^[0-9a-f]{40}$")
-        rebuilt = build_catalog(catalog["source_commit"])
-        rebuilt["source_ref"] = catalog["source_ref"]
+        # Bind the full catalog to the exact content of this candidate, not to
+        # a commit ID: a squash merge leaves a branch commit unreachable, which
+        # used to turn main red until a follow-up "bind" PR landed.
+        self.assertNotIn("source_commit", catalog)
+        self.assertNotIn("source_ref", catalog)
+        self.assertRegex(catalog["source_sha256"], r"^[0-9a-f]{64}$")
+        rebuilt = build_catalog("working-tree")
         self.assertEqual(rebuilt, catalog)
         self.assertEqual(canonical_asset_index(LESSONS), asset_index())
         self.assertEqual(expected_complete_lesson_count(), catalog["lesson_count"])
