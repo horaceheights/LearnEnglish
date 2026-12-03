@@ -1,6 +1,6 @@
 # A2 Course Design
 
-Date: 2026-12-03. Status: **course spine approved; Unit 1's lesson map approved 2026-12-03; the maps of Units 2–7 are proposed** and wait for the user's approval unit by unit. An approved map fixes what a unit teaches and in what order; building its lessons, photos and audio still needs the user's go-ahead and the open items under "Needs approval before building".
+Date: 2026-12-03. Status: **course spine approved; the lesson maps of Units 1 and 2 approved 2026-12-03; the maps of Units 3–7 are proposed** and wait for the user's approval unit by unit. An approved map fixes what a unit teaches and in what order; building its lessons, photos and audio still needs the user's go-ahead and the open items under "Needs approval before building".
 
 Audience: Spanish-speaking learners who finished A1 and A1+. English first; the German, Spanish, French, Italian and Portuguese courses adapt this map afterwards.
 
@@ -129,7 +129,7 @@ A1+ items that return: family words, `older / younger`, `lives in`, `with him / 
 
 ### Unit 2: Places and Things, Compared
 
-Status: proposed. Revisits A1 and A1+ Unit 2 (places, objects, numbers, colors).
+Status: lesson map approved by the user 2026-12-03 ("Approve Unit 2"). Revisits A1 and A1+ Unit 2 (places, objects, numbers, colors).
 
 Goal: Describe and compare things and places, and say what was there before.
 
@@ -340,7 +340,7 @@ A2+ X.Y follows A2 X.Y. Besides the grammar kept for it above, A2+ takes: more i
 
 ## Needs approval before building
 
-1. **Each unit's lesson map** above. Unit 1: approved 2026-12-03. Units 2–7: open.
+1. **Each unit's lesson map** above. Units 1 and 2: approved 2026-12-03. Units 3–7: open.
 2. **The proposed rule** on regular `-ed` and `-er / -est` forms.
 3. **Photo timeline for the future.** `scripts/content_engine/author.py` accepts only yesterday or today as the bigger photo, and the app fades tomorrow. Lessons 4.8–4.12 need tomorrow unfaded and selectable as the bigger photo. This is a change to shared lesson behavior and is not designed around here.
 4. **Pronunciation pass marks.** Any level that is not A1 gets the stricter marks today (65% accuracy and 75% completeness, against 30% and 60% in A1 and A1+). A2 would get them automatically.
