@@ -73,6 +73,9 @@ def privacy_policy_html() -> str:
 <h2>Repaso opcional con Liam</h2>
 <p>Al iniciar el repaso, compartimos el contenido de la lección y el intercambio necesario con OpenRouter y el proveedor del modelo. Las grabaciones que envías para transcribir y las respuestas que se convierten en voz se procesan a través de OpenRouter y sus proveedores de modelos. Puedes revisar la transcripción antes de enviarla. El feedback se basa en el texto, no califica tu pronunciación ni cambia tu progreso. Neoglot no guarda estos intercambios ni grabaciones en su base de datos de progreso; los proveedores pueden conservar registros conforme a sus políticas. Evita incluir datos personales.</p>
 
+<h2>Dictado opcional</h2>
+<p>Al terminar una lección puedes hacer un dictado en papel. La cámara solo se abre cuando tú lo pides. La foto de tu escritura se envía a OpenRouter y al proveedor del modelo únicamente para leer el texto escrito; la comparación con la frase correcta la hace Neoglot. No guardamos la foto ni el texto leído, y el dictado no cambia tu puntuación ni tu progreso. Los proveedores pueden conservar registros conforme a sus políticas. Fotografía solo el papel, sin rostros ni datos personales.</p>
+
 <h2>Diagnóstico y reproducción de sesiones</h2>
 <p>Sentry puede recibir fallos, métricas de rendimiento y reproducciones técnicas asociadas a un error. Configuramos la reproducción para ocultar texto, imágenes y gráficos de la interfaz. No usamos estos datos con fines publicitarios.</p>
 

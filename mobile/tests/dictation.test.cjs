@@ -1,0 +1,128 @@
+// Optional end-of-lesson dictation (user decision 2026-12-03): three taught,
+// recorded lines; offered once after a full run; never part of the lesson score.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const ts = require('typescript');
+
+const mobile = path.resolve(__dirname, '..');
+const read = file => fs.readFileSync(path.join(mobile, file), 'utf8');
+function load(file, mocks = {}) {
+  const exports = {};
+  const code = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  new Function('require', 'exports', code)(id => { assert.ok(id in mocks, id); return mocks[id]; }, exports);
+  return exports;
+}
+
+const items = load('src/dictation/dictationItems.ts');
+const asset = (id, text, purpose = 'prompt', mode = 'prompt') => ({ id, text, purpose, mode, variant: purpose });
+const card = (slide_id, ...audio_assets) => ({ slide_id, audio_assets });
+
+test('only taught single-line clips become dictation lines, once each', () => {
+  const lesson = { id: 'l', content_revision: 1, cards: [
+    card('L1', asset('a1', 'It is a watch.')),
+    card('R1', asset('a2', 'A watch'), asset('a3', 'Yes, I do.', 'answer')),
+    card('A1', asset('a4', 'Do you have headphones?', 'prompt-turn-1'), asset('a9', 'Ana necesita tu ayuda.', 'mission-intro')),
+    card('S1', asset('a5', 'I have a watch.', 'prompt-turn-1', 'pronunciation_slow')),
+    card('U1', asset('a6', 'I have a ____.'), asset('a7', 'it is a WATCH')),
+    card('U2', asset('a8', 'one two three four five six seven eight nine ten')),
+  ] };
+  assert.deepEqual(items.dictationCandidates(lesson).map(item => item.asset.id), ['a1', 'a2', 'a3', 'a4']);
+  assert.equal(items.dictationCandidates(lesson)[0].slideId, 'L1');
+});
+
+test('three lines, sentences first, kept in lesson order', () => {
+  const lesson = { id: 'l', content_revision: 1, cards: [
+    card('1', asset('w1', 'Watch')), card('2', asset('s1', 'I have a watch.')), card('3', asset('s2', 'Diego has a wallet.')),
+    card('4', asset('s3', 'Do you have a camera?')), card('5', asset('s4', 'Ana has headphones.')), card('6', asset('w2', 'A camera')),
+  ] };
+  for (const seed of [0.1, 0.5, 0.9]) {
+    let n = 0;
+    const picked = items.pickDictationItems(lesson, () => ((n++ * 7919 + seed * 1000) % 97) / 97);
+    assert.equal(picked.length, items.DICTATION_ITEM_COUNT);
+    assert.ok(picked.every(item => item.asset.id.startsWith('s')), 'sentences come before single words');
+    const order = picked.map(item => Number(item.slideId));
+    assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  }
+  const short = { ...lesson, cards: lesson.cards.filter(c => ['1', '2', '6'].includes(c.slide_id)) };
+  assert.deepEqual(items.pickDictationItems(short, () => 0.5).map(item => item.asset.id), ['w1', 's1', 'w2']);
+  assert.deepEqual(items.pickDictationItems({ ...lesson, cards: [] }), []);
+  assert.deepEqual(items.dictationScore([true, false, true]), { correct: 2, total: 3 });
+});
+
+test('every shipped lesson, missions included, has dictation lines in the language it teaches', () => {
+  const generated = path.join(mobile, 'src/generated');
+  const empty = [];
+  const narrated = [];
+  let lessons = 0;
+  for (const name of fs.readdirSync(generated)) {
+    const lesson = JSON.parse(fs.readFileSync(path.join(generated, name), 'utf8'));
+    if (!Array.isArray(lesson.cards)) continue;
+    lessons++;
+    if (!items.pickDictationItems(lesson).length) empty.push(lesson.id);
+    // Courses for English speakers voice the help language with bare teacher roles
+    // (mission intros). A dictation line there must come from a target-language voice.
+    if (/^(de|es|fr|it|pt)-/.test(name)) {
+      for (const item of items.dictationCandidates(lesson)) {
+        if (['teacher', 'co-teacher'].includes(item.asset.speaker_role)) narrated.push(`${lesson.id} ${item.asset.id}`);
+      }
+    }
+  }
+  assert.ok(lessons > 100, 'lesson files were found');
+  assert.deepEqual(empty, []);
+  assert.deepEqual(narrated, []);
+});
+
+test('"No me interesa" is remembered per learner and the profile switch undoes it', async () => {
+  const store = new Map();
+  const storage = { getItem: async k => store.get(k) ?? null, setItem: async (k, v) => { store.set(k, v); }, removeItem: async k => { store.delete(k); } };
+  const { createDictationPreference } = load('src/dictation/dictationPreference.ts');
+  const preference = createDictationPreference(storage);
+  assert.equal(await preference.declined('a'), false);
+  await preference.setDeclined('a', true);
+  assert.equal(await preference.declined('a'), true);
+  assert.equal(await preference.declined('b'), false);
+  await preference.setDeclined('a', false);
+  assert.equal(await preference.declined('a'), false);
+  const broken = createDictationPreference({ getItem: async () => { throw new Error('x'); }, setItem: async () => { throw new Error('x'); }, removeItem: async () => undefined });
+  assert.equal(await broken.declined('a'), false);
+  await broken.setDeclined('a', true);
+});
+
+test('the photo goes to the signed-in dictation endpoint with only canonical ids', async () => {
+  const account = load('src/accountSession.ts');
+  account.setAccountSession({ userId: 'a', generation: 'g', profileVersion: 1 });
+  account.setAccessTokenProvider(async () => 'token');
+  const calls = [];
+  const fetch = async (url, init) => { calls.push({ url, init }); return { ok: true, json: async () => ({ correct: true }) }; };
+  const api = load('src/tutorApi.ts', { 'expo/fetch': { fetch }, './config': { API_BASE_URL: 'https://fixture.invalid', APP_API_KEY: 'k' },
+    './accountSession': account, './tutorSpeechStream': {}, './tutorPresentation': { tutorVoiceIntent: () => false } });
+  const body = { lesson_id: 'l', content_revision: 2, slide_id: 'U1', asset_id: 'a1', image: 'abc' };
+  assert.deepEqual(await api.gradeDictation(body), { correct: true });
+  assert.equal(calls[0].url, 'https://fixture.invalid/api/account/dictation/grade');
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer token');
+  assert.deepEqual(JSON.parse(calls[0].init.body), body);
+  account.setAccessTokenProvider(async () => null);
+  await assert.rejects(api.gradeDictation(body), /dictado/);
+});
+
+test('the offer follows only a full run and never touches the saved lesson result', () => {
+  const screen = read('src/screens/LessonScreen.tsx');
+  const gate = screen.slice(screen.indexOf('const offerDictation = useCallback'), screen.indexOf('const advance = useCallback'));
+  for (const condition of ['qaMode', 'dictationDeclined', "completedLessonMode !== 'standard'", 'getAccountSession()', 'dictationCameraAvailable()']) {
+    assert.ok(gate.includes(condition), `the offer checks ${condition}`);
+  }
+  assert.equal((screen.match(/offerDictation\(\);/g) || []).length, 2, 'offered only where a full run reaches its last card');
+  // The result is saved by the isComplete effect before the offer shows; the
+  // dictation screens neither read nor write lesson results or progress.
+  for (const file of ['src/components/DictationOffer.tsx', 'src/components/DictationSession.tsx', 'src/dictation/dictationItems.ts']) {
+    assert.doesNotMatch(read(file), /lessonResult|persistResult|LessonResult|lessonProgress|card-attempts/, file);
+  }
+  const offer = read('src/components/DictationOffer.tsx');
+  for (const label of ['¡Sí, vamos!', 'Ahora no', 'No me interesa']) assert.ok(offer.includes(`ui(lang, '${label}')`), label);
+  // No spelling framing: spelling and the alphabet stay out of the courses (2026-11-20).
+  for (const file of ['src/components/DictationOffer.tsx', 'src/components/DictationSession.tsx']) {
+    assert.doesNotMatch(read(file), /deletre|ortograf|spell/i, file);
+  }
+});

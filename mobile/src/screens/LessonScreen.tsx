@@ -97,7 +97,12 @@ import {
   type SavedLessonRun,
 } from '../lessonResume';
 import { accountCheckpoints, loadAccountCheckpoint, scheduleAccountSync } from '../accountSync';
-import { progressScope } from '../accountSession';
+import { getAccountSession, progressScope } from '../accountSession';
+import { DictationOffer } from '../components/DictationOffer';
+import { DictationSession } from '../components/DictationSession';
+import { dictationCameraAvailable } from '../dictation/dictationCamera';
+import { pickDictationItems, type DictationItem } from '../dictation/dictationItems';
+import { dictationPreference } from '../dictation/dictationStore';
 import { lessonStageColorForCard } from '../lessonStageTheme';
 import { LANGUAGE_FLAGS } from '../learnerLanguages';
 import { useLanguageTheme } from '../ui/LanguageTheme';
@@ -430,6 +435,10 @@ export function LessonScreen({
   const openingBriefingShownRef = useRef(false);
   const automaticCountdown = useRef(new Animated.Value(0)).current;
   const [missionCompletionAcknowledged, setMissionCompletionAcknowledged] = useState(false);
+  // Optional dictation after the last card (approved 2026-12-03). The result is
+  // already saved when it is offered, so skipping or leaving never changes it.
+  const [dictation, setDictation] = useState<{ phase: 'offer' | 'session'; items: DictationItem[] } | null>(null);
+  const [dictationDeclined, setDictationDeclined] = useState(true);
   const [missionKickoffComplete, setMissionKickoffComplete] = useState(false);
   const [missionKickoffAudioReady, setMissionKickoffAudioReady] = useState(false);
   const [missionInteractionReady, setMissionInteractionReady] = useState(false);
@@ -2097,6 +2106,21 @@ export function LessonScreen({
     });
   }, [startPageTurn]);
 
+  useEffect(() => {
+    let current = true;
+    void dictationPreference.declined(profile.userId || '').then(declined => { if (current) setDictationDeclined(declined); });
+    return () => { current = false; };
+  }, [profile.userId]);
+
+  // Offered only when a full run reaches its last card: not after replaying a
+  // section, reviewing mistakes, in QA, signed out, or on a build without a camera.
+  const offerDictation = useCallback(() => {
+    if (!lesson || qaMode || dictationDeclined || completedLessonMode !== 'standard') return;
+    if (!getAccountSession() || !dictationCameraAvailable()) return;
+    const items = pickDictationItems(lesson);
+    if (items.length) setDictation({ phase: 'offer', items });
+  }, [completedLessonMode, dictationDeclined, lesson, qaMode]);
+
   const advance = useCallback(() => {
     if (!lesson || !cardAudioReadyRef.current) return;
     if (helpVisibleRef.current) {
@@ -2187,6 +2211,7 @@ export function LessonScreen({
     if (cardIndex >= lesson.cards.length - 1) {
       setCelebrateResult(true);
       setIsComplete(true);
+      offerDictation();
       return;
     }
     // A section change shows a briefing instead of turning the page: the change
@@ -2211,6 +2236,7 @@ export function LessonScreen({
     }
     commitAdvance();
   }, [
+    offerDictation,
     cardIndex,
     commitAdvance,
     completedLessonMode,
@@ -2878,6 +2904,7 @@ export function LessonScreen({
     setSectionBriefing(null);
     setCompletedLessonMode('standard');
     setMissionCompletionAcknowledged(false);
+    setDictation(null);
     setSessionId(newLessonRunId());
     startedSessionRef.current = '';
     finishedSessionRef.current = false;
@@ -2912,6 +2939,7 @@ export function LessonScreen({
     setMissionChapterBreak(null);
     setMissionKickoffComplete(true);
     setMissionCompletionAcknowledged(true);
+    setDictation(null);
     setCompletedLessonMode('errors');
   }, [clearCardInteractionState]);
 
@@ -3030,11 +3058,13 @@ export function LessonScreen({
     if (nextIndex >= lesson.cards.length) {
       cardTransitioningRef.current = false;
       setIsComplete(true);
+      offerDictation();
       return;
     }
 
     startPageTurn(direction, () => setCardIndex(nextIndex));
   }, [
+    offerDictation,
     cardIndex,
     cardTranslateX,
     canSwipeForward,
@@ -3278,6 +3308,20 @@ export function LessonScreen({
       return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
         <MissionCompletion finalImageUrl={finale.imageUrl} finalPhrase={finale.phrase}
           onContinue={() => setMissionCompletionAcknowledged(true)} presentation={lesson.mission} />
+      </SafeAreaView>;
+    }
+    if (dictation?.phase === 'offer') {
+      return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
+        <DictationOffer width={viewportWidth} height={viewportHeight}
+          onStart={() => setDictation({ ...dictation, phase: 'session' })}
+          onSkip={() => setDictation(null)}
+          onDecline={() => { setDictation(null); setDictationDeclined(true); void dictationPreference.setDeclined(profile.userId || '', true); }} />
+      </SafeAreaView>;
+    }
+    if (dictation?.phase === 'session') {
+      return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
+        <DictationSession lesson={lesson} items={dictation.items} active={isForegroundActive}
+          width={viewportWidth} height={viewportHeight} onDone={() => setDictation(null)} />
       </SafeAreaView>;
     }
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />

@@ -14,6 +14,8 @@ class LegalPageTests(unittest.TestCase):
         self.assertIn("Sentry", page)
         self.assertIn("OpenRouter", page)
         self.assertIn("editar el texto antes", page)
+        self.assertIn("Dictado opcional", page)
+        self.assertIn("No guardamos la foto", page)
         self.assertIn('/delete-account', page)
 
     def test_deletion_page_identifies_data_and_in_app_steps(self):
