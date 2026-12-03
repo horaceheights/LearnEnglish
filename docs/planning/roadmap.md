@@ -145,7 +145,7 @@ introduction of the future, then A2+ lesson by lesson. Design and rules:
 [`../product/course-design-a2.md`](../product/course-design-a2.md). English first; the other
 languages adapt the map afterwards.
 
-- [~] Course design: spine approved 2026-12-02; Units 1–3 maps approved 2026-12-03; Units 4–7 maps proposed, approved unit by unit
+- [~] Course design: spine approved 2026-12-02; Units 1–4 maps approved 2026-12-03; Units 5–7 maps proposed, approved unit by unit
 - [ ] Decide the photo timeline for the future and the A2 pronunciation pass marks
 - [ ] Register the `a2` course and build Unit 1
 - [ ] Units 2–7
