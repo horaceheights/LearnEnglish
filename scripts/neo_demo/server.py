@@ -118,7 +118,9 @@ async def start_liveavatar(payload: LiveAvatarStart):
     if not avatar:
         raise HTTPException(422, "Choose a face first.")
     body = {"mode": "LITE", "avatar_id": avatar, "is_sandbox": payload.sandbox,
-            "max_session_duration": neo.MAX_SESSION_SECONDS, "elevenlabs_agent_config": agent}
+            # LiveAvatar refuses a free test session longer than one minute.
+            "max_session_duration": 60 if payload.sandbox else neo.MAX_SESSION_SECONDS,
+            "elevenlabs_agent_config": agent}
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.LIVEAVATAR_API}/v1/sessions/token", json=body,
                                   headers={"X-API-KEY": os.environ["LIVEAVATAR_API_KEY"]})
