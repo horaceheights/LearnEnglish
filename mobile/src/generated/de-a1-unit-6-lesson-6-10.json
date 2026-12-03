@@ -924,7 +924,7 @@
           }
         }
       ],
-      "audio_text": "Nein, tut mir leid. Ich brauche Hilfe.",
+      "audio_text": "Kannst du mir helfen? Nein, tut mir leid. Ich brauche Hilfe.",
       "answer_audio_text": "Ich brauche Hilfe.",
       "prompt_image_url": "",
       "spanish_translation": "I need help.",
@@ -932,6 +932,11 @@
       "audio_speaker": "de-teacher",
       "answer_audio_speaker": null,
       "audio_turns": [
+        {
+          "text": "Kannst du mir helfen?",
+          "speaker_role": "de-teacher",
+          "image_url": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp"
+        },
         {
           "text": "Nein, tut mir leid.",
           "speaker_role": "de-teacher",
@@ -947,8 +952,20 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-1-1e17cde27a5de50baafc",
+          "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-1-30c5a0aef698575c822e",
           "purpose": "prompt-turn-1",
+          "text": "Kannst du mir helfen?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "de-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-2-12a63bfaf7bee7006fbf",
+          "purpose": "prompt-turn-2",
           "text": "Nein, tut mir leid.",
           "mode": "prompt",
           "variant": "prompt",
@@ -959,8 +976,8 @@
           "revision": 1
         },
         {
-          "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-2-500a299583b477f625f8",
-          "purpose": "prompt-turn-2",
+          "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-3-de9315c324348201d079",
+          "purpose": "prompt-turn-3",
           "text": "Ich brauche Hilfe.",
           "mode": "prompt",
           "variant": "prompt",
