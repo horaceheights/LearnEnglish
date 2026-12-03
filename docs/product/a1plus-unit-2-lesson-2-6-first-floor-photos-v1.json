@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "pack": "a1plus-unit-2-lesson-2-6-first-floor-photos",
+  "revision": 2,
+  "output_namespace": "a1plus-unit-2-lesson-v263",
+  "authorization": "2026-12-01: looking at A1+ 2.6 in Preview the user asked \"Where are we teaching the First floor?\"; asked whether to add first floor to 2.6 or leave it out, the user answered \"Add to 2.6\". Gemini is the approved image tool (2026-09-23) and Gemini 2.5 Flash the approved model for every photo (2026-11-17); media for A1+ Unit 2 was pre-approved on 2026-11-19 (\"Straight to Preview\"). Revision 2: the first request (namespace a1plus-unit-2-lesson-v262) was refused with HTTP 402 because the Gemini credit was empty and nothing was charged; the user topped up and said \"Topped up, go\".",
+  "image_settings": {
+    "provider": "google-gemini",
+    "model": "gemini-2.5-flash-image",
+    "aspect_ratio": "3:2",
+    "image_size": "1K",
+    "runtime_size": "1536x1024",
+    "runtime_format": "webp",
+    "n": 1
+  },
+  "production": {
+    "price_per_image_usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+    "planned_images": 1,
+    "expected_cost_usd": "0.04",
+    "requested_ceiling_usd": "0.20",
+    "ceiling_note": "Own namespace; one request, reviewed before any remake.",
+    "no_automatic_retries": true,
+    "order": "Generate g01; check at 360/250/180 px that the numeral is a single 1 (not I or l or 7), nothing else is written, and the pharmacy behind the glass reads at once."
+  },
+  "shared_prompts": {
+    "photo": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Do not imitate earlier course photos. No letters, words, numbers, logos or brand marks anywhere, not on signs, screens, clothes, bags, machines, vehicles or license plates.",
+    "photo_numeral": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Do not imitate earlier course photos. No letters, words, logos or brand marks anywhere, and no number anywhere except the one large numeral described: no other signs, buttons, plaques, door numbers or license plates show any digit.",
+    "safe_center": "Keep the person and the thing that carries the meaning inside the central 55 percent of the photo width, so a centered 4:5 crop keeps them whole; only expendable background reaches the left and right edges.",
+    "solo": "Only this one person is in the photo; there is nobody else, even far in the background.",
+    "nobody": "There are no people anywhere in the photo, not even far in the background or inside the vehicles.",
+    "face": "The person's face is fully visible in three-quarter view, looking at what they are doing, not at the camera.",
+    "daytime": "It is clearly daytime with soft natural light."
+  },
+  "assets": [
+    {
+      "id": "g01-pharmacy-floor-1",
+      "order": 1,
+      "item": "The pharmacy is on the first floor.",
+      "shared": [
+        "photo_numeral",
+        "nobody",
+        "daytime"
+      ],
+      "prompt": "The small, bright elevator lobby on one floor of a tall city building: the closed metal elevator door on the left. Beyond it, through a big clear glass wall, a pharmacy: a white counter in front and tall white shelves full of small medicine boxes and bottles, with one plain green cross symbol, without any writing, hanging above the counter. On the plain light wall right next to the elevator door there is one very large dark numeral 1, painted on the wall, the digit one with its small slanted flag at the top and a short flat base, so it cannot be read as the letter I, the letter l or the number 7; sharp and easy to read on a phone. The numeral 1 and the pharmacy behind the glass are both inside the central 55 percent of the photo width. Nobody is in the photo."
+    }
+  ]
+}
