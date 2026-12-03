@@ -2058,23 +2058,47 @@
           }
         }
       ],
-      "audio_text": "Nein, danke.",
+      "audio_text": "M\u00f6chten Sie eine T\u00fcte? Nein, danke.",
       "answer_audio_text": "Nein, danke.",
       "prompt_image_url": "",
       "spanish_translation": "No, thank you.",
-      "pedagogy_note": "audio-to-German retrieval without a picture",
-      "audio_speaker": "de-teacher",
-      "answer_audio_speaker": null,
+      "pedagogy_note": "audio-to-German retrieval; the offer plays before the reply (2026-12-02)",
+      "audio_speaker": null,
+      "answer_audio_speaker": "de-teacher",
+      "audio_turns": [
+        {
+          "text": "M\u00f6chten Sie eine T\u00fcte?",
+          "speaker_role": "de-co-teacher",
+          "image_url": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "Nein, danke.",
+          "speaker_role": "de-teacher",
+          "image_url": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "de-a1-unit-5-lesson-5-15-c034-prompt-4cbb9e72e40b7624a94f",
-          "purpose": "prompt",
+          "id": "de-a1-unit-5-lesson-5-15-c034-prompt-turn-1-ae0eb28d5af2a6985c07",
+          "purpose": "prompt-turn-1",
+          "text": "M\u00f6chten Sie eine T\u00fcte?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "de-co-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "de-a1-unit-5-lesson-5-15-c034-prompt-turn-2-08049486c28fbf5833b7",
+          "purpose": "prompt-turn-2",
           "text": "Nein, danke.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:5b6cce5e681cd24934ec",
+          "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
           "semantic_role": "teacher",
           "speaker_role": "de-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

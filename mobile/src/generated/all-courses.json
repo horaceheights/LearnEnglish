@@ -737915,23 +737915,47 @@
             }
           }
         ],
-        "audio_text": "Nein, danke.",
+        "audio_text": "M\u00f6chten Sie eine T\u00fcte? Nein, danke.",
         "answer_audio_text": "Nein, danke.",
         "prompt_image_url": "",
         "spanish_translation": "No, thank you.",
-        "pedagogy_note": "audio-to-German retrieval without a picture",
-        "audio_speaker": "de-teacher",
-        "answer_audio_speaker": null,
+        "pedagogy_note": "audio-to-German retrieval; the offer plays before the reply (2026-12-02)",
+        "audio_speaker": null,
+        "answer_audio_speaker": "de-teacher",
+        "audio_turns": [
+          {
+            "text": "M\u00f6chten Sie eine T\u00fcte?",
+            "speaker_role": "de-co-teacher",
+            "image_url": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+          },
+          {
+            "text": "Nein, danke.",
+            "speaker_role": "de-teacher",
+            "image_url": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+          }
+        ],
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "de-a1-unit-5-lesson-5-15-c034-prompt-4cbb9e72e40b7624a94f",
-            "purpose": "prompt",
+            "id": "de-a1-unit-5-lesson-5-15-c034-prompt-turn-1-ae0eb28d5af2a6985c07",
+            "purpose": "prompt-turn-1",
+            "text": "M\u00f6chten Sie eine T\u00fcte?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "de-co-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "de-a1-unit-5-lesson-5-15-c034-prompt-turn-2-08049486c28fbf5833b7",
+            "purpose": "prompt-turn-2",
             "text": "Nein, danke.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:5b6cce5e681cd24934ec",
+            "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
             "semantic_role": "teacher",
             "speaker_role": "de-teacher",
             "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -769907,7 +769931,7 @@
             }
           }
         ],
-        "audio_text": "Nein, tut mir leid. Ich brauche Hilfe.",
+        "audio_text": "Kannst du mir helfen? Nein, tut mir leid. Ich brauche Hilfe.",
         "answer_audio_text": "Ich brauche Hilfe.",
         "prompt_image_url": "",
         "spanish_translation": "I need help.",
@@ -769915,6 +769939,11 @@
         "audio_speaker": "de-teacher",
         "answer_audio_speaker": null,
         "audio_turns": [
+          {
+            "text": "Kannst du mir helfen?",
+            "speaker_role": "de-teacher",
+            "image_url": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp"
+          },
           {
             "text": "Nein, tut mir leid.",
             "speaker_role": "de-teacher",
@@ -769930,8 +769959,20 @@
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-1-1e17cde27a5de50baafc",
+            "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-1-30c5a0aef698575c822e",
             "purpose": "prompt-turn-1",
+            "text": "Kannst du mir helfen?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "de-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-2-12a63bfaf7bee7006fbf",
+            "purpose": "prompt-turn-2",
             "text": "Nein, tut mir leid.",
             "mode": "prompt",
             "variant": "prompt",
@@ -769942,8 +769983,8 @@
             "revision": 1
           },
           {
-            "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-2-500a299583b477f625f8",
-            "purpose": "prompt-turn-2",
+            "id": "de-a1-unit-6-lesson-6-10-c016-prompt-turn-3-de9315c324348201d079",
+            "purpose": "prompt-turn-3",
             "text": "Ich brauche Hilfe.",
             "mode": "prompt",
             "variant": "prompt",
@@ -806322,19 +806363,43 @@
             "label": "Nein, tut mir leid. Ich bin m\u00fcde."
           }
         ],
-        "audio_text": "Nein, tut mir leid. Ich bin m\u00fcde.",
-        "answer_audio_text": null,
+        "audio_text": "M\u00f6chtest du Fu\u00dfball spielen? Nein, tut mir leid. Ich bin m\u00fcde.",
+        "answer_audio_text": "Nein, tut mir leid. Ich bin m\u00fcde.",
         "prompt_image_url": "",
         "spanish_translation": "Sorry, no. I am tired.",
         "pedagogy_note": "Approved beat decline: Sorry, no. I am tired.",
-        "audio_speaker": "de-co-teacher",
-        "answer_audio_speaker": null,
+        "audio_speaker": null,
+        "answer_audio_speaker": "de-co-teacher",
+        "audio_turns": [
+          {
+            "text": "M\u00f6chtest du Fu\u00dfball spielen?",
+            "speaker_role": "de-teacher",
+            "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+          },
+          {
+            "text": "Nein, tut mir leid. Ich bin m\u00fcde.",
+            "speaker_role": "de-co-teacher",
+            "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+          }
+        ],
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "de-a1-unit-7-lesson-7-7-c020-prompt-007c9941c36dfdc6981a",
-            "purpose": "prompt",
+            "id": "de-a1-unit-7-lesson-7-7-c020-prompt-turn-1-dde622968269681a9790",
+            "purpose": "prompt-turn-1",
+            "text": "M\u00f6chtest du Fu\u00dfball spielen?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+            "semantic_role": "question",
+            "speaker_role": "de-teacher",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "de-a1-unit-7-lesson-7-7-c020-prompt-turn-2-4930108b7a90bd6dfaf1",
+            "purpose": "prompt-turn-2",
             "text": "Nein, tut mir leid. Ich bin m\u00fcde.",
             "mode": "prompt",
             "variant": "prompt",
