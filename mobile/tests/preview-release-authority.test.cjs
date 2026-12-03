@@ -206,6 +206,44 @@ test('manual Preview publication is serialized and bound to protected main and t
   assert.doesNotMatch(publishWorkflowSource, /run:\s*(?:npx\s+)?eas(?:-cli)?\s+update/);
 });
 
+test('a Preview run whose main moved stops early and requeues the newer head instead of failing late', () => {
+  const checkpointSource = fs.readFileSync(path.join(repositoryRoot, 'mobile/scripts/preview-main-checkpoint.ps1'), 'utf8');
+  assert.match(checkpointSource, /ls-remote --exit-code origin refs\/heads\/main/);
+  assert.match(checkpointSource, /PREVIEW_SUPERSEDED_BY=\$remoteMain/);
+  assert.doesNotMatch(checkpointSource, /EXPO_TOKEN|eas /);
+
+  // The first check runs right after checkout, and again before each long step.
+  const checkpoints = [...publishWorkflowSource.matchAll(/preview-main-checkpoint\.ps1 -Stage '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(checkpoints, ['start', 'backend tests', 'Cloudflare verification', 'Expo publication']);
+  assert.ok(publishWorkflowSource.indexOf("-Stage 'start'") < publishWorkflowSource.indexOf('actions/setup-python@'));
+  assert.ok(publishWorkflowSource.indexOf("-Stage 'backend tests'") < publishWorkflowSource.indexOf('python -m unittest discover'));
+  assert.ok(publishWorkflowSource.indexOf("-Stage 'Expo publication'") < publishWorkflowSource.indexOf('expo/expo-github-action@'));
+
+  // Once superseded, nothing else in the publish job runs, the publisher above all.
+  const publishJob = publishWorkflowSource.slice(
+    publishWorkflowSource.indexOf('  publish:\n'),
+    publishWorkflowSource.indexOf('  follow-main:\n'),
+  );
+  const steps = publishJob.split('\n      - name: ').slice(1);
+  for (const step of steps) {
+    if (/actions\/checkout@|-Stage 'start'|actions\/upload-artifact@/.test(step)) continue;
+    assert.match(step, /if: \$\{\{ (?:!cancelled\(\) && )?env\.PREVIEW_SUPERSEDED_BY == '' \}\}/, `Step must skip once main moved: ${step.split('\n')[0]}`);
+  }
+  // The exact-head check right before publishing stays in force.
+  assert.match(publishScriptSource, /main avanzó a/);
+
+  // The follow-up only dispatches this protected workflow from main; it never
+  // receives the Expo credential and never publishes.
+  const followJob = publishWorkflowSource.slice(publishWorkflowSource.indexOf('  follow-main:\n'));
+  assert.match(followJob, /needs: publish/);
+  assert.match(followJob, /needs\.publish\.outputs\.superseded_by != ''/);
+  assert.match(followJob, /permissions:\s*\n\s*actions: write\s*\n\s*contents: read/);
+  assert.match(followJob, /gh workflow run publish-preview\.yml --ref main/);
+  assert.match(followJob, /select\(\.status != "completed"\)/, 'A head already queued or running is not dispatched twice.');
+  assert.doesNotMatch(followJob, /EXPO_TOKEN|eas |environment:/);
+  assert.match(publishWorkflowSource, /^permissions:\s*\n\s*contents: read/m);
+});
+
 test('the publisher fails closed outside the exact GitHub release authority', () => {
   for (const requiredVariable of [
     'GITHUB_ACTIONS',
@@ -579,7 +617,7 @@ test('readiness summaries and review inventories run before the Expo credential 
   for (const workflow of [integritySource, publishWorkflowSource]) {
     assert.match(workflow, /report_release_readiness\.py[\s\S]*?--verification-status "\$\{\{ job\.status \}\}"/);
     assert.match(workflow, /actions\/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6/);
-    assert.match(workflow, /if: \$\{\{ !cancelled\(\) \}\}/);
+    assert.match(workflow, /if: \$\{\{ !cancelled\(\)(?: && env\.PREVIEW_SUPERSEDED_BY == '')? \}\}/);
   }
   assert.ok(publishWorkflowSource.indexOf('report_release_readiness.py') < publishWorkflowSource.indexOf('expo/expo-github-action@'));
   assert.match(publishScriptSource, /\$verifiedGroup = Assert-PublishedPreviewCommit/);
@@ -603,7 +641,11 @@ test('main is the only active integration and release branch', () => {
   ]) {
     assert.doesNotMatch(source, /release\/preview/, `${name} must not depend on a release branch.`);
   }
-  assert.match(audioExporterSource, /DEFAULT_SOURCE_REF = "main"/);
+  // The audio catalog is bound to the candidate's content, never to a commit ID
+  // that a squash merge would leave unreachable from main.
+  assert.match(audioExporterSource, /DEFAULT_SOURCE_REF = "working-tree"/);
+  assert.match(audioExporterSource, /"source_sha256": source_sha256\(lessons_text\)/);
+  assert.doesNotMatch(audioExporterSource, /"source_commit"/);
   assert.match(hygieneScriptSource, /fully merged\/superseded; delete remote branch/);
   assert.match(agentsSource, /Every task branch must target a pull request into current `main`/);
 });
@@ -677,6 +719,7 @@ test('CODEOWNERS protects the complete mobile release trust boundary', () => {
     '/scripts/export_persistent_audio_catalog.py',
     '/mobile/scripts/promote-preview.ps1',
     '/mobile/scripts/publish-preview.ps1',
+    '/mobile/scripts/preview-main-checkpoint.ps1',
     '/mobile/scripts/export-native-preview.cjs',
     '/mobile/scripts/release-guard.ps1',
     '/mobile/scripts/verify-interaction-paths.ps1',

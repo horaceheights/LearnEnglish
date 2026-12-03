@@ -66,7 +66,7 @@ En GitHub Actions, ejecuta **Publish SpanGlish Preview** desde `main` e incluye 
 
 El workflow:
 
-1. Comprueba que el commit sea exactamente el head remoto protegido de `main`.
+1. Comprueba que el commit sea exactamente el head remoto protegido de `main`. Lo vuelve a comprobar antes de las pruebas del backend, de la verificación de Cloudflare y de la publicación en Expo: si `main` avanzó, el run termina sin publicar (sin fallar) y su job `follow-main` lanza el mismo workflow para el head nuevo, salvo que ya haya uno en cola o en curso para ese head. No hace falta volver a lanzarlo a mano.
 2. Valida el manifiesto de integridad, el catálogo completo declarado y la identidad visible del commit. No hay un límite fijo de unidades o lecciones: conserva las existentes y actualiza el manifiesto cuando se aprueba nuevo contenido, manteniendo una duración similar por lección.
 3. Ejecuta el preflight completo de contenido, backend, TypeScript y bundle Android.
 4. Espera a que el backend compartido informe ese mismo commit de `main`, el SHA-256 y la cantidad exactos del catálogo candidato, con cero audios faltantes, inválidos o con error.
