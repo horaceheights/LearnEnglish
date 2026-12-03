@@ -32,6 +32,7 @@ import { setDiagnosticContext } from '../diagnostics';
 import { lessonImageSource } from '../lessonImageSources';
 import { packedLessonImageReady } from '../packedLessonImages';
 import { CourseDownloadBanner, useContentDownloadsVersion } from '../components/CourseDownloadBanner';
+import { CourseLevelCards } from '../components/CourseLevelCards';
 import { DailyGoalCard } from '../components/DailyGoalCard';
 import { ui, type TargetLanguage } from '../uiText';
 import { UiLanguageContext, targetLanguageForCourse, uiLanguageForCourse, type UiLanguage } from '../uiLanguage';
@@ -1146,14 +1147,8 @@ export function CourseScreen({
 
         {activeTarget ? <CourseDownloadBanner lang={lang} target={activeTarget} /> : null}
         {practiceWeek ? <DailyGoalCard lang={lang} week={practiceWeek} /> : null}
-                {courses.length > 1 ? <View accessibilityRole="tablist" style={styles.courseChoices}>
-          {courses.map(course => <Pressable key={course.id} accessibilityRole="tab"
-            accessibilityState={{ selected: course.id === activeCourseId }}
-            onPress={() => { setSelectedCourseId(course.id); setSelectedUnitId(null); }}
-            style={[styles.courseChoice, course.id === activeCourseId && { backgroundColor: theme.tint, borderColor: theme.accent }]}>
-            <Text style={[styles.allUnitsButtonText, { color: course.id === activeCourseId ? theme.ink : colors.ink.secondary }]}>{course.title}</Text>
-          </Pressable>)}
-        </View> : null}
+        {courses.length > 1 ? <CourseLevelCards activeCourseId={activeCourseId} courses={courses} lang={lang} lessons={lessons}
+          progress={progressByLesson} onSelect={id => { setSelectedCourseId(id); setSelectedUnitId(null); }} /> : null}
         {courseLessons.length ? (
           selectedUnit ? (
             <View style={styles.courseSection}>
@@ -1239,11 +1234,6 @@ export function CourseScreen({
 }
 
 const styles = StyleSheet.create({
-  courseChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  courseChoice: {
-    backgroundColor: colors.surface.card, borderColor: colors.line.soft, borderRadius: radii.md, borderWidth: 2,
-    justifyContent: 'center', minHeight: minTouchTarget, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm,
-  },
   safeArea: { backgroundColor: colors.surface.page, flex: 1 },
   page: { alignSelf: 'center', gap: spacing.md, maxWidth: 1080, padding: spacing.lg, paddingBottom: spacing.xxl, width: '100%' },
   // The language's landmark behind the header and the continue card.
