@@ -49,7 +49,9 @@ One face runs at a time. Use headphones so Neo is not picked up by the microphon
 
 The Simli agent only accepts conversations started with a signed link from this server. The LiveAvatar copy cannot be locked that way: LiveAvatar connects with the agent ID alone and ElevenLabs answers "This agent requires authorization to access" when the lock is on. It is left open by the user's decision (2026-12-03), bounded by the call limits (40 a day, 2 at once, 10 minutes each). Lock it again when the comparison is over. LiveAvatar's stored ElevenLabs key needs `convai_read`, `user_read` and `voices_read`; a key without `user_read` is rejected as invalid.
 
-The Simli panel has two ways of talking. **Hold to talk** (the default) only lets Neo hear you while the button or the space bar is held, so a learner can think without being answered; the reply delay is counted from letting go. **Hands-free** leaves the microphone open and Neo decides when you have finished. Neo waits 30 seconds of silence before asking again.
+The third panel is a **3D character** drawn by the browser itself, so it has no face fee: only the ElevenLabs conversation is billed (about $0.08 a minute). It uses the open-source TalkingHead and HeadAudio libraries (both MIT), loaded from public CDNs; HeadAudio listens to Neo's voice and picks the mouth shapes, and its model is trained on English. Two stock heads are offered. The stylised one is licensed for non-commercial use only (CC BY-NC 4.0, made with Ready Player Me) and is there for a private look at the motion; it must never ship. The plain one is CC0. Neither is Neo: a real 3D Neo would need its own character art. The panel needs no extra key.
+
+The Simli and 3D panels have two ways of talking. **Hold to talk** (the default) only lets Neo hear you while the button or the space bar is held, so a learner can think without being answered; the reply delay is counted from letting go. **Hands-free** leaves the microphone open and Neo decides when you have finished. Neo waits 30 seconds of silence before asking again.
 
 ## What Neo does
 

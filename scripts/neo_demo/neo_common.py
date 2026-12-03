@@ -34,7 +34,17 @@ SIMLI_FACES = [
     {"id": "084479bf-de7c-4df0-8d9c-5484193ecd27", "name": "Mei"},
 ]
 # Rough all-in cost per minute (voice agent + face), shown as an estimate on the page.
-COST_PER_MINUTE = {"liveavatar": 0.17, "simli": 0.09}
+# 3D heads are drawn in the browser by the open-source TalkingHead library (MIT); the mouth
+# follows the sound through HeadAudio (MIT). The files load from public CDNs and are not copied
+# into this repository. Only the CC0 head may ever ship; the other is for a private look.
+HEAD_FACES = [
+    {"id": "https://cdn.jsdelivr.net/gh/met4citizen/TalkingHead@1.8/avatars/brunette.glb",
+     "name": "Stylised head (evaluation only, non-commercial)", "body": "F"},
+    {"id": "https://raw.githubusercontent.com/met4citizen/TalkingHead/v1.8.2/avatars/mpfb.glb",
+     "name": "Plain head (free licence, 37 MB)", "body": "F"},
+]
+# The 3D head has no face fee: only the ElevenLabs conversation is billed.
+COST_PER_MINUTE = {"liveavatar": 0.17, "simli": 0.09, "head": 0.08}
 
 PROMPT = """You are Neo, the friendly AI conversation partner of the Neoglot language app.
 You are talking out loud with a Spanish-speaking beginner (level A1) who is reviewing one unit of an English course.
