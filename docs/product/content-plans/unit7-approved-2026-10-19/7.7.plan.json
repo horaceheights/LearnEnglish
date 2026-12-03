@@ -601,9 +601,6 @@
       "recipe": "choice",
       "slide_id": "A4",
       "stage": "Listen",
-      "prompt": "Listen and choose.",
-      "audio_text": "Sorry, no. I am tired.",
-      "audio_speaker": "luis",
       "options": [
         {
           "id": "happy-a4",
@@ -616,10 +613,22 @@
           "label": null
         }
       ],
-      "answer": 1,
+      "audio_turns": [
+        {
+          "text": "Do you want to play football?",
+          "speaker_role": "sofia",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+        },
+        {
+          "text": "Sorry, no. I am tired.",
+          "speaker_role": "luis",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+        }
+      ],
       "spanish_translation": "Lo siento, no. Estoy cansado.",
+      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired (the question plays first, 2026-12-03)",
       "context_es": "Otro momento, en el parque: Sofía y Luis.",
-      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired."
+      "answer": 1
     },
     {
       "recipe": "choice",

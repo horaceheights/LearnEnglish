@@ -1342,36 +1342,48 @@
           "label": null
         }
       ],
-      "audio_text": "Desculpe, n\u00e3o. Estou cansado.",
+      "audio_text": "Voc\u00ea quer jogar futebol? Desculpe, n\u00e3o. Estou cansado.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Sorry, no. I am tired.",
-      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired.",
-      "audio_speaker": "pt-co-teacher",
-      "answer_audio_speaker": null,
+      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
+      "answer_audio_speaker": "pt-co-teacher",
+      "audio_turns": [
+        {
+          "text": "Voc\u00ea quer jogar futebol?",
+          "speaker_role": "pt-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+        },
+        {
+          "text": "Desculpe, n\u00e3o. Estou cansado.",
+          "speaker_role": "pt-co-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+        }
+      ],
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "pt-a1-unit-7-lesson-7-7-c020-prompt-79785fff78e5f79afbad",
-          "purpose": "prompt",
+          "id": "pt-a1-unit-7-lesson-7-7-c020-prompt-turn-1-9971f39b931e32a2ef7b",
+          "purpose": "prompt-turn-1",
+          "text": "Voc\u00ea quer jogar futebol?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "pt-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "pt-a1-unit-7-lesson-7-7-c020-prompt-turn-2-93a1747d398a913c0fa1",
+          "purpose": "prompt-turn-2",
           "text": "Desculpe, n\u00e3o. Estou cansado.",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
           "semantic_role": "teacher",
-          "speaker_role": "pt-co-teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "pt-a1-unit-7-lesson-7-7-c020-answer-0a9b9f51077c2aca10d9",
-          "purpose": "answer",
-          "text": "Desculpe, n\u00e3o. Estou cansado.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-          "semantic_role": "answer",
           "speaker_role": "pt-co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1

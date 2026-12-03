@@ -1217,36 +1217,48 @@
           "label": null
         }
       ],
-      "audio_text": "Lo siento, no. Estoy cansado.",
+      "audio_text": "\u00bfQuieres jugar f\u00fatbol? Lo siento, no. Estoy cansado.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Sorry, no. I am tired.",
-      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired.",
-      "audio_speaker": "es-co-teacher",
+      "pedagogy_note": "Approved beat decline: Sorry, no. I am tired (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "\u00bfQuieres jugar f\u00fatbol?",
+          "speaker_role": "es-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+        },
+        {
+          "text": "Lo siento, no. Estoy cansado.",
+          "speaker_role": "es-co-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+        }
+      ],
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "es-a1-unit-7-lesson-7-7-c020-prompt-08ee7566d22eece89aeb",
-          "purpose": "prompt",
+          "id": "es-a1-unit-7-lesson-7-7-c020-prompt-turn-1-208cb3ea79954abc19bc",
+          "purpose": "prompt-turn-1",
+          "text": "\u00bfQuieres jugar f\u00fatbol?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "es-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "es-a1-unit-7-lesson-7-7-c020-prompt-turn-2-c165f9ad5424fec6a607",
+          "purpose": "prompt-turn-2",
           "text": "Lo siento, no. Estoy cansado.",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
           "semantic_role": "teacher",
-          "speaker_role": "es-co-teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "es-a1-unit-7-lesson-7-7-c020-answer-ee5a91683c239e73d4c5",
-          "purpose": "answer",
-          "text": "Lo siento, no. Estoy cansado.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-          "semantic_role": "answer",
           "speaker_role": "es-co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1

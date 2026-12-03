@@ -1216,36 +1216,48 @@
           "label": null
         }
       ],
-      "audio_text": "Mi dispiace, no. Sono stanco.",
+      "audio_text": "Vuoi giocare a calcio? Mi dispiace, no. Sono stanco.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Sorry, no. I am tired.",
-      "pedagogy_note": "Ported from es-a1 7.7 A4: the same teaching step in Italian.",
-      "audio_speaker": "it-co-teacher",
-      "answer_audio_speaker": null,
+      "pedagogy_note": "Ported from es-a1 7.7 A4: the same teaching step in Italian (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
+      "answer_audio_speaker": "it-co-teacher",
+      "audio_turns": [
+        {
+          "text": "Vuoi giocare a calcio?",
+          "speaker_role": "it-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp"
+        },
+        {
+          "text": "Mi dispiace, no. Sono stanco.",
+          "speaker_role": "it-co-teacher",
+          "image_url": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp"
+        }
+      ],
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "it-a1-unit-7-lesson-7-7-c020-prompt-6bd820362adcd91c55b9",
-          "purpose": "prompt",
+          "id": "it-a1-unit-7-lesson-7-7-c020-prompt-turn-1-1e1d121a87e25f9076b5",
+          "purpose": "prompt-turn-1",
+          "text": "Vuoi giocare a calcio?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "it-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "it-a1-unit-7-lesson-7-7-c020-prompt-turn-2-9152dc5a639bc1f4a8ce",
+          "purpose": "prompt-turn-2",
           "text": "Mi dispiace, no. Sono stanco.",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
           "semantic_role": "teacher",
-          "speaker_role": "it-co-teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "it-a1-unit-7-lesson-7-7-c020-answer-166b7aacc547f06933c2",
-          "purpose": "answer",
-          "text": "Mi dispiace, no. Sono stanco.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-          "semantic_role": "answer",
           "speaker_role": "it-co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1

@@ -849,14 +849,19 @@
           "spanish_translation": "I need water."
         }
       ],
-      "audio_text": "Lo siento, no. Necesito ayuda.",
+      "audio_text": "Disculpa. \u00bfMe puedes ayudar? Lo siento, no. Necesito ayuda.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Sorry, no. I need help.",
-      "pedagogy_note": "Story beat 03: I need help.",
+      "pedagogy_note": "Story beat 03: I need help (the question plays first, 2026-12-03)",
       "audio_speaker": "es-teacher",
       "answer_audio_speaker": null,
       "audio_turns": [
+        {
+          "text": "Disculpa. \u00bfMe puedes ayudar?",
+          "speaker_role": "es-teacher",
+          "image_url": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp"
+        },
         {
           "text": "Lo siento, no.",
           "speaker_role": "es-teacher",
@@ -872,8 +877,20 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-19d68e76b9483bc4ad06",
+          "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-9a136939832b77b4c4ec",
           "purpose": "prompt-turn-1",
+          "text": "Disculpa. \u00bfMe puedes ayudar?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "es-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-929f4550debbd387b6de",
+          "purpose": "prompt-turn-2",
           "text": "Lo siento, no.",
           "mode": "prompt",
           "variant": "prompt",
@@ -884,8 +901,8 @@
           "revision": 1
         },
         {
-          "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-bab1a21e235ac3c62eed",
-          "purpose": "prompt-turn-2",
+          "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-3-70bb2f5fc6a152a467f0",
+          "purpose": "prompt-turn-3",
           "text": "Necesito ayuda.",
           "mode": "prompt",
           "variant": "prompt",

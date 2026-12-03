@@ -1916,37 +1916,61 @@
           "spanish_translation": "Here you are."
         }
       ],
-      "audio_text": "No, gracias.",
+      "audio_text": "\u00bfQuiere una bolsa? No, gracias.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "No, thank you.",
-      "pedagogy_note": "audio-to-English retrieval without a picture",
-      "audio_speaker": "es-teacher",
+      "pedagogy_note": "audio-to-English retrieval without a picture (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "\u00bfQuiere una bolsa?",
+          "speaker_role": "es-co-teacher",
+          "image_url": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "No, gracias.",
+          "speaker_role": "es-teacher",
+          "image_url": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "es-a1-unit-5-lesson-5-15-c034-prompt-1b0ed75aae54d10505d3",
-          "purpose": "prompt",
+          "id": "es-a1-unit-5-lesson-5-15-c034-prompt-turn-1-b72e097b0f448a4cb239",
+          "purpose": "prompt-turn-1",
+          "text": "\u00bfQuiere una bolsa?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+          "semantic_role": "question",
+          "speaker_role": "es-co-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "es-a1-unit-5-lesson-5-15-c034-prompt-turn-2-c10af4dfed994c22ba20",
+          "purpose": "prompt-turn-2",
           "text": "No, gracias.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:91bf2d6e431c02059528",
+          "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
           "semantic_role": "teacher",
           "speaker_role": "es-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "es-a1-unit-5-lesson-5-15-c034-answer-f592c8bfc16cfd8109dd",
+          "id": "es-a1-unit-5-lesson-5-15-c034-answer-85ea5676ab7e5dd76b85",
           "purpose": "answer",
           "text": "No, gracias.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "text-only:91bf2d6e431c02059528",
           "semantic_role": "answer",
-          "speaker_role": "es-teacher",
+          "speaker_role": "answer",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }

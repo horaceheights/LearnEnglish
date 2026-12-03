@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "profile_id": "a1-elevenlabs-character-cast-v1",
-  "source_sha256": "7b3a5eaba08c4135d2a1a88c7b88808b6f850077428f08d0977a0dc551c7b1b0",
+  "source_sha256": "8de56b585ae92ad1a512adf599f4a510b0f6bde62daa8a85297f0855f8db5c58",
   "lesson_count": 778,
-  "asset_count": 60760,
-  "registry_asset_count": 60151,
+  "asset_count": 60771,
+  "registry_asset_count": 60162,
   "legacy_manifest_asset_count": 609,
   "assets": {
     "a1plus-unit-1-lesson-1-1-c001-prompt-480b1081ed80f32cafd4": {
@@ -69804,13 +69804,25 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "a1plus-unit-7-lesson-7-7-c018-prompt-5802ccdf772ce9ec69ed": {
-      "id": "a1plus-unit-7-lesson-7-7-c018-prompt-5802ccdf772ce9ec69ed",
-      "purpose": "prompt",
+    "a1plus-unit-7-lesson-7-7-c018-prompt-turn-1-1f0f964127ff83a20b70": {
+      "id": "a1plus-unit-7-lesson-7-7-c018-prompt-turn-1-1f0f964127ff83a20b70",
+      "purpose": "prompt-turn-1",
+      "text": "Would you like to come to my party?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+      "semantic_role": "question",
+      "speaker_role": "sofia",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "a1plus-unit-7-lesson-7-7-c018-prompt-turn-2-03a4314ec8bc1ecf2ae4": {
+      "id": "a1plus-unit-7-lesson-7-7-c018-prompt-turn-2-03a4314ec8bc1ecf2ae4",
+      "purpose": "prompt-turn-2",
       "text": "Sorry, I'm busy today.",
       "mode": "prompt",
       "variant": "prompt",
-      "image_ref": "text-only:3c1a936bb40542645bd2",
+      "image_ref": "/lesson-assets/a1plus-unit-7-i03-afcee37c26335e39.webp",
       "semantic_role": "teacher",
       "speaker_role": "diego",
       "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -263432,25 +263444,37 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "es-a1-unit-5-lesson-5-15-c034-answer-f592c8bfc16cfd8109dd": {
-      "id": "es-a1-unit-5-lesson-5-15-c034-answer-f592c8bfc16cfd8109dd",
+    "es-a1-unit-5-lesson-5-15-c034-answer-85ea5676ab7e5dd76b85": {
+      "id": "es-a1-unit-5-lesson-5-15-c034-answer-85ea5676ab7e5dd76b85",
       "purpose": "answer",
       "text": "No, gracias.",
       "mode": "prompt",
       "variant": "answer",
       "image_ref": "text-only:91bf2d6e431c02059528",
       "semantic_role": "answer",
-      "speaker_role": "es-teacher",
+      "speaker_role": "answer",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "es-a1-unit-5-lesson-5-15-c034-prompt-1b0ed75aae54d10505d3": {
-      "id": "es-a1-unit-5-lesson-5-15-c034-prompt-1b0ed75aae54d10505d3",
-      "purpose": "prompt",
+    "es-a1-unit-5-lesson-5-15-c034-prompt-turn-1-b72e097b0f448a4cb239": {
+      "id": "es-a1-unit-5-lesson-5-15-c034-prompt-turn-1-b72e097b0f448a4cb239",
+      "purpose": "prompt-turn-1",
+      "text": "¿Quiere una bolsa?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "es-co-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "es-a1-unit-5-lesson-5-15-c034-prompt-turn-2-c10af4dfed994c22ba20": {
+      "id": "es-a1-unit-5-lesson-5-15-c034-prompt-turn-2-c10af4dfed994c22ba20",
+      "purpose": "prompt-turn-2",
       "text": "No, gracias.",
       "mode": "prompt",
       "variant": "prompt",
-      "image_ref": "text-only:91bf2d6e431c02059528",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
       "semantic_role": "teacher",
       "speaker_role": "es-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -274376,9 +274400,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-19d68e76b9483bc4ad06": {
-      "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-19d68e76b9483bc4ad06",
+    "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-9a136939832b77b4c4ec": {
+      "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-1-9a136939832b77b4c4ec",
       "purpose": "prompt-turn-1",
+      "text": "Disculpa. ¿Me puedes ayudar?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "es-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-929f4550debbd387b6de": {
+      "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-929f4550debbd387b6de",
+      "purpose": "prompt-turn-2",
       "text": "Lo siento, no.",
       "mode": "prompt",
       "variant": "prompt",
@@ -274388,9 +274424,9 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-bab1a21e235ac3c62eed": {
-      "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-2-bab1a21e235ac3c62eed",
-      "purpose": "prompt-turn-2",
+    "es-a1-unit-6-lesson-6-10-c016-prompt-turn-3-70bb2f5fc6a152a467f0": {
+      "id": "es-a1-unit-6-lesson-6-10-c016-prompt-turn-3-70bb2f5fc6a152a467f0",
+      "purpose": "prompt-turn-3",
       "text": "Necesito ayuda.",
       "mode": "prompt",
       "variant": "prompt",
@@ -301053,21 +301089,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "es-a1-unit-7-lesson-7-7-c020-answer-ee5a91683c239e73d4c5": {
-      "id": "es-a1-unit-7-lesson-7-7-c020-answer-ee5a91683c239e73d4c5",
-      "purpose": "answer",
-      "text": "Lo siento, no. Estoy cansado.",
+    "es-a1-unit-7-lesson-7-7-c020-prompt-turn-1-208cb3ea79954abc19bc": {
+      "id": "es-a1-unit-7-lesson-7-7-c020-prompt-turn-1-208cb3ea79954abc19bc",
+      "purpose": "prompt-turn-1",
+      "text": "¿Quieres jugar fútbol?",
       "mode": "prompt",
-      "variant": "answer",
-      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-      "semantic_role": "answer",
-      "speaker_role": "es-co-teacher",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "es-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "es-a1-unit-7-lesson-7-7-c020-prompt-08ee7566d22eece89aeb": {
-      "id": "es-a1-unit-7-lesson-7-7-c020-prompt-08ee7566d22eece89aeb",
-      "purpose": "prompt",
+    "es-a1-unit-7-lesson-7-7-c020-prompt-turn-2-c165f9ad5424fec6a607": {
+      "id": "es-a1-unit-7-lesson-7-7-c020-prompt-turn-2-c165f9ad5424fec6a607",
+      "purpose": "prompt-turn-2",
       "text": "Lo siento, no. Estoy cansado.",
       "mode": "prompt",
       "variant": "prompt",
@@ -370035,25 +370071,37 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "fr-a1-unit-5-lesson-5-15-c034-answer-475783ff121169ee983f": {
-      "id": "fr-a1-unit-5-lesson-5-15-c034-answer-475783ff121169ee983f",
+    "fr-a1-unit-5-lesson-5-15-c034-answer-a17fa23156490b26d97e": {
+      "id": "fr-a1-unit-5-lesson-5-15-c034-answer-a17fa23156490b26d97e",
       "purpose": "answer",
       "text": "Non, merci.",
       "mode": "prompt",
       "variant": "answer",
       "image_ref": "text-only:43d4dbe2776f5b950eee",
       "semantic_role": "answer",
-      "speaker_role": "fr-teacher",
+      "speaker_role": "answer",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "fr-a1-unit-5-lesson-5-15-c034-prompt-c23d557f2a5751b903d4": {
-      "id": "fr-a1-unit-5-lesson-5-15-c034-prompt-c23d557f2a5751b903d4",
-      "purpose": "prompt",
+    "fr-a1-unit-5-lesson-5-15-c034-prompt-turn-1-6614e6278a0ffbc20732": {
+      "id": "fr-a1-unit-5-lesson-5-15-c034-prompt-turn-1-6614e6278a0ffbc20732",
+      "purpose": "prompt-turn-1",
+      "text": "Vous voulez un sac?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "fr-co-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "fr-a1-unit-5-lesson-5-15-c034-prompt-turn-2-a7d68c5c6c8c0224d234": {
+      "id": "fr-a1-unit-5-lesson-5-15-c034-prompt-turn-2-a7d68c5c6c8c0224d234",
+      "purpose": "prompt-turn-2",
       "text": "Non, merci.",
       "mode": "prompt",
       "variant": "prompt",
-      "image_ref": "text-only:43d4dbe2776f5b950eee",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
       "semantic_role": "teacher",
       "speaker_role": "fr-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -380979,9 +381027,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-1-e7253561ddcd327c9293": {
-      "id": "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-1-e7253561ddcd327c9293",
+    "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-1-0cd878f19f9a256f5afe": {
+      "id": "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-1-0cd878f19f9a256f5afe",
       "purpose": "prompt-turn-1",
+      "text": "Excuse-moi. Tu peux m'aider?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "fr-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-2-b1a7006c17343bdefb9d": {
+      "id": "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-2-b1a7006c17343bdefb9d",
+      "purpose": "prompt-turn-2",
       "text": "Désolée, non.",
       "mode": "prompt",
       "variant": "prompt",
@@ -380991,9 +381051,9 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-2-45fcf2710b637f2eed77": {
-      "id": "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-2-45fcf2710b637f2eed77",
-      "purpose": "prompt-turn-2",
+    "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-3-11845dd002470cafe628": {
+      "id": "fr-a1-unit-6-lesson-6-10-c016-prompt-turn-3-11845dd002470cafe628",
+      "purpose": "prompt-turn-3",
       "text": "J'ai besoin d'aide.",
       "mode": "prompt",
       "variant": "prompt",
@@ -407656,21 +407716,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "fr-a1-unit-7-lesson-7-7-c020-answer-6cb68792b9436391b33c": {
-      "id": "fr-a1-unit-7-lesson-7-7-c020-answer-6cb68792b9436391b33c",
-      "purpose": "answer",
-      "text": "Désolé, non. Je suis fatigué.",
+    "fr-a1-unit-7-lesson-7-7-c020-prompt-turn-1-f84c51de757ac58501e5": {
+      "id": "fr-a1-unit-7-lesson-7-7-c020-prompt-turn-1-f84c51de757ac58501e5",
+      "purpose": "prompt-turn-1",
+      "text": "Tu veux jouer au foot?",
       "mode": "prompt",
-      "variant": "answer",
-      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-      "semantic_role": "answer",
-      "speaker_role": "fr-co-teacher",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "fr-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "fr-a1-unit-7-lesson-7-7-c020-prompt-745956c244aa5d3fd6d6": {
-      "id": "fr-a1-unit-7-lesson-7-7-c020-prompt-745956c244aa5d3fd6d6",
-      "purpose": "prompt",
+    "fr-a1-unit-7-lesson-7-7-c020-prompt-turn-2-5c2d144745a755744dfb": {
+      "id": "fr-a1-unit-7-lesson-7-7-c020-prompt-turn-2-5c2d144745a755744dfb",
+      "purpose": "prompt-turn-2",
       "text": "Désolé, non. Je suis fatigué.",
       "mode": "prompt",
       "variant": "prompt",
@@ -476482,13 +476542,25 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "it-a1-unit-5-lesson-5-15-c034-prompt-a9a273c0d591efed8efa": {
-      "id": "it-a1-unit-5-lesson-5-15-c034-prompt-a9a273c0d591efed8efa",
-      "purpose": "prompt",
+    "it-a1-unit-5-lesson-5-15-c034-prompt-turn-1-3c39b4733431145d7628": {
+      "id": "it-a1-unit-5-lesson-5-15-c034-prompt-turn-1-3c39b4733431145d7628",
+      "purpose": "prompt-turn-1",
+      "text": "Vuole una borsa?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "it-co-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "it-a1-unit-5-lesson-5-15-c034-prompt-turn-2-e75deace2bf50b1d341b": {
+      "id": "it-a1-unit-5-lesson-5-15-c034-prompt-turn-2-e75deace2bf50b1d341b",
+      "purpose": "prompt-turn-2",
       "text": "No, grazie.",
       "mode": "prompt",
       "variant": "prompt",
-      "image_ref": "text-only:dec69b339d75ab4ca8a5",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
       "semantic_role": "teacher",
       "speaker_role": "it-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -487414,9 +487486,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "it-a1-unit-6-lesson-6-10-c016-prompt-turn-1-1260db529b810b6f699c": {
-      "id": "it-a1-unit-6-lesson-6-10-c016-prompt-turn-1-1260db529b810b6f699c",
+    "it-a1-unit-6-lesson-6-10-c016-prompt-turn-1-81950a332eadcdbddc70": {
+      "id": "it-a1-unit-6-lesson-6-10-c016-prompt-turn-1-81950a332eadcdbddc70",
       "purpose": "prompt-turn-1",
+      "text": "Scusa. Mi puoi aiutare?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "it-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "it-a1-unit-6-lesson-6-10-c016-prompt-turn-2-a40b1c0d6acaf4b17cbf": {
+      "id": "it-a1-unit-6-lesson-6-10-c016-prompt-turn-2-a40b1c0d6acaf4b17cbf",
+      "purpose": "prompt-turn-2",
       "text": "Mi dispiace, no.",
       "mode": "prompt",
       "variant": "prompt",
@@ -487426,9 +487510,9 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "it-a1-unit-6-lesson-6-10-c016-prompt-turn-2-f75ff4d1ec17196f7fa1": {
-      "id": "it-a1-unit-6-lesson-6-10-c016-prompt-turn-2-f75ff4d1ec17196f7fa1",
-      "purpose": "prompt-turn-2",
+    "it-a1-unit-6-lesson-6-10-c016-prompt-turn-3-baa514884049ca0ffed4": {
+      "id": "it-a1-unit-6-lesson-6-10-c016-prompt-turn-3-baa514884049ca0ffed4",
+      "purpose": "prompt-turn-3",
       "text": "Ho bisogno di aiuto.",
       "mode": "prompt",
       "variant": "prompt",
@@ -514091,21 +514175,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "it-a1-unit-7-lesson-7-7-c020-answer-166b7aacc547f06933c2": {
-      "id": "it-a1-unit-7-lesson-7-7-c020-answer-166b7aacc547f06933c2",
-      "purpose": "answer",
-      "text": "Mi dispiace, no. Sono stanco.",
+    "it-a1-unit-7-lesson-7-7-c020-prompt-turn-1-1e1d121a87e25f9076b5": {
+      "id": "it-a1-unit-7-lesson-7-7-c020-prompt-turn-1-1e1d121a87e25f9076b5",
+      "purpose": "prompt-turn-1",
+      "text": "Vuoi giocare a calcio?",
       "mode": "prompt",
-      "variant": "answer",
-      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-      "semantic_role": "answer",
-      "speaker_role": "it-co-teacher",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "it-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "it-a1-unit-7-lesson-7-7-c020-prompt-6bd820362adcd91c55b9": {
-      "id": "it-a1-unit-7-lesson-7-7-c020-prompt-6bd820362adcd91c55b9",
-      "purpose": "prompt",
+    "it-a1-unit-7-lesson-7-7-c020-prompt-turn-2-9152dc5a639bc1f4a8ce": {
+      "id": "it-a1-unit-7-lesson-7-7-c020-prompt-turn-2-9152dc5a639bc1f4a8ce",
+      "purpose": "prompt-turn-2",
       "text": "Mi dispiace, no. Sono stanco.",
       "mode": "prompt",
       "variant": "prompt",
@@ -585041,25 +585125,37 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "lesson-5-9-unit-5-review-c034-answer-1e1196a3af851b1858d9": {
-      "id": "lesson-5-9-unit-5-review-c034-answer-1e1196a3af851b1858d9",
+    "lesson-5-9-unit-5-review-c034-answer-e926de4102510ba0854a": {
+      "id": "lesson-5-9-unit-5-review-c034-answer-e926de4102510ba0854a",
       "purpose": "answer",
       "text": "No, thank you.",
       "mode": "prompt",
       "variant": "answer",
       "image_ref": "text-only:d01b96e60f94ef219884",
       "semantic_role": "answer",
-      "speaker_role": "female-character",
+      "speaker_role": "answer",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "lesson-5-9-unit-5-review-c034-prompt-4f59fa4ed590c2660790": {
-      "id": "lesson-5-9-unit-5-review-c034-prompt-4f59fa4ed590c2660790",
-      "purpose": "prompt",
+    "lesson-5-9-unit-5-review-c034-prompt-turn-1-9e6a53f0c511d7d789ed": {
+      "id": "lesson-5-9-unit-5-review-c034-prompt-turn-1-9e6a53f0c511d7d789ed",
+      "purpose": "prompt-turn-1",
+      "text": "Do you want a bag?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "male-character",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "lesson-5-9-unit-5-review-c034-prompt-turn-2-6850768442921d39594b": {
+      "id": "lesson-5-9-unit-5-review-c034-prompt-turn-2-6850768442921d39594b",
+      "purpose": "prompt-turn-2",
       "text": "No, thank you.",
       "mode": "prompt",
       "variant": "prompt",
-      "image_ref": "text-only:d01b96e60f94ef219884",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
       "semantic_role": "teacher",
       "speaker_role": "female-character",
       "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -596201,9 +596297,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "lesson-6-7-simple-requests-c016-prompt-turn-1-afb98a9dfec5435303b1": {
-      "id": "lesson-6-7-simple-requests-c016-prompt-turn-1-afb98a9dfec5435303b1",
+    "lesson-6-7-simple-requests-c016-prompt-turn-1-c334dfedcd1f5b206032": {
+      "id": "lesson-6-7-simple-requests-c016-prompt-turn-1-c334dfedcd1f5b206032",
       "purpose": "prompt-turn-1",
+      "text": "Excuse me. Can you help me?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "ana",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "lesson-6-7-simple-requests-c016-prompt-turn-2-cb00d1a50613c5b6ce61": {
+      "id": "lesson-6-7-simple-requests-c016-prompt-turn-2-cb00d1a50613c5b6ce61",
+      "purpose": "prompt-turn-2",
       "text": "Sorry, no.",
       "mode": "prompt",
       "variant": "prompt",
@@ -596213,9 +596321,9 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "lesson-6-7-simple-requests-c016-prompt-turn-2-e1a55479c7913b02b110": {
-      "id": "lesson-6-7-simple-requests-c016-prompt-turn-2-e1a55479c7913b02b110",
-      "purpose": "prompt-turn-2",
+    "lesson-6-7-simple-requests-c016-prompt-turn-3-b60a3fbb2583c2ec18c3": {
+      "id": "lesson-6-7-simple-requests-c016-prompt-turn-3-b60a3fbb2583c2ec18c3",
+      "purpose": "prompt-turn-3",
       "text": "I need help.",
       "mode": "prompt",
       "variant": "prompt",
@@ -616002,21 +616110,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "lesson-7-7-invitations-and-responses-c020-answer-01e609d390f3716fa4e0": {
-      "id": "lesson-7-7-invitations-and-responses-c020-answer-01e609d390f3716fa4e0",
-      "purpose": "answer",
-      "text": "Sorry, no. I am tired.",
+    "lesson-7-7-invitations-and-responses-c020-prompt-turn-1-6157082fb51e0099660d": {
+      "id": "lesson-7-7-invitations-and-responses-c020-prompt-turn-1-6157082fb51e0099660d",
+      "purpose": "prompt-turn-1",
+      "text": "Do you want to play football?",
       "mode": "prompt",
-      "variant": "answer",
-      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-      "semantic_role": "answer",
-      "speaker_role": "luis",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "sofia",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "lesson-7-7-invitations-and-responses-c020-prompt-d8ef6d48043a7884cf12": {
-      "id": "lesson-7-7-invitations-and-responses-c020-prompt-d8ef6d48043a7884cf12",
-      "purpose": "prompt",
+    "lesson-7-7-invitations-and-responses-c020-prompt-turn-2-da40535ac58231e3315d": {
+      "id": "lesson-7-7-invitations-and-responses-c020-prompt-turn-2-da40535ac58231e3315d",
+      "purpose": "prompt-turn-2",
       "text": "Sorry, no. I am tired.",
       "mode": "prompt",
       "variant": "prompt",
@@ -690036,13 +690144,25 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "pt-a1-unit-5-lesson-5-15-c034-prompt-d85ef94996995fbbb940": {
-      "id": "pt-a1-unit-5-lesson-5-15-c034-prompt-d85ef94996995fbbb940",
-      "purpose": "prompt",
+    "pt-a1-unit-5-lesson-5-15-c034-prompt-turn-1-50fac21a1b269a55c113": {
+      "id": "pt-a1-unit-5-lesson-5-15-c034-prompt-turn-1-50fac21a1b269a55c113",
+      "purpose": "prompt-turn-1",
+      "text": "Você quer uma bolsa?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "pt-co-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "pt-a1-unit-5-lesson-5-15-c034-prompt-turn-2-df23d00efa57a4a00dad": {
+      "id": "pt-a1-unit-5-lesson-5-15-c034-prompt-turn-2-df23d00efa57a4a00dad",
+      "purpose": "prompt-turn-2",
       "text": "Não, obrigado.",
       "mode": "prompt",
       "variant": "prompt",
-      "image_ref": "text-only:7417dc0aee8582069286",
+      "image_ref": "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp",
       "semantic_role": "teacher",
       "speaker_role": "pt-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -700968,9 +701088,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-1-527d1d1d1bb65d50766e": {
-      "id": "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-1-527d1d1d1bb65d50766e",
+    "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-1-da5a23f08657a98fc8fa": {
+      "id": "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-1-da5a23f08657a98fc8fa",
       "purpose": "prompt-turn-1",
+      "text": "Com licença. Você pode me ajudar?",
+      "mode": "prompt",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "pt-teacher",
+      "profile_id": "a1-elevenlabs-character-cast-v1",
+      "revision": 1
+    },
+    "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-2-6626198688a5a7da20ae": {
+      "id": "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-2-6626198688a5a7da20ae",
+      "purpose": "prompt-turn-2",
       "text": "Desculpe, não.",
       "mode": "prompt",
       "variant": "prompt",
@@ -700980,9 +701112,9 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-2-d6dfc691160f494e28f4": {
-      "id": "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-2-d6dfc691160f494e28f4",
-      "purpose": "prompt-turn-2",
+    "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-3-7dcf6eab9384546a7fd7": {
+      "id": "pt-a1-unit-6-lesson-6-10-c016-prompt-turn-3-7dcf6eab9384546a7fd7",
+      "purpose": "prompt-turn-3",
       "text": "Preciso de ajuda.",
       "mode": "prompt",
       "variant": "prompt",
@@ -727645,21 +727777,21 @@
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "pt-a1-unit-7-lesson-7-7-c020-answer-0a9b9f51077c2aca10d9": {
-      "id": "pt-a1-unit-7-lesson-7-7-c020-answer-0a9b9f51077c2aca10d9",
-      "purpose": "answer",
-      "text": "Desculpe, não. Estou cansado.",
+    "pt-a1-unit-7-lesson-7-7-c020-prompt-turn-1-9971f39b931e32a2ef7b": {
+      "id": "pt-a1-unit-7-lesson-7-7-c020-prompt-turn-1-9971f39b931e32a2ef7b",
+      "purpose": "prompt-turn-1",
+      "text": "Você quer jogar futebol?",
       "mode": "prompt",
-      "variant": "answer",
-      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp",
-      "semantic_role": "answer",
-      "speaker_role": "pt-co-teacher",
+      "variant": "prompt",
+      "image_ref": "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp",
+      "semantic_role": "question",
+      "speaker_role": "pt-teacher",
       "profile_id": "a1-elevenlabs-character-cast-v1",
       "revision": 1
     },
-    "pt-a1-unit-7-lesson-7-7-c020-prompt-79785fff78e5f79afbad": {
-      "id": "pt-a1-unit-7-lesson-7-7-c020-prompt-79785fff78e5f79afbad",
-      "purpose": "prompt",
+    "pt-a1-unit-7-lesson-7-7-c020-prompt-turn-2-93a1747d398a913c0fa1": {
+      "id": "pt-a1-unit-7-lesson-7-7-c020-prompt-turn-2-93a1747d398a913c0fa1",
+      "purpose": "prompt-turn-2",
       "text": "Desculpe, não. Estou cansado.",
       "mode": "prompt",
       "variant": "prompt",

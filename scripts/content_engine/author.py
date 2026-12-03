@@ -172,12 +172,13 @@ def _voice(spec: dict, item: dict, *, answer: bool = False) -> dict:
     return spec
 
 
-SHORT_ANSWER = re.compile(r"^\s*(?:yes|no)\s*,", re.IGNORECASE)
+SHORT_ANSWER = re.compile(r"^\s*(?:yes|no|sorry)\s*,", re.IGNORECASE)
 
 
 def short_answer(item: dict) -> bool:
-    """A Yes/No short answer ("Yes, I do.", "No, thank you.") answers a question and
-    cannot stand alone; a one-word "Yes." or "No." taught on its own picture can."""
+    """A short reply ("Yes, I do.", "No, thank you.", "Sorry, I'm busy.") answers a
+    question or an invitation and cannot stand alone; a one-word "Yes." or "No."
+    taught on its own picture can (A1+ 7.7 A4 played "Sorry, I'm busy today." alone)."""
     return bool(SHORT_ANSWER.match(item["text"]))
 
 

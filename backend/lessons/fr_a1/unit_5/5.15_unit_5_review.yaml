@@ -1010,12 +1010,24 @@
           "spanish_translation": "Here you are."
         }
       ],
-      "audio_text": "Non, merci.",
+      "audio_text": "Vous voulez un sac? Non, merci.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "No, thank you.",
-      "pedagogy_note": "5.15 N15: No, thank you.",
-      "audio_speaker": "fr-teacher",
+      "audio_turns": [
+        {
+          "text": "Vous voulez un sac?",
+          "speaker_role": "fr-co-teacher",
+          "image_url": "a1_u5_sequence_shop_offer_bag_second_customer_v1.webp"
+        },
+        {
+          "text": "Non, merci.",
+          "speaker_role": "fr-teacher",
+          "image_url": "a1_u5_sequence_shop_decline_bag_second_customer_v1.webp"
+        }
+      ],
+      "pedagogy_note": "5.15 N15: No, thank you (the question plays first, 2026-12-03)",
+      "audio_speaker": null,
       "target_language": "fr"
     },
     {

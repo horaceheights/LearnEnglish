@@ -223826,24 +223826,48 @@
             "spanish_translation": "Lo siento, hoy estoy ocupado."
           }
         ],
-        "audio_text": "Sorry, I'm busy today.",
+        "audio_text": "Would you like to come to my party? Sorry, I'm busy today.",
         "answer_audio_text": null,
         "prompt_image_url": "",
         "spanish_translation": "Escucha y elige.",
         "pedagogy_note": "Story beat 04: Sorry, I'm busy today.",
-        "audio_speaker": "diego",
+        "audio_speaker": null,
         "answer_audio_speaker": null,
+        "audio_turns": [
+          {
+            "text": "Would you like to come to my party?",
+            "speaker_role": "sofia",
+            "image_url": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp"
+          },
+          {
+            "text": "Sorry, I'm busy today.",
+            "speaker_role": "diego",
+            "image_url": "/lesson-assets/a1plus-unit-7-i03-afcee37c26335e39.webp"
+          }
+        ],
         "answer_audio_policy": "authored-only",
         "audio_revision": 1,
         "answer_audio_revision": 1,
         "audio_assets": [
           {
-            "id": "a1plus-unit-7-lesson-7-7-c018-prompt-5802ccdf772ce9ec69ed",
-            "purpose": "prompt",
+            "id": "a1plus-unit-7-lesson-7-7-c018-prompt-turn-1-1f0f964127ff83a20b70",
+            "purpose": "prompt-turn-1",
+            "text": "Would you like to come to my party?",
+            "mode": "prompt",
+            "variant": "prompt",
+            "image_ref": "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp",
+            "semantic_role": "question",
+            "speaker_role": "sofia",
+            "profile_id": "a1-elevenlabs-character-cast-v1",
+            "revision": 1
+          },
+          {
+            "id": "a1plus-unit-7-lesson-7-7-c018-prompt-turn-2-03a4314ec8bc1ecf2ae4",
+            "purpose": "prompt-turn-2",
             "text": "Sorry, I'm busy today.",
             "mode": "prompt",
             "variant": "prompt",
-            "image_ref": "text-only:3c1a936bb40542645bd2",
+            "image_ref": "/lesson-assets/a1plus-unit-7-i03-afcee37c26335e39.webp",
             "semantic_role": "teacher",
             "speaker_role": "diego",
             "profile_id": "a1-elevenlabs-character-cast-v1",
