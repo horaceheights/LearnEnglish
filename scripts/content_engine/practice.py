@@ -17,6 +17,11 @@ from scripts.content_engine.catalog import CatalogLesson, load_catalog, load_sta
 STAGES = ("Learn", "Recognize", "Listen", "Speak", "Use")
 WORD = re.compile(r"[a-z]+(?:'[a-z]+)?")
 SIBILANT_ENDINGS = ("ses", "xes", "zes", "ches", "shes")
+# A course that sets `regular_inflections_known` (A2 on, user decision 2026-12-03) treats the regular -ed form
+# of a known verb and the -er / -est form of a known word as known when the spelling does not change (stayed,
+# moved, taller, nicest). Forms with a spelling change (studied, stopped, bigger) are still declared. The audit
+# cannot tell an adjective from a verb, so a person still checks that an -er word is a comparison.
+REGULAR_INFLECTIONS = "<regular-inflections>"
 
 
 @dataclass(frozen=True)
@@ -90,7 +95,21 @@ def is_known(word: str, known: set[str]) -> bool:
     # The verbs go and do (goes, does) are third-person forms, not plurals, so a two-letter stem never counts.
     if word.endswith("oes") and len(word) > 4 and word[:-2] in known:
         return True
-    return word.endswith("s") and word[:-1] in known
+    if word.endswith("s") and word[:-1] in known:
+        return True
+    return REGULAR_INFLECTIONS in known and regular_inflection_known(word, known)
+
+
+def regular_inflection_known(word: str, known: set[str]) -> bool:
+    """A regular -ed, -er or -est form whose stem is known and keeps its spelling."""
+    for ending in ("ed", "er", "est"):
+        if not word.endswith(ending) or len(word) <= len(ending) + 2:
+            continue
+        stem = word[:-len(ending)]
+        # stay + ed, tall + er, long + est; a stem in -e takes only -d, -r, -st (move + d, nice + r).
+        if stem in known or (stem + "e" in known and not stem.endswith("e")):
+            return True
+    return False
 
 
 def learn_context(cards: list[dict], pairs: list[dict], vocabulary: list[str], known: set[str]) -> tuple[set[str], list[str]]:
@@ -339,6 +358,8 @@ def audit(catalog: list[CatalogLesson], standards: dict, prior_known: set[str] =
     findings: list[Finding] = []
     final_units = sorted({lesson.unit for lesson in catalog})[-standards["later_reuse_exempt_final_units"]:]
     known = set(standards["instruction_words"]) | set(standards["proper_names"]) | set(prior_known)
+    if standards.get("regular_inflections_known"):
+        known.add(REGULAR_INFLECTIONS)
     # The review is the last non-mission lesson of its unit; any other lesson
     # must declare its own new language.
     reviews = {}

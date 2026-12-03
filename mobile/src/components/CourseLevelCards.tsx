@@ -13,7 +13,7 @@ export function levelTag(title: string): string {
   return title.match(/[ABC][12]\+?/)?.[0] ?? title;
 }
 
-const LEVEL_NAMES: Record<string, string> = { A1: 'Principiante', 'A1+': 'Sigue creciendo' };
+const LEVEL_NAMES: Record<string, string> = { A1: 'Principiante', 'A1+': 'Sigue creciendo', A2: 'Elemental' };
 
 /**
  * The course levels of the active language as big cards above the units (user

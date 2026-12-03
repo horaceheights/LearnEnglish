@@ -1,0 +1,767 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.2. wasn't and weren't; every photo is reused from A1 and A1+ (no new photo). The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-2.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-2",
+    "title": "1.2 Luis wasn't at work",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-2",
+    "lesson_title": "Luis wasn't at work",
+    "sub_lesson_id": "1.2",
+    "sub_lesson_title": "Luis wasn't at work",
+    "goal": "Say where people were not, and where they were instead (Luis wasn't at work yesterday. He was at home.).",
+    "vocabulary": [
+      "wasn't",
+      "weren't"
+    ],
+    "review_vocabulary": [
+      "was",
+      "were",
+      "yesterday",
+      "at",
+      "work",
+      "home",
+      "the park",
+      "the restaurant",
+      "the hospital",
+      "the library",
+      "the gym",
+      "the pool",
+      "I",
+      "we",
+      "he",
+      "she",
+      "they",
+      "Did",
+      "No",
+      "Yes",
+      "cook dinner",
+      "and"
+    ],
+    "grammar_function": "The negative of 1.1's was and were: wasn't and weren't (was not, were not), the past of isn't and aren't. A photo cannot show where someone was not, so every negative names a place the photo does not show, and the bank keeps the pictured person and changes only the place, so that one option is false for the photo. The pairs say where someone was not and then where they were (Luis wasn't at work. He was at home.). A Did question (A1+ 4.8) is answered with wasn't (Did Ana work yesterday? No, she wasn't at work.).",
+    "prerequisite": "A2 1.1 was and were; A1+ 3.4 isn't and aren't, 4.8 Did…?",
+    "speaking_outcome": "wasn't is two beats (WUZ-nt) and weren't one (WERNT); the t is soft but there. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "wasn't"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Luis wasn't at work yesterday."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "weren't"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "They weren't at work yesterday."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "wasn't"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "I wasn't at home yesterday."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "weren't"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "We weren't at work yesterday."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-wasnt",
+      "text": "Luis wasn't at work yesterday.",
+      "es": "Luis no estuvo en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-werent",
+      "text": "They weren't at work yesterday.",
+      "es": "No estuvieron en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-i",
+      "text": "I wasn't at home yesterday.",
+      "es": "No estuve en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "ana"
+    },
+    {
+      "id": "l-we",
+      "text": "We weren't at work yesterday.",
+      "es": "No estuvimos en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "sofia"
+    },
+    {
+      "id": "n-luis",
+      "text": "Luis wasn't at work yesterday.",
+      "es": "Luis no estuvo en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "neg-was",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "wasn't",
+        "at"
+      ],
+      "prefer": [
+        "Luis wasn't at home yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "Ana wasn't at the park yesterday.",
+        "Ana wasn't at work yesterday.",
+        "Diego wasn't at home yesterday.",
+        "Diego wasn't at the restaurant yesterday.",
+        "Sofia wasn't at home yesterday.",
+        "Sofia wasn't at the hospital yesterday."
+      ]
+    },
+    {
+      "id": "n-diego",
+      "text": "Diego wasn't at home yesterday.",
+      "es": "Diego no estuvo en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "neg-was",
+      "learn": false,
+      "image_choices": false,
+      "prefer": [
+        "Diego wasn't at the restaurant yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "Ana wasn't at the park yesterday.",
+        "Ana wasn't at work yesterday.",
+        "Luis wasn't at home yesterday.",
+        "Luis wasn't at work yesterday.",
+        "Sofia wasn't at home yesterday.",
+        "Sofia wasn't at the hospital yesterday."
+      ]
+    },
+    {
+      "id": "n-sofia",
+      "text": "Sofia wasn't at home yesterday.",
+      "es": "Sofía no estuvo en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "neg-was",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "wasn't",
+        "at"
+      ],
+      "prefer": [
+        "Sofia wasn't at the hospital yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "Ana wasn't at the park yesterday.",
+        "Ana wasn't at work yesterday.",
+        "Diego wasn't at home yesterday.",
+        "Diego wasn't at the restaurant yesterday.",
+        "Luis wasn't at home yesterday.",
+        "Luis wasn't at work yesterday."
+      ]
+    },
+    {
+      "id": "n-ana",
+      "text": "Ana wasn't at work yesterday.",
+      "es": "Ana no estuvo en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "neg-was",
+      "learn": false,
+      "image_choices": false,
+      "prefer": [
+        "Ana wasn't at the park yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "Diego wasn't at home yesterday.",
+        "Diego wasn't at the restaurant yesterday.",
+        "Luis wasn't at home yesterday.",
+        "Luis wasn't at work yesterday.",
+        "Sofia wasn't at home yesterday.",
+        "Sofia wasn't at the hospital yesterday."
+      ]
+    },
+    {
+      "id": "m-park",
+      "text": "Sofia and Luis weren't at work yesterday.",
+      "es": "Sofía y Luis no estuvieron en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "neg-were",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "weren't",
+        "at"
+      ],
+      "prefer": [
+        "Sofia and Luis weren't at the park yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "Luis and Ana weren't at home yesterday.",
+        "Luis and Ana weren't at the park yesterday.",
+        "Sofia and Luis weren't at the gym yesterday.",
+        "Sofia and Luis weren't at the pool yesterday."
+      ]
+    },
+    {
+      "id": "m-pool",
+      "text": "Sofia and Luis weren't at the gym yesterday.",
+      "es": "Sofía y Luis no estuvieron en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "neg-were",
+      "learn": false,
+      "image_choices": false,
+      "prefer": [
+        "Sofia and Luis weren't at the pool yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "Luis and Ana weren't at home yesterday.",
+        "Luis and Ana weren't at the park yesterday.",
+        "Sofia and Luis weren't at the park yesterday.",
+        "Sofia and Luis weren't at work yesterday."
+      ]
+    },
+    {
+      "id": "m-home",
+      "text": "Luis and Ana weren't at the park yesterday.",
+      "es": "Luis y Ana no estuvieron en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-05-5f0e93499fa3f0fc.webp",
+      "kind": "neg-were",
+      "learn": false,
+      "image_choices": false,
+      "blanks": [
+        "weren't",
+        "at"
+      ],
+      "prefer": [
+        "Luis and Ana weren't at home yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "Sofia and Luis weren't at the gym yesterday.",
+        "Sofia and Luis weren't at the park yesterday.",
+        "Sofia and Luis weren't at the pool yesterday.",
+        "Sofia and Luis weren't at work yesterday."
+      ]
+    },
+    {
+      "id": "x-luis",
+      "text": "Luis wasn't at work. He was at home.",
+      "es": "Luis no estuvo en el trabajo. Estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "pic-luis",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "x-diego",
+      "text": "Diego wasn't at home. He was at the restaurant.",
+      "es": "Diego no estuvo en casa. Estuvo en el restaurante.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "pic-diego",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "x-sofia",
+      "text": "Sofia wasn't at home. She was at the hospital.",
+      "es": "Sofía no estuvo en casa. Estuvo en el hospital.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "pic-sofia",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "x-ana",
+      "text": "Ana wasn't at work. She was at the library.",
+      "es": "Ana no estuvo en el trabajo. Estuvo en la biblioteca.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "pic-ana",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "four_card": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "action-variety": "A picture bank shows one person in different places; the sentence names where they were.",
+        "conversational-response": "A picture bank shows one person in different places; the sentence names where they were.",
+        "reading-load": "A picture bank shows one person in different places; the sentence names where they were."
+      }
+    },
+    {
+      "id": "x-they",
+      "text": "They weren't at home. They were at the pool.",
+      "es": "No estuvieron en casa. Estuvieron en la piscina.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "neg-pair-they",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "prefer": [
+        "They weren't at the pool. They were at home."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action."
+      }
+    },
+    {
+      "id": "i-ana",
+      "text": "I wasn't at home yesterday.",
+      "es": "No estuve en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "i-neg",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "wasn't",
+        "at"
+      ],
+      "prefer": [
+        "I wasn't at the library yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "I wasn't at the gym yesterday.",
+        "I wasn't at work yesterday."
+      ]
+    },
+    {
+      "id": "i-luis",
+      "text": "I wasn't at work yesterday.",
+      "es": "No estuve en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "i-neg",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "prefer": [
+        "I wasn't at the gym yesterday."
+      ],
+      "accepts": {
+        "action-variety": "work is the place in at work, not a second action.",
+        "subject-variety": "A negative is true of many places, so the bank keeps the pictured person and changes only the place: one option is false for the photo."
+      },
+      "avoid": [
+        "I wasn't at home yesterday.",
+        "I wasn't at the library yesterday."
+      ]
+    },
+    {
+      "id": "i-we",
+      "text": "We weren't at work yesterday.",
+      "es": "No estuvimos en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "we-neg",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "sofia",
+      "blanks": [
+        "weren't",
+        "at"
+      ],
+      "prefer": [
+        "We weren't at the pool yesterday."
+      ],
+      "avoid": []
+    },
+    {
+      "id": "h-diego",
+      "text": "Diego wasn't at home yesterday.",
+      "es": "Diego no estuvo en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "heard-diego",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "action-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "conversational-response": "Listen sets the past against the present; the answer is what was heard.",
+        "reading-load": "Listen sets the past against the present; the answer is what was heard."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "h-they",
+      "text": "They weren't at work yesterday.",
+      "es": "No estuvieron en el trabajo ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "heard-they",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "action-variety": "Listen sets the past against the present; the answer is what was heard.",
+        "conversational-response": "Listen sets the past against the present; the answer is what was heard.",
+        "reading-load": "Listen sets the past against the present; the answer is what was heard."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "r-ana",
+      "text": "No, she wasn't at work.",
+      "es": "No, no estuvo en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "reply-she",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "question": "Did Ana work yesterday?",
+      "question_es": "¿Ana trabajó ayer?",
+      "question_speaker": "co-teacher",
+      "speaker": "teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the place and changes only Yes against No: work is the place here, not a second action."
+      }
+    },
+    {
+      "id": "r-they",
+      "text": "No, they weren't at work.",
+      "es": "No, no estuvieron en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "reply-they",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "question": "Did Sofia and Luis work yesterday?",
+      "question_es": "¿Sofía y Luis trabajaron ayer?",
+      "question_speaker": "teacher",
+      "speaker": "co-teacher",
+      "accepts": {
+        "action-variety": "A reply bank keeps the place and changes only Yes against No: work is the place here, not a second action."
+      }
+    },
+    {
+      "id": "r-diego",
+      "text": "No, he wasn't at home.",
+      "es": "No, no estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "reply-he",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "question": "Did Diego cook dinner at home yesterday?",
+      "question_es": "¿Diego cocinó la cena en casa ayer?",
+      "question_speaker": "co-teacher",
+      "speaker": "teacher"
+    }
+  ],
+  "pool": [
+    {
+      "text": "Luis wasn't at home. He was at work.",
+      "es": "Luis no estuvo en casa. Estuvo en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-t20-9b499b2f4d509ecd.webp",
+      "kind": "pic-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Luis wasn't at home. He was at the gym.",
+      "es": "Luis no estuvo en casa. Estuvo en el gimnasio.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "pic-luis",
+      "image_choices": false
+    },
+    {
+      "text": "Diego wasn't at the restaurant. He was at work.",
+      "es": "Diego no estuvo en el restaurante. Estuvo en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-2-p02-4f9df2712ec9cb2c.webp",
+      "kind": "pic-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Diego wasn't at the restaurant. He was at home.",
+      "es": "Diego no estuvo en el restaurante. Estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-h01-115cef31c1fa18ca.webp",
+      "kind": "pic-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia wasn't at the hospital. She was at the park.",
+      "es": "Sofía no estuvo en el hospital. Estuvo en el parque.",
+      "image": "/lesson-assets/a1plus-unit-2-p03-fd066bfcbd288353.webp",
+      "kind": "pic-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia wasn't at the hospital. She was at the museum.",
+      "es": "Sofía no estuvo en el hospital. Estuvo en el museo.",
+      "image": "/lesson-assets/a1plus-unit-6-n03-e81846648381a748.webp",
+      "kind": "pic-sofia",
+      "image_choices": false
+    },
+    {
+      "text": "Ana wasn't at the library. She was at work.",
+      "es": "Ana no estuvo en la biblioteca. Estuvo en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-03-4b46d47974611e0e.webp",
+      "kind": "pic-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Ana wasn't at the library. She was at the park.",
+      "es": "Ana no estuvo en la biblioteca. Estuvo en el parque.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "pic-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Luis wasn't at home yesterday.",
+      "es": "Luis no estuvo en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp",
+      "kind": "neg-was",
+      "image_choices": false
+    },
+    {
+      "text": "Diego wasn't at the restaurant yesterday.",
+      "es": "Diego no estuvo en el restaurante ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "neg-was",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia wasn't at the hospital yesterday.",
+      "es": "Sofía no estuvo en el hospital ayer.",
+      "image": "/lesson-assets/a1plus-unit-3-j02-b6ea448f561de0f4.webp",
+      "kind": "neg-was",
+      "image_choices": false
+    },
+    {
+      "text": "Ana wasn't at the park yesterday.",
+      "es": "Ana no estuvo en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "neg-was",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia and Luis weren't at the park yesterday.",
+      "es": "Sofía y Luis no estuvieron en el parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp",
+      "kind": "neg-were",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia and Luis weren't at the pool yesterday.",
+      "es": "Sofía y Luis no estuvieron en la piscina ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "neg-were",
+      "image_choices": false
+    },
+    {
+      "text": "Luis and Ana weren't at home yesterday.",
+      "es": "Luis y Ana no estuvieron en casa ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-05-5f0e93499fa3f0fc.webp",
+      "kind": "neg-were",
+      "image_choices": false
+    },
+    {
+      "text": "They weren't at the pool. They were at home.",
+      "es": "No estuvieron en la piscina. Estuvieron en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "neg-pair-they",
+      "image_choices": false
+    },
+    {
+      "text": "They weren't at the pool. They were at work.",
+      "es": "No estuvieron en la piscina. Estuvieron en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "neg-pair-they",
+      "image_choices": false
+    },
+    {
+      "text": "I wasn't at the library yesterday.",
+      "es": "No estuve en la biblioteca ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "i-neg",
+      "image_choices": false
+    },
+    {
+      "text": "I wasn't at the gym yesterday.",
+      "es": "No estuve en el gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "i-neg",
+      "image_choices": false
+    },
+    {
+      "text": "We weren't at the pool yesterday.",
+      "es": "No estuvimos en la piscina ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "we-neg",
+      "image_choices": false
+    },
+    {
+      "text": "Diego isn't at home today.",
+      "es": "Diego no está en casa hoy.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "heard-diego",
+      "image_choices": false
+    },
+    {
+      "text": "They aren't at work today.",
+      "es": "No están en el trabajo hoy.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "heard-they",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, she was at work.",
+      "es": "Sí, estuvo en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-p03-e2dd0a3d8734b085.webp",
+      "kind": "reply-she",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, they were at work.",
+      "es": "Sí, estuvieron en el trabajo.",
+      "image": "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+      "kind": "reply-they",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, he was at home.",
+      "es": "Sí, estuvo en casa.",
+      "image": "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp",
+      "kind": "reply-he",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 11,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "n-diego",
+      "n-sofia",
+      "n-ana",
+      "m-park",
+      "m-pool",
+      "m-home",
+      "x-luis",
+      "x-they",
+      "x-diego",
+      "r-they",
+      "x-sofia"
+    ],
+    "Listen": [
+      "h-diego",
+      "n-luis",
+      "i-luis",
+      "h-they",
+      "r-ana",
+      "x-ana",
+      "x-luis",
+      "m-park",
+      "x-sofia",
+      "i-we"
+    ]
+  }
+}

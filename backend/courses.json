@@ -26,6 +26,20 @@
     "castContract": "docs/product/content-plans/a1plus-unit1-mobile-2026-10-26/cast-contract.json"
   },
   {
+    "id": "a2",
+    "level": "A2",
+    "title": "A2",
+    "targetLanguage": "en",
+    "helpLanguages": [
+      "es"
+    ],
+    "lessonRoot": "backend/lessons/a2",
+    "catalogPath": "mobile/src/generated/a2-course.json",
+    "answerChoiceContracts": "docs/product/content-plans/a2-unit1-2026-12-03/answer-choice-contracts.json",
+    "mediaManifest": "docs/qa/a2-unit1-2026-12-03/media-manifest.json",
+    "castContract": "docs/product/content-plans/a2-unit1-2026-12-03/cast-contract.json"
+  },
+  {
     "id": "de-a1",
     "level": "Deutsch A1",
     "title": "Deutsch A1 (beta)",
@@ -110,7 +124,12 @@
     "level": "Português A1",
     "title": "Português A1 (beta)",
     "targetLanguage": "pt",
-    "helpLanguages": ["en", "es", "de", "fr"],
+    "helpLanguages": [
+      "en",
+      "es",
+      "de",
+      "fr"
+    ],
     "lessonRoot": "backend/lessons/pt_a1",
     "catalogPath": "mobile/src/generated/pt-a1-course.json",
     "speechLocale": "pt-BR",

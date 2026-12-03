@@ -1,0 +1,69 @@
+"""A2 English course: registration and the two standards approved with its first build.
+
+User decisions of 2026-12-03, recorded in docs/product/project-guardrails.md
+("A2 course"):
+- A2 keeps the A1 and A1+ pronunciation marks (30% accuracy, 60% completeness)
+  until the user has tried them on the phone.
+- From A2 on, a regular -ed / -er / -est form of a known word that keeps the
+  word's spelling (stayed, taller, nicest) needs no declaration; a form that
+  changes the spelling (studied, stopped, bigger) is still taught or declared.
+"""
+import json
+import unittest
+from pathlib import Path
+
+from backend.app.pronunciation_config import normalize_learner_level
+from scripts.content_engine.catalog import load_standards
+from scripts.content_engine.practice import REGULAR_INFLECTIONS, is_known
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class A2CourseTest(unittest.TestCase):
+    def test_registered_after_a1_plus_for_spanish_speakers(self):
+        courses = json.loads((ROOT / "backend/courses.json").read_text(encoding="utf-8"))
+        ids = [course["id"] for course in courses]
+        self.assertEqual(ids.index("a2"), ids.index("a1-plus") + 1)
+        a2 = courses[ids.index("a2")]
+        self.assertEqual((a2["level"], a2["targetLanguage"], a2["helpLanguages"]), ("A2", "en", ["es"]))
+        self.assertEqual(a2["lessonRoot"], "backend/lessons/a2")
+
+    def test_every_lesson_is_level_a2(self):
+        lessons = sorted((ROOT / "backend/lessons/a2").glob("unit_*/*.yaml"))
+        self.assertTrue(lessons)
+        for path in lessons:
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["level"], "A2", path.name)
+
+    def test_a2_keeps_the_beginner_pronunciation_marks(self):
+        self.assertEqual(normalize_learner_level("A2"), "A1")
+        self.assertEqual(normalize_learner_level("a2"), "A1")
+        component = (ROOT / "mobile/src/components/PronunciationPractice.tsx").read_text(encoding="utf-8")
+        self.assertIn("level.trim().toUpperCase() === 'A2'", component)
+        self.assertIn("const passAccuracy = beginnerMarks ? 30 : 65;", component)
+        self.assertIn("const minimumCompleteness = beginnerMarks ? 60 : 75;", component)
+
+    def test_a2_builds_on_a1_and_a1_plus(self):
+        standards = load_standards(ROOT, "a2")
+        self.assertEqual(standards["prior_courses"], ["a1", "a1-plus"])
+        self.assertTrue(standards["regular_inflections_known"])
+        self.assertNotIn("follows_course", standards)
+
+    def test_regular_inflections_of_known_words_are_known(self):
+        known = {"stay", "move", "tall", "nice", "long", "work", "study", "stop", "big", REGULAR_INFLECTIONS}
+        for word in ("stayed", "moved", "taller", "nicer", "nicest", "longest", "worked"):
+            self.assertTrue(is_known(word, known), word)
+        # A spelling change (y -> i, a doubled consonant) still needs teaching or a declaration.
+        for word in ("studied", "stopped", "bigger"):
+            self.assertFalse(is_known(word, known), word)
+
+    def test_regular_inflections_need_the_course_flag(self):
+        known = {"stay", "tall", "nice"}
+        for word in ("stayed", "taller", "nicest"):
+            self.assertFalse(is_known(word, known), word)
+
+    def test_only_a2_turns_the_rule_on(self):
+        self.assertFalse(load_standards(ROOT, "a1-plus").get("regular_inflections_known", False))
+
+
+if __name__ == "__main__":
+    unittest.main()
