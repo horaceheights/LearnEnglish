@@ -9,6 +9,8 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend.app.cloudflare_media import MEDIA_BASE_URL, object_url, retry_transient_cdn_read, verify_inventory
+sys.path.insert(0, str(ROOT / 'scripts'))
+from check_content_upload_record import missing_content_packs
 
 def verify_media_object(client, key, value):
     def verify():
@@ -23,25 +25,6 @@ def verify_media_object(client, key, value):
         if count != value['bytes'] or digest.hexdigest() != value['sha256']:
             raise ValueError('checksum/size mismatch')
     retry_transient_cdn_read(verify)
-
-def missing_content_packs(manifest):
-    """Multilingual phase 4 (2026-11-29): every downloadable image pack in the
-    bundled index must be in the upload inventory under its content key."""
-    index = json.loads((ROOT/'mobile/src/generated/bundled-image-packs.json').read_text(encoding='utf-8'))
-    errors = []
-    for key, pack in index['packs'].items():
-        if index['groups'][pack['group']]['bundled']:
-            continue
-        entry = manifest['objects'].get(f"content/packs/{pack['sha256']}.bin")
-        if entry != {'sha256': pack['sha256'], 'bytes': pack['size']}:
-            errors.append(f'content pack {key} is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs')
-    # Preview downloads each course's lesson catalog (phase 4, PR 4, 2026-11-29).
-    content = json.loads((ROOT/'mobile/src/generated/content-index.json').read_text(encoding='utf-8'))
-    for course_id, catalog in content['catalogs'].items():
-        entry = manifest['objects'].get(f"content/catalogs/{catalog['sha256']}.json")
-        if entry != {'sha256': catalog['sha256'], 'bytes': catalog['size']}:
-            errors.append(f'course catalog {course_id} is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs')
-    return errors
 
 def main():
     result = verify_inventory(full=True)

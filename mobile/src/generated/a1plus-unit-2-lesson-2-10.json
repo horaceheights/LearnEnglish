@@ -9,7 +9,7 @@
   "lesson_title": "Which ones?",
   "sub_lesson_id": "2.10",
   "sub_lesson_title": "Which ones?",
-  "goal": "Choose between two groups with ones (Which ones do you want? The red ones. / I want the green ones.), next to A1's one (Which one? The blue one.).",
+  "goal": "Choose between two groups with ones (Which ones do you want? The red ones. / I want the green ones.), next to A1's one (Which one? The blue one.), and answer the same choice asked with the thing's name (Which shoes do you want? The red ones.).",
   "vocabulary": [
     "ones",
     "Which ones"
@@ -29,7 +29,11 @@
     "black",
     "green",
     "blue",
-    "white"
+    "white",
+    "shoes",
+    "apples",
+    "cups",
+    "book"
   ],
   "grammar_function": "A follow-up of A1 2.10 These and Those: A1 asks Which one? and answers The blue one.; A1+ 2.10 adds the plural ones for more than one thing (Which ones do you want? The red ones.). Each cast member holds the group they want while the other color stays beside them: Sofia red shoes (black beside her), Ana green apples (red), Diego white cups (black). Luis holds one blue book, so his line keeps A1's one (Which one do you want? The blue one.) next to the plural.",
   "prerequisite": "A1 2.10 Which one? The blue one.; A1 5.x I want, he wants; A1 7.3 shoes; A1 5.x apples; A1 5.14 cup; A1 2.3 book; A1 colors.",
@@ -50,11 +54,11 @@
     "R11",
     "A2",
     "A3",
-    "A5",
+    "A4",
     "A6",
+    "A7",
     "A8",
     "A9",
-    "A10",
     "S1",
     "S2",
     "S3",
@@ -72,7 +76,7 @@
     "U7",
     "U8"
   ],
-  "content_revision": 1,
+  "content_revision": 2,
   "cards": [
     {
       "slide_id": "L1",
@@ -258,43 +262,55 @@
     {
       "slide_id": "R2",
       "interaction_type": "i2t2",
-      "prompt": "",
+      "prompt": "Which ones do you want?",
       "stage": "Recognize",
-      "correct_option_id": "she-wants-the-green-ones-r2",
+      "correct_option_id": "the-green-ones-r2",
       "options": [
         {
-          "id": "she-wants-the-red-ones-r2",
+          "id": "the-red-ones-r2",
           "image_url": "",
-          "label": "She wants the red ones.",
-          "spanish_translation": "Ella quiere las rojas."
+          "label": "The red ones.",
+          "spanish_translation": "Las rojas."
         },
         {
-          "id": "she-wants-the-green-ones-r2",
+          "id": "the-green-ones-r2",
           "image_url": "",
-          "label": "She wants the green ones.",
-          "spanish_translation": "Ella quiere las verdes."
+          "label": "The green ones.",
+          "spanish_translation": "Las verdes."
         }
       ],
-      "audio_text": "",
-      "answer_audio_text": "She wants the green ones.",
+      "audio_text": "Which ones do you want?",
+      "answer_audio_text": "The green ones.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-      "spanish_translation": "Elige la frase correcta.",
-      "pedagogy_note": "Story beat 02: She wants the green ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
+      "spanish_translation": "\u00bfCu\u00e1les quieres?",
+      "pedagogy_note": "Story beat 02: The green ones.",
+      "audio_speaker": "luis",
+      "answer_audio_speaker": "ana",
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c005-answer-7182e2ce74b8c0747f5e",
+          "id": "a1plus-unit-2-lesson-2-10-c005-prompt-827300b408133e1a1e3b",
+          "purpose": "prompt",
+          "text": "Which ones do you want?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "semantic_role": "question",
+          "speaker_role": "luis",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c005-answer-ffb978d5c65eb1b584f5",
           "purpose": "answer",
-          "text": "She wants the green ones.",
+          "text": "The green ones.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
           "semantic_role": "answer",
-          "speaker_role": "answer",
+          "speaker_role": "ana",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -346,352 +362,28 @@
     {
       "slide_id": "R4",
       "interaction_type": "i2t2",
-      "prompt": "Which ones do you want?",
+      "prompt": "Which shoes do you want?",
       "stage": "Recognize",
-      "correct_option_id": "the-white-ones-r4",
+      "correct_option_id": "the-red-ones-r4",
       "options": [
         {
           "id": "the-black-ones-r4",
           "image_url": "",
           "label": "The black ones.",
-          "spanish_translation": "Las negras."
-        },
-        {
-          "id": "the-white-ones-r4",
-          "image_url": "",
-          "label": "The white ones.",
-          "spanish_translation": "Las blancas."
-        }
-      ],
-      "audio_text": "Which ones do you want?",
-      "answer_audio_text": "The white ones.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-      "spanish_translation": "\u00bfCu\u00e1les quieres?",
-      "pedagogy_note": "Story beat 04: The white ones.",
-      "audio_speaker": "sofia",
-      "answer_audio_speaker": "diego",
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c007-prompt-038cf35ea65d1cc30c61",
-          "purpose": "prompt",
-          "text": "Which ones do you want?",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "question",
-          "speaker_role": "sofia",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c007-answer-70dc7811eb4b7ebb0790",
-          "purpose": "answer",
-          "text": "The white ones.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "answer",
-          "speaker_role": "diego",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "R5",
-      "interaction_type": "t2i2",
-      "prompt": "I want the white ones.",
-      "stage": "Recognize",
-      "correct_option_id": "i-want-the-white-ones-r5",
-      "options": [
-        {
-          "id": "i-want-the-blue-one-r5",
-          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "label": null
-        },
-        {
-          "id": "i-want-the-white-ones-r5",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "label": null
-        }
-      ],
-      "audio_text": "I want the white ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Quiero las blancas.",
-      "pedagogy_note": "Story beat 05: I want the white ones.",
-      "audio_speaker": "diego",
-      "answer_audio_speaker": null,
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c008-prompt-acffb47abc3c46de61e1",
-          "purpose": "prompt",
-          "text": "I want the white ones.",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "diego",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "R6",
-      "interaction_type": "i2t3",
-      "prompt": "",
-      "stage": "Recognize",
-      "correct_option_id": "she-wants-the-red-ones-r6",
-      "options": [
-        {
-          "id": "she-wants-the-red-one-r6",
-          "image_url": "",
-          "label": "She wants the red one.",
-          "spanish_translation": "Ella quiere el rojo."
-        },
-        {
-          "id": "she-wants-the-red-ones-r6",
-          "image_url": "",
-          "label": "She wants the red ones.",
-          "spanish_translation": "Ella quiere los rojos."
-        },
-        {
-          "id": "she-wants-the-black-ones-r6",
-          "image_url": "",
-          "label": "She wants the black ones.",
-          "spanish_translation": "Ella quiere los negros."
-        }
-      ],
-      "audio_text": "",
-      "answer_audio_text": "She wants the red ones.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-      "spanish_translation": "Elige la frase correcta.",
-      "pedagogy_note": "Story beat 06: She wants the red ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": "co-teacher",
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c009-answer-f768276d52174a78d7b3",
-          "purpose": "answer",
-          "text": "She wants the red ones.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-          "semantic_role": "answer",
-          "speaker_role": "co-teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "R7",
-      "interaction_type": "t2i4",
-      "prompt": "I want the green ones.",
-      "stage": "Recognize",
-      "correct_option_id": "i-want-the-green-ones-r7",
-      "options": [
-        {
-          "id": "i-want-the-blue-one-r7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "label": null
-        },
-        {
-          "id": "i-want-the-white-ones-r7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "label": null
-        },
-        {
-          "id": "i-want-the-green-ones-r7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "label": null
-        },
-        {
-          "id": "i-want-the-red-ones-r7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-          "label": null
-        }
-      ],
-      "audio_text": "I want the green ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Quiero las verdes.",
-      "pedagogy_note": "Story beat 07: I want the green ones.",
-      "audio_speaker": "ana",
-      "answer_audio_speaker": null,
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c010-prompt-e65f14938e92216d2a5d",
-          "purpose": "prompt",
-          "text": "I want the green ones.",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "ana",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "R8",
-      "interaction_type": "i2t3",
-      "prompt": "Which ones do you want?",
-      "stage": "Recognize",
-      "correct_option_id": "the-green-ones-r8",
-      "options": [
-        {
-          "id": "the-green-one-r8",
-          "image_url": "",
-          "label": "The green one.",
-          "spanish_translation": "La verde."
-        },
-        {
-          "id": "the-green-ones-r8",
-          "image_url": "",
-          "label": "The green ones.",
-          "spanish_translation": "Las verdes."
-        },
-        {
-          "id": "the-red-ones-r8",
-          "image_url": "",
-          "label": "The red ones.",
-          "spanish_translation": "Las rojas."
-        }
-      ],
-      "audio_text": "Which ones do you want?",
-      "answer_audio_text": "The green ones.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-      "spanish_translation": "\u00bfCu\u00e1les quieres?",
-      "pedagogy_note": "Story beat 08: The green ones.",
-      "audio_speaker": "luis",
-      "answer_audio_speaker": "ana",
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c011-prompt-68c1354157c883c5f918",
-          "purpose": "prompt",
-          "text": "Which ones do you want?",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "semantic_role": "question",
-          "speaker_role": "luis",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c011-answer-52a7b95fa00d4cc1bbc8",
-          "purpose": "answer",
-          "text": "The green ones.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "semantic_role": "answer",
-          "speaker_role": "ana",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "R9",
-      "interaction_type": "i2t3",
-      "prompt": "",
-      "stage": "Recognize",
-      "correct_option_id": "he-wants-the-blue-one-r9",
-      "options": [
-        {
-          "id": "he-wants-the-blue-ones-r9",
-          "image_url": "",
-          "label": "He wants the blue ones.",
-          "spanish_translation": "\u00c9l quiere los azules."
-        },
-        {
-          "id": "he-wants-the-blue-one-r9",
-          "image_url": "",
-          "label": "He wants the blue one.",
-          "spanish_translation": "\u00c9l quiere el azul."
-        },
-        {
-          "id": "he-wants-the-red-one-r9",
-          "image_url": "",
-          "label": "He wants the red one.",
-          "spanish_translation": "\u00c9l quiere el rojo."
-        }
-      ],
-      "audio_text": "",
-      "answer_audio_text": "He wants the blue one.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-      "spanish_translation": "Elige la frase correcta.",
-      "pedagogy_note": "Story beat 09: He wants the blue one.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c012-answer-f8f2b470ffe0a81ef1af",
-          "purpose": "answer",
-          "text": "He wants the blue one.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "semantic_role": "answer",
-          "speaker_role": "answer",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "R10",
-      "interaction_type": "i2t3",
-      "prompt": "Which ones do you want?",
-      "stage": "Recognize",
-      "correct_option_id": "the-red-ones-r10",
-      "options": [
-        {
-          "id": "the-red-ones-r10",
-          "image_url": "",
-          "label": "The red ones.",
-          "spanish_translation": "Los rojos."
-        },
-        {
-          "id": "the-black-ones-r10",
-          "image_url": "",
-          "label": "The black ones.",
           "spanish_translation": "Los negros."
         },
         {
-          "id": "the-red-one-r10",
+          "id": "the-red-ones-r4",
           "image_url": "",
-          "label": "The red one.",
-          "spanish_translation": "El rojo."
+          "label": "The red ones.",
+          "spanish_translation": "Los rojos."
         }
       ],
-      "audio_text": "Which ones do you want?",
+      "audio_text": "Which shoes do you want?",
       "answer_audio_text": "The red ones.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-      "spanish_translation": "\u00bfCu\u00e1les quieres?",
-      "pedagogy_note": "Story beat 10: The red ones.",
+      "spanish_translation": "\u00bfQu\u00e9 zapatos quieres?",
+      "pedagogy_note": "Story beat 04: The red ones.",
       "audio_speaker": "diego",
       "answer_audio_speaker": "sofia",
       "answer_audio_policy": "authored-only",
@@ -699,9 +391,9 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c013-prompt-0d2ddc5dd44d3321afe7",
+          "id": "a1plus-unit-2-lesson-2-10-c007-prompt-e9ffcb162609f150a781",
           "purpose": "prompt",
-          "text": "Which ones do you want?",
+          "text": "Which shoes do you want?",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
@@ -711,7 +403,7 @@
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c013-answer-9648599c829ad661f71c",
+          "id": "a1plus-unit-2-lesson-2-10-c007-answer-62217ddf81cf1d89af6a",
           "purpose": "answer",
           "text": "The red ones.",
           "mode": "prompt",
@@ -725,36 +417,309 @@
       ]
     },
     {
-      "slide_id": "R11",
+      "slide_id": "R5",
+      "interaction_type": "t2i2",
+      "prompt": "I want the green ones.",
+      "stage": "Recognize",
+      "correct_option_id": "i-want-the-green-ones-r5",
+      "options": [
+        {
+          "id": "i-want-the-red-ones-r5",
+          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "label": null
+        },
+        {
+          "id": "i-want-the-green-ones-r5",
+          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "label": null
+        }
+      ],
+      "audio_text": "I want the green ones.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Quiero las verdes.",
+      "pedagogy_note": "Story beat 05: I want the green ones.",
+      "audio_speaker": "ana",
+      "answer_audio_speaker": null,
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c008-prompt-460a19f6cc5090d21fdc",
+          "purpose": "prompt",
+          "text": "I want the green ones.",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "semantic_role": "teacher",
+          "speaker_role": "ana",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "R6",
+      "interaction_type": "i2t3",
+      "prompt": "Which book do you want?",
+      "stage": "Recognize",
+      "correct_option_id": "the-blue-one-r6",
+      "options": [
+        {
+          "id": "the-blue-ones-r6",
+          "image_url": "",
+          "label": "The blue ones.",
+          "spanish_translation": "Los azules."
+        },
+        {
+          "id": "the-blue-one-r6",
+          "image_url": "",
+          "label": "The blue one.",
+          "spanish_translation": "El azul."
+        },
+        {
+          "id": "the-red-one-r6",
+          "image_url": "",
+          "label": "The red one.",
+          "spanish_translation": "El rojo."
+        }
+      ],
+      "audio_text": "Which book do you want?",
+      "answer_audio_text": "The blue one.",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+      "spanish_translation": "\u00bfQu\u00e9 libro quieres?",
+      "pedagogy_note": "Story beat 06: The blue one.",
+      "audio_speaker": "ana",
+      "answer_audio_speaker": "luis",
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c009-prompt-ac0338c5361da4d43439",
+          "purpose": "prompt",
+          "text": "Which book do you want?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "semantic_role": "question",
+          "speaker_role": "ana",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c009-answer-18ad4aad7239d08b1aaa",
+          "purpose": "answer",
+          "text": "The blue one.",
+          "mode": "prompt",
+          "variant": "answer",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "semantic_role": "answer",
+          "speaker_role": "luis",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "R7",
+      "interaction_type": "t2i4",
+      "prompt": "I want the white ones.",
+      "stage": "Recognize",
+      "correct_option_id": "i-want-the-white-ones-r7",
+      "options": [
+        {
+          "id": "i-want-the-green-ones-r7",
+          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "label": null
+        },
+        {
+          "id": "i-want-the-red-ones-r7",
+          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "label": null
+        },
+        {
+          "id": "i-want-the-white-ones-r7",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "label": null
+        },
+        {
+          "id": "i-want-the-blue-one-r7",
+          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "label": null
+        }
+      ],
+      "audio_text": "I want the white ones.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Quiero las blancas.",
+      "pedagogy_note": "Story beat 07: I want the white ones.",
+      "audio_speaker": "diego",
+      "answer_audio_speaker": null,
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c010-prompt-3d2d607f22dc68bac2b2",
+          "purpose": "prompt",
+          "text": "I want the white ones.",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "teacher",
+          "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "R8",
+      "interaction_type": "i2t3",
+      "prompt": "Which ones do you want?",
+      "stage": "Recognize",
+      "correct_option_id": "the-white-ones-r8",
+      "options": [
+        {
+          "id": "the-white-one-r8",
+          "image_url": "",
+          "label": "The white one.",
+          "spanish_translation": "La blanca."
+        },
+        {
+          "id": "the-white-ones-r8",
+          "image_url": "",
+          "label": "The white ones.",
+          "spanish_translation": "Las blancas."
+        },
+        {
+          "id": "the-black-ones-r8",
+          "image_url": "",
+          "label": "The black ones.",
+          "spanish_translation": "Las negras."
+        }
+      ],
+      "audio_text": "Which ones do you want?",
+      "answer_audio_text": "The white ones.",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+      "spanish_translation": "\u00bfCu\u00e1les quieres?",
+      "pedagogy_note": "Story beat 08: The white ones.",
+      "audio_speaker": "sofia",
+      "answer_audio_speaker": "diego",
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c011-prompt-2564817903bdfa88d921",
+          "purpose": "prompt",
+          "text": "Which ones do you want?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "question",
+          "speaker_role": "sofia",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c011-answer-54f87e17113a07afa487",
+          "purpose": "answer",
+          "text": "The white ones.",
+          "mode": "prompt",
+          "variant": "answer",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "answer",
+          "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "R9",
       "interaction_type": "i2t3",
       "prompt": "",
       "stage": "Recognize",
-      "correct_option_id": "he-wants-the-white-ones-r11",
+      "correct_option_id": "she-wants-the-red-ones-r9",
       "options": [
         {
-          "id": "he-wants-the-black-ones-r11",
+          "id": "she-wants-the-red-one-r9",
           "image_url": "",
-          "label": "He wants the black ones.",
-          "spanish_translation": "\u00c9l quiere las negras."
+          "label": "She wants the red one.",
+          "spanish_translation": "Ella quiere el rojo."
         },
         {
-          "id": "he-wants-the-white-one-r11",
+          "id": "she-wants-the-red-ones-r9",
           "image_url": "",
-          "label": "He wants the white one.",
-          "spanish_translation": "\u00c9l quiere la blanca."
+          "label": "She wants the red ones.",
+          "spanish_translation": "Ella quiere los rojos."
         },
         {
-          "id": "he-wants-the-white-ones-r11",
+          "id": "she-wants-the-black-ones-r9",
           "image_url": "",
-          "label": "He wants the white ones.",
-          "spanish_translation": "\u00c9l quiere las blancas."
+          "label": "She wants the black ones.",
+          "spanish_translation": "Ella quiere los negros."
         }
       ],
       "audio_text": "",
-      "answer_audio_text": "He wants the white ones.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+      "answer_audio_text": "She wants the red ones.",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
       "spanish_translation": "Elige la frase correcta.",
-      "pedagogy_note": "Story beat 11: He wants the white ones.",
+      "pedagogy_note": "Story beat 09: She wants the red ones.",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c012-answer-9f7b6eca632686f39f7d",
+          "purpose": "answer",
+          "text": "She wants the red ones.",
+          "mode": "prompt",
+          "variant": "answer",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "semantic_role": "answer",
+          "speaker_role": "answer",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "R10",
+      "interaction_type": "i2t3",
+      "prompt": "",
+      "stage": "Recognize",
+      "correct_option_id": "she-wants-the-green-ones-r10",
+      "options": [
+        {
+          "id": "she-wants-the-green-ones-r10",
+          "image_url": "",
+          "label": "She wants the green ones.",
+          "spanish_translation": "Ella quiere las verdes."
+        },
+        {
+          "id": "she-wants-the-red-ones-r10",
+          "image_url": "",
+          "label": "She wants the red ones.",
+          "spanish_translation": "Ella quiere las rojas."
+        },
+        {
+          "id": "she-wants-the-green-one-r10",
+          "image_url": "",
+          "label": "She wants the green one.",
+          "spanish_translation": "Ella quiere la verde."
+        }
+      ],
+      "audio_text": "",
+      "answer_audio_text": "She wants the green ones.",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+      "spanish_translation": "Elige la frase correcta.",
+      "pedagogy_note": "Story beat 10: She wants the green ones.",
       "audio_speaker": null,
       "answer_audio_speaker": "co-teacher",
       "answer_audio_policy": "authored-only",
@@ -762,14 +727,65 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c014-answer-48c77db8641017bb526d",
+          "id": "a1plus-unit-2-lesson-2-10-c013-answer-185ce8c5fb30f7a689b2",
           "purpose": "answer",
-          "text": "He wants the white ones.",
+          "text": "She wants the green ones.",
           "mode": "prompt",
           "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
           "semantic_role": "answer",
           "speaker_role": "co-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "R11",
+      "interaction_type": "i2t3",
+      "prompt": "",
+      "stage": "Recognize",
+      "correct_option_id": "he-wants-the-blue-one-r11",
+      "options": [
+        {
+          "id": "he-wants-the-red-one-r11",
+          "image_url": "",
+          "label": "He wants the red one.",
+          "spanish_translation": "\u00c9l quiere el rojo."
+        },
+        {
+          "id": "he-wants-the-blue-ones-r11",
+          "image_url": "",
+          "label": "He wants the blue ones.",
+          "spanish_translation": "\u00c9l quiere los azules."
+        },
+        {
+          "id": "he-wants-the-blue-one-r11",
+          "image_url": "",
+          "label": "He wants the blue one.",
+          "spanish_translation": "\u00c9l quiere el azul."
+        }
+      ],
+      "audio_text": "",
+      "answer_audio_text": "He wants the blue one.",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+      "spanish_translation": "Elige la frase correcta.",
+      "pedagogy_note": "Story beat 11: He wants the blue one.",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c014-answer-dd7dc732b10e8aae0e26",
+          "purpose": "answer",
+          "text": "He wants the blue one.",
+          "mode": "prompt",
+          "variant": "answer",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "semantic_role": "answer",
+          "speaker_role": "answer",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -793,16 +809,16 @@
           "label": null
         }
       ],
-      "audio_text": "Which ones do you want? I want the green ones.",
+      "audio_text": "Which apples do you want? I want the green ones.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 01: Which ones do you want? I want the green ones.",
+      "pedagogy_note": "Story beat 01: Which apples do you want? I want the green ones.",
       "audio_speaker": null,
       "answer_audio_speaker": null,
       "audio_turns": [
         {
-          "text": "Which ones do you want?",
+          "text": "Which apples do you want?",
           "speaker_role": "luis",
           "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp"
         },
@@ -817,9 +833,9 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c015-prompt-turn-1-1ed494bdd29838bd21fe",
+          "id": "a1plus-unit-2-lesson-2-10-c015-prompt-turn-1-08fdf06b8933588983ef",
           "purpose": "prompt-turn-1",
-          "text": "Which ones do you want?",
+          "text": "Which apples do you want?",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
@@ -912,21 +928,21 @@
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 03: He wants the white ones.",
-      "audio_speaker": null,
+      "audio_speaker": "co-teacher",
       "answer_audio_speaker": null,
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c017-prompt-a42f8569afbea2848d98",
+          "id": "a1plus-unit-2-lesson-2-10-c017-prompt-d09879a48f189376ac48",
           "purpose": "prompt",
           "text": "He wants the white ones.",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "text-only:9312279c1f9fa92f0124",
           "semantic_role": "teacher",
-          "speaker_role": "teacher",
+          "speaker_role": "co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -934,19 +950,64 @@
     },
     {
       "slide_id": "A4",
+      "interaction_type": "a2t2",
+      "prompt": "Listen and choose.",
+      "stage": "Listen",
+      "correct_option_id": "the-red-ones-a4",
+      "options": [
+        {
+          "id": "the-black-ones-a4",
+          "image_url": "",
+          "label": "The black ones.",
+          "spanish_translation": "Los negros."
+        },
+        {
+          "id": "the-red-ones-a4",
+          "image_url": "",
+          "label": "The red ones.",
+          "spanish_translation": "Los rojos."
+        }
+      ],
+      "audio_text": "The red ones.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Escucha y elige.",
+      "pedagogy_note": "Story beat 04: The red ones.",
+      "audio_speaker": "sofia",
+      "answer_audio_speaker": null,
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c018-prompt-0e219f0133f3b09c5330",
+          "purpose": "prompt",
+          "text": "The red ones.",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "text-only:ca817de7b04873793881",
+          "semantic_role": "teacher",
+          "speaker_role": "sofia",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "A5",
       "interaction_type": "a2i2",
       "prompt": "Listen and choose.",
       "stage": "Listen",
-      "correct_option_id": "i-want-the-red-ones-a4",
+      "correct_option_id": "i-want-the-red-ones-a5",
       "options": [
         {
-          "id": "i-want-the-green-ones-a4",
-          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "id": "i-want-the-red-ones-a5",
+          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
           "label": null
         },
         {
-          "id": "i-want-the-red-ones-a4",
-          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "id": "i-want-the-green-ones-a5",
+          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
           "label": null
         }
       ],
@@ -954,7 +1015,7 @@
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 04: Which ones do you want? I want the red ones.",
+      "pedagogy_note": "Story beat 05: Which ones do you want? I want the red ones.",
       "audio_speaker": null,
       "answer_audio_speaker": null,
       "audio_turns": [
@@ -974,7 +1035,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c018-prompt-turn-1-750619b0242138109e2d",
+          "id": "a1plus-unit-2-lesson-2-10-c019-prompt-turn-1-212f5f7be5e654f6948b",
           "purpose": "prompt-turn-1",
           "text": "Which ones do you want?",
           "mode": "prompt",
@@ -986,57 +1047,12 @@
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c018-prompt-turn-2-8fecfc1b27faae697336",
+          "id": "a1plus-unit-2-lesson-2-10-c019-prompt-turn-2-05d2e52648917297eaae",
           "purpose": "prompt-turn-2",
           "text": "I want the red ones.",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "sofia",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "A5",
-      "interaction_type": "a2t2",
-      "prompt": "Listen and choose.",
-      "stage": "Listen",
-      "correct_option_id": "the-red-ones-a5",
-      "options": [
-        {
-          "id": "the-red-ones-a5",
-          "image_url": "",
-          "label": "The red ones.",
-          "spanish_translation": "Los rojos."
-        },
-        {
-          "id": "the-black-ones-a5",
-          "image_url": "",
-          "label": "The black ones.",
-          "spanish_translation": "Los negros."
-        }
-      ],
-      "audio_text": "The red ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 05: The red ones.",
-      "audio_speaker": "sofia",
-      "answer_audio_speaker": null,
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c019-prompt-b575cfb6011ac44a8ffe",
-          "purpose": "prompt",
-          "text": "The red ones.",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "text-only:3527defa961e69ae6690",
           "semantic_role": "teacher",
           "speaker_role": "sofia",
           "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -1049,22 +1065,73 @@
       "interaction_type": "a2t3",
       "prompt": "Listen and choose.",
       "stage": "Listen",
-      "correct_option_id": "he-wants-the-blue-one-a6",
+      "correct_option_id": "the-white-ones-a6",
       "options": [
         {
-          "id": "he-wants-the-blue-one-a6",
+          "id": "the-white-ones-a6",
+          "image_url": "",
+          "label": "The white ones.",
+          "spanish_translation": "Las blancas."
+        },
+        {
+          "id": "the-black-ones-a6",
+          "image_url": "",
+          "label": "The black ones.",
+          "spanish_translation": "Las negras."
+        },
+        {
+          "id": "the-white-one-a6",
+          "image_url": "",
+          "label": "The white one.",
+          "spanish_translation": "La blanca."
+        }
+      ],
+      "audio_text": "The white ones.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Escucha y elige.",
+      "pedagogy_note": "Story beat 06: The white ones.",
+      "audio_speaker": "diego",
+      "answer_audio_speaker": null,
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c020-prompt-9d06e568e1afd2840945",
+          "purpose": "prompt",
+          "text": "The white ones.",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "text-only:c731022ba1d78de92fbd",
+          "semantic_role": "teacher",
+          "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "A7",
+      "interaction_type": "a2t3",
+      "prompt": "Listen and choose.",
+      "stage": "Listen",
+      "correct_option_id": "he-wants-the-blue-one-a7",
+      "options": [
+        {
+          "id": "he-wants-the-blue-one-a7",
           "image_url": "",
           "label": "He wants the blue one.",
           "spanish_translation": "\u00c9l quiere el azul."
         },
         {
-          "id": "he-wants-the-red-one-a6",
+          "id": "he-wants-the-red-one-a7",
           "image_url": "",
           "label": "He wants the red one.",
           "spanish_translation": "\u00c9l quiere el rojo."
         },
         {
-          "id": "he-wants-the-blue-ones-a6",
+          "id": "he-wants-the-blue-ones-a7",
           "image_url": "",
           "label": "He wants the blue ones.",
           "spanish_translation": "\u00c9l quiere los azules."
@@ -1074,99 +1141,22 @@
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 06: He wants the blue one.",
-      "audio_speaker": "co-teacher",
+      "pedagogy_note": "Story beat 07: He wants the blue one.",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c020-prompt-a9942d45ef53558cb98b",
+          "id": "a1plus-unit-2-lesson-2-10-c021-prompt-84d98dfa958c56162316",
           "purpose": "prompt",
           "text": "He wants the blue one.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:5f51e64674570da43812",
+          "image_ref": "text-only:367000a4366f19debeda",
           "semantic_role": "teacher",
-          "speaker_role": "co-teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "A7",
-      "interaction_type": "a2i4",
-      "prompt": "Listen and choose.",
-      "stage": "Listen",
-      "correct_option_id": "i-want-the-white-ones-a7",
-      "options": [
-        {
-          "id": "i-want-the-red-ones-a7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-          "label": null
-        },
-        {
-          "id": "i-want-the-white-ones-a7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "label": null
-        },
-        {
-          "id": "i-want-the-blue-one-a7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "label": null
-        },
-        {
-          "id": "i-want-the-green-ones-a7",
-          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "label": null
-        }
-      ],
-      "audio_text": "Which ones do you want? I want the white ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 07: Which ones do you want? I want the white ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "audio_turns": [
-        {
-          "text": "Which ones do you want?",
-          "speaker_role": "sofia",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp"
-        },
-        {
-          "text": "I want the white ones.",
-          "speaker_role": "diego",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp"
-        }
-      ],
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c021-prompt-turn-1-9b3274dd95f57ca28077",
-          "purpose": "prompt-turn-1",
-          "text": "Which ones do you want?",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "question",
-          "speaker_role": "sofia",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c021-prompt-turn-2-afe684b3fd36e6ab9397",
-          "purpose": "prompt-turn-2",
-          "text": "I want the white ones.",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "diego",
+          "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -1228,8 +1218,14 @@
       "interaction_type": "a2t3",
       "prompt": "Listen and choose.",
       "stage": "Listen",
-      "correct_option_id": "i-want-the-blue-one-a9",
+      "correct_option_id": "i-want-the-white-ones-a9",
       "options": [
+        {
+          "id": "i-want-the-blue-one-a9",
+          "image_url": "",
+          "label": "I want the blue one.",
+          "spanish_translation": "Quiero el azul."
+        },
         {
           "id": "i-want-the-green-ones-a9",
           "image_url": "",
@@ -1241,19 +1237,90 @@
           "image_url": "",
           "label": "I want the white ones.",
           "spanish_translation": "Quiero las blancas."
+        }
+      ],
+      "audio_text": "Which ones do you want? I want the white ones.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Escucha y elige.",
+      "pedagogy_note": "Story beat 09: I want the white ones.",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Which ones do you want?",
+          "speaker_role": "sofia",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp"
         },
         {
-          "id": "i-want-the-blue-one-a9",
-          "image_url": "",
-          "label": "I want the blue one.",
-          "spanish_translation": "Quiero el azul."
+          "text": "I want the white ones.",
+          "speaker_role": "diego",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp"
+        }
+      ],
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c023-prompt-turn-1-8712961a0a1ed51c3018",
+          "purpose": "prompt-turn-1",
+          "text": "Which ones do you want?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "question",
+          "speaker_role": "sofia",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c023-prompt-turn-2-9a8b80a940b195e7e639",
+          "purpose": "prompt-turn-2",
+          "text": "I want the white ones.",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "teacher",
+          "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "A10",
+      "interaction_type": "a2i4",
+      "prompt": "Listen and choose.",
+      "stage": "Listen",
+      "correct_option_id": "i-want-the-blue-one-a10",
+      "options": [
+        {
+          "id": "i-want-the-green-ones-a10",
+          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "label": null
+        },
+        {
+          "id": "i-want-the-white-ones-a10",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "label": null
+        },
+        {
+          "id": "i-want-the-red-ones-a10",
+          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "label": null
+        },
+        {
+          "id": "i-want-the-blue-one-a10",
+          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "label": null
         }
       ],
       "audio_text": "Which one do you want? I want the blue one.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 09: I want the blue one.",
+      "pedagogy_note": "Story beat 10: Which one do you want? I want the blue one.",
       "audio_speaker": null,
       "answer_audio_speaker": null,
       "audio_turns": [
@@ -1273,7 +1340,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c023-prompt-turn-1-273e0e10f505b60c04b3",
+          "id": "a1plus-unit-2-lesson-2-10-c024-prompt-turn-1-03f3c720b6203b0030be",
           "purpose": "prompt-turn-1",
           "text": "Which one do you want?",
           "mode": "prompt",
@@ -1285,7 +1352,7 @@
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c023-prompt-turn-2-ba1f149295213898112a",
+          "id": "a1plus-unit-2-lesson-2-10-c024-prompt-turn-2-9c9ff0593d6fe508033b",
           "purpose": "prompt-turn-2",
           "text": "I want the blue one.",
           "mode": "prompt",
@@ -1299,58 +1366,54 @@
       ]
     },
     {
-      "slide_id": "A10",
-      "interaction_type": "a2t3",
-      "prompt": "Listen and choose.",
-      "stage": "Listen",
-      "correct_option_id": "the-white-ones-a10",
+      "slide_id": "S1",
+      "interaction_type": "speak",
+      "prompt": "Which shoes do you want?",
+      "stage": "Speak",
+      "correct_option_id": "which-shoes-do-you-want-speak",
       "options": [
         {
-          "id": "the-black-ones-a10",
-          "image_url": "",
-          "label": "The black ones.",
-          "spanish_translation": "Las negras."
-        },
-        {
-          "id": "the-white-one-a10",
-          "image_url": "",
-          "label": "The white one.",
-          "spanish_translation": "La blanca."
-        },
-        {
-          "id": "the-white-ones-a10",
-          "image_url": "",
-          "label": "The white ones.",
-          "spanish_translation": "Las blancas."
+          "id": "which-shoes-do-you-want-speak",
+          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "label": "Which shoes do you want?"
         }
       ],
-      "audio_text": "The white ones.",
+      "audio_text": "Which shoes do you want?",
       "answer_audio_text": null,
       "prompt_image_url": "",
-      "spanish_translation": "Escucha y elige.",
-      "pedagogy_note": "Story beat 10: The white ones.",
-      "audio_speaker": "diego",
+      "spanish_translation": "\u00bfQu\u00e9 zapatos quieres?",
+      "pedagogy_note": "Story beat 01: Which shoes do you want?",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Which shoes do you want?",
+          "speaker_role": "diego",
+          "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "delivery": "a1-pronunciation-v1"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c024-prompt-7ebdfd14c4b1c447e5ca",
-          "purpose": "prompt",
-          "text": "The white ones.",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "text-only:20531978391bfaedd7ed",
-          "semantic_role": "teacher",
+          "id": "a1plus-unit-2-lesson-2-10-c025-prompt-turn-1-016c0a83b1ef0c9e227a",
+          "purpose": "prompt-turn-1",
+          "text": "Which shoes do you want?",
+          "mode": "pronunciation_slow",
+          "variant": "split-ing",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "semantic_role": "question",
           "speaker_role": "diego",
           "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
+          "revision": 1,
+          "delivery": "a1-pronunciation-v1"
         }
       ]
     },
     {
-      "slide_id": "S1",
+      "slide_id": "S2",
       "interaction_type": "speak",
       "prompt": "I want the red ones.",
       "stage": "Speak",
@@ -1366,7 +1429,7 @@
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Quiero los rojos.",
-      "pedagogy_note": "Story beat 01: I want the red ones.",
+      "pedagogy_note": "Story beat 02: I want the red ones.",
       "audio_speaker": null,
       "answer_audio_speaker": null,
       "audio_turns": [
@@ -1382,7 +1445,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c025-prompt-turn-1-d4746ef61905a8969cf1",
+          "id": "a1plus-unit-2-lesson-2-10-c026-prompt-turn-1-4cf8fa34966b1a1e146c",
           "purpose": "prompt-turn-1",
           "text": "I want the red ones.",
           "mode": "pronunciation_slow",
@@ -1397,148 +1460,7 @@
       ]
     },
     {
-      "slide_id": "S2",
-      "interaction_type": "speak",
-      "prompt": "I want the green ones.",
-      "stage": "Speak",
-      "correct_option_id": "i-want-the-green-ones-speak",
-      "options": [
-        {
-          "id": "i-want-the-green-ones-speak",
-          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "label": "I want the green ones."
-        }
-      ],
-      "audio_text": "I want the green ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Quiero las verdes.",
-      "pedagogy_note": "Story beat 02: I want the green ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "audio_turns": [
-        {
-          "text": "I want the green ones.",
-          "speaker_role": "ana",
-          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "delivery": "a1-pronunciation-v1"
-        }
-      ],
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c026-prompt-turn-1-6584eb31f8238b34e305",
-          "purpose": "prompt-turn-1",
-          "text": "I want the green ones.",
-          "mode": "pronunciation_slow",
-          "variant": "split-ing",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "ana",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1,
-          "delivery": "a1-pronunciation-v1"
-        }
-      ]
-    },
-    {
       "slide_id": "S3",
-      "interaction_type": "speak",
-      "prompt": "I want the blue one.",
-      "stage": "Speak",
-      "correct_option_id": "i-want-the-blue-one-speak",
-      "options": [
-        {
-          "id": "i-want-the-blue-one-speak",
-          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "label": "I want the blue one."
-        }
-      ],
-      "audio_text": "I want the blue one.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Quiero el azul.",
-      "pedagogy_note": "Story beat 03: I want the blue one.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "audio_turns": [
-        {
-          "text": "I want the blue one.",
-          "speaker_role": "luis",
-          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "delivery": "a1-pronunciation-v1"
-        }
-      ],
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c027-prompt-turn-1-0a360ca6e89f0bef6983",
-          "purpose": "prompt-turn-1",
-          "text": "I want the blue one.",
-          "mode": "pronunciation_slow",
-          "variant": "split-ing",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "luis",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1,
-          "delivery": "a1-pronunciation-v1"
-        }
-      ]
-    },
-    {
-      "slide_id": "S4",
-      "interaction_type": "speak",
-      "prompt": "I want the white ones.",
-      "stage": "Speak",
-      "correct_option_id": "i-want-the-white-ones-speak",
-      "options": [
-        {
-          "id": "i-want-the-white-ones-speak",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "label": "I want the white ones."
-        }
-      ],
-      "audio_text": "I want the white ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Quiero las blancas.",
-      "pedagogy_note": "Story beat 04: I want the white ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "audio_turns": [
-        {
-          "text": "I want the white ones.",
-          "speaker_role": "diego",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "delivery": "a1-pronunciation-v1"
-        }
-      ],
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c028-prompt-turn-1-0bcab33dc7c6b437343f",
-          "purpose": "prompt-turn-1",
-          "text": "I want the white ones.",
-          "mode": "pronunciation_slow",
-          "variant": "split-ing",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "diego",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1,
-          "delivery": "a1-pronunciation-v1"
-        }
-      ]
-    },
-    {
-      "slide_id": "S5",
       "interaction_type": "speak",
       "prompt": "Which ones do you want?",
       "stage": "Speak",
@@ -1554,7 +1476,7 @@
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "\u00bfCu\u00e1les quieres?",
-      "pedagogy_note": "Story beat 05: Which ones do you want?",
+      "pedagogy_note": "Story beat 03: Which ones do you want?",
       "audio_speaker": null,
       "answer_audio_speaker": null,
       "audio_turns": [
@@ -1570,7 +1492,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c029-prompt-turn-1-388e66e530b872924d75",
+          "id": "a1plus-unit-2-lesson-2-10-c027-prompt-turn-1-c6932396c3856d9fc365",
           "purpose": "prompt-turn-1",
           "text": "Which ones do you want?",
           "mode": "pronunciation_slow",
@@ -1585,7 +1507,195 @@
       ]
     },
     {
+      "slide_id": "S4",
+      "interaction_type": "speak",
+      "prompt": "I want the green ones.",
+      "stage": "Speak",
+      "correct_option_id": "i-want-the-green-ones-speak",
+      "options": [
+        {
+          "id": "i-want-the-green-ones-speak",
+          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "label": "I want the green ones."
+        }
+      ],
+      "audio_text": "I want the green ones.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Quiero las verdes.",
+      "pedagogy_note": "Story beat 04: I want the green ones.",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "I want the green ones.",
+          "speaker_role": "ana",
+          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "delivery": "a1-pronunciation-v1"
+        }
+      ],
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c028-prompt-turn-1-e70a55d40f83d28ad182",
+          "purpose": "prompt-turn-1",
+          "text": "I want the green ones.",
+          "mode": "pronunciation_slow",
+          "variant": "split-ing",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "semantic_role": "teacher",
+          "speaker_role": "ana",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1,
+          "delivery": "a1-pronunciation-v1"
+        }
+      ]
+    },
+    {
+      "slide_id": "S5",
+      "interaction_type": "speak",
+      "prompt": "I want the blue one.",
+      "stage": "Speak",
+      "correct_option_id": "i-want-the-blue-one-speak",
+      "options": [
+        {
+          "id": "i-want-the-blue-one-speak",
+          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "label": "I want the blue one."
+        }
+      ],
+      "audio_text": "I want the blue one.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Quiero el azul.",
+      "pedagogy_note": "Story beat 05: I want the blue one.",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "I want the blue one.",
+          "speaker_role": "luis",
+          "image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "delivery": "a1-pronunciation-v1"
+        }
+      ],
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c029-prompt-turn-1-571ba152d98c6f95dd88",
+          "purpose": "prompt-turn-1",
+          "text": "I want the blue one.",
+          "mode": "pronunciation_slow",
+          "variant": "split-ing",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+          "semantic_role": "teacher",
+          "speaker_role": "luis",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1,
+          "delivery": "a1-pronunciation-v1"
+        }
+      ]
+    },
+    {
       "slide_id": "S6",
+      "interaction_type": "speak",
+      "prompt": "Which cups do you want?",
+      "stage": "Speak",
+      "correct_option_id": "which-cups-do-you-want-speak",
+      "options": [
+        {
+          "id": "which-cups-do-you-want-speak",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "label": "Which cups do you want?"
+        }
+      ],
+      "audio_text": "Which cups do you want?",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "\u00bfQu\u00e9 tazas quieres?",
+      "pedagogy_note": "Story beat 06: Which cups do you want?",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Which cups do you want?",
+          "speaker_role": "sofia",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "delivery": "a1-pronunciation-v1"
+        }
+      ],
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c030-prompt-turn-1-1f35f49051b64889a54e",
+          "purpose": "prompt-turn-1",
+          "text": "Which cups do you want?",
+          "mode": "pronunciation_slow",
+          "variant": "split-ing",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "question",
+          "speaker_role": "sofia",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1,
+          "delivery": "a1-pronunciation-v1"
+        }
+      ]
+    },
+    {
+      "slide_id": "S7",
+      "interaction_type": "speak",
+      "prompt": "I want the white ones.",
+      "stage": "Speak",
+      "correct_option_id": "i-want-the-white-ones-speak",
+      "options": [
+        {
+          "id": "i-want-the-white-ones-speak",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "label": "I want the white ones."
+        }
+      ],
+      "audio_text": "I want the white ones.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Quiero las blancas.",
+      "pedagogy_note": "Story beat 07: I want the white ones.",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "I want the white ones.",
+          "speaker_role": "diego",
+          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "delivery": "a1-pronunciation-v1"
+        }
+      ],
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c031-prompt-turn-1-f258443897966a57b38f",
+          "purpose": "prompt-turn-1",
+          "text": "I want the white ones.",
+          "mode": "pronunciation_slow",
+          "variant": "split-ing",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "teacher",
+          "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1,
+          "delivery": "a1-pronunciation-v1"
+        }
+      ]
+    },
+    {
+      "slide_id": "S8",
       "interaction_type": "speak",
       "prompt": "She wants the red ones.",
       "stage": "Speak",
@@ -1601,13 +1711,13 @@
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Ella quiere los rojos.",
-      "pedagogy_note": "Story beat 06: She wants the red ones.",
+      "pedagogy_note": "Story beat 08: She wants the red ones.",
       "audio_speaker": null,
       "answer_audio_speaker": null,
       "audio_turns": [
         {
           "text": "She wants the red ones.",
-          "speaker_role": "teacher",
+          "speaker_role": "co-teacher",
           "image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
           "delivery": "a1-pronunciation-v1"
         }
@@ -1617,108 +1727,14 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c030-prompt-turn-1-6caec70c5d34a9e9ea47",
+          "id": "a1plus-unit-2-lesson-2-10-c032-prompt-turn-1-292696045b6375186061",
           "purpose": "prompt-turn-1",
           "text": "She wants the red ones.",
           "mode": "pronunciation_slow",
           "variant": "split-ing",
           "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
           "semantic_role": "teacher",
-          "speaker_role": "teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1,
-          "delivery": "a1-pronunciation-v1"
-        }
-      ]
-    },
-    {
-      "slide_id": "S7",
-      "interaction_type": "speak",
-      "prompt": "He wants the white ones.",
-      "stage": "Speak",
-      "correct_option_id": "he-wants-the-white-ones-speak",
-      "options": [
-        {
-          "id": "he-wants-the-white-ones-speak",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "label": "He wants the white ones."
-        }
-      ],
-      "audio_text": "He wants the white ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "\u00c9l quiere las blancas.",
-      "pedagogy_note": "Story beat 07: He wants the white ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "audio_turns": [
-        {
-          "text": "He wants the white ones.",
           "speaker_role": "co-teacher",
-          "image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "delivery": "a1-pronunciation-v1"
-        }
-      ],
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c031-prompt-turn-1-8c924609df32d2faa239",
-          "purpose": "prompt-turn-1",
-          "text": "He wants the white ones.",
-          "mode": "pronunciation_slow",
-          "variant": "split-ing",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "co-teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1,
-          "delivery": "a1-pronunciation-v1"
-        }
-      ]
-    },
-    {
-      "slide_id": "S8",
-      "interaction_type": "speak",
-      "prompt": "She wants the green ones.",
-      "stage": "Speak",
-      "correct_option_id": "she-wants-the-green-ones-speak",
-      "options": [
-        {
-          "id": "she-wants-the-green-ones-speak",
-          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "label": "She wants the green ones."
-        }
-      ],
-      "audio_text": "She wants the green ones.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Ella quiere las verdes.",
-      "pedagogy_note": "Story beat 08: She wants the green ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "audio_turns": [
-        {
-          "text": "She wants the green ones.",
-          "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "delivery": "a1-pronunciation-v1"
-        }
-      ],
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c032-prompt-turn-1-eb3ef5852e80d026feaa",
-          "purpose": "prompt-turn-1",
-          "text": "She wants the green ones.",
-          "mode": "pronunciation_slow",
-          "variant": "split-ing",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1,
           "delivery": "a1-pronunciation-v1"
@@ -1727,6 +1743,65 @@
     },
     {
       "slide_id": "U1",
+      "interaction_type": "complete2",
+      "prompt": "___ ___ do you want?",
+      "stage": "Use",
+      "correct_option_id": "which",
+      "correct_option_ids": [
+        "which",
+        "shoes"
+      ],
+      "options": [
+        {
+          "id": "which",
+          "image_url": "",
+          "label": "Which"
+        },
+        {
+          "id": "shoes",
+          "image_url": "",
+          "label": "shoes"
+        }
+      ],
+      "audio_text": "Which shoes do you want?",
+      "answer_audio_text": "Which shoes do you want?",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+      "spanish_translation": "\u00bfQu\u00e9 zapatos quieres?",
+      "pedagogy_note": "Story beat 01: Which shoes do you want?",
+      "audio_speaker": "diego",
+      "answer_audio_speaker": "diego",
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c033-prompt-a76398ce368e4c90c9e8",
+          "purpose": "prompt",
+          "text": "Which shoes do you want?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "semantic_role": "question",
+          "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c033-answer-00b44493c649bbc5ee46",
+          "purpose": "answer",
+          "text": "Which shoes do you want?",
+          "mode": "prompt",
+          "variant": "answer",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "semantic_role": "answer",
+          "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "U2",
       "interaction_type": "complete2",
       "prompt": "I want the ___ ___.",
       "stage": "Use",
@@ -1751,7 +1826,7 @@
       "answer_audio_text": "I want the red ones.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
       "spanish_translation": "Quiero los rojos.",
-      "pedagogy_note": "Story beat 01: I want the red ones.",
+      "pedagogy_note": "Story beat 02: I want the red ones.",
       "audio_speaker": "sofia",
       "answer_audio_speaker": "sofia",
       "answer_audio_policy": "authored-only",
@@ -1759,7 +1834,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c033-prompt-9918ed8b3eb4f6d6a88d",
+          "id": "a1plus-unit-2-lesson-2-10-c034-prompt-aec496baf9f4afb3cb47",
           "purpose": "prompt",
           "text": "I want the red ones.",
           "mode": "prompt",
@@ -1771,7 +1846,7 @@
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c033-answer-d987c285a0f1b4c29dbd",
+          "id": "a1plus-unit-2-lesson-2-10-c034-answer-0ce376cef85fe5f56214",
           "purpose": "answer",
           "text": "I want the red ones.",
           "mode": "prompt",
@@ -1785,7 +1860,7 @@
       ]
     },
     {
-      "slide_id": "U2",
+      "slide_id": "U3",
       "interaction_type": "complete2",
       "prompt": "She wants the ___ ___.",
       "stage": "Use",
@@ -1810,41 +1885,41 @@
       "answer_audio_text": "She wants the green ones.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
       "spanish_translation": "Ella quiere las verdes.",
-      "pedagogy_note": "Story beat 02: She wants the green ones.",
-      "audio_speaker": "co-teacher",
-      "answer_audio_speaker": "co-teacher",
+      "pedagogy_note": "Story beat 03: She wants the green ones.",
+      "audio_speaker": null,
+      "answer_audio_speaker": null,
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c034-prompt-a240bfbe655bb5d206e0",
+          "id": "a1plus-unit-2-lesson-2-10-c035-prompt-f73379dfe1d2b2780625",
           "purpose": "prompt",
           "text": "She wants the green ones.",
           "mode": "prompt",
           "variant": "prompt",
           "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
           "semantic_role": "teacher",
-          "speaker_role": "co-teacher",
+          "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c034-answer-aa07bf8cc1cbfc067091",
+          "id": "a1plus-unit-2-lesson-2-10-c035-answer-1e981ad8f5d1983b22c1",
           "purpose": "answer",
           "text": "She wants the green ones.",
           "mode": "prompt",
           "variant": "answer",
           "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
           "semantic_role": "answer",
-          "speaker_role": "co-teacher",
+          "speaker_role": "answer",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
       ]
     },
     {
-      "slide_id": "U3",
+      "slide_id": "U4",
       "interaction_type": "complete2",
       "prompt": "___ ___ do you want?",
       "stage": "Use",
@@ -1869,7 +1944,7 @@
       "answer_audio_text": "Which ones do you want?",
       "prompt_image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
       "spanish_translation": "\u00bfCu\u00e1les quieres?",
-      "pedagogy_note": "Story beat 03: Which ones do you want?",
+      "pedagogy_note": "Story beat 04: Which ones do you want?",
       "audio_speaker": "diego",
       "answer_audio_speaker": "diego",
       "answer_audio_policy": "authored-only",
@@ -1877,7 +1952,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c035-prompt-3a27a7e6757e7ea0d757",
+          "id": "a1plus-unit-2-lesson-2-10-c036-prompt-b186bfd42e53a09b9eb5",
           "purpose": "prompt",
           "text": "Which ones do you want?",
           "mode": "prompt",
@@ -1889,7 +1964,7 @@
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c035-answer-8bde5ca50136666678f8",
+          "id": "a1plus-unit-2-lesson-2-10-c036-answer-7f7072667cc8d91ef4d7",
           "purpose": "answer",
           "text": "Which ones do you want?",
           "mode": "prompt",
@@ -1897,65 +1972,6 @@
           "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
           "semantic_role": "answer",
           "speaker_role": "diego",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "U4",
-      "interaction_type": "complete2",
-      "prompt": "I want the ___ ___.",
-      "stage": "Use",
-      "correct_option_id": "blue",
-      "correct_option_ids": [
-        "blue",
-        "one"
-      ],
-      "options": [
-        {
-          "id": "blue",
-          "image_url": "",
-          "label": "blue"
-        },
-        {
-          "id": "one",
-          "image_url": "",
-          "label": "one"
-        }
-      ],
-      "audio_text": "I want the blue one.",
-      "answer_audio_text": "I want the blue one.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-      "spanish_translation": "Quiero el azul.",
-      "pedagogy_note": "Story beat 04: I want the blue one.",
-      "audio_speaker": "luis",
-      "answer_audio_speaker": "luis",
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c036-prompt-237247793e6cfff4ab56",
-          "purpose": "prompt",
-          "text": "I want the blue one.",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "luis",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c036-answer-246937deec5653d2e895",
-          "purpose": "answer",
-          "text": "I want the blue one.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
-          "semantic_role": "answer",
-          "speaker_role": "luis",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
@@ -1978,89 +1994,12 @@
         {
           "id": "word-2",
           "image_url": "",
-          "label": "wants"
-        },
-        {
-          "id": "word-4",
-          "image_url": "",
-          "label": "white"
-        },
-        {
-          "id": "word-1",
-          "image_url": "",
-          "label": "He"
-        },
-        {
-          "id": "word-3",
-          "image_url": "",
-          "label": "the"
-        },
-        {
-          "id": "word-5",
-          "image_url": "",
-          "label": "ones"
-        }
-      ],
-      "audio_text": "He wants the white ones.",
-      "answer_audio_text": "He wants the white ones.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-      "spanish_translation": "\u00c9l quiere las blancas.",
-      "pedagogy_note": "Story beat 05: He wants the white ones.",
-      "audio_speaker": null,
-      "answer_audio_speaker": null,
-      "answer_audio_policy": "authored-only",
-      "audio_revision": 1,
-      "answer_audio_revision": 1,
-      "audio_assets": [
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c037-prompt-e9b3aca83a40ab9e6306",
-          "purpose": "prompt",
-          "text": "He wants the white ones.",
-          "mode": "prompt",
-          "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "teacher",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        },
-        {
-          "id": "a1plus-unit-2-lesson-2-10-c037-answer-e5c76358d686ba69de43",
-          "purpose": "answer",
-          "text": "He wants the white ones.",
-          "mode": "prompt",
-          "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
-          "semantic_role": "answer",
-          "speaker_role": "answer",
-          "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 1
-        }
-      ]
-    },
-    {
-      "slide_id": "U6",
-      "interaction_type": "complete-sentence",
-      "prompt": "___ ___ ___ ___ ___.",
-      "stage": "Use",
-      "correct_option_id": "word-1",
-      "correct_option_ids": [
-        "word-1",
-        "word-2",
-        "word-3",
-        "word-4",
-        "word-5"
-      ],
-      "options": [
-        {
-          "id": "word-2",
-          "image_url": "",
           "label": "want"
         },
         {
           "id": "word-4",
           "image_url": "",
-          "label": "green"
+          "label": "blue"
         },
         {
           "id": "word-1",
@@ -2075,50 +2014,50 @@
         {
           "id": "word-5",
           "image_url": "",
-          "label": "ones"
+          "label": "one"
         }
       ],
-      "audio_text": "I want the green ones.",
-      "answer_audio_text": "I want the green ones.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
-      "spanish_translation": "Quiero las verdes.",
-      "pedagogy_note": "Story beat 06: I want the green ones.",
-      "audio_speaker": "ana",
-      "answer_audio_speaker": "ana",
+      "audio_text": "I want the blue one.",
+      "answer_audio_text": "I want the blue one.",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
+      "spanish_translation": "Quiero el azul.",
+      "pedagogy_note": "Story beat 05: I want the blue one.",
+      "audio_speaker": "luis",
+      "answer_audio_speaker": "luis",
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c038-prompt-1ff29f75aab8252dcb67",
+          "id": "a1plus-unit-2-lesson-2-10-c037-prompt-3c424f6f43e48b12acc4",
           "purpose": "prompt",
-          "text": "I want the green ones.",
+          "text": "I want the blue one.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
           "semantic_role": "teacher",
-          "speaker_role": "ana",
+          "speaker_role": "luis",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c038-answer-c8499d1d0854957a99fa",
+          "id": "a1plus-unit-2-lesson-2-10-c037-answer-9ad122b12137f465bf0b",
           "purpose": "answer",
-          "text": "I want the green ones.",
+          "text": "I want the blue one.",
           "mode": "prompt",
           "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp",
           "semantic_role": "answer",
-          "speaker_role": "ana",
+          "speaker_role": "luis",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
       ]
     },
     {
-      "slide_id": "U7",
+      "slide_id": "U6",
       "interaction_type": "complete-sentence",
-      "prompt": "___ ___ ___ ___ ___.",
+      "prompt": "___ ___ ___ ___ ___?",
       "stage": "Use",
       "correct_option_id": "word-1",
       "correct_option_ids": [
@@ -2132,68 +2071,68 @@
         {
           "id": "word-2",
           "image_url": "",
-          "label": "wants"
+          "label": "cups"
         },
         {
           "id": "word-4",
           "image_url": "",
-          "label": "red"
+          "label": "you"
         },
         {
           "id": "word-1",
           "image_url": "",
-          "label": "She"
+          "label": "Which"
         },
         {
           "id": "word-3",
           "image_url": "",
-          "label": "the"
+          "label": "do"
         },
         {
           "id": "word-5",
           "image_url": "",
-          "label": "ones"
+          "label": "want"
         }
       ],
-      "audio_text": "She wants the red ones.",
-      "answer_audio_text": "She wants the red ones.",
-      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-      "spanish_translation": "Ella quiere los rojos.",
-      "pedagogy_note": "Story beat 07: She wants the red ones.",
-      "audio_speaker": "co-teacher",
-      "answer_audio_speaker": "co-teacher",
+      "audio_text": "Which cups do you want?",
+      "answer_audio_text": "Which cups do you want?",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+      "spanish_translation": "\u00bfQu\u00e9 tazas quieres?",
+      "pedagogy_note": "Story beat 06: Which cups do you want?",
+      "audio_speaker": "sofia",
+      "answer_audio_speaker": "sofia",
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c039-prompt-ef33ac77bd724df39bd2",
+          "id": "a1plus-unit-2-lesson-2-10-c038-prompt-c6dc96162c4f056ef813",
           "purpose": "prompt",
-          "text": "She wants the red ones.",
+          "text": "Which cups do you want?",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
-          "semantic_role": "teacher",
-          "speaker_role": "co-teacher",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "question",
+          "speaker_role": "sofia",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c039-answer-a15fe680811a94f929f5",
+          "id": "a1plus-unit-2-lesson-2-10-c038-answer-b7c1e42c5bbe7c058199",
           "purpose": "answer",
-          "text": "She wants the red ones.",
+          "text": "Which cups do you want?",
           "mode": "prompt",
           "variant": "answer",
-          "image_ref": "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
           "semantic_role": "answer",
-          "speaker_role": "co-teacher",
+          "speaker_role": "sofia",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }
       ]
     },
     {
-      "slide_id": "U8",
+      "slide_id": "U7",
       "interaction_type": "complete-sentence",
       "prompt": "___ ___ ___ ___ ___.",
       "stage": "Use",
@@ -2236,7 +2175,7 @@
       "answer_audio_text": "I want the white ones.",
       "prompt_image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
       "spanish_translation": "Quiero las blancas.",
-      "pedagogy_note": "Story beat 08: I want the white ones.",
+      "pedagogy_note": "Story beat 07: I want the white ones.",
       "audio_speaker": "diego",
       "answer_audio_speaker": "diego",
       "answer_audio_policy": "authored-only",
@@ -2244,7 +2183,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-2-lesson-2-10-c040-prompt-d23cb6fdb6ab144a0c80",
+          "id": "a1plus-unit-2-lesson-2-10-c039-prompt-fe0278029ed8b6a7c882",
           "purpose": "prompt",
           "text": "I want the white ones.",
           "mode": "prompt",
@@ -2256,7 +2195,7 @@
           "revision": 1
         },
         {
-          "id": "a1plus-unit-2-lesson-2-10-c040-answer-cb1799b9de9f4bf79836",
+          "id": "a1plus-unit-2-lesson-2-10-c039-answer-0fee631d9bc147971bfb",
           "purpose": "answer",
           "text": "I want the white ones.",
           "mode": "prompt",
@@ -2264,6 +2203,83 @@
           "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
           "semantic_role": "answer",
           "speaker_role": "diego",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "slide_id": "U8",
+      "interaction_type": "complete-sentence",
+      "prompt": "___ ___ ___ ___ ___.",
+      "stage": "Use",
+      "correct_option_id": "word-1",
+      "correct_option_ids": [
+        "word-1",
+        "word-2",
+        "word-3",
+        "word-4",
+        "word-5"
+      ],
+      "options": [
+        {
+          "id": "word-2",
+          "image_url": "",
+          "label": "wants"
+        },
+        {
+          "id": "word-4",
+          "image_url": "",
+          "label": "white"
+        },
+        {
+          "id": "word-1",
+          "image_url": "",
+          "label": "He"
+        },
+        {
+          "id": "word-3",
+          "image_url": "",
+          "label": "the"
+        },
+        {
+          "id": "word-5",
+          "image_url": "",
+          "label": "ones"
+        }
+      ],
+      "audio_text": "He wants the white ones.",
+      "answer_audio_text": "He wants the white ones.",
+      "prompt_image_url": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+      "spanish_translation": "\u00c9l quiere las blancas.",
+      "pedagogy_note": "Story beat 08: He wants the white ones.",
+      "audio_speaker": "co-teacher",
+      "answer_audio_speaker": "co-teacher",
+      "answer_audio_policy": "authored-only",
+      "audio_revision": 1,
+      "answer_audio_revision": 1,
+      "audio_assets": [
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c040-prompt-0c86923049f3c7929fb1",
+          "purpose": "prompt",
+          "text": "He wants the white ones.",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "teacher",
+          "speaker_role": "co-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-2-lesson-2-10-c040-answer-706ea61037e7a1627840",
+          "purpose": "answer",
+          "text": "He wants the white ones.",
+          "mode": "prompt",
+          "variant": "answer",
+          "image_ref": "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp",
+          "semantic_role": "answer",
+          "speaker_role": "co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         }

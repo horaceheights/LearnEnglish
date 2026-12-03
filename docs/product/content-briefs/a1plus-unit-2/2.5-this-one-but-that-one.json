@@ -44,18 +44,12 @@
       "blue",
       "white",
       "black",
-      "green",
-      "do",
-      "you",
-      "have",
-      "a",
-      "yes",
-      "I"
+      "green"
     ],
     "grammar_function": "A follow-up of A1 2.5 This and That: A1 says This is a phone. for a near thing and That is a phone. for a far one; A1+ 2.5 sets the two against each other in one sentence. The one new grammar relationship is but joining two taught clauses (This bag is red, but that bag is blue.), with this one and that one standing for the thing (A1 2.10's Which one? The red one.): This one is red, but that one is blue. Each scene has two photos from the same camera behind the speaker: in the first the speaker looks down at the near thing and touches it (this), in the second the speaker faces the far thing and points down at it (that). A but sentence plays as two turns, so the picture switches on but. Two scenes are also photographed with the colors swapped, so a picture card tells this from that, not the color alone.",
-    "prerequisite": "A1 2.5 this and that; A1 2.8 colors; A1 2.10 Which one? The red one.; A1 3.12 This car is mine. (this + noun); A1 2.3 bag, chair; A1 2.2 bike; A1+ 1.5 Do you have…?",
+    "prerequisite": "A1 2.5 this and that; A1 2.8 colors; A1 2.10 Which one? The red one.; A1 3.12 This car is mine. (this + noun); A1 2.3 bag, chair; A1 2.2 bike",
     "speaking_outcome": "Say but short and weak (/bət/) with a small pause before it; stress the two colors (This one is RED, but that one is BLUE). Say this with a short i and that with an open a. Do not require native-like speed.",
-    "content_revision": 2,
+    "content_revision": 3,
     "learn_context_groups": [
       {
         "kind": "sequence",
@@ -672,82 +666,6 @@
       "four_card": false
     },
     {
-      "id": "y-d01",
-      "text": "Yes, I do. This one is red.",
-      "es": "Sí. Esta es roja.",
-      "image": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
-      "kind": "reply",
-      "learn": false,
-      "use": false,
-      "image_choices": false,
-      "speaker": "ana",
-      "question": "Do you have a red bag?",
-      "question_es": "¿Tienes una bolsa roja?",
-      "question_speaker": "luis",
-      "accepts": {
-        "subject-variety": "Listen sets this one against that one, or the two colors, about the same picture; the answer is what was heard.",
-        "action-variety": "Listen sets this one against that one, or the two colors, about the same picture; the answer is what was heard.",
-        "conversational-response": "Listen sets this one against that one, or the two colors, about the same picture; the answer is what was heard."
-      },
-      "prefer": [
-        "Yes, I do. That one is red."
-      ],
-      "four_card": false
-    },
-    {
-      "id": "q-d01",
-      "text": "Do you have a red bag?",
-      "es": "¿Tienes una bolsa roja?",
-      "image": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
-      "kind": "question",
-      "learn": false,
-      "choices": false,
-      "speaker": "luis",
-      "blanks": [
-        "Do",
-        "you"
-      ],
-      "four_card": false
-    },
-    {
-      "id": "y-d05",
-      "text": "Yes, I do. This one is green.",
-      "es": "Sí. Esta es verde.",
-      "image": "/lesson-assets/a1plus-unit-2-t09-196debb0ff0f071b.webp",
-      "kind": "reply",
-      "learn": false,
-      "use": false,
-      "image_choices": false,
-      "speaker": "diego",
-      "question": "Do you have a green chair?",
-      "question_es": "¿Tienes una silla verde?",
-      "question_speaker": "sofia",
-      "accepts": {
-        "subject-variety": "Listen sets this one against that one, or the two colors, about the same picture; the answer is what was heard.",
-        "action-variety": "Listen sets this one against that one, or the two colors, about the same picture; the answer is what was heard.",
-        "conversational-response": "Listen sets this one against that one, or the two colors, about the same picture; the answer is what was heard."
-      },
-      "prefer": [
-        "Yes, I do. That one is green."
-      ],
-      "four_card": false
-    },
-    {
-      "id": "q-d05",
-      "text": "Do you have a green chair?",
-      "es": "¿Tienes una silla verde?",
-      "image": "/lesson-assets/a1plus-unit-2-t09-196debb0ff0f071b.webp",
-      "kind": "question",
-      "learn": false,
-      "choices": false,
-      "speaker": "sofia",
-      "blanks": [
-        "Do",
-        "you"
-      ],
-      "four_card": false
-    },
-    {
       "id": "l-this-one",
       "text": "This one is red.",
       "es": "Esta es roja.",
@@ -960,22 +878,6 @@
       "kind": "that",
       "image_choices": false,
       "four_card": false
-    },
-    {
-      "text": "Yes, I do. That one is red.",
-      "es": "Sí. Esa es roja.",
-      "image": "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp",
-      "kind": "reply",
-      "image_choices": false,
-      "four_card": false
-    },
-    {
-      "text": "Yes, I do. That one is green.",
-      "es": "Sí. Esa es verde.",
-      "image": "/lesson-assets/a1plus-unit-2-t09-196debb0ff0f071b.webp",
-      "kind": "reply",
-      "image_choices": false,
-      "four_card": false
     }
   ],
   "layout": {
@@ -1008,11 +910,11 @@
       "b-d02",
       "t-d02",
       "o-d05",
-      "y-d01",
+      "t-d01",
       "b-d03",
       "f-d01",
       "o-d04",
-      "y-d05",
+      "t-d05",
       "b-d01",
       "f-d03"
     ],
@@ -1020,7 +922,7 @@
       "t-d01",
       "f-d01",
       "b-d01",
-      "q-d01",
+      "t-d04",
       "o-d05",
       "b-d03",
       "t-d02",

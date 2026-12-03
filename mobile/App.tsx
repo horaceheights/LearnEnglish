@@ -38,7 +38,7 @@ import {
 } from './src/learnerLanguages';
 import { clearLocalProfile, persistProfile, profileFromUser } from './src/profile';
 import { CourseScreen } from './src/screens/CourseScreen';
-import { EngineQAScreen } from './src/screens/EngineQAScreen';
+import { EngineQAScreen, saveQaLocation } from './src/screens/EngineQAScreen';
 import { LessonScreen } from './src/screens/LessonScreen';
 import { LanguageMenuScreen } from './src/screens/LanguageMenuScreen';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
@@ -50,6 +50,7 @@ import { ProfileScreen } from './src/screens/ProfileScreen';
 import { useAppFonts } from './src/theme/fonts';
 import type { LearnerProfile } from './src/types';
 import { ScreenTransition } from './src/ui/ScreenTransition';
+import { LanguageThemeProvider } from './src/ui/LanguageTheme';
 import {
   canUseEasUpdates,
   consumeCompletedUpdateMessage,
@@ -238,6 +239,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     return (
       <ScreenTransition key={`lesson-${screen.lessonId}`}>
       <UiLanguageContext.Provider value={lessonHelp}>
+      <LanguageThemeProvider target={targetLanguageForLesson(screen.lessonId)}>
       <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
         lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
       <LessonContentGate key={`gate-${screen.lessonId}`} lang={lessonHelp} lessonId={screen.lessonId}
@@ -249,12 +251,18 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         onExit={() => setScreen(screen.qaMode ? { name: 'qa' } : { name: 'course' })}
         onHome={() => setScreen({ name: 'course' })}
         onNext={(lessonId) => setScreen({ name: 'lesson', lessonId })}
+        onQaLesson={(lessonId) => {
+          // The QA hub reopens on the lesson the tester skipped to.
+          void saveQaLocation({ cardIndex: 0, lessonId }).catch(() => undefined);
+          setScreen({ initialCardIndex: 0, lessonId, name: 'lesson', qaMode: true });
+        }}
         previouslyCompleted={screen.previouslyCompleted}
         profile={profile}
         qaMode={screen.qaMode}
       />
       </LessonContentGate>
       </LessonPracticeFrame>
+      </LanguageThemeProvider>
       </UiLanguageContext.Provider>
       </ScreenTransition>
     );

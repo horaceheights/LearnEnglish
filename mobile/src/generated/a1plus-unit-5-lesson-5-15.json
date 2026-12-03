@@ -1332,24 +1332,48 @@
           "spanish_translation": "No, gracias."
         }
       ],
-      "audio_text": "No, thank you.",
+      "audio_text": "Would you like some lemonade? No, thank you.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 10: No, thank you.",
-      "audio_speaker": "co-teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Would you like some lemonade?",
+          "speaker_role": "teacher",
+          "image_url": "/lesson-assets/a1plus-unit-5-v42-74fec8989db4e65d.webp"
+        },
+        {
+          "text": "No, thank you.",
+          "speaker_role": "co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-5-v42-74fec8989db4e65d.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-5-lesson-5-15-c026-prompt-18df7e4cee349da4e043",
-          "purpose": "prompt",
+          "id": "a1plus-unit-5-lesson-5-15-c026-prompt-turn-1-819f715746161c7956e1",
+          "purpose": "prompt-turn-1",
+          "text": "Would you like some lemonade?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-5-v42-74fec8989db4e65d.webp",
+          "semantic_role": "question",
+          "speaker_role": "teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-5-lesson-5-15-c026-prompt-turn-2-4b2b0367584a6634019d",
+          "purpose": "prompt-turn-2",
           "text": "No, thank you.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:e2ae134c727e936ba641",
+          "image_ref": "/lesson-assets/a1plus-unit-5-v42-74fec8989db4e65d.webp",
           "semantic_role": "teacher",
           "speaker_role": "co-teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

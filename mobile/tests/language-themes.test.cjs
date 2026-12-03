@@ -107,6 +107,27 @@ assert.match(course, /lessonStatusCompleted: \{ color: colors\.teal\[600\] \}/);
 const courseStyles = course.slice(course.indexOf('const styles = StyleSheet.create'));
 assert.deepEqual(courseStyles.match(/#[0-9a-fA-F]{3,8}\b|fontWeight\s*:|fontSize\s*:/g) || [], [], 'course home styles read tokens only');
 
+// Lesson header and profile languages (2026-12-02): the header panel wears the
+// language; the section name keeps its stage colour.
+assert.match(read('App.tsx'), /<LanguageThemeProvider target=\{targetLanguageForLesson\(screen\.lessonId\)\}>[\s\S]*?<LessonScreen[\s\S]*?<\/LanguageThemeProvider>/);
+const lessonScreen = read('src/screens/LessonScreen.tsx');
+assert.match(lessonScreen, /const languageTheme = useLanguageTheme\(\);/);
+assert.match(lessonScreen, /styles\.hero,[\s\S]*?\{ backgroundColor: languageTheme\.tint, borderColor: languageTheme\.accent \}/);
+assert.match(lessonScreen, /\{languageFlag\}[\s\S]*?<Text style=\{\{ color: languageTheme\.ink \}\}>\{lessonLocation\}<\/Text>/);
+assert.match(lessonScreen, /styles\.stage,\s*activeStageColor \? \{ color: activeStageColor \} : null,/, 'the section name keeps its stage colour');
+assert.match(lessonScreen, /flag=\{languageFlag\} theme=\{languageTheme\}/);
+assert.match(read('src/components/LessonLandscapeRail.tsx'), /style=\{\[styles\.stage, \{ color \}\]\}/, 'the landscape section name keeps its stage colour');
+const profile = read('src/screens/ProfileScreen.tsx');
+assert.match(profile, /<LanguageThemeProvider key=\{entry\.target\} target=\{entry\.target\}>/);
+assert.match(profile, /<LanguageFlag flag=\{LANGUAGE_FLAGS\[entry\.target\]\} \/>/);
+
+// Logo size (2026-12-02): bar logos match the lesson header's visible logo.
+assert.match(read('src/components/BrandHeader.tsx'), /resizeMode="cover" source=\{BAR_LOGO\} style=\{styles\.barLogo\}/);
+assert.match(read('src/components/BrandHeader.tsx'), /barLogo: \{ height: 40, width: 160 \}/);
+assert.match(course, /source=\{require\('\.\.\/\.\.\/assets\/neoglot-logo-trimmed\.png'\)\}/);
+assert.match(course, /  logo: \{ height: 40, width: 160 \},/);
+assert.match(read('src/screens/LessonScreen.tsx'), /logoPill: \{ height: 50, overflow: 'hidden', width: 205 \}/, 'the lesson logo keeps its size');
+
 const guardrails = fs.readFileSync(path.resolve(mobile, '..', 'docs/product/project-guardrails.md'), 'utf8');
 assert.match(guardrails, /## Language themes: accent and place photos — approved 2026-12-01/);
 assert.match(guardrails, /mobile\/tests\/language-themes\.test\.cjs/);

@@ -13,6 +13,9 @@ type Props = {
 };
 
 const LOGO = require('../../assets/neoglot-header-logo.png');
+// The same artwork cropped to its edges, so a bar logo shows at the lesson
+// header's size (about 160x40 visible) without empty margins (2026-12-02).
+const BAR_LOGO = require('../../assets/neoglot-logo-trimmed.png');
 
 export function BrandHeader({ eyebrow, title, subtitle, compact = false, prominentLogo = false, onLogoPress }: Props) {
   const logo = (
@@ -47,7 +50,7 @@ export function BrandBar({ note, onLogoPress, logoLabel, disabled = false, onPho
   /** The bar sits on a photo: the logo and the note get a near-white backing. */
   onPhoto?: boolean;
 }) {
-  const image = <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.barLogo} />;
+  const image = <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={BAR_LOGO} style={styles.barLogo} />;
   const logo = onPhoto ? <View style={styles.veil}>{image}</View> : image;
   return (
     <View style={styles.bar}>
@@ -70,6 +73,6 @@ const styles = StyleSheet.create({
   bar: { alignItems: 'center', flexDirection: 'row', gap: spacing.md, justifyContent: 'space-between' },
   barButton: { justifyContent: 'center', minHeight: minTouchTarget },
   barNote: { flexShrink: 1, textAlign: 'right' },
-  barLogo: { height: 40, width: 123 },
+  barLogo: { height: 40, width: 160 },
   veil: { backgroundColor: colors.surface.veil, borderRadius: radii.pill, overflow: 'hidden', paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
 });

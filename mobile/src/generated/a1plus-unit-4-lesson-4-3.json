@@ -1004,24 +1004,48 @@
           "spanish_translation": "No."
         }
       ],
-      "audio_text": "No, she isn't.",
+      "audio_text": "Is Luna behind the door? No, she isn't.",
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Escucha y elige.",
       "pedagogy_note": "Story beat 06: No, she isn't.",
-      "audio_speaker": "teacher",
+      "audio_speaker": null,
       "answer_audio_speaker": null,
+      "audio_turns": [
+        {
+          "text": "Is Luna behind the door?",
+          "speaker_role": "co-teacher",
+          "image_url": "/lesson-assets/a1plus-unit-4-k32-c5d1e5e9b4e4c5a3.webp"
+        },
+        {
+          "text": "No, she isn't.",
+          "speaker_role": "teacher",
+          "image_url": "/lesson-assets/a1plus-unit-4-k32-c5d1e5e9b4e4c5a3.webp"
+        }
+      ],
       "answer_audio_policy": "authored-only",
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "a1plus-unit-4-lesson-4-3-c020-prompt-20f112c2e4524e69e992",
-          "purpose": "prompt",
+          "id": "a1plus-unit-4-lesson-4-3-c020-prompt-turn-1-19343c088ec487331f22",
+          "purpose": "prompt-turn-1",
+          "text": "Is Luna behind the door?",
+          "mode": "prompt",
+          "variant": "prompt",
+          "image_ref": "/lesson-assets/a1plus-unit-4-k32-c5d1e5e9b4e4c5a3.webp",
+          "semantic_role": "question",
+          "speaker_role": "co-teacher",
+          "profile_id": "a1-elevenlabs-character-cast-v1",
+          "revision": 1
+        },
+        {
+          "id": "a1plus-unit-4-lesson-4-3-c020-prompt-turn-2-ce1fbca96b9b225261aa",
+          "purpose": "prompt-turn-2",
           "text": "No, she isn't.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "text-only:4eff25cdd30cb0b5f2eb",
+          "image_ref": "/lesson-assets/a1plus-unit-4-k32-c5d1e5e9b4e4c5a3.webp",
           "semantic_role": "teacher",
           "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",

@@ -43,7 +43,7 @@ import {
 } from '../api';
 import { LessonCardView, textAnswerStackNeedsScroll } from '../components/LessonCardView';
 import { LessonResultScreen, LessonGoodbye } from '../components/LessonResultScreen';
-import { courseLessonName, newLessonRunId, nextCourseLesson, recoverLessonCard, remainingReviewCards, type LessonResult } from '../lessonResult';
+import { courseLessonName, newLessonRunId, nextCourseLesson, previousCourseLesson, recoverLessonCard, remainingReviewCards, type LessonResult } from '../lessonResult';
 import { lessonResults, syncLocalLessonResults } from '../localLessonResults';
 import canonicalCourse from '../generated/a1-course.json';
 import { courseLessonSequence } from '../previewLessons';
@@ -99,6 +99,8 @@ import {
 import { accountCheckpoints, loadAccountCheckpoint, scheduleAccountSync } from '../accountSync';
 import { progressScope } from '../accountSession';
 import { lessonStageColorForCard } from '../lessonStageTheme';
+import { LANGUAGE_FLAGS } from '../learnerLanguages';
+import { useLanguageTheme } from '../ui/LanguageTheme';
 import { sectionBriefingForBoundary, type SectionBriefing } from '../lessonSectionBriefing';
 import { LessonSectionBriefing } from '../components/LessonSectionBriefing';
 import { MissionChapterBreak } from '../components/MissionChapterBreak';
@@ -114,6 +116,7 @@ import { missionSuccessSoundEvent, useMissionSoundEffects } from '../missionSoun
 import { useLessonPageTurn } from '../hooks/useLessonPageTurn';
 import { LessonPageCurl } from '../components/LessonPageCurl';
 import { missionCueOrder } from '../missionTargetInteraction';
+import { learnProhibitSign, missionProhibitSign, PROHIBIT_LEAD_MS } from '../prohibitSign';
 import { createDecisionPlaybackGate } from '../missionConversationDecision';
 import { MissionLandscapeHeader } from '../components/MissionLandscapeHeader';
 import {
@@ -135,7 +138,7 @@ import { learnTranslationText, useLearnTranslationPreview } from '../hooks/useLe
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../optionTranslations';
 import { ui } from '../uiText';
-import { uiLanguageForLesson, useUiLanguage } from '../uiLanguage';
+import { targetLanguageForLesson, uiLanguageForLesson, useUiLanguage } from '../uiLanguage';
 import { localizeLesson } from '../helpLanguage';
 import type { LearnerProfile, Lesson, LessonCard } from '../types';
 
@@ -211,6 +214,8 @@ type Props = {
   onExit: () => void;
   onHome: () => void;
   onNext?: (lessonId: string) => void;
+  /** Engine QA only: opens another lesson of the same course at its first card. */
+  onQaLesson?: (lessonId: string) => void;
   initialCardIndex?: number;
   previouslyCompleted?: boolean;
   qaMode?: boolean;
@@ -267,12 +272,18 @@ export function LessonScreen({
   onExit,
   onHome,
   onNext,
+  onQaLesson,
   initialCardIndex = 0,
   previouslyCompleted = false,
   qaMode = false,
 }: Props) {
   // A course taught to English speakers runs this screen in English (2026-11-19).
   const lang = useUiLanguage();
+  // Language theme (2026-12-02): the header panel wears the tint, ring and flag of
+  // the language taught; the section name keeps its stage colour.
+  const languageTheme = useLanguageTheme();
+  const lessonTargetLanguage = targetLanguageForLesson(lessonId);
+  const languageFlag = lessonTargetLanguage ? LANGUAGE_FLAGS[lessonTargetLanguage] : null;
   // Keep one observed player for every ordinary lesson clip. Creating a new
   // native player per prompt/answer retains dozens of players by Completa and
   // can exhaust playback resources before the lesson screen is closed.
@@ -340,6 +351,10 @@ export function LessonScreen({
   const missionCueAwaitingRef = useRef(false);
   const missionCueWasPlayingRef = useRef(false);
   const missionCueRequestRef = useRef(0);
+  // The rule buzzer rings before a Don't line; the voice waits for this timer (prohibitSign.ts).
+  const prohibitLeadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [learnProhibitBlinkKey, setLearnProhibitBlinkKey] = useState(0);
+  const [missionProhibitBlink, setMissionProhibitBlink] = useState<{ cueIndex: number; key: number } | null>(null);
   const decisionPlaybackRef = useRef<{
     gate: ReturnType<typeof createDecisionPlaybackGate>;
     timer: ReturnType<typeof setTimeout>;
@@ -373,6 +388,8 @@ export function LessonScreen({
   const [showGoodbye, setShowGoodbye] = useState(false);
   const [celebrateResult, setCelebrateResult] = useState(false);
   const followingLesson = nextCourseLesson(courseLessonSequence, lessonId);
+  const qaPreviousLesson = qaMode && onQaLesson ? previousCourseLesson(courseLessonSequence, lessonId) : null;
+  const qaNextLesson = qaMode && onQaLesson ? followingLesson : null;
   const nextLessonId = followingLesson?.id ?? null;
   const startedSessionRef = useRef('');
   const correctChoiceHandledRef = useRef(false);
@@ -1523,6 +1540,21 @@ export function LessonScreen({
     );
   }, [completionPromptSource, currentCard, isPronunciation, playAudio, playAudioSequence, playAudioSource, promptHasVisualBlank, promptTurnSequence, visiblePromptAudio]);
 
+  // A Learn photo of someone breaking a rule rings the rule buzzer and blinks its prohibit sign
+  // before the line; the voice starts once the buzzer has rung out, never over it.
+  const withRuleBuzz = useCallback((speak: () => void) => {
+    if (prohibitLeadTimerRef.current) clearTimeout(prohibitLeadTimerRef.current);
+    prohibitLeadTimerRef.current = null;
+    if (!learnProhibitSign(currentCard)) { speak(); return; }
+    setLearnProhibitBlinkKey(key => key + 1);
+    if (reduceMotion || !isAppActive) { speak(); return; }
+    playMissionSound('rule-buzz');
+    prohibitLeadTimerRef.current = setTimeout(() => {
+      prohibitLeadTimerRef.current = null;
+      speak();
+    }, PROHIBIT_LEAD_MS);
+  }, [currentCard, isAppActive, playMissionSound, reduceMotion]);
+
   const playDecisionSequence = useCallback((purpose: 'prompt' | 'answer'): Promise<boolean> => {
     const previous = decisionPlaybackRef.current;
     if (previous) { clearTimeout(previous.timer); previous.gate.fail(); }
@@ -1618,6 +1650,16 @@ export function LessonScreen({
       replayPrompt();
       return;
     }
+    // A rule's clue shows its prohibit sign and rings the buzzer first; the voice waits until the
+    // buzzer has rung out, so the two never overlap.
+    const ruleCue = currentCard?.mission_game?.cues[missionOrder[cueIndex] ?? cueIndex];
+    const ruleSign = missionProhibitSign(currentCard, ruleCue);
+    const ruleBuzzStartedAt = Date.now();
+    const ruleBuzzLead = ruleSign && !reduceMotion && isAppActive ? PROHIBIT_LEAD_MS : 0;
+    if (ruleSign) {
+      setMissionProhibitBlink({ cueIndex, key: ruleBuzzStartedAt });
+      if (ruleBuzzLead) playMissionSound('rule-buzz');
+    }
 
     void (async () => {
       // Prefer the app-owned local copy. Awaiting this specific asset prevents
@@ -1636,6 +1678,12 @@ export function LessonScreen({
         return;
       }
 
+      const buzzRemaining = ruleBuzzLead - (Date.now() - ruleBuzzStartedAt);
+      if (buzzRemaining > 0) await new Promise(resolve => setTimeout(resolve, buzzRemaining));
+      if (
+        !audioPlayerActiveRef.current
+        || missionCueRequestRef.current !== requestId
+      ) return;
       await setAudioModeAsync({
         allowsRecording: false,
         playsInSilentMode: true,
@@ -1667,7 +1715,7 @@ export function LessonScreen({
       setMissionCueUnavailable(true);
       setMissionInteractionReady(true);
     });
-  }, [cardIndex, ensureAudioPreloaded, isOffline, isMissionDecision, missionCueAsset, missionCuePlayer, missionOrder, playDecisionSequence, promptTurnSequence, replayPrompt, stopMissionSound]);
+  }, [cardIndex, currentCard, ensureAudioPreloaded, isAppActive, isOffline, isMissionDecision, missionCueAsset, missionCuePlayer, missionOrder, playDecisionSequence, playMissionSound, promptTurnSequence, reduceMotion, replayPrompt, stopMissionSound]);
 
   useEffect(() => {
     if (!showMissionKickoff || !isAppActive || !cardAudio.ready) return undefined;
@@ -1806,8 +1854,8 @@ export function LessonScreen({
       playAudio(correctRecognizeReplayText, 'prompt', 'answer');
       return;
     }
-    replayPrompt();
-  }, [correctRecognizeReplayText, currentCard, help.interact, isPronunciation, phraseReplayAvailable, playAudio, playAudioSequence, replayPrompt]);
+    withRuleBuzz(replayPrompt);
+  }, [correctRecognizeReplayText, currentCard, help.interact, isPronunciation, phraseReplayAvailable, playAudio, playAudioSequence, replayPrompt, withRuleBuzz]);
 
   useEffect(() => {
     if (translationHideTimerRef.current) clearTimeout(translationHideTimerRef.current);
@@ -1868,6 +1916,9 @@ export function LessonScreen({
     missionCueAwaitingRef.current = false;
     missionCueWasPlayingRef.current = false;
     missionCueRequestRef.current += 1;
+    if (prohibitLeadTimerRef.current) clearTimeout(prohibitLeadTimerRef.current);
+    prohibitLeadTimerRef.current = null;
+    setMissionProhibitBlink(null);
     setMissionInteractionReady(false);
     setMissionCueUnavailable(false);
     setPromptAutoplayFinished(false);
@@ -1916,7 +1967,7 @@ export function LessonScreen({
       if (!replyImageAfterPrompt(currentCard)) promptAutoplayAwaitingRef.current = false;
       setPromptAutoplayFinished(true);
     }, COURSE_AUDIO_FALLBACK_MS);
-    const timer = setTimeout(() => {
+    const timer = setTimeout(() => withRuleBuzz(() => {
       singleCardAudioAwaitingRef.current = isAutomaticSingleCard;
       singleCardAudioWasPlayingRef.current = false;
       if (currentCard.audio_turns?.length) {
@@ -1934,14 +1985,16 @@ export function LessonScreen({
           promptAudio.trim().toLowerCase() === 'what is it?' ? 'question' : 'prompt',
         );
       }
-    }, 120);
+    }), 120);
     return () => {
       clearTimeout(timer);
+      if (prohibitLeadTimerRef.current) clearTimeout(prohibitLeadTimerRef.current);
+      prohibitLeadTimerRef.current = null;
       if (promptAutoplayFallbackTimerRef.current) clearTimeout(promptAutoplayFallbackTimerRef.current);
       promptAutoplayFallbackTimerRef.current = null;
       promptAutoplayAwaitingRef.current = false;
     };
-  }, [cardAudio.ready, cardIndex, completionPromptSource, currentCard, isAppActive, isAutomaticSingleCard, isCompletedSectionPicker, isPageTurning, isPronunciation, missionExperience, playAudio, playAudioSequence, playAudioSource, promptAudio, promptHasVisualBlank, promptTurnSequence, result, sectionBriefing]);
+  }, [cardAudio.ready, cardIndex, completionPromptSource, currentCard, isAppActive, isAutomaticSingleCard, isCompletedSectionPicker, isPageTurning, isPronunciation, missionExperience, playAudio, playAudioSequence, playAudioSource, promptAudio, promptHasVisualBlank, promptTurnSequence, result, sectionBriefing, withRuleBuzz]);
 
   useEffect(() => {
     if (!promptAutoplayAwaitingRef.current) return;
@@ -3282,13 +3335,20 @@ export function LessonScreen({
     || needsTextAnswerScrolling);
   const qaToolbar = qaMode ? (
           <View style={styles.qaToolbar}>
-            <View style={styles.qaIdentity}>
-              <Text style={styles.qaLabel}>ENGINE QA · v{Updates.runtimeVersion || '1.5.0'} · {updateCode}</Text>
-              <Text numberOfLines={1} style={styles.qaContext}>
-                {lesson.id} · #{cardIndex + 1}/{lesson.cards.length} · {currentCard.stage} · {score} pts
-              </Text>
-            </View>
+            <Text numberOfLines={1} style={styles.qaContext}>
+              QA {updateCode} · {lesson.id} · #{cardIndex + 1}/{lesson.cards.length} · {currentCard.stage} · {score} pts · v{Updates.runtimeVersion || '1.5.0'}
+            </Text>
             <View style={styles.qaActions}>
+              <Pressable
+                accessibilityLabel="Lección anterior"
+                accessibilityRole="button"
+                disabled={!qaPreviousLesson}
+                hitSlop={6}
+                onPress={() => { if (qaPreviousLesson) onQaLesson?.(qaPreviousLesson.id); }}
+                style={[styles.qaAction, styles.qaLessonAction, !qaPreviousLesson ? styles.qaActionDisabled : null]}
+              >
+                <Text style={styles.qaActionText}>«</Text>
+              </Pressable>
               <Pressable
                 accessibilityLabel="Tarjeta anterior"
                 accessibilityRole="button"
@@ -3306,7 +3366,7 @@ export function LessonScreen({
                 onPress={resetCardState}
                 style={styles.qaRestart}
               >
-                <Text style={styles.qaRestartText}>Reiniciar</Text>
+                <Text numberOfLines={1} style={styles.qaRestartText}>Reiniciar</Text>
               </Pressable>
               <Pressable
                 accessibilityLabel="Tarjeta siguiente"
@@ -3322,6 +3382,16 @@ export function LessonScreen({
                 <Text style={styles.qaActionText}>›</Text>
               </Pressable>
               <Pressable
+                accessibilityLabel="Lección siguiente"
+                accessibilityRole="button"
+                disabled={!qaNextLesson}
+                hitSlop={6}
+                onPress={() => { if (qaNextLesson) onQaLesson?.(qaNextLesson.id); }}
+                style={[styles.qaAction, styles.qaLessonAction, !qaNextLesson ? styles.qaActionDisabled : null]}
+              >
+                <Text style={styles.qaActionText}>»</Text>
+              </Pressable>
+              <Pressable
                 accessibilityLabel={`Avance automático ${qaAutoAdvance ? 'activado' : 'desactivado'}`}
                 accessibilityRole="switch"
                 accessibilityState={{ checked: qaAutoAdvance }}
@@ -3329,7 +3399,7 @@ export function LessonScreen({
                 onPress={() => setQaAutoAdvance((current) => !current)}
                 style={[styles.qaAuto, qaAutoAdvance ? styles.qaAutoActive : null]}
               >
-                <Text style={[styles.qaAutoText, qaAutoAdvance ? styles.qaAutoTextActive : null]}>
+                <Text numberOfLines={1} style={[styles.qaAutoText, qaAutoAdvance ? styles.qaAutoTextActive : null]}>
                   Auto {qaAutoAdvance ? 'ON' : 'OFF'}
                 </Text>
               </Pressable>
@@ -3484,11 +3554,12 @@ export function LessonScreen({
           styles.hero,
           useCompactPhoneLayout ? styles.heroCompact : null,
           isPortrait ? styles.heroPortrait : null,
+          { backgroundColor: languageTheme.tint, borderColor: languageTheme.accent },
         ]}>
           {isPortrait ? (
             <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-              <View style={styles.heroGlowCoral} />
-              <View style={styles.heroGlowMint} />
+              <View style={[styles.heroGlowCoral, { backgroundColor: languageTheme.accent }]} />
+              <View style={[styles.heroGlowMint, { backgroundColor: languageTheme.accent }]} />
               <View style={styles.heroGlowGold} />
             </View>
           ) : null}
@@ -3499,7 +3570,7 @@ export function LessonScreen({
                   accessibilityLabel={ui(lang, 'Volver a lecciones')}
                   accessibilityRole="button"
                   onPress={() => confirmLessonExit('previous')}
-                  style={styles.backButton}
+                  style={[styles.backButton, { borderColor: languageTheme.accent }]}
                 >
                   <BackArrowIcon />
                 </Pressable>
@@ -3515,7 +3586,7 @@ export function LessonScreen({
                   accessibilityLabel={ui(lang, 'Volver a lecciones')}
                   accessibilityRole="button"
                   onPress={() => confirmLessonExit('previous')}
-                  style={[styles.backButton, useCompactPhoneLayout ? styles.backButtonCompact : null]}
+                  style={[styles.backButton, useCompactPhoneLayout ? styles.backButtonCompact : null, { borderColor: languageTheme.accent }]}
                 >
                   <BackArrowIcon />
                 </Pressable>
@@ -3556,6 +3627,7 @@ export function LessonScreen({
               onPress={help.open}
               style={[
                 styles.helpButton,
+                { borderColor: languageTheme.accent },
                 useCompactPhoneLayout ? styles.helpButtonCompact : null,
                 showHelp ? styles.helpButtonActive : null,
               ]}
@@ -3593,7 +3665,8 @@ export function LessonScreen({
           ) : null}
           {!missionExperience ? <View style={styles.lessonContext}>
             <Text numberOfLines={1} style={styles.lessonLocation}>
-              {lessonLocation}
+              {languageFlag ? <Text accessible={false}>{languageFlag}{'  '}</Text> : null}
+              <Text style={{ color: languageTheme.ink }}>{lessonLocation}</Text>
             </Text>
             <Text accessibilityRole="header" style={[
               styles.stage,
@@ -3633,6 +3706,7 @@ export function LessonScreen({
       {usesLessonPhoneLandscape ? <LessonLandscapeRail
         location={lessonLocation} stage={lessonStageLabel(lesson.id, currentCard.stage, lang)}
         color={activeStageColor || '#279487'} progress={`${cardIndex + 1} / ${lesson.cards.length}`}
+        flag={languageFlag} theme={languageTheme}
         onBack={() => confirmLessonExit('previous')} onHome={() => confirmLessonExit('home')}
         onMenu={() => setShowMissionLandscapeMenu(true)}
         imageUrl={isSentenceCard ? activeTurnImageUrl || currentCard.prompt_image_url : null} clockCues={isSentenceCard ? visualClockCues : undefined}
@@ -3689,6 +3763,7 @@ export function LessonScreen({
                 />
               ) : null}
               onCueRequest={playMissionCueAt}
+              prohibitBlink={missionProhibitBlink}
               paused={!isAppActive || showHelp || tutor.visible || isPageTurning}
               decisionImageUrl={activeTurnImageUrl || currentCard.prompt_image_url}
               decisionClockCues={visualClockCues}
@@ -3715,6 +3790,7 @@ export function LessonScreen({
             clockCues={visualClockCues}
             speakerRole={visualSpeakerRole}
             speaking={visualSpeakerTalking}
+            prohibitBlinkKey={learnProhibitBlinkKey}
             allowVerticalGrowth={needsTextAnswerScrolling}
             audioProvider={audioProvider}
             audioVoice={audioVoice}
@@ -3964,17 +4040,17 @@ const styles = StyleSheet.create({
   completedPromptPrimaryText: { color: '#fff', fontSize: 16, fontWeight: '900', textAlign: 'center' },
   completedPromptSecondary: { alignItems: 'center', borderColor: '#23856f', borderRadius: 15, borderWidth: 2, marginTop: 10, minHeight: 52, justifyContent: 'center', paddingHorizontal: 18 },
   completedPromptSecondaryText: { color: '#176b5d', fontSize: 15, fontWeight: '900', textAlign: 'center' },
-  qaToolbar: { alignItems: 'center', backgroundColor: '#3f2859', borderRadius: 12, flexDirection: 'row', justifyContent: 'space-between', minHeight: 54, paddingHorizontal: 10, paddingVertical: 5 },
-  qaIdentity: { flex: 1, marginRight: 8 },
-  qaLabel: { color: '#d8bfe9', fontSize: 7, fontWeight: '900', letterSpacing: 0.7 },
-  qaContext: { color: '#fff', fontSize: 10, fontWeight: '800', marginTop: 1 },
-  qaActions: { alignItems: 'center', flexDirection: 'row', gap: 7 },
-  qaAction: { alignItems: 'center', backgroundColor: '#fff', borderRadius: 12, height: 44, justifyContent: 'center', width: 44 },
+  // Two rows inside the same 54-point bar: a status line, then lesson («»), card (‹›), restart and auto.
+  qaToolbar: { backgroundColor: '#3f2859', borderRadius: 12, gap: 2, justifyContent: 'center', minHeight: 54, paddingHorizontal: 8, paddingVertical: 4 },
+  qaContext: { color: '#fff', fontSize: 8, fontWeight: '800', lineHeight: 10 },
+  qaActions: { alignItems: 'center', flexDirection: 'row', gap: 5 },
+  qaAction: { alignItems: 'center', backgroundColor: '#fff', borderRadius: 10, height: 34, justifyContent: 'center', width: 40 },
+  qaLessonAction: { backgroundColor: '#f4d58d' },
   qaActionDisabled: { opacity: 0.3 },
-  qaActionText: { color: '#3f2859', fontSize: 30, fontWeight: '900', lineHeight: 32 },
-  qaRestart: { alignItems: 'center', backgroundColor: '#eee3f7', borderRadius: 12, justifyContent: 'center', minHeight: 44, minWidth: 82, paddingHorizontal: 13 },
+  qaActionText: { color: '#3f2859', fontSize: 24, fontWeight: '900', lineHeight: 27 },
+  qaRestart: { alignItems: 'center', backgroundColor: '#eee3f7', borderRadius: 10, flex: 1, height: 34, justifyContent: 'center', paddingHorizontal: 4 },
   qaRestartText: { color: '#4f2769', fontSize: 12, fontWeight: '900' },
-  qaAuto: { alignItems: 'center', borderColor: '#b997cf', borderRadius: 12, borderWidth: 1, justifyContent: 'center', minHeight: 44, minWidth: 76, paddingHorizontal: 11 },
+  qaAuto: { alignItems: 'center', borderColor: '#b997cf', borderRadius: 10, borderWidth: 1, height: 34, justifyContent: 'center', minWidth: 68, paddingHorizontal: 6 },
   qaAutoActive: { backgroundColor: '#bde8cd', borderColor: '#8fc7a5' },
   qaAutoText: { color: '#e8dff0', fontSize: 11, fontWeight: '900' },
   qaAutoTextActive: { color: '#245d3d' },
@@ -3994,8 +4070,8 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 7,
   },
-  heroGlowCoral: { backgroundColor: '#f7b7a7', borderRadius: 90, height: 150, left: -45, opacity: 0.24, position: 'absolute', top: -65, width: 150 },
-  heroGlowMint: { backgroundColor: '#a9dfcf', borderRadius: 100, bottom: -75, height: 180, opacity: 0.3, position: 'absolute', right: -55, width: 180 },
+  heroGlowCoral: { backgroundColor: '#f7b7a7', borderRadius: 90, height: 150, left: -45, opacity: 0.1, position: 'absolute', top: -65, width: 150 },
+  heroGlowMint: { backgroundColor: '#a9dfcf', borderRadius: 100, bottom: -75, height: 180, opacity: 0.12, position: 'absolute', right: -55, width: 180 },
   heroGlowGold: { backgroundColor: '#f4cf72', borderRadius: 65, height: 110, opacity: 0.2, position: 'absolute', right: 75, top: -55, width: 110 },
   heroTop: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
   heroTopPortrait: { minHeight: 48, position: 'relative' },
