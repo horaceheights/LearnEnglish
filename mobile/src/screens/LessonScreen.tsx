@@ -430,6 +430,8 @@ export function LessonScreen({
   // Use the engine's existing interruption/replay lifecycle for the tutor too.
   const isAppActive = isForegroundActive && !tutor.visible;
   const [isComplete, setIsComplete] = useState(false);
+  const isCompleteRef = useRef(false);
+  isCompleteRef.current = isComplete;
   const [sectionBriefing, setSectionBriefing] = useState<SectionBriefing | null>(null);
   const sectionBriefingRef = useRef<SectionBriefing | null>(null);
   const openingBriefingShownRef = useRef(false);
@@ -620,6 +622,7 @@ export function LessonScreen({
   useEffect(() => {
     offlineCompletionNotifiedRef.current = false;
     offlinePronunciationPromptedRef.current = false;
+    setDictation(null);
     setOfflinePronunciationAccepted(false);
   }, [lessonId]);
 
@@ -2113,12 +2116,14 @@ export function LessonScreen({
   }, [profile.userId]);
 
   // Offered only when a full run reaches its last card: not after replaying a
-  // section, reviewing mistakes, in QA, signed out, or on a build without a camera.
+  // section, reviewing mistakes, signed out, or on a build without a camera.
+  // QA shows it even after `No me interesa` so it can always be tested (2026-12-04).
   const offerDictation = useCallback(() => {
-    if (!lesson || qaMode || dictationDeclined || completedLessonMode !== 'standard') return;
+    if (!lesson || (dictationDeclined && !qaMode) || completedLessonMode !== 'standard') return;
     if (!getAccountSession() || !dictationCameraAvailable()) return;
     const items = pickDictationItems(lesson);
-    if (items.length) setDictation({ phase: 'offer', items });
+    // A repeated end-of-lesson advance never restarts a dictation already offered or running.
+    if (items.length) setDictation(current => current ?? { phase: 'offer', items });
   }, [completedLessonMode, dictationDeclined, lesson, qaMode]);
 
   const advance = useCallback(() => {
@@ -2332,6 +2337,10 @@ export function LessonScreen({
 
     if (!appWasInterruptedRef.current) return;
     appWasInterruptedRef.current = false;
+    // A finished lesson has nothing to resume. The dictation camera backgrounds the
+    // app; replaying the last card's advance would finish the lesson again and
+    // reset the dictation to its offer, discarding the photo.
+    if (isCompleteRef.current) return;
     addDiagnosticBreadcrumb('lesson_foregrounded', {
       card_number: cardIndex + 1,
     });

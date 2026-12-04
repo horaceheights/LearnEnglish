@@ -110,10 +110,21 @@ test('the photo goes to the signed-in dictation endpoint with only canonical ids
 test('the offer follows only a full run and never touches the saved lesson result', () => {
   const screen = read('src/screens/LessonScreen.tsx');
   const gate = screen.slice(screen.indexOf('const offerDictation = useCallback'), screen.indexOf('const advance = useCallback'));
-  for (const condition of ['qaMode', 'dictationDeclined', "completedLessonMode !== 'standard'", 'getAccountSession()', 'dictationCameraAvailable()']) {
+  for (const condition of ['(dictationDeclined && !qaMode)', "completedLessonMode !== 'standard'", 'getAccountSession()', 'dictationCameraAvailable()']) {
     assert.ok(gate.includes(condition), `the offer checks ${condition}`);
   }
   assert.equal((screen.match(/offerDictation\(\);/g) || []).length, 2, 'offered only where a full run reaches its last card');
+  // QA shows it too, even after `No me interesa`, so testers can always reach it (2026-12-04).
+  assert.doesNotMatch(gate, /lesson \|\| qaMode/);
+  // A repeated end-of-lesson advance never restarts a dictation already offered or running.
+  assert.ok(gate.includes("setDictation(current => current ?? { phase: 'offer', items })"));
+  // The camera backgrounds the app: coming back must not replay the last card's advance,
+  // which finished the lesson again, reset the offer and dropped the photo (2026-12-04 phone test).
+  const resume = screen.slice(screen.indexOf('if (!appWasInterruptedRef.current) return;'));
+  assert.match(resume, /^if \(!appWasInterruptedRef\.current\) return;\s+appWasInterruptedRef\.current = false;\s+(\/\/.*\s+)*if \(isCompleteRef\.current\) return;/);
+  const session = read('src/components/DictationSession.tsx');
+  assert.match(session, /scanning\.current = true;\s+try \{ photo = await takeDictationPhoto\(\);/);
+  assert.match(session, /step === 'listen' && active && !scanning\.current/);
   // The result is saved by the isComplete effect before the offer shows; the
   // dictation screens neither read nor write lesson results or progress.
   for (const file of ['src/components/DictationOffer.tsx', 'src/components/DictationSession.tsx', 'src/dictation/dictationItems.ts']) {
