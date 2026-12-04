@@ -5,8 +5,9 @@ Optional step after every lesson (approved 2026-12-03). Product rules live in th
 
 ## Flow
 
+0. The offer plays the squirrel's invitation from `mobile/assets/dictation/invite-<help language>-v1.mp3` (ElevenLabs `eleven_v4`, seed 1101, `[cheerful and encouraging]`, each language's male co-teacher narrator; see `mobile/src/dictation/dictationInvite.ts`). To change the words, record all four languages again with a new `-vN` file name and update the matching `ui()` text.
 1. The app picks up to three taught, recorded lines (`mobile/src/dictation/dictationItems.ts`) and plays each one from the course audio.
-2. The learner writes it on paper and taps `Ya lo escribí`. The camera opens (`expo-image-picker`); the photo is resized to 1280 px on its longest side as JPEG quality 0.6 (`expo-image-manipulator`).
+2. The learner writes it on paper and taps `Listo, tomar foto`. The camera opens (`expo-image-picker`); the photo is resized to 1280 px on its longest side as JPEG quality 0.6 (`expo-image-manipulator`).
 3. The app posts `{lesson_id, content_revision, slide_id, asset_id, image}` to `POST /api/account/dictation/grade` with the learner's Clerk token (`mobile/src/tutorApi.ts`).
 4. The server (`backend/app/lesson_dictation.py`) finds the expected line in canonical content, asks the model only to transcribe the handwriting, and compares the words itself.
 
@@ -17,7 +18,7 @@ Optional step after every lesson (approved 2026-12-03). Product rules live in th
 | `OPENROUTER_API_KEY` | none | Shared with the tutor. Without it the endpoint returns 503. |
 | `LESSON_TUTOR_ENABLED` | `true` | The shared OpenRouter client honours the tutor switch, so `false` also stops dictation. |
 | `LESSON_DICTATION_ENABLED` | `true` | Dictation's own kill switch. |
-| `OPENROUTER_DICTATION_MODEL` | `google/gemini-3.8-flash` | Vision model that reads the photo. `google/gemini-2.5-flash` was retired on OpenRouter in 2026-12; a retired model fails every photo, and Render logs `dictation provider failed: model=… status=…`. |
+| `OPENROUTER_DICTATION_MODEL` | `google/gemini-3.8-flash` | Vision model that reads the photo. `google/gemini-2.5-flash` was retired on OpenRouter in 2026-12; a retired model fails every photo, and Render logs `dictation provider failed: model=… status=…`. A reply the server cannot parse logs `dictation reply unreadable: <error> finish=<finish_reason> length=<characters>` (never the learner's text); `finish=length` means the model ran out of `max_tokens`. |
 
 No new variable is required to launch.
 

@@ -3322,7 +3322,7 @@ export function LessonScreen({
     }
     if (dictation?.phase === 'offer') {
       return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
-        <DictationOffer width={viewportWidth} height={viewportHeight}
+        <DictationOffer active={isForegroundActive} width={viewportWidth} height={viewportHeight}
           onStart={() => setDictation({ ...dictation, phase: 'session' })}
           onSkip={() => setDictation(null)}
           onDecline={() => { setDictation(null); setDictationDeclined(true); void dictationPreference.setDeclined(profile.userId || '', true); }} />

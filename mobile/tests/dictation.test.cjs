@@ -137,3 +137,33 @@ test('the offer follows only a full run and never touches the saved lesson resul
     assert.doesNotMatch(read(file), /deletre|ortograf|spell/i, file);
   }
 });
+
+test('the squirrel says the invitation aloud in every help language, and the screen shows the same words', () => {
+  // User request 2026-12-04: a spoken explanation before the three buttons.
+  const invite = read('src/dictation/dictationInvite.ts');
+  const { UI_ENGLISH } = load('src/uiText.ts');
+  for (const lang of ['es', 'en', 'de', 'fr']) {
+    const asset = `assets/dictation/invite-${lang}-v1.mp3`;
+    assert.ok(invite.includes(`${lang}: require('../../${asset}')`), lang);
+    assert.ok(fs.statSync(path.join(mobile, asset)).size > 50_000, `${asset} is a real recording`);
+  }
+  const offer = read('src/components/DictationOffer.tsx');
+  for (const line of ['¡Vamos al siguiente nivel!', 'Si tienes libreta y lápiz a la mano, vamos a hacer un dictado.',
+    'Escucha', 'Escribe', 'Toma una foto', 'Yo califico']) {
+    assert.ok(offer.includes(`ui(lang, '${line}')`), line);
+    assert.ok(line in UI_ENGLISH, line);
+  }
+  assert.match(offer, /useAudioPlayer\(DICTATION_INVITE_AUDIO\[lang\]\)/);
+  // Leaving the app silences it, and every button stops it before moving on.
+  assert.match(offer, /if \(!active\) \{ quiet\(\); return; \}/);
+  for (const action of ['onStart', 'onSkip', 'onDecline']) assert.ok(offer.includes(`onPress={leave(${action})}`), action);
+  assert.match(read('src/screens/LessonScreen.tsx'), /<DictationOffer active=\{isForegroundActive\}/);
+});
+
+test('the camera button reads in full and the panel stays on screen in landscape', () => {
+  const session = read('src/components/DictationSession.tsx');
+  assert.ok(session.includes("ui(lang, 'Listo, tomar foto')"));
+  // Beside the squirrel a full-width panel ran off the screen and cut the button (2026-12-04).
+  assert.match(session, /styles\.panel, landscape \? styles\.panelLandscape : null/);
+  assert.match(session, /panelLandscape: \{ flex: 1, width: undefined \}/);
+});
