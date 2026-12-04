@@ -12,7 +12,8 @@
       "supportsTablet": false,
       "infoPlist": {
         "NSMicrophoneUsageDescription": "Neoglot usa el micrófono para escuchar y evaluar tu pronunciación.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Neoglot usa la cámara solo cuando tú lo pides, para leer tu dictado escrito en papel."
       }
     },
     "android": {
@@ -26,7 +27,8 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -41,6 +43,14 @@
     "plugins": [
       "expo-audio",
       "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Neoglot usa la cámara solo cuando tú lo pides, para leer tu dictado escrito en papel.",
+          "microphonePermission": "Neoglot usa el micrófono para escuchar y evaluar tu pronunciación.",
+          "photosPermission": false
+        }
+      ],
       [
         "@sentry/react-native/expo",
         {

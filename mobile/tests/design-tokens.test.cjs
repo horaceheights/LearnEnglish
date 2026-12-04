@@ -16,6 +16,9 @@ const MIGRATED = [
   'src/components/BrandHeader.tsx',
   'src/components/ContentDownloadsPanel.tsx',
   'src/components/DailyGoalCard.tsx',
+  'src/components/DictationMascot.tsx',
+  'src/components/DictationOffer.tsx',
+  'src/components/DictationSession.tsx',
   'src/components/CourseLevelCards.tsx',
   'src/components/CourseDownloadBanner.tsx',
   'src/components/LegacyProgressImportDialog.tsx',
@@ -81,7 +84,13 @@ const dependencies = JSON.parse(read('package.json')).dependencies;
 for (const name of ['expo-haptics', 'expo-linear-gradient', '@expo-google-fonts/plus-jakarta-sans']) {
   assert.ok(dependencies[name], `${name} is a design-system dependency`);
 }
-const optional = { 'expo-haptics': ['src/ui/haptics.ts', 'ExpoHaptics'], 'expo-linear-gradient': ['src/ui/GradientSurface.tsx', 'ExpoLinearGradient'] };
+const optional = {
+  'expo-haptics': ['src/ui/haptics.ts', 'ExpoHaptics'],
+  'expo-linear-gradient': ['src/ui/GradientSurface.tsx', 'ExpoLinearGradient'],
+  // The dictation camera (2026-12-03): builds without it never see the offer.
+  'expo-image-picker': ['src/dictation/dictationCamera.ts', 'ExponentImagePicker'],
+  'expo-image-manipulator': ['src/dictation/dictationCamera.ts', 'ExpoImageManipulator'],
+};
 function sources(directory) {
   return fs.readdirSync(path.join(mobile, directory), { withFileTypes: true }).flatMap((entry) => {
     const file = `${directory}/${entry.name}`;
