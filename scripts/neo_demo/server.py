@@ -17,6 +17,7 @@ import httpx
 import uvicorn
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -75,6 +76,14 @@ def ready(provider: str):
 @app.get("/")
 def page():
     return FileResponse(PAGE, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/lesson-assets/{name}")
+def lesson_photo(name: str):
+    path = neo.PHOTO_IMAGE_DIR / Path(name).name
+    if path.suffix != ".webp" or not path.is_file():
+        raise HTTPException(404)
+    return FileResponse(path)
 
 
 @app.get("/config")
@@ -166,6 +175,7 @@ async def stop_liveavatar(payload: LiveAvatarStop):
 class SimliStart(BaseModel):
     face_id: str = Field(min_length=1, max_length=80)
     engine: str = Field(default="elevenlabs", max_length=20)
+    photos: bool = False
 
 
 @app.post("/session/simli")
@@ -177,6 +187,10 @@ async def start_simli(payload: SimliStart):
     if bridged and not os.getenv(bridged["key"]):
         raise HTTPException(409, "Missing in backend/.env: " + bridged["key"])
     agent = None if bridged else await agent_id("simli")
+    # Lesson photos on screen: Neo is told what each one shows and says "Next photo." to move on.
+    deck = await run_in_threadpool(neo.photo_deck) if payload.photos else []
+    state["photo_rules"] = neo.photo_rules(deck) if deck else ""
+    extra = {"photos": deck}
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.SIMLI_API}/compose/token",
                                   headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
@@ -187,13 +201,16 @@ async def start_simli(payload: SimliStart):
         if bridged:
             # The page reaches this voice through the local bridge below, in the ElevenLabs message shape.
             return {"simli_token": token.json()["session_token"], "signed_url": f"/voice/{payload.engine}",
-                    "dynamic_variables": variables()}
+                    "dynamic_variables": variables(), **extra}
         signed = await client.get(f"{neo.ELEVENLABS_API}/v1/convai/conversation/get-signed-url",
                                   headers={"xi-api-key": neo.elevenlabs_key()}, params={"agent_id": agent})
         if signed.status_code != 200:
             provider_error(signed, "ElevenLabs signed URL")
+    told = dict(variables())
+    if deck:  # the ElevenLabs agent's prompt is fixed, so the photo rules ride in with the unit content
+        told["unit_content"] = told["unit_content"] + "\n\n" + state["photo_rules"]
     return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
-            "dynamic_variables": variables()}
+            "dynamic_variables": told, **extra}
 
 
 @app.websocket("/voice/{engine}")
@@ -211,7 +228,7 @@ async def voice(socket: WebSocket, engine: str):
         return await socket.receive_json()
 
     try:
-        await bridge(receive, socket.send_json, variables())
+        await bridge(receive, socket.send_json, variables(), state.get("photo_rules", ""))
     except WebSocketDisconnect:
         return
     except Exception as error:  # provider text only; keys are never echoed

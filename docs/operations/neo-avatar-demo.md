@@ -94,3 +94,7 @@ ElevenLabs is about $0.08 of Neo's $0.09 a minute, so the Simli panel has a **Ta
 - **OpenAI Realtime** (`gpt-realtime-2.1-mini`, needs `OPENAI_API_KEY` with credit) - roughly $0.015-0.02 a minute. Written from the documentation; not yet run, because the account had no credit.
 
 `scripts/neo_demo/voice_bridge.py` connects to the provider from the local server and speaks the ElevenLabs message shape to the page, resampling 24 kHz audio to the 16 kHz Simli needs. The keys stay in the server process. The same prompt and unit content are used; the course voices apply to ElevenLabs only. Models and voices can be changed with `NEO_DEMO_GEMINI_MODEL`, `NEO_DEMO_GEMINI_VOICE`, `NEO_DEMO_OPENAI_MODEL`, `NEO_DEMO_OPENAI_VOICE`. Prices are estimates from published rates; nothing in the app uses these voices.
+
+## Lesson photos in the call (2026-12-04)
+
+Without a picture Neo kept asking "Who is she?" about people the learner could not see. The Simli panel's **Show lesson photos** box shows six of Unit 1's own Learn photos, one from each of several lessons, under the face. The server tells Neo what each photo shows (the sentences the lessons taught on it) and Neo says "Next photo." to move on; the page follows his words, so the photo and the question stay together with any voice. For ElevenLabs the photo rules travel inside the unit content, because that agent's prompt is fixed. Demo only: photos in the app's call are a separate decision.

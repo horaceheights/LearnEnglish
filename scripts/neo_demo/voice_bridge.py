@@ -51,8 +51,10 @@ class Resampler:
         return out.tobytes()
 
 
-def instructions(variables: dict) -> str:
+def instructions(variables: dict, photos: str = "") -> str:
     prompt = neo.PROMPT
+    if photos:
+        prompt = prompt.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + photos
     for name, value in variables.items():
         prompt = prompt.replace("{{" + name + "}}", str(value))
     first = neo.FIRST_MESSAGE.replace("{{unit_title}}", str(variables.get("unit_title", "your unit")))
@@ -67,7 +69,7 @@ READY = {"type": "conversation_initiation_metadata", "conversation_initiation_me
     "agent_output_audio_format": "pcm_16000", "user_input_audio_format": "pcm_16000"}}
 
 
-async def gemini(receive, send, variables: dict):
+async def gemini(receive, send, variables: dict, photos: str = ""):
     """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
     url = ("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta."
            "GenerativeService.BidiGenerateContent?key=" + os.environ["GEMINI_API_KEY"])
@@ -76,7 +78,7 @@ async def gemini(receive, send, variables: dict):
             "model": "models/" + GEMINI_MODEL,
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}},
-            "systemInstruction": {"parts": [{"text": instructions(variables)}]},
+            "systemInstruction": {"parts": [{"text": instructions(variables, photos)}]},
             "inputAudioTranscription": {}, "outputAudioTranscription": {},
         }}))
         first = json.loads(await upstream.recv())
@@ -102,6 +104,8 @@ async def gemini(receive, send, variables: dict):
                         await send(audio_event(down.feed(base64.b64decode(data))))
                 if (content.get("outputTranscription") or {}).get("text"):
                     said += content["outputTranscription"]["text"]
+                    if photos:  # the page moves the photo as soon as Neo names the next one
+                        await send({"type": "agent_partial", "text": said})
                 if content.get("interrupted"):
                     await send({"type": "interruption"})
                 if (content.get("turnComplete") or content.get("interrupted")) and said.strip():
@@ -118,13 +122,13 @@ async def gemini(receive, send, variables: dict):
         await first_done(to_page(), to_provider())
 
 
-async def openai(receive, send, variables: dict):
+async def openai(receive, send, variables: dict, photos: str = ""):
     url = "wss://api.openai.com/v1/realtime?model=" + OPENAI_MODEL
     headers = {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]}
     async with websockets.connect(url, additional_headers=headers, max_size=None) as upstream:
         pcm = {"type": "audio/pcm", "rate": 24000}
         await upstream.send(json.dumps({"type": "session.update", "session": {
-            "type": "realtime", "instructions": instructions(variables), "output_modalities": ["audio"],
+            "type": "realtime", "instructions": instructions(variables, photos), "output_modalities": ["audio"],
             "audio": {"input": {"format": pcm, "transcription": {"model": OPENAI_TRANSCRIBE, "language": "en"},
                                 "turn_detection": {"type": "server_vad", "silence_duration_ms": 700}},
                       "output": {"format": pcm, "voice": OPENAI_VOICE}},
@@ -134,11 +138,18 @@ async def openai(receive, send, variables: dict):
         down, up = Resampler(24000, 16000), Resampler(16000, 24000)
 
         async def to_page():
+            said = ""
             async for raw in upstream:
                 event = json.loads(raw)
                 kind = event.get("type", "")
                 if kind == "response.output_audio.delta":
                     await send(audio_event(down.feed(base64.b64decode(event["delta"]))))
+                elif kind == "response.output_audio_transcript.delta":
+                    said += event.get("delta", "")
+                    if photos:  # the page moves the photo as soon as Neo names the next one
+                        await send({"type": "agent_partial", "text": said})
+                elif kind == "response.created":
+                    said = ""
                 elif kind == "response.output_audio_transcript.done":
                     await send({"type": "agent_response", "agent_response_event": {"agent_response": event.get("transcript", "")}})
                 elif kind == "conversation.item.input_audio_transcription.completed":
