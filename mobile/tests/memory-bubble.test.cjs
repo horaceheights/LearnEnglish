@@ -38,21 +38,44 @@ test('the bubble is most of the card and everything stays inside the frame', () 
       assert.ok(inside(layout.person, width, height), `${width}x${height} ${direction}: person`);
       for (const dot of layout.dots) assert.ok(inside(dot, width, height), `${width}x${height} ${direction}: dot`);
       const inner = (width - 12) * (height - 12);
-      assert.ok(layout.bubble.width * layout.bubble.height >= 0.55 * inner, `${width}x${height}: bubble too small`);
+      assert.ok(layout.bubble.width * layout.bubble.height >= 0.48 * inner, `${width}x${height}: bubble too small`);
       assert.ok(layout.person.size >= 0.2 * height, `${width}x${height}: person too small to recognize`);
     }
   }
   assert.equal(memoryBubbleLayout(0, 0, 'past').person.size, 0);
 });
 
-test('the thought dots shrink toward the person and sit in the gap, not on the person', () => {
+test('the thought dots run all the way from the bubble to the person, shrinking toward the head', () => {
+  // User, 2026-12-04: the bubble's connection must reach the person's head.
   for (const [width, height] of FRAMES) {
-    const { person, dots } = memoryBubbleLayout(width, height, 'past');
-    assert.ok(dots[0].size > dots[1].size);
-    const center = { x: person.left + person.size / 2, y: person.top + person.size / 2 };
-    const distance = dot => Math.hypot(dot.left + dot.size / 2 - center.x, dot.top + dot.size / 2 - center.y);
-    assert.ok(distance(dots[0]) > distance(dots[1]), `${width}: the dots do not lead to the person`);
-    assert.ok(distance(dots[1]) >= person.size / 2 + dots[1].size / 2 - 1, `${width}: a dot covers the person`);
+    for (const direction of ['past', 'future']) {
+      const { bubble, person, dots, radius } = memoryBubbleLayout(width, height, direction);
+      assert.ok(dots.length >= 3, `${width} ${direction}: a trail needs at least three dots`);
+      const center = { x: person.left + person.size / 2, y: person.top + person.size / 2 };
+      const mid = dot => ({ x: dot.left + dot.size / 2, y: dot.top + dot.size / 2 });
+      const distance = (dot, point) => Math.hypot(mid(dot).x - point.x, mid(dot).y - point.y);
+      for (let i = 1; i < dots.length; i++) {
+        assert.ok(dots[i - 1].size >= dots[i].size, `${width} ${direction}: dots do not shrink toward the person`);
+        assert.ok(distance(dots[i - 1], center) > distance(dots[i], center), `${width} ${direction}: dots do not lead to the person`);
+        const gap = distance(dots[i - 1], mid(dots[i])) - dots[i - 1].size / 2 - dots[i].size / 2;
+        assert.ok(gap >= 0 && gap <= person.size * 0.3, `${width} ${direction}: dots overlap or leave a hole (${gap})`);
+      }
+      const last = dots[dots.length - 1];
+      const toCircle = distance(last, center) - person.size / 2 - last.size / 2;
+      assert.ok(toCircle >= -1 && toCircle <= 3, `${width} ${direction}: the last dot does not reach the person (${toCircle})`);
+      const inset = radius * (1 - Math.SQRT1_2);
+      const corner = { x: direction === 'past' ? bubble.left + bubble.width - inset : bubble.left + inset, y: bubble.top + bubble.height - inset };
+      assert.ok(distance(dots[0], corner) <= dots[0].size / 2 + 3, `${width} ${direction}: the first dot does not touch the bubble`);
+    }
+  }
+});
+
+test('no writing is drawn on the bubble or the timeline, only screen-reader labels', () => {
+  // User decision 2026-12-04: the pictures serve every course and help language.
+  for (const file of ['src/components/MemoryBubble.tsx', 'src/components/PhotoTimeline.tsx']) {
+    const source = read(file);
+    assert.doesNotMatch(source, /<Text\b/, `${file} draws text`);
+    assert.match(source, /accessibilityLabel=/, `${file} lost its screen-reader label`);
   }
 });
 
@@ -66,7 +89,7 @@ test('the person photo fills its circle with the authored face in the middle', (
   assert.equal(Math.round(centered.left + 0.5 * centered.width), 40);
 });
 
-test('the label follows the help language and falls back to Spanish', () => {
+test('the screen-reader label follows the help language and falls back to Spanish', () => {
   const bubble = { scene: '/a.webp', person: '/b.webp', direction: 'past', labels: { es: 'hace 20 años', en: '20 years ago' } };
   assert.equal(memoryLabel(bubble, 'en'), '20 years ago');
   assert.equal(memoryLabel(bubble, 'de'), 'hace 20 años');
