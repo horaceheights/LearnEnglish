@@ -48,7 +48,6 @@ test('three lines, sentences first, kept in lesson order', () => {
   const short = { ...lesson, cards: lesson.cards.filter(c => ['1', '2', '6'].includes(c.slide_id)) };
   assert.deepEqual(items.pickDictationItems(short, () => 0.5).map(item => item.asset.id), ['w1', 's1', 'w2']);
   assert.deepEqual(items.pickDictationItems({ ...lesson, cards: [] }), []);
-  assert.deepEqual(items.dictationScore([true, false, true]), { correct: 2, total: 3 });
 });
 
 test('every shipped lesson, missions included, has dictation lines in the language it teaches', () => {
@@ -166,4 +165,14 @@ test('the camera button reads in full and the panel stays on screen in landscape
   // Beside the squirrel a full-width panel ran off the screen and cut the button (2026-12-04).
   assert.match(session, /styles\.panel, landscape \? styles\.panelLandscape : null/);
   assert.match(session, /panelLandscape: \{ flex: 1, width: undefined \}/);
+});
+
+test('the dictation has no score screen and ends on the lesson result', () => {
+  // User request 2026-12-04: no stars or "N de 3 correctas"; the lesson's own result celebrates.
+  const session = read('src/components/DictationSession.tsx');
+  assert.doesNotMatch(session, /'summary'|correctas|Stars|mission-finale/);
+  assert.match(session, /if \(index >= items\.length - 1\) \{ onDone\(\); return; \}/);
+  const screen = read('src/screens/LessonScreen.tsx');
+  assert.match(screen, /<DictationSession [^>]*onDone=\{\(\) => setDictation\(null\)\}/s);
+  assert.match(screen, /<LessonResultScreen result=\{lessonResult\}/);
 });
