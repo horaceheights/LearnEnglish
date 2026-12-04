@@ -26,11 +26,11 @@ pages = APIRouter(prefix="/neo", include_in_schema=False)
 
 # Rollout: unit -> course. English A1 Unit 1 only; another unit is a new decision.
 NEO_UNITS = {"unit-1": "a1"}
-WEEKLY_SESSIONS = 2          # approved 2026-12-03; a rolling 7 days per account
+WEEKLY_SESSIONS = 0          # 0 = no weekly limit (user, 2026-12-04, "for now" while testing); 2 was approved 2026-12-03 for paying learners
 REPLY_LIMIT = 6
 MAX_SECONDS = 240            # hard stop for one conversation, at both providers
 TICKET_SECONDS = 120         # a ticket must be redeemed soon after the app issues it
-DAILY_TICKETS = 8            # bounds retries; tickets are free until redeemed
+DAILY_TICKETS = 20           # bounds retries; tickets are free until redeemed
 SHORT_SESSION_SECONDS = 30   # a conversation that failed to start does not use up the week
 WEEK_SECONDS = 7 * 86400
 ELEVENLABS_API = "https://api.elevenlabs.io"
@@ -157,7 +157,8 @@ def status_for(account, unit_id: str) -> dict:
     if available:
         with tracking.engine.begin() as db:
             ensure_table(db)
-            remaining = max(0, WEEKLY_SESSIONS - used_this_week(db, account["user_id"], int(time.time())))
+            # With no weekly limit the app still needs a positive number to open the button.
+            remaining = max(0, WEEKLY_SESSIONS - used_this_week(db, account["user_id"], int(time.time()))) if WEEKLY_SESSIONS else 1
     return {"available": available, "remaining": remaining, "limit": WEEKLY_SESSIONS, "reply_limit": REPLY_LIMIT}
 
 
@@ -165,7 +166,7 @@ def issue_ticket(account, unit_id: str) -> str:
     now = int(time.time())
     with tracking.engine.begin() as db:
         ensure_table(db)
-        if used_this_week(db, account["user_id"], now) >= WEEKLY_SESSIONS:
+        if used_this_week(db, account["user_id"], now) >= WEEKLY_SESSIONS > 0:
             raise HTTPException(409, f"Ya usaste tus {WEEKLY_SESSIONS} conversaciones con Neo de esta semana.")
         issued = db.execute(text("SELECT COUNT(*) FROM neo_sessions WHERE user_id=:id AND created_at>=:since"),
                             {"id": account["user_id"], "since": now - 86400}).scalar_one()
@@ -186,7 +187,7 @@ def redeem_ticket(ticket: str) -> str:
         if not row or row["started_at"] is not None or now - row["created_at"] > TICKET_SECONDS:
             raise HTTPException(410, "Este enlace ya no sirve. Vuelve a la app y abre a Neo otra vez.")
         # Checked again here: two tickets issued together must not both become conversations.
-        if used_this_week(db, row["user_id"], now) >= WEEKLY_SESSIONS:
+        if used_this_week(db, row["user_id"], now) >= WEEKLY_SESSIONS > 0:
             raise HTTPException(409, f"Ya usaste tus {WEEKLY_SESSIONS} conversaciones con Neo de esta semana.")
         db.execute(text("UPDATE neo_sessions SET started_at=:now WHERE ticket=:ticket AND started_at IS NULL"),
                    {"now": now, "ticket": ticket})

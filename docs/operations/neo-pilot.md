@@ -8,7 +8,7 @@ Neo is a live talking face a learner can practise with after a unit's lessons. T
 - The button opens the Neo page in the phone's **browser tab** (Chrome on Android, Safari on iPhone). The browser asks for the microphone.
 - Neo greets, talks about Unit 1 content only, and closes with one strength and one next step after 6 replies or 4 minutes.
 - Hands-free by default; a "hold to talk" switch is on the page.
-- Two conversations per rolling 7 days. A conversation that drops in its first 30 seconds does not count.
+- No weekly limit while the pilot is tested (user, 2026-12-04). The two-a-week allowance chosen on 2026-12-03 for paying learners is switched off with `WEEKLY_SESSIONS = 0` in `backend/app/neo_practice.py`; set it back to 2 to restore it. When a limit is on, a conversation that drops in its first 30 seconds does not count.
 
 ## Why a browser tab
 
@@ -42,7 +42,7 @@ All of these must hold: `NEO_PILOT_ENABLED=true`; every key below is set; the ac
 ## Cost limits
 
 - Simli about $0.01/min plus ElevenLabs Agents $0.08/min: about $0.09/min, so a 4-minute conversation costs at most about $0.36.
-- Per account: 2 conversations per 7 days, 8 tickets per day.
+- Per account: no weekly limit for now; 20 tickets per day as a safety bound.
 - Per conversation: 240 s on the server-issued Simli token and on the agent.
 - Agent: signed links required, 2 conversations at once, 40 per day.
 - Simli bills connected time with a one-minute minimum. Its Hobby plan ($10/month) includes 1,000 minutes and one custom face a month.

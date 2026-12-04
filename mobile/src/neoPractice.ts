@@ -28,4 +28,7 @@ export const neoText = (text: string, values: Record<string, string | number>) =
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 /** The entry shows only for an account the server allows; with no conversations left it stays visible but closed. */
 export const neoVisible = (status: NeoStatus | null) => Boolean(status?.available);
+/** The week's count, or nothing while the server sets no weekly limit (limit 0). */
+export const neoCountLine = (status: NeoStatus | null, copy: { left: string; none: string }) =>
+  status?.limit ? neoText(neoCanStart(status) ? copy.left : copy.none, { remaining: status.remaining, limit: status.limit }) : '';
 export const neoCanStart = (status: NeoStatus | null) => neoVisible(status) && (status?.remaining ?? 0) > 0;
