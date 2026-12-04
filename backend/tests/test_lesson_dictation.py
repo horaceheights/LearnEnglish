@@ -1,0 +1,156 @@
+import base64
+import json
+import unittest
+from unittest.mock import AsyncMock, patch
+
+from fastapi import HTTPException
+
+from backend.app import lesson_dictation as dictation, lesson_tutor as tutor
+from backend.app.data import ALL_LESSONS as LESSONS, LESSON_COURSES
+from backend.tests import test_lesson_tutor as fixture
+
+JPEG = b"\xff\xd8\xff\xe0" + bytes(64)
+
+
+def provider_reply(text, legible=True):
+    return {"choices": [{"message": {"content": json.dumps({"text": text, "legible": legible})}}]}
+
+
+def dictation_asset(lesson):
+    for card in lesson.cards:
+        for asset in card.audio_assets:
+            if dictation.DICTATION_PURPOSE.match(asset.purpose) and asset.mode in dictation.DICTATION_MODES \
+                    and len(dictation.words(asset.text)) >= 3 and "_" not in asset.text:
+                return card, asset
+    raise AssertionError("lesson has no dictation line")
+
+
+class DictationGradingTests(unittest.TestCase):
+    def test_capitals_and_punctuation_never_count(self):
+        result = dictation.grade("Do you have a watch?", "do you have a watch")
+        self.assertTrue(result["correct"])
+        self.assertTrue(dictation.grade("I don't have a camera.", "I don’t have a camera")["correct"])
+
+    def test_a_wrong_word_is_flagged_on_both_sides(self):
+        result = dictation.grade("Diego has a wallet.", "Diego has a walet")
+        self.assertFalse(result["correct"])
+        self.assertEqual([True, True, True, False], [w["ok"] for w in result["expected_words"]])
+        self.assertEqual([True, True, True, False], [w["ok"] for w in result["written_words"]])
+        self.assertEqual("wallet.", result["expected_words"][-1]["text"])
+
+    def test_missing_and_extra_words_are_not_correct(self):
+        missing = dictation.grade("I have a camera.", "I have camera")
+        self.assertFalse(missing["correct"])
+        self.assertEqual([True, True, False, True], [w["ok"] for w in missing["expected_words"]])
+        extra = dictation.grade("I have a camera.", "I have a big camera")
+        self.assertFalse(extra["correct"])
+        self.assertEqual([True, True, True, False, True], [w["ok"] for w in extra["written_words"]])
+
+    def test_accents_and_special_letters_still_count(self):
+        self.assertFalse(dictation.grade("¿Cómo estás?", "como estas")["correct"])
+        self.assertTrue(dictation.grade("¿Cómo estás?", "Cómo estás")["correct"])
+        self.assertFalse(dictation.grade("Ich heiße Anna.", "Ich heisse Anna")["correct"])
+
+
+class DictationEndpointTests(unittest.TestCase):
+    setUp = fixture.LessonTutorTests.setUp
+    tearDown = fixture.LessonTutorTests.tearDown
+
+    def grade_body(self, **overrides):
+        card, asset = dictation_asset(self.lesson)
+        body = dict(lesson_id=self.lesson.id, content_revision=self.lesson.content_revision,
+                    slide_id=card.slide_id, asset_id=asset.id, image=base64.b64encode(JPEG).decode())
+        return {**body, **overrides}, asset
+
+    def post(self, headers=None, **overrides):
+        body, _ = self.grade_body(**overrides)
+        return self.client.post("/api/account/dictation/grade", headers=self.headers if headers is None else headers,
+                                json=body)
+
+    def test_needs_a_signed_in_learner(self):
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock) as provider:
+            for headers in ({}, {"X-App-Key": "public"}, {"X-Admin-Key": "operator"}):
+                self.assertEqual(401, self.post(headers=headers).status_code)
+            provider.assert_not_awaited()
+
+    def test_expected_text_is_canonical_and_never_from_the_client(self):
+        _, asset = self.grade_body()
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock,
+                          return_value=provider_reply(asset.text.lower().rstrip(".?!"))) as provider:
+            response = self.post()
+            self.assertEqual(200, response.status_code, response.text)
+            result = response.json()
+            self.assertTrue(result["legible"])
+            self.assertTrue(result["correct"])
+            self.assertEqual(asset.text, result["expected"])
+            sent = provider.call_args.args[1]
+            self.assertEqual(dictation.DEFAULT_MODEL, sent["model"])
+            self.assertEqual({"data_collection": "deny"}, sent["provider"])
+            self.assertEqual(0, sent["temperature"])
+            # The model is never told the answer, so it cannot "fix" the handwriting.
+            self.assertNotIn(asset.text, json.dumps(sent))
+            self.assertTrue(sent["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,"))
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock) as provider:
+            response = self.client.post("/api/account/dictation/grade", headers=self.headers,
+                                        json={**self.grade_body()[0], "expected": "spoof"})
+            self.assertEqual(422, response.status_code)
+            provider.assert_not_awaited()
+
+    def test_invalid_requests_never_reach_the_provider_or_spend_quota(self):
+        card, _ = dictation_asset(self.lesson)
+        slow = next((a for c in self.lesson.cards for a in c.audio_assets if a.mode not in dictation.DICTATION_MODES), None)
+        cases = [({"lesson_id": "missing"}, 404), ({"content_revision": self.lesson.content_revision + 1}, 409),
+                 ({"asset_id": "missing"}, 404), ({"slide_id": "missing"}, 404),
+                 ({"image": base64.b64encode(b"GIF89a").decode()}, 422), ({"image": "%%%"}, 422),
+                 ({"image": base64.b64encode(b"\xff\xd8\xff" + bytes(dictation.MAX_IMAGE_BYTES)).decode()}, 422)]
+        intro = next((a for c in self.lesson.cards for a in c.audio_assets if a.purpose == "mission-intro"), None)
+        if intro is not None:
+            owner = next(c for c in self.lesson.cards if intro in c.audio_assets)
+            cases.append(({"slide_id": owner.slide_id, "asset_id": intro.id}, 404))
+        if slow is not None:
+            owner = next(c for c in self.lesson.cards if slow in c.audio_assets)
+            cases.append(({"slide_id": owner.slide_id, "asset_id": slow.id}, 404))
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock) as provider:
+            for overrides, code in cases:
+                self.assertEqual(code, self.post(**overrides).status_code, overrides)
+            provider.assert_not_awaited()
+        self.assertEqual({}, dict(tutor._hits))
+
+    def test_illegible_photo_and_bad_provider_output_fail_kindly(self):
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=provider_reply("", False)):
+            result = self.post().json()
+            self.assertFalse(result["legible"])
+            self.assertFalse(result["correct"])
+            self.assertEqual([], result["written_words"])
+        for reply in ({"choices": []}, {"choices": [{"message": {"content": "not json"}}]}):
+            with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=reply):
+                response = self.post()
+                self.assertEqual(503, response.status_code)
+                self.assertEqual(dictation.UNREADABLE, response.json()["detail"])
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock,
+                          side_effect=HTTPException(503, tutor.CONNECT_FAILED)):
+            self.assertEqual(dictation.UNREADABLE, self.post().json()["detail"])
+
+    def test_kill_switch_and_shared_quota(self):
+        with patch.dict("os.environ", {"LESSON_DICTATION_ENABLED": "false"}), \
+                patch.object(tutor, "provider_request", new_callable=AsyncMock) as provider:
+            self.assertEqual(503, self.post().status_code)
+            provider.assert_not_awaited()
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=provider_reply("x y z")) as provider:
+            for _ in range(20):
+                self.assertEqual(200, self.post().status_code)
+            response = self.post()
+            self.assertEqual(429, response.status_code)
+            self.assertNotIn("tutor", response.json()["detail"].lower())
+            self.assertEqual(20, provider.await_count)
+
+    def test_every_course_has_dictation_lines_in_its_target_language(self):
+        for course_id in sorted(set(LESSON_COURSES.values())):
+            self.assertIn(course_id, dictation.TARGET_LANGUAGES)
+            lesson = next(LESSONS[key] for key, owner in LESSON_COURSES.items() if owner == course_id)
+            self.assertTrue(any(dictation.DICTATION_PURPOSE.match(a.purpose) and a.mode in dictation.DICTATION_MODES
+                                for card in lesson.cards for a in card.audio_assets), course_id)
+
+
+if __name__ == "__main__":
+    unittest.main()
