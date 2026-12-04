@@ -27,8 +27,10 @@ pages = APIRouter(prefix="/neo", include_in_schema=False)
 # Rollout: unit -> course. English A1 Unit 1 only; another unit is a new decision.
 NEO_UNITS = {"unit-1": "a1"}
 WEEKLY_SESSIONS = 0          # 0 = no weekly limit (user, 2026-12-04, "for now" while testing); 2 was approved 2026-12-03 for paying learners
-REPLY_LIMIT = 6
-MAX_SECONDS = 240            # hard stop for one conversation, at both providers
+REPLY_LIMIT = 6              # no longer ends a call (user, 2026-12-04: calls were cut at about 1:30); kept for apps that read it
+MAX_SECONDS = 240            # a call lasts four minutes: hard stop at both providers
+WRAP_UP_SECONDS = 50         # before the end the page sends Neo the TIME note below, so he closes kindly
+WRAP_UP_NOTE = "TIME: the call ends in less than a minute. After the learner's next reply, give your closing feedback and say goodbye."
 TICKET_SECONDS = 120         # a ticket must be redeemed soon after the app issues it
 DAILY_TICKETS = 20           # bounds retries; tickets are free until redeemed
 SHORT_SESSION_SECONDS = 30   # a conversation that failed to start does not use up the week
@@ -54,10 +56,13 @@ How to talk:
 - If the learner makes a mistake, say the correct sentence once, kindly, and continue. Correct at most one thing per turn.
 - Keep every turn under 25 words.
 - If the learner changes the subject, gently come back to the unit.
+- This is a voice call with no pictures. The learner sees nothing: never say "look" or ask "Who is he?" about people you have not described. Ask about the learner's own life and family, or describe a person in words first.
 
 Ending:
 - The learner answering "yes" or "ready" to your greeting does not count as a reply.
-- After the learner's reply number """ + str(REPLY_LIMIT) + """, stop asking questions. Tell them one specific thing they did well and one specific thing to practise next, both based on what they really said, then say goodbye.
+- The call lasts about four minutes. Keep the conversation going for all of it: do not count replies, do not end it yourself and do not say goodbye early.
+- Near the end you receive a note that starts with "TIME:". After the learner's next reply, stop asking questions. Tell them one specific thing they did well and one specific thing to practise next, both based on what they really said, then say goodbye.
+- If the learner says goodbye or asks to stop, say goodbye at once.
 
 Limits:
 - You are an AI. Say so if asked.
@@ -265,7 +270,8 @@ async def start(payload: Ticket):
     except HTTPException:
         await run_in_threadpool(release_ticket, payload.ticket)
         raise
-    return {**passes, "dynamic_variables": variables, "reply_limit": REPLY_LIMIT, "max_seconds": MAX_SECONDS}
+    return {**passes, "dynamic_variables": variables, "reply_limit": REPLY_LIMIT, "max_seconds": MAX_SECONDS,
+            "wrap_up_seconds": WRAP_UP_SECONDS, "wrap_up_note": WRAP_UP_NOTE}
 
 
 @pages.post("/practice/end", status_code=204)

@@ -70,6 +70,7 @@ class NeoPracticeTests(unittest.TestCase):
         body = result.json()
         self.assertEqual(PASSES, {key: body[key] for key in PASSES})
         self.assertEqual((6, 240), (body["reply_limit"], body["max_seconds"]))
+        self.assertEqual((50, neo.WRAP_UP_NOTE), (body["wrap_up_seconds"], body["wrap_up_note"]))
         self.assertIn("People", body["dynamic_variables"]["unit_title"])
         self.assertIn("He is a boy.", body["dynamic_variables"]["unit_content"])
         self.assertNotIn("agent", result.text.replace("agent_response", ""))
@@ -139,6 +140,13 @@ class NeoPracticeTests(unittest.TestCase):
         self.assertEqual("pcm_16000", body["conversation_config"]["tts"]["agent_output_audio_format"])
         self.assertEqual(neo.MAX_SECONDS, body["conversation_config"]["conversation"]["max_duration_seconds"])
         self.assertIn("You are an AI", neo.PROMPT)
+        # A call lasts its four minutes: replies are not counted, and Neo closes when the page sends the TIME note.
+        self.assertNotIn("reply number", neo.PROMPT)
+        self.assertIn('starts with "TIME:"', neo.PROMPT)
+        self.assertTrue(neo.WRAP_UP_NOTE.startswith("TIME:"))
+        self.assertIn("type: 'contextual_update', text: state.wrapNote", page.text)
+        self.assertNotIn("state.limit", page.text)
+        self.assertIn("no pictures", neo.PROMPT)
         self.assertIn("Never comment on pronunciation", neo.PROMPT)
         self.assertEqual({"unit-1": "a1"}, neo.NEO_UNITS)
 
