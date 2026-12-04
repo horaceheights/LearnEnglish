@@ -24,6 +24,13 @@ test('the entry needs the server\'s yes and stays closed with no conversations l
  assert.equal(neo.neoVisible({available:true,remaining:0,limit:2,reply_limit:6}),true);
  assert.equal(neo.neoCanStart({available:true,remaining:0,limit:2,reply_limit:6}),false);
  assert.equal(neo.neoText(neo.NEO_COPY.es.left,{remaining:1,limit:2}),'Te quedan 1 de 2 conversaciones esta semana.');
+ const week={available:true,remaining:1,limit:2,reply_limit:6};
+ assert.equal(neo.neoCountLine(week,neo.NEO_COPY.es),'Te quedan 1 de 2 conversaciones esta semana.');
+ assert.equal(neo.neoCountLine({...week,remaining:0},neo.NEO_COPY.es),'Ya usaste tus 2 conversaciones de esta semana.');
+ // No weekly limit (limit 0): the button opens and no count is shown.
+ const open={available:true,remaining:1,limit:0,reply_limit:6};
+ assert.equal(neo.neoCanStart(open),true);
+ assert.equal(neo.neoCountLine(open,neo.NEO_COPY.es),'');
  assert.equal(neo.neoText(neo.NEO_COPY.en.title,{n:neo.neoUnitNumber('unit-1')}),'Practice Unit 1 with Neo');
 });
 test('both languages tell the learner Neo is an AI',()=>{

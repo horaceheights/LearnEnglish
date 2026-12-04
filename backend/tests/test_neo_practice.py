@@ -51,7 +51,9 @@ class NeoPracticeTests(unittest.TestCase):
     def test_only_signed_in_qa_accounts_with_the_pilot_on_see_neo(self):
         self.assertEqual(401, self.client.get("/api/account/neo/status", params={"unit_id": "unit-1"}).status_code)
         self.assertEqual(401, self.client.post("/api/account/neo/session", json={"unit_id": "unit-1"}).status_code)
-        self.assertEqual({"available": True, "remaining": 2, "limit": 2, "reply_limit": 6}, self.status().json())
+        self.assertEqual({"available": True, "remaining": 1, "limit": 0, "reply_limit": 6}, self.status().json())
+        with patch.object(neo, "WEEKLY_SESSIONS", 2):
+            self.assertEqual({"available": True, "remaining": 2, "limit": 2, "reply_limit": 6}, self.status().json())
         self.assertFalse(self.status("unit-2").json()["available"])
         for change in ({"CLERK_QA_SUBJECTS": "someone-else"}, {"NEO_PILOT_ENABLED": "false"}, {"NEO_SIMLI_FACE_ID": ""}):
             with patch.dict(os.environ, change):
@@ -77,6 +79,14 @@ class NeoPracticeTests(unittest.TestCase):
         self.clock += neo.TICKET_SECONDS + 1
         self.assertEqual(410, self.start(stale).status_code)
 
+    def test_no_weekly_limit_for_now(self):
+        self.assertEqual(0, neo.WEEKLY_SESSIONS)  # user, 2026-12-04: no weekly limit while testing
+        for _ in range(4):
+            self.run_session(180)
+        self.assertEqual(1, self.status().json()["remaining"])
+        self.ticket()
+
+    @patch.object(neo, "WEEKLY_SESSIONS", 2)
     def test_two_conversations_a_week_and_failed_starts_are_free(self):
         self.run_session(10)  # dropped at once: does not use up the week
         self.assertEqual(2, self.status().json()["remaining"])
@@ -90,6 +100,7 @@ class NeoPracticeTests(unittest.TestCase):
         self.clock += neo.WEEK_SECONDS + 1
         self.assertEqual(2, self.status().json()["remaining"])
 
+    @patch.object(neo, "WEEKLY_SESSIONS", 2)
     def test_tickets_issued_together_cannot_exceed_the_week(self):
         tickets = [self.ticket() for _ in range(3)]
         self.assertEqual([200, 200, 409], [self.start(ticket).status_code for ticket in tickets])
@@ -99,7 +110,7 @@ class NeoPracticeTests(unittest.TestCase):
         ticket = self.ticket()
         self.providers.side_effect = HTTPException(503, neo.UNAVAILABLE)
         self.assertEqual(503, self.start(ticket).status_code)
-        self.assertEqual(2, self.status().json()["remaining"])
+        self.assertEqual(1, self.status().json()["remaining"])
         self.providers.side_effect = None
         self.assertEqual(200, self.start(ticket).status_code)
 
@@ -124,7 +135,6 @@ class NeoPracticeTests(unittest.TestCase):
         self.assertIn("You are an AI", neo.PROMPT)
         self.assertIn("Never comment on pronunciation", neo.PROMPT)
         self.assertEqual({"unit-1": "a1"}, neo.NEO_UNITS)
-        self.assertEqual(2, neo.WEEKLY_SESSIONS)
 
 
 if __name__ == "__main__":
