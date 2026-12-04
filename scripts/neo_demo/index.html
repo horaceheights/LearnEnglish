@@ -73,6 +73,9 @@
     <h2>Simli <small>cheaper face</small></h2>
     <div class="stage"><span>Not started</span><video autoplay playsinline></video><audio autoplay></audio></div>
     <div class="row">
+      <label>Talks with<select data-engine></select></label>
+    </div>
+    <div class="row">
       <label>Face<select data-face></select></label>
       <label>Voice<select data-voice></select></label>
       <label>Talking<select data-mode><option value="hold">Hold to talk</option><option value="open">Hands-free</option></select></label>
@@ -227,7 +230,7 @@ class Panel {
       this.clock = setInterval(() => {
         const seconds = (performance.now() - this.began) / 1000;
         this.time.textContent = `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-        this.cost.textContent = '$' + (seconds / 60 * (config.cost_per_minute[this.id] || 0)).toFixed(2);
+        this.cost.textContent = '$' + (seconds / 60 * (this.costPerMinute ?? config.cost_per_minute[this.id] ?? 0)).toFixed(2);
       }, 500);
       const limit = this.maxSeconds && this.maxSeconds < 600 ? ` This plan ends the session after ${this.maxSeconds} seconds.` : '';
       this.say(this.micStream ? 'Live. Say hello to Neo.' + limit : 'Live, but this browser blocked the microphone: Neo cannot hear you. Open the page in Chrome to talk.', this.micStream ? 'ok' : 'bad');
@@ -318,7 +321,8 @@ class AgentPanel extends Panel {
     // The face starts first so Neo's greeting is not lost.
     await this.openFace(session);
     await new Promise((resolve, reject) => {
-      this.socket = new WebSocket(session.signed_url);
+      // A voice bridged by the local server comes as a path on this page's own address.
+      this.socket = new WebSocket(new URL(session.signed_url, location.href.replace(/^http/, 'ws')));
       this.socket.onerror = () => reject(new Error('Could not reach the ElevenLabs agent.'));
       this.socket.onopen = () => {
         const init = { type: 'conversation_initiation_client_data', dynamic_variables: session.dynamic_variables };
@@ -380,7 +384,19 @@ class AgentPanel extends Panel {
 }
 
 class SimliPanel extends AgentPanel {
-  openSession() { return post('/session/simli', { face_id: this.face.value }); }
+  constructor(id) {
+    super(id);
+    this.engine = this.root.querySelector('[data-engine]');
+    this.engine.onchange = () => this.applyEngine();
+  }
+  // The same face with another voice: the course voices belong to ElevenLabs only.
+  applyEngine() {
+    const engine = (config.simli?.engines || []).find((item) => item.id === this.engine.value);
+    this.costPerMinute = engine?.cost; this.voice.disabled = this.engine.value !== 'elevenlabs';
+    const missing = engine?.missing || [];
+    if (!active) this.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
+  }
+  openSession() { return post('/session/simli', { face_id: this.face.value, engine: this.engine.value }); }
   async openFace(session) {
     const { SimliClient, LogLevel } = await import(SIMLI);
     this.simli = new SimliClient(session.simli_token, this.video, this.audio, null, LogLevel.ERROR);
@@ -457,6 +473,8 @@ try {
   fill(panels.liveavatar.face, config.liveavatar.avatars);
   if (config.liveavatar.default_avatar) panels.liveavatar.face.value = config.liveavatar.default_avatar;
   fill(panels.simli.face, config.simli.faces);
+  fill(panels.simli.engine, config.simli.engines);
+  if (!config.simli.missing.length) panels.simli.applyEngine();
   fill(panels.head.face, config.head.faces);
   panels.head.applyMode();
 } catch (error) {

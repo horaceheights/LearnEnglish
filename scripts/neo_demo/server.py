@@ -15,12 +15,13 @@ from pathlib import Path
 
 import httpx
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import neo_common as neo
+import voice_bridge
 
 app = FastAPI(title="Neo avatar demo", docs_url=None, redoc_url=None, openapi_url=None)
 PAGE = Path(__file__).with_name("index.html")
@@ -98,7 +99,12 @@ async def config():
         "cost_per_minute": neo.COST_PER_MINUTE,
         "liveavatar": {"missing": missing("liveavatar"), "avatars": avatars,
                        "default_avatar": os.getenv("LIVEAVATAR_AVATAR_ID", "")},
-        "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES},
+        "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES,
+                  # Other voices for the same face; each needs its own key.
+                  "engines": [{"id": "elevenlabs", "name": "ElevenLabs (today's Neo)", "cost": neo.COST_PER_MINUTE["simli"]}]
+                  + [{"id": name, "name": engine["name"], "cost": neo.ENGINE_COST_PER_MINUTE[name],
+                      "missing": [] if os.getenv(engine["key"]) else [engine["key"]]}
+                     for name, engine in voice_bridge.ENGINES.items()]},
         "head": {"missing": missing("head"), "faces": neo.HEAD_FACES},
     }
 
@@ -159,12 +165,18 @@ async def stop_liveavatar(payload: LiveAvatarStop):
 
 class SimliStart(BaseModel):
     face_id: str = Field(min_length=1, max_length=80)
+    engine: str = Field(default="elevenlabs", max_length=20)
 
 
 @app.post("/session/simli")
 async def start_simli(payload: SimliStart):
     ready("simli")
-    agent = await agent_id("simli")
+    bridged = voice_bridge.ENGINES.get(payload.engine)
+    if payload.engine != "elevenlabs" and not bridged:
+        raise HTTPException(422, "Unknown voice.")
+    if bridged and not os.getenv(bridged["key"]):
+        raise HTTPException(409, "Missing in backend/.env: " + bridged["key"])
+    agent = None if bridged else await agent_id("simli")
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.SIMLI_API}/compose/token",
                                   headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
@@ -172,12 +184,45 @@ async def start_simli(payload: SimliStart):
                                         "maxSessionLength": neo.MAX_SESSION_SECONDS, "maxIdleTime": 180})
         if token.status_code >= 300:
             provider_error(token, "Simli session token")
+        if bridged:
+            # The page reaches this voice through the local bridge below, in the ElevenLabs message shape.
+            return {"simli_token": token.json()["session_token"], "signed_url": f"/voice/{payload.engine}",
+                    "dynamic_variables": variables()}
         signed = await client.get(f"{neo.ELEVENLABS_API}/v1/convai/conversation/get-signed-url",
                                   headers={"xi-api-key": neo.elevenlabs_key()}, params={"agent_id": agent})
         if signed.status_code != 200:
             provider_error(signed, "ElevenLabs signed URL")
     return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
             "dynamic_variables": variables()}
+
+
+@app.websocket("/voice/{engine}")
+async def voice(socket: WebSocket, engine: str):
+    """Gemini Live or OpenAI Realtime, spoken to the page like an ElevenLabs agent."""
+    bridge = voice_bridge.BRIDGES.get(engine)
+    # Loopback pages only: this socket starts a paid conversation.
+    origin = socket.headers.get("origin", "")
+    if not bridge or not re.fullmatch(r"http://(127\.0\.0\.1|localhost):\d+", origin):
+        await socket.close(code=1008)
+        return
+    await socket.accept()
+
+    async def receive():
+        return await socket.receive_json()
+
+    try:
+        await bridge(receive, socket.send_json, variables())
+    except WebSocketDisconnect:
+        return
+    except Exception as error:  # provider text only; keys are never echoed
+        try:
+            await socket.send_json({"type": "client_error", "message": f"{type(error).__name__}: {str(error)[:200]}"})
+        except Exception:
+            pass
+    try:
+        await socket.close()
+    except Exception:
+        pass
 
 
 @app.post("/session/head")
