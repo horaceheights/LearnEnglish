@@ -5,14 +5,14 @@ Neo is a live talking face a learner can practise with after a unit's lessons. T
 ## What the learner sees
 
 - A card "Practica la Unidad 1 con Neo" on the Unit 1 lesson list and after the unit's last lesson. It says Neo is an AI.
-- The button opens the Neo page in the phone's **browser tab** (Chrome on Android, Safari on iPhone). The browser asks for the microphone.
+- The button opens Neo **inside the app** (user decision 2026-12-04), in a full-screen web view with a Cerrar button; the app asks for the microphone. On a build made before the web view was added, it opens in the phone's browser tab instead.
 - Neo greets, talks about Unit 1 content only, and closes with one strength and one next step after 6 replies or 4 minutes.
 - Hands-free by default; a "hold to talk" switch is on the page.
 - No weekly limit while the pilot is tested (user, 2026-12-04). The two-a-week allowance chosen on 2026-12-03 for paying learners is switched off with `WEEKLY_SESSIONS = 0` in `backend/app/neo_practice.py`; set it back to 2 to restore it. When a limit is on, a conversation that drops in its first 30 seconds does not count.
 
-## Why a browser tab
+## In the app, with a browser fallback
 
-The app has no WebRTC or web-view library. Adding one needs a new native build and an app-version change. The page runs in the browser the phone already has, so the pilot ships as an ordinary Preview update. An in-app screen can replace it in the next native build (phase 7) if the pilot is approved.
+The first pilot (2026-12-03) opened Neo in a browser tab so it could ship without a native build. The user expected it inside the app, so `react-native-webview` was added on 2026-12-04; that needs a native Preview build. The same server page is shown either way. The library is looked up optionally (`mobile/src/neoWebView.ts`) and never imported at load, so an update cannot crash a build that lacks it. The web view may only stay on the server that issued the ticket.
 
 ## How it works
 
