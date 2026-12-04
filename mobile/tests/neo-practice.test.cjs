@@ -48,6 +48,9 @@ test('the entry is Preview-only; Neo opens inside the app, or in a browser tab o
  assert.doesNotMatch(entry+screen+native,/^import .*react-native-webview/m);
  assert.match(entry,/page \? \(require\('\.\/NeoPracticeScreen'\)/);
  assert.match(screen,/require\('react-native-webview'\)/);
+ // The page is a video call that fills the screen; its hang-up asks the app to close.
+ assert.match(screen,/onMessage=\{event => \{ if \(event\.nativeEvent\.data === 'close'\) onClose\(\); \}\}/);
+ assert.match(screen,/onRequestClose=\{onClose\}/);
  assert.match(native,/TurboModuleRegistry\.get\('RNCWebViewModule'\)/);
  assert.match(screen,/onShouldStartLoadWithRequest=\{request => neoSameOrigin\(request\.url, API_BASE_URL\)\}/);
  const api=read('src/neoApi.ts');

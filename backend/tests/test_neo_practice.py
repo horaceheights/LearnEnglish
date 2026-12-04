@@ -126,6 +126,9 @@ class NeoPracticeTests(unittest.TestCase):
         self.assertEqual("no-store", page.headers["cache-control"])
         self.assertIn("Neo es una IA", page.text)
         self.assertIn("simli-client@3.2.0", page.text)  # pinned, never a floating version
+        # A video call: hang up, mute, hold-to-talk and subtitles, and the app screen closes on request.
+        for control in ('id="finish"', 'id="mute"', 'id="hold"', 'id="cc"', "ReactNativeWebView?.postMessage('close')"):
+            self.assertIn(control, page.text)
         with patch.dict(os.environ, {"NEO_PILOT_ENABLED": "false"}):
             self.assertEqual(503, self.start("x" * 40).status_code)
         body = neo.agent_body("voice")
