@@ -5,7 +5,7 @@ Neo is a live talking face a learner can practise with after a unit's lessons. T
 ## What the learner sees
 
 - A card "Practica la Unidad 1 con Neo" on the Unit 1 lesson list and after the unit's last lesson. It says Neo is an AI.
-- The button opens Neo **inside the app** (user decision 2026-12-04), in a full-screen web view with a Cerrar button; the app asks for the microphone. On a build made before the web view was added, it opens in the phone's browser tab instead.
+- The button opens Neo **inside the app** (user decision 2026-12-04) as a **video call** (user request 2026-12-04): a dark contact screen with a green call button, then Neo's face filling the screen with his name and call time on top, subtitles, and round controls for microphone, hold-to-talk, subtitles and a red hang-up. The app asks for the microphone. Hanging up or Android's back button returns to the lesson list. On a build made before the web view was added, it opens in the phone's browser tab instead.
 - Neo greets, talks about Unit 1 content only, and closes with one strength and one next step after 6 replies or 4 minutes.
 - Hands-free by default; a "hold to talk" switch is on the page.
 - No weekly limit while the pilot is tested (user, 2026-12-04). The two-a-week allowance chosen on 2026-12-03 for paying learners is switched off with `WEEKLY_SESSIONS = 0` in `backend/app/neo_practice.py`; set it back to 2 to restore it. When a limit is on, a conversation that drops in its first 30 seconds does not count.
