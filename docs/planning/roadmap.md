@@ -289,6 +289,18 @@ application code.
 
 ---
 
+## Optional end-of-lesson dictation
+
+User decision 2026-12-03: after every lesson, an optional dictation on paper read by
+the camera. Rules: [guardrails](../product/project-guardrails.md#optional-end-of-lesson-dictation--approved-2026-12-03);
+operations: [`../operations/lesson-dictation.md`](../operations/lesson-dictation.md).
+
+- [x] Offer, three-line session, profile switch and server grading (OpenRouter `google/gemini-2.5-flash`)
+- [ ] New native Preview build with the camera, then the user's phone test (OTA alone never shows it)
+- [ ] Production only after that phone test
+
+---
+
 ## P3 — Learning intelligence and adaptive review
 
 - [ ] Track mastery per vocabulary item

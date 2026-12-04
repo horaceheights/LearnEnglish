@@ -5,20 +5,28 @@ import { readTutorSpeech } from './tutorSpeechStream';
 import type { TutorContext, TutorTransport } from './lessonTutor';
 import { tutorVoiceIntent } from './tutorPresentation';
 
-async function request<T>(path: string, body: object, signal: AbortSignal | undefined, read: (response: Response, check: () => void) => Promise<T>, service: 'tutor' | 'practice' = 'tutor') {
+const MESSAGES = {
+  tutor: { signIn: 'Inicia sesión para hablar con el tutor.', offline: 'No pudimos conectar con el tutor. Revisa tu conexión e inténtalo otra vez.',
+    signInAgain: 'Vuelve a iniciar sesión para hablar con el tutor.', failed: 'No pudimos conectar con el tutor.' },
+  dictation: { signIn: 'Inicia sesión para hacer el dictado.', offline: 'No pudimos enviar la foto. Revisa tu conexión e inténtalo otra vez.',
+    signInAgain: 'Vuelve a iniciar sesión para hacer el dictado.', failed: 'No pudimos revisar la foto. Inténtalo otra vez.' },
+};
+
+async function request<T>(path: string, body: object, signal: AbortSignal | undefined, read: (response: Response, check: () => void) => Promise<T>, service: 'tutor' | 'practice' | 'dictation' = 'tutor') {
+  const say = MESSAGES[service === 'dictation' ? 'dictation' : 'tutor'];
   const check = captureAccountIdentity();
   const headers = await accountHeaders();
   check();
-  if (!headers.Authorization) throw new Error('Inicia sesión para hablar con el tutor.');
+  if (!headers.Authorization) throw new Error(say.signIn);
   const response = await fetch(`${API_BASE_URL}/api/account/${service}/${path}`, {
     method: 'POST', headers: { ...headers, 'X-App-Key': APP_API_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify(body), signal,
-  }).catch(() => { throw new Error('No pudimos conectar con el tutor. Revisa tu conexión e inténtalo otra vez.'); });
+  }).catch(() => { throw new Error(say.offline); });
   check();
   if (!response.ok) {
-    if (response.status === 401 || response.status === 403) throw new Error('Vuelve a iniciar sesión para hablar con el tutor.');
+    if (response.status === 401 || response.status === 403) throw new Error(say.signInAgain);
     const payload = await response.json().catch(() => ({}));
-    throw new Error(typeof payload.detail === 'string' ? payload.detail : 'No pudimos conectar con el tutor.');
+    throw new Error(typeof payload.detail === 'string' ? payload.detail : say.failed);
   }
   const result = await read(response, check);
   check();
@@ -40,3 +48,12 @@ export async function transcribePractice(context: TutorContext, audio: string, f
 }
 export const speakPractice = (context: TutorContext, text: string, signal: AbortSignal, onAudio: (audio: string) => void) =>
   request('speech', { ...context, text }, signal, (response, check) => readTutorSpeech(response, signal, check, onAudio), 'practice');
+
+export type DictationWord = { text: string; ok: boolean };
+export type DictationGrade = {
+  legible: boolean; correct: boolean; transcription: string; expected: string;
+  expected_words: DictationWord[]; written_words: DictationWord[];
+};
+export type DictationRequest = { lesson_id: string; content_revision: number; slide_id: string; asset_id: string; image: string };
+export const gradeDictation = (body: DictationRequest, signal?: AbortSignal): Promise<DictationGrade> =>
+  request('grade', body, signal, response => response.json(), 'dictation');

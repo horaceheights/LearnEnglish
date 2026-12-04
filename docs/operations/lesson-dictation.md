@@ -1,0 +1,37 @@
+# Lesson dictation
+
+Optional step after every lesson (approved 2026-12-03). Product rules live in the
+[guardrails](../product/project-guardrails.md#optional-end-of-lesson-dictation--approved-2026-12-03).
+
+## Flow
+
+1. The app picks up to three taught, recorded lines (`mobile/src/dictation/dictationItems.ts`) and plays each one from the course audio.
+2. The learner writes it on paper and taps `Ya lo escribí`. The camera opens (`expo-image-picker`); the photo is resized to 1280 px on its longest side as JPEG quality 0.6 (`expo-image-manipulator`).
+3. The app posts `{lesson_id, content_revision, slide_id, asset_id, image}` to `POST /api/account/dictation/grade` with the learner's Clerk token (`mobile/src/tutorApi.ts`).
+4. The server (`backend/app/lesson_dictation.py`) finds the expected line in canonical content, asks the model only to transcribe the handwriting, and compares the words itself.
+
+## Configuration (Render)
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `OPENROUTER_API_KEY` | none | Shared with the tutor. Without it the endpoint returns 503. |
+| `LESSON_TUTOR_ENABLED` | `true` | The shared OpenRouter client honours the tutor switch, so `false` also stops dictation. |
+| `LESSON_DICTATION_ENABLED` | `true` | Dictation's own kill switch. |
+| `OPENROUTER_DICTATION_MODEL` | `google/gemini-2.5-flash` | Vision model that reads the photo. |
+
+No new variable is required to launch.
+
+## Limits and cost
+
+- One model call per photo, about 1,300 input tokens and under 100 output tokens. On Gemini 2.5 Flash, that is roughly a tenth of a US cent. A full three-line run is usually three to six calls.
+- Each photo counts against the shared per-account AI quota (20 per minute, 180 per day, in process memory). Invalid requests are rejected before the quota is charged or the provider is called.
+- The quota is not a billing ceiling. Keep a spending limit on the OpenRouter key.
+- Images are capped at 2 MiB decoded and must be JPEG. Requests use `temperature 0`, `max_tokens 200`, structured JSON output and `provider.data_collection: deny`.
+
+## Privacy
+
+The photo and the transcription are never stored. They only pass through OpenRouter and the model provider. The privacy page's "Dictado opcional" paragraph (`backend/app/legal.py`) says so, and `backend/tests/test_legal.py` pins it.
+
+## Release
+
+The camera modules and the camera permission need a native build. OTA updates to older builds hide the offer, because the modules are looked up optionally. Test on a new Preview build before any Production promotion.
