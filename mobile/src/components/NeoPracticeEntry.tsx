@@ -3,7 +3,7 @@ import { AppState, StyleSheet } from 'react-native';
 import * as Updates from 'expo-updates';
 import * as WebBrowser from 'expo-web-browser';
 import { neoLink, neoStatus } from '../neoApi';
-import { NEO_COPY, neoCanStart, neoText, neoUnitNumber, neoVisible, type NeoStatus } from '../neoPractice';
+import { NEO_COPY, neoCanStart, neoCountLine, neoText, neoUnitNumber, neoVisible, type NeoStatus } from '../neoPractice';
 import { colors, spacing } from '../theme';
 import { AppText, Button, Card, Chip } from '../ui';
 import { spanishOrEnglish } from '../uiText';
@@ -28,7 +28,7 @@ export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
     return () => listener.remove();
   }, [preview, refresh]);
   if (!preview || !neoVisible(status)) return null;
-  const values = { n: neoUnitNumber(unitId), remaining: status!.remaining, limit: status!.limit };
+  const values = { n: neoUnitNumber(unitId) };
   const open = async () => {
     setOpening(true); setError(false);
     try {
@@ -42,7 +42,7 @@ export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
     <AppText accessibilityRole="header" variant="title">{neoText(copy.title, values)}</AppText>
     <AppText color={colors.ink.secondary}>{copy.body}</AppText>
     <Button disabled={disabled || opening || !neoCanStart(status)} label={opening ? copy.opening : copy.button} onPress={() => { void open(); }} variant="tonal" />
-    <AppText color={colors.ink.muted} variant="caption">{neoText(neoCanStart(status) ? copy.left : copy.none, values)} {copy.note}</AppText>
+    <AppText color={colors.ink.muted} variant="caption">{[neoCountLine(status, copy), copy.note].filter(Boolean).join(' ')}</AppText>
     {error ? <AppText color={colors.ink.secondary} variant="caption">{copy.error}</AppText> : null}
   </Card>;
 }
