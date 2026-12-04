@@ -49,7 +49,7 @@ export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
     <AppText color={colors.ink.secondary}>{copy.body}</AppText>
     <Button disabled={disabled || opening || !neoCanStart(status)} label={opening ? copy.opening : copy.button} onPress={() => { void open(); }} variant="tonal" />
     <AppText color={colors.ink.muted} variant="caption">{[neoCountLine(status, copy), copy.note].filter(Boolean).join(' ')}</AppText>
-    {Screen ? <Screen url={page} title={neoText(copy.title, values)} closeLabel={copy.close} onClose={close} /> : null}
+    {Screen ? <Screen url={page} title={neoText(copy.title, values)} onClose={close} /> : null}
     {error ? <AppText color={colors.ink.secondary} variant="caption">{copy.error}</AppText> : null}
   </Card>;
 }

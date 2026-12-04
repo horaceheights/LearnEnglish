@@ -13,12 +13,12 @@ export function neoAfterLesson(lesson: UnitLesson, catalog: UnitLesson[]) {
 }
 export const neoUnitNumber = (unitId: string) => unitId.match(/\d+/)?.[0] || '';
 export const NEO_COPY = {
-  es: { chip: 'PRUEBA · NEO', title: 'Practica la Unidad {n} con Neo', button: 'Hablar con Neo', opening: 'Abriendo…', close: 'Cerrar',
+  es: { chip: 'PRUEBA · NEO', title: 'Practica la Unidad {n} con Neo', button: 'Llamar a Neo', opening: 'Abriendo…',
     body: 'Neo es una IA. Conversa unos minutos en inglés sobre lo que aprendiste. No cambia tu progreso.',
     left: 'Te quedan {remaining} de {limit} conversaciones esta semana.', none: 'Ya usaste tus {limit} conversaciones de esta semana.',
     note: 'Neo necesita tu micrófono.',
     error: 'No pudimos abrir a Neo. Revisa tu conexión e inténtalo otra vez.' },
-  en: { chip: 'TRIAL · NEO', title: 'Practice Unit {n} with Neo', button: 'Talk to Neo', opening: 'Opening…', close: 'Close',
+  en: { chip: 'TRIAL · NEO', title: 'Practice Unit {n} with Neo', button: 'Call Neo', opening: 'Opening…',
     body: 'Neo is an AI. Talk for a few minutes in English about what you learned. It does not change your progress.',
     left: 'You have {remaining} of {limit} conversations left this week.', none: 'You have used your {limit} conversations this week.',
     note: 'Neo needs your microphone.',
