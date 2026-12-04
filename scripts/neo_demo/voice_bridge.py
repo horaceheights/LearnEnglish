@@ -1,0 +1,185 @@
+"""Cheaper voices for the Neo demo: Gemini Live and OpenAI Realtime behind the page's own protocol.
+
+The demo page talks to an ElevenLabs agent over a WebSocket. Each bridge here speaks that same
+small protocol to the page and the provider's protocol upstream, so the same face (Simli, 16 kHz
+audio) can be compared with three voices. Local evaluation only; keys never leave this process.
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import json
+import math
+import os
+from array import array
+
+import websockets
+
+import neo_common as neo
+
+GEMINI_MODEL = os.getenv("NEO_DEMO_GEMINI_MODEL", "gemini-3.8-live")
+GEMINI_VOICE = os.getenv("NEO_DEMO_GEMINI_VOICE", "Puck")
+OPENAI_MODEL = os.getenv("NEO_DEMO_OPENAI_MODEL", "gpt-realtime-2.1-mini")
+OPENAI_VOICE = os.getenv("NEO_DEMO_OPENAI_VOICE", "cedar")
+OPENAI_TRANSCRIBE = os.getenv("NEO_DEMO_OPENAI_TRANSCRIBE", "gpt-4o-mini-transcribe")
+ENGINES = {
+    "gemini": {"name": f"Gemini Live ({GEMINI_MODEL})", "key": "GEMINI_API_KEY"},
+    "openai": {"name": f"OpenAI Realtime ({OPENAI_MODEL})", "key": "OPENAI_API_KEY"},
+}
+
+
+class Resampler:
+    """Streaming linear resampling of 16-bit mono PCM; keeps its place between chunks."""
+
+    def __init__(self, source: int, target: int):
+        self.step, self.position, self.last, self.rest = source / target, 0.0, 0, b""
+
+    def feed(self, pcm: bytes) -> bytes:
+        data = self.rest + pcm
+        self.rest = data[len(data) // 2 * 2:]
+        samples = array("h")
+        samples.frombytes(data[:len(data) // 2 * 2])
+        count, position, out = len(samples), self.position, array("h")
+        if not count:
+            return b""
+        while position < count - 1:
+            index = math.floor(position)
+            before = self.last if index < 0 else samples[index]
+            out.append(int(before + (samples[index + 1] - before) * (position - index)))
+            position += self.step
+        self.position, self.last = position - count, samples[-1]
+        return out.tobytes()
+
+
+def instructions(variables: dict, photos: str = "") -> str:
+    prompt = neo.PROMPT
+    if photos:
+        prompt = prompt.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + photos
+    for name, value in variables.items():
+        prompt = prompt.replace("{{" + name + "}}", str(value))
+    first = neo.FIRST_MESSAGE.replace("{{unit_title}}", str(variables.get("unit_title", "your unit")))
+    return prompt + f'\n\nStart the call yourself by saying exactly: "{first}"'
+
+
+def audio_event(pcm16k: bytes) -> dict:
+    return {"type": "audio", "audio_event": {"audio_base_64": base64.b64encode(pcm16k).decode()}}
+
+
+READY = {"type": "conversation_initiation_metadata", "conversation_initiation_metadata_event": {
+    "agent_output_audio_format": "pcm_16000", "user_input_audio_format": "pcm_16000"}}
+
+
+async def gemini(receive, send, variables: dict, photos: str = ""):
+    """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
+    url = ("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta."
+           "GenerativeService.BidiGenerateContent?key=" + os.environ["GEMINI_API_KEY"])
+    async with websockets.connect(url, max_size=None) as upstream:
+        await upstream.send(json.dumps({"setup": {
+            "model": "models/" + GEMINI_MODEL,
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}},
+            "systemInstruction": {"parts": [{"text": instructions(variables, photos)}]},
+            "inputAudioTranscription": {}, "outputAudioTranscription": {},
+        }}))
+        first = json.loads(await upstream.recv())
+        if "setupComplete" not in first:
+            raise RuntimeError("Gemini Live refused the setup: " + json.dumps(first)[:300])
+        await send(READY)
+        await upstream.send(json.dumps({"realtimeInput": {"text": "The call has started. Greet the learner now."}}))
+        down = Resampler(24000, 16000)
+
+        async def to_page():
+            heard, said = "", ""
+            async for raw in upstream:
+                content = json.loads(raw).get("serverContent") or {}
+                if (content.get("inputTranscription") or {}).get("text"):
+                    heard += content["inputTranscription"]["text"]
+                parts = (content.get("modelTurn") or {}).get("parts") or []
+                if parts and heard.strip():
+                    await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": heard.strip()}})
+                    heard = ""
+                for part in parts:
+                    data = (part.get("inlineData") or {}).get("data")
+                    if data:
+                        await send(audio_event(down.feed(base64.b64decode(data))))
+                if (content.get("outputTranscription") or {}).get("text"):
+                    said += content["outputTranscription"]["text"]
+                    if photos:  # the page moves the photo as soon as Neo names the next one
+                        await send({"type": "agent_partial", "text": said})
+                if content.get("interrupted"):
+                    await send({"type": "interruption"})
+                if (content.get("turnComplete") or content.get("interrupted")) and said.strip():
+                    await send({"type": "agent_response", "agent_response_event": {"agent_response": said.strip()}})
+                    said = ""
+
+        async def to_provider():
+            while True:
+                message = await receive()
+                if message.get("user_audio_chunk"):
+                    await upstream.send(json.dumps({"realtimeInput": {"audio": {
+                        "data": message["user_audio_chunk"], "mimeType": "audio/pcm;rate=16000"}}}))
+
+        await first_done(to_page(), to_provider())
+
+
+async def openai(receive, send, variables: dict, photos: str = ""):
+    url = "wss://api.openai.com/v1/realtime?model=" + OPENAI_MODEL
+    headers = {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]}
+    async with websockets.connect(url, additional_headers=headers, max_size=None) as upstream:
+        pcm = {"type": "audio/pcm", "rate": 24000}
+        await upstream.send(json.dumps({"type": "session.update", "session": {
+            "type": "realtime", "instructions": instructions(variables, photos), "output_modalities": ["audio"],
+            "audio": {"input": {"format": pcm, "transcription": {"model": OPENAI_TRANSCRIBE, "language": "en"},
+                                "turn_detection": {"type": "server_vad", "silence_duration_ms": 700}},
+                      "output": {"format": pcm, "voice": OPENAI_VOICE}},
+        }}))
+        await send(READY)
+        await upstream.send(json.dumps({"type": "response.create"}))
+        down, up = Resampler(24000, 16000), Resampler(16000, 24000)
+
+        async def to_page():
+            said = ""
+            async for raw in upstream:
+                event = json.loads(raw)
+                kind = event.get("type", "")
+                if kind == "response.output_audio.delta":
+                    await send(audio_event(down.feed(base64.b64decode(event["delta"]))))
+                elif kind == "response.output_audio_transcript.delta":
+                    said += event.get("delta", "")
+                    if photos:  # the page moves the photo as soon as Neo names the next one
+                        await send({"type": "agent_partial", "text": said})
+                elif kind == "response.created":
+                    said = ""
+                elif kind == "response.output_audio_transcript.done":
+                    await send({"type": "agent_response", "agent_response_event": {"agent_response": event.get("transcript", "")}})
+                elif kind == "conversation.item.input_audio_transcription.completed":
+                    await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": event.get("transcript", "")}})
+                elif kind == "input_audio_buffer.speech_started":
+                    await send({"type": "interruption"})
+                elif kind == "error":
+                    await send({"type": "client_error", "message": json.dumps(event.get("error"))[:300]})
+
+        async def to_provider():
+            while True:
+                message = await receive()
+                if message.get("user_audio_chunk"):
+                    audio = up.feed(base64.b64decode(message["user_audio_chunk"]))
+                    await upstream.send(json.dumps({"type": "input_audio_buffer.append",
+                                                    "audio": base64.b64encode(audio).decode()}))
+
+        await first_done(to_page(), to_provider())
+
+
+async def first_done(*jobs):
+    """Run both directions until either side ends, then stop the other."""
+    tasks = [asyncio.ensure_future(job) for job in jobs]
+    try:
+        done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        for task in done:
+            task.result()
+    finally:
+        for task in tasks:
+            task.cancel()
+
+
+BRIDGES = {"gemini": gemini, "openai": openai}
