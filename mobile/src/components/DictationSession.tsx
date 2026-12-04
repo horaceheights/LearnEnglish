@@ -35,6 +35,8 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
   const [grade, setGrade] = useState<DictationGrade | null>(null);
   const [results, setResults] = useState<boolean[]>([]);
   const request = useRef<AbortController | null>(null);
+  // The camera backgrounds the app; coming back must not replay the line over the grading.
+  const scanning = useRef(false);
   const item = items[index];
   const landscape = width > height;
   const mascot = Math.min(landscape ? height * .3 : width * .34, 132);
@@ -48,7 +50,7 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
     } catch { /* A missing clip leaves the replay button to try again. */ }
   }, [item, player]);
 
-  useEffect(() => { if (step === 'listen' && active) play(); }, [index, step === 'listen', active]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (step === 'listen' && active && !scanning.current) play(); }, [index, step === 'listen', active]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!active) stopAudio(); }, [active, stopAudio]);
   useEffect(() => () => { request.current?.abort(); stopAudio(); }, [stopAudio]);
 
@@ -62,7 +64,8 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
     if (!item) return;
     stopAudio();
     let photo;
-    try { photo = await takeDictationPhoto(); } catch { photo = { cancelled: true as const }; }
+    scanning.current = true;
+    try { photo = await takeDictationPhoto(); } catch { photo = { cancelled: true as const }; } finally { scanning.current = false; }
     if ('denied' in photo) { setStep('denied'); return; }
     if ('cancelled' in photo) return;
     setStep('grading');
