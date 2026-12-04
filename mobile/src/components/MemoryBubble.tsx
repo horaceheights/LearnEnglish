@@ -19,7 +19,8 @@ export function MemoryBubble({ bubble, onLoad }: { bubble: MemoryBubbleData; onL
   };
   const layout = memoryBubbleLayout(frame.width, frame.height, bubble.direction);
   const personSource = lessonOptionImageSource(bubble.person);
-  const resolved = Image.resolveAssetSource(personSource);
+  // Optional call: the native test harness stands in for Image with a bare host name.
+  const resolved = Image.resolveAssetSource?.(personSource);
   const aspect = resolved?.width && resolved?.height ? resolved.width / resolved.height : 3 / 2;
   const crop = personCrop(layout.person.size, aspect, bubble.person_focus, bubble.person_zoom);
 
