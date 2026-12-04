@@ -1,0 +1,772 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.12. Relationship words; three new Gemini Flash photos (c04 the 1995 wedding of Ana's parents, c06 Sofia and her boyfriend, c07 Ana's parents today) and A1+ 6's Diego. The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-12.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-12",
+    "title": "1.12 They are married",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-12",
+    "lesson_title": "They are married",
+    "sub_lesson_id": "1.12",
+    "sub_lesson_title": "They are married",
+    "goal": "Talk about relationships (Ana's parents are married. / Sofia's boyfriend is funny. / Diego is single.).",
+    "vocabulary": [
+      "married",
+      "wedding",
+      "boyfriend",
+      "girlfriend",
+      "couple",
+      "single"
+    ],
+    "review_vocabulary": [
+      "Ana",
+      "Sofia",
+      "Diego",
+      "parents",
+      "his",
+      "my",
+      "their",
+      "they",
+      "he",
+      "she",
+      "I",
+      "is",
+      "are",
+      "am",
+      "was",
+      "funny",
+      "shy",
+      "serious",
+      "young",
+      "June",
+      "birthday",
+      "trip",
+      "school",
+      "photo",
+      "this",
+      "What",
+      "Who",
+      "mother",
+      "father",
+      "grandmother",
+      "grandfather",
+      "brothers",
+      "sisters",
+      "sister",
+      "students",
+      "Yes",
+      "No",
+      "It",
+      "in",
+      "we",
+      "friends",
+      "tall",
+      "Are",
+      "Is"
+    ],
+    "grammar_function": "Words only: six relationship words with is/are and the 's of 1.x (Sofia's boyfriend). married and single describe a person (están casados / es soltero), a couple is two people together, and a wedding is the day they got married. Ana's parents (A1+ 1.x) married in June 1995, so Learn shows their wedding in a memory bubble with Ana's mother today. Sofia's boyfriend is a new person (not Luis, who stays her friend). A photo cannot show that someone is single, so single is never a photo option against married and is practised by listening, speaking and building.",
+    "prerequisite": "A2 1.6 funny, shy, serious; A1+ 1.x family words and 's; A2 1.1 was",
+    "speaking_outcome": "MAR-ried is two beats (MA-rid), WED-ding two, COU-ple two, BOY-friend and GIRL-friend stress the first part, SIN-gle two. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "married"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Ana's parents are married."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "wedding"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "Their wedding was in June."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "boyfriend"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "Sofia's boyfriend is funny."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "girlfriend"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "Sofia is his girlfriend."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "couple"
+        ],
+        "models": [
+          {
+            "slide_id": "L5",
+            "text": "They are a couple."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "single"
+        ],
+        "models": [
+          {
+            "slide_id": "L6",
+            "text": "Diego is single."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-married",
+      "text": "Ana's parents are married.",
+      "es": "Los padres de Ana están casados.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-wedding",
+      "text": "Their wedding was in June.",
+      "es": "Su boda fue en junio.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher",
+      "memory": {
+        "person": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+        "direction": "past",
+        "labels": {
+          "es": "junio de 1995",
+          "en": "June 1995",
+          "de": "Juni 1995",
+          "fr": "juin 1995"
+        },
+        "person_focus": [
+          0.6,
+          0.38
+        ],
+        "person_zoom": 3.4
+      }
+    },
+    {
+      "id": "l-boyfriend",
+      "text": "Sofia's boyfriend is funny.",
+      "es": "El novio de Sofía es divertido.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-girlfriend",
+      "text": "Sofia is his girlfriend.",
+      "es": "Sofía es su novia.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "l-couple",
+      "text": "They are a couple.",
+      "es": "Son pareja.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "l-single",
+      "text": "Diego is single.",
+      "es": "Diego es soltero.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "p-married",
+      "text": "Ana's parents are married.",
+      "es": "Los padres de Ana están casados.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "pic-rel",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "action-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "conversational-response": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "reading-load": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them."
+      },
+      "avoid": [
+        "Their wedding was in June."
+      ]
+    },
+    {
+      "id": "p-wedding",
+      "text": "Their wedding was in June.",
+      "es": "Su boda fue en junio.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "pic-rel",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "action-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "conversational-response": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "reading-load": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them."
+      },
+      "avoid": [
+        "Ana's parents are married."
+      ]
+    },
+    {
+      "id": "p-boyfriend",
+      "text": "Sofia's boyfriend is funny.",
+      "es": "El novio de Sofía es divertido.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "pic-rel",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "action-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "conversational-response": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "reading-load": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them."
+      },
+      "avoid": []
+    },
+    {
+      "id": "p-single",
+      "text": "Diego is single.",
+      "es": "Diego es soltero.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "pic-rel",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "action-variety": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "conversational-response": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them.",
+        "reading-load": "A picture bank shows a wedding, a couple, a married couple and a man alone; the sentence names one of them."
+      },
+      "avoid": []
+    },
+    {
+      "id": "t-married",
+      "text": "Ana's parents are married.",
+      "es": "Los padres de Ana están casados.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "t-t-married",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "are",
+        "married"
+      ]
+    },
+    {
+      "id": "t-wedding",
+      "text": "Their wedding was in June.",
+      "es": "Su boda fue en junio.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-wedding",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "t-boyfriend",
+      "text": "Sofia's boyfriend is funny.",
+      "es": "El novio de Sofía es divertido.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-boyfriend",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "boyfriend",
+        "is"
+      ]
+    },
+    {
+      "id": "t-girlfriend",
+      "text": "Sofia is his girlfriend.",
+      "es": "Sofía es su novia.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-girlfriend",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "t-couple",
+      "text": "They are a couple.",
+      "es": "Son pareja.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-couple",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "a",
+        "couple"
+      ]
+    },
+    {
+      "id": "r-boyfriend",
+      "text": "He is Sofia's boyfriend.",
+      "es": "Es el novio de Sofía.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-boyfriend",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "Who is he?",
+      "question_es": "¿Quién es él?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-wedding",
+      "text": "It is their wedding.",
+      "es": "Es su boda.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-wedding",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "What is this photo?",
+      "question_es": "¿Qué es esta foto?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-couple",
+      "text": "Yes, they are a couple.",
+      "es": "Sí, son pareja.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-couple",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "Are they a couple?",
+      "question_es": "¿Son pareja?",
+      "question_speaker": "co-teacher"
+    },
+    {
+      "id": "r-girlfriend",
+      "text": "She is his girlfriend.",
+      "es": "Es su novia.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-girlfriend",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "Who is she?",
+      "question_es": "¿Quién es ella?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-single",
+      "text": "No, he is single.",
+      "es": "No, es soltero.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "r-r-single",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "question": "Is Diego married?",
+      "question_es": "¿Diego está casado?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "h-married",
+      "text": "They are married.",
+      "es": "Están casados.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "heard-married",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets one relationship word against another; the voice decides.",
+        "action-variety": "Listen sets one relationship word against another; the voice decides.",
+        "conversational-response": "Listen sets one relationship word against another; the voice decides.",
+        "reading-load": "Listen sets one relationship word against another; the voice decides."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "h-single",
+      "text": "He is single.",
+      "es": "Es soltero.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "heard-single",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets one relationship word against another; the voice decides.",
+        "action-variety": "Listen sets one relationship word against another; the voice decides.",
+        "conversational-response": "Listen sets one relationship word against another; the voice decides.",
+        "reading-load": "Listen sets one relationship word against another; the voice decides."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "h-couple",
+      "text": "They are a couple.",
+      "es": "Son pareja.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "heard-couple",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets one relationship word against another; the voice decides.",
+        "action-variety": "Listen sets one relationship word against another; the voice decides.",
+        "conversational-response": "Listen sets one relationship word against another; the voice decides.",
+        "reading-load": "Listen sets one relationship word against another; the voice decides."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "h-girlfriend",
+      "text": "She is his girlfriend.",
+      "es": "Es su novia.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "heard-girlfriend",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets one relationship word against another; the voice decides.",
+        "action-variety": "Listen sets one relationship word against another; the voice decides.",
+        "conversational-response": "Listen sets one relationship word against another; the voice decides.",
+        "reading-load": "Listen sets one relationship word against another; the voice decides."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-married",
+      "text": "My parents are married.",
+      "es": "Mis padres están casados.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "are",
+        "married"
+      ]
+    },
+    {
+      "id": "u-boyfriend",
+      "text": "My boyfriend is funny.",
+      "es": "Mi novio es divertido.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "sofia"
+    },
+    {
+      "id": "u-couple",
+      "text": "We are a couple.",
+      "es": "Somos pareja.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "sofia"
+    },
+    {
+      "id": "u-single",
+      "text": "I am single.",
+      "es": "Soy soltero.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "diego"
+    }
+  ],
+  "pool": [
+    {
+      "text": "Ana's parents are single.",
+      "es": "Los padres de Ana son solteros.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "t-t-married",
+      "image_choices": false
+    },
+    {
+      "text": "Ana's parents are young.",
+      "es": "Los padres de Ana son jóvenes.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "t-t-married",
+      "image_choices": false
+    },
+    {
+      "text": "Their birthday was in June.",
+      "es": "Su cumpleaños fue en junio.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-wedding",
+      "image_choices": false
+    },
+    {
+      "text": "Their trip was in June.",
+      "es": "Su viaje fue en junio.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-wedding",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia's boyfriend is shy.",
+      "es": "El novio de Sofía es tímido.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-boyfriend",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia's boyfriend is serious.",
+      "es": "El novio de Sofía es serio.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-boyfriend",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia is his mother.",
+      "es": "Sofía es su mamá.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-girlfriend",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia is his grandmother.",
+      "es": "Sofía es su abuela.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-girlfriend",
+      "image_choices": false
+    },
+    {
+      "text": "They are brothers.",
+      "es": "Son hermanos.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-couple",
+      "image_choices": false
+    },
+    {
+      "text": "They are sisters.",
+      "es": "Son hermanas.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "t-t-couple",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, they are brothers.",
+      "es": "Sí, son hermanos.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-couple",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, they are sisters.",
+      "es": "Sí, son hermanas.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-couple",
+      "image_choices": false
+    },
+    {
+      "text": "She is his mother.",
+      "es": "Es su mamá.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-girlfriend",
+      "image_choices": false
+    },
+    {
+      "text": "She is his grandmother.",
+      "es": "Es su abuela.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-girlfriend",
+      "image_choices": false
+    },
+    {
+      "text": "No, he is shy.",
+      "es": "No, es tímido.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "r-r-single",
+      "image_choices": false
+    },
+    {
+      "text": "No, he is tall.",
+      "es": "No, es alto.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "r-r-single",
+      "image_choices": false
+    },
+    {
+      "text": "They are friends.",
+      "es": "Son amigos.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "heard-couple",
+      "image_choices": false
+    },
+    {
+      "text": "He is Sofia's father.",
+      "es": "Es el papá de Sofía.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-boyfriend",
+      "image_choices": false
+    },
+    {
+      "text": "He is Sofia's grandfather.",
+      "es": "Es el abuelo de Sofía.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "r-r-boyfriend",
+      "image_choices": false
+    },
+    {
+      "text": "It is their birthday.",
+      "es": "Es su cumpleaños.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-wedding",
+      "image_choices": false
+    },
+    {
+      "text": "It is their school.",
+      "es": "Es su escuela.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-wedding",
+      "image_choices": false
+    },
+    {
+      "text": "They are single.",
+      "es": "Son solteros.",
+      "image": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+      "kind": "heard-married",
+      "image_choices": false
+    },
+    {
+      "text": "He is married.",
+      "es": "Está casado.",
+      "image": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+      "kind": "heard-single",
+      "image_choices": false
+    },
+    {
+      "text": "She is his sister.",
+      "es": "Es su hermana.",
+      "image": "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp",
+      "kind": "heard-girlfriend",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 11,
+    "Listen": 9,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-married",
+      "t-married",
+      "p-wedding",
+      "t-boyfriend",
+      "r-wedding",
+      "p-boyfriend",
+      "t-girlfriend",
+      "t-couple",
+      "r-girlfriend",
+      "p-single",
+      "r-couple"
+    ],
+    "Listen": [
+      "h-married",
+      "p-wedding",
+      "r-boyfriend",
+      "h-single",
+      "h-girlfriend",
+      "r-wedding",
+      "h-couple",
+      "p-single",
+      "r-single"
+    ],
+    "Speak": [
+      "t-married",
+      "t-wedding",
+      "t-boyfriend",
+      "u-single",
+      "t-girlfriend",
+      "u-boyfriend",
+      "t-couple",
+      "r-girlfriend"
+    ],
+    "Use": [
+      "t-married",
+      "t-boyfriend",
+      "t-wedding",
+      "t-couple",
+      "u-married",
+      "u-couple",
+      "u-single",
+      "t-girlfriend"
+    ]
+  }
+}

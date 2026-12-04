@@ -95,6 +95,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Authored clock evidence and listening boundaries failed.' }
   & node --test tests/photo-timeline.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Yesterday, today, tomorrow photo timeline rules failed.' }
+  & node --test tests/memory-bubble.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Memory bubble rules failed.' }
   & node --test tests/speaker-bubble.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Speaker bubble rules, crop geometry or reviewed photo speakers failed.' }
   & node --test tests/prohibit-sign.test.cjs

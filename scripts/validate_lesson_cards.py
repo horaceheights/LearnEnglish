@@ -3290,6 +3290,10 @@ def validate_registered_courses(warnings: list[str]) -> list[str]:
                     if timeline:
                         # Every day of a Learn photo timeline is a shown photo (2026-11-29).
                         urls.update((timeline.yesterday, timeline.today, timeline.tomorrow))
+                    bubble = getattr(card, "memory_bubble", None)
+                    if bubble:
+                        # A memory bubble's scene and person are shown photos (2026-12-03).
+                        urls.update((bubble.scene, bubble.person))
                     completion = getattr(getattr(card, "mission_game", None), "completion_scene", None)
                     if completion:
                         urls.add(completion.image_url)

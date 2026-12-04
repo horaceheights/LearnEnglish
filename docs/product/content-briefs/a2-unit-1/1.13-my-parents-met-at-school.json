@@ -1,0 +1,674 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.13. Life events; reuses the batch C Gemini Flash photos c02 (Ana at eight at school in Mexico), c04 (the 1995 wedding), c05 (Ana's parents meeting at school in 1988) and c08 (Diego at nine in Spain); no new photo. The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-13.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-13",
+    "title": "1.13 My parents met at school",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-13",
+    "lesson_title": "My parents met at school",
+    "sub_lesson_id": "1.13",
+    "sub_lesson_title": "My parents met at school",
+    "goal": "Tell the main events of a life (Ana's parents met at school. / They got married in nineteen ninety-five. / Diego grew up in Spain.).",
+    "vocabulary": [
+      "met",
+      "got married",
+      "grew up"
+    ],
+    "review_vocabulary": [
+      "Ana",
+      "Diego",
+      "parents",
+      "my",
+      "your",
+      "they",
+      "he",
+      "I",
+      "Did",
+      "did",
+      "Where",
+      "meet",
+      "get",
+      "grow",
+      "Yes",
+      "school",
+      "church",
+      "beach",
+      "park",
+      "party",
+      "Mexico",
+      "Spain",
+      "nineteen",
+      "ninety-five",
+      "in",
+      "at",
+      "a",
+      "the",
+      "are",
+      "married",
+      "lived",
+      "meet"
+    ],
+    "grammar_function": "Words only: three life events with their own past forms. meet → met (se conocieron), get married → got married (se casaron) and grow up → grew up (creció); never meeted, getted or growed. A where/when question keeps meet, get and grow (Where did your parents meet?) and the answer says met, got married, grew up. Ana's parents met at secondary school in Mexico in 1988 and married in June 1995 (1.12); Diego grew up in Spain and Ana in Mexico. Every Learn card is years ago, so each shows a memory bubble with the person today. Listen sets got married against met and changes the place after met and grew up.",
+    "prerequisite": "A2 1.11 had/went and Did…go; A2 1.12 married; A2 1.8 years in words; A1+ 4.x Did…? questions",
+    "speaking_outcome": "met is one beat (MET), got MAR-ried keeps got short and joins it to married, grew UP stresses up. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "met"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Ana's parents met at school."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "got married"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "They got married in nineteen ninety-five."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "grew up"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "Diego grew up in Spain."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "grew up"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "Ana grew up in Mexico."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-met",
+      "text": "Ana's parents met at school.",
+      "es": "Los padres de Ana se conocieron en la escuela.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher",
+      "memory": {
+        "person": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de jóvenes",
+          "en": "as teenagers",
+          "de": "als Jugendliche",
+          "fr": "adolescents"
+        },
+        "person_focus": [
+          0.6,
+          0.38
+        ],
+        "person_zoom": 3.4
+      }
+    },
+    {
+      "id": "l-married",
+      "text": "They got married in nineteen ninety-five.",
+      "es": "Se casaron en mil novecientos noventa y cinco.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher",
+      "memory": {
+        "person": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+        "direction": "past",
+        "labels": {
+          "es": "en 1995",
+          "en": "in 1995",
+          "de": "1995",
+          "fr": "en 1995"
+        },
+        "person_focus": [
+          0.6,
+          0.38
+        ],
+        "person_zoom": 3.4
+      }
+    },
+    {
+      "id": "l-grew",
+      "text": "Diego grew up in Spain.",
+      "es": "Diego creció en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de niño",
+          "en": "as a boy",
+          "de": "als Kind",
+          "fr": "enfant"
+        },
+        "person_focus": [
+          0.63,
+          0.23
+        ],
+        "person_zoom": 2.8
+      }
+    },
+    {
+      "id": "l-ana",
+      "text": "Ana grew up in Mexico.",
+      "es": "Ana creció en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de niña",
+          "en": "as a girl",
+          "de": "als Kind",
+          "fr": "enfant"
+        },
+        "person_focus": [
+          0.4,
+          0.32
+        ],
+        "person_zoom": 3.2
+      }
+    },
+    {
+      "id": "p-met",
+      "text": "Ana's parents met at school.",
+      "es": "Los padres de Ana se conocieron en la escuela.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "pic-life",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "action-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "conversational-response": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "reading-load": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank."
+      },
+      "avoid": [
+        "They got married in a church."
+      ]
+    },
+    {
+      "id": "p-wedding",
+      "text": "They got married in a church.",
+      "es": "Se casaron en una iglesia.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "pic-life",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "action-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "conversational-response": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "reading-load": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank."
+      },
+      "avoid": [
+        "Ana's parents met at school."
+      ]
+    },
+    {
+      "id": "p-diego",
+      "text": "Diego grew up in Spain.",
+      "es": "Diego creció en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "pic-life",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "action-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "conversational-response": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "reading-load": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank."
+      }
+    },
+    {
+      "id": "p-ana",
+      "text": "Ana grew up in Mexico.",
+      "es": "Ana creció en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "pic-life",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "action-variety": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "conversational-response": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank.",
+        "reading-load": "A picture bank shows life events; the sentence names one of them. The school and wedding photos both show Ana's parents, so they never share a bank."
+      }
+    },
+    {
+      "id": "t-met",
+      "text": "Ana's parents met at school.",
+      "es": "Los padres de Ana se conocieron en la escuela.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "t-t-met",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "met",
+        "at"
+      ],
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "t-church",
+      "text": "They got married in a church.",
+      "es": "Se casaron en una iglesia.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-church",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "blanks": [
+        "got",
+        "married"
+      ],
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "t-diego",
+      "text": "Diego grew up in Spain.",
+      "es": "Diego creció en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "t-t-diego",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "grew",
+        "up"
+      ],
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "t-ana",
+      "text": "Ana grew up in Mexico.",
+      "es": "Ana creció en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "t-t-ana",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "r-met",
+      "text": "They met at school.",
+      "es": "Se conocieron en la escuela.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "r-r-met",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Where did your parents meet?",
+      "question_es": "¿Dónde se conocieron tus papás?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "r-church",
+      "text": "They got married in a church.",
+      "es": "Se casaron en una iglesia.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-church",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Where did they get married?",
+      "question_es": "¿Dónde se casaron?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "r-diego",
+      "text": "I grew up in Spain.",
+      "es": "Crecí en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "r-r-diego",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "diego",
+      "question": "Where did you grow up?",
+      "question_es": "¿Dónde creciste?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "r-ana",
+      "text": "Yes, I grew up in Mexico.",
+      "es": "Sí, crecí en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "r-r-ana",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Did you grow up in Mexico?",
+      "question_es": "¿Creciste en México?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which.",
+        "action-variety": "The bank keeps the person and the event; only the place or the event changes, and the photo shows which."
+      }
+    },
+    {
+      "id": "h-met",
+      "text": "They met at school.",
+      "es": "Se conocieron en la escuela.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "heard-met",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets one life event or place against another; the voice decides.",
+        "action-variety": "Listen sets one life event or place against another; the voice decides.",
+        "conversational-response": "Listen sets one life event or place against another; the voice decides.",
+        "reading-load": "Listen sets one life event or place against another; the voice decides."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "h-married",
+      "text": "They got married.",
+      "es": "Se casaron.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "heard-married",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets one life event or place against another; the voice decides.",
+        "action-variety": "Listen sets one life event or place against another; the voice decides.",
+        "conversational-response": "Listen sets one life event or place against another; the voice decides.",
+        "reading-load": "Listen sets one life event or place against another; the voice decides."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "h-grew",
+      "text": "He grew up in Spain.",
+      "es": "Creció en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "heard-grew",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets one life event or place against another; the voice decides.",
+        "action-variety": "Listen sets one life event or place against another; the voice decides.",
+        "conversational-response": "Listen sets one life event or place against another; the voice decides.",
+        "reading-load": "Listen sets one life event or place against another; the voice decides."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-met",
+      "text": "My parents met at school.",
+      "es": "Mis papás se conocieron en la escuela.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "met",
+        "at"
+      ]
+    },
+    {
+      "id": "u-married",
+      "text": "They got married in a church.",
+      "es": "Se casaron en una iglesia.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "got",
+        "married"
+      ]
+    },
+    {
+      "id": "u-diego",
+      "text": "I grew up in Spain.",
+      "es": "Crecí en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "diego",
+      "blanks": [
+        "grew",
+        "up"
+      ]
+    },
+    {
+      "id": "u-ana",
+      "text": "I grew up in Mexico.",
+      "es": "Crecí en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    }
+  ],
+  "pool": [
+    {
+      "text": "Ana's parents met at the beach.",
+      "es": "Los padres de Ana se conocieron en la playa.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "t-t-met",
+      "image_choices": false
+    },
+    {
+      "text": "Ana's parents got married at school.",
+      "es": "Los padres de Ana se casaron en la escuela.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "t-t-met",
+      "image_choices": false
+    },
+    {
+      "text": "They got married at the beach.",
+      "es": "Se casaron en la playa.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-church",
+      "image_choices": false
+    },
+    {
+      "text": "They got married in a park.",
+      "es": "Se casaron en un parque.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-church",
+      "image_choices": false
+    },
+    {
+      "text": "Diego got married in Spain.",
+      "es": "Diego se casó en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "t-t-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Diego grew up in Mexico.",
+      "es": "Diego creció en México.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "t-t-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Ana got married in Mexico.",
+      "es": "Ana se casó en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "t-t-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Ana grew up in Spain.",
+      "es": "Ana creció en España.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "t-t-ana",
+      "image_choices": false
+    },
+    {
+      "text": "They met at the beach.",
+      "es": "Se conocieron en la playa.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "r-r-met",
+      "image_choices": false
+    },
+    {
+      "text": "They met at a party.",
+      "es": "Se conocieron en una fiesta.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "r-r-met",
+      "image_choices": false
+    },
+    {
+      "text": "They got married at the beach.",
+      "es": "Se casaron en la playa.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-church",
+      "image_choices": false
+    },
+    {
+      "text": "They grew up in a church.",
+      "es": "Crecieron en una iglesia.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-church",
+      "image_choices": false
+    },
+    {
+      "text": "I grew up in Mexico.",
+      "es": "Crecí en México.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "I got married in Spain.",
+      "es": "Me casé en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I grew up in Spain.",
+      "es": "Sí, crecí en España.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I got married in Mexico.",
+      "es": "Sí, me casé en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "r-r-ana",
+      "image_choices": false
+    },
+    {
+      "text": "They met at a party.",
+      "es": "Se conocieron en una fiesta.",
+      "image": "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp",
+      "kind": "heard-met",
+      "image_choices": false
+    },
+    {
+      "text": "They met.",
+      "es": "Se conocieron.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "heard-married",
+      "image_choices": false
+    },
+    {
+      "text": "He grew up in Mexico.",
+      "es": "Creció en México.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "heard-grew",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 11,
+    "Listen": 9,
+    "Speak": 8,
+    "Use": 8
+  }
+}

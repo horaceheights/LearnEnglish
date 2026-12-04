@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "e0825b96-48ba-47b4-94a9-3034e4e9fc17",
+  "asset_id": "c08-diego-child-spain",
+  "pack_sha256": "fd746aca1ceaca4b6729286723800ea78c6d0ffeb74539db59789552e0d43ddd",
+  "started_at": "2026-12-04T00:48:49.927512+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThis photo is the scene inside a memory bubble: a moment from the past that a person today remembers. The time must be obvious from the people's ages and clothes alone, with no writing, frame, border, sepia edge or photo-of-a-photo.\n\nImage 1 shows Diego (left) and his brother in a sunny town square in Spain. Create a new photograph of Diego as a boy of nine, about twenty-five years ago: the same face shape, dark eyes and skin tone, short dark wavy hair, no beard, clearly a child of nine. He plays football in the same sunny Spanish town square with the white buildings, iron balconies and an orange tree, kicking a ball and laughing, in a red T-shirt, blue shorts and white sneakers. Two other boys play far behind, out of focus. No writing anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-g07-a86a53af0604c407.webp",
+    "sha256": "a86a53af0604c407c82d1b48964bece550a3c50a50d1c9925fb240b69111f843"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "7w0Sa-OoJeyIqtsPsI76MA",
+  "usage": {
+    "promptTokenCount": 606,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1896,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 348
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038882",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 606,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 10.14,
+  "output": "output/imagegen/unit-1-lesson-v2611/c08-diego-child-spain.png",
+  "sha256": "a220337ceeb94029dc33fd8777fc8876be2c7b17ae72ffdc69cb055516d4cdd2",
+  "byte_count": 1335586,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

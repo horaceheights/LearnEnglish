@@ -1,0 +1,730 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.14. when + past and little; reuses the batch C Gemini Flash photos c01 (Ana at ten with her rabbit), c04 (Ana's mother young at her wedding), c08 (Diego at nine) and c09 (Luis at five, shy); no new photo. The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-14.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-14",
+    "title": "1.14 When I was a child",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-14",
+    "lesson_title": "When I was a child",
+    "sub_lesson_id": "1.14",
+    "sub_lesson_title": "When I was a child",
+    "goal": "Say what life was like as a child (When I was a child, I lived in Mexico. / When Luis was little, he was shy.).",
+    "vocabulary": [
+      "when",
+      "little"
+    ],
+    "review_vocabulary": [
+      "I",
+      "my",
+      "mother",
+      "Ana",
+      "Ana's",
+      "Luis",
+      "Diego",
+      "she",
+      "he",
+      "you",
+      "your",
+      "was",
+      "were",
+      "has",
+      "a",
+      "child",
+      "young",
+      "lived",
+      "live",
+      "had",
+      "have",
+      "played",
+      "went",
+      "long",
+      "short",
+      "hair",
+      "shy",
+      "funny",
+      "tall",
+      "football",
+      "the",
+      "rabbit",
+      "dog",
+      "school",
+      "Mexico",
+      "Spain",
+      "Canada",
+      "in",
+      "to",
+      "Yes",
+      "No",
+      "Where",
+      "Did",
+      "did",
+      "Was"
+    ],
+    "grammar_function": "When + a past sentence, then a comma and another past sentence: When I was a child, I lived in Mexico. Both halves are in the past (was, lived, had, played). When I was a child = cuando era niño or niña; when she was young = cuando era joven; little here means small (pequeño), as in de pequeño, not a little (un poco), so no answer bank contrasts little itself. Every Learn card shows the person today remembering the childhood scene in a memory bubble. Listen sets had against has; was against is and played against plays have no app hint yet, so they stay out of the answer banks, and Diego's football stays on the Learn, photo and build cards. Use and Speak keep to sentences of eight words or fewer.",
+    "prerequisite": "A2 1.1 was; A2 1.9–1.11 lived, played, had, went; A1 hair and personality words",
+    "speaking_outcome": "WHEN I was a CHILD rises a little on child and pauses at the comma; LIT-tle is two beats with a soft t. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "when"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "When I was a child, I lived in Mexico."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "when"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "When my mother was young, she had long hair."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "little"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "When Luis was little, he was shy."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "when"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "When Diego was a child, he played football."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-child",
+      "text": "When I was a child, I lived in Mexico.",
+      "es": "Cuando era niña, vivía en México.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "ana",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de niña",
+          "en": "as a girl",
+          "de": "als Kind",
+          "fr": "enfant"
+        },
+        "person_focus": [
+          0.4,
+          0.32
+        ],
+        "person_zoom": 3.2
+      }
+    },
+    {
+      "id": "l-young",
+      "text": "When my mother was young, she had long hair.",
+      "es": "Cuando mi mamá era joven, tenía el pelo largo.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "ana",
+      "memory": {
+        "person": "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de joven",
+          "en": "when she was young",
+          "de": "als junge Frau",
+          "fr": "jeune"
+        },
+        "person_focus": [
+          0.6,
+          0.38
+        ],
+        "person_zoom": 3.4
+      }
+    },
+    {
+      "id": "l-little",
+      "text": "When Luis was little, he was shy.",
+      "es": "Cuando Luis era pequeño, era tímido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-7-c05-01dd24a92fb6b0b3.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de niño",
+          "en": "as a boy",
+          "de": "als Kind",
+          "fr": "enfant"
+        },
+        "person_focus": [
+          0.51,
+          0.2
+        ],
+        "person_zoom": 3.0
+      }
+    },
+    {
+      "id": "l-diego",
+      "text": "When Diego was a child, he played football.",
+      "es": "Cuando Diego era niño, jugaba al fútbol.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-6-d03-c38f57d7dfd479f0.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de niño",
+          "en": "as a boy",
+          "de": "als Kind",
+          "fr": "enfant"
+        },
+        "person_focus": [
+          0.63,
+          0.23
+        ],
+        "person_zoom": 2.8
+      }
+    },
+    {
+      "id": "p-rabbit",
+      "text": "When Ana was a child, she had a rabbit.",
+      "es": "Cuando Ana era niña, tenía un conejo.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "pic-child",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "action-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "conversational-response": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "reading-load": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's."
+      },
+      "avoid": [
+        "When Ana's mother was young, she had long hair."
+      ]
+    },
+    {
+      "id": "p-mother",
+      "text": "When Ana's mother was young, she had long hair.",
+      "es": "Cuando la mamá de Ana era joven, tenía el pelo largo.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "pic-child",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "action-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "conversational-response": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "reading-load": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's."
+      },
+      "avoid": [
+        "When Ana was a child, she had a rabbit."
+      ]
+    },
+    {
+      "id": "p-luis",
+      "text": "When Luis was little, he was shy.",
+      "es": "Cuando Luis era pequeño, era tímido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "pic-child",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "action-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "conversational-response": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "reading-load": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's."
+      }
+    },
+    {
+      "id": "p-diego",
+      "text": "When Diego was a child, he played football.",
+      "es": "Cuando Diego era niño, jugaba al fútbol.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "pic-child",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "action-variety": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "conversational-response": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's.",
+        "reading-load": "A picture bank shows people as children; the sentence names one of them. Ana and her mother never share a bank, since the app would explain the choice by Ana against Ana's."
+      }
+    },
+    {
+      "id": "t-child",
+      "text": "When I was a child, I lived in Mexico.",
+      "es": "Cuando era niña, vivía en México.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "t-t-child",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "a",
+        "child"
+      ],
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "t-young",
+      "text": "When my mother was young, she had long hair.",
+      "es": "Cuando mi mamá era joven, tenía el pelo largo.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-young",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "was",
+        "young"
+      ],
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "t-little",
+      "text": "When Luis was little, he was shy.",
+      "es": "Cuando Luis era pequeño, era tímido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "t-t-little",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "was",
+        "little"
+      ],
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "t-spain",
+      "text": "When Diego was a child, he lived in Spain.",
+      "es": "Cuando Diego era niño, vivía en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "t-t-spain",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "r-child",
+      "text": "I lived in Mexico.",
+      "es": "Vivía en México.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "r-r-child",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Where did you live when you were a child?",
+      "question_es": "¿Dónde vivías cuando eras niña?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "r-mother",
+      "text": "Yes, she had long hair.",
+      "es": "Sí, tenía el pelo largo.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-mother",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Did your mother have long hair?",
+      "question_es": "¿Tu mamá tenía el pelo largo?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "r-little",
+      "text": "Yes, he was shy.",
+      "es": "Sí, era tímido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "r-r-little",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "question": "Was Luis shy when he was little?",
+      "question_es": "¿Luis era tímido cuando era pequeño?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "r-diego",
+      "text": "I lived in Spain.",
+      "es": "Vivía en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "r-r-diego",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "diego",
+      "question": "Where did you live when you were little?",
+      "question_es": "¿Dónde vivías de pequeño?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "subject-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true.",
+        "action-variety": "Every option keeps the when-half; only the other half changes, and the photo shows which one is true."
+      }
+    },
+    {
+      "id": "h-little",
+      "text": "When Luis was little, he was shy.",
+      "es": "Cuando Luis era pequeño, era tímido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "heard-little",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen keeps the when-half and changes the other; the voice decides.",
+        "action-variety": "Listen keeps the when-half and changes the other; the voice decides.",
+        "conversational-response": "Listen keeps the when-half and changes the other; the voice decides.",
+        "reading-load": "Listen keeps the when-half and changes the other; the voice decides."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "h-hair",
+      "text": "She had long hair.",
+      "es": "Tenía el pelo largo.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "heard-hair",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen keeps the when-half and changes the other; the voice decides.",
+        "action-variety": "Listen keeps the when-half and changes the other; the voice decides.",
+        "conversational-response": "Listen keeps the when-half and changes the other; the voice decides.",
+        "reading-load": "Listen keeps the when-half and changes the other; the voice decides."
+      },
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "h-child",
+      "text": "When I was a child, I lived in Mexico.",
+      "es": "Cuando era niña, vivía en México.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "heard-child",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen keeps the when-half and changes the other; the voice decides.",
+        "action-variety": "Listen keeps the when-half and changes the other; the voice decides.",
+        "conversational-response": "Listen keeps the when-half and changes the other; the voice decides.",
+        "reading-load": "Listen keeps the when-half and changes the other; the voice decides."
+      },
+      "speaker": "ana"
+    },
+    {
+      "id": "u-child",
+      "text": "When I was little, I lived in Mexico.",
+      "es": "Cuando era pequeña, vivía en México.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    },
+    {
+      "id": "u-little",
+      "text": "When I was little, I was shy.",
+      "es": "Cuando era pequeño, era tímido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "luis",
+      "blanks": [
+        "was",
+        "little"
+      ]
+    },
+    {
+      "id": "u-diego",
+      "text": "When I was a child, I played football.",
+      "es": "Cuando era niño, jugaba al fútbol.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "diego"
+    },
+    {
+      "id": "u-rabbit",
+      "text": "When I was little, I had a rabbit.",
+      "es": "Cuando era pequeña, tenía un conejo.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana"
+    },
+    {
+      "id": "u-spain",
+      "text": "When Diego was little, he lived in Spain.",
+      "es": "Cuando Diego era pequeño, vivía en España.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "co-teacher"
+    },
+    {
+      "id": "u-luis",
+      "text": "When Luis was a child, he was shy.",
+      "es": "Cuando Luis era niño, era tímido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-mother",
+      "text": "When she was young, she had long hair.",
+      "es": "Cuando era joven, tenía el pelo largo.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "teacher"
+    }
+  ],
+  "pool": [
+    {
+      "text": "When I was a child, I lived in Spain.",
+      "es": "Cuando era niña, vivía en España.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "t-t-child",
+      "image_choices": false
+    },
+    {
+      "text": "When I was a child, I lived in Canada.",
+      "es": "Cuando era niña, vivía en Canadá.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "t-t-child",
+      "image_choices": false
+    },
+    {
+      "text": "When my mother was young, she had short hair.",
+      "es": "Cuando mi mamá era joven, tenía el pelo corto.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-young",
+      "image_choices": false
+    },
+    {
+      "text": "When my mother was young, she had a dog.",
+      "es": "Cuando mi mamá era joven, tenía un perro.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "t-t-young",
+      "image_choices": false
+    },
+    {
+      "text": "When Luis was little, he was funny.",
+      "es": "Cuando Luis era pequeño, era divertido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "t-t-little",
+      "image_choices": false
+    },
+    {
+      "text": "When Luis was little, he was tall.",
+      "es": "Cuando Luis era pequeño, era alto.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "t-t-little",
+      "image_choices": false
+    },
+    {
+      "text": "When Diego was a child, he lived in Mexico.",
+      "es": "Cuando Diego era niño, vivía en México.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "t-t-spain",
+      "image_choices": false
+    },
+    {
+      "text": "When Diego was a child, he lived in Canada.",
+      "es": "Cuando Diego era niño, vivía en Canadá.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "t-t-spain",
+      "image_choices": false
+    },
+    {
+      "text": "I lived in Spain.",
+      "es": "Vivía en España.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "r-r-child",
+      "image_choices": false
+    },
+    {
+      "text": "I lived in Canada.",
+      "es": "Vivía en Canadá.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "r-r-child",
+      "image_choices": false
+    },
+    {
+      "text": "No, she had short hair.",
+      "es": "No, tenía el pelo corto.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-mother",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, she had short hair.",
+      "es": "Sí, tenía el pelo corto.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "r-r-mother",
+      "image_choices": false
+    },
+    {
+      "text": "No, he was funny.",
+      "es": "No, era divertido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "r-r-little",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, he was tall.",
+      "es": "Sí, era alto.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "r-r-little",
+      "image_choices": false
+    },
+    {
+      "text": "I lived in Mexico.",
+      "es": "Vivía en México.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "I lived in Canada.",
+      "es": "Vivía en Canadá.",
+      "image": "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp",
+      "kind": "r-r-diego",
+      "image_choices": false
+    },
+    {
+      "text": "When Luis was little, he was funny.",
+      "es": "Cuando Luis era pequeño, era divertido.",
+      "image": "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp",
+      "kind": "heard-little",
+      "image_choices": false
+    },
+    {
+      "text": "She has long hair.",
+      "es": "Tiene el pelo largo.",
+      "image": "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp",
+      "kind": "heard-hair",
+      "image_choices": false
+    },
+    {
+      "text": "When I was a child, I lived in Spain.",
+      "es": "Cuando era niña, vivía en España.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "heard-child",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 11,
+    "Listen": 9,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Speak": [
+      "t-little",
+      "u-child",
+      "u-diego",
+      "u-mother",
+      "u-spain",
+      "u-rabbit",
+      "u-luis",
+      "u-little"
+    ],
+    "Use": [
+      "t-little",
+      "u-rabbit",
+      "u-spain",
+      "u-mother",
+      "u-little",
+      "u-diego",
+      "u-child",
+      "u-luis"
+    ]
+  }
+}
