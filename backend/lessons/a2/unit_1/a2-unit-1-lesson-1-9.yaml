@@ -60,23 +60,11 @@
     {
       "kind": "sequence",
       "targets": [
-        "moved to"
-      ],
-      "models": [
-        {
-          "slide_id": "L1",
-          "text": "Ana moved to the United States."
-        }
-      ]
-    },
-    {
-      "kind": "sequence",
-      "targets": [
         "stayed"
       ],
       "models": [
         {
-          "slide_id": "L2",
+          "slide_id": "L1",
           "text": "Ana stayed with her uncle."
         }
       ]
@@ -88,8 +76,20 @@
       ],
       "models": [
         {
-          "slide_id": "L3",
+          "slide_id": "L2",
           "text": "Ana traveled by train."
+        }
+      ]
+    },
+    {
+      "kind": "sequence",
+      "targets": [
+        "moved to"
+      ],
+      "models": [
+        {
+          "slide_id": "L3",
+          "text": "Ana moved to the United States."
         }
       ]
     },
@@ -107,7 +107,7 @@
     }
   ],
   "purposeful_review_slides": [
-    "L1",
+    "L2",
     "L3",
     "R1",
     "R2",
@@ -152,43 +152,6 @@
     {
       "slide_id": "L1",
       "interaction_type": "teach",
-      "prompt": "Ana moved to the United States.",
-      "stage": "Learn",
-      "correct_option_id": "ana-moved-to-the-united-states-learn",
-      "options": [
-        {
-          "id": "ana-moved-to-the-united-states-learn",
-          "image_url": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
-          "label": "Ana moved to the United States."
-        }
-      ],
-      "audio_text": "Ana moved to the United States.",
-      "answer_audio_text": null,
-      "prompt_image_url": "",
-      "spanish_translation": "Ana se mudó a los Estados Unidos.",
-      "pedagogy_note": "Story beat 01: Ana moved to the United States.",
-      "audio_speaker": "teacher",
-      "answer_audio_policy": "authored-only",
-      "memory_bubble": {
-        "scene": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
-        "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
-        "direction": "past",
-        "labels": {
-          "es": "hace 2 años",
-          "en": "2 years ago",
-          "de": "vor 2 Jahren",
-          "fr": "il y a 2 ans"
-        },
-        "person_focus": [
-          0.4,
-          0.32
-        ],
-        "person_zoom": 3.2
-      }
-    },
-    {
-      "slide_id": "L2",
-      "interaction_type": "teach",
       "prompt": "Ana stayed with her uncle.",
       "stage": "Learn",
       "correct_option_id": "ana-stayed-with-her-uncle-learn",
@@ -203,11 +166,48 @@
       "answer_audio_text": null,
       "prompt_image_url": "",
       "spanish_translation": "Ana se quedó con su tío.",
-      "pedagogy_note": "Story beat 02: Ana stayed with her uncle.",
-      "audio_speaker": "co-teacher",
+      "pedagogy_note": "Story beat 01: Ana stayed with her uncle.",
+      "audio_speaker": "teacher",
       "answer_audio_policy": "authored-only",
       "memory_bubble": {
         "scene": "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp",
+        "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+        "direction": "past",
+        "labels": {
+          "es": "hace 3 años",
+          "en": "3 years ago",
+          "de": "vor 3 Jahren",
+          "fr": "il y a 3 ans"
+        },
+        "person_focus": [
+          0.4,
+          0.32
+        ],
+        "person_zoom": 3.2
+      }
+    },
+    {
+      "slide_id": "L2",
+      "interaction_type": "teach",
+      "prompt": "Ana traveled by train.",
+      "stage": "Learn",
+      "correct_option_id": "ana-traveled-by-train-learn",
+      "options": [
+        {
+          "id": "ana-traveled-by-train-learn",
+          "image_url": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+          "label": "Ana traveled by train."
+        }
+      ],
+      "audio_text": "Ana traveled by train.",
+      "answer_audio_text": null,
+      "prompt_image_url": "",
+      "spanish_translation": "Ana viajó en tren.",
+      "pedagogy_note": "Story beat 02: Ana traveled by train.",
+      "audio_speaker": "teacher",
+      "answer_audio_policy": "authored-only",
+      "memory_bubble": {
+        "scene": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
         "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
         "direction": "past",
         "labels": {
@@ -226,25 +226,25 @@
     {
       "slide_id": "L3",
       "interaction_type": "teach",
-      "prompt": "Ana traveled by train.",
+      "prompt": "Ana moved to the United States.",
       "stage": "Learn",
-      "correct_option_id": "ana-traveled-by-train-learn",
+      "correct_option_id": "ana-moved-to-the-united-states-learn",
       "options": [
         {
-          "id": "ana-traveled-by-train-learn",
-          "image_url": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
-          "label": "Ana traveled by train."
+          "id": "ana-moved-to-the-united-states-learn",
+          "image_url": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
+          "label": "Ana moved to the United States."
         }
       ],
-      "audio_text": "Ana traveled by train.",
+      "audio_text": "Ana moved to the United States.",
       "answer_audio_text": null,
       "prompt_image_url": "",
-      "spanish_translation": "Ana viajó en tren.",
-      "pedagogy_note": "Story beat 03: Ana traveled by train.",
+      "spanish_translation": "Ana se mudó a los Estados Unidos.",
+      "pedagogy_note": "Story beat 03: Ana moved to the United States.",
       "audio_speaker": "teacher",
       "answer_audio_policy": "authored-only",
       "memory_bubble": {
-        "scene": "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp",
+        "scene": "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp",
         "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
         "direction": "past",
         "labels": {
