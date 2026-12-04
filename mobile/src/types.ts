@@ -85,6 +85,20 @@ export type PhotoTimeline = {
   focus: 'yesterday' | 'today';
 };
 
+/**
+ * A person today remembering (past) or imagining (future) a scene from another time
+ * (user design 2026-12-03): the scene fills a thought bubble, the person is small in the
+ * opposite lower corner, and `labels` says when in the learner's help language.
+ */
+export type MemoryBubble = {
+  scene: string;
+  person: string;
+  person_focus?: [number, number];
+  person_zoom?: number;
+  direction: 'past' | 'future';
+  labels: Partial<Record<'es' | 'en' | 'de' | 'fr', string>>;
+};
+
 export type LessonCard = {
   slide_id: string;
   interaction_type?: string | null;
@@ -114,6 +128,7 @@ export type LessonCard = {
   clock_cues?: TeachingClock[];
   reply_image_timing?: 'after-prompt' | null;
   photo_timeline?: PhotoTimeline | null;
+  memory_bubble?: MemoryBubble | null;
   audio_assets: CourseAudioAsset[];
   mission_chapter_id?: string;
   mission_game?: MissionGame;

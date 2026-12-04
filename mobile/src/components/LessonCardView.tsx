@@ -28,6 +28,7 @@ import {
   LessonMediaFrame,
 } from './LessonMediaFrame';
 import { OptionMediaImage } from './OptionMediaImage';
+import { MemoryBubble } from './MemoryBubble';
 import { PhotoTimeline } from './PhotoTimeline';
 import { PronunciationPractice } from './PronunciationPractice';
 import type { ReactNode } from 'react';
@@ -781,6 +782,8 @@ export function LessonCardView({
                               reduceMotion={reduceMotion}
                               onLoad={onTeachingImageReady}
                             />
+                          ) : card.memory_bubble && card.stage === 'Learn' && card.options.length === 1 ? (
+                            <MemoryBubble bubble={card.memory_bubble} onLoad={onTeachingImageReady} />
                           ) : <OptionMediaImage
                             imageUrl={teachingImageUrl || option.image_url}
                             clockCues={visibleClockCues(card, card.options.length === 1 ? clockCues : option.clock_cues, result === 'correct')}

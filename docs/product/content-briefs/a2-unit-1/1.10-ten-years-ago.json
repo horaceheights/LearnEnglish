@@ -94,7 +94,22 @@
       "kind": "model",
       "choices": false,
       "use": false,
-      "speaker": "teacher"
+      "speaker": "teacher",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+        "direction": "past",
+        "labels": {
+          "es": "hace 2 años",
+          "en": "2 years ago",
+          "de": "vor 2 Jahren",
+          "fr": "il y a 2 ans"
+        },
+        "person_focus": [
+          0.4,
+          0.32
+        ],
+        "person_zoom": 3.2
+      }
     },
     {
       "id": "l-long",
@@ -104,7 +119,22 @@
       "kind": "model",
       "choices": false,
       "use": false,
-      "speaker": "co-teacher"
+      "speaker": "co-teacher",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-1-f01-a668117345db103e.webp",
+        "direction": "past",
+        "labels": {
+          "es": "hace mucho tiempo",
+          "en": "a long time ago",
+          "de": "vor langer Zeit",
+          "fr": "il y a longtemps"
+        },
+        "person_focus": [
+          0.42,
+          0.3
+        ],
+        "person_zoom": 2.6
+      }
     },
     {
       "id": "p-girl",
