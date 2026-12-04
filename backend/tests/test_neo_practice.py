@@ -129,6 +129,9 @@ class NeoPracticeTests(unittest.TestCase):
         # A video call: hang up, mute, hold-to-talk and subtitles, and the app screen closes on request.
         for control in ('id="finish"', 'id="mute"', 'id="hold"', 'id="cc"', "ReactNativeWebView?.postMessage('close')"):
             self.assertIn(control, page.text)
+        # It rings at once inside the app, and a finished call beeps and returns to the lessons.
+        for behavior in ("else if (inApp) start();", "ring();", "hangUpSound();", "if (inApp && !bad) setTimeout(leave, 1100);"):
+            self.assertIn(behavior, page.text)
         with patch.dict(os.environ, {"NEO_PILOT_ENABLED": "false"}):
             self.assertEqual(503, self.start("x" * 40).status_code)
         body = neo.agent_body("voice")
