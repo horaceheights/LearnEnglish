@@ -38,18 +38,31 @@ test('both languages tell the learner Neo is an AI',()=>{
  assert.match(neo.NEO_COPY.en.body,/Neo is an AI/);
  assert.deepEqual(Object.keys(neo.NEO_COPY.es),Object.keys(neo.NEO_COPY.en));
 });
-test('the entry is Preview-only, opens a browser tab and adds no native dependency',()=>{
+test('the entry is Preview-only; Neo opens inside the app, or in a browser tab on builds without the web view',()=>{
  const entry=read('src/components/NeoPracticeEntry.tsx');
  assert.match(entry,/Updates\.channel === 'preview'/);
  assert.match(entry,/if \(!preview \|\| !neoVisible\(status\)\) return null/);
- assert.match(entry,/WebBrowser\.openBrowserAsync/);
+ assert.match(entry,/if \(neoWebViewInstalled\(\) && await neoMicrophoneAllowed\(\)\) setPage\(url\);\s+else await WebBrowser\.openBrowserAsync\(url\)/);
+ // The web view is a native module: never imported at load, so an update cannot crash an older build.
+ const screen=read('src/components/NeoPracticeScreen.tsx'), native=read('src/neoWebView.ts');
+ assert.doesNotMatch(entry+screen+native,/^import .*react-native-webview/m);
+ assert.match(entry,/page \? \(require\('\.\/NeoPracticeScreen'\)/);
+ assert.match(screen,/require\('react-native-webview'\)/);
+ assert.match(native,/TurboModuleRegistry\.get\('RNCWebViewModule'\)/);
+ assert.match(screen,/onShouldStartLoadWithRequest=\{request => neoSameOrigin\(request\.url, API_BASE_URL\)\}/);
  const api=read('src/neoApi.ts');
  assert.match(api,/\/api\/account\/neo\//);
  assert.match(api,/startsWith\('\/neo\/practice#t='\)/);
  assert.doesNotMatch(entry+api+read('src/neoPractice.ts'),/ELEVENLABS|SIMLI|xi-api-key/i);
  const pkg=JSON.parse(read('package.json'));
  assert.ok(pkg.dependencies['expo-web-browser']);
- for(const name of ['react-native-webview','@livekit/react-native','react-native-webrtc']) assert.equal(pkg.dependencies[name],undefined,name);
+ assert.equal(pkg.dependencies['react-native-webview'],'13.16.1');
+ for(const name of ['@livekit/react-native','react-native-webrtc']) assert.equal(pkg.dependencies[name],undefined,name);
+ const same=new Function('exports',ts.transpileModule(read('src/neoWebView.ts').replace(/^import .*$/m,''),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText+';return exports.neoSameOrigin')({});
+ assert.equal(same('https://api.example/neo/practice#t=x','https://api.example'),true);
+ assert.equal(same('https://api.example.evil.test/neo','https://api.example'),false);
+ assert.equal(same('https://other.test/','https://api.example'),false);
+ assert.match(read('app.json'),/para conversar con Neo/);
  assert.match(read('src/screens/CourseScreen.tsx'),/neoUnit\(selectedUnit\.lessons\[0\]\) \? <NeoPracticeEntry/);
  assert.match(read('src/components/LessonResultScreen.tsx'),/neoAfterLesson\(lesson, catalog\) \? <NeoPracticeEntry/);
 });
