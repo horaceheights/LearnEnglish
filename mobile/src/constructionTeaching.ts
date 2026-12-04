@@ -140,6 +140,8 @@ DESCRIPTIONS.add('favorite');
 for (const description of words('funny quiet shy kind friendly serious lazy polite')) DESCRIPTIONS.add(description);
 // A1+ 5.11 (2026-11-20): the cheaper bag; The red one is cheaper.
 DESCRIPTIONS.add('cheaper');
+// A2 1.12 and 1.14 (2026-12-03): relationships and childhood (They are married. / I am single. / When Luis was little, …).
+for (const description of words('married single little')) DESCRIPTIONS.add(description);
 // A1+ 3.8 (2026-11-20): a nationality before a noun (a Mexican teacher, two Spanish men).
 for (const description of words('mexican canadian american spanish')) DESCRIPTIONS.add(description);
 for (const state of DESCRIPTIONS) STATES.add(state);
@@ -215,6 +217,9 @@ NOUNS.add('party');
 TIME_TAILS['last night'] = 'anoche';
 // A2 1.9 (2026-12-03): I have a good life here.
 NOUNS.add('life');
+// A2 1.11-1.14 (2026-12-03): what people had, where they went and the events of a life (Ana had a rabbit. /
+// We went to the beach. / Sofia is his girlfriend. / They got married in a church. / I played football.).
+for (const noun of words('rabbit beach gym museum airport boyfriend girlfriend wedding couple church football spain')) NOUNS.add(noun);
 // A2 1.8 (2026-12-03): a year said as words (two thousand six = 2006, nineteen ninety-eight = 1998).
 const SMALL_NUMBERS: string[] = words('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen');
 const TEN_VALUES: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
@@ -728,6 +733,23 @@ function teachClause(text: string): ClausePlan {
   const PAST_ED: Record<string, string> = { cleaned: 'clean', washed: 'wash', opened: 'open', worked: 'work', watched: 'watch', painted: 'paint' };
   // A2 1.9 (2026-12-03): life events (Ana moved to the United States. / They lived in a small house.).
   Object.assign(PAST_ED, { moved: 'move', stayed: 'stay', traveled: 'travel', lived: 'live' });
+  // A2 1.14 (2026-12-03): what someone did as a child (When I was a child, I played football.).
+  PAST_ED.played = 'play';
+  // A2 1.11 and 1.13 (2026-12-03): pasts with a form of their own, never -ed (had, went, met), and the two-word
+  // life events (got married, grew up).
+  const PAST_OWN: Record<string, string> = { had: 'have', went: 'go', met: 'meet', 'got married': 'get married', 'grew up': 'grow up' };
+  const ownPast = keys.findIndex((key, index) => index > 0 && Boolean(PAST_OWN[`${key} ${keys[index + 1]}`] || PAST_OWN[key]));
+  if (ownPast > 0 && !text.trim().endsWith('?') && !keys.includes("didn't") && !keys.includes('and') && subject(0, ownPast)) {
+    const pair = PAST_OWN[`${keys[ownPast]} ${keys[ownPast + 1]}`];
+    const verbEnd = ownPast + (pair ? 2 : 1);
+    const said = phrase(ownPast, verbEnd);
+    teach(0, ownPast, `En esta afirmación, ${quote(phrase(0, ownPast))} dice quién lo hizo y va antes de ${quote(said)}.`);
+    teach(ownPast, verbEnd, pair
+      ? `${quote(said)} es el pasado de ${quote(pair)}: las dos palabras van juntas, en este orden, y son iguales con todas las personas.`
+      : `${quote(said)} es el pasado de ${quote(PAST_OWN[keys[ownPast]])}: tiene forma propia, sin -ed, y es igual con todas las personas.`);
+    const supported = verbEnd === keys.length || complement(verbEnd, keys.length, said);
+    return { explanations, relations, supported: supported && explanations.every(Boolean) };
+  }
   const pastVerb = keys.findIndex((key, index) => index > 0 && PAST_ED[key]);
   if (pastVerb > 0 && !text.trim().endsWith('?') && !keys.includes("didn't") && !keys.includes('and') && subject(0, pastVerb)) {
     teach(0, pastVerb, `En esta afirmación, ${quote(phrase(0, pastVerb))} dice quién lo hizo y va antes de ${quote(tokens[pastVerb])}.`);
@@ -1902,7 +1924,7 @@ export function constructionTeachingPlan(card: LessonCard) {
     tokenCount += words(part).length;
     return part;
   }).join('');
-  const { explanations, relations, supported } = pastBePlan(target);
+  const { explanations, relations, supported } = whenPlan(target);
   return {
     target,
     labels,
@@ -2086,6 +2108,34 @@ function pastBePlan(target: string): ClausePlan {
     explanation: `${quote(negative.label)} (${negative.label.toLowerCase() === "wasn't" ? 'no estaba' : 'no estaban'}) va justo después de ${quote(pastWords.slice(0, negative.index).join(' '))} y antes de ${quote(pastWords.slice(negative.index + 1).join(' '))}.`,
   });
   return { explanations, relations, supported: plan.supported && explanations.every(Boolean) };
+}
+
+// A2 1.14 (2026-12-03): When + a past sentence, a comma, then another past sentence (When I was a child,
+// I lived in Mexico.). Each half is explained as the statement it is; "When" opens the first half, and the
+// halves keep their order around the comma.
+function whenPlan(target: string): ClausePlan {
+  const match = /^\s*when\s+([^,]+),\s*([^,]+)$/i.exec(target);
+  if (!match) return pastBePlan(target);
+  const first = pastBePlan(`${match[1]}.`);
+  const second = pastBePlan(match[2]);
+  const [firstWords, secondWords] = [tokensOf(match[1]), tokensOf(match[2])];
+  const when = tokensOf(target)[0];
+  const shift = (plan: ClausePlan, by: number) => plan.relations.map(relation => ({ ...relation, start: relation.start + by, end: relation.end + by }));
+  const firstHalf = `${when} ${firstWords.join(' ')}`;
+  const relations = [
+    { start: 0, end: 1 + firstWords.length + secondWords.length,
+      explanation: `Primero va ${quote(firstHalf)} y la coma; después, ${quote(secondWords.join(' '))}, lo que pasaba entonces.` },
+    { start: 0, end: 1 + firstWords.length,
+      explanation: `${quote(when)} (cuando) abre la frase; después va ${quote(firstWords.join(' '))}, que dice en qué momento.` },
+    ...shift(first, 1),
+    ...shift(second, 1 + firstWords.length),
+  ];
+  const explanations = [
+    `${quote(when)} (cuando) va primero y dice en qué momento; ${quote(firstHalf)} termina en la coma.`,
+    ...first.explanations,
+    ...second.explanations,
+  ];
+  return { explanations, relations, supported: first.supported && second.supported && explanations.every(Boolean) };
 }
 
 function tokensOf(text: string): string[] {

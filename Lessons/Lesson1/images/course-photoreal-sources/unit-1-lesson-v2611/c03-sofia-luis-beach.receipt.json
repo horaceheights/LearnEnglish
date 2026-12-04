@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "435bc4de-c938-4c9a-8a0f-ede325587d27",
+  "asset_id": "c03-sofia-luis-beach",
+  "pack_sha256": "fd746aca1ceaca4b6729286723800ea78c6d0ffeb74539db59789552e0d43ddd",
+  "started_at": "2026-12-04T00:47:59.810795+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThis photo is the scene inside a memory bubble: a moment from the past that a person today remembers. The time must be obvious from the people's ages and clothes alone, with no writing, frame, border, sepia edge or photo-of-a-photo.\n\nImage 1 shows Sofia (left) and Luis (right). Keep both faces, hair, skin tones and builds exactly. Create a new photograph of the two friends walking side by side, a little apart, along the wet sand at the edge of the sea on a bright summer day, small waves at their feet, both laughing. Sofia wears a wide white sun hat and a light-blue summer dress; her dark curly hair is loose under the hat. Luis wears a navy T-shirt and grey shorts and carries a striped beach bag on one shoulder. Seen from the knees up, faces in three-quarter view and sharp. Far behind, a few beach umbrellas, out of focus. No writing anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-s01-2ebd24dc956daca4.webp",
+    "sha256": "2ebd24dc956daca4d5362cca386e51c7cb980a37a8564d679ab4544a3ed75974"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "vQ0Sa-mJGLO_qtsPgeW1QQ",
+  "usage": {
+    "promptTokenCount": 630,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1920,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 372
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038889",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 630,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 8.71,
+  "output": "output/imagegen/unit-1-lesson-v2611/c03-sofia-luis-beach.png",
+  "sha256": "70b369e5d2c5d6ee2eb259cd86b8de4851d3a15482ac071d4757b008b15b48f8",
+  "byte_count": 1415082,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

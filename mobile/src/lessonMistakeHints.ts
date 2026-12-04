@@ -286,6 +286,13 @@ const MEANINGS: Record<string, string> = {
   friendly: 'simpático o simpática', serious: 'serio o seria', lazy: 'perezoso o perezosa',
   polite: 'educado o educada', moved: 'se mudó', 'moved to': 'se mudó a', 'lived in': 'vivía en', stayed: 'se quedó', traveled: 'viajó', life: 'vida',
   ago: 'hace (tiempo)', thousand: 'mil',
+  // A2 1.11-1.14 (2026-12-03): had and went, relationships, life events and childhood.
+  // go, meet and lived stay unglossed: alone they would replace the better hints of go past, Nice to meet
+  // you and lived in on older cards.
+  had: 'tenía o tuvo', went: 'fue o fuimos',
+  married: 'casado o casada', single: 'soltero o soltera', boyfriend: 'novio', girlfriend: 'novia',
+  wedding: 'boda', couple: 'pareja', met: 'se conocieron', 'got married': 'se casaron',
+  'grew up': 'creció', church: 'iglesia',
   // A1+ 7.8 (2026-11-20): polite repair and asking what a word means.
   means: 'significa', mean: 'significar',
   grandchildren: 'nietos',

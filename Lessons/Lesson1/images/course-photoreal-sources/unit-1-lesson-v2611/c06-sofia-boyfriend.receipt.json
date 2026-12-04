@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "4b4922aa-3ff7-4ee9-a6e7-3520ce10e635",
+  "asset_id": "c06-sofia-boyfriend",
+  "pack_sha256": "fd746aca1ceaca4b6729286723800ea78c6d0ffeb74539db59789552e0d43ddd",
+  "started_at": "2026-12-04T00:48:29.574455+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nImage 1 shows Sofia. Keep her face, dark curly shoulder-length hair, skin tone and build exactly; she wears a mustard-yellow sweater and jeans. Create a new photograph of Sofia and her boyfriend sitting close together on a park bench in the afternoon. He is about twenty-five, light-brown skin, short wavy brown hair, a short neat beard and round glasses, in a green-and-white checked shirt. He tells a joke with a big comic face, eyebrows high and one hand raised, and Sofia laughs out loud, leaning her head toward his shoulder; his other arm rests on the bench behind her. They are clearly a young couple in love. Seen from the waist up, both faces sharp. Nobody else in the photo. No writing.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-4-y02-a8aa222a7525b1a1.webp",
+    "sha256": "a8aa222a7525b1a161ada167151673cbe5ab495314daeabe6c567e559b4e45ed"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "2w0Sa5LwDIGez7IPkNydoAY",
+  "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1876,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 328
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038876",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 586,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.66,
+  "output": "output/imagegen/unit-1-lesson-v2611/c06-sofia-boyfriend.png",
+  "sha256": "b0e6ffc150c7f506cc200f0193ffef93926e9d9a5a3522cbd71d5d3b0d2c509e",
+  "byte_count": 1738984,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

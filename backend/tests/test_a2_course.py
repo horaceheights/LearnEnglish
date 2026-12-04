@@ -83,6 +83,24 @@ class A2CourseTest(unittest.TestCase):
                         self.assertFalse((wrong & group) - right, f"{path.name} {card.get('slide_id')}")
         self.assertTrue(checked)
 
+    def test_past_learn_cards_show_when_with_a_picture(self):
+        # User decision 2026-12-03: a Learn card about a past day shows the photo timeline, and one about
+        # years or a stage of life shows the memory bubble (a person today remembering the scene). A year
+        # card (born in 2006) keeps its document photo, which shows the year itself.
+        past_time = re.compile(r"\b(yesterday|last night|last year|ago|grew up|met|got married)\b|(?:^|[.?!] )when [^?,]+,")
+        checked = 0
+        for path in sorted((ROOT / "backend/lessons/a2").glob("unit_*/*.yaml")):
+            for card in json.loads(path.read_text(encoding="utf-8"))["cards"]:
+                text = str(card.get("audio_text") or "").lower()
+                if card.get("stage") != "Learn" or not past_time.search(text):
+                    continue
+                checked += 1
+                self.assertTrue(card.get("photo_timeline") or card.get("memory_bubble"),
+                                f"{path.name} {card.get('slide_id')}: {text}")
+                if card.get("memory_bubble"):
+                    self.assertEqual(card["memory_bubble"]["direction"], "past", path.name)
+        self.assertGreaterEqual(checked, 20)
+
 
 if __name__ == "__main__":
     unittest.main()

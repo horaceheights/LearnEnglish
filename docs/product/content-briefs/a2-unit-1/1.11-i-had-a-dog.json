@@ -1,0 +1,812 @@
+{
+  "brief_version": 1,
+  "note": "A2 Unit 1 Lesson 1.11. had and went; three new Gemini Flash photos (c01 Ana at ten with her rabbit, c02 Ana at eight at school in Mexico, c03 Sofia and Luis at the beach) and A1+ photos. The user approved the A2 Unit 1 lesson map on 2026-12-03 (\"Approve Unit 1\") and then asked to build it (\"yes lets build it\"): ElevenLabs v4 audio without speech-to-text checks, Gemini 2.5 Flash for any new photo, the A1+ pronunciation marks for A2 and the regular -ed / -er / -est rule. Design: docs/product/course-design-a2.md.",
+  "target": "backend/lessons/a2/unit_1/a2-unit-1-lesson-1-11.yaml",
+  "captions": false,
+  "narrators": [
+    "teacher",
+    "co-teacher"
+  ],
+  "answer_audio_policy": "authored-only",
+  "speak_delivery": "a1-pronunciation-v1",
+  "lesson": {
+    "id": "a2-unit-1-lesson-1-11",
+    "title": "1.11 I had a dog",
+    "level": "A2",
+    "unit_id": "a2-unit-1",
+    "unit_title": "People, family and life stories",
+    "unit_outcome": "Say where people were and what they were like, ask about the past with was and were, give years and dates of birth, and tell the main events of a life story.",
+    "lesson_id": "a2-unit-1-lesson-1-11",
+    "lesson_title": "I had a dog",
+    "sub_lesson_id": "1.11",
+    "sub_lesson_title": "I had a dog",
+    "goal": "Say what people had and where they went (Ana had a rabbit ten years ago. / We went to the beach last year.).",
+    "vocabulary": [
+      "had",
+      "went"
+    ],
+    "review_vocabulary": [
+      "have",
+      "has",
+      "go",
+      "Did",
+      "Yes",
+      "Ana",
+      "Luis",
+      "Sofia",
+      "Diego",
+      "rabbit",
+      "dog",
+      "cat",
+      "pet",
+      "party",
+      "fever",
+      "headache",
+      "beach",
+      "school",
+      "museum",
+      "airport",
+      "gym",
+      "library",
+      "park",
+      "pool",
+      "Mexico",
+      "Canada",
+      "Spain",
+      "ten",
+      "years",
+      "ago",
+      "last year",
+      "last night",
+      "yesterday",
+      "we",
+      "they",
+      "she",
+      "I",
+      "a",
+      "to",
+      "the",
+      "in"
+    ],
+    "grammar_function": "Some verbs have their own past form: have → had, go → went (never haved or goed). A Did question keeps go and the answer says went (Did Ana go to school in Mexico? Yes, she went to school in Mexico.). Ana was born in Mexico and moved to the United States two years ago, so she went to school in Mexico; she is twenty, so ten years ago she was ten. Learn shows years in a memory bubble (Ana or Sofia today remembering) and a day on the photo timeline (Luis in the park yesterday, at work today). Listen sets went against had and had against has.",
+    "prerequisite": "A2 1.1–1.10 was/were, regular pasts and ago; A1+ 4.x Did…? with a regular verb",
+    "speaking_outcome": "had is one beat (HAD), went one beat (WENT); the Did question rises at the end. Do not require native-like speed.",
+    "content_revision": 1,
+    "learn_context_groups": [
+      {
+        "kind": "sequence",
+        "targets": [
+          "had"
+        ],
+        "models": [
+          {
+            "slide_id": "L1",
+            "text": "Ana had a rabbit ten years ago."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "went"
+        ],
+        "models": [
+          {
+            "slide_id": "L2",
+            "text": "We went to the beach last year."
+          }
+        ]
+      },
+      {
+        "kind": "exchange",
+        "targets": [
+          "went"
+        ],
+        "models": [
+          {
+            "slide_id": "L3",
+            "text": "Did Ana go to school in Mexico? Yes, she went to school in Mexico.",
+            "turns": [
+              "Did Ana go to school in Mexico?",
+              "Yes, she went to school in Mexico."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "targets": [
+          "went"
+        ],
+        "models": [
+          {
+            "slide_id": "L4",
+            "text": "Luis went to the park yesterday."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "l-had",
+      "text": "Ana had a rabbit ten years ago.",
+      "es": "Ana tenía un conejo hace diez años.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "teacher",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+        "direction": "past",
+        "labels": {
+          "es": "hace 10 años",
+          "en": "10 years ago",
+          "de": "vor 10 Jahren",
+          "fr": "il y a 10 ans"
+        },
+        "person_focus": [
+          0.4,
+          0.32
+        ],
+        "person_zoom": 3.2
+      }
+    },
+    {
+      "id": "l-went",
+      "text": "We went to the beach last year.",
+      "es": "Fuimos a la playa el año pasado.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "sofia",
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-1-h03-11a3eeaec2846aa2.webp",
+        "direction": "past",
+        "labels": {
+          "es": "el año pasado",
+          "en": "last year",
+          "de": "letztes Jahr",
+          "fr": "l'année dernière"
+        },
+        "person_focus": [
+          0.52,
+          0.25
+        ],
+        "person_zoom": 2.6
+      }
+    },
+    {
+      "id": "l-did-go",
+      "text": "Did Ana go to school in Mexico? Yes, she went to school in Mexico.",
+      "es": "¿Ana fue a la escuela en México? Sí, fue a la escuela en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "exchange",
+      "choices": false,
+      "use": false,
+      "turns": [
+        {
+          "text": "Did Ana go to school in Mexico?",
+          "speaker": "teacher",
+          "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp"
+        },
+        {
+          "text": "Yes, she went to school in Mexico.",
+          "speaker": "co-teacher",
+          "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp"
+        }
+      ],
+      "memory": {
+        "person": "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp",
+        "direction": "past",
+        "labels": {
+          "es": "de niña",
+          "en": "as a girl",
+          "de": "als Kind",
+          "fr": "enfant"
+        },
+        "person_focus": [
+          0.4,
+          0.32
+        ],
+        "person_zoom": 3.2
+      }
+    },
+    {
+      "id": "l-yesterday",
+      "text": "Luis went to the park yesterday.",
+      "es": "Luis fue al parque ayer.",
+      "image": "/lesson-assets/a1plus-unit-1-b01-d1e626b861ebbb7f.webp",
+      "kind": "model",
+      "choices": false,
+      "use": false,
+      "speaker": "co-teacher",
+      "timeline": {
+        "yesterday": "/lesson-assets/a1plus-unit-1-b01-d1e626b861ebbb7f.webp",
+        "today": "/lesson-assets/a1plus-unit-1-t20-9b499b2f4d509ecd.webp",
+        "tomorrow": "/lesson-assets/a1plus-unit-1-t20-9b499b2f4d509ecd.webp",
+        "focus": "yesterday"
+      }
+    },
+    {
+      "id": "p-rabbit",
+      "text": "Ana had a rabbit ten years ago.",
+      "es": "Ana tenía un conejo hace diez años.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "pic-had",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-party",
+      "text": "Luis had a party yesterday.",
+      "es": "Luis tuvo una fiesta ayer.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "pic-had",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-fever",
+      "text": "Ana had a fever yesterday.",
+      "es": "Ana tuvo fiebre ayer.",
+      "image": "/lesson-assets/a1plus-unit-7-s03-9c398eaa922b8eee.webp",
+      "kind": "pic-had",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-headache",
+      "text": "Sofia had a headache yesterday.",
+      "es": "Sofía tuvo dolor de cabeza ayer.",
+      "image": "/lesson-assets/a1plus-unit-7-h01-1b2f3f21fafa53a0.webp",
+      "kind": "pic-had",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-beach",
+      "text": "They went to the beach last year.",
+      "es": "Fueron a la playa el año pasado.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "pic-went",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-museum",
+      "text": "Sofia went to the museum yesterday.",
+      "es": "Sofía fue al museo ayer.",
+      "image": "/lesson-assets/a1plus-unit-6-n03-e81846648381a748.webp",
+      "kind": "pic-went",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-airport",
+      "text": "Diego went to the airport yesterday.",
+      "es": "Diego fue al aeropuerto ayer.",
+      "image": "/lesson-assets/a1plus-unit-6-y04-9c0e4345e1a43e62.webp",
+      "kind": "pic-went",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-gym",
+      "text": "Luis went to the gym yesterday.",
+      "es": "Luis fue al gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "pic-went",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "p-library",
+      "text": "Ana went to the library last night.",
+      "es": "Ana fue a la biblioteca anoche.",
+      "image": "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp",
+      "kind": "pic-went",
+      "learn": false,
+      "text_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "action-variety": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "conversational-response": "A picture bank shows what people had or where they went; the sentence names one of them.",
+        "reading-load": "A picture bank shows what people had or where they went; the sentence names one of them."
+      }
+    },
+    {
+      "id": "t-had",
+      "text": "Ana had a rabbit ten years ago.",
+      "es": "Ana tenía un conejo hace diez años.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "t-t-had",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "blanks": [
+        "had",
+        "a"
+      ]
+    },
+    {
+      "id": "t-went",
+      "text": "We went to the beach last year.",
+      "es": "Fuimos a la playa el año pasado.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "t-t-went",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "sofia",
+      "blanks": [
+        "went",
+        "to"
+      ],
+      "accepts": {
+        "subject-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place.",
+        "action-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place."
+      }
+    },
+    {
+      "id": "t-school",
+      "text": "Ana went to school in Mexico.",
+      "es": "Ana fue a la escuela en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "t-t-school",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place.",
+        "action-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place."
+      }
+    },
+    {
+      "id": "t-party",
+      "text": "Luis had a party yesterday.",
+      "es": "Luis tuvo una fiesta ayer.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "t-t-party",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher"
+    },
+    {
+      "id": "t-gym",
+      "text": "Luis went to the gym yesterday.",
+      "es": "Luis fue al gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "t-t-gym",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place.",
+        "action-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place."
+      }
+    },
+    {
+      "id": "t-museum",
+      "text": "Sofia went to the museum yesterday.",
+      "es": "Sofía fue al museo ayer.",
+      "image": "/lesson-assets/a1plus-unit-6-n03-e81846648381a748.webp",
+      "kind": "t-t-museum",
+      "learn": false,
+      "image_choices": false,
+      "speaker": "teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place.",
+        "action-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place."
+      }
+    },
+    {
+      "id": "r-pet",
+      "text": "Yes, I had a rabbit.",
+      "es": "Sí, tenía un conejo.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "r-r-pet",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Did you have a pet?",
+      "question_es": "¿Tenías una mascota?",
+      "question_speaker": "teacher"
+    },
+    {
+      "id": "r-school",
+      "text": "Yes, I went to school in Mexico.",
+      "es": "Sí, fui a la escuela en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "r-r-school",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "ana",
+      "question": "Did you go to school in Mexico?",
+      "question_es": "¿Fuiste a la escuela en México?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place.",
+        "action-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place."
+      }
+    },
+    {
+      "id": "r-gym",
+      "text": "Yes, I went to the gym.",
+      "es": "Sí, fui al gimnasio.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "r-r-gym",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "luis",
+      "question": "Did you go to the gym yesterday?",
+      "question_es": "¿Fuiste al gimnasio ayer?",
+      "question_speaker": "teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place.",
+        "action-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place."
+      }
+    },
+    {
+      "id": "r-beach",
+      "text": "Yes, we went to the beach.",
+      "es": "Sí, fuimos a la playa.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "r-r-beach",
+      "learn": false,
+      "use": false,
+      "image_choices": false,
+      "speaker": "sofia",
+      "question": "Did you go to the beach last year?",
+      "question_es": "¿Fueron a la playa el año pasado?",
+      "question_speaker": "co-teacher",
+      "accepts": {
+        "subject-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place.",
+        "action-variety": "The bank keeps the person and went; only the place changes, and the photo shows the place."
+      }
+    },
+    {
+      "id": "h-went",
+      "text": "We went to the beach.",
+      "es": "Fuimos a la playa.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "heard-went",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets went against had, or had against has; the voice decides.",
+        "action-variety": "Listen sets went against had, or had against has; the voice decides.",
+        "conversational-response": "Listen sets went against had, or had against has; the voice decides.",
+        "reading-load": "Listen sets went against had, or had against has; the voice decides."
+      },
+      "speaker": "sofia"
+    },
+    {
+      "id": "h-had",
+      "text": "She had a rabbit.",
+      "es": "Tenía un conejo.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "heard-had",
+      "learn": false,
+      "image_choices": false,
+      "use": false,
+      "accepts": {
+        "subject-variety": "Listen sets went against had, or had against has; the voice decides.",
+        "action-variety": "Listen sets went against had, or had against has; the voice decides.",
+        "conversational-response": "Listen sets went against had, or had against has; the voice decides.",
+        "reading-load": "Listen sets went against had, or had against has; the voice decides."
+      },
+      "speaker": "teacher"
+    },
+    {
+      "id": "u-had",
+      "text": "I had a rabbit ten years ago.",
+      "es": "Tenía un conejo hace diez años.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "years",
+        "ago"
+      ]
+    },
+    {
+      "id": "u-went",
+      "text": "I went to the gym yesterday.",
+      "es": "Fui al gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "luis"
+    },
+    {
+      "id": "u-school",
+      "text": "I went to school in Mexico.",
+      "es": "Fui a la escuela en México.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "use",
+      "learn": false,
+      "choices": false,
+      "speaker": "ana",
+      "blanks": [
+        "went",
+        "to"
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "text": "Ana had a dog ten years ago.",
+      "es": "Ana tenía un perro hace diez años.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "t-t-had",
+      "image_choices": false
+    },
+    {
+      "text": "Ana had a cat ten years ago.",
+      "es": "Ana tenía un gato hace diez años.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "t-t-had",
+      "image_choices": false
+    },
+    {
+      "text": "We went to the park last year.",
+      "es": "Fuimos al parque el año pasado.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "t-t-went",
+      "image_choices": false
+    },
+    {
+      "text": "We went to the pool last year.",
+      "es": "Fuimos a la piscina el año pasado.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "t-t-went",
+      "image_choices": false
+    },
+    {
+      "text": "Ana went to school in Canada.",
+      "es": "Ana fue a la escuela en Canadá.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "t-t-school",
+      "image_choices": false
+    },
+    {
+      "text": "Ana went to school in Spain.",
+      "es": "Ana fue a la escuela en España.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "t-t-school",
+      "image_choices": false
+    },
+    {
+      "text": "Luis had a fever yesterday.",
+      "es": "Luis tuvo fiebre ayer.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "t-t-party",
+      "image_choices": false
+    },
+    {
+      "text": "Luis had a headache yesterday.",
+      "es": "Luis tuvo dolor de cabeza ayer.",
+      "image": "/lesson-assets/a1plus-unit-4-y01-1085725c0e31b38a.webp",
+      "kind": "t-t-party",
+      "image_choices": false
+    },
+    {
+      "text": "Luis went to the library yesterday.",
+      "es": "Luis fue a la biblioteca ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "t-t-gym",
+      "image_choices": false
+    },
+    {
+      "text": "Luis went to the airport yesterday.",
+      "es": "Luis fue al aeropuerto ayer.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "t-t-gym",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia went to the beach yesterday.",
+      "es": "Sofía fue a la playa ayer.",
+      "image": "/lesson-assets/a1plus-unit-6-n03-e81846648381a748.webp",
+      "kind": "t-t-museum",
+      "image_choices": false
+    },
+    {
+      "text": "Sofia went to the gym yesterday.",
+      "es": "Sofía fue al gimnasio ayer.",
+      "image": "/lesson-assets/a1plus-unit-6-n03-e81846648381a748.webp",
+      "kind": "t-t-museum",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I had a dog.",
+      "es": "Sí, tenía un perro.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "r-r-pet",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I had a cat.",
+      "es": "Sí, tenía un gato.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "r-r-pet",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I went to school in Canada.",
+      "es": "Sí, fui a la escuela en Canadá.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "r-r-school",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I went to school in Spain.",
+      "es": "Sí, fui a la escuela en España.",
+      "image": "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp",
+      "kind": "r-r-school",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I went to the library.",
+      "es": "Sí, fui a la biblioteca.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "r-r-gym",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, I went to the museum.",
+      "es": "Sí, fui al museo.",
+      "image": "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp",
+      "kind": "r-r-gym",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, we went to the park.",
+      "es": "Sí, fuimos al parque.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "r-r-beach",
+      "image_choices": false
+    },
+    {
+      "text": "Yes, we went to the pool.",
+      "es": "Sí, fuimos a la piscina.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "r-r-beach",
+      "image_choices": false
+    },
+    {
+      "text": "We had a party.",
+      "es": "Tuvimos una fiesta.",
+      "image": "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp",
+      "kind": "heard-went",
+      "image_choices": false
+    },
+    {
+      "text": "She has a rabbit.",
+      "es": "Tiene un conejo.",
+      "image": "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp",
+      "kind": "heard-had",
+      "image_choices": false
+    }
+  ],
+  "layout": {
+    "Recognize": 12,
+    "Listen": 10,
+    "Speak": 8,
+    "Use": 8
+  },
+  "stage_sequences": {
+    "Recognize": [
+      "p-rabbit",
+      "t-had",
+      "p-beach",
+      "t-went",
+      "p-party",
+      "t-school",
+      "p-museum",
+      "t-party",
+      "r-pet",
+      "t-gym",
+      "r-school",
+      "t-museum"
+    ],
+    "Listen": [
+      "p-fever",
+      "h-went",
+      "p-airport",
+      "r-beach",
+      "t-had",
+      "p-library",
+      "h-had",
+      "t-went",
+      "p-headache",
+      "r-gym"
+    ],
+    "Speak": [
+      "t-had",
+      "t-went",
+      "r-school",
+      "u-had",
+      "t-gym",
+      "r-pet",
+      "t-party",
+      "u-went"
+    ],
+    "Use": [
+      "t-had",
+      "t-went",
+      "t-school",
+      "t-party",
+      "u-had",
+      "u-went",
+      "u-school",
+      "t-gym"
+    ]
+  }
+}

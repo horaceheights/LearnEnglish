@@ -75,6 +75,8 @@ export function lessonHarness(viewport, options = {}) {
       if (id.endsWith('/actionVideos')) return { lessonActionVideo: () => null };
       if (id.endsWith('/config')) return { lessonVideoUrl: x => x };
       if (id.endsWith('/OptionMediaImage')) return { OptionMediaImage: () => element('Image', { style: rn.StyleSheet.absoluteFill }) };
+      // The memory bubble (A2, 2026-12-03) crops its person photo itself; its packed-image source is native.
+      if (id.endsWith('/lessonImageSources')) return { lessonOptionImageSource: uri => ({ uri }) };
       if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
       throw Error(`Unmocked native dependency ${id}`);
     } }, { filename: file });

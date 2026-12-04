@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "a9f39647-887a-4f3e-906a-e9c36739c17c",
+  "asset_id": "c01-ana-child-rabbit",
+  "pack_sha256": "fd746aca1ceaca4b6729286723800ea78c6d0ffeb74539db59789552e0d43ddd",
+  "started_at": "2026-12-04T00:47:37.676009+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThis photo is the scene inside a memory bubble: a moment from the past that a person today remembers. The time must be obvious from the people's ages and clothes alone, with no writing, frame, border, sepia edge or photo-of-a-photo.\n\nImage 1 shows Ana (far left, as an adult) with her grandparents in front of their orange house in Mexico. Create a new photograph of Ana ten years ago, as a girl of ten: the same face shape, dark brown eyes, warm light-brown skin and long dark wavy hair, but clearly a child of ten in height, face and body. She sits on the low front step of the same orange house with the green door and the pink bougainvillea, and the same Mexican flag hangs beside the door. She holds a white rabbit with long ears in her arms and smiles down at it. She wears a yellow T-shirt and denim shorts. Warm afternoon sun. Seen whole, from a few steps away. Nobody else is in the photo.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-k04-a3ea44bdfdd04521.webp",
+    "sha256": "a3ea44bdfdd04521e9c58cbe1dcd878a7650ee305da2cbd7b70bf7b9f8cb7de0"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "pw0Sa5TkEd29qtsPg4mhmQI",
+  "usage": {
+    "promptTokenCount": 642,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1932,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 384
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038893",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 642,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 10.82,
+  "output": "output/imagegen/unit-1-lesson-v2611/c01-ana-child-rabbit.png",
+  "sha256": "af619de46c5ed2bb33932b74cdf679af8a5cb0e8766bc3dfa0a7c1b67a0e3d2c",
+  "byte_count": 1455175,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
