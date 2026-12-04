@@ -47,7 +47,7 @@ export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
     <Chip label={copy.chip} tone="success" />
     <AppText accessibilityRole="header" variant="title">{neoText(copy.title, values)}</AppText>
     <AppText color={colors.ink.secondary}>{copy.body}</AppText>
-    <Button disabled={disabled || opening || !neoCanStart(status)} label={opening ? copy.opening : copy.button} onPress={() => { void open(); }} variant="tonal" />
+    <Button disabled={disabled || opening || !neoCanStart(status)} icon="call" label={opening ? copy.opening : copy.button} onPress={() => { void open(); }} variant="tonal" />
     <AppText color={colors.ink.muted} variant="caption">{[neoCountLine(status, copy), copy.note].filter(Boolean).join(' ')}</AppText>
     {Screen ? <Screen url={page} title={neoText(copy.title, values)} onClose={close} /> : null}
     {error ? <AppText color={colors.ink.secondary} variant="caption">{copy.error}</AppText> : null}
