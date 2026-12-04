@@ -126,11 +126,18 @@ class DictationEndpointTests(unittest.TestCase):
             self.assertFalse(result["legible"])
             self.assertFalse(result["correct"])
             self.assertEqual([], result["written_words"])
-        for reply in ({"choices": []}, {"choices": [{"message": {"content": "not json"}}]}):
-            with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=reply):
+        cut_off = {"choices": [{"finish_reason": "length", "message": {"content": '{"text": "It is a rest'}}]}
+        for reply in ({"choices": []}, {"choices": [{"message": {"content": "not json"}}]}, cut_off, {"choices": {"x": 1}}):
+            with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=reply), \
+                    self.assertLogs("lesson_dictation", "WARNING") as logs:
                 response = self.post()
                 self.assertEqual(503, response.status_code)
                 self.assertEqual(dictation.UNREADABLE, response.json()["detail"])
+            # Why it failed, never what the learner wrote.
+            self.assertIn("dictation reply unreadable", logs.output[0])
+            self.assertNotIn("It is a rest", logs.output[0])
+            if reply is cut_off:
+                self.assertIn("finish=length length=22", logs.output[0])
         with patch.object(tutor, "provider_request", new_callable=AsyncMock,
                           side_effect=HTTPException(503, tutor.CONNECT_FAILED)):
             self.assertEqual(dictation.UNREADABLE, self.post().json()["detail"])

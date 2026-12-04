@@ -127,8 +127,21 @@ def transcription(data) -> tuple[str, bool]:
             raise ValueError("Invalid transcription")
         text = " ".join(text.split())
         return text, legible and bool(words(text))
-    except (KeyError, IndexError, TypeError, AttributeError, ValueError):
+    except (KeyError, IndexError, TypeError, AttributeError, ValueError) as error:
+        # 2026-12-04 phone test: a few photos failed here with nothing in the logs. No learner
+        # text: only how the reply ended and how long it was.
+        log_unreadable(data, error)
         raise HTTPException(503, UNREADABLE) from None
+
+
+def log_unreadable(data, error: Exception) -> None:
+    try:
+        choice = data["choices"][0]
+        content = choice.get("message", {}).get("content")
+        finish, length = choice.get("finish_reason"), len(content) if isinstance(content, str) else None
+    except Exception:  # noqa: BLE001 - the log line must never replace the learner's error
+        finish = length = None
+    logger.warning("dictation reply unreadable: %s finish=%s length=%s", type(error).__name__, finish, length)
 
 
 @router.post("/grade")
