@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import difflib
 import json
+import logging
 import os
 import re
 import unicodedata
@@ -21,7 +22,10 @@ from .data import ALL_LESSONS as LESSONS, COURSE_DESCRIPTORS, LESSON_COURSES
 
 router = APIRouter(prefix="/api/account/dictation", tags=["lesson-dictation"])
 MAX_IMAGE_BYTES = 2 * 1024 * 1024
-DEFAULT_MODEL = "google/gemini-2.5-flash"
+# google/gemini-2.5-flash was retired on OpenRouter (2026-12-04 phone test: every photo failed);
+# the user chose its current Flash. It reasons by default, so the request keeps that minimal.
+DEFAULT_MODEL = "google/gemini-3.8-flash"
+logger = logging.getLogger("lesson_dictation")
 # One speaker reading one taught line: a prompt, an answer or a single dialogue turn
 # (missions speak only in turns). Narration such as a mission intro, which may be in the
 # help language, and slowed pronunciation clips never qualify. Mirrors dictationItems.ts.
@@ -148,12 +152,14 @@ async def grade_dictation(payload: GradeRequest, account=Depends(tutor.tutor_ide
                 {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image).decode()}},
             ]},
         ],
-        "temperature": 0, "max_tokens": 200, "response_format": RESPONSE_FORMAT,
+        "temperature": 0, "max_tokens": 600, "reasoning": {"effort": "minimal"}, "response_format": RESPONSE_FORMAT,
         "provider": {"data_collection": "deny"},
     }
     try:
         data = await tutor.provider_request("chat/completions", request)
     except HTTPException as error:
+        # No learner data: just enough to tell a retired model or empty credit from a bad photo.
+        logger.warning("dictation provider failed: model=%s status=%s", request["model"], error.status_code)
         if error.status_code == 503:
             raise HTTPException(503, UNREADABLE) from None
         raise

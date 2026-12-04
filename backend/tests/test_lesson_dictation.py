@@ -87,6 +87,10 @@ class DictationEndpointTests(unittest.TestCase):
             self.assertEqual(dictation.DEFAULT_MODEL, sent["model"])
             self.assertEqual({"data_collection": "deny"}, sent["provider"])
             self.assertEqual(0, sent["temperature"])
+            # A reasoning model must keep room for the JSON answer (gemini-3.6 cut it off at 200 tokens).
+            self.assertEqual({"effort": "minimal"}, sent["reasoning"])
+            self.assertGreaterEqual(sent["max_tokens"], 600)
+            self.assertNotEqual("google/gemini-2.5-flash", sent["model"], "retired on OpenRouter 2026-12")
             # The model is never told the answer, so it cannot "fix" the handwriting.
             self.assertNotIn(asset.text, json.dumps(sent))
             self.assertTrue(sent["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,"))
