@@ -17,16 +17,16 @@ Optional step after every lesson (approved 2026-12-03). Product rules live in th
 | `OPENROUTER_API_KEY` | none | Shared with the tutor. Without it the endpoint returns 503. |
 | `LESSON_TUTOR_ENABLED` | `true` | The shared OpenRouter client honours the tutor switch, so `false` also stops dictation. |
 | `LESSON_DICTATION_ENABLED` | `true` | Dictation's own kill switch. |
-| `OPENROUTER_DICTATION_MODEL` | `google/gemini-2.5-flash` | Vision model that reads the photo. |
+| `OPENROUTER_DICTATION_MODEL` | `google/gemini-3.8-flash` | Vision model that reads the photo. `google/gemini-2.5-flash` was retired on OpenRouter in 2026-12; a retired model fails every photo, and Render logs `dictation provider failed: model=… status=…`. |
 
 No new variable is required to launch.
 
 ## Limits and cost
 
-- One model call per photo, about 1,300 input tokens and under 100 output tokens. On Gemini 2.5 Flash, that is roughly a tenth of a US cent. A full three-line run is usually three to six calls.
+- One model call per photo, about 1,300 input tokens and under 100 output tokens. On Gemini 3.8 Flash with minimal reasoning (30–60 reasoning tokens), that is about US$0.0012 per photo, three to four seconds. A full three-line run is usually three to six calls.
 - Each photo counts against the shared per-account AI quota (20 per minute, 180 per day, in process memory). Invalid requests are rejected before the quota is charged or the provider is called.
 - The quota is not a billing ceiling. Keep a spending limit on the OpenRouter key.
-- Images are capped at 2 MiB decoded and must be JPEG. Requests use `temperature 0`, `max_tokens 200`, structured JSON output and `provider.data_collection: deny`.
+- Images are capped at 2 MiB decoded and must be JPEG. Requests use `temperature 0`, `max_tokens 600`, `reasoning.effort: minimal`, structured JSON output and `provider.data_collection: deny`.
 
 ## Privacy
 

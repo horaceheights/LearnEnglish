@@ -295,7 +295,7 @@ User decision 2026-12-03: after every lesson, an optional dictation on paper rea
 the camera. Rules: [guardrails](../product/project-guardrails.md#optional-end-of-lesson-dictation--approved-2026-12-03);
 operations: [`../operations/lesson-dictation.md`](../operations/lesson-dictation.md).
 
-- [x] Offer, three-line session, profile switch and server grading (OpenRouter `google/gemini-2.5-flash`)
+- [x] Offer, three-line session, profile switch and server grading (OpenRouter `google/gemini-3.8-flash`; 2.5 Flash was retired)
 - [ ] New native Preview build with the camera, then the user's phone test (OTA alone never shows it)
 - [ ] Production only after that phone test
 
