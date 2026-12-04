@@ -405,25 +405,41 @@ class SimliPanel extends AgentPanel {
     this.photo.querySelector('figcaption').textContent = `Photo ${this.photoIndex + 1} of ${this.deck.length}`;
   }
   // Neo's own words move the photo: "Next photo", or "the third photo" if he names it. Once per turn, forward only.
+  // His text arrives before his voice, so the photo waits until he has actually said the words:
+  // their place in the sentence at his measured speaking speed, counted from when the turn's sound began.
   cue(text) {
     if (!this.deck || this.cued) return;
     const named = /\b(second|third|fourth|fifth|sixth|last) photo\b/i.exec(text);
+    const next = named || /\bnext (photo|picture)\b/i.exec(text);
     const target = named ? { second: 1, third: 2, fourth: 3, fifth: 4, sixth: 5, last: this.deck.length - 1 }[named[1].toLowerCase()]
-      : /\bnext (photo|picture)\b/i.test(text) ? this.photoIndex + 1 : -1;
+      : next ? this.photoIndex + 1 : -1;
     if (target <= this.photoIndex || target >= this.deck.length) return;
-    this.cued = true; this.photoIndex = target; this.showPhoto();
+    this.cued = true;
+    const spokenAt = (next.index + next[0].length) / (this.rate || 14) * 1000 + 500; // the face plays a little behind
+    // ElevenLabs sends the text before the sound: then the count starts when the sound does.
+    if (this.turnStart) this.movePhoto(target, spokenAt); else this.pendingCue = { target, spokenAt };
+  }
+  movePhoto(target, spokenAt) {
+    clearTimeout(this.photoTimer);
+    this.photoTimer = setTimeout(() => { if (this.deck && target > this.photoIndex) { this.photoIndex = target; this.showPhoto(); } },
+      Math.max(0, spokenAt - (performance.now() - this.turnStart)));
   }
   handle(message) {
+    if (message.type === 'audio') {
+      if (!this.turnStart) {
+        this.turnStart = performance.now(); this.turnBytes = 0;
+        if (this.pendingCue) { this.movePhoto(this.pendingCue.target, this.pendingCue.spokenAt); this.pendingCue = null; }
+      }
+      this.turnBytes += Math.floor(message.audio_event.audio_base_64.length * 0.75);
+    }
     if (message.type === 'agent_partial') { this.cue(message.text || ''); return; }
-    if (message.type === 'agent_response') { this.cue(dig(message, 'agent_response') || ''); this.cued = false; }
+    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; this.cue(text); this.cued = false; this.turnChars = text.length; }
+    if (message.type === 'user_transcript' || message.type === 'interruption') {
+      // The turn is over: learn how fast this voice speaks (characters per second of 16 kHz audio).
+      if (message.type === 'user_transcript' && this.turnChars > 20 && this.turnBytes > 32000) this.rate = Math.min(22, Math.max(9, this.turnChars / (this.turnBytes / 32000)));
+      this.turnStart = 0; this.turnChars = 0;
+    }
     super.handle(message);
-  }
-  // The same face with another voice: the course voices belong to ElevenLabs only.
-  applyEngine() {
-    const engine = (config.simli?.engines || []).find((item) => item.id === this.engine.value);
-    this.costPerMinute = engine?.cost; this.voice.disabled = this.engine.value !== 'elevenlabs';
-    const missing = engine?.missing || [];
-    if (!active) this.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
   }
   async openSession() {
     const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: this.photos.checked });
@@ -440,7 +456,7 @@ class SimliPanel extends AgentPanel {
   }
   faceAudio(bytes) { this.simli?.sendAudioData(bytes); }
   faceClear() { this.simli?.ClearBuffer(); }
-  async closeFace() { this.deck = null; this.showPhoto(); const simli = this.simli; this.simli = null; await simli?.stop?.().catch(() => {}); }
+  async closeFace() { clearTimeout(this.photoTimer); this.turnStart = 0; this.pendingCue = null; this.deck = null; this.showPhoto(); const simli = this.simli; this.simli = null; await simli?.stop?.().catch(() => {}); }
 }
 
 // A 3D head drawn by this browser. HeadAudio listens to Neo's voice and picks the mouth shapes.
