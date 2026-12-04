@@ -203,7 +203,8 @@ function fillCompletionPrompt(prompt: string, labels: string[]): string {
 }
 
 function lessonLocationLabel(lesson: Lesson): string {
-  const unitNumber = lesson.unit_id?.match(/\d+/)?.[0]
+  // The number after "unit-": a course prefix such as a2-, a1plus- or de-a1- has digits of its own.
+  const unitNumber = lesson.unit_id?.match(/unit-(\d+)/)?.[1]
     || lesson.unit_title?.match(/Unit\s+(\d+)/i)?.[1]
     || '1';
   const lessonNumber = lesson.sub_lesson_id
