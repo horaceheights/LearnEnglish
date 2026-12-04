@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { Animated, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
-import {
-  TIMELINE_DAYS, TIMELINE_GAP, TIMELINE_LABEL_HEIGHT, TIMELINE_LABELS, timelineSquares,
-  type TimelineFocus,
-} from '../photoTimeline';
+import { TIMELINE_DAYS, TIMELINE_GAP, TIMELINE_LABELS, timelineSquares, type TimelineFocus } from '../photoTimeline';
 import type { PhotoTimeline as PhotoTimelineData } from '../types';
 import { useUiLanguage } from '../uiLanguage';
 import { OptionMediaImage } from './OptionMediaImage';
@@ -67,14 +64,6 @@ export function PhotoTimeline({
                 onLoad={day === timeline.focus ? onLoad : undefined}
               />
             </Animated.View>
-            <Text
-              allowFontScaling={false}
-              maxFontSizeMultiplier={1}
-              numberOfLines={1}
-              style={[styles.label, focused ? styles.focusedLabel : null, day === 'tomorrow' ? styles.notTaughtYet : null]}
-            >
-              {labels[day]}
-            </Text>
           </View>
         );
       }) : null}
@@ -90,8 +79,6 @@ const styles = StyleSheet.create({
   day: { alignItems: 'center' },
   square: { backgroundColor: '#eef1ee', borderColor: '#d8ded9', borderRadius: 10, borderWidth: 1, overflow: 'hidden' },
   focused: { borderColor: '#173e3b', borderWidth: 3 },
-  label: { color: '#627470', fontSize: 12, height: TIMELINE_LABEL_HEIGHT, lineHeight: TIMELINE_LABEL_HEIGHT, textAlign: 'center' },
-  focusedLabel: { color: '#173e3b', fontWeight: '700' },
   // Tomorrow is on the timeline but the future is not taught yet.
   notTaughtYet: { opacity: 0.35 },
 });

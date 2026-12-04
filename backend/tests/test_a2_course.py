@@ -101,6 +101,35 @@ class A2CourseTest(unittest.TestCase):
                     self.assertEqual(card["memory_bubble"]["direction"], "past", path.name)
         self.assertGreaterEqual(checked, 20)
 
+    # The person today in each bubble, by photo: every new bubble person is added here with their gender.
+    BUBBLE_PEOPLE = {
+        "a1plus-unit-1-k05": "female",  # Ana today
+        "a1plus-unit-1-f01": "female",  # Ana's grandmother
+        "a1plus-unit-1-h03": "female",  # Sofia
+        "a2-unit-1-c07": "female",      # Ana's mother today (her face is the crop's focus)
+        "a1plus-unit-6-d03": "male",    # Diego
+        "a1plus-unit-7-c05": "male",    # Luis
+    }
+
+    def test_a_bubble_card_is_voiced_by_the_remembering_persons_gender(self):
+        # User decision 2026-12-04: "the voice needs to be of the gender of the person thinking". In an
+        # exchange, the answer (the last line) is about that person and takes the voice.
+        from backend.app.course_audio_profile import SPEAKER_NARRATORS
+        checked = 0
+        for path in sorted((ROOT / "backend/lessons/a2").glob("unit_*/*.yaml")):
+            for card in json.loads(path.read_text(encoding="utf-8"))["cards"]:
+                bubble = card.get("memory_bubble")
+                if not bubble:
+                    continue
+                photo = re.sub(r"-[0-9a-f]{16}\.webp$", "", bubble["person"].rsplit("/", 1)[-1])
+                self.assertIn(photo, self.BUBBLE_PEOPLE, f"{path.name} {card['slide_id']}: add {photo} with its gender")
+                turns = card.get("audio_turns") or [{"speaker_role": card.get("audio_speaker")}]
+                voice = SPEAKER_NARRATORS[turns[-1].get("speaker_role") or "teacher"]
+                gender = "female" if voice.startswith("female") else "male" if voice.startswith("male") else voice
+                self.assertEqual(gender, self.BUBBLE_PEOPLE[photo], f"{path.name} {card['slide_id']}: {card.get('audio_text')}")
+                checked += 1
+        self.assertGreaterEqual(checked, 17)
+
 
 if __name__ == "__main__":
     unittest.main()
