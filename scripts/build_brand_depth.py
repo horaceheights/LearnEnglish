@@ -1,4 +1,4 @@
-"""Logo A (soft depth): relight the approved flat logo and draw launch-screen pieces."""
+"""Logo A (soft depth): relight the approved flat logo and app icon, and draw launch-screen pieces."""
 from __future__ import annotations
 import re
 import numpy as np
@@ -221,6 +221,141 @@ def lens_layer() -> Image.Image:
     return Image.fromarray(res, "RGBA")
 
 
+# ---------- app icon and the phone's launch picture ----------
+ICON_CREAM = np.array((250, 245, 237), dtype=np.float32)
+ICON_K = 5.5          # the icon's bubble is about 5.5 times as tall as the logo's mark
+# How far the bubble's farthest point may sit from the centre, as a share of the picture's width.
+# Android shows the middle 72 of an icon layer's 108 units and may round that to a circle;
+# 64 units across keeps the whole bubble inside every launcher shape.
+ADAPTIVE_REACH = 32 / 108
+# The launch picture is drawn 200 units wide on a 288-unit canvas whose middle 192 show;
+# at 0.42 that circle clears the bubble and its soft shadow.
+SPLASH_REACH = 0.42
+
+
+def coverage(px: np.ndarray, base: np.ndarray, over: np.ndarray):
+    """How much of `over` lies on `base` in each pixel, and how far the pixel is from that blend."""
+    axis = over - base
+    t = np.clip(((px - base) * axis).sum(-1) / (axis * axis).sum(), 0, 1)
+    return t, np.sqrt(((px - (base + t[..., None] * axis)) ** 2).sum(-1))
+
+
+def grow(mask: np.ndarray, r: int) -> np.ndarray:
+    im = Image.fromarray((mask * 255).astype(np.uint8))
+    return np.asarray(im.filter(ImageFilter.MaxFilter(2 * r + 1))) > 127
+
+
+def icon_parts(flat: Image.Image):
+    """Split the flat icon into its bubble outline, the blue side and the white letter and wave."""
+    px = np.asarray(flat.convert("RGB")).astype(np.float32)
+    h, w, _ = px.shape
+    dist = lambda c: np.sqrt(((px - c) ** 2).sum(-1))
+    d_or, d_bl = dist(BASE[ORANGE]), dist(BASE[BLUE])
+    coloured = np.minimum(d_or, d_bl) < np.minimum(dist(ICON_CREAM), dist(BASE[WHITE]))
+
+    # everything the corner can reach without crossing colour is the background
+    reach = Image.fromarray(np.where(coloured, 255, 0).astype(np.uint8)).copy()   # a copy can be painted on
+    ImageDraw.floodfill(reach, (0, 0), 128)
+    outside = np.asarray(reach) == 128
+    rim = grow(outside, 2) & grow(~outside, 2)
+
+    # outline: solid inside, and on the rim the share of colour over cream
+    near_blue = d_bl < d_or
+    rim_or, _ = coverage(px, ICON_CREAM, BASE[ORANGE])
+    rim_bl, _ = coverage(px, ICON_CREAM, BASE[BLUE])
+    shape = np.where(rim, np.where(near_blue, rim_bl, rim_or), (~outside).astype(np.float32))
+
+    # the white letter and wave: the share of white over whichever colour fits the pixel better
+    w_or, miss_or = coverage(px, BASE[ORANGE], BASE[WHITE])
+    w_bl, miss_bl = coverage(px, BASE[BLUE], BASE[WHITE])
+    white = np.where(miss_bl < miss_or, w_bl, w_or) * (~outside) * (~rim)
+
+    # the colours meet on one straight slanted line, which also runs under the letter
+    solid = coloured & ~rim & (white < 0.02)
+    ys, xs = np.nonzero(solid & near_blue & np.roll(solid & ~near_blue, 1, axis=1))
+    slope, offset = np.polyfit(ys.astype(np.float32), xs.astype(np.float32), 1)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    blue = np.clip((xx - (slope * yy + offset)) / np.sqrt(1 + slope * slope) + 0.5, 0, 1)
+    return shape, blue, white
+
+
+def icon_art(flat: Image.Image) -> Image.Image:
+    """The icon's bubble lit like the logo, with its shadow, on a clear background."""
+    k = ICON_K
+    shape, blue, white = icon_parts(flat)
+    h, w = shape.shape
+    rows = np.nonzero((shape > 0.5).any(axis=1))[0]
+    cols = np.nonzero((shape > 0.5).any(axis=0))[0]
+    t = np.clip((np.arange(h, dtype=np.float32)[:, None] - rows.min()) / (rows.max() - rows.min()), 0, 1) * np.ones((1, w), dtype=np.float32)
+    x = ((np.arange(w, dtype=np.float32)[None, :] - cols.min()) / (cols.max() - cols.min()) - 0.5) * 0.10
+    col = ramp(np.clip(t + x, 0, 1), GRAD[ORANGE]) * (1 - blue)[..., None] + ramp(np.clip(t - x, 0, 1), GRAD[BLUE]) * blue[..., None]
+
+    # one bubble, one bevel: light along the top edge, deeper along the bottom
+    d = round(3 * k)
+    hi = blur(np.clip(shape - shift(shape, d, 0), 0, 1), 1.4 * k) * shape
+    lo = blur(np.clip(shape - shift(shape, -d, 0), 0, 1), 1.6 * k) * shape
+    col = col + (255.0 - col) * (0.34 * hi)[..., None]
+    col = col * (1.0 - 0.22 * lo)[..., None]
+
+    # the letter and the wave sit a little above the bubble, like the logo's three dots
+    under = blur(shift(white, round(2 * k), 0), 1.8 * k) * (1.0 - np.clip(white * 1.5, 0, 1))
+    col = col * (1.0 - 0.38 * under)[..., None]
+    lit_rows = np.nonzero((white > 0.5).any(axis=1))[0]
+    tw = np.clip((np.arange(h, dtype=np.float32)[:, None] - lit_rows.min()) / (lit_rows.max() - lit_rows.min()), 0, 1) * np.ones((1, w), dtype=np.float32)
+    col = (255.0 * (1.0 - 0.07 * tw))[..., None] * white[..., None] + col * (1 - white)[..., None]
+
+    # coloured shadow under the bubble
+    sh_rgb = np.zeros((h, w, 3), dtype=np.float32)
+    sh_a = np.zeros((h, w), dtype=np.float32)
+    for L, part in ((ORANGE, shape * (1 - blue)), (BLUE, shape * blue)):
+        s = blur(shift(part, round(5 * k), 0), 4.5 * k) * 0.34
+        tot = sh_a + s * (1 - sh_a)
+        sh_rgb = np.where(tot[..., None] > 1e-4, (sh_rgb * sh_a[..., None] + np.array(SHADOW[L], dtype=np.float32) * (s * (1 - sh_a))[..., None]) / np.maximum(tot, 1e-4)[..., None], sh_rgb)
+        sh_a = tot
+    final_a = shape + sh_a * (1 - shape)
+    final = (np.clip(col, 0, 255) * shape[..., None] + sh_rgb * (sh_a * (1 - shape))[..., None]) / np.maximum(final_a, 1e-4)[..., None]
+    res = np.dstack([np.clip(final, 0, 255), final_a * 255.0]).round().astype(np.uint8)
+    res[res[..., 3] == 0] = 0
+    return Image.fromarray(res, "RGBA")
+
+
+def build_icons(assets) -> None:
+    flat = Image.open(assets / "brand-source/icon-flat.png")
+    art = icon_art(flat)
+    cream = tuple(int(c) for c in ICON_CREAM) + (255,)
+
+    # the icon keeps the flat one's size, placing and cream
+    icon = Image.new("RGBA", art.size, cream)
+    icon.alpha_composite(art)
+    icon.convert("RGB").save(assets / "icon.png", optimize=True)
+    icon.resize((512, 512), Image.Resampling.LANCZOS).save(assets / "play-store-icon.png", optimize=True)
+
+    # the bubble alone, cropped close: the small web icon
+    shape = np.asarray(art)[..., 3] > 200
+    ys, xs = np.nonzero(shape)
+    side = max(xs.max() - xs.min(), ys.max() - ys.min()) + 1
+    cx, cy = (xs.min() + xs.max()) // 2, (ys.min() + ys.max()) // 2
+    art.crop((cx - side // 2, cy - side // 2, cx - side // 2 + side, cy - side // 2 + side)).resize((48, 48), Image.Resampling.LANCZOS).save(assets / "favicon.png", optimize=True)
+
+    # Android cuts both of the next pictures to a circle, so the bubble is centred on the
+    # smallest circle that holds it and scaled to stay inside the part Android shows
+    edge = shape & ~np.asarray(Image.fromarray((shape * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))).astype(bool)
+    ey, ex = np.nonzero(edge)
+    radius, ox, oy = min(
+        (np.sqrt(((ex - x) ** 2 + (ey - y) ** 2).max()), x, y)
+        for y in range(cy - 40, cy + 41, 2) for x in range(cx - 40, cx + 41, 2)
+    )
+
+    def placed(size: int, reach: float, background) -> Image.Image:
+        """The bubble on a square of `size`, its farthest point `reach` of the width from the centre."""
+        half = round(radius / reach / 2)
+        canvas = Image.new("RGBA", (2 * half, 2 * half), background)
+        canvas.alpha_composite(art, (half - ox, half - oy))
+        return canvas.resize((size, size), Image.Resampling.LANCZOS)
+
+    placed(1024, ADAPTIVE_REACH, cream).convert("RGB").save(assets / "android-icon-foreground.png", optimize=True)
+    placed(1024, SPLASH_REACH, (0, 0, 0, 0)).save(assets / "splash-icon.png", optimize=True)
+
 if __name__ == "__main__":
     # python scripts/build_brand_depth.py   (run from the repository root)
     from pathlib import Path
@@ -256,3 +391,6 @@ if __name__ == "__main__":
     big = np.asarray(wim.resize((wim.width * 2, wim.height * 2), Image.Resampling.LANCZOS)).astype(np.float32)
     big[..., 3] = np.clip((big[..., 3] / 255.0 - 0.5) * 1.6 + 0.5, 0, 1) * 255.0   # re-crisp the doubled edge
     relight(Image.fromarray(big.astype(np.uint8), "RGBA"), k=2.0, keep_wave=False).save(launch / "wordmark.png", optimize=True)
+
+    # the app icon, its store and web copies, and the phone's own launch picture
+    build_icons(assets)
