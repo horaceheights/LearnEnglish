@@ -30,7 +30,6 @@ ENGINES = {
     "gemini": {"name": f"Gemini Live ({GEMINI_MODEL})", "key": "GEMINI_API_KEY"},
     # The middle option: a fast text model writes the reply and a separate voice says it.
     "hybrid": {"name": "Hybrid: Gemini Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
-    "hybrid11": {"name": "Hybrid: Gemini Flash brain + ElevenLabs Flash voice", "key": "ELEVENLABS_API_KEY"},
 }
 
 
@@ -64,8 +63,8 @@ def instructions(variables: dict, photos: str = "") -> str:
     for name, value in variables.items():
         prompt = prompt.replace("{{" + name + "}}", str(value))
     first = neo.FIRST_MESSAGE.replace("{{unit_title}}", str(variables.get("unit_title", "your unit")))
-    if photos:  # the photo call for Unit 1 opens in the learner's language
-        first = neo.PHOTO_FIRST_MESSAGE
+    if photos:  # the photo call for Unit 1 opens in the learner's language, as on every voice
+        first = courses.spoken(courses.COURSES["en"]["opening"])
     return prompt + "\n\n" + neo.VOICE_STYLE + f'\n\nStart the call yourself by saying exactly: "{first}"'
 
 
@@ -241,8 +240,4 @@ async def hybrid_azure(receive, send, variables: dict, photos: str = "", deck: l
     await hybrid_voice.call(receive, send, variables, deck or [], "azure", course=course)
 
 
-async def hybrid_eleven(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
-    await hybrid_voice.call(receive, send, variables, deck or [], "eleven", course=course)
-
-
-BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure, "hybrid11": hybrid_eleven}
+BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure}

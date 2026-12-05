@@ -212,12 +212,13 @@ def agent_name(course: str) -> str:
 def agent_body(course: str) -> dict:
     """The ElevenLabs demo agent for another course: same settings, its own rules, opening line and language.
 
-    The English agent gets its photo rules with the unit content; these agents carry them in the prompt,
-    because the rules themselves had to be rewritten in the course's languages.
+    English included: every agent carries the same photo rules and voice style in its prompt as the other
+    voices, so the voices can be compared on equal instructions.
     """
     config = COURSES[course]
     body = neo.agent_body("simli", variables(course))
-    template = neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + neo.PHOTO_RULES.replace('"Next photo."', '"{cue}"')
+    template = (neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + neo.PHOTO_RULES.replace('"Next photo."', '"{cue}"')
+                + "\n" + neo.VOICE_STYLE)
     prompt = rewritten(template, course, needed=("{{unit_content}}", "{cue}")).replace("{cue}", config["cue"])
     prompt = prompt.replace("<es>", "").replace("</es>", "")  # this voice would read the marks aloud
     agent = body["conversation_config"]["agent"]
@@ -225,8 +226,9 @@ def agent_body(course: str) -> dict:
     agent["prompt"]["prompt"] = prompt
     agent["first_message"] = spoken(config["opening"])
     agent["language"] = config["target"][1]
-    # Only the multilingual models speak an agent that is not set to English.
-    body["conversation_config"]["tts"]["model_id"] = "eleven_flash_v2_5"
+    # Only the multilingual models speak an agent that is not set to English; English keeps its own voice model.
+    if course != "en":
+        body["conversation_config"]["tts"]["model_id"] = "eleven_flash_v2_5"
     return body
 
 

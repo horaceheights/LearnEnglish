@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import courses
 import neo_common as neo
+import reply_timer
 import voice_bridge
 
 app = FastAPI(title="Neo avatar demo", docs_url=None, redoc_url=None, openapi_url=None)
@@ -217,14 +218,19 @@ async def start_simli(payload: SimliStart):
     if bridged and not os.getenv(bridged["key"]):
         raise HTTPException(409, "Missing in backend/.env: " + bridged["key"])
     # Lesson photos on screen: Neo is told what each one shows and says "Next photo." to move on.
-    deck = await run_in_threadpool(courses.photo_deck, payload.course) if payload.photos else []
+    # The same six photos for every call of a course while this server runs, so the voices are compared on
+    # equal calls; restart the server for a new set.
+    decks = state.setdefault("decks", {})
+    if payload.photos and payload.course not in decks:
+        decks[payload.course] = await run_in_threadpool(courses.photo_deck, payload.course)
+    deck = decks[payload.course] if payload.photos else []
     state["course"] = payload.course
     state["course_variables"] = variables() if payload.course == "en" else await run_in_threadpool(courses.variables, payload.course)
     state["photo_rules"] = neo.photo_rules(deck) if deck else ""
     state["deck"] = deck
     # Gemini changes the photo through a function call; the other voices by saying "Next photo."
     extra = {"photos": deck, "photo_tool": bool(bridged), "photo_cue": courses.COURSES[payload.course]["cue"]}
-    agent = None if bridged else await (agent_id("simli") if payload.course == "en" else course_agent(payload.course))
+    agent = None if bridged else await (agent_id("simli") if payload.course == "en" and not deck else course_agent(payload.course))
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.SIMLI_API}/compose/token",
                                   headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
@@ -240,12 +246,10 @@ async def start_simli(payload: SimliStart):
                                   headers={"xi-api-key": neo.elevenlabs_key()}, params={"agent_id": agent})
         if signed.status_code != 200:
             provider_error(signed, "ElevenLabs signed URL")
-    if payload.course != "en":
+    if payload.course != "en" or deck:
         told = courses.agent_variables(payload.course, deck)
     else:
         told = dict(variables())
-        if deck:  # the ElevenLabs agent's prompt is fixed, so the photo rules ride in with the unit content
-            told["unit_content"] = told["unit_content"] + "\n\n" + state["photo_rules"]
     return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
             "dynamic_variables": told, **extra}
 
@@ -261,8 +265,12 @@ async def voice(socket: WebSocket, engine: str):
         return
     await socket.accept()
 
+    timer = reply_timer.ReplyTimer()
+
     async def receive():
-        return await socket.receive_json()
+        message = await socket.receive_json()
+        timer.heard(message)
+        return message
 
     # ElevenLabs keeps its own transcripts; these voices do not, so the call's words are kept here
     # (git-ignored) to compare the voices afterwards.
@@ -272,6 +280,10 @@ async def voice(socket: WebSocket, engine: str):
     log.write_text("".join(line + "\n" for line in photo_lines), encoding="utf-8")
 
     async def send(message: dict):
+        delay = timer.spoke(message)
+        if delay is not None:
+            with log.open("a", encoding="utf-8") as file:
+                file.write(f"[Neo started {delay:.2f} s after you stopped]" + chr(10))
         if message.get("type") == "photo_goto":
             with log.open("a", encoding="utf-8") as file:
                 file.write(f"[screen: photo {message['index'] + 1}]" + chr(10))
@@ -292,6 +304,9 @@ async def voice(socket: WebSocket, engine: str):
             await socket.send_json({"type": "client_error", "message": f"{type(error).__name__}: {str(error)[:200]}"})
         except Exception:
             pass
+    finally:
+        with log.open("a", encoding="utf-8") as file:
+            file.write(timer.summary() + chr(10))
     try:
         await socket.close()
     except Exception:

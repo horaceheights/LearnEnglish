@@ -26,7 +26,6 @@ import neo_common as neo
 
 MODEL = os.getenv("NEO_DEMO_HYBRID_MODEL", "gemini-3.6-flash")
 AZURE_VOICE = os.getenv("NEO_DEMO_AZURE_VOICE", "en-US-AndrewMultilingualNeural")
-ELEVEN_MODEL = os.getenv("NEO_DEMO_HYBRID_ELEVEN_MODEL", "eleven_flash_v2_5")
 SILENCE_SECONDS = 0.7   # a beginner pauses inside a sentence
 EARLY_SECONDS = 0.3     # start thinking this soon; throw it away if they go on talking
 BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit, mono
@@ -34,12 +33,9 @@ BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit, mono
 RULES = """HOW THIS CALL WORKS (this replaces the photo-changing lines above):
 - You get a recording of what the learner just said and a note saying which photo is on their screen.
 - To change the photo, write the marker [NEXT] inside your reply at the moment the screen should change. Before the marker: only your praise and the repeated answer for the photo on screen. After the marker: a few lively words for the new photo and ONE question about the next photo in the list. Never skip a photo and never go back. Never write [NEXT] in a turn in which you ask a question about the photo that is still on screen.
-- Never say a photo number ("photo two", "photo 4") and never "first", "second" or "last photo". Announce a new photo with a few lively words, different each time: "Look at this one!", "Okay, a new photo!", "Another one!", "Mira esta."
-- On every photo whose list names an action, ask BOTH questions, one per turn: first who it is (Who is he? Who are they?), then what they are doing. Skip one only if the learner already said it.
-- Help comes in steps, one step per turn, never two in the same turn. Step 1, an unfinished sentence: only "Yes, they are...?". Step 2, still stuck: say in Spanish what the question means and give only the BEGINNING of the answer ("Empieza con: They are..."). Step 3, still stuck: give the whole answer and ask them to repeat it.
+- Announce a new photo with a few lively words, different each time: "Look at this one!", "Okay, a new photo!", "Another one!", "Mira esta."
 - LANGUAGE MARKS: wrap EVERY stretch of Spanish, even one word, in <es> and </es>, and keep English outside: "<es>Te pregunto: ¿qué está haciendo él? Empieza con:</es> He is... What is he doing?" English words quoted inside a Spanish sentence stay outside the marks: "<es>Hoy practicaste:</es> She is writing <es>y</es> They are running." The voice needs the marks to pronounce each language correctly.
-- THE LEARNER IS A TRUE BEGINNER. They know ONLY the words and sentences in the unit list. Your questions use only those (Who is he? What is she doing?). Everything else you say in English is new to them: classroom phrases ("Look at this one!", "A new photo!", "Now you", "Say it with me", "One more time", "Are you ready?") and any comment of your own. Use ONLY these classroom phrases, exactly: "Look at this one!", "Look at this photo.", "A new photo!", "Another one!", "Now you!", "Say it with me:", "One more time!", "Try again!". Their Spanish is added for you the first times, so do not translate them yourself. If a comment needs words outside the unit, make it in Spanish instead. Praise words (Yes! Right! Perfect!) need no translation.
-- Family words are also true for adults: if the list says adults and the learner says grandparents, parents, a mother and a father or a family, that is a TRUE answer. Praise it and add the lesson word ("Right! They are the grandparents. They are also adults."). Never answer it with "Almost".
+- The Spanish meaning of your classroom phrases is added to your words automatically the first times: never add it yourself (this replaces the rule above that tells you to say it).
 - After the last photo there is no [NEXT]: give the Spanish closing, end with "{goodbye}" and then write the marker [END], which hangs up the call.
 - Your words are read aloud by a voice. Write them as lively speech: short sentences, exclamation marks where you are glad, no lists, no emoji, no brackets other than [NEXT] and [END].
 
@@ -51,11 +47,12 @@ SAY: what you say out loud"""
 def instructions(variables: dict, deck: list[dict], course: str = "en") -> str:
     config = courses.COURSES[course]
     base = "\n".join(line for line in neo.PHOTO_RULES.splitlines() if not line.startswith("- The ONLY way to change")) + "\n"
-    template = neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + base + RULES
+    template = neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + base + neo.VOICE_STYLE + "\n\n" + RULES
     prompt = courses.rewritten(template, course)  # the other courses get the same rules in their own languages
     phrases = ", ".join(f'"{phrase}!"' for phrase in config["glossary"])
-    prompt = re.sub(r"Use ONLY these classroom phrases, exactly: .*?(?= Their )",
-                    lambda _: "Use ONLY these classroom phrases, exactly: " + phrases + ".", prompt)
+    if course != "en":  # English keeps the shared list word for word, so every voice gets the same rules
+        prompt = re.sub(r"Use ONLY these classroom phrases, exactly: .*?(?= Their )",
+                        lambda _: "Use ONLY these classroom phrases, exactly: " + phrases + ".", prompt)
     prompt = prompt.replace("{goodbye}", config["goodbye"]) + "\n" + neo.photo_rules(deck)[len(neo.PHOTO_RULES):]
     for name, value in variables.items():
         prompt = prompt.replace("{{" + name + "}}", str(value))
@@ -150,23 +147,7 @@ async def azure_speech(client: httpx.AsyncClient, text: str, course: str = "en")
             yield chunk
 
 
-async def eleven_speech(client: httpx.AsyncClient, text: str, course: str = "en"):
-    config = courses.COURSES[course]
-    voice = os.getenv("NEO_DEMO_VOICE_ID") or neo.voices()[0]["id"]
-    # One request per language: told which language it is, the model stops guessing from the first words.
-    for kind, chunk in pieces(text):
-        language = config[kind][1]
-        async with client.stream("POST", f"{neo.ELEVENLABS_API}/v1/text-to-speech/{voice}/stream", params={"output_format": "pcm_16000"},
-                                 headers={"xi-api-key": os.getenv("ELEVENLABS_API_KEY") or neo.elevenlabs_key()},
-                                 json={"text": "i" if language == "es" and chunk.strip().lower() == "y" else chunk,
-                                       "model_id": ELEVEN_MODEL, "language_code": language}) as answer:
-            if answer.status_code != 200:
-                raise RuntimeError(f"ElevenLabs voice answered {answer.status_code}")
-            async for sound in answer.aiter_bytes():
-                yield sound
-
-
-SPEECH = {"azure": azure_speech, "eleven": eleven_speech}
+SPEECH = {"azure": azure_speech}
 
 
 async def call(receive, send, variables: dict, deck: list[dict], voice: str = "azure", stats: dict | None = None,
