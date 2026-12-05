@@ -1,5 +1,6 @@
 // First impression (user picks 2026-12-05: logo A "soft depth", mascot B "soft 3D"):
-// the launch screen, the welcome screen, the logo's depth and the squirrel.
+// the launch screen, the welcome screen, the logo's depth, the squirrel, and the app icon
+// with the phone's own launch picture.
 // docs/product/project-guardrails.md, "First impression".
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -125,5 +126,82 @@ const brand = colours.match(/brand: \{([\s\S]*?)\}/)[1].match(/#[0-9a-f]{6}/g);
 assert.equal(brand.length, 3);
 const elsewhere = colours.replace(/brand: \{[\s\S]*?\}/, '');
 for (const colour of brand) assert.ok(!elsewhere.includes(colour), `${colour} is a brand colour and also something else`);
+
+// --- The app icon and the phone's own launch picture (user go-ahead 2026-12-05; native build).
+const zlib = require('node:zlib');
+/** Reads an 8-bit RGB or RGBA PNG, the kind scripts/build_brand_depth.py writes, pixel by pixel. */
+const pixels = (file) => {
+  const data = bytes(file);
+  const { width, height, colourType } = png(file);
+  assert.ok(data[24] === 8 && (colourType === 2 || colourType === 6) && data[28] === 0, `${file} must be a plain 8-bit RGB or RGBA PNG`);
+  const size = colourType === 6 ? 4 : 3;
+  const packed = [];
+  for (let at = 8; at < data.length;) {
+    const length = data.readUInt32BE(at);
+    if (data.toString('latin1', at + 4, at + 8) === 'IDAT') packed.push(data.subarray(at + 8, at + 8 + length));
+    at += length + 12;
+  }
+  const raw = zlib.inflateSync(Buffer.concat(packed));
+  const stride = width * size;
+  const out = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y += 1) {
+    const filter = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x += 1) {
+      const left = x >= size ? out[y * stride + x - size] : 0;
+      const up = y > 0 ? out[(y - 1) * stride + x] : 0;
+      const corner = x >= size && y > 0 ? out[(y - 1) * stride + x - size] : 0;
+      const toLeft = Math.abs(up - corner);
+      const toUp = Math.abs(left - corner);
+      const toCorner = Math.abs(left + up - 2 * corner);
+      const nearest = toLeft <= toUp && toLeft <= toCorner ? left : toUp <= toCorner ? up : corner;
+      const predicted = [0, left, up, (left + up) >> 1, nearest][filter];
+      out[y * stride + x] = (raw[y * (stride + 1) + 1 + x] + predicted) & 255;
+    }
+  }
+  return { width, height, at: (x, y) => [...out.subarray(y * stride + x * size, y * stride + x * size + size)] };
+};
+/** The farthest pixel from the picture's centre that passes `test`, as a share of the picture's width. */
+const reach = (picture, test) => {
+  let farthest = 0;
+  for (let y = 0; y < picture.height; y += 1) {
+    for (let x = 0; x < picture.width; x += 1) {
+      if (test(picture.at(x, y))) farthest = Math.max(farthest, Math.hypot(x - (picture.width - 1) / 2, y - (picture.height - 1) / 2) / picture.width);
+    }
+  }
+  return farthest;
+};
+const appConfig = JSON.parse(read('app.json')).expo;
+// One bubble, lit like the logo, in every copy; the flat original stays as the source.
+assert.equal(appConfig.icon, './assets/icon.png');
+assert.deepEqual(png('assets/icon.png'), { width: 1254, height: 1254, colourType: 2 });
+assert.deepEqual(png('assets/brand-source/icon-flat.png'), png('assets/icon.png'), 'the flat icon is the source of the lit one');
+assert.ok(!bytes('assets/brand-source/icon-flat.png').equals(bytes('assets/icon.png')), 'the app icon must carry the depth');
+assert.deepEqual(png('assets/play-store-icon.png'), { width: 512, height: 512, colourType: 6 });
+assert.deepEqual(png('assets/favicon.png'), { width: 48, height: 48, colourType: 6 });
+// Android shows the middle 72 of the icon layer's 108 units and may round it to a circle:
+// the whole bubble stays inside the 66-unit safe circle and only cream reaches the cut.
+assert.equal(appConfig.android.adaptiveIcon.foregroundImage, './assets/android-icon-foreground.png');
+const foreground = pixels('assets/android-icon-foreground.png');
+assert.equal(foreground.width, foreground.height);
+const cream = foreground.at(0, 0);
+const offCream = (pixel) => Math.abs(pixel[0] - cream[0]) + Math.abs(pixel[1] - cream[1]) + Math.abs(pixel[2] - cream[2]);
+assert.ok(reach(foreground, (pixel) => offCream(pixel) > 150) <= 33 / 108, 'the bubble must fit the launcher safe zone, or Android cuts it off');
+assert.ok(reach(foreground, (pixel) => offCream(pixel) > 12) <= 36 / 108, 'nothing but cream may reach the edge Android cuts');
+// The launch picture: the same bubble on the app's page colour, set once in the app config.
+const launchPicture = appConfig.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen');
+assert.ok(launchPicture, 'the phone launch picture is configured through expo-splash-screen');
+const page = read('src/theme/colors.ts').match(/page: '(#[0-9a-f]{6})'/)[1];
+assert.deepEqual(launchPicture[1], { backgroundColor: page, image: './assets/splash-icon.png', imageWidth: 200 },
+  'the launch picture sits on the page colour, so the launch screen takes over without a flash');
+assert.ok(JSON.parse(read('package.json')).dependencies['expo-splash-screen'], 'expo-splash-screen keeps the picture up until the first screen is drawn');
+const picture = pixels('assets/splash-icon.png');
+assert.deepEqual([picture.width, picture.height, picture.at(0, 0)[3]], [1024, 1024, 0], 'the launch picture is 1024x1024 on a clear background');
+// Android draws it `imageWidth` wide on a 288-unit canvas and shows the middle 192 as a circle.
+assert.ok(reach(picture, (pixel) => pixel[3] > 4) <= 96 / launchPicture[1].imageWidth, 'the bubble and its shadow must stay inside the circle Android shows');
+assert.ok(reach(picture, (pixel) => pixel[3] > 200) >= 0.38, 'the bubble should fill the launch circle, not float small in it');
+// Installed builds without the module still take updates: the app's code never asks for it.
+for (const file of ['App.tsx', 'index.ts', ...sourceFiles('src')]) {
+  assert.doesNotMatch(read(file), /expo-splash-screen/, `${file} must not import expo-splash-screen; an update would break builds that lack it`);
+}
 
 console.log('First impression checks passed.');
