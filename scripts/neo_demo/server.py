@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import time
 import sys
 from pathlib import Path
 
@@ -227,8 +228,23 @@ async def voice(socket: WebSocket, engine: str):
     async def receive():
         return await socket.receive_json()
 
+    # ElevenLabs keeps its own transcripts; these voices do not, so the call's words are kept here
+    # (git-ignored) to compare the voices afterwards.
+    neo.CACHE_DIR.mkdir(exist_ok=True)
+    log = neo.CACHE_DIR / f"call-{engine}-{time.strftime('%Y%m%d-%H%M%S')}.txt"
+    photo_lines = [line for line in state.get("photo_rules", "").splitlines() if line.startswith("Photo ")]
+    log.write_text("".join(line + "\n" for line in photo_lines), encoding="utf-8")
+
+    async def send(message: dict):
+        said = ((message.get("user_transcription_event") or {}).get("user_transcript")
+                or (message.get("agent_response_event") or {}).get("agent_response"))
+        if said:
+            with log.open("a", encoding="utf-8") as file:
+                file.write(("YOU: " if message["type"] == "user_transcript" else "NEO: ") + said + "\n")
+        await socket.send_json(message)
+
     try:
-        await bridge(receive, socket.send_json, variables(), state.get("photo_rules", ""))
+        await bridge(receive, send, variables(), state.get("photo_rules", ""))
     except WebSocketDisconnect:
         return
     except Exception as error:  # provider text only; keys are never echoed
