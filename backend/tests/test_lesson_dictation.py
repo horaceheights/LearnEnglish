@@ -52,6 +52,106 @@ class DictationGradingTests(unittest.TestCase):
         self.assertFalse(dictation.grade("Ich heiße Anna.", "Ich heisse Anna")["correct"])
 
 
+def set_reply(lines, legible=True):
+    return {"choices": [{"message": {"content": json.dumps({"lines": lines, "legible": legible})}}]}
+
+
+def dictation_lines(lesson, count=5):
+    found, seen = [], set()
+    for card in lesson.cards:
+        for asset in card.audio_assets:
+            key = " ".join(dictation.normalize_word(t) for t in dictation.words(asset.text))
+            if dictation.DICTATION_PURPOSE.match(asset.purpose) and asset.mode in dictation.DICTATION_MODES                     and key and "_" not in asset.text and key not in seen:
+                seen.add(key)
+                found.append((card, asset))
+    return found[:count]
+
+
+class DictationLineMatchingTests(unittest.TestCase):
+    def test_lines_pair_by_content_not_position(self):
+        expected = ["I have a watch.", "Diego has a wallet.", "Do you have a camera?"]
+        # Skipped the second line, swapped the others and added a heading.
+        written = ["Dictado", "Do you have a camera", "I have a wach"]
+        self.assertEqual(["I have a wach", "", "Do you have a camera"], dictation.match_lines(expected, written))
+        self.assertEqual(["", ""], dictation.match_lines(["Hello.", "Goodbye."], []))
+
+    def test_identical_lines_keep_the_written_order(self):
+        self.assertEqual(["yes", "yes"], dictation.match_lines(["Yes.", "Yes."], ["yes", "yes"]))
+
+
+class DictationSetEndpointTests(unittest.TestCase):
+    setUp = fixture.LessonTutorTests.setUp
+    tearDown = fixture.LessonTutorTests.tearDown
+
+    def set_body(self, **overrides):
+        lines = dictation_lines(self.lesson)
+        body = dict(lesson_id=self.lesson.id, content_revision=self.lesson.content_revision,
+                    lines=[{"slide_id": c.slide_id, "asset_id": a.id} for c, a in lines],
+                    image=base64.b64encode(JPEG).decode())
+        return {**body, **overrides}, [a.text for _, a in lines]
+
+    def post(self, **overrides):
+        return self.client.post("/api/account/dictation/grade-set", headers=self.headers, json=self.set_body(**overrides)[0])
+
+    def test_one_photo_grades_every_line_in_the_order_asked(self):
+        _, texts = self.set_body()
+        self.assertEqual(5, len(texts))
+        written = [f"{n}. {t.lower().rstrip('.?!')}" for n, t in enumerate(texts, 1)]
+        written[1] = "zzz qqq"
+        del written[3]
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=set_reply(written[::-1])) as provider:
+            response = self.post()
+            self.assertEqual(200, response.status_code, response.text)
+            result = response.json()
+            sent = provider.call_args.args[1]
+        self.assertEqual(1, provider.await_count, "one photo, one call")
+        self.assertTrue(result["legible"])
+        self.assertEqual(texts, [line["expected"] for line in result["lines"]])
+        self.assertEqual([True, False, True, False, True], [line["correct"] for line in result["lines"]])
+        self.assertEqual("", result["lines"][3]["transcription"])
+        self.assertEqual([], result["lines"][3]["written_words"])
+        # Line numbers never count as words.
+        self.assertNotRegex(result["lines"][0]["transcription"], r"^\d")
+        for text in texts:
+            self.assertNotIn(text, json.dumps(sent))
+        self.assertEqual({"data_collection": "deny"}, sent["provider"])
+        self.assertEqual({"effort": "minimal"}, sent["reasoning"])
+        self.assertGreaterEqual(sent["max_tokens"], 1200)
+        self.assertEqual("dictation_lines", sent["response_format"]["json_schema"]["name"])
+        self.assertEqual(1, sum(len(hits) for hits in tutor._hits.values()), "one quota charge per photo")
+
+    def test_invalid_sets_never_reach_the_provider_or_spend_quota(self):
+        body, _ = self.set_body()
+        first = body["lines"][0]
+        cases = [({"lines": []}, 422), ({"lines": body["lines"] + [first]}, 422),
+                 ({"lines": [{**first, "asset_id": "missing"}]}, 404), ({"lesson_id": "missing"}, 404),
+                 ({"content_revision": self.lesson.content_revision + 1}, 409),
+                 ({"lines": [{**first, "expected": "spoof"}]}, 422), ({"image": "%%%"}, 422)]
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock) as provider:
+            for overrides, code in cases:
+                self.assertEqual(code, self.post(**overrides).status_code, overrides)
+            provider.assert_not_awaited()
+        self.assertEqual({}, dict(tutor._hits))
+
+    def test_unreadable_and_broken_replies(self):
+        _, texts = self.set_body()
+        with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=set_reply([], False)):
+            result = self.post().json()
+        self.assertFalse(result["legible"])
+        self.assertEqual(texts, [line["expected"] for line in result["lines"]])
+        self.assertFalse(any(line["correct"] for line in result["lines"]))
+        for reply in ({"choices": []}, set_reply("not a list"), set_reply([1, 2])):
+            with patch.object(tutor, "provider_request", new_callable=AsyncMock, return_value=reply),                     self.assertLogs("lesson_dictation", "WARNING"):
+                response = self.post()
+            self.assertEqual(503, response.status_code)
+            self.assertEqual(dictation.UNREADABLE, response.json()["detail"])
+
+    def test_kill_switch(self):
+        with patch.dict("os.environ", {"LESSON_DICTATION_ENABLED": "false"}),                 patch.object(tutor, "provider_request", new_callable=AsyncMock) as provider:
+            self.assertEqual(503, self.post().status_code)
+            provider.assert_not_awaited()
+
+
 class DictationEndpointTests(unittest.TestCase):
     setUp = fixture.LessonTutorTests.setUp
     tearDown = fixture.LessonTutorTests.tearDown

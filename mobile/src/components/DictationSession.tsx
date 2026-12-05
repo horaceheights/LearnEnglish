@@ -3,12 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { takeDictationPhoto } from '../dictation/dictationCamera';
-import type { DictationItem } from '../dictation/dictationItems';
+import { DICTATION_ITEM_COUNT, pickDictationItems, type DictationItem } from '../dictation/dictationItems';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { lessonAudioAssetSource } from '../lessonAudioCache';
 import { useMissionSoundEffects } from '../missionSoundEffects';
 import { colors, radii, spacing } from '../theme';
-import { gradeDictation, type DictationGrade, type DictationWord } from '../tutorApi';
+import { gradeDictationSet, type DictationLineGrade, type DictationWord } from '../tutorApi';
 import type { Lesson } from '../types';
 import { AppText, Button, Card, IconButton, useLanguageTheme } from '../ui';
 import { ui } from '../uiText';
@@ -25,8 +25,29 @@ function Words({ words, tone }: { words: DictationWord[]; tone: 'written' | 'exp
   </View>;
 }
 
-/** Plays each line, takes a photo of the learner's paper and shows what was read next to the answer. */
-export function DictationSession({ lesson, items, active, onDone, width, height }: {
+function LineResult({ number, line }: { number: number; line: DictationLineGrade }) {
+  const lang = useUiLanguage();
+  return <Card style={styles.compare}>
+    <AppText color={line.correct ? colors.status.success : colors.status.error} variant="label">
+      {`${line.correct ? '✓' : '✗'}  ${ui(lang, 'Frase {number}', { number })}`}
+    </AppText>
+    {line.correct ? <Words tone="expected" words={line.expected_words} /> : <>
+      <AppText color={colors.ink.secondary} variant="eyebrow">{ui(lang, 'Tu respuesta')}</AppText>
+      {line.written_words.length ? <Words tone="written" words={line.written_words} />
+        : <AppText color={colors.ink.secondary}>{ui(lang, 'No la encontré en la foto.')}</AppText>}
+      <View style={styles.divider} />
+      <AppText color={colors.ink.secondary} variant="eyebrow">{ui(lang, 'Correcto')}</AppText>
+      <Words tone="expected" words={line.expected_words} />
+    </>}
+  </Card>;
+}
+
+/**
+ * A round of five lines (user request 2026-12-05): each line plays and the learner
+ * writes it down with its number; one photo of the page grades the whole round. Then
+ * the learner picks another five or goes on to the lesson's own result screen.
+ */
+export function DictationSession({ lesson, items: firstRound, active, onDone, width, height }: {
   lesson: Lesson; items: DictationItem[]; active: boolean; onDone: () => void; width: number; height: number;
 }) {
   const lang = useUiLanguage();
@@ -34,14 +55,16 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
   const reduceMotion = useReducedMotion();
   const player = useAudioPlayer(null);
   const { playMissionSound } = useMissionSoundEffects({ enabled: true, isAppActive: active, reducedStimulation: reduceMotion });
+  const [items, setItems] = useState(firstRound);
+  const [used, setUsed] = useState<ReadonlySet<string>>(() => new Set());
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState<Step>('listen');
-  const [grade, setGrade] = useState<DictationGrade | null>(null);
-  const [results, setResults] = useState<boolean[]>([]);
+  const [lines, setLines] = useState<DictationLineGrade[] | null>(null);
   const request = useRef<AbortController | null>(null);
   // The camera backgrounds the app; coming back must not replay the line over the grading.
   const scanning = useRef(false);
   const item = items[index];
+  const isLast = index >= items.length - 1;
   const landscape = width > height;
   const mascot = Math.min(landscape ? height * .3 : width * .34, 132);
 
@@ -54,18 +77,11 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
     } catch { /* A missing clip leaves the replay button to try again. */ }
   }, [item, player]);
 
-  useEffect(() => { if (step === 'listen' && active && !scanning.current) play(); }, [index, step === 'listen', active]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (step === 'listen' && active && !scanning.current) play(); }, [items, index, step === 'listen', active]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!active) stopAudio(); }, [active, stopAudio]);
   useEffect(() => () => { request.current?.abort(); stopAudio(); }, [stopAudio]);
 
-  const record = useCallback((correct: boolean) => setResults(current => {
-    const next = [...current];
-    next[index] = Boolean(next[index]) || correct;
-    return next;
-  }), [index]);
-
   const scan = useCallback(async () => {
-    if (!item) return;
     stopAudio();
     let photo;
     scanning.current = true;
@@ -76,34 +92,42 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
-    const timer = setTimeout(() => controller.abort(), 45000);
+    const timer = setTimeout(() => controller.abort(), 60000);
     try {
-      const graded = await gradeDictation({ lesson_id: lesson.id, content_revision: lesson.content_revision,
-        slide_id: item.slideId, asset_id: item.asset.id, image: photo.base64 }, controller.signal);
+      const graded = await gradeDictationSet({ lesson_id: lesson.id, content_revision: lesson.content_revision,
+        lines: items.map(line => ({ slide_id: line.slideId, asset_id: line.asset.id })), image: photo.base64 }, controller.signal);
       if (controller.signal.aborted) return;
-      setGrade(graded);
-      record(graded.legible && graded.correct);
+      setLines(graded.lines);
       setStep(graded.legible ? 'result' : 'unreadable');
-      if (graded.legible) playMissionSound(graded.correct ? 'voice-stamp' : 'try-again');
+      if (graded.legible) {
+        const right = graded.lines.filter(line => line.correct).length;
+        playMissionSound(right * 2 >= graded.lines.length ? 'voice-stamp' : 'try-again');
+      }
     } catch {
       if (request.current === controller) setStep('failed');
     } finally {
       clearTimeout(timer);
     }
-  }, [item, lesson.content_revision, lesson.id, playMissionSound, record, stopAudio]);
+  }, [items, lesson.content_revision, lesson.id, playMissionSound, stopAudio]);
 
-  const next = useCallback(() => {
+  const nextLine = useCallback(() => { stopAudio(); setIndex(current => Math.min(current + 1, items.length - 1)); }, [items.length, stopAudio]);
+
+  const anotherRound = useCallback(() => {
     stopAudio();
-    setGrade(null);
-    // No dictation score (user request 2026-12-04): the last line goes straight to the
-    // lesson's own result, which celebrates a passed lesson and offers the next one.
-    if (index >= items.length - 1) { onDone(); return; }
-    setIndex(index + 1);
+    const dictated = new Set([...used, ...items.map(line => line.asset.id)]);
+    setUsed(dictated);
+    setItems(pickDictationItems(lesson, Math.random, DICTATION_ITEM_COUNT, dictated));
+    setLines(null);
+    setIndex(0);
     setStep('listen');
-  }, [index, items.length, onDone, stopAudio]);
+  }, [items, lesson, stopAudio, used]);
 
-  const pose = step === 'grading' ? 'grading' : step === 'result' && grade?.correct ? 'cheer' : 'listening';
-  const isLast = index >= items.length - 1;
+  // No dictation score (2026-12-04): leaving goes to the lesson's own result screen.
+  const finish = useCallback(() => { stopAudio(); onDone(); }, [onDone, stopAudio]);
+
+  const allRight = Boolean(lines?.length) && Boolean(lines?.every(line => line.correct));
+  const pose = step === 'grading' ? 'grading' : step === 'result' && allRight ? 'cheer' : 'listening';
+  const listening = step === 'listen';
 
   return <View style={styles.page}>
     <View style={styles.header}>
@@ -111,44 +135,45 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
         accessible style={styles.progress}>
         <AppText color={colors.ink.secondary} variant="label">{ui(lang, 'Dictado')}</AppText>
         {items.map((_, position) => <View key={position} style={[styles.dot,
-          position < index ? { backgroundColor: results[position] ? theme.accent : colors.line.strong }
-            : position === index ? [styles.dotCurrent, { borderColor: theme.accent }] : null]} />)}
+          lines && !listening ? { backgroundColor: lines[position]?.correct ? theme.accent : colors.line.strong }
+            : position < index ? { backgroundColor: theme.accent }
+              : position === index ? [styles.dotCurrent, { borderColor: theme.accent }] : null]} />)}
       </View>
-      <IconButton accessibilityLabel={ui(lang, 'Terminar el dictado')} icon="close" onPress={() => { stopAudio(); onDone(); }} variant="plain" />
+      <IconButton accessibilityLabel={ui(lang, 'Terminar el dictado')} icon="close" onPress={finish} variant="plain" />
     </View>
     <ScrollView contentContainerStyle={[styles.body, landscape ? styles.bodyLandscape : null]}>
-      <DictationMascot pose={step === 'listen' && !active ? 'idle' : pose} size={mascot} />
+      <DictationMascot pose={listening && !active ? 'idle' : pose} size={mascot} />
       <View style={[styles.panel, landscape ? styles.panelLandscape : null]}>
-        {step === 'listen' ? <>
-          <AppText align="center" variant="heading">{ui(lang, 'Escucha y escríbelo en tu papel.')}</AppText>
+        {listening ? <>
+          <AppText align="center" color={theme.accent} variant="title">{ui(lang, 'Frase {number}', { number: index + 1 })}</AppText>
+          <AppText align="center" variant="heading">{ui(lang, 'Escríbela en tu papel con su número.')}</AppText>
           <IconButton accessibilityLabel={ui(lang, 'Escuchar otra vez')} icon="volume-high" onPress={play} style={styles.speaker} variant="tonal" />
-          <Button icon="camera-outline" label={ui(lang, 'Listo, tomar foto')} onPress={() => void scan()} />
+          {isLast ? <>
+            <AppText align="center" color={colors.ink.secondary}>{ui(lang, 'Ahora toma una foto de las {count} frases.', { count: items.length })}</AppText>
+            <Button icon="camera-outline" label={ui(lang, 'Listo, tomar foto')} onPress={() => void scan()} />
+          </> : <Button icon="arrow-forward" label={ui(lang, 'Siguiente frase')} onPress={nextLine} />}
         </> : null}
         {step === 'grading' ? <AppText align="center" variant="heading">{ui(lang, 'Revisando…')}</AppText> : null}
-        {step === 'result' && grade ? <>
-          <AppText align="center" color={grade.correct ? colors.status.success : colors.status.error} variant="title">
-            {grade.correct ? ui(lang, '¡Muy bien!') : ui(lang, 'Casi. Compara las palabras.')}
+        {step === 'result' && lines ? <>
+          <AppText align="center" color={allRight ? colors.status.success : colors.ink.primary} variant="title">
+            {allRight ? ui(lang, '¡Muy bien!') : ui(lang, 'Compara tus frases.')}
           </AppText>
-          <Card style={styles.compare}>
-            <AppText color={colors.ink.secondary} variant="eyebrow">{ui(lang, 'Tu respuesta')}</AppText>
-            <Words tone="written" words={grade.written_words} />
-            <View style={styles.divider} />
-            <AppText color={colors.ink.secondary} variant="eyebrow">{ui(lang, 'Correcto')}</AppText>
-            <Words tone="expected" words={grade.expected_words} />
-          </Card>
-          {grade.correct ? null : <Button icon="camera-outline" label={ui(lang, 'Otra foto')} onPress={() => void scan()} variant="tonal" />}
-          <Button label={isLast ? ui(lang, 'Continuar') : ui(lang, 'Siguiente')} onPress={next} variant={grade.correct ? 'primary' : 'outline'} />
+          {lines.map((line, position) => <LineResult key={`${position}-${line.expected}`} line={line} number={position + 1} />)}
+          {allRight ? null : <Button icon="camera-outline" label={ui(lang, 'Otra foto')} onPress={() => void scan()} variant="tonal" />}
+          <AppText align="center" variant="heading">{ui(lang, '¿Otras {count} frases o continuamos?', { count: DICTATION_ITEM_COUNT })}</AppText>
+          <Button icon="refresh" label={ui(lang, 'Otras {count} frases', { count: DICTATION_ITEM_COUNT })} onPress={anotherRound} />
+          <Button label={ui(lang, 'Continuar')} onPress={finish} variant="outline" />
         </> : null}
         {step === 'unreadable' || step === 'failed' ? <>
           <AppText align="center" variant="heading">
             {step === 'unreadable' ? ui(lang, 'No pude leerlo. Toma otra foto con buena luz.') : ui(lang, 'No pudimos revisar la foto. Inténtalo otra vez.')}
           </AppText>
           <Button icon="camera-outline" label={ui(lang, 'Otra foto')} onPress={() => void scan()} />
-          <Button label={isLast ? ui(lang, 'Continuar') : ui(lang, 'Siguiente')} onPress={next} variant="outline" />
+          <Button label={ui(lang, 'Continuar')} onPress={finish} variant="outline" />
         </> : null}
         {step === 'denied' ? <>
           <AppText align="center" variant="heading">{ui(lang, 'Para leer tu papel, permite la cámara en los ajustes.')}</AppText>
-          <Button label={ui(lang, 'Continuar')} onPress={onDone} />
+          <Button label={ui(lang, 'Continuar')} onPress={finish} />
         </> : null}
       </View>
     </ScrollView>
@@ -167,7 +192,7 @@ const styles = StyleSheet.create({
   dot: { backgroundColor: colors.line.soft, borderRadius: radii.pill, height: 10, width: 10 },
   dotCurrent: { backgroundColor: 'transparent', borderWidth: 2.5 },
   speaker: { alignSelf: 'center', transform: [{ scale: 1.5 }], marginVertical: spacing.md },
-  compare: { gap: spacing.sm },
+  compare: { gap: spacing.xs },
   divider: { backgroundColor: colors.line.soft, height: 1, marginVertical: spacing.xs },
   words: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   wrongWord: { backgroundColor: colors.status.errorTint, borderRadius: radii.sm, paddingHorizontal: spacing.xs, textDecorationLine: 'line-through' },
