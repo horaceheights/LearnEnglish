@@ -434,7 +434,13 @@ class SimliPanel extends AgentPanel {
       return;
     }
     if (message.type === 'agent_partial') { this.cue(message.text || ''); return; }
-    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; if (!this.photoTool) this.cue(text); this.cued = false; this.turnChars = text.length; }
+    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; if (!this.photoTool) this.cue(text); this.cued = false; this.turnChars = text.length; 
+      // A bridged voice cannot hang up by itself: once Neo has said his goodbye and it has been heard, the call ends.
+      if (this.photoTool && /\bgoodbye\b\W*$/i.test(text) && this.deck?.length && this.photoIndex >= this.deck.length - 1) {
+        const left = this.turnStart ? this.turnStart + this.turnBytes / 32 - performance.now() : 0;
+        setTimeout(() => { if (active === this) this.stop('Neo said goodbye. Call ended.', 'ok'); }, Math.max(0, left) + 1200);
+      }
+    }
     if (message.type === 'user_transcript' || message.type === 'interruption') {
       // The turn is over: learn how fast this voice speaks (characters per second of 16 kHz audio).
       if (message.type === 'user_transcript' && this.turnChars > 20 && this.turnBytes > 32000) this.rate = Math.min(22, Math.max(9, this.turnChars / (this.turnBytes / 32000)));
