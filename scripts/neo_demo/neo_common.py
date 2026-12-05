@@ -252,11 +252,12 @@ def agent_name(provider: str) -> str:
 
 
 def agent_body(provider: str, variables: dict) -> dict:
-    """ElevenLabs agent definition. Model choices are left to the account defaults unless set."""
+    """ElevenLabs agent definition. The voice model is left to the account default unless set."""
     audio_format = AGENT_FORMATS[provider]
-    prompt = {"prompt": PROMPT}
-    if os.getenv("NEO_DEMO_LLM"):
-        prompt["llm"] = os.environ["NEO_DEMO_LLM"]
+    # A Gemini Flash brain like the hybrid voice's, at the hybrid's temperature. ElevenLabs has retired
+    # gemini-3.6-flash (it silently runs 3.8 Flash instead) and 3.8 thinks at "low" at least.
+    prompt = {"prompt": PROMPT, "llm": os.getenv("NEO_DEMO_LLM") or "gemini-3.8-flash",
+              "reasoning_effort": "low", "temperature": 0.9}
     tts = {"voice_id": os.getenv("NEO_DEMO_VOICE_ID") or voices()[0]["id"],
            "agent_output_audio_format": audio_format}
     if os.getenv("NEO_DEMO_TTS_MODEL"):
