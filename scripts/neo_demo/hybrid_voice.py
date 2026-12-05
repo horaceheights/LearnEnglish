@@ -127,8 +127,12 @@ def plain(text: str) -> str:
 async def azure_speech(client: httpx.AsyncClient, text: str):
     region = os.environ["AZURE_SPEECH_REGION"]
     # Without the language mark the English voice reads Spanish with English sounds.
-    body = " ".join(escape(chunk) if language == "en" else f"<lang xml:lang='es-MX'>{escape(chunk)}</lang>"
-                    for language, chunk in pieces(text))
+    def spanish(chunk: str) -> str:
+        # Alone between two English sentences, "y" (and) was read as the letter's name, "i griega".
+        words = re.sub(r"(?<!\w)[yY](?!\w)", "<sub alias='i'>y</sub>", escape(chunk))
+        return f"<lang xml:lang='es-MX'>{words}</lang>"
+
+    body = " ".join(escape(chunk) if language == "en" else spanish(chunk) for language, chunk in pieces(text))
     ssml = f"<speak version='1.0' xml:lang='en-US'><voice name='{AZURE_VOICE}'>{body}</voice></speak>"
     async with client.stream("POST", f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", content=ssml.encode(),
                              headers={"Ocp-Apim-Subscription-Key": os.environ["AZURE_SPEECH_KEY"],
@@ -146,7 +150,8 @@ async def eleven_speech(client: httpx.AsyncClient, text: str):
     for language, chunk in pieces(text):
         async with client.stream("POST", f"{neo.ELEVENLABS_API}/v1/text-to-speech/{voice}/stream", params={"output_format": "pcm_16000"},
                                  headers={"xi-api-key": os.getenv("ELEVENLABS_API_KEY") or neo.elevenlabs_key()},
-                                 json={"text": chunk, "model_id": ELEVEN_MODEL, "language_code": language}) as answer:
+                                 json={"text": "i" if chunk.strip().lower() == "y" else chunk, "model_id": ELEVEN_MODEL,
+                                       "language_code": language}) as answer:
             if answer.status_code != 200:
                 raise RuntimeError(f"ElevenLabs voice answered {answer.status_code}")
             async for sound in answer.aiter_bytes():
