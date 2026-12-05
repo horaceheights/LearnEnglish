@@ -3,7 +3,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { captureDiagnosticError } from '../diagnostics';
 import { preparePackedLessonImages } from '../packedLessonImages';
-import { PlayfulLoading } from './PlayfulLoading';
+import { deviceHelpLanguage } from '../learnerLanguages';
+import { ui } from '../uiText';
+import { LaunchScreen } from './LaunchScreen';
 
 export function BundledLessonImagesGate({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -20,19 +22,17 @@ export function BundledLessonImagesGate({ children }: { children: ReactNode }) {
   }, [attempt]);
 
   if (status === 'ready') return children;
+  // Part of the cold start: the launch screen stays up while the pictures are prepared.
+  if (status === 'loading') return <LaunchScreen label={ui(deviceHelpLanguage(), 'Preparando imágenes…')} />;
   return (
     <View style={styles.page}>
-      {status === 'loading' ? <PlayfulLoading label="Preparando imágenes…" /> : (
-        <>
-          <Text style={styles.message}>No se pudieron preparar las imágenes. Intenta de nuevo.</Text>
-          <Pressable accessibilityRole="button" onPress={() => {
-            setStatus('loading');
-            setAttempt(value => value + 1);
-          }} style={styles.retry}>
-            <Text style={styles.retryText}>Reintentar</Text>
-          </Pressable>
-        </>
-      )}
+      <Text style={styles.message}>No se pudieron preparar las imágenes. Intenta de nuevo.</Text>
+      <Pressable accessibilityRole="button" onPress={() => {
+        setStatus('loading');
+        setAttempt(value => value + 1);
+      }} style={styles.retry}>
+        <Text style={styles.retryText}>Reintentar</Text>
+      </Pressable>
     </View>
   );
 }

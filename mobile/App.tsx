@@ -15,7 +15,7 @@ import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
 import { LessonContentGate } from './src/components/LessonContentGate';
 import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
-import { PlayfulLoading } from './src/components/PlayfulLoading';
+import { LaunchScreen } from './src/components/LaunchScreen';
 import {
   addDiagnosticBreadcrumb,
   captureDiagnosticError,
@@ -176,9 +176,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
 
   if (isRestoring) {
     return (
-      <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando Neoglot…" />
-      </SafeAreaView>
+      <LaunchScreen />
     );
   }
 
@@ -367,9 +365,7 @@ function StartupUpdateGate({ children }: { children: ReactNode }) {
 
   if (isCheckingForUpdate) {
     return (
-      <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando Neoglot…" />
-      </SafeAreaView>
+      <LaunchScreen />
     );
   }
 
@@ -393,9 +389,7 @@ export default function App() {
             </StartupUpdateGate>
           </AppErrorBoundary>
         ) : (
-          <SafeAreaView style={styles.loading}>
-            <PlayfulLoading label="Preparando Neoglot…" />
-          </SafeAreaView>
+          <LaunchScreen textReady={false} />
         )}
       </View>
     </SafeAreaProvider>
@@ -404,7 +398,6 @@ export default function App() {
 
 const styles = StyleSheet.create({
   appFrame: { backgroundColor: '#fbf7ef', flex: 1 },
-  loading: { alignItems: 'center', backgroundColor: '#fbf7ef', flex: 1, justifyContent: 'center' },
   crashPage: { backgroundColor: '#fbf7ef', flex: 1, justifyContent: 'center', padding: 24 },
   crashPanel: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 22, borderWidth: 1, padding: 22 },
   crashTitle: { color: '#24333a', fontSize: 22, fontWeight: '900', textAlign: 'center' },

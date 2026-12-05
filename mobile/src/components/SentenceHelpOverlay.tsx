@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
-const LISTENING_SQUIRREL = require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png');
+const LISTENING_SQUIRREL = require('../../assets/mascots/soft3d/listening-06.png');
 
 type Props = {
   message: string;
