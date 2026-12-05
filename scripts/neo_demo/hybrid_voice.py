@@ -78,11 +78,25 @@ def loudness(pcm: bytes) -> float:
     return math.sqrt(sum(sample * sample for sample in samples) / len(samples)) if samples else 0.0
 
 
+NOT_WRITTEN = "(heard, not written down)"
+
+
 def said(text: str) -> tuple[str, str]:
-    """What the model heard and what Neo says, from its answer so far."""
+    """What the model heard and what Neo says, from its answer so far.
+
+    Now and then the model skips the two-line shape and writes only Neo's words. It did hear the learner,
+    so that is not "(unclear)": the words are the reply, and what it heard is simply not written down.
+    """
     heard = re.search(r"HEARD:[ \t]*(.*)", text)
     say = re.search(r"SAY:\s*(.*)", text, re.S)
-    return (heard.group(1).strip() if heard else "(unclear)"), (say.group(1) if say else "")
+    if say:
+        reply = say.group(1)
+    else:  # still writing the HEARD line, or no shape at all
+        reply = "" if "HEARD:".startswith(text.lstrip()[:6]) else text.lstrip()
+    if heard:
+        words = heard.group(1).strip()
+        return (NOT_WRITTEN if words == "(see your reply)" else words or "(unclear)"), reply
+    return (NOT_WRITTEN if reply.strip() else "(unclear)"), reply
 
 
 def opening_words(text: str, barriers: list[str]) -> str | None:
@@ -297,7 +311,8 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
             else:
                 silence += seconds
             note = (f"(Photo on screen now: {shown + 1} of {len(deck)}. "
-                    f"{'It is the last photo.' if shown == len(deck) - 1 else ''} The recording is the learner's answer.)")
+                    f"{'It is the last photo.' if shown == len(deck) - 1 else ''} The recording is the learner's answer. "
+                    f"Answer in the two lines HEARD: and SAY:.)")
             long_enough = len(words) >= (silence + 0.25) * BYTES_PER_SECOND
             if silence >= EARLY_SECONDS and not early and long_enough:
                 # Start thinking before the pause is long enough to be sure; saves about half a second.
@@ -319,8 +334,12 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
                 await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": heard}})
             if not reply.startswith(opening):
                 opening = ""
-            history.append({"role": "user", "parts": [{"text": f"{note} The learner said: {heard}"}]})
-            history.append({"role": "model", "parts": [{"text": "HEARD: " + heard + chr(10) + "SAY: " + reply}]})
+            if heard == NOT_WRITTEN:  # keep the placeholder out of the history, or the model would copy it
+                history.append({"role": "user", "parts": [{"text": f"{note} The learner answered; you replied to it."}]})
+                history.append({"role": "model", "parts": [{"text": "HEARD: (see your reply)" + chr(10) + "SAY: " + reply}]})
+            else:
+                history.append({"role": "user", "parts": [{"text": f"{note} The learner said: {heard}"}]})
+                history.append({"role": "model", "parts": [{"text": "HEARD: " + heard + chr(10) + "SAY: " + reply}]})
             await speak(reply[len(opening):], opening)
             stats["turns"] += 1
             stats.setdefault("delays", []).append(round((stats.get("first_sound") or time.monotonic()) - stopped_at, 2))

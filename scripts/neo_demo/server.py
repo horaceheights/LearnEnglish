@@ -32,6 +32,33 @@ PAGE = Path(__file__).with_name("index.html")
 state: dict = {}
 
 
+def prepare_courses():
+    """Rewrite the other courses' rules before anyone calls.
+
+    Each rewrite takes about a minute and is redone whenever the rules change. Left to the first call,
+    Neo sat silent for that minute.
+    """
+    import hybrid_voice
+    for course in courses.COURSES:
+        if course == "en":
+            continue
+        try:
+            variables, deck = courses.variables(course), courses.photo_deck(course)
+            for build in (lambda: hybrid_voice.instructions(variables, deck, course),
+                          lambda: voice_bridge.course_instructions(variables, deck, course),
+                          lambda: courses.agent_body(course)):
+                build()
+        except Exception as error:  # the call itself reports it again if it is still wrong then
+            print(f"Could not prepare the {course} course: {error}", flush=True)
+    print("Other courses ready.", flush=True)
+
+
+@app.on_event("startup")
+async def warm_courses():
+    import threading
+    threading.Thread(target=prepare_courses, daemon=True).start()
+
+
 def variables() -> dict:
     if "variables" not in state:
         state["variables"] = neo.unit_variables()
