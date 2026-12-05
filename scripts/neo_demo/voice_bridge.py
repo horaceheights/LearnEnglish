@@ -86,6 +86,8 @@ async def gemini(receive, send, variables: dict, photos: str = "", deck: list | 
             # With photos, Neo changes the screen through a function and learns each photo only then.
             "systemInstruction": {"parts": [{"text": instructions(variables, neo.photo_tool_rules(deck) if deck else photos)}]},
             "inputAudioTranscription": {}, "outputAudioTranscription": {},
+            # A beginner pauses inside a sentence; wait a little longer before deciding the turn is over.
+            "realtimeInputConfig": {"automaticActivityDetection": {"endOfSpeechSensitivity": "END_SENSITIVITY_LOW", "silenceDurationMs": 700}},
             **({"tools": [NEXT_PHOTO_TOOL]} if deck else {}),
         }}))
         first = json.loads(await upstream.recv())

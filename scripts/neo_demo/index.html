@@ -80,7 +80,6 @@
       <figure class="photo" data-photo hidden><img alt="Lesson photo the learner sees"><figcaption></figcaption></figure></div>
     <div class="row">
       <label>Talks with<select data-engine></select></label>
-      <label class="check"><input type="checkbox" data-photos> Show lesson photos</label>
     </div>
     <div class="row">
       <label>Face<select data-face></select></label>
@@ -392,7 +391,7 @@ class SimliPanel extends AgentPanel {
     super(id);
     this.engine = this.root.querySelector('[data-engine]');
     this.engine.onchange = () => this.applyEngine();
-    this.photos = this.root.querySelector('[data-photos]'); this.photo = this.root.querySelector('[data-photo]');
+    this.photo = this.root.querySelector('[data-photo]');
   }
   // Lesson photos: the server picks them and tells Neo what each shows; Neo says "Next photo." to move on.
   showPhoto() {
@@ -450,7 +449,7 @@ class SimliPanel extends AgentPanel {
     if (!active) this.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
   }
   async openSession() {
-    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: this.photos.checked });
+    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true });
     this.deck = session.photos || []; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
     return session;
   }
