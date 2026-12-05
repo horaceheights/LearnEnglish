@@ -215,23 +215,23 @@ const SPEECH_RECORDING_OPTIONS: RecordingOptions = {
 };
 
 const LISTENING_MASCOT_FRAMES = [
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-01.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-02.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-03.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-04.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-05.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png'),
+  require('../../assets/mascots/soft3d/listening-01.png'),
+  require('../../assets/mascots/soft3d/listening-02.png'),
+  require('../../assets/mascots/soft3d/listening-03.png'),
+  require('../../assets/mascots/soft3d/listening-04.png'),
+  require('../../assets/mascots/soft3d/listening-05.png'),
+  require('../../assets/mascots/soft3d/listening-06.png'),
 ] as const;
 
 const LISTENING_MASCOT_FRAME_MS = [180, 130, 120, 110, 110] as const;
 
 const GRADING_MASCOT_FRAMES = [
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-01.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-02.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-03.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-04.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-05.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-06.png'),
+  require('../../assets/mascots/soft3d/grading-01.png'),
+  require('../../assets/mascots/soft3d/grading-02.png'),
+  require('../../assets/mascots/soft3d/grading-03.png'),
+  require('../../assets/mascots/soft3d/grading-04.png'),
+  require('../../assets/mascots/soft3d/grading-05.png'),
+  require('../../assets/mascots/soft3d/grading-06.png'),
 ] as const;
 
 const GRADING_MASCOT_FRAME_MS = [240, 160, 160, 190, 320, 650] as const;

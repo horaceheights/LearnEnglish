@@ -11,6 +11,23 @@ The user renamed the app from SpanGlish to **Neoglot** (neo + polyglot), a name 
 - The installed app's name on the phone changes only with a native build; app text and the logo ship as a normal update.
 - `mobile/tests/brand-name.test.cjs` fails when learner-facing text or the app name says SpanGlish again.
 
+## First impression: launch screen, welcome screen, logo depth and the squirrel — user picks 2026-12-05
+
+The user asked for a first impression that reads as a founded, professional app: a modern, moving launch, a better squirrel and a logo with more depth. The proposals are on the design board "Neoglot First Impression" (https://claude.ai/artifact/A9VwiAqyyibx4EF6tP7fru). The user picked **logo A (soft depth)** and **mascot B (soft 3D)** on 2026-12-05 and picked no sound logo.
+
+- **Logo depth.** The two in-app logos (`mobile/assets/neoglot-header-logo.png`, `neoglot-logo-trimmed.png`) are the approved artwork lit from above: a light-to-deep gradient on each colour, a soft edge highlight and a coloured shadow underneath. Shapes, colours and pixel sizes (950x414 and 736x182) are unchanged, so the logo-size rule above still holds. The flat originals are in `mobile/assets/brand-source/`; `scripts/build_brand_depth.py` rebuilds every depth file from them. The sound wave stays flat. The web logo (`frontend/public/neoglot-logo.svg`) and the app icon stay flat until their own step; the icon needs a native build.
+- **The squirrel.** The professor is now a soft 3D character: rounded, toy-like, round navy glasses, navy vest, cream shirt, black bow tie. The pictures are in `mobile/assets/mascots/soft3d/` and its `README.md` says how to add a pose. Frame meanings, sizes and timings did not change: six listening frames (the last is also the friendly, loading and help picture), six grading frames (four writing, pencil up, green check), one celebrating picture, plus a waving picture for the welcome screen. No screen loads a squirrel from another folder; `mobile/assets/mascots/serious/` is history. The web app's three copies are the same files. A new pose is generated on flat magenta with a frame of this set as the reference, so it stays the same squirrel, and is cut out with `scripts/key_mascot_sheet.py`.
+- **Launch screen** (`mobile/src/components/LaunchScreen.tsx`). The cold start (typeface, update check, lesson pictures, account) shows one scene instead of the squirrel loader: the two speech bubbles slide together, their overlap with the three dots pops in, the name rises, the sound wave draws itself and keeps moving, then "Aprende idiomas. Habla con confianza." and a turning "Hello / Hola / Hallo / Bonjour / Ciao / Olá" appear over a small status line. This replaces the 2026-08-21 decision-log rule for the cold start only; that rule's other half stands: no backend server-status wording.
+  - The gates share one clock, so the next gate carries the opening on and never replays it.
+  - Every movement runs on the native driver. Reduced motion shows the finished logo with nothing moving. Screen readers get one progress state with the status line; the pictures and greetings are skipped.
+  - Before the typeface is ready the screen draws the logo only, so no text flashes in the system font.
+  - It plays no sound. A sound logo is added only after the user picks one.
+  - The phone's own launch picture, shown before the app's code runs, is still the app icon (decision of 2026-11-30); changing it needs a native build.
+- **Loading inside the app.** Course and lesson loading keep `PlayfulLoading`, with the new squirrel on a soft circle. Its two word cards are gone: they named one language to every learner and their small print was 7 points.
+- **Welcome screen** (`mobile/src/components/WelcomeScreen.tsx`). A signed-out person sees the logo (the same home control as on every screen), the waving squirrel with the turning greeting, the headline "Aprende idiomas. Habla con confianza.", the line "Lecciones cortas con fotos y audio. Hablas desde el primer día.", the flags of the languages this build can really teach (from `languageOffers`, never a fixed list), `Empezar` (create an account), `Ya tengo una cuenta` (sign in) and the AI-voices note. It replaces the earlier sign-in page ("Tu aprendizaje, contigo", `Iniciar sesión`, `Crear cuenta`). When a signed-in account fails to load, the same screen keeps the earlier text with `Reintentar` and `Cerrar sesión`. Account logic did not change and stays in `AccountGate.tsx`.
+- **Brand colours.** `colors.brand` (orange, blue, wave) holds the logo's own colours for brand moments only. They are never an accent, a status or an action colour.
+- `mobile/tests/first-impression.test.cjs` pins the squirrel's files and where they are used, the web copies, the logo sizes, the launch and welcome behaviour and the new text in every help language.
+
 ## Language themes: accent and place photos — approved 2026-12-01
 
 The user asked for a different look per language that recalls its country, and approved the design board "Neoglot Language Themes" (https://claude.ai/artifact/5ZwFZqAkApxKXBuSMrnCU8) on 2026-12-01. This builds on the design system below and changes none of its rules.
@@ -790,7 +807,7 @@ The user approved these measurable A1 standards so that learners can predict how
 - Text must remain readable and inside its container on small phones and tablets.
 - A shared component change must be verified against two-option and four-option cards.
 - Do not use a correct-answer visual treatment until after the learner selects an answer.
-- Every learner-facing Neoglot logo is an accessible navigation control back to home. During an active lesson, ask for confirmation before abandoning the lesson.
+- Every learner-facing Neoglot logo is an accessible navigation control back to home. During an active lesson, ask for confirmation before abandoning the lesson. The launch screen's logo (2026-12-05) is the one exception: it is a loading picture shown before any screen exists, so it takes no tap.
 
 ### Responsive tile and mission-game layouts
 
@@ -1169,7 +1186,7 @@ Existing automated guardrails cover lesson order, vocabulary contracts, the five
 - 2026-08-19: Action-video players standardized on edge-to-edge cover with clipped overscan and independently versioned video caches.
 - 2026-08-19: Active lesson headers standardized on a compact `UNIT n | LESSON n.n` context line above the stage label.
 - 2026-08-19: Wrong-answer feedback now pairs encouragement with one concise Spanish learning hint beneath it across web and mobile lessons.
-- 2026-08-21: Learner-facing cold-start and lesson loading standardized on one reduced-motion-safe animated mascot surface with no backend server-status language.
+- 2026-08-21: Learner-facing cold-start and lesson loading standardized on one reduced-motion-safe animated mascot surface with no backend server-status language. (2026-12-05: the cold start now shows the launch screen; see "First impression". Lesson and course loading keep the mascot surface.)
 - 2026-08-21: Action-video normalization standardized on CRF 20 from original raw sources; re-normalizing compressed lesson exports is prohibited.
 - 2026-08-22: Graded pronunciation failures standardized on persistent feedback and learner-initiated Retry; no-speech recovery may auto-replay for at most three rounds before requiring Retry.
 - 2026-08-24: Action-video QA now includes the paused mobile card crop, and verified clips are bundled when Preview's remote media copy is missing or stale.

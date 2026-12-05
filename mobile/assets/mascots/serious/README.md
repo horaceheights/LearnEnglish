@@ -1,5 +1,8 @@
 # SpanGlish Professor Squirrel
 
+> Superseded on 2026-12-05: the user chose the soft 3D squirrel in `../soft3d/`.
+> The app no longer loads the pictures in this folder; they stay as history.
+
 Approved visual direction for the production mascot:
 
 - mature, friendly professor

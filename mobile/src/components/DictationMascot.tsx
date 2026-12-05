@@ -6,22 +6,22 @@ import { colors } from '../theme';
 
 // The squirrel professor: listening while the line plays, grading while the photo is read.
 const LISTENING = [
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-01.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-02.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-03.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-04.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-05.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png'),
+  require('../../assets/mascots/soft3d/listening-01.png'),
+  require('../../assets/mascots/soft3d/listening-02.png'),
+  require('../../assets/mascots/soft3d/listening-03.png'),
+  require('../../assets/mascots/soft3d/listening-04.png'),
+  require('../../assets/mascots/soft3d/listening-05.png'),
+  require('../../assets/mascots/soft3d/listening-06.png'),
 ];
 const GRADING = [
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-01.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-02.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-03.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-04.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-05.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-06.png'),
+  require('../../assets/mascots/soft3d/grading-01.png'),
+  require('../../assets/mascots/soft3d/grading-02.png'),
+  require('../../assets/mascots/soft3d/grading-03.png'),
+  require('../../assets/mascots/soft3d/grading-04.png'),
+  require('../../assets/mascots/soft3d/grading-05.png'),
+  require('../../assets/mascots/soft3d/grading-06.png'),
 ];
-const HAPPY = require('../../assets/mascots/serious/squirrel-professor-celebrating-v1.png');
+const HAPPY = require('../../assets/mascots/soft3d/celebrating.png');
 
 /** `talking` bobs the cheerful squirrel while it explains the dictation; `cheer` hops once. */
 export type DictationMascotPose = 'idle' | 'listening' | 'grading' | 'happy' | 'talking' | 'cheer';

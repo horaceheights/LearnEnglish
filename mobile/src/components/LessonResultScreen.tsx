@@ -14,8 +14,8 @@ import { useMissionSoundEffects } from '../missionSoundEffects';
 import { ui } from '../uiText';
 import { targetLanguageForLesson, useUiLanguage } from '../uiLanguage';
 
-const HAPPY = require('../../assets/mascots/serious/squirrel-professor-celebrating-v1.png');
-const FRIENDLY = require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png');
+const HAPPY = require('../../assets/mascots/soft3d/celebrating.png');
+const FRIENDLY = require('../../assets/mascots/soft3d/listening-06.png');
 export const GOODBYE_MESSAGE = 'Te espero pronto para seguir practicando.';
 const CONFETTI = [colors.status.warning, colors.action[600], colors.status.success];
 

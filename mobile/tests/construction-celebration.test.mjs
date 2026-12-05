@@ -218,7 +218,7 @@ test('web translation remains interactive for both construction types in all sev
 });
 
 test('both clients ship identical transparent celebration pixels and reduced-motion fallbacks', () => {
-  const image = fs.readFileSync(new URL('../assets/mascots/serious/squirrel-professor-celebrating-v1.png', import.meta.url));
+  const image = fs.readFileSync(new URL('../assets/mascots/soft3d/celebrating.png', import.meta.url));
   assert.deepEqual(image, fs.readFileSync(new URL('../../frontend/public/mascots/squirrel-professor-celebrating-v1.png', import.meta.url)));
   assert.equal(image[25], 6, 'PNG uses RGBA, retaining generated transparency.');
   const native = fs.readFileSync(new URL('../src/components/ConstructionCelebration.tsx', import.meta.url), 'utf8');

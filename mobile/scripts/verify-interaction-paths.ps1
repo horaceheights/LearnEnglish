@@ -26,6 +26,9 @@ try {
   & node tests/help-lifecycle.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de duración de la ayuda.' }
 
+  & node tests/first-impression.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'First impression checks failed.' }
+
   & node tests/learn-translation-preview.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Learn translation preview timing failed.' }
 

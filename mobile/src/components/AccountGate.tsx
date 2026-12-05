@@ -6,8 +6,8 @@ import { getNativeAuthRedirectUrl } from '../nativeAuthRedirect';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
-import { BrandHeader } from './BrandHeader';
-import { PlayfulLoading } from './PlayfulLoading';
+import { LaunchScreen } from './LaunchScreen';
+import { WelcomeScreen } from './WelcomeScreen';
 import { LegacyProgressImportDialog } from './LegacyProgressImportDialog';
 import { getAccountSnapshot, getLessons } from '../api';
 import { getAccountSession, setAccountSession, setAccessTokenProvider } from '../accountSession';
@@ -22,7 +22,7 @@ import { DEFAULT_PROFILE } from '../profile';
 import type { LearnerProfile } from '../types';
 import { deviceHelpLanguage } from '../learnerLanguages';
 import { colors, minTouchTarget, spacing } from '../theme';
-import { AppText, Button } from '../ui';
+import { AppText } from '../ui';
 import { ui } from '../uiText';
 
 type Props = { children: (profile: LearnerProfile, signOut: () => Promise<void>) => ReactNode };
@@ -129,7 +129,8 @@ function Gate({ children }: Props) {
       importPending.current = null; setImporting(false);
     });
   };
-  if (!isLoaded || (busy && !snapshot)) return <View style={styles.loading}><PlayfulLoading label={ui(lang, 'Preparando tu cuenta…')} /></View>;
+  // The launch screen carries on here, so the cold start is one continuous scene (2026-12-05).
+  if (!isLoaded || (busy && !snapshot)) return <LaunchScreen label={ui(lang, 'Preparando tu cuenta…')} />;
   if (isSignedIn && snapshot) return <View style={styles.signedIn}>
     {error ? <Pressable accessibilityRole="button" onPress={() => void restore()} style={styles.notice}><AppText color={colors.status.error} variant="label">{ui(lang, '{error} Toca para reintentar.', { error })}</AppText></Pressable> : null}
     <LegacyProgressImportDialog visible={!!legacyProfile} previousName={legacyProfile?.displayName || ''}
@@ -144,16 +145,12 @@ function Gate({ children }: Props) {
     catch { setError(ui(lang, 'No pudimos abrir el acceso a tu cuenta. Inténtalo otra vez.')); }
     finally { setBusy(false); }
   };
-  return <View style={styles.page}>
-    <BrandHeader title={ui(lang, 'Tu aprendizaje, contigo')} onLogoPress={() => setError('')} />
-    <AppText align="center" color={colors.ink.secondary}>{ui(lang, 'Tu cuenta guarda tu aprendizaje para continuar en cualquier dispositivo.')}</AppText>
-    {error ? <AppText accessibilityRole="alert" align="center" color={colors.status.error} variant="label">{error}</AppText> : null}
-    <View style={styles.actions}>
-      <Button label={isSignedIn ? ui(lang, 'Reintentar') : ui(lang, 'Iniciar sesión')} onPress={() => isSignedIn ? void restore() : void open('sign-in')} />
-      <Button label={isSignedIn ? ui(lang, 'Cerrar sesión') : ui(lang, 'Crear cuenta')} onPress={() => isSignedIn ? void leave() : void open('sign-up')} variant="ghost" />
-    </View>
-    <AppText align="center" color={colors.ink.muted} variant="caption">{ui(lang, 'Verifica tu correo y recupera tu contraseña desde la pantalla de acceso.')}</AppText>
-  </View>;
+  // Signed out, a person meets the welcome screen: "Empezar" creates an account and
+  // "Ya tengo una cuenta" signs in. Signed in with an account that did not load, the
+  // same screen offers retry and sign out.
+  return <WelcomeScreen error={error} lang={lang} restoreFailed={!!isSignedIn} onLogoPress={() => setError('')}
+    onPrimary={() => isSignedIn ? void restore() : void open('sign-up')}
+    onSecondary={() => isSignedIn ? void leave() : void open('sign-in')} />;
 }
 
 export function AccountGate(props: Props) {
@@ -162,9 +159,7 @@ export function AccountGate(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  loading: { flex: 1, justifyContent: 'center' },
   signedIn: { flex: 1 },
   notice: { justifyContent: 'center', minHeight: minTouchTarget, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
   page: { backgroundColor: colors.surface.page, flex: 1, gap: spacing.xl, justifyContent: 'center', padding: spacing.xl },
-  actions: { gap: spacing.xs },
 });
