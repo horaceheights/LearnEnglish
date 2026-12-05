@@ -6,7 +6,9 @@ import type { CourseAudioAsset, Lesson } from '../types';
 // a dialogue (missions speak only in turns). Narration such as a mission intro,
 // which may be in the help language, and slowed pronunciation clips never qualify.
 // The server accepts only these same clip kinds (backend/app/lesson_dictation.py).
-export const DICTATION_ITEM_COUNT = 3;
+// Five lines a round, one photo of all of them (user request 2026-12-05, was three
+// lines with a photo each); the learner may ask for another five.
+export const DICTATION_ITEM_COUNT = 5;
 const DICTATION_PURPOSE = /^(prompt|answer|prompt-turn-\d+)$/;
 const DICTATION_MODES = new Set(['prompt']);
 const MAX_WORDS = 9;
@@ -33,12 +35,21 @@ export function dictationCandidates(lesson: Lesson): DictationItem[] {
   return items;
 }
 
-/** Up to three lines, sentences first, in lesson order. A new run may pick other lines. */
-export function pickDictationItems(lesson: Lesson, random: () => number = Math.random, count = DICTATION_ITEM_COUNT): DictationItem[] {
+/**
+ * One round: up to five lines in lesson order. Lines not yet dictated (`used` holds
+ * asset ids) come first, sentences before single words; a round that runs out of new
+ * lines is topped up with ones already dictated, so every round has five when the
+ * lesson does.
+ */
+export function pickDictationItems(lesson: Lesson, random: () => number = Math.random, count = DICTATION_ITEM_COUNT,
+  used: ReadonlySet<string> = new Set()): DictationItem[] {
   const candidates = dictationCandidates(lesson);
-  const sentences = candidates.filter(item => wordCount(item.text) >= 3);
-  const pool = sentences.length >= count ? sentences : [...sentences, ...candidates.filter(item => wordCount(item.text) < 3)];
-  const shuffled = pool.map(item => ({ item, order: random() })).sort((a, b) => a.order - b.order).map(entry => entry.item);
-  const chosen = new Set(shuffled.slice(0, count));
+  const shuffle = (items: DictationItem[]) => items.map(item => ({ item, order: random() }))
+    .sort((a, b) => a.order - b.order).map(entry => entry.item);
+  const preferred = (items: DictationItem[]) => [...shuffle(items.filter(item => wordCount(item.text) >= 3)),
+    ...shuffle(items.filter(item => wordCount(item.text) < 3))];
+  const pool = [...preferred(candidates.filter(item => !used.has(item.asset.id))),
+    ...preferred(candidates.filter(item => used.has(item.asset.id)))];
+  const chosen = new Set(pool.slice(0, count));
   return candidates.filter(item => chosen.has(item));
 }
