@@ -156,7 +156,7 @@ def photo_tool_rules(deck: list[dict]) -> str:
                                   "were told about the photo on screen.",
         "- The ONLY way to change": "- The ONLY way to change the photo is to call the function next_photo. It changes the learner's screen and "
                                     "tells you what the new photo shows. You know nothing about the next photo until you call it, so never ask "
-                                    "about another photo first. When you are done with a photo, say ONLY your praise and the repeated answer, then call next_photo and stop talking: no 'Next photo', no question, because you do not know the new photo yet. Only after the function answers, say 'Next photo.' once and ask ONE question about what it told you. Call it once: it works only after the learner has answered about the photo on screen.",
+                                    "about another photo first. When you are done with a photo, say ONLY your praise and the repeated answer, then call next_photo and stop talking: no 'Next photo', no question, because you do not know the new photo yet. Never call next_photo in a turn in which you ask a question: a question always waits for the learner's answer. Only after the function answers, say 'Next photo.' once and ask ONE question about what it told you. Call it once: it works only after the learner has answered about the photo on screen.",
         "- After the last photo": "- When next_photo says there are no more photos, finish the call as the Ending section says.",
     }
     lines = []

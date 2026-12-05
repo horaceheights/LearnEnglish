@@ -85,10 +85,9 @@
     <div class="row">
       <label>Face<select data-face></select></label>
       <label>Voice<select data-voice></select></label>
-      <label>Talking<select data-mode><option value="hold">Hold to talk</option><option value="open">Hands-free</option></select></label>
     </div>
     <div class="row"><button data-start disabled>Start</button><button class="stop" data-stop disabled>Stop</button></div>
-    <div class="row"><button class="talk" data-talk disabled>Hold to talk</button></div>
+    <div class="row" hidden><button class="talk" data-talk disabled>Hold to talk</button></div>
     <p class="note" data-note>Loading the course…</p>
     <div class="stats">
       <div class="stat"><b data-time>0:00</b><span>time</span></div>
@@ -105,10 +104,9 @@
     <div class="row">
       <label>Face<select data-face></select></label>
       <label>Voice<select data-voice></select></label>
-      <label>Talking<select data-mode><option value="open">Hands-free</option><option value="hold">Hold to talk</option></select></label>
     </div>
     <div class="row"><button data-start disabled>Start</button><button class="stop" data-stop disabled>Stop</button></div>
-    <div class="row"><button class="talk" data-talk disabled>Hold to talk</button></div>
+    <div class="row" hidden><button class="talk" data-talk disabled>Hold to talk</button></div>
     <p class="note" data-note>Loading the course…</p>
     <div class="stats">
       <div class="stat"><b data-time>0:00</b><span>time</span></div>
@@ -120,7 +118,7 @@
     <details><summary>Raw events</summary><pre data-raw></pre></details>
   </section>
 </main>
-<footer>Reply delay = from the moment you stop talking to the moment Neo is heard, measured in this browser (average of the session, last value in brackets). With hold to talk it counts from releasing the button, and Neo only hears you while the button (or the space bar) is held. Use headphones for a clean measurement.</footer>
+<footer>Reply delay = from the moment you stop talking to the moment Neo is heard, measured in this browser (average of the session, last value in brackets). Use headphones for a clean measurement.</footer>
 
 <script type="module">
 const LIVEKIT = 'https://esm.sh/livekit-client@2';
@@ -298,7 +296,6 @@ class AgentPanel extends Panel {
   constructor(id) {
     super(id);
     this.mode = this.root.querySelector('[data-mode]'); this.talk = this.root.querySelector('[data-talk]');
-    this.mode.onchange = () => this.applyMode();
     this.talk.onpointerdown = (event) => { this.talk.setPointerCapture(event.pointerId); this.hold(true); };
     this.talk.onpointerup = this.talk.onpointercancel = () => this.hold(false);
     this.talk.oncontextmenu = (event) => event.preventDefault();
@@ -308,7 +305,7 @@ class AgentPanel extends Panel {
     };
     window.addEventListener('keydown', space(true)); window.addEventListener('keyup', space(false));
   }
-  get holdMode() { return this.mode.value === 'hold'; }
+  get holdMode() { return false; }  // hands-free only; the hold-to-talk code stays for a later return
   applyMode() {
     const live = active === this && Boolean(this.micStream) && Boolean(this.context);
     this.talk.hidden = !this.holdMode; this.talk.disabled = !live;
@@ -528,6 +525,7 @@ try {
   if (config.liveavatar.default_avatar) panels.liveavatar.face.value = config.liveavatar.default_avatar;
   fill(panels.simli.face, config.simli.faces);
   fill(panels.simli.engine, config.simli.engines);
+  if (config.simli.engines.some((engine) => engine.id === 'gemini')) panels.simli.engine.value = 'gemini';
   if (!config.simli.missing.length) panels.simli.applyEngine();
   fill(panels.head.face, config.head.faces);
   panels.head.applyMode();

@@ -24,7 +24,6 @@ OPENAI_VOICE = os.getenv("NEO_DEMO_OPENAI_VOICE", "cedar")
 OPENAI_TRANSCRIBE = os.getenv("NEO_DEMO_OPENAI_TRANSCRIBE", "gpt-4o-mini-transcribe")
 ENGINES = {
     "gemini": {"name": f"Gemini Live ({GEMINI_MODEL})", "key": "GEMINI_API_KEY"},
-    "openai": {"name": f"OpenAI Realtime ({OPENAI_MODEL})", "key": "OPENAI_API_KEY"},
 }
 
 
@@ -104,7 +103,7 @@ async def gemini(receive, send, variables: dict, photos: str = "", deck: list | 
                     if deck and not answered:
                         # One photo per answer: a second call in a row would skip a photo the learner never saw.
                         result = {"photo_on_screen": f"{shown + 1} of {len(deck)}", "shows": deck[shown]["shows"],
-                                  "note": "The photo did not change: this photo is already on screen. If you have already asked about it, say nothing more and wait for the learner; otherwise ask ONE question, without saying its answer."}
+                                  "note": "The photo did not change: the learner has not answered your last question yet. If you have already asked a question, say nothing more and wait for the answer; otherwise ask ONE question about this photo, without saying its answer."}
                     elif deck and shown < len(deck) - 1:
                         shown, answered = shown + 1, False
                         await send({"type": "photo_goto", "index": shown})
@@ -127,6 +126,8 @@ async def gemini(receive, send, variables: dict, photos: str = "", deck: list | 
                         await send(audio_event(down.feed(base64.b64decode(data))))
                 if (content.get("outputTranscription") or {}).get("text"):
                     said += content["outputTranscription"]["text"]
+                    if "?" in content["outputTranscription"]["text"]:
+                        answered = False  # he just asked something: the photo stays until the learner answers
                     if photos and not deck:  # the page moves the photo as soon as Neo names the next one
                         await send({"type": "agent_partial", "text": said})
                 if content.get("interrupted"):
@@ -205,4 +206,5 @@ async def first_done(*jobs):
             task.cancel()
 
 
-BRIDGES = {"gemini": gemini, "openai": openai}
+# The OpenAI bridge below is not offered for now: it was never tested with a paid account.
+BRIDGES = {"gemini": gemini}
