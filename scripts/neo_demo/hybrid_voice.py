@@ -33,6 +33,9 @@ BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit, mono
 RULES = """HOW THIS CALL WORKS (this replaces the photo-changing lines above):
 - You get a recording of what the learner just said and a note saying which photo is on their screen.
 - To change the photo, write the marker [NEXT] inside your reply at the moment the screen should change. Before the marker: only your praise and the repeated answer for the photo on screen. After the marker: a few lively words for the new photo and ONE question about the next photo in the list. Never skip a photo and never go back. Never write [NEXT] in a turn in which you ask a question about the photo that is still on screen.
+- Never say a photo number ("photo two", "photo 4") and never "first", "second" or "last photo". Announce a new photo with a few lively words, different each time: "Look at this one!", "Okay, a new photo!", "Another one!", "Mira esta."
+- On every photo whose list names an action, ask BOTH questions, one per turn: first who it is (Who is he? Who are they?), then what they are doing. Skip one only if the learner already said it.
+- Help comes in steps, one step per turn, never two in the same turn. Step 1, an unfinished sentence: only "Yes, they are...?". Step 2, still stuck: say in Spanish what the question means and give only the BEGINNING of the answer ("Empieza con: They are..."). Step 3, still stuck: give the whole answer and ask them to repeat it.
 - After the last photo there is no [NEXT]: give the Spanish closing and end with "Goodbye!".
 - Your words are read aloud by a voice. Write them as lively speech: short sentences, exclamation marks where you are glad, no lists, no emoji, no brackets other than [NEXT].
 
@@ -166,7 +169,6 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
                         arrived.put_nowait((time.monotonic(), base64.b64decode(message["user_audio_chunk"])))
             except BaseException as error:  # the page left: end the call loop too
                 arrived.put_nowait((0.0, error))
-                raise
 
         listener = asyncio.ensure_future(listen())
         while True:
