@@ -104,7 +104,7 @@ async def gemini(receive, send, variables: dict, photos: str = "", deck: list | 
                     if deck and not answered:
                         # One photo per answer: a second call in a row would skip a photo the learner never saw.
                         result = {"photo_on_screen": f"{shown + 1} of {len(deck)}", "shows": deck[shown]["shows"],
-                                  "note": "The photo did not change: the learner has not answered about this one yet. Ask about it."}
+                                  "note": "The photo did not change: this photo is already on screen. If you have already asked about it, say nothing more and wait for the learner; otherwise ask ONE question, without saying its answer."}
                     elif deck and shown < len(deck) - 1:
                         shown, answered = shown + 1, False
                         await send({"type": "photo_goto", "index": shown})
