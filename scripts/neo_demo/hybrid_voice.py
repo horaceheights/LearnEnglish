@@ -28,6 +28,7 @@ import neo_common as neo
 MODEL = os.getenv("NEO_DEMO_HYBRID_MODEL", "gemini-3.8-flash")  # the ElevenLabs agent's brain too
 THINKING = os.getenv("NEO_DEMO_HYBRID_THINKING", "low")          # 3.8 Flash thinks at "low" at least
 AZURE_VOICE = os.getenv("NEO_DEMO_AZURE_VOICE", "en-US-AndrewMultilingualNeural")
+QUICK_MODEL = os.getenv("NEO_DEMO_QUICK_MODEL", "gemini-3.6-flash")  # answers about a second sooner than 3.8 Flash
 SILENCE_SECONDS = 0.7   # a beginner pauses inside a sentence
 EARLY_SECONDS = 0.3     # start thinking this soon; throw it away if they go on talking
 BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit, mono
@@ -103,24 +104,24 @@ def opening_words(text: str, barriers: list[str]) -> str | None:
 class Thought:
     """One call that both hears the learner and writes Neo's reply; its first words are ready before the rest."""
 
-    def __init__(self, client: httpx.AsyncClient, system: str, history: list[dict], pcm: bytes, note: str, barriers: list[str]):
+    def __init__(self, client: httpx.AsyncClient, system: str, history: list[dict], pcm: bytes, note: str, barriers: list[str],
+                 model: str = MODEL):
         self.first = asyncio.get_running_loop().create_future()  # (heard, the words to speak at once; may be empty)
-        self.task = asyncio.ensure_future(self.write(client, system, history, pcm, note, barriers))
+        self.task = asyncio.ensure_future(self.write(client, system, history, pcm, note, barriers, model))
 
     def cancel(self):
         self.task.cancel()
 
-    async def write(self, client, system, history, pcm, note, barriers) -> tuple[str, str]:
+    async def write(self, client, system, history, pcm, note, barriers, model) -> tuple[str, str]:
         turn = {"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav(pcm)).decode()}},
                                           {"text": note}]}
         text = ""
         try:
             async with client.stream(
-                    "POST", f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:streamGenerateContent?alt=sse",
+                    "POST", f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse",
                     headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
                     json={"systemInstruction": {"parts": [{"text": system}]}, "contents": history + [turn],
-                          "generationConfig": {"temperature": 0.9, "maxOutputTokens": 400,
-                                               "thinkingConfig": {"thinkingBudget": 0}}}) as answer:
+                          "generationConfig": generation(model)}) as answer:
                 if answer.status_code != 200:
                     body = (await answer.aread()).decode(errors="replace")
                     raise RuntimeError(f"Gemini text model answered {answer.status_code}: {body[:200]}")
@@ -138,6 +139,13 @@ class Thought:
                 self.first.set_result((said(text)[0], ""))
         heard, reply = said(text)
         return heard, (reply.strip() or text.strip())
+
+
+def generation(model: str) -> dict:
+    """3.8 Flash always thinks ("low" at least) and its limit counts the thinking; the earlier model can skip it."""
+    if model.startswith("gemini-3.8"):
+        return {"temperature": 0.9, "maxOutputTokens": 2000, "thinkingConfig": {"thinkingLevel": THINKING}}
+    return {"temperature": 0.9, "maxOutputTokens": 400, "thinkingConfig": {"thinkingBudget": 0}}
 
 
 def gloss(reply: str, used: dict, glossary: dict) -> str:
@@ -198,7 +206,7 @@ SPEECH = {"azure": azure_speech}
 
 
 async def call(receive, send, variables: dict, deck: list[dict], voice: str = "azure", stats: dict | None = None,
-               course: str = "en"):
+               course: str = "en", model: str = MODEL):
     """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
     config = courses.COURSES[course]
     system, history, shown = instructions(variables, deck, course), [], 0
@@ -293,7 +301,7 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
             long_enough = len(words) >= (silence + 0.25) * BYTES_PER_SECOND
             if silence >= EARLY_SECONDS and not early and long_enough:
                 # Start thinking before the pause is long enough to be sure; saves about half a second.
-                early = Thought(client, system, history, bytes(words), note, barriers)
+                early = Thought(client, system, history, bytes(words), note, barriers, model)
             if silence < SILENCE_SECONDS and len(words) < 20 * BYTES_PER_SECOND:
                 continue
             talking, stopped_at = False, at - silence
@@ -301,7 +309,7 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
             if not long_enough:
                 continue  # a click or a cough, not speech
             stats["first_sound"] = 0
-            job, early = early or Thought(client, system, history, bytes(words), note, barriers), None
+            job, early = early or Thought(client, system, history, bytes(words), note, barriers, model), None
             heard, opening = await job.first
             if opening.strip():  # the first words go out now; the rest is still being written
                 await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": heard}})

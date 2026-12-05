@@ -29,7 +29,9 @@ OPENAI_TRANSCRIBE = os.getenv("NEO_DEMO_OPENAI_TRANSCRIBE", "gpt-4o-mini-transcr
 ENGINES = {
     "gemini": {"name": f"Gemini Live ({GEMINI_MODEL})", "key": "GEMINI_API_KEY"},
     # The middle option: a fast text model writes the reply and a separate voice says it.
-    "hybrid": {"name": "Hybrid: Gemini Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
+    "hybrid": {"name": "Hybrid: Gemini 3.8 Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
+    # The same with the earlier brain, which answers about a second sooner.
+    "hybridquick": {"name": "Quick hybrid: Gemini 3.6 Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
 }
 
 
@@ -240,4 +242,8 @@ async def hybrid_azure(receive, send, variables: dict, photos: str = "", deck: l
     await hybrid_voice.call(receive, send, variables, deck or [], "azure", course=course)
 
 
-BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure}
+async def hybrid_quick(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
+    await hybrid_voice.call(receive, send, variables, deck or [], "azure", course=course, model=hybrid_voice.QUICK_MODEL)
+
+
+BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure, "hybridquick": hybrid_quick}
