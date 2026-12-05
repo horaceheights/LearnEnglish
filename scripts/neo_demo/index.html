@@ -79,6 +79,7 @@
     <div class="stage"><span>Not started</span><video autoplay playsinline></video><audio autoplay></audio>
       <figure class="photo" data-photo hidden><img alt="Lesson photo the learner sees"><figcaption></figcaption></figure></div>
     <div class="row">
+      <label>Course<select data-course></select></label>
       <label>Talks with<select data-engine></select></label>
     </div>
     <div class="row">
@@ -391,6 +392,9 @@ class SimliPanel extends AgentPanel {
     super(id);
     this.engine = this.root.querySelector('[data-engine]');
     this.engine.onchange = () => this.applyEngine();
+    this.course = this.root.querySelector('[data-course]');
+    // Only the hybrid voices can run the other courses, so picking one switches to the cheaper hybrid.
+    this.course.onchange = () => { if (this.course.value !== 'en' && !this.engine.value.startsWith('hybrid')) this.engine.value = 'hybrid'; this.applyEngine(); };
     this.photo = this.root.querySelector('[data-photo]');
   }
   // Lesson photos: the server picks them and tells Neo what each shows; Neo says "Next photo." to move on.
@@ -434,6 +438,12 @@ class SimliPanel extends AgentPanel {
       return;
     }
     if (message.type === 'agent_partial') { this.cue(message.text || ''); return; }
+    if (message.type === 'hangup') {
+      // Neo finished his goodbye: end the call once that sound has been heard.
+      const left = this.turnStart ? this.turnStart + this.turnBytes / 32 - performance.now() : 0;
+      setTimeout(() => { if (active === this) this.stop('Neo said goodbye. Call ended.', 'ok'); }, Math.max(0, left) + 1200);
+      return;
+    }
     if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; if (!this.photoTool) this.cue(text); this.cued = false; this.turnChars = text.length; 
       // A bridged voice cannot hang up by itself: once Neo has said his goodbye and it has been heard, the call ends.
       if (this.photoTool && /\bgoodbye\b\W*$/i.test(text) && this.deck?.length && this.photoIndex >= this.deck.length - 1) {
@@ -455,7 +465,7 @@ class SimliPanel extends AgentPanel {
     if (!active) this.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
   }
   async openSession() {
-    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true });
+    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true, course: this.course.value || 'en' });
     this.deck = session.photos || []; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
     return session;
   }
@@ -536,6 +546,7 @@ try {
   if (config.liveavatar.default_avatar) panels.liveavatar.face.value = config.liveavatar.default_avatar;
   fill(panels.simli.face, config.simli.faces);
   fill(panels.simli.engine, config.simli.engines);
+  fill(panels.simli.course, config.simli.courses);
   if (config.simli.engines.some((engine) => engine.id === 'gemini')) panels.simli.engine.value = 'gemini';
   if (!config.simli.missing.length) panels.simli.applyEngine();
   fill(panels.head.face, config.head.faces);

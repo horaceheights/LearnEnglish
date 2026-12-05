@@ -80,7 +80,7 @@ NEXT_PHOTO_TOOL = {"functionDeclarations": [{
 }]}
 
 
-async def gemini(receive, send, variables: dict, photos: str = "", deck: list | None = None):
+async def gemini(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
     """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
     url = ("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta."
            "GenerativeService.BidiGenerateContent?key=" + os.environ["GEMINI_API_KEY"])
@@ -215,12 +215,12 @@ async def first_done(*jobs):
 
 
 # The OpenAI bridge below is not offered for now: it was never tested with a paid account.
-async def hybrid_azure(receive, send, variables: dict, photos: str = "", deck: list | None = None):
-    await hybrid_voice.call(receive, send, variables, deck or [], "azure")
+async def hybrid_azure(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
+    await hybrid_voice.call(receive, send, variables, deck or [], "azure", course=course)
 
 
-async def hybrid_eleven(receive, send, variables: dict, photos: str = "", deck: list | None = None):
-    await hybrid_voice.call(receive, send, variables, deck or [], "eleven")
+async def hybrid_eleven(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
+    await hybrid_voice.call(receive, send, variables, deck or [], "eleven", course=course)
 
 
 BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure, "hybrid11": hybrid_eleven}

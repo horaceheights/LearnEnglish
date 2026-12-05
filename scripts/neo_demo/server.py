@@ -22,6 +22,7 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import courses
 import neo_common as neo
 import voice_bridge
 
@@ -111,6 +112,7 @@ async def config():
                        "default_avatar": os.getenv("LIVEAVATAR_AVATAR_ID", "")},
         "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES,
                   # Other voices for the same face; each needs its own key.
+                  "courses": courses.listing(),
                   "engines": [{"id": "elevenlabs", "name": "ElevenLabs (today's Neo)", "cost": neo.COST_PER_MINUTE["simli"]}]
                   + [{"id": name, "name": engine["name"], "cost": neo.ENGINE_COST_PER_MINUTE[name],
                       "missing": [] if os.getenv(engine["key"]) else [engine["key"]]}
@@ -177,6 +179,7 @@ class SimliStart(BaseModel):
     face_id: str = Field(min_length=1, max_length=80)
     engine: str = Field(default="elevenlabs", max_length=20)
     photos: bool = False
+    course: str = Field(default="en", max_length=8)
 
 
 @app.post("/session/simli")
@@ -185,11 +188,17 @@ async def start_simli(payload: SimliStart):
     bridged = voice_bridge.ENGINES.get(payload.engine)
     if payload.engine != "elevenlabs" and not bridged:
         raise HTTPException(422, "Unknown voice.")
+    if payload.course not in courses.COURSES:
+        raise HTTPException(422, "Unknown course.")
+    if payload.course != "en" and not payload.engine.startswith("hybrid"):
+        raise HTTPException(422, "Only the hybrid voices can run the Spanish, German and French courses for now.")
     if bridged and not os.getenv(bridged["key"]):
         raise HTTPException(409, "Missing in backend/.env: " + bridged["key"])
     agent = None if bridged else await agent_id("simli")
     # Lesson photos on screen: Neo is told what each one shows and says "Next photo." to move on.
-    deck = await run_in_threadpool(neo.photo_deck) if payload.photos else []
+    deck = await run_in_threadpool(courses.photo_deck, payload.course) if payload.photos else []
+    state["course"] = payload.course
+    state["course_variables"] = variables() if payload.course == "en" else await run_in_threadpool(courses.variables, payload.course)
     state["photo_rules"] = neo.photo_rules(deck) if deck else ""
     state["deck"] = deck
     # Gemini changes the photo through a function call; the other voices by saying "Next photo."
@@ -233,7 +242,7 @@ async def voice(socket: WebSocket, engine: str):
     # ElevenLabs keeps its own transcripts; these voices do not, so the call's words are kept here
     # (git-ignored) to compare the voices afterwards.
     neo.CACHE_DIR.mkdir(exist_ok=True)
-    log = neo.CACHE_DIR / f"call-{engine}-{time.strftime('%Y%m%d-%H%M%S')}.txt"
+    log = neo.CACHE_DIR / f"call-{engine}-{state.get('course', 'en')}-{time.strftime('%Y%m%d-%H%M%S')}.txt"
     photo_lines = [line for line in state.get("photo_rules", "").splitlines() if line.startswith("Photo ")]
     log.write_text("".join(line + "\n" for line in photo_lines), encoding="utf-8")
 
@@ -249,7 +258,8 @@ async def voice(socket: WebSocket, engine: str):
         await socket.send_json(message)
 
     try:
-        await bridge(receive, send, variables(), state.get("photo_rules", ""), state.get("deck") or None)
+        await bridge(receive, send, state.get("course_variables") or variables(), state.get("photo_rules", ""),
+                     state.get("deck") or None, state.get("course", "en"))
     except WebSocketDisconnect:
         return
     except Exception as error:  # provider text only; keys are never echoed

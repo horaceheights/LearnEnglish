@@ -1,0 +1,196 @@
+"""Which course a hybrid Neo call practises: the language taught, the help language, the voice, the unit.
+
+The English call was tuned first; the other courses reuse its rules through a transfer note, with their own
+unit content, photos, voice, opening line and classroom phrases. Local evaluation only.
+"""
+from __future__ import annotations
+
+import json
+import random
+
+import neo_common as neo
+
+GENERATED = neo.REPO_ROOT / "mobile" / "src" / "generated"
+
+# target / help: (name for the prompt, ElevenLabs language code, Azure locale)
+COURSES = {
+    "en": {
+        "name": "English (help in Spanish)", "catalog": "a1-course.json", "unit": "unit-1",
+        "target": ("English", "en", "en-US"), "help": ("Spanish", "es", "es-MX"),
+        "azure_voice": "en-US-AndrewMultilingualNeural", "goodbye": "Goodbye!",
+        "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en inglés. Si necesitas ayuda, "
+                    "yo te ayudo en español.</es> Are you ready? <es>¿Listo?</es>"),
+        "glossary": {
+            "Look at this one": "Mira esta.", "Look at this photo": "Mira esta foto.", "Look at the photo": "Mira la foto.",
+            "A new photo": "Una foto nueva.", "Another one": "Otra más.", "Next photo": "La siguiente foto.",
+            "Now you": "Ahora tú.", "Say it with me": "Dilo conmigo.", "One more time": "Una vez más.",
+            "Try again": "Intenta otra vez.",
+        },
+    },
+    "es": {
+        "name": "Spanish (help in English)", "catalog": "es-a1-course.json", "unit": "es-a1-unit-1",
+        "target": ("Spanish", "es", "es-MX"), "help": ("English", "en", "en-US"),
+        "azure_voice": "es-MX-JorgeMultilingualNeural", "goodbye": "¡Adiós!",
+        "opening": ("<es>Hi! I'm Neo, your AI practice partner. Today we review Unit 1: people, family and actions. "
+                    "I'll show you some photos and ask you in Spanish. If you need help, I'll help you in English.</es> "
+                    "¿Listo? <es>Are you ready?</es>"),
+        "glossary": {
+            "Mira esta foto": "Look at this photo.", "Mira esta": "Look at this one.", "Una foto nueva": "A new photo.",
+            "Otra más": "Another one.", "Ahora tú": "Now you.", "Dilo conmigo": "Say it with me.",
+            "Una vez más": "One more time.", "Intenta otra vez": "Try again.",
+        },
+    },
+    "de": {
+        "name": "German (help in Spanish)", "catalog": "de-a1-course.json", "unit": "de-a1-unit-1",
+        "target": ("German", "de", "de-DE"), "help": ("Spanish", "es", "es-MX"),
+        "azure_voice": "de-DE-FlorianMultilingualNeural", "goodbye": "Tschüss!",
+        "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
+                    "personas y acciones. Te muestro unas fotos y te pregunto en alemán. Si necesitas ayuda, "
+                    "yo te ayudo en español.</es> Bist du bereit? <es>¿Listo?</es>"),
+        "glossary": {
+            "Schau dir dieses Foto an": "Mira esta foto.", "Schau mal": "Mira.", "Ein neues Foto": "Una foto nueva.",
+            "Noch eins": "Otra más.", "Jetzt du": "Ahora tú.", "Sag es mit mir": "Dilo conmigo.",
+            "Noch einmal": "Una vez más.", "Versuch es noch einmal": "Intenta otra vez.",
+        },
+    },
+    "fr": {
+        "name": "French (help in Spanish)", "catalog": "fr-a1-course.json", "unit": "fr-a1-unit-1",
+        "target": ("French", "fr", "fr-FR"), "help": ("Spanish", "es", "es-MX"),
+        "azure_voice": "fr-FR-RemyMultilingualNeural", "goodbye": "Au revoir !",
+        "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en francés. Si necesitas ayuda, "
+                    "yo te ayudo en español.</es> Tu es prêt ? <es>¿Listo?</es>"),
+        "glossary": {
+            "Regarde cette photo": "Mira esta foto.", "Regarde celle-ci": "Mira esta.", "Une nouvelle photo": "Una foto nueva.",
+            "Encore une fois": "Una vez más.", "Encore une": "Otra más.", "À toi": "Ahora tú.",
+            "Dis-le avec moi": "Dilo conmigo.", "Essaie encore": "Intenta otra vez.",
+        },
+    },
+}
+
+
+def listing() -> list[dict]:
+    return [{"id": key, "name": course["name"]} for key, course in COURSES.items()]
+
+
+def lessons(course: str) -> list[dict]:
+    config = COURSES[course]
+    catalog = json.loads((GENERATED / config["catalog"]).read_text(encoding="utf-8"))
+    return [item for item in catalog if item.get("unit_id") == config["unit"]]
+
+
+def learn_cards(lesson: dict):
+    """(photo address, sentence) for every single-photo Learn card of a lesson."""
+    for card in lesson.get("cards", []):
+        options, text = card.get("options") or [], card.get("audio_text") or ""
+        if card.get("stage") == "Learn" and len(options) == 1 and options[0].get("image_url") and text:
+            yield options[0]["image_url"].split("?")[0], text
+
+
+def variables(course: str, limit: int = 7000) -> dict:
+    """What the unit taught. English keeps the summary the pilot uses; the others are read from their catalog."""
+    if course == "en":
+        return neo.unit_variables()
+    unit, parts = lessons(course), []
+    for lesson in unit:
+        sentences = []
+        for _, text in learn_cards(lesson):
+            if text not in sentences:
+                sentences.append(text)
+        if sentences:
+            parts.append(f"Lesson: {lesson.get('sub_lesson_title') or lesson.get('lesson_title') or lesson['id']}\n"
+                         f"  Sentences: {' | '.join(sentences[:24])}")
+    content = "\n".join(parts)
+    if len(content) > limit:
+        content = content[:limit].rsplit("\n", 1)[0]
+    title = COURSES[course]["target"][0] + " Unit 1"
+    return {"unit_title": title, "unit_content": content}
+
+
+def action_photos() -> set[str]:
+    """Photos that show an action. Every course uses the same photos, and English marks actions with -ing."""
+    found = set()
+    for lesson in lessons("en"):
+        for url, text in learn_cards(lesson):
+            if "ing" in text:
+                found.add(url)
+    return found
+
+
+def photo_deck(course: str, count: int = neo.PHOTO_COUNT) -> list[dict]:
+    """A few of the unit's Learn photos with everything the unit taught on each, like neo.photo_deck."""
+    if course == "en":
+        return neo.photo_deck()
+    unit, taught, actions, choices = lessons(course), {}, action_photos(), []
+    for lesson in unit:
+        for url, text in learn_cards(lesson):
+            if "?" not in text and text not in taught.setdefault(url, []):
+                taught[url].append(text)
+    for lesson in unit:
+        photos: dict[str, list[str]] = {}
+        for url, text in learn_cards(lesson):
+            photos.setdefault(url, []).append(text)
+        usable = [{"url": url, "shows": " / ".join(taught.get(url, texts))} for url, texts in photos.items()
+                  if any(len(text.split()) >= 3 for text in texts) and not any("?" in text for text in texts)
+                  and (neo.PHOTO_IMAGE_DIR / url.split("/")[-1]).is_file()]
+        seen = {photo["url"] for photo in choices} | {photo["shows"] for photo in choices}
+        usable = [photo for photo in usable if photo["url"] not in seen and photo["shows"] not in seen]
+        usable = [photo for photo in usable if photo["url"] in actions] or usable
+        if usable and "review" not in lesson["id"]:
+            choices.append(random.choice(usable))
+    if len(choices) > count:
+        keep = sorted(random.sample(range(len(choices)), count))
+        choices = [choices[index] for index in keep]
+    return choices
+
+
+def rewritten(template: str, course: str) -> str:
+    """The English-course rules rewritten once for another course, examples and all, and kept in the local cache.
+
+    A note saying "read English as German" was not enough: for the Spanish course, where the two languages
+    swap places, the model went on teaching English. A fully rewritten text leaves nothing to carry over.
+    """
+    import hashlib
+    import os
+
+    import httpx
+    if course == "en":
+        return template
+    config = COURSES[course]
+    target, helper = config["target"][0], config["help"][0]
+    unit = variables(course)["unit_content"]
+    cache = neo.CACHE_DIR / f"rules-{course}-{hashlib.sha256((template + unit).encode()).hexdigest()[:12]}.txt"
+    if cache.is_file():
+        return cache.read_text(encoding="utf-8")
+    task = "\n".join([
+        "Below are the instructions for a voice tutor. They were written for learners of ENGLISH who speak SPANISH. "
+        f"Rewrite them completely for learners of {target.upper()} who speak {helper.upper()}.",
+        "- Keep every rule, its meaning, the order, the line structure and the dashes. Keep the instruction text itself in English.",
+        f"- Wherever the text names the taught language (English), name {target}. Wherever it names the help language (Spanish), name {helper}.",
+        f"- Rewrite EVERY quoted example. What the tutor or learner says in the taught language becomes natural beginner {target}, built only "
+        "from the unit list below (its own way of saying who someone is, of asking who someone is and what they are doing, its own words for "
+        f"people and actions). What is said in the help language becomes natural {helper}. Praise words become {target} praise words.",
+        f"- The marks <es> and </es> stay exactly as they are; they now wrap every stretch of {helper}. Keep [NEXT], [END], HEARD:, SAY:, "
+        "{{unit_title}}, {{unit_content}} and {goodbye} exactly as written. Do not translate the line that starts with "
+        "'Use ONLY these classroom phrases'.",
+        "- Output only the rewritten instructions.",
+        "",
+        f"UNIT LIST ({target}):",
+        unit,
+        "",
+        "INSTRUCTIONS TO REWRITE:",
+        template,
+    ])
+    answer = httpx.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+                        headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=300,
+                        json={"contents": [{"role": "user", "parts": [{"text": task}]}], "generationConfig": {"temperature": 0.2}})
+    if answer.status_code != 200:
+        raise RuntimeError(f"Could not prepare the {target} rules: {answer.status_code} {answer.text[:200]}")
+    text = "".join(part.get("text", "") for part in answer.json()["candidates"][0]["content"]["parts"]).strip()
+    for needed in ("{{unit_content}}", "[NEXT]", "[END]", "HEARD:", "SAY:", "<es>"):
+        if needed not in text:
+            raise RuntimeError(f"The rewritten {target} rules lost {needed}.")
+    neo.CACHE_DIR.mkdir(exist_ok=True)
+    cache.write_text(text, encoding="utf-8")
+    return text
