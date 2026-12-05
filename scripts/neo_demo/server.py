@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import time
 import sys
 from pathlib import Path
 
@@ -190,7 +191,9 @@ async def start_simli(payload: SimliStart):
     # Lesson photos on screen: Neo is told what each one shows and says "Next photo." to move on.
     deck = await run_in_threadpool(neo.photo_deck) if payload.photos else []
     state["photo_rules"] = neo.photo_rules(deck) if deck else ""
-    extra = {"photos": deck}
+    state["deck"] = deck
+    # Gemini changes the photo through a function call; the other voices by saying "Next photo."
+    extra = {"photos": deck, "photo_tool": payload.engine == "gemini"}
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.SIMLI_API}/compose/token",
                                   headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
@@ -227,8 +230,29 @@ async def voice(socket: WebSocket, engine: str):
     async def receive():
         return await socket.receive_json()
 
+    # ElevenLabs keeps its own transcripts; these voices do not, so the call's words are kept here
+    # (git-ignored) to compare the voices afterwards.
+    neo.CACHE_DIR.mkdir(exist_ok=True)
+    log = neo.CACHE_DIR / f"call-{engine}-{time.strftime('%Y%m%d-%H%M%S')}.txt"
+    photo_lines = [line for line in state.get("photo_rules", "").splitlines() if line.startswith("Photo ")]
+    log.write_text("".join(line + "\n" for line in photo_lines), encoding="utf-8")
+
+    async def send(message: dict):
+        if message.get("type") == "photo_goto":
+            with log.open("a", encoding="utf-8") as file:
+                file.write(f"[screen: photo {message['index'] + 1}]" + chr(10))
+        said = ((message.get("user_transcription_event") or {}).get("user_transcript")
+                or (message.get("agent_response_event") or {}).get("agent_response"))
+        if said:
+            with log.open("a", encoding="utf-8") as file:
+                file.write(("YOU: " if message["type"] == "user_transcript" else "NEO: ") + said + "\n")
+        await socket.send_json(message)
+
     try:
-        await bridge(receive, socket.send_json, variables(), state.get("photo_rules", ""))
+        if engine == "gemini":
+            await bridge(receive, send, variables(), state.get("photo_rules", ""), state.get("deck") or None)
+        else:
+            await bridge(receive, send, variables(), state.get("photo_rules", ""))
     except WebSocketDisconnect:
         return
     except Exception as error:  # provider text only; keys are never echoed

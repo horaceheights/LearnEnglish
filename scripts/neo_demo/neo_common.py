@@ -63,6 +63,7 @@ How to talk:
 - If the learner is stuck, silent or asks for help, give one short hint in simple Spanish and then repeat your question in English.
 - If the learner makes a mistake, say the correct sentence once, kindly, and continue. Correct at most one thing per turn.
 - Keep every turn under 25 words.
+- Sound warm, happy and encouraging, like a friendly tutor on a video call, never flat. Every time the learner is right, open with a short word of praise before you repeat their sentence, and change it every time: "Yes!", "Right!", "That's right!", "Correct!", "Exactly!", "Very good!", "Good job!", "Perfect!". Never open two turns in a row with the same word, and never just repeat a correct answer with no praise.
 - If the learner changes the subject, gently come back to the unit.
 - This is a voice call with no pictures. The learner sees nothing: never say "look" or ask "Who is he?" about people you have not described. Ask about the learner's own life and family, or describe a person in words first.
 
@@ -85,9 +86,15 @@ PHOTO_CATALOG = REPO_ROOT / "mobile" / "src" / "generated" / "a1-course.json"
 PHOTO_COUNT = 6
 PHOTO_RULES = """PHOTO CALL (this replaces any rule above that says there are no pictures):
 - The learner sees ONE lesson photo at a time on their screen, in the order listed below. You cannot see it; the list says what each photo shows.
-- Start with photo 1. Ask one or two short questions about the photo on screen (Who is he? What is she doing? Is he cooking?), one question per turn, using only what that photo shows.
+- Start with photo 1. Ask about the photo on screen, one short question per turn. When the list allows it, ask two DIFFERENT kinds of question about the same photo before moving on: who it is (Who is he? Who are they?), what they are doing (What is she doing?), or a yes/no question. Do not repeat a kind of question on the same photo.
 - The ONLY way to change the photo is to say exactly "Next photo." and then ask about the next photo in the list. The screen changes when you say those two words. Never say "first photo", "second photo" or a photo number, never skip a photo and never go back.
 - Do not move on in the same turn in which you give a hint or a correction; let the learner try again first.
+- You know only what the list says about a photo. Never ask what someone is doing unless the list names the action, and never ask about objects or people it does not mention.
+- A yes/no question must have ONE clear answer from the list. For a "no" answer, ask about something plainly different from what the list says: another action (Is she sleeping? when she is writing) or a plainly different person (Is he a baby? when he is a man). Never ask about a family role the photo cannot rule out: a mother can also be a sister, a father can also be a brother, so "Is she a sister?" makes no sense. If no clear yes/no question exists for a photo, skip it and move on with "Next photo."
+- Never say the answer and then ask for it. Wrong: "She is not reading. Is she reading?" Ask first; confirm after the learner answers.
+- The sentences listed for a photo are the lesson's words for it, not the only right answer. Accept ANY answer that is true of the photo. A boy is also a child, a brother or a son; a sister is also a girl; a father is also a man, an adult and a parent; parents are also adults, a mother and a father.
+- When the answer is true, open with your praise word ("Yes!", "Right!", "That's right!", "Correct!", "Exactly!", "Very good!", "Good job!", "Perfect!", a different one each time), repeat the answer, and then add the lesson's word as one more way to say it: "Right! She is a girl. She is also a sister." Never answer a true sentence with "almost", "good try" or a correction.
+- Correct only an answer that is false for the photo: say the right sentence kindly and let the learner try again.
 - After the last photo, finish the call as the Ending section says.
 """
 
@@ -99,6 +106,16 @@ def photo_deck(unit_id: str = REVIEW_UNIT, count: int = PHOTO_COUNT) -> list[dic
     """
     import random
     lessons = [item for item in json.loads(PHOTO_CATALOG.read_text(encoding="utf-8")) if item.get("unit_id") == unit_id]
+    # Everything the whole unit taught on a photo: the same boy is "a boy" in one lesson and "a brother" in another.
+    taught: dict[str, list[str]] = {}
+    for lesson in lessons:
+        for card in lesson.get("cards", []):
+            options = card.get("options") or []
+            text = card.get("audio_text") or ""
+            if card.get("stage") == "Learn" and len(options) == 1 and options[0].get("image_url") and text and "?" not in text:
+                known = taught.setdefault(options[0]["image_url"].split("?")[0], [])
+                if text not in known:
+                    known.append(text)
     choices = []
     for lesson in lessons:
         photos: dict[str, list[str]] = {}
@@ -110,18 +127,41 @@ def photo_deck(unit_id: str = REVIEW_UNIT, count: int = PHOTO_COUNT) -> list[dic
             if text not in photos.setdefault(options[0]["image_url"], []):
                 photos[options[0]["image_url"]].append(text)
         # A statement to talk about, not a bare word and not a question card.
-        usable = [{"url": url.split("?")[0], "shows": " ".join(texts)} for url, texts in photos.items()
+        usable = [{"url": url.split("?")[0], "shows": " / ".join(taught.get(url.split("?")[0], texts))} for url, texts in photos.items()
                   if any(len(text.split()) >= 3 for text in texts) and not any("?" in text for text in texts)
                   and (PHOTO_IMAGE_DIR / url.split("/")[-1].split("?")[0]).is_file()]
         # Two lessons can teach the same thing on different photos; a call shows it once.
-        seen = {photo["shows"] for photo in choices}
-        usable = [photo for photo in usable if photo["shows"] not in seen]
+        seen = {photo["url"] for photo in choices} | {photo["shows"] for photo in choices}
+        usable = [photo for photo in usable if photo["url"] not in seen and photo["shows"] not in seen]
+        # A photo with an action gives Neo more to ask: who it is and what they are doing.
+        usable = [photo for photo in usable if "ing" in photo["shows"]] or usable
         if usable and "review" not in lesson["id"]:
             choices.append(random.choice(usable))
     if len(choices) > count:
         keep = sorted(random.sample(range(len(choices)), count))
         choices = [choices[index] for index in keep]
     return choices
+
+
+def photo_tool_rules(deck: list[dict]) -> str:
+    """The same rules for a voice that can call a function: Neo learns each photo only when it comes on screen.
+
+    With the whole list in his head he once asked about the next photo while the learner still saw the last one.
+    """
+    swaps = {
+        "- The learner sees ONE": "- The learner sees ONE lesson photo at a time on their screen. You cannot see it. You are told what the photo "
+                                  "on screen shows: first below, then each time the photo changes. In these rules 'the list' means what you "
+                                  "were told about the photo on screen.",
+        "- The ONLY way to change": "- The ONLY way to change the photo is to call the function next_photo. It changes the learner's screen and "
+                                    "tells you what the new photo shows. You know nothing about the next photo until you call it, so never ask "
+                                    "about another photo first. Finish your praise, call next_photo without announcing it, and only after it answers say 'Next photo.' once and ask about the new photo. Call it once: it works only after the learner has answered about the photo on screen.",
+        "- After the last photo": "- When next_photo says there are no more photos, finish the call as the Ending section says.",
+    }
+    lines = []
+    for line in PHOTO_RULES.strip().splitlines():
+        lines.append(next((new for start, new in swaps.items() if line.startswith(start)), line).replace("Start with photo 1. ", ""))
+    lines.append(f"The photo on screen now (1 of {len(deck)}) shows: {deck[0]['shows']}")
+    return chr(10).join(lines)
 
 
 def photo_rules(deck: list[dict]) -> str:
