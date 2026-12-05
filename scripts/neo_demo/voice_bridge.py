@@ -15,6 +15,7 @@ from array import array
 
 import websockets
 
+import hybrid_voice
 import neo_common as neo
 
 GEMINI_MODEL = os.getenv("NEO_DEMO_GEMINI_MODEL", "gemini-3.8-live")
@@ -24,6 +25,9 @@ OPENAI_VOICE = os.getenv("NEO_DEMO_OPENAI_VOICE", "cedar")
 OPENAI_TRANSCRIBE = os.getenv("NEO_DEMO_OPENAI_TRANSCRIBE", "gpt-4o-mini-transcribe")
 ENGINES = {
     "gemini": {"name": f"Gemini Live ({GEMINI_MODEL})", "key": "GEMINI_API_KEY"},
+    # The middle option: a fast text model writes the reply and a separate voice says it.
+    "hybrid": {"name": "Hybrid: Gemini Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
+    "hybrid11": {"name": "Hybrid: Gemini Flash brain + ElevenLabs Flash voice", "key": "ELEVENLABS_API_KEY"},
 }
 
 
@@ -211,4 +215,12 @@ async def first_done(*jobs):
 
 
 # The OpenAI bridge below is not offered for now: it was never tested with a paid account.
-BRIDGES = {"gemini": gemini}
+async def hybrid_azure(receive, send, variables: dict, photos: str = "", deck: list | None = None):
+    await hybrid_voice.call(receive, send, variables, deck or [], "azure")
+
+
+async def hybrid_eleven(receive, send, variables: dict, photos: str = "", deck: list | None = None):
+    await hybrid_voice.call(receive, send, variables, deck or [], "eleven")
+
+
+BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure, "hybrid11": hybrid_eleven}

@@ -46,7 +46,7 @@ HEAD_FACES = [
 # The 3D head has no face fee: only the ElevenLabs conversation is billed.
 COST_PER_MINUTE = {"liveavatar": 0.17, "simli": 0.09, "head": 0.08}
 # The Simli face (about $0.01) with a cheaper voice; estimates from published prices, December 2026.
-ENGINE_COST_PER_MINUTE = {"gemini": 0.03, "openai": 0.03}
+ENGINE_COST_PER_MINUTE = {"gemini": 0.03, "openai": 0.03, "hybrid": 0.03, "hybrid11": 0.07}
 
 PROMPT = """You are Neo, the friendly AI conversation partner of the Neoglot language app.
 You are talking out loud with a Spanish-speaking beginner (level A1) who is reviewing one unit of an English course.

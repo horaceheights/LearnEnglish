@@ -1,0 +1,217 @@
+"""The middle option for the Neo demo: a fast text model thinks, a separate voice speaks.
+
+Gemini Live is cheap but stiff; an ElevenLabs agent is lively but costs about four times as much.
+Here the call is assembled from parts: this process hears when the learner stops talking, a fast
+Gemini text model listens to that recording and writes Neo's reply, and a text-to-speech voice
+(Azure, or ElevenLabs Flash for comparison) says it. Local evaluation only; keys never leave this process.
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import io
+import math
+import os
+import re
+import time
+import wave
+from array import array
+from collections import deque
+from xml.sax.saxutils import escape
+
+import httpx
+
+import neo_common as neo
+
+MODEL = os.getenv("NEO_DEMO_HYBRID_MODEL", "gemini-3.6-flash")
+AZURE_VOICE = os.getenv("NEO_DEMO_AZURE_VOICE", "en-US-AndrewMultilingualNeural")
+ELEVEN_MODEL = os.getenv("NEO_DEMO_HYBRID_ELEVEN_MODEL", "eleven_flash_v2_5")
+SILENCE_SECONDS = 0.7   # a beginner pauses inside a sentence
+EARLY_SECONDS = 0.3     # start thinking this soon; throw it away if they go on talking
+BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit, mono
+
+RULES = """HOW THIS CALL WORKS (this replaces the photo-changing lines above):
+- You get a recording of what the learner just said and a note saying which photo is on their screen.
+- To change the photo, write the marker [NEXT] inside your reply at the moment the screen should change. Before the marker: only your praise and the repeated answer for the photo on screen. After the marker: a few lively words for the new photo and ONE question about the next photo in the list. Never skip a photo and never go back. Never write [NEXT] in a turn in which you ask a question about the photo that is still on screen.
+- After the last photo there is no [NEXT]: give the Spanish closing and end with "Goodbye!".
+- Your words are read aloud by a voice. Write them as lively speech: short sentences, exclamation marks where you are glad, no lists, no emoji, no brackets other than [NEXT].
+
+Answer in exactly this shape, two lines and nothing else:
+HEARD: the learner's exact words in the language they used, or (unclear) if you cannot make them out; when it is (unclear), ask them kindly to say it once more and never praise
+SAY: what you say out loud"""
+
+
+def instructions(variables: dict, deck: list[dict]) -> str:
+    base = "\n".join(line for line in neo.PHOTO_RULES.splitlines() if not line.startswith("- The ONLY way to change")) + "\n"
+    rules = base + RULES + "\n" + neo.photo_rules(deck)[len(neo.PHOTO_RULES):]
+    prompt = neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + rules
+    for name, value in variables.items():
+        prompt = prompt.replace("{{" + name + "}}", str(value))
+    return prompt
+
+
+def wav(pcm: bytes) -> bytes:
+    out = io.BytesIO()
+    with wave.open(out, "wb") as file:
+        file.setnchannels(1)
+        file.setsampwidth(2)
+        file.setframerate(16000)
+        file.writeframes(pcm)
+    return out.getvalue()
+
+
+def loudness(pcm: bytes) -> float:
+    samples = array("h")
+    samples.frombytes(pcm[:len(pcm) // 2 * 2])
+    return math.sqrt(sum(sample * sample for sample in samples) / len(samples)) if samples else 0.0
+
+
+async def think(client: httpx.AsyncClient, system: str, history: list[dict], pcm: bytes, note: str) -> tuple[str, str]:
+    """One call that both hears the learner and writes Neo's reply."""
+    turn = {"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav(pcm)).decode()}},
+                                      {"text": note}]}
+    answer = await client.post(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+        json={"systemInstruction": {"parts": [{"text": system}]}, "contents": history + [turn],
+              "generationConfig": {"temperature": 0.9, "maxOutputTokens": 400, "thinkingConfig": {"thinkingBudget": 0}}})
+    if answer.status_code != 200:
+        raise RuntimeError(f"Gemini text model answered {answer.status_code}: {answer.text[:200]}")
+    parts = (answer.json().get("candidates") or [{}])[0].get("content", {}).get("parts") or []
+    text = "".join(part.get("text", "") for part in parts)
+    heard = re.search(r"HEARD:\s*(.*)", text)
+    say = re.search(r"SAY:\s*(.*)", text, re.S)
+    return (heard.group(1).strip() if heard else "(unclear)"), (say.group(1).strip() if say else text.strip())
+
+
+async def azure_speech(client: httpx.AsyncClient, text: str):
+    region = os.environ["AZURE_SPEECH_REGION"]
+    ssml = f"<speak version='1.0' xml:lang='en-US'><voice name='{AZURE_VOICE}'>{escape(text)}</voice></speak>"
+    async with client.stream("POST", f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", content=ssml.encode(),
+                             headers={"Ocp-Apim-Subscription-Key": os.environ["AZURE_SPEECH_KEY"],
+                                      "Content-Type": "application/ssml+xml", "User-Agent": "neo-demo",
+                                      "X-Microsoft-OutputFormat": "raw-16khz-16bit-mono-pcm"}) as answer:
+        if answer.status_code != 200:
+            raise RuntimeError(f"Azure voice answered {answer.status_code}")
+        async for chunk in answer.aiter_bytes():
+            yield chunk
+
+
+async def eleven_speech(client: httpx.AsyncClient, text: str):
+    voice = os.getenv("NEO_DEMO_VOICE_ID") or neo.voices()[0]["id"]
+    async with client.stream("POST", f"{neo.ELEVENLABS_API}/v1/text-to-speech/{voice}/stream", params={"output_format": "pcm_16000"},
+                             headers={"xi-api-key": os.getenv("ELEVENLABS_API_KEY") or neo.elevenlabs_key()},
+                             json={"text": text, "model_id": ELEVEN_MODEL}) as answer:
+        if answer.status_code != 200:
+            raise RuntimeError(f"ElevenLabs voice answered {answer.status_code}")
+        async for chunk in answer.aiter_bytes():
+            yield chunk
+
+
+SPEECH = {"azure": azure_speech, "eleven": eleven_speech}
+
+
+async def call(receive, send, variables: dict, deck: list[dict], voice: str = "azure", stats: dict | None = None):
+    """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
+    system, history, shown = instructions(variables, deck), [], 0
+    stats = stats if stats is not None else {}
+    stats.update(characters=0, turns=0, voice_seconds=0.0)
+    quiet_until = 0.0  # Neo's own voice must not be taken for the learner's
+
+    async with httpx.AsyncClient(timeout=40) as client:
+        async def say(text: str):
+            """Speak one stretch of text; return when its sound has been sent."""
+            nonlocal quiet_until
+            rest, started = b"", time.monotonic()
+            async for chunk in SPEECH[voice](client, text):
+                if not stats.get("first_sound"):
+                    stats["first_sound"] = time.monotonic()
+                data = rest + chunk
+                rest = data[len(data) // 2 * 2:]
+                data = data[:len(data) // 2 * 2]
+                if data:
+                    quiet_until = max(quiet_until, time.monotonic()) + len(data) / BYTES_PER_SECOND
+                    await send({"type": "audio", "audio_event": {"audio_base_64": base64.b64encode(data).decode()}})
+            stats["characters"] += len(text)
+            stats["voice_seconds"] += time.monotonic() - started
+
+        async def speak(reply: str):
+            nonlocal shown
+            before, marker, after = reply.partition("[NEXT]")
+            before, after = before.strip(), after.replace("[NEXT]", " ").strip()
+            if before:
+                await say(before)
+            if marker and shown < len(deck) - 1:
+                shown += 1
+                await send({"type": "photo_goto", "index": shown})
+            if after:
+                await say(after)
+            await send({"type": "agent_response", "agent_response_event": {"agent_response": " ".join(filter(None, [before, after]))}})
+
+        await send({"type": "conversation_initiation_metadata", "conversation_initiation_metadata_event": {
+            "agent_output_audio_format": "pcm_16000", "user_input_audio_format": "pcm_16000"}})
+        await speak(neo.PHOTO_FIRST_MESSAGE)
+        history.append({"role": "model", "parts": [{"text": "HEARD: (call start)\nSAY: " + neo.PHOTO_FIRST_MESSAGE}]})
+
+        recent, words, talking, silence, floor = deque(maxlen=5), bytearray(), False, 0.0, 300.0
+        early = None
+        # The microphone keeps arriving while Neo thinks and speaks; stamp each piece so old sound is dropped.
+        arrived: asyncio.Queue = asyncio.Queue()
+
+        async def listen():
+            try:
+                while True:
+                    message = await receive()
+                    if message.get("user_audio_chunk"):
+                        arrived.put_nowait((time.monotonic(), base64.b64decode(message["user_audio_chunk"])))
+            except BaseException as error:  # the page left: end the call loop too
+                arrived.put_nowait((0.0, error))
+                raise
+
+        listener = asyncio.ensure_future(listen())
+        while True:
+            at, pcm = await arrived.get()
+            if isinstance(pcm, BaseException):
+                raise pcm
+            if at < quiet_until + 0.5:
+                recent.clear()
+                continue
+            level, seconds = loudness(pcm), len(pcm) / BYTES_PER_SECOND
+            limit = max(500.0, floor * 3.5)
+            if not talking:
+                if level > limit:
+                    talking, silence = True, 0.0
+                    words = bytearray(b"".join(recent) + pcm)
+                else:
+                    floor = floor * 0.95 + level * 0.05
+                    recent.append(pcm)
+                continue
+            words += pcm
+            if level > limit * 0.6:
+                silence = 0.0
+                if early:  # they went on talking: the early guess is thrown away
+                    early.cancel()
+                    early = None
+            else:
+                silence += seconds
+            note = (f"(Photo on screen now: {shown + 1} of {len(deck)}. "
+                    f"{'It is the last photo.' if shown == len(deck) - 1 else ''} The recording is the learner's answer.)")
+            long_enough = len(words) >= (silence + 0.25) * BYTES_PER_SECOND
+            if silence >= EARLY_SECONDS and not early and long_enough:
+                # Start thinking before the pause is long enough to be sure; saves about half a second.
+                early = asyncio.ensure_future(think(client, system, history, bytes(words), note))
+            if silence < SILENCE_SECONDS and len(words) < 20 * BYTES_PER_SECOND:
+                continue
+            talking, stopped_at = False, at - silence
+            recent.clear()
+            if not long_enough:
+                continue  # a click or a cough, not speech
+            stats["first_sound"] = 0
+            job, early = early or asyncio.ensure_future(think(client, system, history, bytes(words), note)), None
+            heard, reply = await job
+            await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": heard}})
+            history.append({"role": "user", "parts": [{"text": f"{note} The learner said: {heard}"}]})
+            history.append({"role": "model", "parts": [{"text": "HEARD: " + heard + chr(10) + "SAY: " + reply}]})
+            await speak(reply)
+            stats["turns"] += 1
+            stats.setdefault("delays", []).append(round((stats.get("first_sound") or time.monotonic()) - stopped_at, 2))

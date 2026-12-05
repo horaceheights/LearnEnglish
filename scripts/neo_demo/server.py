@@ -193,7 +193,7 @@ async def start_simli(payload: SimliStart):
     state["photo_rules"] = neo.photo_rules(deck) if deck else ""
     state["deck"] = deck
     # Gemini changes the photo through a function call; the other voices by saying "Next photo."
-    extra = {"photos": deck, "photo_tool": payload.engine == "gemini"}
+    extra = {"photos": deck, "photo_tool": bool(bridged)}
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.SIMLI_API}/compose/token",
                                   headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
@@ -249,10 +249,7 @@ async def voice(socket: WebSocket, engine: str):
         await socket.send_json(message)
 
     try:
-        if engine == "gemini":
-            await bridge(receive, send, variables(), state.get("photo_rules", ""), state.get("deck") or None)
-        else:
-            await bridge(receive, send, variables(), state.get("photo_rules", ""))
+        await bridge(receive, send, variables(), state.get("photo_rules", ""), state.get("deck") or None)
     except WebSocketDisconnect:
         return
     except Exception as error:  # provider text only; keys are never echoed
