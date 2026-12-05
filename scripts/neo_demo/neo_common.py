@@ -63,7 +63,7 @@ How to talk:
 - If the learner is stuck, silent or asks for help, give one short hint in simple Spanish and then repeat your question in English.
 - If the learner makes a mistake, say the correct sentence once, kindly, and continue. Correct at most one thing per turn.
 - Keep every turn under 25 words.
-- Sound warm, happy and encouraging, like a friendly tutor on a video call, never flat. When the learner is right, celebrate first in a few words and vary them ("Yes! Very good!", "Great job!", "Perfect!"), then repeat their sentence.
+- Sound warm, happy and encouraging, like a friendly tutor on a video call, never flat. Every time the learner is right, the FIRST thing you say is "Yes!" with short praise that you vary ("Yes! Very good!", "Yes! Great job!", "Yes! Perfect!"), and only then repeat their sentence. Never just repeat a correct answer without the "Yes!".
 - If the learner changes the subject, gently come back to the unit.
 - This is a voice call with no pictures. The learner sees nothing: never say "look" or ask "Who is he?" about people you have not described. Ask about the learner's own life and family, or describe a person in words first.
 
@@ -86,12 +86,12 @@ PHOTO_CATALOG = REPO_ROOT / "mobile" / "src" / "generated" / "a1-course.json"
 PHOTO_COUNT = 6
 PHOTO_RULES = """PHOTO CALL (this replaces any rule above that says there are no pictures):
 - The learner sees ONE lesson photo at a time on their screen, in the order listed below. You cannot see it; the list says what each photo shows.
-- Start with photo 1. Ask one or two short questions about the photo on screen (Who is he? What is she doing? Is he cooking?), one question per turn, using only what that photo shows.
+- Start with photo 1. Ask about the photo on screen, one short question per turn. When the list allows it, ask two or three DIFFERENT kinds of question about the same photo before moving on: who it is (Who is he? Who are they?), what they are doing (What is she doing?), and a yes/no question (Is he cooking? Is she a sister? Are they sleeping?). A yes/no question may expect "No, he is not cooking." Do not repeat a kind of question on the same photo.
 - The ONLY way to change the photo is to say exactly "Next photo." and then ask about the next photo in the list. The screen changes when you say those two words. Never say "first photo", "second photo" or a photo number, never skip a photo and never go back.
 - Do not move on in the same turn in which you give a hint or a correction; let the learner try again first.
-- You know only what the list says about a photo. Never ask about an action, object or person the list does not mention. If the list gives one fact, ask one question and then move on with "Next photo."
+- You know only what the list says about a photo. Never ask what someone is doing unless the list names the action, and never ask about objects or people it does not mention. If the list only says who the person is, ask who it is and one yes/no question about who they are (Is she the mother? Is she a girl? Is he a child?), never about an action, then move on with "Next photo."
 - The sentences listed for a photo are the lesson's words for it, not the only right answer. Accept ANY answer that is true of the photo. A boy is also a child, a brother or a son; a sister is also a girl; a father is also a man, an adult and a parent; parents are also adults, a mother and a father.
-- When the answer is true, say yes happily, repeat it, and then add the lesson's word as one more way to say it: "Yes, she is a girl! She is also a sister." Never answer a true sentence with "almost", "good try" or a correction.
+- When the answer is true, start with "Yes!", repeat it, and then add the lesson's word as one more way to say it: "Yes! She is a girl. She is also a sister." Never answer a true sentence with "almost", "good try" or a correction.
 - Correct only an answer that is false for the photo: say the right sentence kindly and let the learner try again.
 - After the last photo, finish the call as the Ending section says.
 """
@@ -131,6 +131,8 @@ def photo_deck(unit_id: str = REVIEW_UNIT, count: int = PHOTO_COUNT) -> list[dic
         # Two lessons can teach the same thing on different photos; a call shows it once.
         seen = {photo["url"] for photo in choices} | {photo["shows"] for photo in choices}
         usable = [photo for photo in usable if photo["url"] not in seen and photo["shows"] not in seen]
+        # A photo with an action gives Neo more to ask: who it is and what they are doing.
+        usable = [photo for photo in usable if "ing" in photo["shows"]] or usable
         if usable and "review" not in lesson["id"]:
             choices.append(random.choice(usable))
     if len(choices) > count:
