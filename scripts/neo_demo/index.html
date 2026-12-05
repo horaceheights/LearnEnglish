@@ -443,6 +443,12 @@ class SimliPanel extends AgentPanel {
     }
     super.handle(message);
   }
+  applyEngine() {
+    const engine = (config.simli?.engines || []).find((item) => item.id === this.engine.value);
+    this.costPerMinute = engine?.cost; this.voice.disabled = this.engine.value !== 'elevenlabs';
+    const missing = engine?.missing || [];
+    if (!active) this.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
+  }
   async openSession() {
     const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: this.photos.checked });
     this.deck = session.photos || []; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
