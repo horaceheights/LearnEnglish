@@ -432,8 +432,13 @@ class SimliPanel extends AgentPanel {
       }
       this.turnBytes += Math.floor(message.audio_event.audio_base_64.length * 0.75);
     }
+    if (message.type === 'photo_goto') {
+      // Neo asked for the next photo through his function: show it once the sound already sent has been heard.
+      if (this.turnStart) this.movePhoto(message.index, this.turnBytes / 32 + 500); else { this.photoIndex = message.index; this.showPhoto(); }
+      return;
+    }
     if (message.type === 'agent_partial') { this.cue(message.text || ''); return; }
-    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; this.cue(text); this.cued = false; this.turnChars = text.length; }
+    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; if (!this.photoTool) this.cue(text); this.cued = false; this.turnChars = text.length; }
     if (message.type === 'user_transcript' || message.type === 'interruption') {
       // The turn is over: learn how fast this voice speaks (characters per second of 16 kHz audio).
       if (message.type === 'user_transcript' && this.turnChars > 20 && this.turnBytes > 32000) this.rate = Math.min(22, Math.max(9, this.turnChars / (this.turnBytes / 32000)));
@@ -443,7 +448,7 @@ class SimliPanel extends AgentPanel {
   }
   async openSession() {
     const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: this.photos.checked });
-    this.deck = session.photos || []; this.photoIndex = 0; this.showPhoto();
+    this.deck = session.photos || []; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
     return session;
   }
   async openFace(session) {

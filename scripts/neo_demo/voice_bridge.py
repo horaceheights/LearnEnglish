@@ -69,7 +69,13 @@ READY = {"type": "conversation_initiation_metadata", "conversation_initiation_me
     "agent_output_audio_format": "pcm_16000", "user_input_audio_format": "pcm_16000"}}
 
 
-async def gemini(receive, send, variables: dict, photos: str = ""):
+NEXT_PHOTO_TOOL = {"functionDeclarations": [{
+    "name": "next_photo",
+    "description": "Show the learner the next lesson photo. Returns what the new photo shows, or says that there are no more photos.",
+}]}
+
+
+async def gemini(receive, send, variables: dict, photos: str = "", deck: list | None = None):
     """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
     url = ("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta."
            "GenerativeService.BidiGenerateContent?key=" + os.environ["GEMINI_API_KEY"])
@@ -78,8 +84,10 @@ async def gemini(receive, send, variables: dict, photos: str = ""):
             "model": "models/" + GEMINI_MODEL,
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}},
-            "systemInstruction": {"parts": [{"text": instructions(variables, photos)}]},
+            # With photos, Neo changes the screen through a function and learns each photo only then.
+            "systemInstruction": {"parts": [{"text": instructions(variables, neo.photo_tool_rules(deck) if deck else photos)}]},
             "inputAudioTranscription": {}, "outputAudioTranscription": {},
+            **({"tools": [NEXT_PHOTO_TOOL]} if deck else {}),
         }}))
         first = json.loads(await upstream.recv())
         if "setupComplete" not in first:
@@ -89,11 +97,26 @@ async def gemini(receive, send, variables: dict, photos: str = ""):
         down = Resampler(24000, 16000)
 
         async def to_page():
-            heard, said = "", ""
+            heard, said, shown, answered = "", "", 0, False
             async for raw in upstream:
-                content = json.loads(raw).get("serverContent") or {}
+                message = json.loads(raw)
+                for call in (message.get("toolCall") or {}).get("functionCalls") or []:
+                    if deck and not answered:
+                        # One photo per answer: a second call in a row would skip a photo the learner never saw.
+                        result = {"photo_on_screen": f"{shown + 1} of {len(deck)}", "shows": deck[shown]["shows"],
+                                  "note": "The photo did not change: the learner has not answered about this one yet. Ask about it."}
+                    elif deck and shown < len(deck) - 1:
+                        shown, answered = shown + 1, False
+                        await send({"type": "photo_goto", "index": shown})
+                        result = {"photo_on_screen": f"{shown + 1} of {len(deck)}", "shows": deck[shown]["shows"]}
+                    else:
+                        result = {"result": "There are no more photos. Finish the call now as the Ending section says."}
+                    await upstream.send(json.dumps({"toolResponse": {"functionResponses": [
+                        {"id": call.get("id"), "name": call.get("name"), "response": result}]}}))
+                content = message.get("serverContent") or {}
                 if (content.get("inputTranscription") or {}).get("text"):
                     heard += content["inputTranscription"]["text"]
+                    answered = True
                 parts = (content.get("modelTurn") or {}).get("parts") or []
                 if parts and heard.strip():
                     await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": heard.strip()}})
@@ -104,7 +127,7 @@ async def gemini(receive, send, variables: dict, photos: str = ""):
                         await send(audio_event(down.feed(base64.b64decode(data))))
                 if (content.get("outputTranscription") or {}).get("text"):
                     said += content["outputTranscription"]["text"]
-                    if photos:  # the page moves the photo as soon as Neo names the next one
+                    if photos and not deck:  # the page moves the photo as soon as Neo names the next one
                         await send({"type": "agent_partial", "text": said})
                 if content.get("interrupted"):
                     await send({"type": "interruption"})

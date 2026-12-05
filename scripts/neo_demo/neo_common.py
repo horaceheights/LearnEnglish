@@ -143,6 +143,27 @@ def photo_deck(unit_id: str = REVIEW_UNIT, count: int = PHOTO_COUNT) -> list[dic
     return choices
 
 
+def photo_tool_rules(deck: list[dict]) -> str:
+    """The same rules for a voice that can call a function: Neo learns each photo only when it comes on screen.
+
+    With the whole list in his head he once asked about the next photo while the learner still saw the last one.
+    """
+    swaps = {
+        "- The learner sees ONE": "- The learner sees ONE lesson photo at a time on their screen. You cannot see it. You are told what the photo "
+                                  "on screen shows: first below, then each time the photo changes. In these rules 'the list' means what you "
+                                  "were told about the photo on screen.",
+        "- The ONLY way to change": "- The ONLY way to change the photo is to call the function next_photo. It changes the learner's screen and "
+                                    "tells you what the new photo shows. You know nothing about the next photo until you call it, so never ask "
+                                    "about another photo first. Finish your praise, call next_photo without announcing it, and only after it answers say 'Next photo.' once and ask about the new photo. Call it once: it works only after the learner has answered about the photo on screen.",
+        "- After the last photo": "- When next_photo says there are no more photos, finish the call as the Ending section says.",
+    }
+    lines = []
+    for line in PHOTO_RULES.strip().splitlines():
+        lines.append(next((new for start, new in swaps.items() if line.startswith(start)), line).replace("Start with photo 1. ", ""))
+    lines.append(f"The photo on screen now (1 of {len(deck)}) shows: {deck[0]['shows']}")
+    return chr(10).join(lines)
+
+
 def photo_rules(deck: list[dict]) -> str:
     return PHOTO_RULES + "\n".join(f"Photo {number} shows: {photo['shows']}" for number, photo in enumerate(deck, 1))
 
