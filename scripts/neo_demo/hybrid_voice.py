@@ -36,6 +36,9 @@ RULES = """HOW THIS CALL WORKS (this replaces the photo-changing lines above):
 - Never say a photo number ("photo two", "photo 4") and never "first", "second" or "last photo". Announce a new photo with a few lively words, different each time: "Look at this one!", "Okay, a new photo!", "Another one!", "Mira esta."
 - On every photo whose list names an action, ask BOTH questions, one per turn: first who it is (Who is he? Who are they?), then what they are doing. Skip one only if the learner already said it.
 - Help comes in steps, one step per turn, never two in the same turn. Step 1, an unfinished sentence: only "Yes, they are...?". Step 2, still stuck: say in Spanish what the question means and give only the BEGINNING of the answer ("Empieza con: They are..."). Step 3, still stuck: give the whole answer and ask them to repeat it.
+- LANGUAGE MARKS: wrap EVERY stretch of Spanish, even one word, in <es> and </es>, and keep English outside: "<es>Te pregunto: ¿qué está haciendo él? Empieza con:</es> He is... What is he doing?" English words quoted inside a Spanish sentence stay outside the marks: "<es>Hoy practicaste:</es> She is writing <es>y</es> They are running." The voice needs the marks to pronounce each language correctly.
+- THE LEARNER IS A TRUE BEGINNER. They know ONLY the words and sentences in the unit list. Your questions use only those (Who is he? What is she doing?). Everything else you say in English is new to them: classroom phrases ("Look at this one!", "A new photo!", "Now you", "Say it with me", "One more time", "Are you ready?") and any comment of your own. Use ONLY these classroom phrases, exactly: "Look at this one!", "Look at this photo.", "A new photo!", "Another one!", "Now you!", "Say it with me:", "One more time!", "Try again!". Their Spanish is added for you the first times, so do not translate them yourself. If a comment needs words outside the unit, make it in Spanish instead. Praise words (Yes! Right! Perfect!) need no translation.
+- Family words are also true for adults: if the list says adults and the learner says grandparents, parents, a mother and a father or a family, that is a TRUE answer. Praise it and add the lesson word ("Right! They are the grandparents. They are also adults."). Never answer it with "Almost".
 - After the last photo there is no [NEXT]: give the Spanish closing and end with "Goodbye!".
 - Your words are read aloud by a voice. Write them as lively speech: short sentences, exclamation marks where you are glad, no lists, no emoji, no brackets other than [NEXT].
 
@@ -87,9 +90,46 @@ async def think(client: httpx.AsyncClient, system: str, history: list[dict], pcm
     return (heard.group(1).strip() if heard else "(unclear)"), (say.group(1).strip() if say else text.strip())
 
 
+# Classroom phrases the unit never taught. The first two times each is used in a call it is followed by its Spanish.
+GLOSSARY = {
+    "Look at this one": "Mira esta.", "Look at this photo": "Mira esta foto.", "Look at the photo": "Mira la foto.",
+    "A new photo": "Una foto nueva.", "Another one": "Otra más.", "Next photo": "La siguiente foto.",
+    "Now you": "Ahora tú.", "Say it with me": "Dilo conmigo.", "One more time": "Una vez más.", "Try again": "Intenta otra vez.",
+}
+
+
+def gloss(reply: str, used: dict) -> str:
+    """Add the Spanish after a classroom phrase the learner has not met twice yet."""
+    for phrase, spanish in GLOSSARY.items():
+        found = re.search(r"((?:Okay, |Now, |And )?" + re.escape(phrase) + r"[^.!?:<\[]*[.!?:]+)(\s*<es>)?", reply, re.I)
+        if not found:
+            continue
+        used[phrase] = used.get(phrase, 0) + 1
+        if used[phrase] <= 2 and not found.group(2):
+            reply = reply[:found.end(1)] + f" <es>{spanish}</es>" + reply[found.end(1):]
+    return reply
+
+
+def pieces(text: str) -> list[tuple[str, str]]:
+    """Split Neo's words into English and Spanish stretches; Spanish is written inside <es>...</es>."""
+    parts = []
+    for index, chunk in enumerate(re.split(r"<es>(.*?)</es>", text, flags=re.S)):
+        chunk = re.sub(r"</?es>", " ", chunk).strip()
+        if chunk:
+            parts.append(("es" if index % 2 else "en", chunk))
+    return parts
+
+
+def plain(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"</?es>", " ", text)).strip()
+
+
 async def azure_speech(client: httpx.AsyncClient, text: str):
     region = os.environ["AZURE_SPEECH_REGION"]
-    ssml = f"<speak version='1.0' xml:lang='en-US'><voice name='{AZURE_VOICE}'>{escape(text)}</voice></speak>"
+    # Without the language mark the English voice reads Spanish with English sounds.
+    body = " ".join(escape(chunk) if language == "en" else f"<lang xml:lang='es-MX'>{escape(chunk)}</lang>"
+                    for language, chunk in pieces(text))
+    ssml = f"<speak version='1.0' xml:lang='en-US'><voice name='{AZURE_VOICE}'>{body}</voice></speak>"
     async with client.stream("POST", f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", content=ssml.encode(),
                              headers={"Ocp-Apim-Subscription-Key": os.environ["AZURE_SPEECH_KEY"],
                                       "Content-Type": "application/ssml+xml", "User-Agent": "neo-demo",
@@ -102,13 +142,15 @@ async def azure_speech(client: httpx.AsyncClient, text: str):
 
 async def eleven_speech(client: httpx.AsyncClient, text: str):
     voice = os.getenv("NEO_DEMO_VOICE_ID") or neo.voices()[0]["id"]
-    async with client.stream("POST", f"{neo.ELEVENLABS_API}/v1/text-to-speech/{voice}/stream", params={"output_format": "pcm_16000"},
-                             headers={"xi-api-key": os.getenv("ELEVENLABS_API_KEY") or neo.elevenlabs_key()},
-                             json={"text": text, "model_id": ELEVEN_MODEL}) as answer:
-        if answer.status_code != 200:
-            raise RuntimeError(f"ElevenLabs voice answered {answer.status_code}")
-        async for chunk in answer.aiter_bytes():
-            yield chunk
+    # One request per language: told which language it is, the model stops guessing from the first words.
+    for language, chunk in pieces(text):
+        async with client.stream("POST", f"{neo.ELEVENLABS_API}/v1/text-to-speech/{voice}/stream", params={"output_format": "pcm_16000"},
+                                 headers={"xi-api-key": os.getenv("ELEVENLABS_API_KEY") or neo.elevenlabs_key()},
+                                 json={"text": chunk, "model_id": ELEVEN_MODEL, "language_code": language}) as answer:
+            if answer.status_code != 200:
+                raise RuntimeError(f"ElevenLabs voice answered {answer.status_code}")
+            async for sound in answer.aiter_bytes():
+                yield sound
 
 
 SPEECH = {"azure": azure_speech, "eleven": eleven_speech}
@@ -120,6 +162,7 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
     stats = stats if stats is not None else {}
     stats.update(characters=0, turns=0, voice_seconds=0.0)
     quiet_until = 0.0  # Neo's own voice must not be taken for the learner's
+    glossed: dict = {}
 
     async with httpx.AsyncClient(timeout=40) as client:
         async def say(text: str):
@@ -135,11 +178,12 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
                 if data:
                     quiet_until = max(quiet_until, time.monotonic()) + len(data) / BYTES_PER_SECOND
                     await send({"type": "audio", "audio_event": {"audio_base_64": base64.b64encode(data).decode()}})
-            stats["characters"] += len(text)
+            stats["characters"] += len(plain(text))
             stats["voice_seconds"] += time.monotonic() - started
 
         async def speak(reply: str):
             nonlocal shown
+            reply = gloss(reply, glossed)
             before, marker, after = reply.partition("[NEXT]")
             before, after = before.strip(), after.replace("[NEXT]", " ").strip()
             if before:
@@ -149,11 +193,12 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
                 await send({"type": "photo_goto", "index": shown})
             if after:
                 await say(after)
-            await send({"type": "agent_response", "agent_response_event": {"agent_response": " ".join(filter(None, [before, after]))}})
+            await send({"type": "agent_response", "agent_response_event": {"agent_response": plain(" ".join(filter(None, [before, after])))}})
 
         await send({"type": "conversation_initiation_metadata", "conversation_initiation_metadata_event": {
             "agent_output_audio_format": "pcm_16000", "user_input_audio_format": "pcm_16000"}})
-        await speak(neo.PHOTO_FIRST_MESSAGE)
+        spanish, ready = neo.PHOTO_FIRST_MESSAGE.rsplit(" Are you ready?", 1)[0], "Are you ready?"
+        await speak(f"<es>{spanish}</es> {ready} <es>¿Listo?</es>")
         history.append({"role": "model", "parts": [{"text": "HEARD: (call start)\nSAY: " + neo.PHOTO_FIRST_MESSAGE}]})
 
         recent, words, talking, silence, floor = deque(maxlen=5), bytearray(), False, 0.0, 300.0
