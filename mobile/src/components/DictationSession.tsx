@@ -1,10 +1,9 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useAudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { takeDictationPhoto } from '../dictation/dictationCamera';
-import { dictationScore, type DictationItem } from '../dictation/dictationItems';
+import type { DictationItem } from '../dictation/dictationItems';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { lessonAudioAssetSource } from '../lessonAudioCache';
 import { useMissionSoundEffects } from '../missionSoundEffects';
@@ -16,31 +15,13 @@ import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 import { DictationMascot } from './DictationMascot';
 
-type Step = 'listen' | 'grading' | 'result' | 'unreadable' | 'failed' | 'denied' | 'summary';
+type Step = 'listen' | 'grading' | 'result' | 'unreadable' | 'failed' | 'denied';
 
 function Words({ words, tone }: { words: DictationWord[]; tone: 'written' | 'expected' }) {
   return <View style={styles.words}>
     {words.map((word, index) => <AppText key={`${index}-${word.text}`} variant="reading"
       color={word.ok ? colors.ink.primary : tone === 'written' ? colors.status.error : colors.teal[700]}
       style={word.ok ? null : tone === 'written' ? styles.wrongWord : styles.missingWord}>{word.text}</AppText>)}
-  </View>;
-}
-
-/** One star per line, filled for a line read right; they pop in one after another. */
-function Stars({ results, animate }: { results: boolean[]; animate: boolean }) {
-  const theme = useLanguageTheme();
-  const pops = useRef(results.map(() => new Animated.Value(animate ? 0 : 1))).current;
-  useEffect(() => {
-    if (!animate) return;
-    const entrance = Animated.stagger(220, pops.map(value =>
-      Animated.spring(value, { toValue: 1, friction: 4, tension: 110, useNativeDriver: true })));
-    entrance.start();
-    return () => entrance.stop();
-  }, [animate, pops]);
-  return <View style={styles.stars}>
-    {results.map((correct, index) => <Animated.View key={index} style={{ opacity: pops[index], transform: [{ scale: pops[index] }] }}>
-      <Ionicons color={correct ? colors.status.warning : colors.line.strong} name={correct ? 'star' : 'star-outline'} size={44} />
-    </Animated.View>)}
   </View>;
 }
 
@@ -114,28 +95,23 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
   const next = useCallback(() => {
     stopAudio();
     setGrade(null);
-    if (index >= items.length - 1) {
-      setStep('summary');
-      const correct = items.filter((_, position) => results[position]).length;
-      if (correct) playMissionSound(correct === items.length ? 'mission-finale' : 'voice-stamp');
-      return;
-    }
+    // No dictation score (user request 2026-12-04): the last line goes straight to the
+    // lesson's own result, which celebrates a passed lesson and offers the next one.
+    if (index >= items.length - 1) { onDone(); return; }
     setIndex(index + 1);
     setStep('listen');
-  }, [index, items, playMissionSound, results, stopAudio]);
+  }, [index, items.length, onDone, stopAudio]);
 
-  const score = dictationScore(items.map((_, position) => Boolean(results[position])));
-  const pose = step === 'grading' ? 'grading' : step === 'result' && grade?.correct ? 'cheer' : step === 'summary' ? (score.correct ? 'cheer' : 'happy') : 'listening';
-  const verdict = score.correct === score.total ? ui(lang, '¡Perfecto!') : score.correct ? ui(lang, '¡Buen trabajo!') : ui(lang, '¡Buen intento!');
+  const pose = step === 'grading' ? 'grading' : step === 'result' && grade?.correct ? 'cheer' : 'listening';
   const isLast = index >= items.length - 1;
 
   return <View style={styles.page}>
     <View style={styles.header}>
-      <View accessibilityLabel={step === 'summary' ? ui(lang, 'Dictado') : `${ui(lang, 'Dictado')} · ${ui(lang, '{current} de {total}', { current: index + 1, total: items.length })}`}
+      <View accessibilityLabel={`${ui(lang, 'Dictado')} · ${ui(lang, '{current} de {total}', { current: index + 1, total: items.length })}`}
         accessible style={styles.progress}>
         <AppText color={colors.ink.secondary} variant="label">{ui(lang, 'Dictado')}</AppText>
         {items.map((_, position) => <View key={position} style={[styles.dot,
-          position < index || step === 'summary' ? { backgroundColor: results[position] ? theme.accent : colors.line.strong }
+          position < index ? { backgroundColor: results[position] ? theme.accent : colors.line.strong }
             : position === index ? [styles.dotCurrent, { borderColor: theme.accent }] : null]} />)}
       </View>
       <IconButton accessibilityLabel={ui(lang, 'Terminar el dictado')} icon="close" onPress={() => { stopAudio(); onDone(); }} variant="plain" />
@@ -174,14 +150,6 @@ export function DictationSession({ lesson, items, active, onDone, width, height 
           <AppText align="center" variant="heading">{ui(lang, 'Para leer tu papel, permite la cámara en los ajustes.')}</AppText>
           <Button label={ui(lang, 'Continuar')} onPress={onDone} />
         </> : null}
-        {step === 'summary' ? <>
-          <Stars animate={!reduceMotion} results={items.map((_, position) => Boolean(results[position]))} />
-          <AppText accessibilityRole="header" align="center" variant="display">{verdict}</AppText>
-          <AppText align="center" color={colors.ink.secondary} variant="reading">
-            {ui(lang, '{current} de {total} correctas', { current: score.correct, total: score.total })}
-          </AppText>
-          <Button label={ui(lang, 'Continuar')} onPress={onDone} />
-        </> : null}
       </View>
     </ScrollView>
   </View>;
@@ -198,7 +166,6 @@ const styles = StyleSheet.create({
   progress: { alignItems: 'center', flexDirection: 'row', gap: spacing.xs },
   dot: { backgroundColor: colors.line.soft, borderRadius: radii.pill, height: 10, width: 10 },
   dotCurrent: { backgroundColor: 'transparent', borderWidth: 2.5 },
-  stars: { flexDirection: 'row', gap: spacing.sm, justifyContent: 'center' },
   speaker: { alignSelf: 'center', transform: [{ scale: 1.5 }], marginVertical: spacing.md },
   compare: { gap: spacing.sm },
   divider: { backgroundColor: colors.line.soft, height: 1, marginVertical: spacing.xs },

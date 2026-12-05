@@ -42,7 +42,3 @@ export function pickDictationItems(lesson: Lesson, random: () => number = Math.r
   const chosen = new Set(shuffled.slice(0, count));
   return candidates.filter(item => chosen.has(item));
 }
-
-export function dictationScore(results: boolean[]) {
-  return { correct: results.filter(Boolean).length, total: results.length };
-}
