@@ -24,7 +24,8 @@ import httpx
 import courses
 import neo_common as neo
 
-MODEL = os.getenv("NEO_DEMO_HYBRID_MODEL", "gemini-3.6-flash")
+MODEL = os.getenv("NEO_DEMO_HYBRID_MODEL", "gemini-3.8-flash")  # the ElevenLabs agent's brain too
+THINKING = os.getenv("NEO_DEMO_HYBRID_THINKING", "low")          # 3.8 Flash thinks at "low" at least
 AZURE_VOICE = os.getenv("NEO_DEMO_AZURE_VOICE", "en-US-AndrewMultilingualNeural")
 SILENCE_SECONDS = 0.7   # a beginner pauses inside a sentence
 EARLY_SECONDS = 0.3     # start thinking this soon; throw it away if they go on talking
@@ -83,7 +84,7 @@ async def think(client: httpx.AsyncClient, system: str, history: list[dict], pcm
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
         headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
         json={"systemInstruction": {"parts": [{"text": system}]}, "contents": history + [turn],
-              "generationConfig": {"temperature": 0.9, "maxOutputTokens": 400, "thinkingConfig": {"thinkingBudget": 0}}})
+              "generationConfig": {"temperature": 0.9, "maxOutputTokens": 2000, "thinkingConfig": {"thinkingLevel": THINKING}}})  # the limit counts thinking too
     if answer.status_code != 200:
         raise RuntimeError(f"Gemini text model answered {answer.status_code}: {answer.text[:200]}")
     parts = (answer.json().get("candidates") or [{}])[0].get("content", {}).get("parts") or []
