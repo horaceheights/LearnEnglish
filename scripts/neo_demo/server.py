@@ -69,6 +69,30 @@ async def agent_id(provider: str) -> str:
     return agents[provider]
 
 
+async def course_agent(course: str) -> str:
+    """The ElevenLabs demo agent of another course: made on first use, brought up to date on every later one."""
+    known = state.setdefault("course_agents", {})
+    body = await run_in_threadpool(courses.agent_body, course)
+    headers = {"xi-api-key": neo.elevenlabs_key()}
+    async with httpx.AsyncClient(timeout=40) as client:
+        if course not in known:
+            found = await client.get(f"{neo.ELEVENLABS_API}/v1/convai/agents", headers=headers,
+                                     params={"search": "Neo demo", "page_size": 100})
+            if found.status_code != 200:
+                provider_error(found, "ElevenLabs agent lookup")
+            for item in found.json().get("agents", []):
+                if item["name"] == courses.agent_name(course):
+                    known[course] = item["agent_id"]
+        if course in known:
+            saved = await client.patch(f"{neo.ELEVENLABS_API}/v1/convai/agents/{known[course]}", headers=headers, json=body)
+        else:
+            saved = await client.post(f"{neo.ELEVENLABS_API}/v1/convai/agents/create", headers=headers, json=body)
+        if saved.status_code >= 300:
+            provider_error(saved, "ElevenLabs agent for " + course)
+        known[course] = saved.json().get("agent_id", known.get(course))
+    return known[course]
+
+
 def ready(provider: str):
     names = missing(provider)
     if names:
@@ -190,11 +214,8 @@ async def start_simli(payload: SimliStart):
         raise HTTPException(422, "Unknown voice.")
     if payload.course not in courses.COURSES:
         raise HTTPException(422, "Unknown course.")
-    if payload.course != "en" and not payload.engine.startswith("hybrid"):
-        raise HTTPException(422, "Only the hybrid voices can run the Spanish, German and French courses for now.")
     if bridged and not os.getenv(bridged["key"]):
         raise HTTPException(409, "Missing in backend/.env: " + bridged["key"])
-    agent = None if bridged else await agent_id("simli")
     # Lesson photos on screen: Neo is told what each one shows and says "Next photo." to move on.
     deck = await run_in_threadpool(courses.photo_deck, payload.course) if payload.photos else []
     state["course"] = payload.course
@@ -202,7 +223,8 @@ async def start_simli(payload: SimliStart):
     state["photo_rules"] = neo.photo_rules(deck) if deck else ""
     state["deck"] = deck
     # Gemini changes the photo through a function call; the other voices by saying "Next photo."
-    extra = {"photos": deck, "photo_tool": bool(bridged)}
+    extra = {"photos": deck, "photo_tool": bool(bridged), "photo_cue": courses.COURSES[payload.course]["cue"]}
+    agent = None if bridged else await (agent_id("simli") if payload.course == "en" else course_agent(payload.course))
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.SIMLI_API}/compose/token",
                                   headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
@@ -218,9 +240,12 @@ async def start_simli(payload: SimliStart):
                                   headers={"xi-api-key": neo.elevenlabs_key()}, params={"agent_id": agent})
         if signed.status_code != 200:
             provider_error(signed, "ElevenLabs signed URL")
-    told = dict(variables())
-    if deck:  # the ElevenLabs agent's prompt is fixed, so the photo rules ride in with the unit content
-        told["unit_content"] = told["unit_content"] + "\n\n" + state["photo_rules"]
+    if payload.course != "en":
+        told = courses.agent_variables(payload.course, deck)
+    else:
+        told = dict(variables())
+        if deck:  # the ElevenLabs agent's prompt is fixed, so the photo rules ride in with the unit content
+            told["unit_content"] = told["unit_content"] + "\n\n" + state["photo_rules"]
     return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
             "dynamic_variables": told, **extra}
 

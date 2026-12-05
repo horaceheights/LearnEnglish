@@ -393,8 +393,6 @@ class SimliPanel extends AgentPanel {
     this.engine = this.root.querySelector('[data-engine]');
     this.engine.onchange = () => this.applyEngine();
     this.course = this.root.querySelector('[data-course]');
-    // Only the hybrid voices can run the other courses, so picking one switches to the cheaper hybrid.
-    this.course.onchange = () => { if (this.course.value !== 'en' && !this.engine.value.startsWith('hybrid')) this.engine.value = 'hybrid'; this.applyEngine(); };
     this.photo = this.root.querySelector('[data-photo]');
   }
   // Lesson photos: the server picks them and tells Neo what each shows; Neo says "Next photo." to move on.
@@ -410,7 +408,11 @@ class SimliPanel extends AgentPanel {
   cue(text) {
     if (!this.deck || this.cued) return;
     const named = /\b(second|third|fourth|fifth|sixth|last) photo\b/i.exec(text);
-    const next = named || /\bnext (photo|picture)\b/i.exec(text);
+    // Each course has its own words for moving on ("Siguiente foto."); the server names them.
+    const word = (this.cueWord || '').replace(/[.!\s]+$/, '').toLowerCase();
+    const at = word ? text.toLowerCase().indexOf(word) : -1;
+    const own = at >= 0 ? Object.assign([word], { index: at }) : null;
+    const next = named || own || /\bnext (photo|picture)\b/i.exec(text);
     const target = named ? { second: 1, third: 2, fourth: 3, fifth: 4, sixth: 5, last: this.deck.length - 1 }[named[1].toLowerCase()]
       : next ? this.photoIndex + 1 : -1;
     if (target <= this.photoIndex || target >= this.deck.length) return;
@@ -466,7 +468,7 @@ class SimliPanel extends AgentPanel {
   }
   async openSession() {
     const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true, course: this.course.value || 'en' });
-    this.deck = session.photos || []; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
+    this.deck = session.photos || []; this.cueWord = session.photo_cue || ''; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
     return session;
   }
   async openFace(session) {

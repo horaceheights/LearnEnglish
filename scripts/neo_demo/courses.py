@@ -17,7 +17,7 @@ COURSES = {
     "en": {
         "name": "English (help in Spanish)", "catalog": "a1-course.json", "unit": "unit-1",
         "target": ("English", "en", "en-US"), "help": ("Spanish", "es", "es-MX"),
-        "azure_voice": "en-US-AndrewMultilingualNeural", "goodbye": "Goodbye!",
+        "azure_voice": "en-US-AndrewMultilingualNeural", "goodbye": "Goodbye!", "cue": "Next photo.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
                     "personas, familia y acciones. Te muestro unas fotos y te pregunto en inglés. Si necesitas ayuda, "
                     "yo te ayudo en español.</es> Are you ready? <es>¿Listo?</es>"),
@@ -31,7 +31,7 @@ COURSES = {
     "es": {
         "name": "Spanish (help in English)", "catalog": "es-a1-course.json", "unit": "es-a1-unit-1",
         "target": ("Spanish", "es", "es-MX"), "help": ("English", "en", "en-US"),
-        "azure_voice": "es-MX-JorgeMultilingualNeural", "goodbye": "¡Adiós!",
+        "azure_voice": "es-MX-JorgeMultilingualNeural", "goodbye": "¡Adiós!", "cue": "Siguiente foto.",
         "opening": ("<es>Hi! I'm Neo, your AI practice partner. Today we review Unit 1: people, family and actions. "
                     "I'll show you some photos and ask you in Spanish. If you need help, I'll help you in English.</es> "
                     "¿Listo? <es>Are you ready?</es>"),
@@ -44,7 +44,7 @@ COURSES = {
     "de": {
         "name": "German (help in Spanish)", "catalog": "de-a1-course.json", "unit": "de-a1-unit-1",
         "target": ("German", "de", "de-DE"), "help": ("Spanish", "es", "es-MX"),
-        "azure_voice": "de-DE-FlorianMultilingualNeural", "goodbye": "Tschüss!",
+        "azure_voice": "de-DE-FlorianMultilingualNeural", "goodbye": "Tschüss!", "cue": "Nächstes Foto.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
                     "personas y acciones. Te muestro unas fotos y te pregunto en alemán. Si necesitas ayuda, "
                     "yo te ayudo en español.</es> Bist du bereit? <es>¿Listo?</es>"),
@@ -57,7 +57,7 @@ COURSES = {
     "fr": {
         "name": "French (help in Spanish)", "catalog": "fr-a1-course.json", "unit": "fr-a1-unit-1",
         "target": ("French", "fr", "fr-FR"), "help": ("Spanish", "es", "es-MX"),
-        "azure_voice": "fr-FR-RemyMultilingualNeural", "goodbye": "Au revoir !",
+        "azure_voice": "fr-FR-RemyMultilingualNeural", "goodbye": "Au revoir !", "cue": "Photo suivante.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
                     "personas, familia y acciones. Te muestro unas fotos y te pregunto en francés. Si necesitas ayuda, "
                     "yo te ayudo en español.</es> Tu es prêt ? <es>¿Listo?</es>"),
@@ -145,7 +145,10 @@ def photo_deck(course: str, count: int = neo.PHOTO_COUNT) -> list[dict]:
     return choices
 
 
-def rewritten(template: str, course: str) -> str:
+HYBRID_MARKS = ("{{unit_content}}", "[NEXT]", "[END]", "HEARD:", "SAY:", "<es>")
+
+
+def rewritten(template: str, course: str, needed: tuple = HYBRID_MARKS) -> str:
     """The English-course rules rewritten once for another course, examples and all, and kept in the local cache.
 
     A note saying "read English as German" was not enough: for the Spanish course, where the two languages
@@ -172,7 +175,7 @@ def rewritten(template: str, course: str) -> str:
         "from the unit list below (its own way of saying who someone is, of asking who someone is and what they are doing, its own words for "
         f"people and actions). What is said in the help language becomes natural {helper}. Praise words become {target} praise words.",
         f"- The marks <es> and </es> stay exactly as they are; they now wrap every stretch of {helper}. Keep [NEXT], [END], HEARD:, SAY:, "
-        "{{unit_title}}, {{unit_content}} and {goodbye} exactly as written. Do not translate the line that starts with "
+        "{{unit_title}}, {{unit_content}}, {goodbye}, {cue} and the function name next_photo exactly as written. Do not translate the line that starts with "
         "'Use ONLY these classroom phrases'.",
         "- Output only the rewritten instructions.",
         "",
@@ -188,9 +191,46 @@ def rewritten(template: str, course: str) -> str:
     if answer.status_code != 200:
         raise RuntimeError(f"Could not prepare the {target} rules: {answer.status_code} {answer.text[:200]}")
     text = "".join(part.get("text", "") for part in answer.json()["candidates"][0]["content"]["parts"]).strip()
-    for needed in ("{{unit_content}}", "[NEXT]", "[END]", "HEARD:", "SAY:", "<es>"):
-        if needed not in text:
-            raise RuntimeError(f"The rewritten {target} rules lost {needed}.")
+    for mark in needed:
+        if mark not in text:
+            raise RuntimeError(f"The rewritten {target} rules lost {mark}.")
     neo.CACHE_DIR.mkdir(exist_ok=True)
     cache.write_text(text, encoding="utf-8")
     return text
+
+
+def spoken(text: str) -> str:
+    """Neo's words without the language marks."""
+    import re
+    return re.sub(r"\s+", " ", re.sub(r"</?es>|\[END\]", " ", text)).strip()
+
+
+def agent_name(course: str) -> str:
+    return neo.agent_name("simli") if course == "en" else f"{neo.agent_name('simli')} [{course}]"
+
+
+def agent_body(course: str) -> dict:
+    """The ElevenLabs demo agent for another course: same settings, its own rules, opening line and language.
+
+    The English agent gets its photo rules with the unit content; these agents carry them in the prompt,
+    because the rules themselves had to be rewritten in the course's languages.
+    """
+    config = COURSES[course]
+    body = neo.agent_body("simli", variables(course))
+    template = neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + neo.PHOTO_RULES.replace('"Next photo."', '"{cue}"')
+    prompt = rewritten(template, course, needed=("{{unit_content}}", "{cue}")).replace("{cue}", config["cue"])
+    prompt = prompt.replace("<es>", "").replace("</es>", "")  # this voice would read the marks aloud
+    agent = body["conversation_config"]["agent"]
+    body["name"] = agent_name(course)
+    agent["prompt"]["prompt"] = prompt
+    agent["first_message"] = spoken(config["opening"])
+    agent["language"] = config["target"][1]
+    # Only the multilingual models speak an agent that is not set to English.
+    body["conversation_config"]["tts"]["model_id"] = "eleven_flash_v2_5"
+    return body
+
+
+def agent_variables(course: str, deck: list[dict]) -> dict:
+    told = dict(variables(course))
+    told["unit_content"] += "\n\n" + "\n".join(f"Photo {number} shows: {photo['shows']}" for number, photo in enumerate(deck, 1))
+    return told

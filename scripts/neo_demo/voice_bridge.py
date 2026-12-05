@@ -15,6 +15,9 @@ from array import array
 
 import websockets
 
+import re
+
+import courses
 import hybrid_voice
 import neo_common as neo
 
@@ -66,6 +69,18 @@ def instructions(variables: dict, photos: str = "") -> str:
     return prompt + "\n\n" + neo.VOICE_STYLE + f'\n\nStart the call yourself by saying exactly: "{first}"'
 
 
+def course_instructions(variables: dict, deck: list, course: str) -> str:
+    """Gemini Live's rules for a course other than English: rewritten once in that course's languages."""
+    config = courses.COURSES[course]
+    body, on_screen = neo.photo_tool_rules(deck).rsplit("\n", 1)
+    template = neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + body + "\n\n" + neo.VOICE_STYLE
+    prompt = courses.rewritten(template, course, needed=("{{unit_content}}", "next_photo"))
+    prompt = prompt.replace("<es>", "").replace("</es>", "")  # this voice would read the marks aloud
+    for name, value in variables.items():
+        prompt = prompt.replace("{{" + name + "}}", str(value))
+    return prompt + "\n" + on_screen + f'\n\nStart the call yourself by saying exactly: "{courses.spoken(config["opening"])}"'
+
+
 def audio_event(pcm16k: bytes) -> dict:
     return {"type": "audio", "audio_event": {"audio_base_64": base64.b64encode(pcm16k).decode()}}
 
@@ -84,13 +99,18 @@ async def gemini(receive, send, variables: dict, photos: str = "", deck: list | 
     """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
     url = ("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta."
            "GenerativeService.BidiGenerateContent?key=" + os.environ["GEMINI_API_KEY"])
+    if course != "en" and deck:
+        system = await asyncio.to_thread(course_instructions, variables, deck, course)
+    else:
+        system = instructions(variables, neo.photo_tool_rules(deck) if deck else photos)
+    goodbye = re.sub(r"\W", "", courses.COURSES[course]["goodbye"]).lower()
     async with websockets.connect(url, max_size=None) as upstream:
         await upstream.send(json.dumps({"setup": {
             "model": "models/" + GEMINI_MODEL,
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}},
             # With photos, Neo changes the screen through a function and learns each photo only then.
-            "systemInstruction": {"parts": [{"text": instructions(variables, neo.photo_tool_rules(deck) if deck else photos)}]},
+            "systemInstruction": {"parts": [{"text": system}]},
             "inputAudioTranscription": {}, "outputAudioTranscription": {},
             # A beginner pauses inside a sentence; wait a little longer before deciding the turn is over.
             "realtimeInputConfig": {"automaticActivityDetection": {"endOfSpeechSensitivity": "END_SENSITIVITY_LOW", "silenceDurationMs": 700}},
@@ -142,6 +162,8 @@ async def gemini(receive, send, variables: dict, photos: str = "", deck: list | 
                     await send({"type": "interruption"})
                 if (content.get("turnComplete") or content.get("interrupted")) and said.strip():
                     await send({"type": "agent_response", "agent_response_event": {"agent_response": said.strip()}})
+                    if deck and shown >= len(deck) - 1 and content.get("turnComplete") and goodbye in re.sub(r"\W", "", said).lower():
+                        await send({"type": "hangup"})  # this voice cannot hang up by itself
                     said = ""
 
         async def to_provider():
