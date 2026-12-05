@@ -57,6 +57,8 @@ def instructions(variables: dict, photos: str = "") -> str:
     for name, value in variables.items():
         prompt = prompt.replace("{{" + name + "}}", str(value))
     first = neo.FIRST_MESSAGE.replace("{{unit_title}}", str(variables.get("unit_title", "your unit")))
+    if photos:  # the photo call for Unit 1 opens in the learner's language
+        first = neo.PHOTO_FIRST_MESSAGE
     return prompt + f'\n\nStart the call yourself by saying exactly: "{first}"'
 
 
