@@ -19,7 +19,9 @@ const guardrailSource = source('../../docs/product/project-guardrails.md');
 assert.match(appSource, /<AccountGate>/);
 assert.match(appSource, /<LessonScreen[\s\S]*?onHome=\{\(\) => setScreen\(\{ name: 'course' \}\)\}/);
 assert.match(appSource, /<CourseScreen[\s\S]*?onHome=\{\(\) => setScreen\(\{ name: 'course' \}\)\}/);
-assert.match(accountSource, /<BrandHeader[\s\S]*?onLogoPress=/);
+// Signed out, the logo sits on the welcome screen (2026-12-05) and is the same home control.
+assert.match(accountSource, /<WelcomeScreen[\s\S]*?onLogoPress=/);
+assert.match(source('../src/components/WelcomeScreen.tsx'), /accessibilityLabel=\{ui\(lang, 'Ir a Inicio'\)\} accessibilityRole="button" onPress=\{onLogoPress\}/);
 assert.match(profileSource, /<BrandHeader[\s\S]*?onLogoPress=\{onCancel\}/);
 assert.match(brandHeaderSource, /accessibilityLabel="Ir a Inicio"/);
 assert.match(courseSource, /accessibilityLabel=\{ui\(lang, 'Ir a Inicio'\)\}[\s\S]*?onPress=\{onHome\}[\s\S]*?neoglot-logo-trimmed/);

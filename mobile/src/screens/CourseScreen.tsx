@@ -1273,7 +1273,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   qaButtonLabel: { ...typography.label, color: colors.ink.secondary, flexShrink: 1 },
-  logo: { height: 40, width: 160 },
+  logo: { height: 50, width: 100 },
   greetingBlock: { alignSelf: 'flex-start', maxWidth: '100%', minWidth: 0 },
   greeting: { ...typography.title, color: colors.ink.primary },
   routeLabel: { ...typography.eyebrow, color: colors.ink.secondary },

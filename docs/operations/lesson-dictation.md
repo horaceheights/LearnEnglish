@@ -6,10 +6,13 @@ Optional step after every lesson (approved 2026-12-03). Product rules live in th
 ## Flow
 
 0. The offer plays the squirrel's invitation from `mobile/assets/dictation/invite-<help language>-v1.mp3` (ElevenLabs `eleven_v4`, seed 1101, `[cheerful and encouraging]`, each language's male co-teacher narrator; see `mobile/src/dictation/dictationInvite.ts`). To change the words, record all four languages again with a new `-vN` file name and update the matching `ui()` text.
-1. The app picks up to three taught, recorded lines (`mobile/src/dictation/dictationItems.ts`) and plays each one from the course audio.
-2. The learner writes it on paper and taps `Listo, tomar foto`. The camera opens (`expo-image-picker`); the photo is resized to 1280 px on its longest side as JPEG quality 0.6 (`expo-image-manipulator`).
-3. The app posts `{lesson_id, content_revision, slide_id, asset_id, image}` to `POST /api/account/dictation/grade` with the learner's Clerk token (`mobile/src/tutorApi.ts`).
-4. The server (`backend/app/lesson_dictation.py`) finds the expected line in canonical content, asks the model only to transcribe the handwriting, and compares the words itself.
+1. The app picks a round of five taught, recorded lines (`mobile/src/dictation/dictationItems.ts`) and plays them one at a time from the course audio (`Siguiente frase`).
+2. The learner writes each line on paper with its number and, after the fifth, taps `Listo, tomar foto`. The camera opens (`expo-image-picker`); the photo is resized to 1280 px on its longest side as JPEG quality 0.6 (`expo-image-manipulator`).
+3. The app posts `{lesson_id, content_revision, lines: [{slide_id, asset_id}, …], image}` to `POST /api/account/dictation/grade-set` with the learner's Clerk token (`mobile/src/tutorApi.ts`).
+4. The server (`backend/app/lesson_dictation.py`) finds every expected line in canonical content, asks the model only to transcribe each handwritten line, pairs each expected line with the written line most like it (so a skipped, swapped or extra line never shifts the others) and compares the words itself. The result lists the lines in the order sent.
+5. The learner then chooses `Otras 5 frases` (a new round, lines not yet dictated first) or `Continuar` (the lesson's result screen).
+
+`POST /api/account/dictation/grade` (one line per photo) stays for builds that still send it.
 
 ## Configuration (Render)
 
@@ -24,10 +27,10 @@ No new variable is required to launch.
 
 ## Limits and cost
 
-- One model call per photo, about 1,300 input tokens and under 100 output tokens. On Gemini 3.8 Flash with minimal reasoning (30–60 reasoning tokens), that is about US$0.0012 per photo, three to four seconds. A full three-line run is usually three to six calls.
+- One model call per photo, about 1,300 input tokens and a few hundred output tokens. On Gemini 3.8 Flash with minimal reasoning, that is about US$0.0012–0.002 per photo, a few seconds. A five-line round is usually one or two calls (a retake is another call).
 - Each photo counts against the shared per-account AI quota (20 per minute, 180 per day, in process memory). Invalid requests are rejected before the quota is charged or the provider is called.
 - The quota is not a billing ceiling. Keep a spending limit on the OpenRouter key.
-- Images are capped at 2 MiB decoded and must be JPEG. Requests use `temperature 0`, `max_tokens 600`, `reasoning.effort: minimal`, structured JSON output and `provider.data_collection: deny`.
+- Images are capped at 2 MiB decoded and must be JPEG. Requests use `temperature 0`, `max_tokens 1200` for a round (600 for a single line), `reasoning.effort: minimal`, structured JSON output and `provider.data_collection: deny`.
 
 ## Privacy
 

@@ -12,10 +12,10 @@ type Props = {
   onLogoPress?: () => void;
 };
 
-const LOGO = require('../../assets/neoglot-header-logo.png');
-// The same artwork cropped to its edges, so a bar logo shows at the lesson
-// header's size (about 160x40 visible) without empty margins (2026-12-02).
-const BAR_LOGO = require('../../assets/neoglot-logo-trimmed.png');
+// The one logo picture: small speech bubbles above the name, the sound wave
+// below (2026-12-05). It is twice as wide as tall and cropped to its edges, so
+// every box here is `height` by `2 * height` and shows no empty margin.
+const LOGO = require('../../assets/neoglot-logo-trimmed.png');
 
 export function BrandHeader({ eyebrow, title, subtitle, compact = false, prominentLogo = false, onLogoPress }: Props) {
   const logo = (
@@ -50,7 +50,7 @@ export function BrandBar({ note, onLogoPress, logoLabel, disabled = false, onPho
   /** The bar sits on a photo: the logo and the note get a near-white backing. */
   onPhoto?: boolean;
 }) {
-  const image = <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={BAR_LOGO} style={styles.barLogo} />;
+  const image = <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.barLogo} />;
   const logo = onPhoto ? <View style={styles.veil}>{image}</View> : image;
   return (
     <View style={styles.bar}>
@@ -66,13 +66,13 @@ export function BrandBar({ note, onLogoPress, logoLabel, disabled = false, onPho
 
 const styles = StyleSheet.create({
   hero: { alignItems: 'center', gap: spacing.xs },
-  logo: { height: 82, marginBottom: spacing.sm, width: 250 },
-  logoCompact: { height: 54, marginBottom: spacing.xs, width: 170 },
-  logoProminent: { height: 108, marginBottom: spacing.sm, maxWidth: 340, width: '100%' },
+  logo: { height: 68, marginBottom: spacing.sm, width: 136 },
+  logoCompact: { height: 48, marginBottom: spacing.xs, width: 96 },
+  logoProminent: { height: 92, marginBottom: spacing.sm, width: 184 },
   eyebrow: { textTransform: 'uppercase' },
   bar: { alignItems: 'center', flexDirection: 'row', gap: spacing.md, justifyContent: 'space-between' },
   barButton: { justifyContent: 'center', minHeight: minTouchTarget },
   barNote: { flexShrink: 1, textAlign: 'right' },
-  barLogo: { height: 40, width: 160 },
+  barLogo: { height: 50, width: 100 },
   veil: { backgroundColor: colors.surface.veil, borderRadius: radii.pill, overflow: 'hidden', paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
 });

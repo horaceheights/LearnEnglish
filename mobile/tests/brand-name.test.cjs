@@ -43,7 +43,7 @@ for (const file of learnerFacing) {
   assert.doesNotMatch(read(file).replace(allowed, ''), /SpanGlish/, `${file} still says SpanGlish`);
 }
 
-for (const logo of ['mobile/assets/neoglot-header-logo.png', 'mobile/assets/neoglot-logo-trimmed.png', 'frontend/public/neoglot-logo.svg']) {
+for (const logo of ['mobile/assets/neoglot-logo-trimmed.png', 'frontend/public/neoglot-logo.svg']) {
   assert.ok(fs.existsSync(path.join(root, logo)), `${logo} is missing`);
 }
 assert.doesNotMatch(read('mobile/src/screens/LessonScreen.tsx'), /spanglish-header-logo/);

@@ -54,6 +54,11 @@ export type DictationGrade = {
   legible: boolean; correct: boolean; transcription: string; expected: string;
   expected_words: DictationWord[]; written_words: DictationWord[];
 };
-export type DictationRequest = { lesson_id: string; content_revision: number; slide_id: string; asset_id: string; image: string };
-export const gradeDictation = (body: DictationRequest, signal?: AbortSignal): Promise<DictationGrade> =>
-  request('grade', body, signal, response => response.json(), 'dictation');
+export type DictationLineGrade = Omit<DictationGrade, 'legible'>;
+export type DictationSetGrade = { legible: boolean; lines: DictationLineGrade[] };
+export type DictationSetRequest = {
+  lesson_id: string; content_revision: number; lines: { slide_id: string; asset_id: string }[]; image: string;
+};
+/** One photo of a whole round; the server returns one result per line, in the order sent. */
+export const gradeDictationSet = (body: DictationSetRequest, signal?: AbortSignal): Promise<DictationSetGrade> =>
+  request('grade-set', body, signal, response => response.json(), 'dictation');

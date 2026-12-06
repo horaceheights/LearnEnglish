@@ -44,6 +44,14 @@
       "expo-audio",
       "expo-font",
       [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#fbf7ef",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      [
         "expo-image-picker",
         {
           "cameraPermission": "Neoglot usa la cámara solo cuando tú lo pides, para leer tu dictado escrito en papel.",

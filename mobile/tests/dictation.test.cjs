@@ -1,5 +1,6 @@
-// Optional end-of-lesson dictation (user decision 2026-12-03): three taught,
-// recorded lines; offered once after a full run; never part of the lesson score.
+// Optional end-of-lesson dictation (user decision 2026-12-03): taught, recorded
+// lines; offered once after a full run; never part of the lesson score. Since
+// 2026-12-05 a round is five lines and one photo, and the learner may ask for more.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -32,26 +33,32 @@ test('only taught single-line clips become dictation lines, once each', () => {
   assert.equal(items.dictationCandidates(lesson)[0].slideId, 'L1');
 });
 
-test('three lines, sentences first, kept in lesson order', () => {
-  const lesson = { id: 'l', content_revision: 1, cards: [
-    card('1', asset('w1', 'Watch')), card('2', asset('s1', 'I have a watch.')), card('3', asset('s2', 'Diego has a wallet.')),
-    card('4', asset('s3', 'Do you have a camera?')), card('5', asset('s4', 'Ana has headphones.')), card('6', asset('w2', 'A camera')),
-  ] };
+test('five lines a round, sentences first, kept in lesson order; the next round takes new lines first', () => {
+  assert.equal(items.DICTATION_ITEM_COUNT, 5);
+  const sentences = ['I have a watch.', 'Diego has a wallet.', 'Do you have a camera?', 'Ana has headphones.',
+    'I have a phone.', 'Ben has a bag.', 'Do you have a pen?'];
+  const lesson = { id: 'l', content_revision: 1, cards: [card('0', asset('w1', 'Watch')),
+    ...sentences.map((text, i) => card(String(i + 1), asset(`s${i + 1}`, text))), card('9', asset('w2', 'A camera'))] };
   for (const seed of [0.1, 0.5, 0.9]) {
     let n = 0;
-    const picked = items.pickDictationItems(lesson, () => ((n++ * 7919 + seed * 1000) % 97) / 97);
+    const random = () => ((n++ * 7919 + seed * 1000) % 97) / 97;
+    const picked = items.pickDictationItems(lesson, random);
     assert.equal(picked.length, items.DICTATION_ITEM_COUNT);
     assert.ok(picked.every(item => item.asset.id.startsWith('s')), 'sentences come before single words');
     const order = picked.map(item => Number(item.slideId));
     assert.deepEqual(order, [...order].sort((a, b) => a - b));
+    // Another five: the four lines not yet dictated, topped up with one already done.
+    const used = new Set(picked.map(item => item.asset.id));
+    const next = items.pickDictationItems(lesson, random, items.DICTATION_ITEM_COUNT, used);
+    assert.equal(next.length, 5);
+    assert.equal(next.filter(item => !used.has(item.asset.id)).length, 4);
   }
-  const short = { ...lesson, cards: lesson.cards.filter(c => ['1', '2', '6'].includes(c.slide_id)) };
+  const short = { ...lesson, cards: lesson.cards.filter(c => ['0', '1', '9'].includes(c.slide_id)) };
   assert.deepEqual(items.pickDictationItems(short, () => 0.5).map(item => item.asset.id), ['w1', 's1', 'w2']);
   assert.deepEqual(items.pickDictationItems({ ...lesson, cards: [] }), []);
-  assert.deepEqual(items.dictationScore([true, false, true]), { correct: 2, total: 3 });
 });
 
-test('every shipped lesson, missions included, has dictation lines in the language it teaches', () => {
+test('every shipped lesson, missions included, fills a round of five in the language it teaches', () => {
   const generated = path.join(mobile, 'src/generated');
   const empty = [];
   const narrated = [];
@@ -60,7 +67,7 @@ test('every shipped lesson, missions included, has dictation lines in the langua
     const lesson = JSON.parse(fs.readFileSync(path.join(generated, name), 'utf8'));
     if (!Array.isArray(lesson.cards)) continue;
     lessons++;
-    if (!items.pickDictationItems(lesson).length) empty.push(lesson.id);
+    if (items.pickDictationItems(lesson).length < items.DICTATION_ITEM_COUNT) empty.push(lesson.id);
     // Courses for English speakers voice the help language with bare teacher roles
     // (mission intros). A dictation line there must come from a target-language voice.
     if (/^(de|es|fr|it|pt)-/.test(name)) {
@@ -90,21 +97,22 @@ test('"No me interesa" is remembered per learner and the profile switch undoes i
   await broken.setDeclined('a', true);
 });
 
-test('the photo goes to the signed-in dictation endpoint with only canonical ids', async () => {
+test('one photo of the round goes to the signed-in dictation endpoint with only canonical ids', async () => {
   const account = load('src/accountSession.ts');
   account.setAccountSession({ userId: 'a', generation: 'g', profileVersion: 1 });
   account.setAccessTokenProvider(async () => 'token');
   const calls = [];
-  const fetch = async (url, init) => { calls.push({ url, init }); return { ok: true, json: async () => ({ correct: true }) }; };
+  const reply = { legible: true, lines: [{ correct: true }] };
+  const fetch = async (url, init) => { calls.push({ url, init }); return { ok: true, json: async () => reply }; };
   const api = load('src/tutorApi.ts', { 'expo/fetch': { fetch }, './config': { API_BASE_URL: 'https://fixture.invalid', APP_API_KEY: 'k' },
     './accountSession': account, './tutorSpeechStream': {}, './tutorPresentation': { tutorVoiceIntent: () => false } });
-  const body = { lesson_id: 'l', content_revision: 2, slide_id: 'U1', asset_id: 'a1', image: 'abc' };
-  assert.deepEqual(await api.gradeDictation(body), { correct: true });
-  assert.equal(calls[0].url, 'https://fixture.invalid/api/account/dictation/grade');
+  const body = { lesson_id: 'l', content_revision: 2, lines: [{ slide_id: 'U1', asset_id: 'a1' }], image: 'abc' };
+  assert.deepEqual(await api.gradeDictationSet(body), reply);
+  assert.equal(calls[0].url, 'https://fixture.invalid/api/account/dictation/grade-set');
   assert.equal(calls[0].init.headers.Authorization, 'Bearer token');
   assert.deepEqual(JSON.parse(calls[0].init.body), body);
   account.setAccessTokenProvider(async () => null);
-  await assert.rejects(api.gradeDictation(body), /dictado/);
+  await assert.rejects(api.gradeDictationSet(body), /dictado/);
 });
 
 test('the offer follows only a full run and never touches the saved lesson result', () => {
@@ -166,4 +174,30 @@ test('the camera button reads in full and the panel stays on screen in landscape
   // Beside the squirrel a full-width panel ran off the screen and cut the button (2026-12-04).
   assert.match(session, /styles\.panel, landscape \? styles\.panelLandscape : null/);
   assert.match(session, /panelLandscape: \{ flex: 1, width: undefined \}/);
+});
+
+test('the dictation has no score screen and ends on the lesson result', () => {
+  // User request 2026-12-04: no stars or "N de 3 correctas"; the lesson's own result celebrates.
+  const session = read('src/components/DictationSession.tsx');
+  assert.doesNotMatch(session, /'summary'|correctas|Stars|mission-finale/);
+  assert.match(session, /const finish = useCallback\(\(\) => \{ stopAudio\(\); onDone\(\); \}/);
+  const screen = read('src/screens/LessonScreen.tsx');
+  assert.match(screen, /<DictationSession [^>]*onDone=\{\(\) => setDictation\(null\)\}/s);
+  assert.match(screen, /<LessonResultScreen result=\{lessonResult\}/);
+});
+
+test('a round plays five lines, grades one photo, then offers five more or the way on', () => {
+  // User request 2026-12-05.
+  const session = read('src/components/DictationSession.tsx');
+  // Only the last line opens the camera; the others move on to the next line.
+  assert.match(session, /\{isLast \? <>[\s\S]*'Listo, tomar foto'[\s\S]*: <Button [^>]*'Siguiente frase'/);
+  // One request for the whole round, with every line of it.
+  assert.equal((session.match(/gradeDictationSet\(/g) || []).length, 1);
+  assert.match(session, /lines: items\.map\(line => \(\{ slide_id: line\.slideId, asset_id: line\.asset\.id \}\)\)/);
+  assert.doesNotMatch(session, /gradeDictation\(/);
+  // After the result: another five (new lines first) or on to the lesson result.
+  assert.ok(session.includes("ui(lang, '¿Otras {count} frases o continuamos?', { count: DICTATION_ITEM_COUNT })"));
+  assert.ok(session.includes("label={ui(lang, 'Otras {count} frases', { count: DICTATION_ITEM_COUNT })} onPress={anotherRound}"));
+  assert.match(session, /pickDictationItems\(lesson, Math\.random, DICTATION_ITEM_COUNT, dictated\)/);
+  assert.match(session, /label=\{ui\(lang, 'Continuar'\)\} onPress=\{finish\}/);
 });
