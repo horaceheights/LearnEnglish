@@ -8,10 +8,20 @@ import { colors, typography, type TypographyVariant } from '../theme';
 export const GREETINGS = ['Hello', 'Hola', 'Hallo', 'Bonjour', 'Ciao', 'Olá'] as const;
 
 const COUNT = GREETINGS.length;
-const WORD_MS = 1400;
+// Short enough that the launch screen shows one word turn into the next.
+const WORD_MS = 1200;
 // The share of a word's turn spent fading into the next one.
 const FADE = 0.16;
 let cycleStartedAt: number | null = null;
+
+/**
+ * Sets the moment the first word's turn begins, unless the greetings already
+ * run. The launch screen uses it so "Hello" is the word that fades in; until
+ * that moment the first word simply waits.
+ */
+export function startGreetingsAt(time: number) {
+  if (cycleStartedAt === null) cycleStartedAt = time;
+}
 
 /**
  * One greeting at a time, each fading into the next. Every word is already on
@@ -32,7 +42,9 @@ export function GreetingCycle({ variant = 'title' }: { variant?: TypographyVaria
     // Screens that follow each other (the cold-start gates, then the welcome
     // screen) share one clock, so the word carries on instead of starting over.
     if (cycleStartedAt === null) cycleStartedAt = Date.now();
-    const position = ((Date.now() - cycleStartedAt) / WORD_MS) % COUNT;
+    const elapsed = Date.now() - cycleStartedAt;
+    // Before its start the cycle stands on the first word.
+    const position = elapsed < 0 ? elapsed / WORD_MS : (elapsed / WORD_MS) % COUNT;
     turn.setValue(position);
     let loop: Animated.CompositeAnimation | null = null;
     const rest = Animated.timing(turn, { duration: (COUNT - position) * WORD_MS, easing: Easing.linear, toValue: COUNT, useNativeDriver: true });

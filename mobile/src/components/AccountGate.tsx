@@ -6,7 +6,7 @@ import { getNativeAuthRedirectUrl } from '../nativeAuthRedirect';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
-import { LaunchScreen } from './LaunchScreen';
+import { LaunchScreen, useLaunchHold } from './LaunchScreen';
 import { WelcomeScreen } from './WelcomeScreen';
 import { LegacyProgressImportDialog } from './LegacyProgressImportDialog';
 import { getAccountSnapshot, getLessons } from '../api';
@@ -34,6 +34,7 @@ function Gate({ children }: Props) {
   const [snapshot, setSnapshot] = useState<AccountSnapshot | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const launchHeld = useLaunchHold();
   const [legacyProfile, setLegacyProfile] = useState<LearnerProfile | null>(null);
   const [importing, setImporting] = useState(false);
   const [importError, setImportError] = useState('');
@@ -145,6 +146,8 @@ function Gate({ children }: Props) {
     catch { setError(ui(lang, 'No pudimos abrir el acceso a tu cuenta. Inténtalo otra vez.')); }
     finally { setBusy(false); }
   };
+  // The welcome screen waits for the opening to play through, like the course home.
+  if (launchHeld) return <LaunchScreen />;
   // Signed out, a person meets the welcome screen: "Empezar" creates an account and
   // "Ya tengo una cuenta" signs in. Signed in with an account that did not load, the
   // same screen offers retry and sign out.

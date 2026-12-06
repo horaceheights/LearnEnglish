@@ -49,7 +49,7 @@ export function WelcomeScreen({ lang, error, restoreFailed, onPrimary, onSeconda
   }, [float, reduceMotion]);
 
   // Shorter phones get a smaller squirrel so the buttons stay on the first screen.
-  const hero = height < 700 ? 168 : 216;
+  const hero = height < 700 ? 150 : height < 780 ? 184 : 216;
 
   return (
     <View style={styles.page}>
@@ -62,20 +62,23 @@ export function WelcomeScreen({ lang, error, restoreFailed, onPrimary, onSeconda
           <Image accessible={false} accessibilityIgnoresInvertColors resizeMode="cover" source={LOGO} style={styles.logo} />
         </Pressable>
 
-        <View accessible={false} importantForAccessibility="no-hide-descendants" style={[styles.hero, { height: hero, width: hero + 56 }]}>
-          <View style={[styles.halo, { height: hero * 0.86, width: hero * 0.86 }]} />
-          <Animated.Image
-            resizeMode="contain"
-            source={MASCOT}
-            style={{
-              height: hero,
-              transform: [{ translateY: float.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, -7, 0] }) }],
-              width: hero,
-            }}
-          />
+        <View accessible={false} importantForAccessibility="no-hide-descendants" style={styles.hero}>
+          {/* "Hello" large and in the middle, said by the squirrel below it (user review 2026-12-05). */}
           <View style={styles.bubble}>
-            <GreetingCycle variant="heading" />
             <View style={styles.bubbleTail} />
+            <GreetingCycle variant="display" />
+          </View>
+          <View style={[styles.mascot, { height: hero, width: hero }]}>
+            <View style={[styles.halo, { height: hero * 0.86, width: hero * 0.86 }]} />
+            <Animated.Image
+              resizeMode="contain"
+              source={MASCOT}
+              style={{
+                height: hero,
+                transform: [{ translateY: float.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, -7, 0] }) }],
+                width: hero,
+              }}
+            />
           </View>
         </View>
 
@@ -121,29 +124,28 @@ const styles = StyleSheet.create({
   page: { backgroundColor: colors.surface.page, flex: 1 },
   content: { alignItems: 'center', flexGrow: 1, gap: spacing.lg, justifyContent: 'center', paddingHorizontal: spacing.xl },
   logoButton: { justifyContent: 'center', minHeight: minTouchTarget },
-  // The bar logo's size (160x40 of visible artwork), as on every other screen.
-  logo: { height: 40, width: 160 },
-  hero: { alignItems: 'center', justifyContent: 'flex-end' },
+  // The bar logo's size, as on every other screen.
+  logo: { height: 50, width: 100 },
+  hero: { alignItems: 'center', gap: spacing.sm },
+  mascot: { alignItems: 'center', justifyContent: 'flex-end' },
   halo: { backgroundColor: colors.tint.peach, borderRadius: radii.pill, bottom: 0, position: 'absolute' },
+  // Wide enough for the longest greeting, so the bubble keeps one size while the word turns.
   bubble: {
     ...elevation.card,
     backgroundColor: colors.surface.card,
-    borderRadius: radii.md,
-    minWidth: 104,
-    paddingHorizontal: spacing.md,
+    borderRadius: radii.lg,
+    paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
-    position: 'absolute',
-    right: 0,
-    top: spacing.sm,
+    width: 208,
   },
   bubbleTail: {
     backgroundColor: colors.surface.card,
-    bottom: -5,
-    height: 12,
-    left: spacing.lg,
+    bottom: -6,
+    height: 14,
+    left: 208 / 2 + 6,
     position: 'absolute',
     transform: [{ rotate: '45deg' }],
-    width: 12,
+    width: 14,
   },
   copy: { alignSelf: 'stretch', gap: spacing.sm },
   flags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },

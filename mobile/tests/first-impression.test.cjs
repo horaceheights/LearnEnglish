@@ -51,15 +51,12 @@ for (const [web, native] of [
   assert.ok(fs.readFileSync(path.join(repository, web)).equals(bytes(native)), `${web} must be the same file as mobile/${native}`);
 }
 
-// --- The logo: depth, in the same pixel sizes, so the logo-size rule still holds.
-assert.deepEqual(png('assets/neoglot-header-logo.png'), { width: 950, height: 414, colourType: 6 });
-assert.deepEqual(png('assets/neoglot-logo-trimmed.png'), { width: 736, height: 182, colourType: 6 });
-for (const [depth, flat] of [
-  ['assets/neoglot-header-logo.png', 'assets/brand-source/neoglot-header-logo-flat.png'],
-  ['assets/neoglot-logo-trimmed.png', 'assets/brand-source/neoglot-logo-trimmed-flat.png'],
-]) {
-  assert.deepEqual(png(flat), png(depth), `${flat} is the flat original of ${depth}`);
-  assert.ok(!bytes(flat).equals(bytes(depth)), `${depth} must carry the depth, not the flat artwork`);
+// --- The logo: one lit picture, twice as wide as tall, drawn from the flat original
+// (user review 2026-12-05: the bubbles sit above the name, smaller, on every screen).
+assert.deepEqual(png('assets/neoglot-logo-trimmed.png'), { width: 1020, height: 510, colourType: 6 });
+assert.deepEqual(png('assets/brand-source/neoglot-logo-trimmed-flat.png'), { width: 736, height: 182, colourType: 6 });
+for (const gone of ['assets/neoglot-header-logo.png', 'assets/brand-source/neoglot-header-logo-flat.png']) {
+  assert.ok(!fs.existsSync(path.join(mobile, gone)), `${gone}: the side-by-side logo is no longer shipped`);
 }
 // The launch pieces share one canvas so they stack exactly.
 for (const piece of ['bubble-left', 'bubble-right', 'lens']) {
@@ -79,9 +76,18 @@ assert.match(launch, /let introStartedAt: number \| null = null;/, 'the cold-sta
 assert.ok((launch.match(/useNativeDriver: true/g) || []).length >= 2, 'the opening and the wave run off the JS thread');
 assert.doesNotMatch(launch, /useNativeDriver: false/);
 assert.match(launch, /textReady \? \(/, 'no text is drawn before the typeface is ready');
+// User review 2026-12-05: the opening was over too fast, and "Hello" was small and at the bottom.
+assert.match(launch, /const INTRO_MS = 2400;\nconst SETTLE_MS = 800;/, 'the opening takes 2.4 s and the finished scene stays 0.8 s');
+assert.match(launch, /export function useLaunchHold\(\) \{[\s\S]*?return held && !reduceMotion;\n\}/, 'the first screen waits for the opening, except with reduced motion');
+assert.match(launch, /introStartedAt === null \? 0 : Math\.max\(0, introStartedAt \+ INTRO_MS \+ SETTLE_MS - Date\.now\(\)\)/, 'only a cold start holds');
+assert.match(launch, /style=\{styles\.brand\}>[\s\S]*?<GreetingCycle variant="display" \/>[\s\S]*?<\/View>\s*\{textReady \? \(\s*<Animated\.View style=\{\[styles\.foot/,
+  '"Hello" is large and in the middle with the logo; only the status line stays at the bottom');
+assert.match(launch, /startGreetingsAt\(introStartedAt \+ GREETING_AT \* INTRO_MS\)/, '"Hello" is the word that comes in');
 assert.doesNotMatch(launch, /expo-audio|expo-av|createAudioPlayer/, 'the launch plays no sound: none was chosen');
 
 const app = read('App.tsx');
+assert.match(app, /const launchHeld = useLaunchHold\(\);/);
+assert.match(app, /if \(isRestoring \|\| launchHeld\) \{\s*return \(\s*<LaunchScreen \/>/, 'the course home waits for the opening');
 assert.equal((app.match(/<LaunchScreen (?:textReady=\{false\} )?\/>/g) || []).length, 3, 'three cold-start sites show the launch screen');
 assert.match(app, /fontsReady \? \([\s\S]*?\) : \(\s*<LaunchScreen textReady=\{false\} \/>/, 'before the typeface loads the launch screen shows the logo only');
 assert.match(launch, /label = ui\(deviceHelpLanguage\(\), 'Preparando Neoglot…'\)/, 'the status line is in the device language');
@@ -92,6 +98,7 @@ assert.match(gate, /return <LaunchScreen label=\{ui\(lang, 'Preparando tu cuenta
 assert.match(gate, /onPrimary=\{\(\) => isSignedIn \? void restore\(\) : void open\('sign-up'\)\}/, '"Empezar" creates an account');
 assert.match(gate, /onSecondary=\{\(\) => isSignedIn \? void leave\(\) : void open\('sign-in'\)\}/, '"Ya tengo una cuenta" signs in');
 assert.match(gate, /restoreFailed=\{!!isSignedIn\}/);
+assert.match(gate, /if \(launchHeld\) return <LaunchScreen \/>;\s*\/\/ Signed out/, 'the welcome screen waits for the opening');
 
 // --- The welcome screen.
 const welcome = read('src/components/WelcomeScreen.tsx');
@@ -104,6 +111,10 @@ assert.match(welcome, /languageOffers\(courseCatalogs as CourseIndexEntry\[\]\)\
 assert.match(welcome, /if \(reduceMotion\) return undefined;/);
 assert.match(welcome, /<Button label=\{ui\(lang, restoreFailed \? 'Reintentar' : 'Empezar'\)\} onPress=\{onPrimary\} \/>/);
 assert.doesNotMatch(welcome, /startHostedAuth|useAuth/, 'account logic stays in AccountGate');
+assert.match(welcome, /<View style=\{styles\.bubble\}>\s*<View style=\{styles\.bubbleTail\} \/>\s*<GreetingCycle variant="display" \/>\s*<\/View>\s*<View style=\{\[styles\.mascot/,
+  '"Hello" is large, in a bubble centred above the squirrel');
+assert.match(welcome, /hero: \{ alignItems: 'center', gap: spacing\.sm \}/);
+assert.doesNotMatch(welcome, /position: 'absolute',\s*right: 0/, 'the greeting no longer hangs at the squirrel\'s side');
 
 // --- "Hello" once per taught language, in the onboarding order.
 const greetings = read('src/components/GreetingCycle.tsx');
@@ -112,6 +123,8 @@ assert.match(read('src/learnerLanguages.ts'), /TARGET_ORDER: readonly TargetLang
 assert.match(greetings, /importantForAccessibility="no-hide-descendants"/, 'the greetings are decoration');
 assert.match(greetings, /if \(reduceMotion\) \{\s*turn\.setValue\(0\);\s*return undefined;/, 'reduced motion shows the first greeting only');
 assert.match(greetings, /let cycleStartedAt: number \| null = null;/, 'screens that follow each other share the greeting clock');
+assert.match(greetings, /export function startGreetingsAt\(time: number\) \{\s*if \(cycleStartedAt === null\) cycleStartedAt = time;/);
+assert.match(greetings, /const position = elapsed < 0 \? elapsed \/ WORD_MS : \(elapsed \/ WORD_MS\) % COUNT;/, 'before its start the cycle stands on the first word');
 
 // --- Every help language has the new text.
 const text = read('src/uiText.ts');
@@ -202,6 +215,52 @@ assert.ok(reach(picture, (pixel) => pixel[3] > 200) >= 0.38, 'the bubble should 
 // Installed builds without the module still take updates: the app's code never asks for it.
 for (const file of ['App.tsx', 'index.ts', ...sourceFiles('src')]) {
   assert.doesNotMatch(read(file), /expo-splash-screen/, `${file} must not import expo-splash-screen; an update would break builds that lack it`);
+}
+
+// --- The logo on every screen: the bubbles above the name, the sound wave below (user review 2026-12-05).
+const logo = pixels('assets/neoglot-logo-trimmed.png');
+const painted = (x, y) => logo.at(x, y)[3] > 128;
+const warm = ([r, , b]) => r > 180 && b < 120;
+const cool = ([r, , b]) => b > 150 && r < 120;
+const teal = ([r, g, b]) => r < 120 && g > 170 && b > 170;
+let bubbleLeft = 0;
+let bubbleRight = 0;
+for (let y = 0; y < Math.round(logo.height * 0.3); y += 1) {
+  for (let x = 0; x < logo.width; x += 1) {
+    if (!painted(x, y)) continue;
+    assert.ok(x > logo.width * 0.3 && x < logo.width * 0.7, `the top of the logo holds only the small bubbles, in the middle (found paint at ${x},${y})`);
+    if (warm(logo.at(x, y)) && x < logo.width / 2) bubbleLeft += 1;
+    if (cool(logo.at(x, y)) && x > logo.width / 2) bubbleRight += 1;
+  }
+}
+assert.ok(bubbleLeft > 2000 && bubbleRight > 2000, 'an orange and a blue bubble sit above the name');
+const nameRow = Math.round(logo.height * 0.6);
+const nameCount = (from, to, test) => {
+  let count = 0;
+  for (let x = Math.round(logo.width * from); x < Math.round(logo.width * to); x += 1) if (painted(x, nameRow) && test(logo.at(x, nameRow))) count += 1;
+  return count;
+};
+assert.ok(nameCount(0, 0.45, warm) > 100 && nameCount(0.55, 1, cool) > 100, 'the name runs the full width under the bubbles: Neo in orange, glot in blue');
+let waveBars = 0;
+const waveRow = Math.round(logo.height * 0.91);
+for (let x = 1; x < logo.width; x += 1) if (teal(logo.at(x, waveRow)) && painted(x, waveRow) && !painted(x - 1, waveRow)) waveBars += 1;
+assert.ok(waveBars >= 30, 'the sound wave lies under the name');
+assert.ok(!painted(2, 2) && !painted(logo.width - 3, 2), 'the logo picture has a clear background');
+
+const brandHeader = read('src/components/BrandHeader.tsx');
+assert.match(brandHeader, /const LOGO = require\('\.\.\/\.\.\/assets\/neoglot-logo-trimmed\.png'\);/);
+// Every box is twice as wide as tall, like the picture, so nothing is cut off and no margin shows.
+for (const box of [...brandHeader.matchAll(/\b(?:logo|logoCompact|logoProminent|barLogo): \{ height: (\d+),(?: marginBottom: spacing\.\w+,)? width: (\d+) \}/g)]) {
+  assert.equal(Number(box[2]), 2 * Number(box[1]), `${box[0]} must be twice as wide as tall`);
+}
+assert.equal([...brandHeader.matchAll(/\b(?:logo|logoCompact|logoProminent|barLogo): \{ height: \d+,(?: marginBottom: spacing\.\w+,)? width: \d+ \}/g)].length, 4);
+assert.match(welcome, /logo: \{ height: 50, width: 100 \}/);
+const lesson = read('src/screens/LessonScreen.tsx');
+assert.match(lesson, /const HEADER_BRAND_LOGO = require\('\.\.\/\.\.\/assets\/neoglot-logo-trimmed\.png'\);/);
+assert.match(lesson, /resizeMode="contain"\s+source=\{HEADER_BRAND_LOGO\}/, 'the lesson header shows the whole logo inside its unchanged box');
+assert.match(lesson, /brandLogoImage: \{ alignSelf: 'flex-start', aspectRatio: 2, height: '100%' \}/);
+for (const file of ['App.tsx', ...sourceFiles('src')]) {
+  assert.doesNotMatch(read(file), /neoglot-header-logo/, `${file} must use the one logo picture`);
 }
 
 console.log('First impression checks passed.');

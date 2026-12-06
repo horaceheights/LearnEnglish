@@ -1,4 +1,4 @@
-"""Logo A (soft depth): relight the approved flat logo and app icon, and draw launch-screen pieces."""
+"""Logo A (soft depth): draw the lit logo (small bubbles above the name), the app icon and the launch-screen pieces."""
 from __future__ import annotations
 import re
 import numpy as np
@@ -221,6 +221,50 @@ def lens_layer() -> Image.Image:
     return Image.fromarray(res, "RGBA")
 
 
+# ---------- the logo of every screen: small bubbles above the name ----------
+# Distances below are in pixels of the 736-wide flat logo; the picture is drawn at twice that.
+LOGO_SIZE = (1020, 510)   # twice as wide as tall, so a screen sizes it as `height` by `2 * height`
+BUBBLES_WIDTH = 170       # beside the name they were 194 wide; above it they are smaller
+TAILS_BELOW_TOP = 14      # the tails end between the N and the l, just above the small letters
+WAVE_BELOW_TOP = 147      # lower than in the flat logo: its tall bars now sit under the g
+# the flat logo's sound wave, bar by bar: each 5 wide and 12 from the next
+WAVE_BARS = [4, 4, 4, 6, 6, 8, 10, 12, 14, 12, 16, 16, 16, 16, 20, 30, 32, 34, 36, 28,
+             28, 30, 30, 28, 26, 16, 20, 18, 16, 12, 12, 10, 10, 8, 6, 6, 6, 4, 4]
+
+
+def stacked_logo(mark: Image.Image, wordmark: Image.Image) -> Image.Image:
+    """The lit name with the lit bubbles centred above it and the flat sound wave centred below."""
+    k = 2
+    W, H = LOGO_SIZE
+    solid = np.asarray(wordmark)[..., 3] > 128
+    ys, xs = np.nonzero(solid)
+    name_top, name_mid = int(ys.min()), (int(xs.min()) + int(xs.max())) / 2
+
+    u = BUBBLES_WIDTH / 194.0                     # flat-logo pixels per unit of the mark's drawing
+    small = mark.resize((round(mark.width * u * k / S), round(mark.height * u * k / S)), Image.Resampling.LANCZOS)
+    bubbles_top = TAILS_BELOW_TOP - (116 - 8) * u
+    wave_bottom = WAVE_BELOW_TOP + max(WAVE_BARS) / 2
+    # the name's place on the picture: centred sideways, and the whole logo centred top to bottom
+    ox = round(W / 2 - name_mid)
+    oy = round((H - (wave_bottom - bubbles_top) * k) / 2 - bubbles_top * k - name_top)
+
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(wordmark, (ox, oy))
+    out.alpha_composite(small, (round(W / 2 - (BUBBLES_WIDTH / 2 + (PADX + 8) * u) * k),
+                                round(oy + name_top + (TAILS_BELOW_TOP - (116 + PADT) * u) * k)))
+    bars = Image.new("L", (W * SS, H * SS), 0)
+    draw = ImageDraw.Draw(bars)
+    mid_y = (oy + name_top + WAVE_BELOW_TOP * k) * SS
+    for index, tall in enumerate(WAVE_BARS):
+        mid_x = (W / 2 + (index - (len(WAVE_BARS) - 1) / 2) * 12 * k) * SS
+        half_w, half_h = 2.5 * k * SS, tall / 2 * k * SS
+        draw.rounded_rectangle([mid_x - half_w, mid_y - half_h, mid_x + half_w, mid_y + half_h], radius=half_w, fill=255)
+    wave = Image.new("RGBA", (W, H), tuple(int(c) for c in BASE[TEAL]) + (255,))
+    wave.putalpha(bars.resize((W, H), Image.Resampling.LANCZOS))
+    out.alpha_composite(wave)
+    return out
+
+
 # ---------- app icon and the phone's launch picture ----------
 ICON_CREAM = np.array((250, 245, 237), dtype=np.float32)
 ICON_K = 5.5          # the icon's bubble is about 5.5 times as tall as the logo's mark
@@ -361,17 +405,15 @@ if __name__ == "__main__":
     from pathlib import Path
     assets = Path(__file__).resolve().parents[1] / "mobile/assets"
     flat_trim = Image.open(assets / "brand-source/neoglot-logo-trimmed-flat.png").convert("RGBA")
-    flat_head = Image.open(assets / "brand-source/neoglot-header-logo-flat.png").convert("RGBA")
-    # the two in-app logos keep their pixel sizes, so every screen's logo box still fits
-    relight(flat_trim).save(assets / "neoglot-logo-trimmed.png", optimize=True)
-    relight(flat_head).save(assets / "neoglot-header-logo.png", optimize=True)
-
     # launch-screen pieces: the two bubbles and their overlap on one canvas
     launch = assets / "launch"
     launch.mkdir(exist_ok=True)
-    lit_shape(mask_of(path_points(P_ORANGE)), ORANGE, 0.12, True).save(launch / "bubble-left.png", optimize=True)
-    lit_shape(mask_of(path_points(P_BLUE)), BLUE, -0.12, True).save(launch / "bubble-right.png", optimize=True)
-    lens_layer().save(launch / "lens.png", optimize=True)
+    mark = Image.new("RGBA", (MW * S, MH * S), (0, 0, 0, 0))
+    for name, layer in (("bubble-left", lit_shape(mask_of(path_points(P_ORANGE)), ORANGE, 0.12, True)),
+                        ("bubble-right", lit_shape(mask_of(path_points(P_BLUE)), BLUE, -0.12, True)),
+                        ("lens", lens_layer())):
+        layer.save(launch / f"{name}.png", optimize=True)
+        mark.alpha_composite(layer)
 
     # the word alone, doubled, relit at that size
     px = np.asarray(flat_trim).astype(np.float32)
@@ -390,7 +432,11 @@ if __name__ == "__main__":
     wim = wim.crop((bb[0] - pad, max(0, bb[1] - pad), min(wim.width, bb[2] + pad), bb[3] + pad + 6))
     big = np.asarray(wim.resize((wim.width * 2, wim.height * 2), Image.Resampling.LANCZOS)).astype(np.float32)
     big[..., 3] = np.clip((big[..., 3] / 255.0 - 0.5) * 1.6 + 0.5, 0, 1) * 255.0   # re-crisp the doubled edge
-    relight(Image.fromarray(big.astype(np.uint8), "RGBA"), k=2.0, keep_wave=False).save(launch / "wordmark.png", optimize=True)
+    wordmark = relight(Image.fromarray(big.astype(np.uint8), "RGBA"), k=2.0, keep_wave=False)
+    wordmark.save(launch / "wordmark.png", optimize=True)
+
+    # the logo of every other screen: the same bubbles, smaller, above the same name
+    stacked_logo(mark, wordmark).save(assets / "neoglot-logo-trimmed.png", optimize=True)
 
     # the app icon, its store and web copies, and the phone's own launch picture
     build_icons(assets)

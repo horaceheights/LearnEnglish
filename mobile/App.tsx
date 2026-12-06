@@ -15,7 +15,7 @@ import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
 import { LessonContentGate } from './src/components/LessonContentGate';
 import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
-import { LaunchScreen } from './src/components/LaunchScreen';
+import { LaunchScreen, useLaunchHold } from './src/components/LaunchScreen';
 import {
   addDiagnosticBreadcrumb,
   captureDiagnosticError,
@@ -120,6 +120,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   const [profile, setProfile] = useState<LearnerProfile>(accountProfile);
   const [screen, setScreen] = useState<Screen>({ name: 'course' });
   const isRestoring = false;
+  const launchHeld = useLaunchHold();
   const isOffline = useConnectivity();
 
   useEffect(() => {
@@ -174,7 +175,8 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     }
   }, [screen]);
 
-  if (isRestoring) {
+  // A cold start that is ready early still shows the whole opening (2026-12-05).
+  if (isRestoring || launchHeld) {
     return (
       <LaunchScreen />
     );
