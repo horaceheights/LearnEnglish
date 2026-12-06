@@ -13,7 +13,8 @@ import { useUiLanguage } from '../uiLanguage';
 type Props = { unitId: string; disabled: boolean; onOpen?: () => void };
 /** Neo pilot entry: Preview only, and only for an account the server allows. Opens the Neo page in a browser tab. */
 export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
-  const copy = NEO_COPY[spanishOrEnglish(useUiLanguage())];
+  const help = useUiLanguage();
+  const copy = NEO_COPY[spanishOrEnglish(help)];
   const [status, setStatus] = useState<NeoStatus | null>(null);
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState(false);
@@ -34,7 +35,7 @@ export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
   const open = async () => {
     setOpening(true); setError(false);
     try {
-      const url = await neoLink(unitId);
+      const url = await neoLink(unitId, help);
       onOpen?.();
       // Inside the app on builds that carry the web view; otherwise the browser tab.
       if (neoWebViewInstalled() && await neoMicrophoneAllowed()) setPage(url);

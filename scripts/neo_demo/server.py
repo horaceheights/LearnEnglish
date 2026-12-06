@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import time
 import sys
 from pathlib import Path
 
@@ -21,12 +22,48 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import courses
 import neo_common as neo
+import reply_timer
 import voice_bridge
 
 app = FastAPI(title="Neo avatar demo", docs_url=None, redoc_url=None, openapi_url=None)
 PAGE = Path(__file__).with_name("index.html")
 state: dict = {}
+
+
+# 2026-12-06: ElevenLabs was chosen as Neo's voice. The other voices stay in the code for comparison and are
+# offered again with NEO_DEMO_ALL_VOICES=1.
+ALL_VOICES = os.getenv("NEO_DEMO_ALL_VOICES") == "1"
+
+
+def prepare_courses():
+    """Rewrite the other courses' rules before anyone calls.
+
+    Each rewrite takes about a minute and is redone whenever the rules change. Left to the first call,
+    Neo sat silent for that minute.
+    """
+    import hybrid_voice
+    for course in courses.COURSES:
+        if course == "en":
+            continue
+        try:
+            variables, deck = courses.variables(course), courses.photo_deck(course)
+            builds = [lambda: courses.agent_body(course)]
+            if ALL_VOICES:
+                builds += [lambda: hybrid_voice.instructions(variables, deck, course),
+                           lambda: voice_bridge.course_instructions(variables, deck, course)]
+            for build in builds:
+                build()
+        except Exception as error:  # the call itself reports it again if it is still wrong then
+            print(f"Could not prepare the {course} course: {error}", flush=True)
+    print("Other courses ready.", flush=True)
+
+
+@app.on_event("startup")
+async def warm_courses():
+    import threading
+    threading.Thread(target=prepare_courses, daemon=True).start()
 
 
 def variables() -> dict:
@@ -65,6 +102,30 @@ async def agent_id(provider: str) -> str:
     if provider not in agents:
         raise HTTPException(409, "Run python scripts/neo_demo/setup_agent.py first.")
     return agents[provider]
+
+
+async def course_agent(course: str) -> str:
+    """The ElevenLabs demo agent of another course: made on first use, brought up to date on every later one."""
+    known = state.setdefault("course_agents", {})
+    body = await run_in_threadpool(courses.agent_body, course)
+    headers = {"xi-api-key": neo.elevenlabs_key()}
+    async with httpx.AsyncClient(timeout=40) as client:
+        if course not in known:
+            found = await client.get(f"{neo.ELEVENLABS_API}/v1/convai/agents", headers=headers,
+                                     params={"search": "Neo demo", "page_size": 100})
+            if found.status_code != 200:
+                provider_error(found, "ElevenLabs agent lookup")
+            for item in found.json().get("agents", []):
+                if item["name"] == courses.agent_name(course):
+                    known[course] = item["agent_id"]
+        if course in known:
+            saved = await client.patch(f"{neo.ELEVENLABS_API}/v1/convai/agents/{known[course]}", headers=headers, json=body)
+        else:
+            saved = await client.post(f"{neo.ELEVENLABS_API}/v1/convai/agents/create", headers=headers, json=body)
+        if saved.status_code >= 300:
+            provider_error(saved, "ElevenLabs agent for " + course)
+        known[course] = saved.json().get("agent_id", known.get(course))
+    return known[course]
 
 
 def ready(provider: str):
@@ -110,10 +171,11 @@ async def config():
                        "default_avatar": os.getenv("LIVEAVATAR_AVATAR_ID", "")},
         "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES,
                   # Other voices for the same face; each needs its own key.
+                  "courses": courses.listing(),
                   "engines": [{"id": "elevenlabs", "name": "ElevenLabs (today's Neo)", "cost": neo.COST_PER_MINUTE["simli"]}]
-                  + [{"id": name, "name": engine["name"], "cost": neo.ENGINE_COST_PER_MINUTE[name],
-                      "missing": [] if os.getenv(engine["key"]) else [engine["key"]]}
-                     for name, engine in voice_bridge.ENGINES.items()]},
+                  + ([{"id": name, "name": engine["name"], "cost": neo.ENGINE_COST_PER_MINUTE[name],
+                       "missing": [] if os.getenv(engine["key"]) else [engine["key"]]}
+                      for name, engine in voice_bridge.ENGINES.items()] if ALL_VOICES else [])},
         "head": {"missing": missing("head"), "faces": neo.HEAD_FACES},
     }
 
@@ -175,7 +237,9 @@ async def stop_liveavatar(payload: LiveAvatarStop):
 class SimliStart(BaseModel):
     face_id: str = Field(min_length=1, max_length=80)
     engine: str = Field(default="elevenlabs", max_length=20)
+    name: str = Field(default="", max_length=60)
     photos: bool = False
+    course: str = Field(default="en", max_length=8)
 
 
 @app.post("/session/simli")
@@ -184,13 +248,24 @@ async def start_simli(payload: SimliStart):
     bridged = voice_bridge.ENGINES.get(payload.engine)
     if payload.engine != "elevenlabs" and not bridged:
         raise HTTPException(422, "Unknown voice.")
+    if payload.course not in courses.COURSES:
+        raise HTTPException(422, "Unknown course.")
     if bridged and not os.getenv(bridged["key"]):
         raise HTTPException(409, "Missing in backend/.env: " + bridged["key"])
-    agent = None if bridged else await agent_id("simli")
     # Lesson photos on screen: Neo is told what each one shows and says "Next photo." to move on.
-    deck = await run_in_threadpool(neo.photo_deck) if payload.photos else []
+    # The same six photos for every call of a course while this server runs, so the voices are compared on
+    # equal calls; restart the server for a new set.
+    decks = state.setdefault("decks", {})
+    if payload.photos and payload.course not in decks:
+        decks[payload.course] = await run_in_threadpool(courses.photo_deck, payload.course)
+    deck = decks[payload.course] if payload.photos else []
+    state["course"] = payload.course
+    state["course_variables"] = variables() if payload.course == "en" else await run_in_threadpool(courses.variables, payload.course)
     state["photo_rules"] = neo.photo_rules(deck) if deck else ""
-    extra = {"photos": deck}
+    state["deck"] = deck
+    # Gemini changes the photo through a function call; the other voices by saying "Next photo."
+    extra = {"photos": deck, "photo_tool": bool(bridged), "photo_cue": courses.COURSES[payload.course]["cue"]}
+    agent = None if bridged else await (agent_id("simli") if payload.course == "en" and not deck else course_agent(payload.course))
     async with httpx.AsyncClient(timeout=40) as client:
         token = await client.post(f"{neo.SIMLI_API}/compose/token",
                                   headers={"x-simli-api-key": os.environ["SIMLI_API_KEY"]},
@@ -206,9 +281,13 @@ async def start_simli(payload: SimliStart):
                                   headers={"xi-api-key": neo.elevenlabs_key()}, params={"agent_id": agent})
         if signed.status_code != 200:
             provider_error(signed, "ElevenLabs signed URL")
-    told = dict(variables())
-    if deck:  # the ElevenLabs agent's prompt is fixed, so the photo rules ride in with the unit content
-        told["unit_content"] = told["unit_content"] + "\n\n" + state["photo_rules"]
+    if payload.course != "en" or deck:
+        told = courses.agent_variables(payload.course, deck)
+    else:
+        told = dict(variables())
+    # Neo greets the learner by name when one was given: "¡Hola, Ana!".
+    name = " ".join(re.findall(r"[^\W\d_]+", payload.name))[:30]
+    told["hello"] = courses.hello(payload.course, name)
     return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
             "dynamic_variables": told, **extra}
 
@@ -224,11 +303,38 @@ async def voice(socket: WebSocket, engine: str):
         return
     await socket.accept()
 
+    timer = reply_timer.ReplyTimer()
+
     async def receive():
-        return await socket.receive_json()
+        message = await socket.receive_json()
+        timer.heard(message)
+        return message
+
+    # ElevenLabs keeps its own transcripts; these voices do not, so the call's words are kept here
+    # (git-ignored) to compare the voices afterwards.
+    neo.CACHE_DIR.mkdir(exist_ok=True)
+    log = neo.CACHE_DIR / f"call-{engine}-{state.get('course', 'en')}-{time.strftime('%Y%m%d-%H%M%S')}.txt"
+    photo_lines = [line for line in state.get("photo_rules", "").splitlines() if line.startswith("Photo ")]
+    log.write_text("".join(line + "\n" for line in photo_lines), encoding="utf-8")
+
+    async def send(message: dict):
+        delay = timer.spoke(message)
+        if delay is not None:
+            with log.open("a", encoding="utf-8") as file:
+                file.write(f"[Neo started {delay:.2f} s after you stopped]" + chr(10))
+        if message.get("type") == "photo_goto":
+            with log.open("a", encoding="utf-8") as file:
+                file.write(f"[screen: photo {message['index'] + 1}]" + chr(10))
+        said = ((message.get("user_transcription_event") or {}).get("user_transcript")
+                or (message.get("agent_response_event") or {}).get("agent_response"))
+        if said:
+            with log.open("a", encoding="utf-8") as file:
+                file.write(("YOU: " if message["type"] == "user_transcript" else "NEO: ") + said + "\n")
+        await socket.send_json(message)
 
     try:
-        await bridge(receive, socket.send_json, variables(), state.get("photo_rules", ""))
+        await bridge(receive, send, state.get("course_variables") or variables(), state.get("photo_rules", ""),
+                     state.get("deck") or None, state.get("course", "en"))
     except WebSocketDisconnect:
         return
     except Exception as error:  # provider text only; keys are never echoed
@@ -236,6 +342,9 @@ async def voice(socket: WebSocket, engine: str):
             await socket.send_json({"type": "client_error", "message": f"{type(error).__name__}: {str(error)[:200]}"})
         except Exception:
             pass
+    finally:
+        with log.open("a", encoding="utf-8") as file:
+            file.write(timer.summary() + chr(10))
     try:
         await socket.close()
     except Exception:

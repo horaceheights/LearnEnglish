@@ -29,11 +29,26 @@
   .photo figcaption { font-size:11px; color:#e5e7eb; margin-top:4px; text-align:right; text-shadow:0 1px 2px #000; }
   .stage.with-photo video { inset:auto auto 0 0; width:56%; height:78%; object-fit:cover; border-radius:0 12px 0 0; }
   .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  /* The Simli panel looks like the app's video call: Neo fills an upright screen, the lesson photo is a small
+     card in the corner (tap it to see it larger), the call buttons sit on the picture. */
+  .stage.phone { aspect-ratio:9/16; width:min(100%, 380px); margin:0 auto; border-radius:30px; border:7px solid #11161d; box-shadow:0 10px 30px rgba(17,22,29,.25); }
+  .stage.phone video, .stage.phone.with-photo video { inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; }
+  .stage.phone .photo { top:9%; right:4%; width:42%; cursor:zoom-in; transition:width .2s ease; }
+  .stage.phone .photo.big { width:92%; cursor:zoom-out; }
+  .stage.phone .photo figcaption { display:none; }
+  .callbar { position:absolute; left:0; right:0; z-index:3; display:flex; align-items:center; color:#fff; pointer-events:none; }
+  .callbar.top { top:0; padding:12px 16px 26px; justify-content:space-between; background:linear-gradient(rgba(0,0,0,.6), transparent); font-weight:600; }
+  .callbar.top small { font-weight:400; opacity:.85; font-variant-numeric:tabular-nums; }
+  .callbar.bottom { bottom:0; padding:20px 16px 10px; justify-content:center; background:linear-gradient(transparent, rgba(0,0,0,.6)); }
+  .callbar button { pointer-events:auto; width:42px; height:42px; border-radius:50%; padding:0; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.4); }
+  .callbar .call { background:#12a150; } .callbar .hang { background:#d92d20; }
+  .stage.phone > span { padding:0 24px; text-align:center; }
   .stage [data-head] { position:absolute; inset:0; background:linear-gradient(#e9eef5, #c9d3e0); }
   [hidden] { display:none !important; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
   label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); flex:1 1 130px; min-width:0; }
   label.check { flex-direction:row; align-items:center; gap:6px; flex:0 0 auto; font-size:13px; }
+  input { font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); min-width:0; }
   select { font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); min-width:0; }
   button { font:inherit; font-weight:600; padding:9px 16px; border-radius:9px; border:0; background:var(--blue); color:#fff; cursor:pointer; }
   button.stop { background:var(--bad); } button:disabled { opacity:.45; cursor:not-allowed; }
@@ -44,6 +59,12 @@
   .stat b { display:block; font-size:17px; font-variant-numeric:tabular-nums; } .stat span { font-size:11px; color:var(--muted); }
   .note { font-size:13px; color:var(--muted); margin:0; } .note.bad { color:var(--bad); } .note.ok { color:var(--ok); }
   .log { height:170px; overflow:auto; background:var(--bg); border-radius:9px; padding:8px 10px; font-size:14px; }
+  /* The call's transcript, on the call screen itself: over the bottom of the picture, above the hang-up button. It stays below Neo's chin: never over the face. */
+  .log.onscreen { position:absolute; left:10px; right:10px; bottom:60px; z-index:3; height:auto; max-height:27%; padding:8px 10px;
+    background:rgba(10,12,16,.55); color:#fff; border-radius:12px; font-size:13.5px; line-height:1.35; text-align:left;
+    scrollbar-width:thin; backdrop-filter:blur(3px); }
+  .log.onscreen:empty { display:none; }
+  .log.onscreen .you { color:#a9d1ff; } .log.onscreen .neo b { color:#ffc27a; } .log.onscreen p:last-child { margin-bottom:0; }
   .log p { margin:0 0 6px; } .log .you { color:var(--blue); } .log .neo b { color:var(--orange); }
   details { font-size:12px; color:var(--muted); } details pre { max-height:160px; overflow:auto; white-space:pre-wrap; word-break:break-word; margin:6px 0 0; }
   footer { max-width:1180px; margin:0 auto; padding:0 16px 24px; color:var(--muted); font-size:13px; }
@@ -76,19 +97,23 @@
   </section>
   <section id="simli">
     <h2>Simli <small>cheaper face</small></h2>
-    <div class="stage"><span>Not started</span><video autoplay playsinline></video><audio autoplay></audio>
-      <figure class="photo" data-photo hidden><img alt="Lesson photo the learner sees"><figcaption></figcaption></figure></div>
+    <div class="stage phone"><span>Not started</span><video autoplay playsinline></video><audio autoplay></audio>
+      <figure class="photo" data-photo hidden title="Tap to enlarge"><img alt="Lesson photo the learner sees"><figcaption></figcaption></figure>
+      <div class="log onscreen" data-log></div>
+      <div class="callbar top"><span>Neo</span><small data-calltime>0:00</small></div>
+      <div class="callbar bottom"><button class="call" data-call title="Call Neo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><button class="hang" data-hang title="Hang up" hidden><svg style="transform:rotate(135deg)" viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button></div></div>
     <div class="row">
+      <label>Your name<input data-name maxlength="30" placeholder="Neo greets you by it" autocomplete="off"></label>
+      <label>Course<select data-course></select></label>
+      <label>Help language<select data-help></select></label>
       <label>Talks with<select data-engine></select></label>
-      <label class="check"><input type="checkbox" data-photos> Show lesson photos</label>
     </div>
     <div class="row">
       <label>Face<select data-face></select></label>
       <label>Voice<select data-voice></select></label>
-      <label>Talking<select data-mode><option value="hold">Hold to talk</option><option value="open">Hands-free</option></select></label>
     </div>
     <div class="row"><button data-start disabled>Start</button><button class="stop" data-stop disabled>Stop</button></div>
-    <div class="row"><button class="talk" data-talk disabled>Hold to talk</button></div>
+    <div class="row" hidden><button class="talk" data-talk disabled>Hold to talk</button></div>
     <p class="note" data-note>Loading the course…</p>
     <div class="stats">
       <div class="stat"><b data-time>0:00</b><span>time</span></div>
@@ -96,7 +121,6 @@
       <div class="stat"><b data-delay>–</b><span>reply delay</span></div>
       <div class="stat"><b data-replies>0</b><span>your replies</span></div>
     </div>
-    <div class="log" data-log></div>
     <details><summary>Raw events</summary><pre data-raw></pre></details>
   </section>
   <section id="head">
@@ -105,10 +129,9 @@
     <div class="row">
       <label>Face<select data-face></select></label>
       <label>Voice<select data-voice></select></label>
-      <label>Talking<select data-mode><option value="open">Hands-free</option><option value="hold">Hold to talk</option></select></label>
     </div>
     <div class="row"><button data-start disabled>Start</button><button class="stop" data-stop disabled>Stop</button></div>
-    <div class="row"><button class="talk" data-talk disabled>Hold to talk</button></div>
+    <div class="row" hidden><button class="talk" data-talk disabled>Hold to talk</button></div>
     <p class="note" data-note>Loading the course…</p>
     <div class="stats">
       <div class="stat"><b data-time>0:00</b><span>time</span></div>
@@ -120,7 +143,7 @@
     <details><summary>Raw events</summary><pre data-raw></pre></details>
   </section>
 </main>
-<footer>Reply delay = from the moment you stop talking to the moment Neo is heard, measured in this browser (average of the session, last value in brackets). With hold to talk it counts from releasing the button, and Neo only hears you while the button (or the space bar) is held. Use headphones for a clean measurement.</footer>
+<footer>Reply delay = from the moment you stop talking to the moment Neo is heard, measured in this browser (average of the session, last value in brackets). Use headphones for a clean measurement.</footer>
 
 <script type="module">
 const LIVEKIT = 'https://esm.sh/livekit-client@2';
@@ -142,6 +165,12 @@ function dig(value, key) {
   if (typeof value[key] === 'string') return value[key];
   for (const child of Object.values(value)) { const found = dig(child, key); if (found !== undefined) return found; }
   return undefined;
+}
+
+// A course in its first help language is sent by its own name; in another one as "fr+en".
+function courseKey(course, help) {
+  const id = course.value || 'en';
+  return !help || help.selectedIndex <= 0 ? id : `${id}+${help.value}`;
 }
 
 function fill(select, items, first) {
@@ -207,6 +236,7 @@ class Panel {
   }
   say(text, kind = '') { this.note.textContent = text; this.note.className = 'note ' + kind; }
   line(who, text) {
+    text = String(text || '').replace(/\[[^\]]{1,24}\]/g, ' ').replace(/\s+/g, ' ').trim();  // voice directions such as [happy] are not words
     if (!text) return;
     const row = document.createElement('p'); row.className = who;
     const name = document.createElement('b'); name.textContent = who === 'you' ? 'You: ' : 'Neo: ';
@@ -298,7 +328,6 @@ class AgentPanel extends Panel {
   constructor(id) {
     super(id);
     this.mode = this.root.querySelector('[data-mode]'); this.talk = this.root.querySelector('[data-talk]');
-    this.mode.onchange = () => this.applyMode();
     this.talk.onpointerdown = (event) => { this.talk.setPointerCapture(event.pointerId); this.hold(true); };
     this.talk.onpointerup = this.talk.onpointercancel = () => this.hold(false);
     this.talk.oncontextmenu = (event) => event.preventDefault();
@@ -308,7 +337,7 @@ class AgentPanel extends Panel {
     };
     window.addEventListener('keydown', space(true)); window.addEventListener('keyup', space(false));
   }
-  get holdMode() { return this.mode.value === 'hold'; }
+  get holdMode() { return false; }  // hands-free only; the hold-to-talk code stays for a later return
   applyMode() {
     const live = active === this && Boolean(this.micStream) && Boolean(this.context);
     this.talk.hidden = !this.holdMode; this.talk.disabled = !live;
@@ -395,7 +424,8 @@ class SimliPanel extends AgentPanel {
     super(id);
     this.engine = this.root.querySelector('[data-engine]');
     this.engine.onchange = () => this.applyEngine();
-    this.photos = this.root.querySelector('[data-photos]'); this.photo = this.root.querySelector('[data-photo]');
+    this.course = this.root.querySelector('[data-course]'); this.help = this.root.querySelector('[data-help]');
+    this.photo = this.root.querySelector('[data-photo]');
   }
   // Lesson photos: the server picks them and tells Neo what each shows; Neo says "Next photo." to move on.
   showPhoto() {
@@ -405,20 +435,65 @@ class SimliPanel extends AgentPanel {
     this.photo.querySelector('figcaption').textContent = `Photo ${this.photoIndex + 1} of ${this.deck.length}`;
   }
   // Neo's own words move the photo: "Next photo", or "the third photo" if he names it. Once per turn, forward only.
+  // His text arrives before his voice, so the photo waits until he has actually said the words:
+  // their place in the sentence at his measured speaking speed, counted from when the turn's sound began.
   cue(text) {
     if (!this.deck || this.cued) return;
+    // The voice's feeling marks can land inside the cue ("Next [slow] photo."): the photo then stayed while Neo moved on.
+    text = text.replace(/\[[^\]]{1,24}\]/g, ' ').replace(/\s+/g, ' ');
     const named = /\b(second|third|fourth|fifth|sixth|last) photo\b/i.exec(text);
+    // Each course has its own words for moving on ("Siguiente foto."); the server names them.
+    const word = (this.cueWord || '').replace(/[.!\s]+$/, '').toLowerCase();
+    const at = word ? text.toLowerCase().indexOf(word) : -1;
+    const own = at >= 0 ? Object.assign([word], { index: at }) : null;
+    const next = named || own || /\bnext (photo|picture)\b/i.exec(text);
     const target = named ? { second: 1, third: 2, fourth: 3, fifth: 4, sixth: 5, last: this.deck.length - 1 }[named[1].toLowerCase()]
-      : /\bnext (photo|picture)\b/i.test(text) ? this.photoIndex + 1 : -1;
+      : next ? this.photoIndex + 1 : -1;
     if (target <= this.photoIndex || target >= this.deck.length) return;
-    this.cued = true; this.photoIndex = target; this.showPhoto();
+    this.cued = true;
+    const spokenAt = (next.index + next[0].length) / (this.rate || 14) * 1000 + 500; // the face plays a little behind
+    // ElevenLabs sends the text before the sound: then the count starts when the sound does.
+    if (this.turnStart) this.movePhoto(target, spokenAt); else this.pendingCue = { target, spokenAt };
+  }
+  movePhoto(target, spokenAt) {
+    clearTimeout(this.photoTimer);
+    this.photoTimer = setTimeout(() => { if (this.deck && target > this.photoIndex) { this.photoIndex = target; this.showPhoto(); } },
+      Math.max(0, spokenAt - (performance.now() - this.turnStart)));
   }
   handle(message) {
+    if (message.type === 'audio') {
+      if (!this.turnStart) {
+        this.turnStart = performance.now(); this.turnBytes = 0;
+        if (this.pendingCue) { this.movePhoto(this.pendingCue.target, this.pendingCue.spokenAt); this.pendingCue = null; }
+      }
+      this.turnBytes += Math.floor(message.audio_event.audio_base_64.length * 0.75);
+    }
+    if (message.type === 'photo_goto') {
+      // Neo asked for the next photo through his function: show it once the sound already sent has been heard.
+      if (this.turnStart) this.movePhoto(message.index, this.turnBytes / 32 + 500); else { this.photoIndex = message.index; this.showPhoto(); }
+      return;
+    }
     if (message.type === 'agent_partial') { this.cue(message.text || ''); return; }
-    if (message.type === 'agent_response') { this.cue(dig(message, 'agent_response') || ''); this.cued = false; }
+    if (message.type === 'hangup') {
+      // Neo finished his goodbye: end the call once that sound has been heard.
+      const left = this.turnStart ? this.turnStart + this.turnBytes / 32 - performance.now() : 0;
+      setTimeout(() => { if (active === this) this.stop('Neo said goodbye. Call ended.', 'ok'); }, Math.max(0, left) + 1200);
+      return;
+    }
+    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; if (!this.photoTool) this.cue(text); this.cued = false; this.turnChars = text.length; 
+      // A bridged voice cannot hang up by itself: once Neo has said his goodbye and it has been heard, the call ends.
+      if (this.photoTool && /\bgoodbye\b\W*$/i.test(text) && this.deck?.length && this.photoIndex >= this.deck.length - 1) {
+        const left = this.turnStart ? this.turnStart + this.turnBytes / 32 - performance.now() : 0;
+        setTimeout(() => { if (active === this) this.stop('Neo said goodbye. Call ended.', 'ok'); }, Math.max(0, left) + 1200);
+      }
+    }
+    if (message.type === 'user_transcript' || message.type === 'interruption') {
+      // The turn is over: learn how fast this voice speaks (characters per second of 16 kHz audio).
+      if (message.type === 'user_transcript' && this.turnChars > 20 && this.turnBytes > 32000) this.rate = Math.min(22, Math.max(9, this.turnChars / (this.turnBytes / 32000)));
+      this.turnStart = 0; this.turnChars = 0;
+    }
     super.handle(message);
   }
-  // The same face with another voice: the course voices belong to ElevenLabs only.
   applyEngine() {
     const engine = (config.simli?.engines || []).find((item) => item.id === this.engine.value);
     this.costPerMinute = engine?.cost; this.voice.disabled = this.engine.value !== 'elevenlabs';
@@ -426,8 +501,8 @@ class SimliPanel extends AgentPanel {
     if (!active) this.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
   }
   async openSession() {
-    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: this.photos.checked });
-    this.deck = session.photos || []; this.photoIndex = 0; this.showPhoto();
+    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true, course: courseKey(this.course, this.help), name: (this.root.querySelector('[data-name]')?.value || '').trim() });
+    this.deck = session.photos || []; this.cueWord = session.photo_cue || ''; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
     return session;
   }
   async openFace(session) {
@@ -440,7 +515,7 @@ class SimliPanel extends AgentPanel {
   }
   faceAudio(bytes) { this.simli?.sendAudioData(bytes); }
   faceClear() { this.simli?.ClearBuffer(); }
-  async closeFace() { this.deck = null; this.showPhoto(); const simli = this.simli; this.simli = null; await simli?.stop?.().catch(() => {}); }
+  async closeFace() { clearTimeout(this.photoTimer); this.turnStart = 0; this.pendingCue = null; this.deck = null; this.showPhoto(); const simli = this.simli; this.simli = null; await simli?.stop?.().catch(() => {}); }
 }
 
 // A 3D head drawn by this browser. HeadAudio listens to Neo's voice and picks the mouth shapes.
@@ -507,6 +582,23 @@ try {
   if (config.liveavatar.default_avatar) panels.liveavatar.face.value = config.liveavatar.default_avatar;
   fill(panels.simli.face, config.simli.faces);
   fill(panels.simli.engine, config.simli.engines);
+  fill(panels.simli.course, config.simli.courses);
+  // The help language is its own choice; each course lists the ones it can be taken in.
+  const helps = () => fill(panels.simli.help, config.simli.courses.find((course) => course.id === panels.simli.course.value)?.help || []);
+  panels.simli.course.onchange = helps; helps();
+  // The call buttons on the picture press the panel's own Start and Stop; the name is kept on this computer.
+  const simli = document.querySelector('#simli'), start = simli.querySelector('[data-start]'), stop = simli.querySelector('[data-stop]');
+  const call = simli.querySelector('[data-call]'), hang = simli.querySelector('[data-hang]'), name = simli.querySelector('[data-name]');
+  const photo = simli.querySelector('[data-photo]'), clock = simli.querySelector('[data-time]');
+  call.onclick = () => start.click(); hang.onclick = () => stop.click(); photo.onclick = () => photo.classList.toggle('big');
+  // Watch only Start and Stop: watching the call buttons too made this run without end and froze the page.
+  const buttons = () => { call.disabled = start.disabled; call.hidden = !stop.disabled; hang.hidden = stop.disabled; };
+  const watch = new MutationObserver(buttons);
+  for (const button of [start, stop]) watch.observe(button, { attributes: true, attributeFilter: ['disabled'] });
+  buttons();
+  new MutationObserver(() => { simli.querySelector('[data-calltime]').textContent = clock.textContent; }).observe(clock, { childList: true, characterData: true, subtree: true });
+  name.value = localStorage.getItem('neo-demo-name') || ''; name.oninput = () => localStorage.setItem('neo-demo-name', name.value.trim());
+  if (config.simli.engines.some((engine) => engine.id === 'gemini')) panels.simli.engine.value = 'gemini';
   if (!config.simli.missing.length) panels.simli.applyEngine();
   fill(panels.head.face, config.head.faces);
   panels.head.applyMode();

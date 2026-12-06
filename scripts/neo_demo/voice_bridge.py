@@ -15,6 +15,10 @@ from array import array
 
 import websockets
 
+import re
+
+import courses
+import hybrid_voice
 import neo_common as neo
 
 GEMINI_MODEL = os.getenv("NEO_DEMO_GEMINI_MODEL", "gemini-3.8-live")
@@ -24,7 +28,12 @@ OPENAI_VOICE = os.getenv("NEO_DEMO_OPENAI_VOICE", "cedar")
 OPENAI_TRANSCRIBE = os.getenv("NEO_DEMO_OPENAI_TRANSCRIBE", "gpt-4o-mini-transcribe")
 ENGINES = {
     "gemini": {"name": f"Gemini Live ({GEMINI_MODEL})", "key": "GEMINI_API_KEY"},
-    "openai": {"name": f"OpenAI Realtime ({OPENAI_MODEL})", "key": "OPENAI_API_KEY"},
+    # The middle option: a fast text model writes the reply and a separate voice says it.
+    "hybrid": {"name": "Hybrid: Gemini 3.8 Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
+    # The same with the earlier brain, which answers about a second sooner.
+    "hybridquick": {"name": "Quick hybrid: Gemini 3.6 Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
+    "hybridhd": {"name": "Quick hybrid, expressive: HD voice", "key": "AZURE_SPEECH_KEY"},
+    "hybridduo": {"name": "Quick hybrid, expressive + native voice for the help language", "key": "AZURE_SPEECH_KEY"},
 }
 
 
@@ -58,7 +67,21 @@ def instructions(variables: dict, photos: str = "") -> str:
     for name, value in variables.items():
         prompt = prompt.replace("{{" + name + "}}", str(value))
     first = neo.FIRST_MESSAGE.replace("{{unit_title}}", str(variables.get("unit_title", "your unit")))
-    return prompt + f'\n\nStart the call yourself by saying exactly: "{first}"'
+    if photos:  # the photo call for Unit 1 opens in the learner's language, as on every voice
+        first = courses.spoken(courses.COURSES["en"]["opening"])
+    return prompt + "\n\n" + neo.VOICE_STYLE + f'\n\nStart the call yourself by saying exactly: "{first}"'
+
+
+def course_instructions(variables: dict, deck: list, course: str) -> str:
+    """Gemini Live's rules for a course other than English: rewritten once in that course's languages."""
+    config = courses.COURSES[course]
+    body, on_screen = neo.photo_tool_rules(deck).rsplit("\n", 1)
+    template = neo.PROMPT.replace(neo.NO_PICTURES_RULE + "\n", "") + "\n\n" + body + "\n\n" + neo.VOICE_STYLE
+    prompt = courses.rewritten(template, course, needed=("{{unit_content}}", "next_photo"))
+    prompt = prompt.replace("<es>", "").replace("</es>", "")  # this voice would read the marks aloud
+    for name, value in variables.items():
+        prompt = prompt.replace("{{" + name + "}}", str(value))
+    return prompt + "\n" + on_screen + f'\n\nStart the call yourself by saying exactly: "{courses.spoken(config["opening"])}"'
 
 
 def audio_event(pcm16k: bytes) -> dict:
@@ -69,17 +92,32 @@ READY = {"type": "conversation_initiation_metadata", "conversation_initiation_me
     "agent_output_audio_format": "pcm_16000", "user_input_audio_format": "pcm_16000"}}
 
 
-async def gemini(receive, send, variables: dict, photos: str = ""):
+NEXT_PHOTO_TOOL = {"functionDeclarations": [{
+    "name": "next_photo",
+    "description": "Show the learner the next lesson photo. Returns what the new photo shows, or says that there are no more photos.",
+}]}
+
+
+async def gemini(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
     """receive() yields the page's messages; send(dict) answers in the ElevenLabs shape."""
     url = ("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta."
            "GenerativeService.BidiGenerateContent?key=" + os.environ["GEMINI_API_KEY"])
+    if course != "en" and deck:
+        system = await asyncio.to_thread(course_instructions, variables, deck, course)
+    else:
+        system = instructions(variables, neo.photo_tool_rules(deck) if deck else photos)
+    goodbye = re.sub(r"\W", "", courses.COURSES[course]["goodbye"]).lower()
     async with websockets.connect(url, max_size=None) as upstream:
         await upstream.send(json.dumps({"setup": {
             "model": "models/" + GEMINI_MODEL,
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}},
-            "systemInstruction": {"parts": [{"text": instructions(variables, photos)}]},
+            # With photos, Neo changes the screen through a function and learns each photo only then.
+            "systemInstruction": {"parts": [{"text": system}]},
             "inputAudioTranscription": {}, "outputAudioTranscription": {},
+            # A beginner pauses inside a sentence; wait a little longer before deciding the turn is over.
+            "realtimeInputConfig": {"automaticActivityDetection": {"endOfSpeechSensitivity": "END_SENSITIVITY_LOW", "silenceDurationMs": 700}},
+            **({"tools": [NEXT_PHOTO_TOOL]} if deck else {}),
         }}))
         first = json.loads(await upstream.recv())
         if "setupComplete" not in first:
@@ -89,11 +127,26 @@ async def gemini(receive, send, variables: dict, photos: str = ""):
         down = Resampler(24000, 16000)
 
         async def to_page():
-            heard, said = "", ""
+            heard, said, shown, answered = "", "", 0, False
             async for raw in upstream:
-                content = json.loads(raw).get("serverContent") or {}
+                message = json.loads(raw)
+                for call in (message.get("toolCall") or {}).get("functionCalls") or []:
+                    if deck and not answered:
+                        # One photo per answer: a second call in a row would skip a photo the learner never saw.
+                        result = {"photo_on_screen": f"{shown + 1} of {len(deck)}", "shows": deck[shown]["shows"],
+                                  "note": "The photo did not change: the learner has not answered your last question yet. If you have already asked a question, say nothing more and wait for the answer; otherwise ask ONE question about this photo, without saying its answer."}
+                    elif deck and shown < len(deck) - 1:
+                        shown, answered = shown + 1, False
+                        await send({"type": "photo_goto", "index": shown})
+                        result = {"photo_on_screen": f"{shown + 1} of {len(deck)}", "shows": deck[shown]["shows"]}
+                    else:
+                        result = {"result": "There are no more photos. Finish the call now as the Ending section says."}
+                    await upstream.send(json.dumps({"toolResponse": {"functionResponses": [
+                        {"id": call.get("id"), "name": call.get("name"), "response": result}]}}))
+                content = message.get("serverContent") or {}
                 if (content.get("inputTranscription") or {}).get("text"):
                     heard += content["inputTranscription"]["text"]
+                    answered = True
                 parts = (content.get("modelTurn") or {}).get("parts") or []
                 if parts and heard.strip():
                     await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": heard.strip()}})
@@ -104,12 +157,16 @@ async def gemini(receive, send, variables: dict, photos: str = ""):
                         await send(audio_event(down.feed(base64.b64decode(data))))
                 if (content.get("outputTranscription") or {}).get("text"):
                     said += content["outputTranscription"]["text"]
-                    if photos:  # the page moves the photo as soon as Neo names the next one
+                    if "?" in content["outputTranscription"]["text"]:
+                        answered = False  # he just asked something: the photo stays until the learner answers
+                    if photos and not deck:  # the page moves the photo as soon as Neo names the next one
                         await send({"type": "agent_partial", "text": said})
                 if content.get("interrupted"):
                     await send({"type": "interruption"})
                 if (content.get("turnComplete") or content.get("interrupted")) and said.strip():
                     await send({"type": "agent_response", "agent_response_event": {"agent_response": said.strip()}})
+                    if deck and shown >= len(deck) - 1 and content.get("turnComplete") and goodbye in re.sub(r"\W", "", said).lower():
+                        await send({"type": "hangup"})  # this voice cannot hang up by itself
                     said = ""
 
         async def to_provider():
@@ -182,4 +239,20 @@ async def first_done(*jobs):
             task.cancel()
 
 
-BRIDGES = {"gemini": gemini, "openai": openai}
+# The OpenAI bridge below is not offered for now: it was never tested with a paid account.
+async def hybrid_azure(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
+    await hybrid_voice.call(receive, send, variables, deck or [], "azure", course=course)
+
+
+async def hybrid_quick(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
+    await hybrid_voice.call(receive, send, variables, deck or [], "azure", course=course, model=hybrid_voice.QUICK_MODEL)
+
+
+def hybrid_with(voice: str):
+    async def run(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
+        await hybrid_voice.call(receive, send, variables, deck or [], voice, course=course, model=hybrid_voice.QUICK_MODEL)
+    return run
+
+
+BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure, "hybridquick": hybrid_quick,
+           "hybridhd": hybrid_with("azurehd"), "hybridduo": hybrid_with("azureduo")}

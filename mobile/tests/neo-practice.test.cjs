@@ -6,14 +6,19 @@ const ts=require('typescript');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 const neo={};new Function('exports',ts.transpileModule(read('src/neoPractice.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(neo);
 
-test('Neo pilot is offered for English A1 Unit 1 only, after the unit\'s last lesson',()=>{
- assert.deepEqual([...neo.NEO_PILOT_UNITS],['unit-1']);
+test('Neo pilot is offered for Unit 1 of every language course, after the unit\'s last lesson',()=>{
+ const pilot=['unit-1','es-a1-unit-1','de-a1-unit-1','fr-a1-unit-1','pt-a1-unit-1','it-a1-unit-1'];
+ assert.deepEqual([...neo.NEO_PILOT_UNITS],pilot);
+ // The server holds the same units: a card never shows for a unit Neo has no call for.
+ const server=JSON.parse(read('../backend/app/neo_courses.json')).courses;
+ assert.deepEqual([...new Set(Object.values(server).map(course=>course.unit_id))].sort(),[...pilot].sort());
  const catalog=require('../src/generated/all-courses.json');
  const units=new Set(catalog.filter(lesson=>neo.neoUnit(lesson)).map(lesson=>lesson.unit_id));
- assert.deepEqual([...units],['unit-1']);
+ assert.deepEqual([...units].sort(),[...pilot].sort());
  const unit=catalog.filter(lesson=>lesson.unit_id==='unit-1');
  assert.ok(unit.length>1);
- assert.deepEqual(catalog.filter(lesson=>neo.neoAfterLesson(lesson,catalog)).map(lesson=>lesson.id),[unit.at(-1).id]);
+ assert.deepEqual(catalog.filter(lesson=>neo.neoAfterLesson(lesson,catalog)).map(lesson=>lesson.id).sort(),
+  pilot.map(id=>catalog.filter(lesson=>lesson.unit_id===id).at(-1).id).sort());
  assert.equal(neo.neoUnit(),'');
  assert.equal(neo.neoUnit({id:'x',unit_id:'a1plus-unit-1'}),'');
 });
@@ -57,6 +62,9 @@ test('the entry is Preview-only; Neo opens inside the app, or in a browser tab o
  const api=read('src/neoApi.ts');
  assert.match(api,/\/api\/account\/neo\//);
  assert.match(api,/startsWith\('\/neo\/practice#t='\)/);
+ // The learner's help language goes with the request, so Neo explains in it.
+ assert.match(api,/JSON\.stringify\(\{ unit_id: unitId, help \}\)/);
+ assert.match(entry,/const help = useUiLanguage\(\);[\s\S]*neoLink\(unitId, help\)/);
  assert.doesNotMatch(entry+api+read('src/neoPractice.ts'),/ELEVENLABS|SIMLI|xi-api-key/i);
  const pkg=JSON.parse(read('package.json'));
  assert.ok(pkg.dependencies['expo-web-browser']);

@@ -48,20 +48,27 @@
   .bars i { width:3px; border-radius:2px; background:var(--teal); height:calc(4px + var(--level, 0) * 14px); transition:height .09s; }
   .bars i:nth-child(2) { height:calc(4px + var(--level, 0) * 9px); } .bars i:nth-child(3) { height:calc(4px + var(--level, 0) * 12px); }
   .me.off { color:#fca5a5; } .me.off .bars i { background:#fca5a5; height:4px; }
-  .subs { display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
-  .subs p { margin:0; max-width:92%; padding:8px 12px; border-radius:14px; font-size:16px; line-height:1.3; background:rgba(8,11,15,.66); backdrop-filter:blur(10px); animation:rise .25s ease-out; }
+  /* The whole call's words, newest at the bottom. It stays below Neo's chin: never over his face (user, 2026-12-06). */
+  .subs { display:flex; flex-direction:column; gap:6px; align-items:flex-start; max-height:21vh; overflow-y:auto; scrollbar-width:none; }
+  .subs::-webkit-scrollbar { display:none; }
+  .subs p { flex:none; margin:0; max-width:92%; padding:7px 11px; border-radius:14px; font-size:15px; line-height:1.3; background:rgba(8,11,15,.66); backdrop-filter:blur(10px); animation:rise .25s ease-out; }
+  /* The lesson photo Neo asks about: a small card over the call, like the other person's picture. Tap to enlarge. */
+  .photo { position:absolute; z-index:3; top:calc(64px + env(safe-area-inset-top)); right:12px; width:40%; max-width:230px; margin:0; border-radius:14px; overflow:hidden;
+    border:2px solid rgba(255,255,255,.85); box-shadow:0 10px 30px rgba(0,0,0,.45); background:#0b0f14; transition:width .25s, max-width .25s; }
+  .photo.big { width:calc(100% - 24px); max-width:560px; }
+  .photo img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
   .subs p.you { align-self:flex-end; background:rgba(25,179,166,.86); color:#04201d; font-weight:600; }
   .state { align-self:center; font-size:13px; font-weight:600; color:var(--soft); padding:5px 12px; border-radius:999px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(10px); }
 
   /* Controls. */
-  .controls { position:relative; z-index:2; display:flex; align-items:center; justify-content:center; gap:18px; padding:8px 16px calc(22px + env(safe-area-inset-bottom)); }
+  .controls { position:relative; z-index:2; display:flex; align-items:center; justify-content:center; gap:18px; padding:4px 16px calc(14px + env(safe-area-inset-bottom)); }
   .ctl { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11px; color:var(--soft); width:64px; }
   button { font:inherit; border:0; color:#fff; cursor:pointer; }
-  .round { width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(12px); transition:transform .12s, background .2s; }
+  .round { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(12px); transition:transform .12s, background .2s; }
   .round:active { transform:scale(.94); }
-  .round svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .round svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .round.on { background:#fff; color:#0b0f14; }
-  .round.hang { background:var(--red); border-color:transparent; width:66px; height:66px; } .round.hang svg { fill:currentColor; stroke:none; width:30px; height:30px; }
+  .round.hang { background:var(--red); border-color:transparent; width:54px; height:54px; } .round.hang svg { fill:currentColor; stroke:none; width:25px; height:25px; }
   .round.go { background:var(--green); border-color:transparent; width:76px; height:76px; box-shadow:0 12px 34px rgba(34,197,94,.4); } .round.go svg { fill:currentColor; stroke:none; width:32px; height:32px; }
   .round.go:disabled { opacity:.5; box-shadow:none; }
   .talk { position:relative; z-index:2; width:calc(100% - 32px); max-width:340px; margin:0 auto 4px; padding:18px; border-radius:999px; font-weight:700; font-size:16px; background:var(--orange); touch-action:none; user-select:none; -webkit-user-select:none; box-shadow:0 10px 30px rgba(242,140,40,.35); }
@@ -79,17 +86,18 @@
 <div class="call" id="call">
   <video id="video" autoplay playsinline></video><audio id="audio" autoplay></audio>
   <div class="shade"></div>
+  <figure class="photo" id="photo" hidden><img id="photoImg" alt=""></figure>
   <div class="top">
     <span class="dot" id="dot" hidden></span>
     <div class="who" id="who" hidden><b>Neo</b><span id="clock">0:00</span></div>
-    <span class="ai">Neo es una IA</span>
+    <span class="ai" id="ai">Neo es una IA</span>
   </div>
 
   <div class="card" id="card">
     <div class="avatar" aria-hidden="true">N</div>
     <h1 id="title">Neo</h1>
-    <p class="sub" id="sub">Tu compañero para practicar inglés</p>
-    <p class="note" id="note">Neo te hablará en inglés sobre tu unidad. Necesita tu micrófono; usa audífonos si puedes. No cambia tu progreso.</p>
+    <p class="sub" id="sub">Tu compañero de práctica</p>
+    <p class="note" id="note">Neo te mostrará fotos de tu unidad y conversará contigo. Necesita tu micrófono; usa audífonos si puedes. No cambia tu progreso.</p>
   </div>
 
   <div class="mid" id="mid" hidden>
@@ -100,11 +108,11 @@
 
   <button id="talk" class="talk" hidden>Mantén para hablar</button>
   <div class="controls" id="controls">
-    <div class="ctl" id="startCtl"><button class="round go" id="start" aria-label="Llamar a Neo"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span>Llamar</span></div>
+    <div class="ctl" id="startCtl"><button class="round go" id="start" aria-label="Llamar a Neo"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span id="startLabel">Llamar</span></div>
     <div class="ctl" id="muteCtl" hidden><button class="round" id="mute" aria-pressed="false" aria-label="Silenciar el micrófono"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span id="muteLabel">Micrófono</span></div>
-    <div class="ctl" id="holdCtl" hidden><button class="round" id="hold" aria-pressed="false" aria-label="Hablar solo mientras mantengo el botón"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5v-2a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></button><span>Mantener</span></div>
-    <div class="ctl" id="subsCtl" hidden><button class="round on" id="cc" aria-pressed="true" aria-label="Subtítulos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.5a2 2 0 1 0 0 3M16.5 10.5a2 2 0 1 0 0 3"/></svg></button><span>Subtítulos</span></div>
-    <div class="ctl" id="hangCtl" hidden><button class="round hang" id="finish" aria-label="Colgar"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9c-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-1.4 0L.29 13.08a1 1 0 0 1 0-1.41A16.4 16.4 0 0 1 12 7c4.5 0 8.6 1.8 11.7 4.67a1 1 0 0 1 0 1.41l-2.48 2.48a1 1 0 0 1-1.4 0 11.5 11.5 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg></button><span>Colgar</span></div>
+    <div class="ctl" id="holdCtl" hidden><button class="round" id="hold" aria-pressed="false" aria-label="Hablar solo mientras mantengo el botón"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5v-2a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></button><span id="holdLabel">Mantener</span></div>
+    <div class="ctl" id="subsCtl" hidden><button class="round on" id="cc" aria-pressed="true" aria-label="Subtítulos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.5a2 2 0 1 0 0 3M16.5 10.5a2 2 0 1 0 0 3"/></svg></button><span id="ccLabel">Subtítulos</span></div>
+    <div class="ctl" id="hangCtl" hidden><button class="round hang" id="finish" aria-label="Colgar"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9c-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-1.4 0L.29 13.08a1 1 0 0 1 0-1.41A16.4 16.4 0 0 1 12 7c4.5 0 8.6 1.8 11.7 4.67a1 1 0 0 1 0 1.41l-2.48 2.48a1 1 0 0 1-1.4 0 11.5 11.5 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg></button><span id="hangLabel">Colgar</span></div>
     <button class="wide" id="back" hidden>Volver a la app</button>
   </div>
 </div>
@@ -113,8 +121,22 @@
 // Pinned: this page runs for learners, so the face library must not change under it.
 const SIMLI = 'https://esm.sh/simli-client@3.2.0';
 const $ = (id) => document.getElementById(id);
-const ticket = new URLSearchParams(location.hash.slice(1)).get('t') || '';
-const state = { count: 0, maxSeconds: 240, wrapUp: 50, wrapNote: '', wrapped: false, playUntil: 0, lastNeo: '', muted: false, holdMode: false, began: 0 };
+const opened = new URLSearchParams(location.hash.slice(1));
+const ticket = opened.get('t') || '';
+// The page speaks the learner's help language: Spanish, or English when the app says so.
+const english = opened.get('h') === 'en';
+const L = (spanish, inEnglish) => english ? inEnglish : spanish;
+const UNAVAILABLE = L('Neo no está disponible ahora. Inténtalo más tarde.', 'Neo is not available right now. Try again later.');
+if (english) {
+  document.documentElement.lang = 'en'; document.title = 'Call with Neo';
+  $('ai').textContent = 'Neo is an AI'; $('sub').textContent = 'Your practice partner';
+  $('note').textContent = 'Neo will show you photos from your unit and talk with you. He needs your microphone; use headphones if you can. It does not change your progress.';
+  $('meLabel').textContent = 'You'; $('state').textContent = 'Neo is listening'; $('talk').textContent = 'Hold to talk';
+  $('muteLabel').textContent = 'Microphone'; $('ccLabel').textContent = 'Subtitles'; $('holdLabel').textContent = 'Hold'; $('startLabel').textContent = 'Call'; $('hangLabel').textContent = 'Hang up'; $('back').textContent = 'Back to the app';
+  for (const [id, label] of [['start', 'Call Neo'], ['mute', 'Mute the microphone'], ['hold', 'Talk only while I hold the button'], ['cc', 'Subtitles'], ['finish', 'Hang up']]) $(id).setAttribute('aria-label', label);
+}
+const state = { count: 0, maxSeconds: 300, playUntil: 0, lastNeo: '', muted: false, holdMode: false, began: 0,
+  deck: [], photo: 0, cue: '', goodbye: '', cued: false, turnStart: 0, pendingCue: null, photoTimer: 0 };
 // Inside the app the page asks the app to close its screen; in a browser tab it can only say so.
 const inApp = Boolean(window.ReactNativeWebView);
 const leave = () => window.ReactNativeWebView?.postMessage('close');
@@ -150,30 +172,57 @@ const WORKLET = `registerProcessor('pcm', class extends AudioWorkletProcessor {
 async function post(path, body) {
   const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Neo no está disponible ahora. Inténtalo más tarde.');
+  // The server answers in Spanish; a learner with English help reads the page's own words instead.
+  if (!response.ok) throw new Error(typeof data.detail === 'string' && !english ? data.detail : UNAVAILABLE);
   return data;
 }
 
-// Subtitles: the last thing each side said, like captions on a call.
+// Voice directions such as [happy] come with Neo's text; they are not words.
+const words = (text) => String(text || '').replace(/\[[^\]]{1,24}\]/g, ' ').replace(/\s+/g, ' ').trim();
+// The call's transcript: everything both sides said, newest at the bottom (user, 2026-12-06).
 function line(who, text) {
+  text = words(text);
   if (!text) return;
   const row = document.createElement('p'); row.className = who; row.textContent = text;
-  $('subs').append(row);
-  while ($('subs').children.length > 2) $('subs').firstChild.remove();
+  $('subs').append(row); $('subs').scrollTop = $('subs').scrollHeight;
+}
+
+// The lesson photo on screen. Neo knows what each one shows and moves on by saying his cue ("Next photo.").
+function showPhoto() {
+  const url = state.deck[state.photo];
+  $('photo').hidden = !url || !live;
+  if (url && $('photoImg').getAttribute('src') !== url) $('photoImg').src = url;
+}
+const plain = (text) => words(text).toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').trim();
+// Neo's text arrives before his voice, so the photo waits until he has actually said the words: their place
+// in the sentence at about 14 characters a second, counted from when the turn's sound began.
+function cue(text) {
+  if (state.cued || !state.cue) return;
+  const said = plain(text), at = said.indexOf(state.cue);
+  if (at < 0 || state.photo + 1 >= state.deck.length) return;
+  state.cued = true;
+  const move = { target: state.photo + 1, spokenAt: (at + state.cue.length) / 14 * 1000 + 500 };
+  if (state.turnStart) movePhoto(move); else state.pendingCue = move;
+}
+function movePhoto({ target, spokenAt }) {
+  clearTimeout(state.photoTimer);
+  state.photoTimer = setTimeout(() => { if (target > state.photo) { state.photo = target; showPhoto(); } },
+    Math.max(0, spokenAt - (performance.now() - state.turnStart)));
 }
 
 const duration = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 function showState() {
   if (!live) return;
   const speaking = performance.now() < state.playUntil + 300;
-  $('state').textContent = speaking ? 'Neo está hablando' : state.muted ? 'Micrófono en silencio' : state.holdMode ? (talking ? 'Te escucho…' : 'Mantén el botón para hablar') : 'Neo te escucha';
+  $('state').textContent = speaking ? L('Neo está hablando', 'Neo is talking') : state.muted ? L('Micrófono en silencio', 'Microphone muted')
+    : state.holdMode ? (talking ? L('Te escucho…', 'Listening…') : L('Mantén el botón para hablar', 'Hold the button to talk')) : L('Neo te escucha', 'Neo is listening');
 }
 
 function hold(down) {
   if (!live || !state.holdMode || state.muted) down = false;
   if (down === talking) return;
   talking = down; $('talk').classList.toggle('held', down);
-  $('talk').textContent = down ? 'Te escucho… suelta al terminar' : 'Mantén para hablar';
+  $('talk').textContent = down ? L('Te escucho… suelta al terminar', 'Listening… let go when you finish') : L('Mantén para hablar', 'Hold to talk');
   if (!down) openUntil = performance.now() + 250; // keep the last syllable
 }
 
@@ -181,48 +230,47 @@ function applyMode() {
   $('talk').hidden = !live || !state.holdMode;
   $('hold').classList.toggle('on', state.holdMode); $('hold').setAttribute('aria-pressed', String(state.holdMode));
   $('mute').classList.toggle('on', state.muted); $('mute').setAttribute('aria-pressed', String(state.muted));
-  $('muteLabel').textContent = state.muted ? 'Silenciado' : 'Micrófono';
-  $('me').classList.toggle('off', state.muted); $('meLabel').textContent = state.muted ? 'En silencio' : 'Tú';
+  $('muteLabel').textContent = state.muted ? L('Silenciado', 'Muted') : L('Micrófono', 'Microphone');
+  $('me').classList.toggle('off', state.muted); $('meLabel').textContent = state.muted ? L('En silencio', 'Muted') : L('Tú', 'You');
   if (!state.holdMode || state.muted) hold(false);
   showState();
 }
 
 async function start() {
   $('start').disabled = true;
-  if (!ticket) return fail('Abre a Neo desde la app.');
-  $('call').classList.add('ringing'); $('startCtl').hidden = true; $('sub').textContent = 'Llamando…'; say('');
+  if (!ticket) return fail(L('Abre a Neo desde la app.', 'Open Neo from the app.'));
+  $('call').classList.add('ringing'); $('startCtl').hidden = true; $('sub').textContent = L('Llamando…', 'Calling…'); say('');
   ring();
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-  } catch { return fail('Neo necesita el micrófono. Permítelo y vuelve a abrir a Neo desde la app.'); }
+  } catch { return fail(L('Neo necesita el micrófono. Permítelo y vuelve a abrir a Neo desde la app.', 'Neo needs the microphone. Allow it and open Neo from the app again.')); }
   try {
-    const session = await post('/neo/practice/start', { ticket });
-    state.maxSeconds = session.max_seconds; state.wrapUp = session.wrap_up_seconds ?? 50; state.wrapNote = session.wrap_up_note || '';
+    const session = await post('/neo/practice/start', { ticket, help: english ? 'en' : 'es' });
+    state.maxSeconds = session.max_seconds;
+    state.deck = session.photos || []; state.cue = plain(session.photo_cue || ''); state.goodbye = plain(session.goodbye || '');
     const { SimliClient, LogLevel } = await import(SIMLI);
     // The face starts first so Neo's greeting is not lost.
     simli = new SimliClient(session.simli_token, $('video'), $('audio'), null, LogLevel.ERROR);
-    simli.on('error', () => finish('Se perdió la conexión con Neo.', true));
+    simli.on('error', () => finish(L('Se perdió la conexión con Neo.', 'The connection with Neo was lost.'), true));
     await simli.start();
     await new Promise((resolve, reject) => {
       socket = new WebSocket(session.signed_url);
-      socket.onerror = () => reject(new Error('No pudimos conectar con Neo. Inténtalo otra vez.'));
+      socket.onerror = () => reject(new Error(L('No pudimos conectar con Neo. Inténtalo otra vez.', 'We could not reach Neo. Try again.')));
       socket.onopen = () => { socket.send(JSON.stringify({ type: 'conversation_initiation_client_data', dynamic_variables: session.dynamic_variables })); resolve(); };
     });
     socket.onclose = () => finish();
     socket.onmessage = (event) => handle(JSON.parse(event.data));
-  } catch (error) { return fail(error.message || 'Neo no está disponible ahora. Inténtalo más tarde.'); }
+  } catch (error) { return fail(error.message || UNAVAILABLE); }
   live = true; stopRing(); $('call').classList.remove('ringing'); $('call').classList.add('live');
   for (const id of ['card', 'startCtl']) $(id).hidden = true;
   for (const id of ['mid', 'dot', 'who', 'muteCtl', 'holdCtl', 'subsCtl', 'hangCtl']) $(id).hidden = false;
-  applyMode();
+  applyMode(); showPhoto();
   state.began = performance.now();
   clock = setInterval(() => {
     const now = performance.now(), elapsed = (now - state.began) / 1000;
-    $('clock').textContent = `${duration(elapsed)} / ${duration(state.maxSeconds)}`; showState();
-    // The call runs its full time; shortly before the end Neo is told, so he closes with his advice.
-    if (!state.wrapped && state.wrapNote && elapsed >= state.maxSeconds - state.wrapUp && socket?.readyState === WebSocket.OPEN) {
-      state.wrapped = true; socket.send(JSON.stringify({ type: 'contextual_update', text: state.wrapNote }));
-    }
+    $('clock').textContent = duration(elapsed); showState();
+    // Neo closes the call himself after the last photo. Nothing is sent to him while he talks: a note sent
+    // mid-answer made him stall and repeat himself in the demo.
     // Neo has given the closing advice and finished saying it.
     if (elapsed >= state.maxSeconds || (closing && now > state.playUntil + 2500)) finish();
   }, 250);
@@ -233,22 +281,24 @@ function handle(message) {
     const bytes = fromBase64(message.audio_event.audio_base_64);
     // 16 kHz, 16-bit mono: track when Neo's voice ends, to mute the echo and to know when he has finished.
     state.playUntil = Math.max(state.playUntil, performance.now()) + bytes.length / 32;
+    if (!state.turnStart) { state.turnStart = performance.now(); if (state.pendingCue) { movePhoto(state.pendingCue); state.pendingCue = null; } }
     simli?.sendAudioData(bytes); return;
   }
   if (message.type === 'ping') { socket.send(JSON.stringify({ type: 'pong', event_id: message.ping_event.event_id })); return; }
   if (message.type === 'conversation_initiation_metadata') {
     const formats = message.conversation_initiation_metadata_event;
-    if (formats.agent_output_audio_format !== 'pcm_16000' || formats.user_input_audio_format !== 'pcm_16000') return finish('Neo no está disponible ahora. Inténtalo más tarde.', true);
+    if (formats.agent_output_audio_format !== 'pcm_16000' || formats.user_input_audio_format !== 'pcm_16000') return finish(UNAVAILABLE, true);
     capture();
   }
-  if (message.type === 'user_transcript') { state.count += 1; line('you', message.user_transcription_event?.user_transcript); }
+  // The learner's turn: the next thing Neo says is a new turn, with its own photo cue.
+  if (message.type === 'user_transcript') { state.count += 1; state.turnStart = 0; state.cued = false; line('you', message.user_transcription_event?.user_transcript); }
   if (message.type === 'agent_response') {
-    state.lastNeo = message.agent_response_event?.agent_response || ''; line('neo', state.lastNeo);
-    // Only Neo's goodbye ends a call early: after his closing advice, or when the learner asks to stop.
-    if ((state.wrapped || state.count >= 2) && /\b(good)?bye\b/i.test(state.lastNeo)) closing = true;
+    state.lastNeo = message.agent_response_event?.agent_response || ''; line('neo', state.lastNeo); cue(state.lastNeo);
+    // Only Neo's goodbye ends the call: after the last photo's closing advice, or when the learner asks to stop.
+    if (state.count >= 2 && state.goodbye && plain(state.lastNeo).includes(state.goodbye)) closing = true;
   }
-  if (message.type === 'interruption') { state.playUntil = performance.now(); simli?.ClearBuffer(); }
-  if (message.type === 'client_error') finish('Neo no está disponible ahora. Inténtalo más tarde.', true);
+  if (message.type === 'interruption') { state.playUntil = performance.now(); state.turnStart = 0; state.cued = false; simli?.ClearBuffer(); }
+  if (message.type === 'client_error') finish(UNAVAILABLE, true);
 }
 
 async function capture() {
@@ -275,14 +325,14 @@ async function capture() {
 }
 
 function release() {
-  clearInterval(clock); live = false; hold(false); stopRing();
+  clearInterval(clock); clearTimeout(state.photoTimer); live = false; hold(false); stopRing(); showPhoto();
   if (socket) { socket.onclose = null; socket.close(); socket = null; }
   context?.close().catch(() => {}); context = null;
   simli?.stop?.().catch?.(() => {}); simli = null;
   micStream?.getTracks().forEach((track) => track.stop()); micStream = null;
   for (const id of ['talk', 'mid', 'dot', 'who', 'startCtl', 'muteCtl', 'holdCtl', 'subsCtl', 'hangCtl']) $(id).hidden = true;
   $('call').classList.remove('live', 'ringing'); $('video').srcObject = null;
-  $('card').hidden = false; $('back').hidden = false; $('back').textContent = inApp ? 'Volver a la app' : 'Cierra esta pestaña para volver';
+  $('card').hidden = false; $('back').hidden = false; $('back').textContent = inApp ? L('Volver a la app', 'Back to the app') : L('Cierra esta pestaña para volver', 'Close this tab to go back');
   $('back').disabled = !inApp;
 }
 
@@ -292,8 +342,8 @@ function finish(message, bad = false) {
   const length = state.began ? duration((performance.now() - state.began) / 1000) : '';
   release();
   end();
-  $('title').textContent = bad ? 'La llamada se cortó' : '¡Buen trabajo!';
-  $('sub').textContent = length ? `Llamada finalizada · ${length}` : 'Llamada finalizada';
+  $('title').textContent = bad ? L('La llamada se cortó', 'The call dropped') : L('¡Buen trabajo!', 'Good job!');
+  $('sub').textContent = L('Llamada finalizada', 'Call ended') + (length ? ` · ${length}` : '');
   say(message || '', bad);
   hangUpSound();
   // A call that ended well goes straight back to the lessons; a dropped one stays to say why.
@@ -301,7 +351,7 @@ function finish(message, bad = false) {
 }
 
 function end() { if (ticket) navigator.sendBeacon('/neo/practice/end', new Blob([JSON.stringify({ ticket })], { type: 'application/json' })); }
-function fail(message) { finished = true; release(); end(); $('title').textContent = 'Neo no pudo contestar'; $('sub').textContent = 'Llamada no conectada'; say(message, true); if (tones) hangUpSound(); }
+function fail(message) { finished = true; release(); end(); $('title').textContent = L('Neo no pudo contestar', 'Neo could not answer'); $('sub').textContent = L('Llamada no conectada', 'Call not connected'); say(message, true); if (tones) hangUpSound(); }
 
 $('start').onclick = start;
 $('finish').onclick = () => finish();
@@ -309,11 +359,12 @@ $('hold').onclick = () => { state.holdMode = !state.holdMode; applyMode(); };
 $('mute').onclick = () => { state.muted = !state.muted; applyMode(); };
 $('cc').onclick = () => { const on = $('subs').hidden; $('subs').hidden = !on; $('cc').classList.toggle('on', on); $('cc').setAttribute('aria-pressed', String(on)); };
 $('back').onclick = leave;
+$('photo').onclick = () => $('photo').classList.toggle('big');
 $('talk').onpointerdown = (event) => { $('talk').setPointerCapture(event.pointerId); hold(true); };
 $('talk').onpointerup = $('talk').onpointercancel = () => hold(false);
 $('talk').oncontextmenu = (event) => event.preventDefault();
 window.addEventListener('pagehide', () => { if (live) finish(); });
-if (!ticket) fail('Abre a Neo desde la app.');
+if (!ticket) fail(L('Abre a Neo desde la app.', 'Open Neo from the app.'));
 // Inside the app the learner already pressed the call button, so Neo rings at once.
 else if (inApp) start();
 </script>
