@@ -20,8 +20,9 @@ COURSES = {
         "target": ("English", "en", "en-US"), "help": ("Spanish", "es", "es-MX"),
         "azure_voice": "en-US-AndrewMultilingualNeural", "goodbye": "Goodbye!", "cue": "Next photo.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
-                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en inglés. Si necesitas ayuda, "
-                    "yo te ayudo en español.</es> Are you ready? <es>¿Listo?</es>"),
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en inglés. Si en cualquier momento "
+                    "tienes una pregunta, pregúntame en español con confianza: estoy aquí para ayudarte. "
+                    "No hay prisa, tómate tu tiempo para pensar tu respuesta.</es> Are you ready? <es>¿Listo?</es>"),
         "glossary": {
             "Look at this one": "Mira esta.", "Look at this photo": "Mira esta foto.", "Look at the photo": "Mira la foto.",
             "A new photo": "Una foto nueva.", "Another one": "Otra más.", "Next photo": "La siguiente foto.",
@@ -34,7 +35,7 @@ COURSES = {
         "target": ("Spanish", "es", "es-MX"), "help": ("English", "en", "en-US"),
         "says": "Se dice:", "azure_voice": "es-MX-JorgeMultilingualNeural", "goodbye": "¡Adiós!", "cue": "Siguiente foto.",
         "opening": ("<es>Hi! I'm Neo, your AI practice partner. Today we review Unit 1: people, family and actions. "
-                    "I'll show you some photos and ask you in Spanish. If you need help, I'll help you in English.</es> "
+                    "I'll show you some photos and ask you in Spanish. If you have a question at any time, don't hesitate to ask me in English: I'm here to help. There's no rush, take your time to think about your answer.</es> "
                     "¿Listo? <es>Are you ready?</es>"),
         "glossary": {
             "Mira esta foto": "Look at this photo.", "Mira esta": "Look at this one.", "Una foto nueva": "A new photo.",
@@ -47,8 +48,9 @@ COURSES = {
         "target": ("German", "de", "de-DE"), "help": ("Spanish", "es", "es-MX"),
         "says": "Man sagt:", "azure_voice": "de-DE-FlorianMultilingualNeural", "goodbye": "Tschüss!", "cue": "Nächstes Foto.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
-                    "personas y acciones. Te muestro unas fotos y te pregunto en alemán. Si necesitas ayuda, "
-                    "yo te ayudo en español.</es> Bist du bereit? <es>¿Listo?</es>"),
+                    "personas y acciones. Te muestro unas fotos y te pregunto en alemán. Si en cualquier momento "
+                    "tienes una pregunta, pregúntame en español con confianza: estoy aquí para ayudarte. "
+                    "No hay prisa, tómate tu tiempo para pensar tu respuesta.</es> Bist du bereit? <es>¿Listo?</es>"),
         "glossary": {
             "Schau dir dieses Foto an": "Mira esta foto.", "Schau mal": "Mira.", "Ein neues Foto": "Una foto nueva.",
             "Noch eins": "Otra más.", "Jetzt du": "Ahora tú.", "Sag es mit mir": "Dilo conmigo.",
@@ -60,8 +62,9 @@ COURSES = {
         "target": ("French", "fr", "fr-FR"), "help": ("Spanish", "es", "es-MX"),
         "says": "On dit :", "azure_voice": "fr-FR-RemyMultilingualNeural", "goodbye": "Au revoir !", "cue": "Photo suivante.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
-                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en francés. Si necesitas ayuda, "
-                    "yo te ayudo en español.</es> Tu es prêt ? <es>¿Listo?</es>"),
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en francés. Si en cualquier momento "
+                    "tienes una pregunta, pregúntame en español con confianza: estoy aquí para ayudarte. "
+                    "No hay prisa, tómate tu tiempo para pensar tu respuesta.</es> Tu es prêt ? <es>¿Listo?</es>"),
         "glossary": {
             "Regarde cette photo": "Mira esta foto.", "Regarde celle-ci": "Mira esta.", "Une nouvelle photo": "Una foto nueva.",
             "Encore une fois": "Una vez más.", "Encore une": "Otra más.", "À toi": "Ahora tú.",
@@ -73,8 +76,9 @@ COURSES = {
         "target": ("Brazilian Portuguese", "pt", "pt-BR"), "help": ("Spanish", "es", "es-MX"),
         "says": "Se diz:", "azure_voice": "pt-BR-MacerioMultilingualNeural", "goodbye": "Tchau!", "cue": "Próxima foto.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
-                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en portugués. Si necesitas ayuda, "
-                    "yo te ayudo en español.</es> Você está pronto? <es>¿Listo?</es>"),
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en portugués. Si en cualquier momento "
+                    "tienes una pregunta, pregúntame en español con confianza: estoy aquí para ayudarte. "
+                    "No hay prisa, tómate tu tiempo para pensar tu respuesta.</es> Você está pronto? <es>¿Listo?</es>"),
         "glossary": {
             "Olhe esta foto": "Mira esta foto.", "Olhe esta": "Mira esta.", "Uma foto nova": "Una foto nueva.",
             "Mais uma vez": "Una vez más.", "Mais uma": "Otra más.", "Agora você": "Ahora tú.",
@@ -86,8 +90,9 @@ COURSES = {
         "target": ("Italian", "it", "it-IT"), "help": ("Spanish", "es", "es-MX"),
         "says": "Si dice:", "azure_voice": "it-IT-GiuseppeMultilingualNeural", "goodbye": "Ciao!", "cue": "Prossima foto.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
-                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en italiano. Si necesitas ayuda, "
-                    "yo te ayudo en español.</es> Sei pronto? <es>¿Listo?</es>"),
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en italiano. Si en cualquier momento "
+                    "tienes una pregunta, pregúntame en español con confianza: estoy aquí para ayudarte. "
+                    "No hay prisa, tómate tu tiempo para pensar tu respuesta.</es> Sei pronto? <es>¿Listo?</es>"),
         "glossary": {
             "Guarda questa foto": "Mira esta foto.", "Guarda questa": "Mira esta.", "Una foto nuova": "Una foto nueva.",
             "Ancora una volta": "Una vez más.", "Un'altra": "Otra más.", "Tocca a te": "Ahora tú.",
@@ -117,7 +122,7 @@ def _english_help(key: str) -> dict:
     people = "people and actions" if "personas y acciones" in base["opening"] else "people, family and actions"
     base["help"] = ("English", "en", "en-US")
     base["opening"] = (f"<es>Hi! I'm Neo, your AI practice partner. Today we review Unit 1: {people}. I'll show you some photos "
-                       f"and ask you in {language}. If you need help, I'll help you in English.</es> {ready} <es>Are you ready?</es>")
+                       f"and ask you in {language}. If you have a question at any time, don't hesitate to ask me in English: I'm here to help. There's no rush, take your time to think about your answer.</es> {ready} <es>Are you ready?</es>")
     base["glossary"] = {phrase: ENGLISH_HELP[spanish] for phrase, spanish in base["glossary"].items()}
     return base
 
