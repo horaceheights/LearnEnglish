@@ -237,6 +237,7 @@ async def stop_liveavatar(payload: LiveAvatarStop):
 class SimliStart(BaseModel):
     face_id: str = Field(min_length=1, max_length=80)
     engine: str = Field(default="elevenlabs", max_length=20)
+    name: str = Field(default="", max_length=60)
     photos: bool = False
     course: str = Field(default="en", max_length=8)
 
@@ -284,6 +285,9 @@ async def start_simli(payload: SimliStart):
         told = courses.agent_variables(payload.course, deck)
     else:
         told = dict(variables())
+    # Neo greets the learner by name when one was given: "¡Hola, Ana!".
+    name = " ".join(re.findall(r"[^\W\d_]+", payload.name))[:30]
+    told["hello"] = courses.hello(payload.course, name)
     return {"simli_token": token.json()["session_token"], "signed_url": signed.json()["signed_url"],
             "dynamic_variables": told, **extra}
 

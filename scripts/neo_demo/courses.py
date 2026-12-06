@@ -310,12 +310,21 @@ def agent_body(course: str) -> dict:
     agent = body["conversation_config"]["agent"]
     body["name"] = agent_name(course)
     agent["prompt"]["prompt"] = prompt
-    agent["first_message"] = spoken(config["opening"])
+    # "¡Hola, Ana!": the greeting word comes with each call, with the learner's name when one was given.
+    import re as _re
+    agent["first_message"] = _re.sub(r"^(¡Hola|Hi)!", "{{hello}}", spoken(config["opening"]))
+    agent["dynamic_variables"]["dynamic_variable_placeholders"]["hello"] = hello(course)
     agent["language"] = config["target"][1]
     # Every course speaks with the English course's voice model (eleven_v4_turbo). The older multilingual model
     # used here before spoke the Spanish help with an American accent and read French like Spanish.
     body["conversation_config"]["tts"]["model_id"] = os.getenv("NEO_DEMO_TTS_MODEL") or "eleven_v4_turbo"
     return body
+
+
+def hello(course: str, name: str = "") -> str:
+    """The greeting word of a course's opening, with the learner's name: "¡Hola, Ana!" or "Hi, Ana!"."""
+    word = "Hi" if spoken(COURSES[course]["opening"]).startswith("Hi") else "¡Hola"
+    return f"{word}, {name}!" if name else f"{word}!"
 
 
 def agent_variables(course: str, deck: list[dict]) -> dict:
