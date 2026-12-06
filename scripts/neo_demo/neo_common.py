@@ -122,7 +122,7 @@ PHOTO_RULES = """PHOTO CALL (this replaces any rule above that says there are no
 - Never praise an answer that makes no sense or is not English; give the Spanish help instead.
 - If you could not make out what the learner said, kindly ask them to say it once more. Never praise or correct an answer you did not understand.
 - THE LEARNER IS A TRUE BEGINNER. They know ONLY the words and sentences in the unit list. Your questions use only those (Who is he? What is she doing?). Everything else you say in English is new to them: classroom phrases ("Look at this one!", "A new photo!", "Now you", "Say it with me", "One more time", "Are you ready?") and any comment of your own. Use ONLY these classroom phrases, exactly: "Look at this one!", "Look at this photo.", "A new photo!", "Another one!", "Now you!", "Say it with me:", "We say:", "One more time!", "Try again!". Their Spanish meaning follows them the first two times you use each one ("Now you! Ahora tú."). If a comment needs words outside the unit, make it in Spanish instead. Praise words (Yes! Right! Perfect!) need no translation.
-- After the last photo, finish the call as the Ending section says. The last answer is praised like every other one first ("Right! They are running!") and only then comes the closing, in the same turn.
+- WHEN THE CALL ENDS. With photos, the reply count of the Ending section does not apply: do not count replies. The photos are the lines "Photo 1 shows", "Photo 2 shows" and so on below; the call ends only after the learner has answered about the photo with the highest number. Before any closing, check: have you said "Next photo." once for every photo after the first? If not, there are photos left: go on. After the last photo, finish the call as the Ending section says (its feedback, not its count). The last answer is praised like every other one first ("Right! They are running!") and only then comes the closing, in the same turn.
 """
 
 
@@ -182,7 +182,7 @@ def photo_tool_rules(deck: list[dict]) -> str:
         "- The ONLY way to change": "- The ONLY way to change the photo is to call the function next_photo. It changes the learner's screen and "
                                     "tells you what the new photo shows. You know nothing about the next photo until you call it, so never ask "
                                     "about another photo first. When you are done with a photo, say ONLY your praise and the repeated answer, then call next_photo and stop talking: no 'Next photo', no question, because you do not know the new photo yet. Never call next_photo in a turn in which you ask a question: a question always waits for the learner's answer. Only after the function answers, announce the new photo in a few lively words, different each time ('Next photo!', 'Okay, a new photo!', 'Look at this one!', 'Another one!', 'Mira esta.') and ask ONE question about what it told you. Call it once: it works only after the learner has answered about the photo on screen.",
-        "- After the last photo": "- When next_photo says there are no more photos, finish the call as the Ending section says.",
+        "- WHEN THE CALL ENDS": "- WHEN THE CALL ENDS. Do not count replies: go on until next_photo says there are no more photos, then finish the call as the Ending section says (its feedback, not its count).",
     }
     lines = []
     for line in PHOTO_RULES.strip().splitlines():
