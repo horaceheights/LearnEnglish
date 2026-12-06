@@ -177,7 +177,7 @@ def rewritten(template: str, course: str, needed: tuple = HYBRID_MARKS) -> str:
         f"- The marks <es> and </es> stay exactly as they are; they now wrap every stretch of {helper}. Keep [NEXT], [END], HEARD:, SAY:, "
         "{{unit_title}}, {{unit_content}}, {goodbye}, {cue} and the function name next_photo exactly as written. Do not translate the line that starts with "
         "'Use ONLY these classroom phrases'.",
-        f"- The correction phrase \"We say:\" becomes \"{config['says']}\". Its examples of slips become the slips a beginner really makes in {target}: the wrong gender or form of a small word (un for une, der for die), a wrong verb form, a missing small word.",
+        f"- A slip is named in the HELP language with the two words inside it in {target}: the correction sentences \"Dijiste He en vez de They\", \"Dijiste study; es studying\" and \"Te faltó are\" become their natural form in {helper} (in English: \"You said X instead of Y\", \"You said X; it is Y\", \"You left out X\"). Their examples of slips become the slips a beginner really makes in {target}: the wrong gender or form of a small word (un for une, der for die), a wrong verb form, a missing small word.",
         "- Output only the rewritten instructions.",
         "",
         f"UNIT LIST ({target}):",
