@@ -407,6 +407,8 @@ class SimliPanel extends AgentPanel {
   // their place in the sentence at his measured speaking speed, counted from when the turn's sound began.
   cue(text) {
     if (!this.deck || this.cued) return;
+    // The voice's feeling marks can land inside the cue ("Next [slow] photo."): the photo then stayed while Neo moved on.
+    text = text.replace(/\[[^\]]{1,24}\]/g, ' ').replace(/\s+/g, ' ');
     const named = /\b(second|third|fourth|fifth|sixth|last) photo\b/i.exec(text);
     // Each course has its own words for moving on ("Siguiente foto."); the server names them.
     const word = (this.cueWord || '').replace(/[.!\s]+$/, '').toLowerCase();
