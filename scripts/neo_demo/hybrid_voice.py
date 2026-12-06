@@ -33,6 +33,9 @@ SILENCE_SECONDS = 0.7   # a beginner pauses inside a sentence
 SHORT_SPEECH_SECONDS = 1.0  # less sound than this is a word or two: "Il...", "Elle est..."
 SHORT_SILENCE_SECONDS = 1.3  # after so little, wait longer: they are usually still looking for the next word
 EARLY_SECONDS = 0.3     # start thinking this soon; throw it away if they go on talking
+HEDGE_SECONDS = 2.2     # no word from the model after this long: ask once more alongside
+UNFINISHED_SECONDS = 1.5  # Neo himself found the sentence unfinished ("Yes, she is...?"): give them this much longer
+RESUME_SECONDS = 0.2    # this much new sound while Neo is still thinking means the learner was not done
 BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit, mono
 
 RULES = """HOW THIS CALL WORKS (this replaces the photo-changing lines above):
@@ -120,11 +123,16 @@ def opening_words(text: str, barriers: list[str]) -> str | None:
 
 
 class Thought:
-    """One call that both hears the learner and writes Neo's reply; its first words are ready before the rest."""
+    """One call that both hears the learner and writes Neo's reply; its first words are ready before the rest.
+
+    Now and then the model takes five to ten seconds to start. If nothing has come after HEDGE_SECONDS the
+    same request is sent once more, and whichever starts writing first is the reply.
+    """
 
     def __init__(self, client: httpx.AsyncClient, system: str, history: list[dict], pcm: bytes, note: str, barriers: list[str],
                  model: str = MODEL):
         self.first = asyncio.get_running_loop().create_future()  # (heard, the words to speak at once; may be empty)
+        self.winner = None
         self.task = asyncio.ensure_future(self.write(client, system, history, pcm, note, barriers, model))
 
     def cancel(self):
@@ -133,30 +141,50 @@ class Thought:
     async def write(self, client, system, history, pcm, note, barriers, model) -> tuple[str, str]:
         turn = {"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav(pcm)).decode()}},
                                           {"text": note}]}
-        text = ""
+        body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": history + [turn], "generationConfig": generation(model)}
+        tries = [asyncio.ensure_future(self.attempt(client, body, barriers, model, 0))]
         try:
-            async with client.stream(
-                    "POST", f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse",
-                    headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-                    json={"systemInstruction": {"parts": [{"text": system}]}, "contents": history + [turn],
-                          "generationConfig": generation(model)}) as answer:
-                if answer.status_code != 200:
-                    body = (await answer.aread()).decode(errors="replace")
-                    raise RuntimeError(f"Gemini text model answered {answer.status_code}: {body[:200]}")
-                async for line in answer.aiter_lines():
-                    if not line.startswith("data:"):
-                        continue
-                    parts = (json.loads(line[5:]).get("candidates") or [{}])[0].get("content", {}).get("parts") or []
-                    text += "".join(part.get("text", "") for part in parts)
-                    if not self.first.done():
-                        opening = opening_words(text, barriers)
-                        if opening is not None:
-                            self.first.set_result((said(text)[0], opening))
+            await asyncio.wait(tries, timeout=HEDGE_SECONDS)
+            if self.winner is None and not tries[0].done():
+                tries.append(asyncio.ensure_future(self.attempt(client, body, barriers, model, 1)))
+            results = await asyncio.gather(*tries, return_exceptions=True)
         finally:
+            for attempt in tries:
+                attempt.cancel()
             if not self.first.done():
-                self.first.set_result((said(text)[0], ""))
-        heard, reply = said(text)
-        return heard, (reply.strip() or text.strip())
+                self.first.set_result(("(unclear)", ""))
+        texts = [result for result in results if isinstance(result, str)]
+        if not texts:
+            raise next(result for result in results if isinstance(result, BaseException))
+        heard, reply = said(texts[0])
+        return heard, (reply.strip() or texts[0].strip())
+
+    async def attempt(self, client, body, barriers, model, number) -> str | None:
+        """One request; None when the other one started writing first."""
+        text = ""
+        async with client.stream(
+                "POST", f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse",
+                headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, json=body) as answer:
+            if answer.status_code != 200:
+                problem = (await answer.aread()).decode(errors="replace")
+                raise RuntimeError(f"Gemini text model answered {answer.status_code}: {problem[:200]}")
+            async for line in answer.aiter_lines():
+                if not line.startswith("data:"):
+                    continue
+                parts = (json.loads(line[5:]).get("candidates") or [{}])[0].get("content", {}).get("parts") or []
+                more = "".join(part.get("text", "") for part in parts)
+                if more and self.winner is None:
+                    self.winner = number
+                if self.winner != number and self.winner is not None:
+                    return None
+                text += more
+                if not self.first.done():
+                    opening = opening_words(text, barriers)
+                    if opening is not None:
+                        self.first.set_result((said(text)[0], opening))
+        if not self.first.done():
+            self.first.set_result((said(text)[0], ""))
+        return text if self.winner in (None, number) else None
 
 
 def generation(model: str) -> dict:
@@ -331,6 +359,32 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
                 continue  # a click or a cough, not speech
             stats["first_sound"] = 0
             job, early = early or Thought(client, system, history, bytes(words), note, barriers, model), None
+            # A beginner who stopped after "Sie ist..." often carries on while Neo is still thinking. Until Neo
+            # has made a sound, that is the same answer: the reply is dropped and Neo keeps listening.
+            gap, loud, until = bytearray(), 0.0, None
+            while loud < RESUME_SECONDS:
+                if job.first.done() and until is None:
+                    # "Yes, she is...?" is Neo's reply to half a sentence; before saying it, wait a little more.
+                    unfinished = "..." in job.first.result()[1] or "…" in job.first.result()[1]
+                    until = time.monotonic() + (UNFINISHED_SECONDS if unfinished else 0.0)
+                if until is not None and time.monotonic() >= until:
+                    break
+                waiting = asyncio.ensure_future(arrived.get())
+                await asyncio.wait([waiting] + ([] if job.first.done() else [job.first]), return_when=asyncio.FIRST_COMPLETED,
+                                   timeout=None if until is None else max(0.0, until - time.monotonic()))
+                if not waiting.done():
+                    waiting.cancel()
+                    continue
+                at, more = waiting.result()
+                if isinstance(more, BaseException):
+                    raise more
+                gap += more
+                loud = loud + len(more) / BYTES_PER_SECOND if loudness(more) > limit else 0.0
+            if loud >= RESUME_SECONDS:
+                job.cancel()
+                words += gap
+                talking, silence, voiced = True, 0.0, voiced + loud
+                continue
             heard, opening = await job.first
             if opening.strip():  # the first words go out now; the rest is still being written
                 await send({"type": "user_transcript", "user_transcription_event": {"user_transcript": heard}})
