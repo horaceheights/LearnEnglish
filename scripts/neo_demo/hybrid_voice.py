@@ -223,32 +223,80 @@ def plain(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"</?es>|\[END\]", " ", text)).strip()
 
 
-async def azure_speech(client: httpx.AsyncClient, text: str, course: str = "en"):
-    config = courses.COURSES[course]
-    region = os.environ["AZURE_SPEECH_REGION"]
-    voice = AZURE_VOICE if course == "en" else config["azure_voice"]
+# The newer "HD" voices carry feeling from the words themselves and take a style on English text.
+HD_VOICES = {"en-US": "en-US-Andrew:DragonHDLatestNeural", "de-DE": "de-DE-Florian:DragonHDLatestNeural",
+             "fr-FR": "fr-FR-Remy:DragonHDLatestNeural"}
+HD_SETTINGS = " parameters='temperature=1.0;enhancePronunciation=true'"
+NATIVE_VOICES = {"es-MX": "es-MX-JorgeMultilingualNeural", "en-US": "en-US-Andrew:DragonHDLatestNeural"}
 
-    def marked(kind: str, chunk: str) -> str:
-        # Each stretch is told its language: unmarked, the voice reads the other language with its own sounds.
-        words, locale = escape(chunk), config[kind][2]
+
+def speech_markup(text: str, course: str, mode: str = "azure") -> str:
+    """The SSML for one stretch of Neo's words.
+
+    azure: one multilingual voice, as before. azurehd: the HD version of the course voice, excited on glad English.
+    azureduo: like azurehd, but every stretch of the other language is spoken by a native voice of that language,
+    because one voice kept its own accent on short phrases of the other language ("Mira esta.").
+    """
+    config = courses.COURSES[course]
+    target, helper = config["target"][2], config["help"][2]
+    voice = AZURE_VOICE if course == "en" else config["azure_voice"]
+    settings = ""
+    if mode != "azure" and target in HD_VOICES:
+        voice, settings = HD_VOICES[target], HD_SETTINGS
+
+    def words(chunk: str, locale: str) -> str:
+        out = escape(chunk)
         if locale.startswith("es"):
             # Alone between two sentences, Spanish "y" (and) was read as the letter's name, "i griega".
-            words = re.sub(r"(?<!\w)[yY](?!\w)", "<sub alias='i'>y</sub>", words)
-        return f"<lang xml:lang='{locale}'>{words}</lang>" if kind == "help" or course != "en" else words
+            out = re.sub(r"(?<!\w)[yY](?!\w)", "<sub alias='i'>y</sub>", out)
+        return out
 
-    body = " ".join(marked(kind, chunk) for kind, chunk in pieces(text))
-    ssml = f"<speak version='1.0' xml:lang='{config['target'][2]}'><voice name='{voice}'>{body}</voice></speak>"
-    async with client.stream("POST", f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", content=ssml.encode(),
-                             headers={"Ocp-Apim-Subscription-Key": os.environ["AZURE_SPEECH_KEY"],
-                                      "Content-Type": "application/ssml+xml", "User-Agent": "neo-demo",
-                                      "X-Microsoft-OutputFormat": "raw-16khz-16bit-mono-pcm"}) as answer:
-        if answer.status_code != 200:
-            raise RuntimeError(f"Azure voice answered {answer.status_code}")
-        async for chunk in answer.aiter_bytes():
-            yield chunk
+    def glad(chunk: str, locale: str, inner: str) -> str:
+        # Styles exist for English on the HD voices only; a glad sentence gets the lively one.
+        if settings and locale == "en-US" and "!" in chunk:
+            return f"<mstts:express-as style='excited'>{inner}</mstts:express-as>"
+        return inner
+
+    parts = []
+    for kind, chunk in pieces(text):
+        locale = helper if kind == "help" else target
+        inner = words(chunk, locale)
+        tagged = f"<lang xml:lang='{locale}'>{inner}</lang>" if kind == "help" or course != "en" else inner
+        other = NATIVE_VOICES.get(locale) if mode == "azureduo" and locale != target else None
+        if other:
+            extra = HD_SETTINGS if "DragonHD" in other else ""
+            parts.append(f"<voice name='{other}'{extra}>{glad(chunk, locale, f'<lang xml:lang={chr(39)}{locale}{chr(39)}>{inner}</lang>')}</voice>")
+        else:
+            parts.append(f"<voice name='{voice}'{settings}>{glad(chunk, locale, tagged)}</voice>")
+    # Neighbouring stretches of the same voice share one voice element, so they are spoken as one flow.
+    body = " ".join(parts)
+    body = re.sub(r"</voice> <voice name='([^']+)'([^>]*)>", lambda m: " " if body_prev(body, m) == (m.group(1), m.group(2)) else m.group(0), body)
+    return f"<speak version='1.0' xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang='{target}'>{body}</speak>"
 
 
-SPEECH = {"azure": azure_speech}
+def body_prev(body: str, match) -> tuple[str, str]:
+    """The voice element that is open just before this match."""
+    opened = re.findall(r"<voice name='([^']+)'([^>]*)>", body[:match.start()])
+    return opened[-1] if opened else ("", "")
+
+
+def azure_voice(mode: str):
+    async def speak(client: httpx.AsyncClient, text: str, course: str = "en"):
+        region = os.environ["AZURE_SPEECH_REGION"]
+        async with client.stream("POST", f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1",
+                                 content=speech_markup(text, course, mode).encode(),
+                                 headers={"Ocp-Apim-Subscription-Key": os.environ["AZURE_SPEECH_KEY"],
+                                          "Content-Type": "application/ssml+xml", "User-Agent": "neo-demo",
+                                          "X-Microsoft-OutputFormat": "raw-16khz-16bit-mono-pcm"}) as answer:
+            if answer.status_code != 200:
+                raise RuntimeError(f"Azure voice answered {answer.status_code}")
+            async for chunk in answer.aiter_bytes():
+                yield chunk
+    return speak
+
+
+azure_speech = azure_voice("azure")
+SPEECH = {"azure": azure_speech, "azurehd": azure_voice("azurehd"), "azureduo": azure_voice("azureduo")}
 
 
 async def call(receive, send, variables: dict, deck: list[dict], voice: str = "azure", stats: dict | None = None,

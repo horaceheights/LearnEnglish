@@ -32,6 +32,8 @@ ENGINES = {
     "hybrid": {"name": "Hybrid: Gemini 3.8 Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
     # The same with the earlier brain, which answers about a second sooner.
     "hybridquick": {"name": "Quick hybrid: Gemini 3.6 Flash brain + Azure voice", "key": "AZURE_SPEECH_KEY"},
+    "hybridhd": {"name": "Quick hybrid, expressive: HD voice", "key": "AZURE_SPEECH_KEY"},
+    "hybridduo": {"name": "Quick hybrid, expressive + native voice for the help language", "key": "AZURE_SPEECH_KEY"},
 }
 
 
@@ -246,4 +248,11 @@ async def hybrid_quick(receive, send, variables: dict, photos: str = "", deck: l
     await hybrid_voice.call(receive, send, variables, deck or [], "azure", course=course, model=hybrid_voice.QUICK_MODEL)
 
 
-BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure, "hybridquick": hybrid_quick}
+def hybrid_with(voice: str):
+    async def run(receive, send, variables: dict, photos: str = "", deck: list | None = None, course: str = "en"):
+        await hybrid_voice.call(receive, send, variables, deck or [], voice, course=course, model=hybrid_voice.QUICK_MODEL)
+    return run
+
+
+BRIDGES = {"gemini": gemini, "hybrid": hybrid_azure, "hybridquick": hybrid_quick,
+           "hybridhd": hybrid_with("azurehd"), "hybridduo": hybrid_with("azureduo")}
