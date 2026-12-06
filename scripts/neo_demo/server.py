@@ -32,6 +32,11 @@ PAGE = Path(__file__).with_name("index.html")
 state: dict = {}
 
 
+# 2026-12-06: ElevenLabs was chosen as Neo's voice. The other voices stay in the code for comparison and are
+# offered again with NEO_DEMO_ALL_VOICES=1.
+ALL_VOICES = os.getenv("NEO_DEMO_ALL_VOICES") == "1"
+
+
 def prepare_courses():
     """Rewrite the other courses' rules before anyone calls.
 
@@ -44,10 +49,13 @@ def prepare_courses():
             continue
         try:
             variables, deck = courses.variables(course), courses.photo_deck(course)
-            for build in (lambda: hybrid_voice.instructions(variables, deck, course),
-                          lambda: voice_bridge.course_instructions(variables, deck, course),
-                          lambda: courses.agent_body(course)):
+            builds = [lambda: courses.agent_body(course)]
+            if ALL_VOICES:
+                builds += [lambda: hybrid_voice.instructions(variables, deck, course),
+                           lambda: voice_bridge.course_instructions(variables, deck, course)]
+            for build in builds:
                 build()
+            state.setdefault("ready_courses", set()).add(course)
         except Exception as error:  # the call itself reports it again if it is still wrong then
             print(f"Could not prepare the {course} course: {error}", flush=True)
     print("Other courses ready.", flush=True)
@@ -164,11 +172,13 @@ async def config():
                        "default_avatar": os.getenv("LIVEAVATAR_AVATAR_ID", "")},
         "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES,
                   # Other voices for the same face; each needs its own key.
-                  "courses": courses.listing(),
+                  # Only the courses whose rules are ready: the others could not start a call.
+                  "courses": [item for item in courses.listing()
+                              if item["id"] == "en" or item["id"] in state.get("ready_courses", ())],
                   "engines": [{"id": "elevenlabs", "name": "ElevenLabs (today's Neo)", "cost": neo.COST_PER_MINUTE["simli"]}]
-                  + [{"id": name, "name": engine["name"], "cost": neo.ENGINE_COST_PER_MINUTE[name],
-                      "missing": [] if os.getenv(engine["key"]) else [engine["key"]]}
-                     for name, engine in voice_bridge.ENGINES.items()]},
+                  + ([{"id": name, "name": engine["name"], "cost": neo.ENGINE_COST_PER_MINUTE[name],
+                       "missing": [] if os.getenv(engine["key"]) else [engine["key"]]}
+                      for name, engine in voice_bridge.ENGINES.items()] if ALL_VOICES else [])},
         "head": {"missing": missing("head"), "faces": neo.HEAD_FACES},
     }
 
