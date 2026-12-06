@@ -30,6 +30,8 @@ THINKING = os.getenv("NEO_DEMO_HYBRID_THINKING", "low")          # 3.8 Flash thi
 AZURE_VOICE = os.getenv("NEO_DEMO_AZURE_VOICE", "en-US-AndrewMultilingualNeural")
 QUICK_MODEL = os.getenv("NEO_DEMO_QUICK_MODEL", "gemini-3.6-flash")  # answers about a second sooner than 3.8 Flash
 SILENCE_SECONDS = 0.7   # a beginner pauses inside a sentence
+SHORT_SPEECH_SECONDS = 1.0  # less sound than this is a word or two: "Il...", "Elle est..."
+SHORT_SILENCE_SECONDS = 1.3  # after so little, wait longer: they are usually still looking for the next word
 EARLY_SECONDS = 0.3     # start thinking this soon; throw it away if they go on talking
 BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit, mono
 
@@ -43,7 +45,7 @@ RULES = """HOW THIS CALL WORKS (this replaces the photo-changing lines above):
 - Your words are read aloud by a voice. Write them as lively speech: short sentences, exclamation marks where you are glad, no lists, no emoji, no brackets other than [NEXT] and [END].
 
 Answer in exactly this shape, two lines and nothing else:
-HEARD: the learner's exact words in the language they used, or (unclear) if you cannot make them out; when it is (unclear), ask them kindly to say it once more and never praise
+HEARD: the learner's exact words in the language they used, slips included (never tidy them up), or (unclear) if you cannot make them out; when it is (unclear), ask them kindly to say it once more and never praise
 SAY: what you say out loud"""
 
 
@@ -79,6 +81,7 @@ def loudness(pcm: bytes) -> float:
 
 
 NOT_WRITTEN = "(heard, not written down)"
+MARKUP = re.compile(r"</?(?!es>)[a-zA-Z][^<>]{0,20}>|[*]+")
 
 
 def said(text: str) -> tuple[str, str]:
@@ -87,6 +90,7 @@ def said(text: str) -> tuple[str, str]:
     Now and then the model skips the two-line shape and writes only Neo's words. It did hear the learner,
     so that is not "(unclear)": the words are the reply, and what it heard is simply not written down.
     """
+    text = MARKUP.sub("", text)  # bold or emphasis marks around a corrected word would be read aloud
     heard = re.search(r"HEARD:[ \t]*(.*)", text)
     say = re.search(r"SAY:\s*(.*)", text, re.S)
     if say:
@@ -270,7 +274,7 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
         history.append({"role": "model", "parts": [{"text": "HEARD: (call start)\nSAY: " + config["opening"]}]})
 
         barriers = ["[next]", "[end]", "<es>", "</es>"] + [phrase.lower() for phrase in config["glossary"]]
-        recent, words, talking, silence, floor = deque(maxlen=5), bytearray(), False, 0.0, 300.0
+        recent, words, talking, silence, floor, voiced = deque(maxlen=5), bytearray(), False, 0.0, 300.0, 0.0
         early = None
         # The microphone keeps arriving while Neo thinks and speaks; stamp each piece so old sound is dropped.
         arrived: asyncio.Queue = asyncio.Queue()
@@ -296,7 +300,7 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
             limit = max(500.0, floor * 3.5)
             if not talking:
                 if level > limit:
-                    talking, silence = True, 0.0
+                    talking, silence, voiced = True, 0.0, seconds
                     words = bytearray(b"".join(recent) + pcm)
                 else:
                     floor = floor * 0.95 + level * 0.05
@@ -305,6 +309,7 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
             words += pcm
             if level > limit * 0.6:
                 silence = 0.0
+                voiced += seconds
                 if early:  # they went on talking: the early guess is thrown away
                     early.cancel()
                     early = None
@@ -317,7 +322,8 @@ async def call(receive, send, variables: dict, deck: list[dict], voice: str = "a
             if silence >= EARLY_SECONDS and not early and long_enough:
                 # Start thinking before the pause is long enough to be sure; saves about half a second.
                 early = Thought(client, system, history, bytes(words), note, barriers, model)
-            if silence < SILENCE_SECONDS and len(words) < 20 * BYTES_PER_SECOND:
+            patience = SILENCE_SECONDS if voiced >= SHORT_SPEECH_SECONDS else SHORT_SILENCE_SECONDS
+            if silence < patience and len(words) < 20 * BYTES_PER_SECOND:
                 continue
             talking, stopped_at = False, at - silence
             recent.clear()

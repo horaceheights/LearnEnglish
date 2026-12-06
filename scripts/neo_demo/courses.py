@@ -25,46 +25,46 @@ COURSES = {
             "Look at this one": "Mira esta.", "Look at this photo": "Mira esta foto.", "Look at the photo": "Mira la foto.",
             "A new photo": "Una foto nueva.", "Another one": "Otra más.", "Next photo": "La siguiente foto.",
             "Now you": "Ahora tú.", "Say it with me": "Dilo conmigo.", "One more time": "Una vez más.",
-            "Try again": "Intenta otra vez.",
+            "Try again": "Intenta otra vez.", "We say": "Se dice:",
         },
     },
     "es": {
         "name": "Spanish (help in English)", "catalog": "es-a1-course.json", "unit": "es-a1-unit-1",
         "target": ("Spanish", "es", "es-MX"), "help": ("English", "en", "en-US"),
-        "azure_voice": "es-MX-JorgeMultilingualNeural", "goodbye": "¡Adiós!", "cue": "Siguiente foto.",
+        "says": "Se dice:", "azure_voice": "es-MX-JorgeMultilingualNeural", "goodbye": "¡Adiós!", "cue": "Siguiente foto.",
         "opening": ("<es>Hi! I'm Neo, your AI practice partner. Today we review Unit 1: people, family and actions. "
                     "I'll show you some photos and ask you in Spanish. If you need help, I'll help you in English.</es> "
                     "¿Listo? <es>Are you ready?</es>"),
         "glossary": {
             "Mira esta foto": "Look at this photo.", "Mira esta": "Look at this one.", "Una foto nueva": "A new photo.",
             "Otra más": "Another one.", "Ahora tú": "Now you.", "Dilo conmigo": "Say it with me.",
-            "Una vez más": "One more time.", "Intenta otra vez": "Try again.",
+            "Una vez más": "One more time.", "Intenta otra vez": "Try again.", "Se dice": "We say:",
         },
     },
     "de": {
         "name": "German (help in Spanish)", "catalog": "de-a1-course.json", "unit": "de-a1-unit-1",
         "target": ("German", "de", "de-DE"), "help": ("Spanish", "es", "es-MX"),
-        "azure_voice": "de-DE-FlorianMultilingualNeural", "goodbye": "Tschüss!", "cue": "Nächstes Foto.",
+        "says": "Man sagt:", "azure_voice": "de-DE-FlorianMultilingualNeural", "goodbye": "Tschüss!", "cue": "Nächstes Foto.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
                     "personas y acciones. Te muestro unas fotos y te pregunto en alemán. Si necesitas ayuda, "
                     "yo te ayudo en español.</es> Bist du bereit? <es>¿Listo?</es>"),
         "glossary": {
             "Schau dir dieses Foto an": "Mira esta foto.", "Schau mal": "Mira.", "Ein neues Foto": "Una foto nueva.",
             "Noch eins": "Otra más.", "Jetzt du": "Ahora tú.", "Sag es mit mir": "Dilo conmigo.",
-            "Noch einmal": "Una vez más.", "Versuch es noch einmal": "Intenta otra vez.",
+            "Noch einmal": "Una vez más.", "Versuch es noch einmal": "Intenta otra vez.", "Man sagt": "Se dice:",
         },
     },
     "fr": {
         "name": "French (help in Spanish)", "catalog": "fr-a1-course.json", "unit": "fr-a1-unit-1",
         "target": ("French", "fr", "fr-FR"), "help": ("Spanish", "es", "es-MX"),
-        "azure_voice": "fr-FR-RemyMultilingualNeural", "goodbye": "Au revoir !", "cue": "Photo suivante.",
+        "says": "On dit :", "azure_voice": "fr-FR-RemyMultilingualNeural", "goodbye": "Au revoir !", "cue": "Photo suivante.",
         "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
                     "personas, familia y acciones. Te muestro unas fotos y te pregunto en francés. Si necesitas ayuda, "
                     "yo te ayudo en español.</es> Tu es prêt ? <es>¿Listo?</es>"),
         "glossary": {
             "Regarde cette photo": "Mira esta foto.", "Regarde celle-ci": "Mira esta.", "Une nouvelle photo": "Una foto nueva.",
             "Encore une fois": "Una vez más.", "Encore une": "Otra más.", "À toi": "Ahora tú.",
-            "Dis-le avec moi": "Dilo conmigo.", "Essaie encore": "Intenta otra vez.",
+            "Dis-le avec moi": "Dilo conmigo.", "Essaie encore": "Intenta otra vez.", "On dit": "Se dice:",
         },
     },
 }
@@ -177,6 +177,7 @@ def rewritten(template: str, course: str, needed: tuple = HYBRID_MARKS) -> str:
         f"- The marks <es> and </es> stay exactly as they are; they now wrap every stretch of {helper}. Keep [NEXT], [END], HEARD:, SAY:, "
         "{{unit_title}}, {{unit_content}}, {goodbye}, {cue} and the function name next_photo exactly as written. Do not translate the line that starts with "
         "'Use ONLY these classroom phrases'.",
+        f"- The correction phrase \"We say:\" becomes \"{config['says']}\". Its examples of slips become the slips a beginner really makes in {target}: the wrong gender or form of a small word (un for une, der for die), a wrong verb form, a missing small word.",
         "- Output only the rewritten instructions.",
         "",
         f"UNIT LIST ({target}):",
