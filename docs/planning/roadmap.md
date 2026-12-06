@@ -394,7 +394,7 @@ operations: [`../operations/lesson-dictation.md`](../operations/lesson-dictation
 - [ ] Responses matched to learner level and confidence
 - [ ] Safe recovery when the learner does not understand
 - [ ] Pronunciation coaching within conversations
-- [ ] Optional animated-avatar conversations (2026-12-01: "Neo", a live lip-synced face, is under local evaluation; see `docs/operations/neo-avatar-demo.md`; 2026-12-03: QA-only Preview pilot, `docs/operations/neo-pilot.md`)
+- [ ] Optional animated-avatar conversations (2026-12-01: "Neo", a live lip-synced face, is under local evaluation; see `docs/operations/neo-avatar-demo.md`; 2026-12-03: QA-only Preview pilot, `docs/operations/neo-pilot.md`) 2026-12-06: the pilot covers Unit 1 of every language course with the demo's photo call (ElevenLabs voice, own face, name greeting).
 
 ### P8 dependency
 

@@ -2,7 +2,8 @@
 // practice after a unit's lessons. The server decides who may use it and how
 // often; this module only names the units that show the entry and its words.
 // No imports, so the vm-based tests can load it.
-export const NEO_PILOT_UNITS: readonly string[] = ['unit-1'];
+// Unit 1 of every language course (user go-ahead 2026-12-06); the server holds the same list.
+export const NEO_PILOT_UNITS: readonly string[] = ['unit-1', 'es-a1-unit-1', 'de-a1-unit-1', 'fr-a1-unit-1', 'pt-a1-unit-1', 'it-a1-unit-1'];
 export type NeoStatus = { available: boolean; remaining: number; limit: number; reply_limit: number };
 type UnitLesson = { id: string; unit_id?: string };
 export const neoUnit = (lesson?: UnitLesson) => lesson?.unit_id && NEO_PILOT_UNITS.includes(lesson.unit_id) ? lesson.unit_id : '';
@@ -14,12 +15,12 @@ export function neoAfterLesson(lesson: UnitLesson, catalog: UnitLesson[]) {
 export const neoUnitNumber = (unitId: string) => unitId.match(/\d+/)?.[0] || '';
 export const NEO_COPY = {
   es: { chip: 'PRUEBA · NEO', title: 'Practica la Unidad {n} con Neo', button: 'Llamar a Neo', opening: 'Llamando…',
-    body: 'Neo es una IA. Conversa unos minutos en inglés sobre lo que aprendiste. No cambia tu progreso.',
+    body: 'Neo es una IA. Te muestra fotos de la unidad y conversa contigo unos minutos sobre lo que aprendiste. No cambia tu progreso.',
     left: 'Te quedan {remaining} de {limit} conversaciones esta semana.', none: 'Ya usaste tus {limit} conversaciones de esta semana.',
     note: 'Neo necesita tu micrófono.',
     error: 'No pudimos abrir a Neo. Revisa tu conexión e inténtalo otra vez.' },
   en: { chip: 'TRIAL · NEO', title: 'Practice Unit {n} with Neo', button: 'Call Neo', opening: 'Calling…',
-    body: 'Neo is an AI. Talk for a few minutes in English about what you learned. It does not change your progress.',
+    body: 'Neo is an AI. He shows you photos from the unit and talks with you for a few minutes about what you learned. It does not change your progress.',
     left: 'You have {remaining} of {limit} conversations left this week.', none: 'You have used your {limit} conversations this week.',
     note: 'Neo needs your microphone.',
     error: 'We couldn’t open Neo. Check your connection and try again.' },

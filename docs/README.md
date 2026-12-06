@@ -27,7 +27,7 @@ Durable project knowledge is organized by purpose. Application and tool-specific
 - [Liam review verification](qa/lesson-practice-poc.md): local evidence and device checks.
 - [Lesson dictation](operations/lesson-dictation.md): optional end-of-lesson dictation, photo reading through OpenRouter, limits and switches.
 - [Neo avatar demo](operations/neo-avatar-demo.md): local comparison of two live lip-synced faces for the Neo conversation avatar.
-- [Neo pilot](operations/neo-pilot.md): QA-only Preview pilot of Neo conversations for English A1 Unit 1; access, limits and Render settings.
+- [Neo pilot](operations/neo-pilot.md): QA-only Preview pilot of Neo photo calls for Unit 1 of every language course; access, limits and Render settings.
 
 - [Web/backend deployment](operations/deploy.md): Vercel and backend deployment notes.
 - [Clerk account setup](operations/learner-accounts.md): identity keys, hosted environments, callbacks and deletion webhook.
