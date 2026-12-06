@@ -55,7 +55,6 @@ def prepare_courses():
                            lambda: voice_bridge.course_instructions(variables, deck, course)]
             for build in builds:
                 build()
-            state.setdefault("ready_courses", set()).add(course)
         except Exception as error:  # the call itself reports it again if it is still wrong then
             print(f"Could not prepare the {course} course: {error}", flush=True)
     print("Other courses ready.", flush=True)
@@ -172,9 +171,7 @@ async def config():
                        "default_avatar": os.getenv("LIVEAVATAR_AVATAR_ID", "")},
         "simli": {"missing": missing("simli"), "faces": neo.SIMLI_FACES,
                   # Other voices for the same face; each needs its own key.
-                  # Only the courses whose rules are ready: the others could not start a call.
-                  "courses": [item for item in courses.listing()
-                              if item["id"] == "en" or item["id"] in state.get("ready_courses", ())],
+                  "courses": courses.listing(),
                   "engines": [{"id": "elevenlabs", "name": "ElevenLabs (today's Neo)", "cost": neo.COST_PER_MINUTE["simli"]}]
                   + ([{"id": name, "name": engine["name"], "cost": neo.ENGINE_COST_PER_MINUTE[name],
                        "missing": [] if os.getenv(engine["key"]) else [engine["key"]]}

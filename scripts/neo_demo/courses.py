@@ -190,6 +190,15 @@ def rewritten(template: str, course: str, needed: tuple = HYBRID_MARKS) -> str:
                         headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=300,
                         json={"contents": [{"role": "user", "parts": [{"text": task}]}], "generationConfig": {"temperature": 0.2}})
     if answer.status_code != 200:
+        # The rewriting model cannot be reached (no credit): rather than no call at all, use the newest earlier
+        # rewrite of the same kind of rules. It lacks the latest rule changes; the one that matters most is added.
+        earlier = sorted(neo.CACHE_DIR.glob(f"rules-{course}-*.txt"), key=lambda path: path.stat().st_mtime, reverse=True)
+        for path in earlier:
+            text = path.read_text(encoding="utf-8")
+            if all(mark in text for mark in needed) and ("HEARD:" in text) == ("HEARD:" in template):
+                print(f"The {target} rules could not be rewritten ({answer.status_code}); using the earlier ones from {path.name}.", flush=True)
+                return text + (chr(10) + "- WHEN THE CALL ENDS. Do not count the learner's replies. The call ends only after the learner has "
+                               "answered about the photo with the highest number; until then, go on.")
         raise RuntimeError(f"Could not prepare the {target} rules: {answer.status_code} {answer.text[:200]}")
     text = "".join(part.get("text", "") for part in answer.json()["candidates"][0]["content"]["parts"]).strip()
     for mark in needed:
