@@ -417,19 +417,9 @@ class SimliPanel extends AgentPanel {
       : next ? this.photoIndex + 1 : -1;
     if (target <= this.photoIndex || target >= this.deck.length) return;
     this.cued = true;
-    this.photoAfter = target;
     const spokenAt = (next.index + next[0].length) / (this.rate || 14) * 1000 + 500; // the face plays a little behind
     // ElevenLabs sends the text before the sound: then the count starts when the sound does.
     if (this.turnStart) this.movePhoto(target, spokenAt); else this.pendingCue = { target, spokenAt };
-  }
-  // A quick model sometimes moved on in its head without saying the words that change the photo, and then
-  // described a photo the learner was not looking at. After each of Neo's turns he is told what is on screen.
-  tellPhoto() {
-    if (!this.deck?.length || this.socket?.readyState !== 1) return;
-    const index = Math.max(this.photoIndex, this.photoAfter ?? 0), item = this.deck[index], last = index >= this.deck.length - 1;
-    this.socket.send(JSON.stringify({ type: 'contextual_update', text:
-      `(Screen: the learner is looking at photo ${index + 1} of ${this.deck.length}: ${item.shows} Ask and correct about THIS photo only. ` +
-      (last ? 'It is the last photo.' : `The screen changes ONLY when you say exactly "${this.cueWord}"; until you say it, photo ${index + 1} stays.`) + ')' }));
   }
   movePhoto(target, spokenAt) {
     clearTimeout(this.photoTimer);
@@ -456,7 +446,7 @@ class SimliPanel extends AgentPanel {
       setTimeout(() => { if (active === this) this.stop('Neo said goodbye. Call ended.', 'ok'); }, Math.max(0, left) + 1200);
       return;
     }
-    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; if (!this.photoTool) { this.cue(text); this.tellPhoto(); } this.cued = false; this.turnChars = text.length; 
+    if (message.type === 'agent_response') { const text = dig(message, 'agent_response') || ''; if (!this.photoTool) this.cue(text); this.cued = false; this.turnChars = text.length; 
       // A bridged voice cannot hang up by itself: once Neo has said his goodbye and it has been heard, the call ends.
       if (this.photoTool && /\bgoodbye\b\W*$/i.test(text) && this.deck?.length && this.photoIndex >= this.deck.length - 1) {
         const left = this.turnStart ? this.turnStart + this.turnBytes / 32 - performance.now() : 0;
@@ -478,7 +468,7 @@ class SimliPanel extends AgentPanel {
   }
   async openSession() {
     const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true, course: this.course.value || 'en' });
-    this.deck = session.photos || []; this.cueWord = session.photo_cue || ''; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.photoAfter = 0; this.showPhoto();
+    this.deck = session.photos || []; this.cueWord = session.photo_cue || ''; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
     return session;
   }
   async openFace(session) {
