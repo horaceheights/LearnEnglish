@@ -28,6 +28,8 @@ OPEN_AGENTS: set[str] = set()
 # Published stock faces, so the demo needs no paid custom avatar.
 LIVEAVATAR_SANDBOX_AVATAR = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a"  # "Wayne": free, ~1 minute sessions
 SIMLI_FACES = [
+    # Neo's own face: a fictional person generated for this project, built on Simli 2026-12-05 (Trinity-2).
+    {"id": "839a3ee0-bb47-4ed7-b578-08962abd1c9b", "name": "Neo (our own face)"},
     {"id": "a36d66df-a23d-4569-996b-d0e990019857", "name": "Lukas"},
     {"id": "14c60d62-6ebf-424d-b626-1f4f91c33b04", "name": "Anna"},
     {"id": "f735e62c-dce7-4c0b-8e85-1c7e21774c45", "name": "Sara"},
