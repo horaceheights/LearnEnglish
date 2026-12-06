@@ -228,6 +228,11 @@ HD_VOICES = {"en-US": "en-US-Andrew:DragonHDLatestNeural", "de-DE": "de-DE-Flori
              "fr-FR": "fr-FR-Remy:DragonHDLatestNeural"}
 HD_SETTINGS = " parameters='temperature=1.0;enhancePronunciation=true'"
 NATIVE_VOICES = {"es-MX": "es-MX-JorgeMultilingualNeural", "en-US": "en-US-Andrew:DragonHDLatestNeural"}
+# Each voice came with its own silence before and after, so a change of voice paused about 0.4 s: twice a normal
+# pause between sentences. With these edges the change takes about as long as a full stop.
+VOICE_EDGES = "<mstts:silence type='Leading-exact' value='60ms'/><mstts:silence type='Tailing-exact' value='60ms'/>"
+# Measured against Andrew HD: Jorge was about 3 dB louder and lower in pitch.
+NATIVE_LEVEL = ("-30%", "+8%")
 
 
 def speech_markup(text: str, course: str, mode: str = "azure") -> str:
@@ -257,20 +262,27 @@ def speech_markup(text: str, course: str, mode: str = "azure") -> str:
             return f"<mstts:express-as style='excited'>{inner}</mstts:express-as>"
         return inner
 
-    parts = []
-    for kind, chunk in pieces(text):
+    parts, stretches = [], pieces(text)
+    for index, (kind, chunk) in enumerate(stretches):
         locale = helper if kind == "help" else target
         inner = words(chunk, locale)
         tagged = f"<lang xml:lang='{locale}'>{inner}</lang>" if kind == "help" or course != "en" else inner
         other = NATIVE_VOICES.get(locale) if mode == "azureduo" and locale != target else None
+        # "He is studying <es>y</es> They are talking": a joining word between two quoted phrases stays with
+        # the main voice; handing one word to the other voice and back sounded chopped.
+        if other and 0 < index < len(stretches) - 1 and len(chunk.split()) == 1 and len(chunk) <= 3:
+            other = None
         if other:
             extra = HD_SETTINGS if "DragonHD" in other else ""
-            parts.append(f"<voice name='{other}'{extra}>{glad(chunk, locale, f'<lang xml:lang={chr(39)}{locale}{chr(39)}>{inner}</lang>')}</voice>")
+            if "DragonHD" not in other:  # the plain voices take a level and pitch; this one was louder and deeper
+                inner = f"<prosody volume='{NATIVE_LEVEL[0]}' pitch='{NATIVE_LEVEL[1]}'>{inner}</prosody>"
+            parts.append(f"<voice name='{other}'{extra}>{VOICE_EDGES}{glad(chunk, locale, f'<lang xml:lang={chr(39)}{locale}{chr(39)}>{inner}</lang>')}</voice>")
         else:
-            parts.append(f"<voice name='{voice}'{settings}>{glad(chunk, locale, tagged)}</voice>")
+            edges = VOICE_EDGES if mode == "azureduo" else ""
+            parts.append(f"<voice name='{voice}'{settings}>{edges}{glad(chunk, locale, tagged)}</voice>")
     # Neighbouring stretches of the same voice share one voice element, so they are spoken as one flow.
     body = " ".join(parts)
-    body = re.sub(r"</voice> <voice name='([^']+)'([^>]*)>", lambda m: " " if body_prev(body, m) == (m.group(1), m.group(2)) else m.group(0), body)
+    body = re.sub(r"</voice> <voice name='([^']+)'([^>]*)>(?:<mstts:silence[^>]*/>)*", lambda m: " " if body_prev(body, m) == (m.group(1), m.group(2)) else m.group(0), body)
     return f"<speak version='1.0' xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang='{target}'>{body}</speak>"
 
 
