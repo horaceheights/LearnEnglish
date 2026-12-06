@@ -80,6 +80,7 @@
       <figure class="photo" data-photo hidden><img alt="Lesson photo the learner sees"><figcaption></figcaption></figure></div>
     <div class="row">
       <label>Course<select data-course></select></label>
+      <label>Help language<select data-help></select></label>
       <label>Talks with<select data-engine></select></label>
     </div>
     <div class="row">
@@ -140,6 +141,12 @@ function dig(value, key) {
   if (typeof value[key] === 'string') return value[key];
   for (const child of Object.values(value)) { const found = dig(child, key); if (found !== undefined) return found; }
   return undefined;
+}
+
+// A course in its first help language is sent by its own name; in another one as "fr+en".
+function courseKey(course, help) {
+  const id = course.value || 'en';
+  return !help || help.selectedIndex <= 0 ? id : `${id}+${help.value}`;
 }
 
 function fill(select, items, first) {
@@ -392,7 +399,7 @@ class SimliPanel extends AgentPanel {
     super(id);
     this.engine = this.root.querySelector('[data-engine]');
     this.engine.onchange = () => this.applyEngine();
-    this.course = this.root.querySelector('[data-course]');
+    this.course = this.root.querySelector('[data-course]'); this.help = this.root.querySelector('[data-help]');
     this.photo = this.root.querySelector('[data-photo]');
   }
   // Lesson photos: the server picks them and tells Neo what each shows; Neo says "Next photo." to move on.
@@ -469,7 +476,7 @@ class SimliPanel extends AgentPanel {
     if (!active) this.say(missing.length ? 'Missing in backend/.env: ' + missing.join(', ') : 'Ready.', missing.length ? 'bad' : '');
   }
   async openSession() {
-    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true, course: this.course.value || 'en' });
+    const session = await post('/session/simli', { face_id: this.face.value, engine: this.engine.value, photos: true, course: courseKey(this.course, this.help) });
     this.deck = session.photos || []; this.cueWord = session.photo_cue || ''; this.photoTool = Boolean(session.photo_tool); this.photoIndex = 0; this.showPhoto();
     return session;
   }
@@ -551,6 +558,9 @@ try {
   fill(panels.simli.face, config.simli.faces);
   fill(panels.simli.engine, config.simli.engines);
   fill(panels.simli.course, config.simli.courses);
+  // The help language is its own choice; each course lists the ones it can be taken in.
+  const helps = () => fill(panels.simli.help, config.simli.courses.find((course) => course.id === panels.simli.course.value)?.help || []);
+  panels.simli.course.onchange = helps; helps();
   if (config.simli.engines.some((engine) => engine.id === 'gemini')) panels.simli.engine.value = 'gemini';
   if (!config.simli.missing.length) panels.simli.applyEngine();
   fill(panels.head.face, config.head.faces);

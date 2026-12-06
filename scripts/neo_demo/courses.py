@@ -6,6 +6,7 @@ unit content, photos, voice, opening line and classroom phrases. Local evaluatio
 from __future__ import annotations
 
 import json
+import os
 import random
 
 import neo_common as neo
@@ -67,11 +68,75 @@ COURSES = {
             "Dis-le avec moi": "Dilo conmigo.", "Essaie encore": "Intenta otra vez.", "On dit": "Se dice:",
         },
     },
+    "pt": {
+        "name": "Portuguese (help in Spanish)", "catalog": "pt-a1-course.json", "unit": "pt-a1-unit-1",
+        "target": ("Brazilian Portuguese", "pt", "pt-BR"), "help": ("Spanish", "es", "es-MX"),
+        "says": "Se diz:", "azure_voice": "pt-BR-MacerioMultilingualNeural", "goodbye": "Tchau!", "cue": "Próxima foto.",
+        "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en portugués. Si necesitas ayuda, "
+                    "yo te ayudo en español.</es> Você está pronto? <es>¿Listo?</es>"),
+        "glossary": {
+            "Olhe esta foto": "Mira esta foto.", "Olhe esta": "Mira esta.", "Uma foto nova": "Una foto nueva.",
+            "Mais uma vez": "Una vez más.", "Mais uma": "Otra más.", "Agora você": "Ahora tú.",
+            "Diga comigo": "Dilo conmigo.", "Tente de novo": "Intenta otra vez.", "Se diz": "Se dice:",
+        },
+    },
+    "it": {
+        "name": "Italian (help in Spanish)", "catalog": "it-a1-course.json", "unit": "it-a1-unit-1",
+        "target": ("Italian", "it", "it-IT"), "help": ("Spanish", "es", "es-MX"),
+        "says": "Si dice:", "azure_voice": "it-IT-GiuseppeMultilingualNeural", "goodbye": "Ciao!", "cue": "Prossima foto.",
+        "opening": ("<es>¡Hola! Soy Neo, tu compañero de práctica con inteligencia artificial. Hoy repasamos la Unidad 1: "
+                    "personas, familia y acciones. Te muestro unas fotos y te pregunto en italiano. Si necesitas ayuda, "
+                    "yo te ayudo en español.</es> Sei pronto? <es>¿Listo?</es>"),
+        "glossary": {
+            "Guarda questa foto": "Mira esta foto.", "Guarda questa": "Mira esta.", "Una foto nuova": "Una foto nueva.",
+            "Ancora una volta": "Una vez más.", "Un'altra": "Otra más.", "Tocca a te": "Ahora tú.",
+            "Dillo con me": "Dilo conmigo.", "Riprova": "Intenta otra vez.", "Si dice": "Se dice:",
+        },
+    },
 }
 
 
+# The help language is its own choice. A course with another help language than its first one is one more entry,
+# "fr+en": the same unit and photos, with the opening, the classroom translations and the rules in that language.
+HELP_NAMES = {"es": "Spanish", "en": "English"}
+ENGLISH_HELP = {
+    "Mira esta foto.": "Look at this photo.", "Mira esta.": "Look at this one.", "Mira.": "Look.",
+    "Una foto nueva.": "A new photo.", "Otra más.": "Another one.", "Ahora tú.": "Now you.", "Dilo conmigo.": "Say it with me.",
+    "Una vez más.": "One more time.", "Intenta otra vez.": "Try again.", "Se dice:": "We say:",
+}
+SPANISH_NAMES = {"alemán": "German", "francés": "French", "portugués": "Portuguese", "italiano": "Italian"}
+
+
+def _english_help(key: str) -> dict:
+    """The course `key` (help in Spanish) with English as the help language."""
+    import re
+    base = dict(COURSES[key])
+    ready = re.search(r"</es>\s*(.+?)\s*<es>", base["opening"]).group(1)
+    language = next(english for spanish, english in SPANISH_NAMES.items() if spanish in base["opening"])
+    people = "people and actions" if "personas y acciones" in base["opening"] else "people, family and actions"
+    base["help"] = ("English", "en", "en-US")
+    base["opening"] = (f"<es>Hi! I'm Neo, your AI practice partner. Today we review Unit 1: {people}. I'll show you some photos "
+                       f"and ask you in {language}. If you need help, I'll help you in English.</es> {ready} <es>Are you ready?</es>")
+    base["glossary"] = {phrase: ENGLISH_HELP[spanish] for phrase, spanish in base["glossary"].items()}
+    return base
+
+
+for _key in ("de", "fr", "pt", "it"):
+    COURSES[f"{_key}+en"] = _english_help(_key)
+for _key, _course in COURSES.items():
+    _course["name"] = _course["name"].split(" (")[0]
+
+
 def listing() -> list[dict]:
-    return [{"id": key, "name": course["name"]} for key, course in COURSES.items()]
+    """The courses to choose from, each with the help languages it can be taken in (its first one first)."""
+    out = []
+    for key, course in COURSES.items():
+        if "+" in key:
+            continue
+        helps = [course["help"][1]] + [other.split("+")[1] for other in COURSES if other.startswith(key + "+")]
+        out.append({"id": key, "name": course["name"], "help": [{"id": code, "name": HELP_NAMES[code]} for code in helps]})
+    return out
 
 
 def lessons(course: str) -> list[dict]:
@@ -231,14 +296,20 @@ def agent_body(course: str) -> dict:
                 + "\n" + neo.VOICE_STYLE)
     prompt = rewritten(template, course, needed=("{{unit_content}}", "{cue}")).replace("{cue}", config["cue"])
     prompt = prompt.replace("<es>", "").replace("</es>", "")  # this voice would read the marks aloud
+    if course != "en":
+        # The one line the rewrite leaves in English lists the classroom phrases: here it gets the course's own.
+        import re
+        phrases = ", ".join(f'"{phrase}!"' for phrase in config["glossary"])
+        prompt = re.sub(r"Use ONLY these classroom phrases, exactly: .*?(?= Their )",
+                        lambda _: "Use ONLY these classroom phrases, exactly: " + phrases + ".", prompt)
     agent = body["conversation_config"]["agent"]
     body["name"] = agent_name(course)
     agent["prompt"]["prompt"] = prompt
     agent["first_message"] = spoken(config["opening"])
     agent["language"] = config["target"][1]
-    # Only the multilingual models speak an agent that is not set to English; English keeps its own voice model.
-    if course != "en":
-        body["conversation_config"]["tts"]["model_id"] = "eleven_flash_v2_5"
+    # Every course speaks with the English course's voice model (eleven_v4_turbo). The older multilingual model
+    # used here before spoke the Spanish help with an American accent and read French like Spanish.
+    body["conversation_config"]["tts"]["model_id"] = os.getenv("NEO_DEMO_TTS_MODEL") or "eleven_v4_turbo"
     return body
 
 
