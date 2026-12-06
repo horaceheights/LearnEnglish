@@ -39,8 +39,8 @@
   .callbar { position:absolute; left:0; right:0; z-index:3; display:flex; align-items:center; color:#fff; pointer-events:none; }
   .callbar.top { top:0; padding:12px 16px 26px; justify-content:space-between; background:linear-gradient(rgba(0,0,0,.6), transparent); font-weight:600; }
   .callbar.top small { font-weight:400; opacity:.85; font-variant-numeric:tabular-nums; }
-  .callbar.bottom { bottom:0; padding:30px 16px 18px; justify-content:center; background:linear-gradient(transparent, rgba(0,0,0,.6)); }
-  .callbar button { pointer-events:auto; width:62px; height:62px; border-radius:50%; padding:0; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.4); }
+  .callbar.bottom { bottom:0; padding:20px 16px 10px; justify-content:center; background:linear-gradient(transparent, rgba(0,0,0,.6)); }
+  .callbar button { pointer-events:auto; width:42px; height:42px; border-radius:50%; padding:0; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.4); }
   .callbar .call { background:#12a150; } .callbar .hang { background:#d92d20; }
   .stage.phone > span { padding:0 24px; text-align:center; }
   .stage [data-head] { position:absolute; inset:0; background:linear-gradient(#e9eef5, #c9d3e0); }
@@ -59,6 +59,12 @@
   .stat b { display:block; font-size:17px; font-variant-numeric:tabular-nums; } .stat span { font-size:11px; color:var(--muted); }
   .note { font-size:13px; color:var(--muted); margin:0; } .note.bad { color:var(--bad); } .note.ok { color:var(--ok); }
   .log { height:170px; overflow:auto; background:var(--bg); border-radius:9px; padding:8px 10px; font-size:14px; }
+  /* The call's transcript, on the call screen itself: over the bottom of the picture, above the hang-up button. It stays below Neo's chin: never over the face. */
+  .log.onscreen { position:absolute; left:10px; right:10px; bottom:60px; z-index:3; height:auto; max-height:27%; padding:8px 10px;
+    background:rgba(10,12,16,.55); color:#fff; border-radius:12px; font-size:13.5px; line-height:1.35; text-align:left;
+    scrollbar-width:thin; backdrop-filter:blur(3px); }
+  .log.onscreen:empty { display:none; }
+  .log.onscreen .you { color:#a9d1ff; } .log.onscreen .neo b { color:#ffc27a; } .log.onscreen p:last-child { margin-bottom:0; }
   .log p { margin:0 0 6px; } .log .you { color:var(--blue); } .log .neo b { color:var(--orange); }
   details { font-size:12px; color:var(--muted); } details pre { max-height:160px; overflow:auto; white-space:pre-wrap; word-break:break-word; margin:6px 0 0; }
   footer { max-width:1180px; margin:0 auto; padding:0 16px 24px; color:var(--muted); font-size:13px; }
@@ -93,8 +99,9 @@
     <h2>Simli <small>cheaper face</small></h2>
     <div class="stage phone"><span>Not started</span><video autoplay playsinline></video><audio autoplay></audio>
       <figure class="photo" data-photo hidden title="Tap to enlarge"><img alt="Lesson photo the learner sees"><figcaption></figcaption></figure>
+      <div class="log onscreen" data-log></div>
       <div class="callbar top"><span>Neo</span><small data-calltime>0:00</small></div>
-      <div class="callbar bottom"><button class="call" data-call title="Call Neo" disabled><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><button class="hang" data-hang title="Hang up" hidden><svg style="transform:rotate(135deg)" viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button></div></div>
+      <div class="callbar bottom"><button class="call" data-call title="Call Neo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><button class="hang" data-hang title="Hang up" hidden><svg style="transform:rotate(135deg)" viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button></div></div>
     <div class="row">
       <label>Your name<input data-name maxlength="30" placeholder="Neo greets you by it" autocomplete="off"></label>
       <label>Course<select data-course></select></label>
@@ -114,7 +121,6 @@
       <div class="stat"><b data-delay>–</b><span>reply delay</span></div>
       <div class="stat"><b data-replies>0</b><span>your replies</span></div>
     </div>
-    <div class="log" data-log></div>
     <details><summary>Raw events</summary><pre data-raw></pre></details>
   </section>
   <section id="head">
@@ -230,6 +236,7 @@ class Panel {
   }
   say(text, kind = '') { this.note.textContent = text; this.note.className = 'note ' + kind; }
   line(who, text) {
+    text = String(text || '').replace(/\[[^\]]{1,24}\]/g, ' ').replace(/\s+/g, ' ').trim();  // voice directions such as [happy] are not words
     if (!text) return;
     const row = document.createElement('p'); row.className = who;
     const name = document.createElement('b'); name.textContent = who === 'you' ? 'You: ' : 'Neo: ';

@@ -289,6 +289,21 @@ def agent_name(course: str) -> str:
     return neo.agent_name("simli") if course == "en" else f"{neo.agent_name('simli')} [{course}]"
 
 
+# Added after the rewrite, in every course, so it needs no new rewrite. Approved 2026-12-06 after a French call
+# in which "Ils sont les parents" and "Elle est la mère" were corrected to "ce sont" / "c'est" five times.
+ACCEPT_RULE = (
+    "- ACCEPT WHAT A NATIVE SPEAKER WOULD UNDERSTAND AS RIGHT. This rule comes before the slips rule. An answer that is true "
+    "for the photo and that people really say in {target} is a RIGHT answer, even when the lesson says it another way: "
+    "praise it and repeat it as the learner said it. You may then say the lesson's way once, as one more way to say it, "
+    "but never with \"almost\", never as a mistake, and never ask the learner to say it again. This covers answering with "
+    "the pronoun and the verb where the lesson uses another opening (French \"Ils sont les parents\" or \"Elle est la "
+    "mère\" where the lesson says \"Ce sont\" or \"C'est\", and the same kind of choice in any language), and a true "
+    "answer that names what is in the photo one by one (\"the bird, the cat and the dog\") where the lesson has one word "
+    "for them (\"pets\"). Only a sentence a native speaker would hear as plainly wrong is a slip. If the learner says "
+    "that their answer was also correct, agree, say it was fine, and go on to the next question."
+)
+
+
 def agent_body(course: str) -> dict:
     """The ElevenLabs demo agent for another course: same settings, its own rules, opening line and language.
 
@@ -307,6 +322,7 @@ def agent_body(course: str) -> dict:
         phrases = ", ".join(f'"{phrase}!"' for phrase in config["glossary"])
         prompt = re.sub(r"Use ONLY these classroom phrases, exactly: .*?(?= Their )",
                         lambda _: "Use ONLY these classroom phrases, exactly: " + phrases + ".", prompt)
+    prompt += "\n" + ACCEPT_RULE.replace("{target}", config["target"][0])
     agent = body["conversation_config"]["agent"]
     body["name"] = agent_name(course)
     agent["prompt"]["prompt"] = prompt
