@@ -51,7 +51,9 @@ COST_PER_MINUTE = {"liveavatar": 0.17, "simli": 0.09, "head": 0.08}
 # ElevenLabs' own timing on the same spoken call, 2026-12-06 (sound after the learner stops): deepseek-v41-flash (the app's
 # "Neo pilot") 0.6 s but it broke the photo rules; gemini-3.5-flash-lite 1.0 s; gpt-6-luna 1.4 s; gemini-3.8-flash 1.6 s
 # (up to 7 s in the user's calls); claude-haiku-5-5 2.1 s.
-APP_LLM = "gemini-3.5-flash-lite"
+# The quicker ones did not hold up: 3.5-flash-lite moved on without the photo cue, laughed on every turn, said
+# sentences twice and once failed to answer at all. 3.8 Flash is the quickest that followed the rules.
+APP_LLM = "gemini-3.8-flash"
 ENGINE_COST_PER_MINUTE = {"gemini": 0.03, "openai": 0.03, "hybrid": 0.025, "hybridquick": 0.025, "hybridhd": 0.027, "hybridduo": 0.027}
 
 PROMPT = """You are Neo, the friendly AI conversation partner of the Neoglot language app.
@@ -263,9 +265,9 @@ def agent_name(provider: str) -> str:
 def agent_body(provider: str, variables: dict) -> dict:
     """ElevenLabs agent definition. The voice model is left to the account default unless set."""
     audio_format = AGENT_FORMATS[provider]
-    # The quickest brain that still kept the photo rules; see APP_LLM.
+    # The quickest brain that kept the photo rules; see APP_LLM.
     prompt = {"prompt": PROMPT, "llm": os.getenv("NEO_DEMO_LLM") or APP_LLM,
-              "reasoning_effort": None, "temperature": 0.9}
+              "reasoning_effort": "low", "temperature": 0.9}
     tts = {"voice_id": os.getenv("NEO_DEMO_VOICE_ID") or voices()[0]["id"],
            "agent_output_audio_format": audio_format}
     if os.getenv("NEO_DEMO_TTS_MODEL"):
