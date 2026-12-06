@@ -267,7 +267,10 @@ def agent_body(provider: str, variables: dict) -> dict:
     audio_format = AGENT_FORMATS[provider]
     # The quickest brain that kept the photo rules; see APP_LLM.
     prompt = {"prompt": PROMPT, "llm": os.getenv("NEO_DEMO_LLM") or APP_LLM,
-              "reasoning_effort": "low", "temperature": 0.9}
+              "reasoning_effort": "low", "temperature": 0.9,
+              # When this model stalls, ElevenLabs waits this long before a backup model answers. At the default
+              # 4 s those replies took about 6 s; the model's first word normally comes after 1 to 1.6 s.
+              "cascade_timeout_seconds": 2.5}
     tts = {"voice_id": os.getenv("NEO_DEMO_VOICE_ID") or voices()[0]["id"],
            "agent_output_audio_format": audio_format}
     if os.getenv("NEO_DEMO_TTS_MODEL"):
