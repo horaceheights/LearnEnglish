@@ -584,8 +584,11 @@ try {
   const call = simli.querySelector('[data-call]'), hang = simli.querySelector('[data-hang]'), name = simli.querySelector('[data-name]');
   const photo = simli.querySelector('[data-photo]'), clock = simli.querySelector('[data-time]');
   call.onclick = () => start.click(); hang.onclick = () => stop.click(); photo.onclick = () => photo.classList.toggle('big');
+  // Watch only Start and Stop: watching the call buttons too made this run without end and froze the page.
   const buttons = () => { call.disabled = start.disabled; call.hidden = !stop.disabled; hang.hidden = stop.disabled; };
-  new MutationObserver(buttons).observe(simli, { attributes: true, subtree: true, attributeFilter: ['disabled'] }); buttons();
+  const watch = new MutationObserver(buttons);
+  for (const button of [start, stop]) watch.observe(button, { attributes: true, attributeFilter: ['disabled'] });
+  buttons();
   new MutationObserver(() => { simli.querySelector('[data-calltime]').textContent = clock.textContent; }).observe(clock, { childList: true, characterData: true, subtree: true });
   name.value = localStorage.getItem('neo-demo-name') || ''; name.oninput = () => localStorage.setItem('neo-demo-name', name.value.trim());
   if (config.simli.engines.some((engine) => engine.id === 'gemini')) panels.simli.engine.value = 'gemini';
