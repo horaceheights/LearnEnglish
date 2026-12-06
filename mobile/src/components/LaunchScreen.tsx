@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { deviceHelpLanguage } from '../learnerLanguages';
-import { colors, radii, spacing } from '../theme';
+import { colors, radii, spacing, typography } from '../theme';
 import { AppText } from '../ui';
 import { ui } from '../uiText';
-import { GreetingCycle } from './GreetingCycle';
+import { GreetingCycle, startGreetingsAt } from './GreetingCycle';
 
 // The two bubbles and their overlap are drawn on one 952x608 canvas, so the
 // three pictures stack exactly and can move on their own.
@@ -17,14 +17,38 @@ const WORDMARK = require('../../assets/launch/wordmark.png');
 const MARK_RATIO = 608 / 952;
 const WORD_RATIO = 304 / 1038;
 
-const INTRO_MS = 1500;
+// The opening took 1.5 s at first and was over before it could be watched
+// (user review 2026-12-05). It now takes 2.4 s and the finished scene stays
+// another 0.8 s, long enough to see "Hello" turn into the next language.
+const INTRO_MS = 2400;
+const SETTLE_MS = 800;
 const BREATH_MS = 1800;
+// The share of the opening after which the greeting comes in.
+const GREETING_AT = 0.62;
 
 // The cold start shows this screen from several gates in a row (fonts, update
 // check, lesson images, account). They share one clock, so the next gate
 // carries the opening on instead of playing it again.
 let introStartedAt: number | null = null;
 const introProgress = () => (introStartedAt === null ? 0 : Math.min(1, (Date.now() - introStartedAt) / INTRO_MS));
+const launchTimeLeft = () => (introStartedAt === null ? 0 : Math.max(0, introStartedAt + INTRO_MS + SETTLE_MS - Date.now()));
+
+/**
+ * True while the opening has not played through. The first screen after a
+ * cold start waits for it, so a phone that is ready early still shows the
+ * whole opening instead of a flash. It holds once: every later launch screen,
+ * and anyone who asked for reduced motion, gets no wait.
+ */
+export function useLaunchHold() {
+  const reduceMotion = useReducedMotion();
+  const [held, setHeld] = useState(() => launchTimeLeft() > 0);
+  useEffect(() => {
+    if (!held) return undefined;
+    const timer = setTimeout(() => setHeld(false), launchTimeLeft());
+    return () => clearTimeout(timer);
+  }, [held]);
+  return held && !reduceMotion;
+}
 
 // The sound wave under the name: dots at the ends, tall bars in the middle.
 const WAVE = Array.from({ length: 31 }, (_, index) => {
@@ -54,7 +78,11 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
   const breath = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (introStartedAt === null) introStartedAt = Date.now();
+    if (introStartedAt === null) {
+      introStartedAt = Date.now();
+      // "Hello" is the word on screen when the greeting comes in.
+      startGreetingsAt(introStartedAt + GREETING_AT * INTRO_MS);
+    }
     intro.stopAnimation();
     breath.stopAnimation();
     if (reduceMotion) {
@@ -88,7 +116,7 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
     inputRange: [start, start + (end - start) * 0.25, start + (end - start) * 0.5, start + (end - start) * 0.75, end],
     outputRange: [from, from + (to - from) * 0.58, from + (to - from) * 0.875, from + (to - from) * 0.984, to],
   });
-  const lensPop = intro.interpolate({ extrapolate: 'clamp', inputRange: [0.26, 0.38, 0.48], outputRange: [0.6, 1.1, 1] });
+  const lensPop = intro.interpolate({ extrapolate: 'clamp', inputRange: [0.22, 0.33, 0.42], outputRange: [0.6, 1.1, 1] });
 
   // A short window (a phone on its side) gets a smaller logo and no greeting.
   const compact = height < 520;
@@ -109,17 +137,17 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
           <Animated.Image
             resizeMode="contain"
             source={BUBBLE_LEFT}
-            style={[styles.layer, { opacity: part(0, 1, 0, 0.14), transform: [{ translateX: part(-64, 0, 0, 0.34) }] }]}
+            style={[styles.layer, { opacity: part(0, 1, 0, 0.12), transform: [{ translateX: part(-64, 0, 0, 0.3) }] }]}
           />
           <Animated.Image
             resizeMode="contain"
             source={BUBBLE_RIGHT}
-            style={[styles.layer, { opacity: part(0, 1, 0, 0.14), transform: [{ translateX: part(64, 0, 0, 0.34) }] }]}
+            style={[styles.layer, { opacity: part(0, 1, 0, 0.12), transform: [{ translateX: part(64, 0, 0, 0.3) }] }]}
           />
           <Animated.Image
             resizeMode="contain"
             source={LENS}
-            style={[styles.layer, { opacity: part(0, 1, 0.26, 0.38), transform: [{ scale: lensPop }] }]}
+            style={[styles.layer, { opacity: part(0, 1, 0.22, 0.33), transform: [{ scale: lensPop }] }]}
           />
         </View>
         <Animated.Image
@@ -127,12 +155,12 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
           source={WORDMARK}
           style={{
             height: Math.round(wordWidth * WORD_RATIO),
-            opacity: part(0, 1, 0.38, 0.6),
-            transform: [{ translateY: part(16, 0, 0.38, 0.64) }],
+            opacity: part(0, 1, 0.32, 0.5),
+            transform: [{ translateY: part(16, 0, 0.32, 0.54) }],
             width: wordWidth,
           }}
         />
-        <Animated.View style={[styles.wave, { opacity: part(0, 1, 0.56, 0.76), transform: [{ scaleX: part(0.2, 1, 0.56, 0.8) }] }]}>
+        <Animated.View style={[styles.wave, { opacity: part(0, 1, 0.44, 0.6), transform: [{ scaleX: part(0.2, 1, 0.44, 0.64) }] }]}>
           {WAVE.map((barHeight, index) => (
             <Animated.View
               key={index}
@@ -152,17 +180,24 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
             />
           ))}
         </Animated.View>
-        {textReady ? (
-          <Animated.View style={[styles.tagline, { opacity: part(0, 1, 0.7, 0.92), transform: [{ translateY: part(8, 0, 0.7, 0.92) }] }]}>
+        {/* The room for the text is kept before the typeface arrives, so the logo never jumps. */}
+        <Animated.View style={[styles.tagline, { opacity: part(0, 1, 0.54, 0.7), transform: [{ translateY: part(8, 0, 0.54, 0.7) }] }]}>
+          {textReady ? (
             <AppText align="center" color={colors.ink.secondary} variant="heading">
               {sentencePerLine(ui(deviceHelpLanguage(), 'Aprende idiomas. Habla con confianza.'))}
             </AppText>
+          ) : null}
+        </Animated.View>
+        {compact ? null : (
+          <Animated.View
+            style={[styles.greeting, { opacity: part(0, 1, GREETING_AT, 0.8), transform: [{ translateY: part(12, 0, GREETING_AT, 0.8) }] }]}
+          >
+            {textReady ? <GreetingCycle variant="display" /> : null}
           </Animated.View>
-        ) : null}
+        )}
       </View>
       {textReady ? (
         <Animated.View style={[styles.foot, compact ? styles.footCompact : null, { opacity: part(0, 1, 0.84, 1) }]}>
-          {compact ? null : <GreetingCycle />}
           <AppText align="center" color={colors.ink.muted} variant="caption">{label}</AppText>
         </Animated.View>
       ) : null}
@@ -186,8 +221,10 @@ const styles = StyleSheet.create({
   layer: { height: '100%', left: 0, position: 'absolute', top: 0, width: '100%' },
   wave: { alignItems: 'center', flexDirection: 'row', gap: 3, height: 30, marginTop: spacing.xs },
   bar: { backgroundColor: colors.brand.wave, borderRadius: 2, width: 3 },
-  tagline: { marginTop: spacing.lg },
-  foot: { alignSelf: 'stretch', bottom: spacing.xxl + spacing.lg, gap: spacing.sm, left: 0, position: 'absolute', right: 0 },
+  tagline: { marginTop: spacing.lg, minHeight: 2 * typography.heading.lineHeight },
+  // "Hello" in the middle of the screen, in the large size (user review 2026-12-05).
+  greeting: { alignSelf: 'stretch', marginTop: spacing.xl, minHeight: typography.display.lineHeight },
+  foot: { alignSelf: 'stretch', bottom: spacing.xxl + spacing.lg, left: 0, position: 'absolute', right: 0 },
   footCompact: { bottom: spacing.md },
   backdrop: { bottom: 0, left: 0, overflow: 'hidden', position: 'absolute', right: 0, top: 0 },
   shape: { borderRadius: radii.pill, position: 'absolute' },

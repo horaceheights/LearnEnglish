@@ -149,7 +149,7 @@ import type { LearnerProfile, Lesson, LessonCard } from '../types';
 
 const SUCCESS_CHIME = require('../../assets/sfx/person-found-v2.mp3');
 const TRY_AGAIN_CUE = require('../../assets/sfx/try-again-v3.mp3');
-const HEADER_BRAND_LOGO = require('../../assets/neoglot-header-logo.png');
+const HEADER_BRAND_LOGO = require('../../assets/neoglot-logo-trimmed.png');
 const SUCCESS_CHIME_VOLUME = 0.4;
 const TRY_AGAIN_CUE_VOLUME = 0.35;
 void Promise.all([preload(SUCCESS_CHIME), preload(TRY_AGAIN_CUE)]).catch((preloadError) => {
@@ -264,9 +264,9 @@ function LessonBrandMark({
       <Image
         accessible={false}
         accessibilityIgnoresInvertColors
-        resizeMode="cover"
+        resizeMode="contain"
         source={HEADER_BRAND_LOGO}
-        style={styles.brandLogoImage}
+        style={[styles.brandLogoImage, centeredWidth ? styles.brandLogoCentered : null]}
       />
     </Pressable>
   );
@@ -4132,7 +4132,10 @@ const styles = StyleSheet.create({
   heroNavigation: { alignItems: 'center', flexDirection: 'row', gap: 7 },
   logoPill: { height: 50, overflow: 'hidden', width: 205 },
   logoPillCompact: { height: 40, width: 165 },
-  brandLogoImage: { height: '100%', width: '100%' },
+  // The logo is twice as wide as tall. It fills the box's height: next to the back
+  // button when the header is a row, in the middle of the box when it is centred.
+  brandLogoImage: { alignSelf: 'flex-start', aspectRatio: 2, height: '100%' },
+  brandLogoCentered: { alignSelf: 'center' },
   backButton: { alignItems: 'center', backgroundColor: '#fff', borderColor: '#dab277', borderRadius: 15, borderWidth: 1, height: 48, justifyContent: 'center', width: 48 },
   backButtonCompact: { borderRadius: 12, height: 40, width: 40 },
   backArrowIcon: { height: 20, position: 'relative', width: 26 },
