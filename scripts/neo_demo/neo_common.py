@@ -48,6 +48,10 @@ HEAD_FACES = [
 # The 3D head has no face fee: only the ElevenLabs conversation is billed.
 COST_PER_MINUTE = {"liveavatar": 0.17, "simli": 0.09, "head": 0.08}
 # The Simli face (about $0.01) with a cheaper voice; estimates from published prices, December 2026.
+# ElevenLabs' own timing on the same spoken call, 2026-12-06 (sound after the learner stops): deepseek-v41-flash (the app's
+# "Neo pilot") 0.6 s but it broke the photo rules; gemini-3.5-flash-lite 1.0 s; gpt-6-luna 1.4 s; gemini-3.8-flash 1.6 s
+# (up to 7 s in the user's calls); claude-haiku-5-5 2.1 s.
+APP_LLM = "gemini-3.5-flash-lite"
 ENGINE_COST_PER_MINUTE = {"gemini": 0.03, "openai": 0.03, "hybrid": 0.025, "hybridquick": 0.025, "hybridhd": 0.027, "hybridduo": 0.027}
 
 PROMPT = """You are Neo, the friendly AI conversation partner of the Neoglot language app.
@@ -259,10 +263,9 @@ def agent_name(provider: str) -> str:
 def agent_body(provider: str, variables: dict) -> dict:
     """ElevenLabs agent definition. The voice model is left to the account default unless set."""
     audio_format = AGENT_FORMATS[provider]
-    # A Gemini Flash brain like the hybrid voice's, at the hybrid's temperature. ElevenLabs has retired
-    # gemini-3.6-flash (it silently runs 3.8 Flash instead) and 3.8 thinks at "low" at least.
-    prompt = {"prompt": PROMPT, "llm": os.getenv("NEO_DEMO_LLM") or "gemini-3.8-flash",
-              "reasoning_effort": "low", "temperature": 0.9}
+    # The quickest brain that still kept the photo rules; see APP_LLM.
+    prompt = {"prompt": PROMPT, "llm": os.getenv("NEO_DEMO_LLM") or APP_LLM,
+              "reasoning_effort": None, "temperature": 0.9}
     tts = {"voice_id": os.getenv("NEO_DEMO_VOICE_ID") or voices()[0]["id"],
            "agent_output_audio_format": audio_format}
     if os.getenv("NEO_DEMO_TTS_MODEL"):
