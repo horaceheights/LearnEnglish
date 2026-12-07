@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { playLaunchSound } from '../launchSound';
+import { LAUNCH_SETTLE_MS, LAUNCH_TIMELINE, SPOKEN_GREETING_MS, SPOKEN_GREETINGS } from '../launchTimeline';
 import { deviceHelpLanguage } from '../learnerLanguages';
 import { colors, radii, spacing, typography } from '../theme';
 import { AppText } from '../ui';
@@ -18,13 +20,14 @@ const MARK_RATIO = 608 / 952;
 const WORD_RATIO = 304 / 1038;
 
 // The opening took 1.5 s at first and was over before it could be watched
-// (user review 2026-12-05). It now takes 2.4 s and the finished scene stays
-// another 0.8 s, long enough to see "Hello" turn into the next language.
-const INTRO_MS = 2400;
-const SETTLE_MS = 800;
+// (user review 2026-12-05), then 2.4 s. It now has a sound for every element
+// and a voice (user request 2026-12-07): "Welcome to Neoglot!" in the language
+// the learner studies, then "Hello! Hola! Hallo! Bonjour!" as the words turn.
+// The voice sets the length: 5 s, and the finished scene stays 0.3 s more.
+const AT = LAUNCH_TIMELINE;
+const INTRO_MS = AT.end;
+const SETTLE_MS = LAUNCH_SETTLE_MS;
 const BREATH_MS = 1800;
-// The share of the opening after which the greeting comes in.
-const GREETING_AT = 0.62;
 
 // The cold start shows this screen from several gates in a row (fonts, update
 // check, lesson images, account). They share one clock, so the next gate
@@ -70,6 +73,7 @@ type Props = {
 /**
  * The first screen of the app: the logo assembles, the sound wave comes
  * alive and "hello" turns through the languages while the app gets ready.
+ * Each element has its sound and a voice welcomes the learner (launchSound.ts).
  */
 export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neoglot…'), textReady = true }: Props) {
   const reduceMotion = useReducedMotion();
@@ -80,8 +84,9 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
   useEffect(() => {
     if (introStartedAt === null) {
       introStartedAt = Date.now();
-      // "Hello" is the word on screen when the greeting comes in.
-      startGreetingsAt(introStartedAt + GREETING_AT * INTRO_MS);
+      // "Hello" is the word on screen when the greeting comes in, and the first words turn as the voice says them.
+      startGreetingsAt(introStartedAt + AT.greeting, { words: SPOKEN_GREETINGS, wordMs: SPOKEN_GREETING_MS });
+      playLaunchSound(introStartedAt);
     }
     intro.stopAnimation();
     breath.stopAnimation();
@@ -110,13 +115,17 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
     };
   }, [intro, breath, reduceMotion]);
 
-  // One part of the opening: `from` to `to` between two moments, slowing as it arrives.
-  const part = (from: number, to: number, start: number, end: number) => intro.interpolate({
+  // One part of the opening: `from` to `to`, starting at a moment (ms) and taking `lengthMs`, slowing as it arrives.
+  const part = (from: number, to: number, startMs: number, lengthMs: number) => intro.interpolate({
     extrapolate: 'clamp',
-    inputRange: [start, start + (end - start) * 0.25, start + (end - start) * 0.5, start + (end - start) * 0.75, end],
+    inputRange: [0, 0.25, 0.5, 0.75, 1].map(share => (startMs + lengthMs * share) / INTRO_MS),
     outputRange: [from, from + (to - from) * 0.58, from + (to - from) * 0.875, from + (to - from) * 0.984, to],
   });
-  const lensPop = intro.interpolate({ extrapolate: 'clamp', inputRange: [0.22, 0.33, 0.42], outputRange: [0.6, 1.1, 1] });
+  const lensPop = intro.interpolate({
+    extrapolate: 'clamp',
+    inputRange: [AT.lens, AT.lens + 230, AT.lens + 420].map(moment => moment / INTRO_MS),
+    outputRange: [0.6, 1.1, 1],
+  });
 
   // A short window (a phone on its side) gets a smaller logo and no greeting.
   const compact = height < 520;
@@ -137,17 +146,17 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
           <Animated.Image
             resizeMode="contain"
             source={BUBBLE_LEFT}
-            style={[styles.layer, { opacity: part(0, 1, 0, 0.12), transform: [{ translateX: part(-64, 0, 0, 0.3) }] }]}
+            style={[styles.layer, { opacity: part(0, 1, AT.bubbleLeft, 220), transform: [{ translateX: part(-64, 0, AT.bubbleLeft, 560) }] }]}
           />
           <Animated.Image
             resizeMode="contain"
             source={BUBBLE_RIGHT}
-            style={[styles.layer, { opacity: part(0, 1, 0, 0.12), transform: [{ translateX: part(64, 0, 0, 0.3) }] }]}
+            style={[styles.layer, { opacity: part(0, 1, AT.bubbleRight, 220), transform: [{ translateX: part(64, 0, AT.bubbleRight, 560) }] }]}
           />
           <Animated.Image
             resizeMode="contain"
             source={LENS}
-            style={[styles.layer, { opacity: part(0, 1, 0.22, 0.33), transform: [{ scale: lensPop }] }]}
+            style={[styles.layer, { opacity: part(0, 1, AT.lens, 230), transform: [{ scale: lensPop }] }]}
           />
         </View>
         <Animated.Image
@@ -155,12 +164,12 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
           source={WORDMARK}
           style={{
             height: Math.round(wordWidth * WORD_RATIO),
-            opacity: part(0, 1, 0.32, 0.5),
-            transform: [{ translateY: part(16, 0, 0.32, 0.54) }],
+            opacity: part(0, 1, AT.name, 400),
+            transform: [{ translateY: part(16, 0, AT.name, 500) }],
             width: wordWidth,
           }}
         />
-        <Animated.View style={[styles.wave, { opacity: part(0, 1, 0.44, 0.6), transform: [{ scaleX: part(0.2, 1, 0.44, 0.64) }] }]}>
+        <Animated.View style={[styles.wave, { opacity: part(0, 1, AT.wave, 400), transform: [{ scaleX: part(0.2, 1, AT.wave, 540) }] }]}>
           {WAVE.map((barHeight, index) => (
             <Animated.View
               key={index}
@@ -181,7 +190,7 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
           ))}
         </Animated.View>
         {/* The room for the text is kept before the typeface arrives, so the logo never jumps. */}
-        <Animated.View style={[styles.tagline, { opacity: part(0, 1, 0.54, 0.7), transform: [{ translateY: part(8, 0, 0.54, 0.7) }] }]}>
+        <Animated.View style={[styles.tagline, { opacity: part(0, 1, AT.tagline, 400), transform: [{ translateY: part(8, 0, AT.tagline, 400) }] }]}>
           {textReady ? (
             <AppText align="center" color={colors.ink.secondary} variant="heading">
               {sentencePerLine(ui(deviceHelpLanguage(), 'Aprende idiomas. Habla con confianza.'))}
@@ -190,14 +199,15 @@ export function LaunchScreen({ label = ui(deviceHelpLanguage(), 'Preparando Neog
         </Animated.View>
         {compact ? null : (
           <Animated.View
-            style={[styles.greeting, { opacity: part(0, 1, GREETING_AT, 0.8), transform: [{ translateY: part(12, 0, GREETING_AT, 0.8) }] }]}
+            // It is already readable at the moment the voice says "Hello".
+            style={[styles.greeting, { opacity: part(0, 1, AT.greeting - 150, 300), transform: [{ translateY: part(12, 0, AT.greeting - 150, 300) }] }]}
           >
             {textReady ? <GreetingCycle variant="display" /> : null}
           </Animated.View>
         )}
       </View>
       {textReady ? (
-        <Animated.View style={[styles.foot, compact ? styles.footCompact : null, { opacity: part(0, 1, 0.84, 1) }]}>
+        <Animated.View style={[styles.foot, compact ? styles.footCompact : null, { opacity: part(0, 1, AT.status, AT.end - AT.status) }]}>
           <AppText align="center" color={colors.ink.muted} variant="caption">{label}</AppText>
         </Animated.View>
       ) : null}

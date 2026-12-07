@@ -77,18 +77,66 @@ assert.ok((launch.match(/useNativeDriver: true/g) || []).length >= 2, 'the openi
 assert.doesNotMatch(launch, /useNativeDriver: false/);
 assert.match(launch, /textReady \? \(/, 'no text is drawn before the typeface is ready');
 // User review 2026-12-05: the opening was over too fast, and "Hello" was small and at the bottom.
-assert.match(launch, /const INTRO_MS = 2400;\nconst SETTLE_MS = 800;/, 'the opening takes 2.4 s and the finished scene stays 0.8 s');
+assert.match(launch, /const AT = LAUNCH_TIMELINE;\nconst INTRO_MS = AT\.end;\nconst SETTLE_MS = LAUNCH_SETTLE_MS;/, 'the opening takes the timeline\'s length and the finished scene stays a moment');
 assert.match(launch, /export function useLaunchHold\(\) \{[\s\S]*?return held && !reduceMotion;\n\}/, 'the first screen waits for the opening, except with reduced motion');
 assert.match(launch, /introStartedAt === null \? 0 : Math\.max\(0, introStartedAt \+ INTRO_MS \+ SETTLE_MS - Date\.now\(\)\)/, 'only a cold start holds');
 assert.match(launch, /style=\{styles\.brand\}>[\s\S]*?<GreetingCycle variant="display" \/>[\s\S]*?<\/View>\s*\{textReady \? \(\s*<Animated\.View style=\{\[styles\.foot/,
   '"Hello" is large and in the middle with the logo; only the status line stays at the bottom');
-assert.match(launch, /startGreetingsAt\(introStartedAt \+ GREETING_AT \* INTRO_MS\)/, '"Hello" is the word that comes in');
-assert.doesNotMatch(launch, /expo-audio|expo-av|createAudioPlayer/, 'the launch plays no sound: none was chosen');
+assert.match(launch, /startGreetingsAt\(introStartedAt \+ AT\.greeting, \{ words: SPOKEN_GREETINGS, wordMs: SPOKEN_GREETING_MS \}\);/,
+  '"Hello" is the word that comes in, and the first words turn as the voice says them');
+
+// --- The launch sound (user request 2026-12-07): a sound per element and a spoken welcome.
+const timelineSource = read('src/launchTimeline.ts');
+const numbers = (text) => Object.fromEntries([...text.matchAll(/"?(\w+)"?: (\d+)/g)].map(([, key, value]) => [key, Number(value)]));
+const timeline = numbers(timelineSource.match(/export const LAUNCH_TIMELINE = \{(.*)\} as const;/)[1]);
+const constant = (name) => Number(timelineSource.match(new RegExp(`export const ${name} = (\\d+);`))[1]);
+const mixer = fs.readFileSync(path.join(repository, 'scripts/build_launch_sound.py'), 'utf8');
+assert.deepEqual(numbers(mixer.match(/^TIMELINE = \{(.*)\}$/m)[1]), timeline, 'the sound is mixed on the launch screen\'s own moments');
+assert.equal(Number(mixer.match(/^SPOKEN_GREETING_MS = (\d+)$/m)[1]), constant('SPOKEN_GREETING_MS'));
+assert.equal(Number(mixer.match(/^SOUND_AT_MS = (\d+)$/m)[1]), constant('LAUNCH_SOUND_AT_MS'));
+assert.equal(Number(mixer.match(/^SETTLE_MS = (\d+)$/m)[1]), constant('LAUNCH_SETTLE_MS'));
+const moments = ['bubbleLeft', 'bubbleRight', 'lens', 'welcome', 'name', 'wave', 'tagline', 'greeting', 'status', 'end'];
+assert.deepEqual(Object.keys(timeline), moments);
+moments.slice(1).forEach((moment, index) => assert.ok(timeline[moment] > timeline[moments[index]], `${moment} comes after ${moments[index]}`));
+assert.ok(constant('LAUNCH_SOUND_AT_MS') < timeline.lens, 'the track starts while the bubbles settle');
+assert.ok(timeline.greeting + constant('SPOKEN_GREETINGS') * constant('SPOKEN_GREETING_MS') <= timeline.end + constant('LAUNCH_SETTLE_MS'),
+  'the last spoken greeting is over before the first screen takes over');
+const spokenGreetings = [...read('src/components/GreetingCycle.tsx').match(/export const GREETINGS = \[(.*)\] as const;/)[1].matchAll(/'([^']+)'/g)]
+  .slice(0, constant('SPOKEN_GREETINGS')).map(([, word]) => `${word}!`).join(' ');
+assert.ok(mixer.includes(`HELLOS = ("${spokenGreetings}", `), 'the voice says the greetings in the order they show on screen');
+const welcomes = { en: 'Welcome to Neoglot!', es: '¡Bienvenidos a Neoglot!', de: 'Willkommen bei Neoglot!', fr: 'Bienvenue sur Neoglot !', it: 'Benvenuti su Neoglot!', pt: 'Bem-vindos ao Neoglot!' };
+const launchSound = read('src/launchSound.ts');
+const trackMs = timeline.end + constant('LAUNCH_SETTLE_MS') - constant('LAUNCH_SOUND_AT_MS');
+for (const [language, line] of Object.entries(welcomes)) {
+  assert.ok(mixer.includes(`"${language}": ("${line}", `), `the ${language} welcome is "${line}"`);
+  assert.ok(launchSound.includes(`${language}: require('../assets/launch/sound/launch-${language}-v1.mp3'),`), `${language} learners get their own track`);
+  const track = bytes(`assets/launch/sound/launch-${language}-v1.mp3`);
+  // At the mixer's 128 kb/s the size gives the length.
+  assert.ok(Math.abs(track.length * 8 / 128 - trackMs) < 120, `launch-${language}-v1.mp3 must last the opening (${trackMs} ms), not ${Math.round(track.length * 8 / 128)} ms`);
+  assert.ok(fs.existsSync(path.join(mobile, `assets/brand-source/launch-voice/welcome-${language}.mp3`)), `the ${language} take is kept for the next mix`);
+}
+assert.ok(fs.existsSync(path.join(mobile, 'assets/brand-source/launch-voice/hellos.mp3')));
+assert.deepEqual([...launchSound.matchAll(/^  (\w+): require\(/gm)].map(([, language]) => language),
+  read('src/learnerLanguages.ts').match(/TARGET_ORDER: readonly TargetLanguage\[\] = \[(.*)\]/)[1].replace(/['\s]/g, '').split(','),
+  'every language the app teaches has a launch track');
+assert.match(launch, /if \(introStartedAt === null\) \{[\s\S]*?playLaunchSound\(introStartedAt\);\s*\}/, 'the sound starts with the opening, once per start');
+assert.doesNotMatch(launch, /expo-audio|createAudioPlayer/, 'the launch screen leaves the player to launchSound.ts');
+assert.match(launchSound, /if \(asked\) return;\s*asked = true;/, 'it plays once per start');
+assert.match(launchSound, /AccessibilityInfo\.isReduceMotionEnabled\(\)[\s\S]*?if \(reduceMotion\) return;/, 'reduced motion gets no sound');
+assert.match(launchSound, /await setAudioModeAsync\(\{ allowsRecording: false, playsInSilentMode: false \}\);/, 'it is decoration: the silent switch mutes it');
+assert.doesNotMatch(launchSound, /interruptionMode|doNotMix|duckOthers/, 'other apps keep playing');
+assert.match(launchSound, /TARGET_ORDER\.find\(target => target === stored\) \?\? 'en'/, 'before a language is chosen the welcome is in English');
+assert.match(launchSound, /if \(late > LAUNCH_TIMELINE\.welcome - LAUNCH_SOUND_AT_MS\) \{[\s\S]*?position = LAUNCH_TIMELINE\.greeting - LAUNCH_SOUND_AT_MS;/,
+  'a late track joins at the first hello, never in the middle of the welcome');
+assert.match(launchSound, /AppState\.addEventListener\('change', \(state\) => \{\s*if \(state !== 'active'\) release\(\);/, 'leaving the app ends the sound');
+assert.match(launchSound, /captureDiagnosticError\(error, 'launch_sound', \{\}, 'warning'\)/, 'a sound that fails never stops the app from opening');
 
 const app = read('App.tsx');
 assert.match(app, /const launchHeld = useLaunchHold\(\);/);
 assert.match(app, /if \(isRestoring \|\| launchHeld\) \{\s*return \(\s*<LaunchScreen \/>/, 'the course home waits for the opening');
 assert.equal((app.match(/<LaunchScreen (?:textReady=\{false\} )?\/>/g) || []).length, 3, 'three cold-start sites show the launch screen');
+assert.match(app, /useEffect\(\(\) => \{\s*if \(activeLanguage\) rememberLaunchLanguage\(activeLanguage\.target\);\s*\}, \[activeLanguage\?\.target\]\);/,
+  'the next cold start welcomes the learner in the language studied now');
 assert.match(app, /fontsReady \? \([\s\S]*?\) : \(\s*<LaunchScreen textReady=\{false\} \/>/, 'before the typeface loads the launch screen shows the logo only');
 assert.match(launch, /label = ui\(deviceHelpLanguage\(\), 'Preparando Neoglot…'\)/, 'the status line is in the device language');
 assert.match(read('src/components/BundledLessonImagesGate.tsx'), /if \(status === 'loading'\) return <LaunchScreen label=/);
@@ -123,8 +171,10 @@ assert.match(read('src/learnerLanguages.ts'), /TARGET_ORDER: readonly TargetLang
 assert.match(greetings, /importantForAccessibility="no-hide-descendants"/, 'the greetings are decoration');
 assert.match(greetings, /if \(reduceMotion\) \{\s*turn\.setValue\(0\);\s*return undefined;/, 'reduced motion shows the first greeting only');
 assert.match(greetings, /let cycleStartedAt: number \| null = null;/, 'screens that follow each other share the greeting clock');
-assert.match(greetings, /export function startGreetingsAt\(time: number\) \{\s*if \(cycleStartedAt === null\) cycleStartedAt = time;/);
-assert.match(greetings, /const position = elapsed < 0 \? elapsed \/ WORD_MS : \(elapsed \/ WORD_MS\) % COUNT;/, 'before its start the cycle stands on the first word');
+assert.match(greetings, /export function startGreetingsAt\(time: number, spoken\?: \{ words: number; wordMs: number \}\) \{\s*if \(cycleStartedAt !== null\) return;\s*cycleStartedAt = time;/);
+assert.match(greetings, /const WORD_MS = 1200;/);
+assert.match(greetings, /const position = elapsed < quickMs \? elapsed \/ spokenTurnMs : \(spokenTurns \+ \(elapsed - quickMs\) \/ WORD_MS\) % COUNT;/,
+  'before its start the cycle stands on the first word; the spoken words turn at the voice\'s pace and the rest keep theirs');
 
 // --- Every help language has the new text.
 const text = read('src/uiText.ts');
