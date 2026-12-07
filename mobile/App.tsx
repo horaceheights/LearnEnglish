@@ -16,6 +16,7 @@ import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGat
 import { LessonContentGate } from './src/components/LessonContentGate';
 import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
 import { LaunchScreen, useLaunchHold } from './src/components/LaunchScreen';
+import { rememberLaunchLanguage } from './src/launchSound';
 import {
   addDiagnosticBreadcrumb,
   captureDiagnosticError,
@@ -140,6 +141,10 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   }, [accountProfile]);
   const [qaHelpLanguage, setQaHelpLanguage] = useState<UiLanguage | null>(null);
   const activeLanguage = activeLearnerLanguage(profile);
+  // The next cold start says its welcome in the language studied now.
+  useEffect(() => {
+    if (activeLanguage) rememberLaunchLanguage(activeLanguage.target);
+  }, [activeLanguage?.target]);
   // Multilingual phase 4 (2026-11-29): copy the studied languages' packs from the
   // app into the device store once, offline, before the bundle stops carrying them.
   const studiedKey = learnerLanguages(profile).map(entry => entry.target).join(',');

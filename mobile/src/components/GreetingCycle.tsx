@@ -13,14 +13,24 @@ const WORD_MS = 1200;
 // The share of a word's turn spent fading into the next one.
 const FADE = 0.16;
 let cycleStartedAt: number | null = null;
+// The launch voice says the first words, so their turns take its pace.
+let spokenTurns = 0;
+let spokenTurnMs = WORD_MS;
 
 /**
  * Sets the moment the first word's turn begins, unless the greetings already
  * run. The launch screen uses it so "Hello" is the word that fades in; until
- * that moment the first word simply waits.
+ * that moment the first word simply waits. With `spoken`, that many words turn
+ * at the voice's pace (the last of them then stays its usual time) and the
+ * cycle carries on as always.
  */
-export function startGreetingsAt(time: number) {
-  if (cycleStartedAt === null) cycleStartedAt = time;
+export function startGreetingsAt(time: number, spoken?: { words: number; wordMs: number }) {
+  if (cycleStartedAt !== null) return;
+  cycleStartedAt = time;
+  if (spoken) {
+    spokenTurns = spoken.words - 1;
+    spokenTurnMs = spoken.wordMs;
+  }
 }
 
 /**
@@ -43,17 +53,19 @@ export function GreetingCycle({ variant = 'title' }: { variant?: TypographyVaria
     // screen) share one clock, so the word carries on instead of starting over.
     if (cycleStartedAt === null) cycleStartedAt = Date.now();
     const elapsed = Date.now() - cycleStartedAt;
-    // Before its start the cycle stands on the first word.
-    const position = elapsed < 0 ? elapsed / WORD_MS : (elapsed / WORD_MS) % COUNT;
+    const run = (toValue: number, duration: number) => Animated.timing(turn, { duration, easing: Easing.linear, toValue, useNativeDriver: true });
+    // Before its start the cycle stands on the first word; the spoken turns are quick, the rest take their usual time.
+    const quickMs = spokenTurns * spokenTurnMs;
+    const position = elapsed < quickMs ? elapsed / spokenTurnMs : (spokenTurns + (elapsed - quickMs) / WORD_MS) % COUNT;
     turn.setValue(position);
     let loop: Animated.CompositeAnimation | null = null;
-    const rest = Animated.timing(turn, { duration: (COUNT - position) * WORD_MS, easing: Easing.linear, toValue: COUNT, useNativeDriver: true });
+    const rest = elapsed < quickMs
+      ? Animated.sequence([run(spokenTurns, quickMs - elapsed), run(COUNT, (COUNT - spokenTurns) * WORD_MS)])
+      : run(COUNT, (COUNT - position) * WORD_MS);
     rest.start(({ finished }) => {
       if (!finished) return;
       turn.setValue(0);
-      loop = Animated.loop(
-        Animated.timing(turn, { duration: WORD_MS * COUNT, easing: Easing.linear, toValue: COUNT, useNativeDriver: true }),
-      );
+      loop = Animated.loop(run(COUNT, WORD_MS * COUNT));
       loop.start();
     });
     return () => {
