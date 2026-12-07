@@ -45,7 +45,8 @@ function LineResult({ number, line }: { number: number; line: DictationLineGrade
 /**
  * A round of five lines (user request 2026-12-05): each line plays and the learner
  * writes it down with its number; one photo of the page grades the whole round. Then
- * the learner picks another five or goes on to the lesson's own result screen.
+ * the learner repeats the lines they missed (user request 2026-12-07), picks another
+ * five or goes on to the lesson's own result screen.
  */
 export function DictationSession({ lesson, items: firstRound, active, onDone, width, height }: {
   lesson: Lesson; items: DictationItem[]; active: boolean; onDone: () => void; width: number; height: number;
@@ -122,6 +123,17 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
     setStep('listen');
   }, [items, lesson, stopAudio, used]);
 
+  // A round of only the lines read wrong, in the same order (user request 2026-12-07).
+  const missed = step === 'result' && lines ? items.filter((_, position) => lines[position] && !lines[position].correct) : [];
+  const repeatMissed = useCallback(() => {
+    stopAudio();
+    setUsed(current => new Set([...current, ...items.map(line => line.asset.id)]));
+    setItems(missed);
+    setLines(null);
+    setIndex(0);
+    setStep('listen');
+  }, [items, missed, stopAudio]);
+
   // No dictation score (2026-12-04): leaving goes to the lesson's own result screen.
   const finish = useCallback(() => { stopAudio(); onDone(); }, [onDone, stopAudio]);
 
@@ -149,7 +161,8 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
           <AppText align="center" variant="heading">{ui(lang, 'Escríbela en tu papel con su número.')}</AppText>
           <IconButton accessibilityLabel={ui(lang, 'Escuchar otra vez')} icon="volume-high" onPress={play} style={styles.speaker} variant="tonal" />
           {isLast ? <>
-            <AppText align="center" color={colors.ink.secondary}>{ui(lang, 'Ahora toma una foto de las {count} frases.', { count: items.length })}</AppText>
+            <AppText align="center" color={colors.ink.secondary}>{items.length === 1 ? ui(lang, 'Ahora toma una foto de la frase.')
+              : ui(lang, 'Ahora toma una foto de las {count} frases.', { count: items.length })}</AppText>
             <Button icon="camera-outline" label={ui(lang, 'Listo, tomar foto')} onPress={() => void scan()} />
           </> : <Button icon="arrow-forward" label={ui(lang, 'Siguiente frase')} onPress={nextLine} />}
         </> : null}
@@ -160,8 +173,17 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
           </AppText>
           {lines.map((line, position) => <LineResult key={`${position}-${line.expected}`} line={line} number={position + 1} />)}
           {allRight ? null : <Button icon="camera-outline" label={ui(lang, 'Otra foto')} onPress={() => void scan()} variant="tonal" />}
-          <AppText align="center" variant="heading">{ui(lang, '¿Otras {count} frases o continuamos?', { count: DICTATION_ITEM_COUNT })}</AppText>
-          <Button icon="refresh" label={ui(lang, 'Otras {count} frases', { count: DICTATION_ITEM_COUNT })} onPress={anotherRound} />
+          {missed.length ? <>
+            <AppText align="center" variant="heading">
+              {missed.length === 1 ? ui(lang, '¿Repetimos la que fallaste?') : ui(lang, '¿Repetimos las que fallaste?')}
+            </AppText>
+            <Button icon="repeat" label={missed.length === 1 ? ui(lang, 'Repetir la que fallé')
+              : ui(lang, 'Repetir las {count} que fallé', { count: missed.length })} onPress={repeatMissed} />
+            <Button icon="refresh" label={ui(lang, 'Otras {count} frases', { count: DICTATION_ITEM_COUNT })} onPress={anotherRound} variant="tonal" />
+          </> : <>
+            <AppText align="center" variant="heading">{ui(lang, '¿Otras {count} frases o continuamos?', { count: DICTATION_ITEM_COUNT })}</AppText>
+            <Button icon="refresh" label={ui(lang, 'Otras {count} frases', { count: DICTATION_ITEM_COUNT })} onPress={anotherRound} />
+          </>}
           <Button label={ui(lang, 'Continuar')} onPress={finish} variant="outline" />
         </> : null}
         {step === 'unreadable' || step === 'failed' ? <>
