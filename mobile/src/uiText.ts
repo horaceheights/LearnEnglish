@@ -494,6 +494,7 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   'No pude leerlo. Toma otra foto con buena luz.': 'I couldn’t read it. Take another photo in good light.',
   'No pudimos revisar la foto. Inténtalo otra vez.': 'We couldn’t check the photo. Try again.',
   'Para leer tu papel, permite la cámara en los ajustes.': 'To read your paper, allow the camera in Settings.',
+  'Este dispositivo no tiene cámara para leer tu papel.': 'This device has no camera to read your paper.',
   'Dictado al final de la lección': 'Dictation at the end of the lesson',
   'Con papel, lápiz y la cámara. No cambia tu puntuación.': 'With paper, a pencil and the camera. It doesn’t change your score.',
 };
@@ -939,6 +940,7 @@ export const UI_GERMAN: Readonly<Record<string, string>> = {
   "No pude leerlo. Toma otra foto con buena luz.": "Ich konnte es nicht lesen. Mach noch ein Foto bei gutem Licht.",
   "No pudimos revisar la foto. Inténtalo otra vez.": "Wir konnten das Foto nicht prüfen. Versuch es noch einmal.",
   "Para leer tu papel, permite la cámara en los ajustes.": "Erlaube die Kamera in den Einstellungen, um dein Papier zu lesen.",
+  "Este dispositivo no tiene cámara para leer tu papel.": "Dieses Gerät hat keine Kamera, um dein Papier zu lesen.",
   "Dictado al final de la lección": "Diktat am Ende der Lektion",
   "Con papel, lápiz y la cámara. No cambia tu puntuación.": "Mit Papier, Stift und Kamera. Dein Ergebnis ändert sich nicht.",
 };
@@ -1380,6 +1382,7 @@ export const UI_FRENCH: Readonly<Record<string, string>> = {
   "No pude leerlo. Toma otra foto con buena luz.": "Je n’ai pas pu le lire. Prends une autre photo avec une bonne lumière.",
   "No pudimos revisar la foto. Inténtalo otra vez.": "Nous n’avons pas pu vérifier la photo. Réessaie.",
   "Para leer tu papel, permite la cámara en los ajustes.": "Pour lire ta feuille, autorise l’appareil photo dans les réglages.",
+  "Este dispositivo no tiene cámara para leer tu papel.": "Cet appareil n’a pas d’appareil photo pour lire ta feuille.",
   "Dictado al final de la lección": "Dictée à la fin de la leçon",
   "Con papel, lápiz y la cámara. No cambia tu puntuación.": "Avec une feuille, un crayon et l’appareil photo. Ton score ne change pas.",
 };

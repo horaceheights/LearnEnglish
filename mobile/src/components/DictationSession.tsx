@@ -15,7 +15,7 @@ import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 import { DictationMascot } from './DictationMascot';
 
-type Step = 'listen' | 'grading' | 'result' | 'unreadable' | 'failed' | 'denied';
+type Step = 'listen' | 'grading' | 'result' | 'unreadable' | 'failed' | 'denied' | 'noCamera';
 
 function Words({ words, tone }: { words: DictationWord[]; tone: 'written' | 'expected' }) {
   return <View style={styles.words}>
@@ -88,6 +88,8 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
     scanning.current = true;
     try { photo = await takeDictationPhoto(); } catch { photo = { cancelled: true as const }; } finally { scanning.current = false; }
     if ('denied' in photo) { setStep('denied'); return; }
+    // A device without a camera (2026-12-07) says so once and goes on; it is not offered again.
+    if ('noCamera' in photo) { setStep('noCamera'); return; }
     if ('cancelled' in photo) return;
     setStep('grading');
     request.current?.abort();
@@ -192,6 +194,10 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
           </AppText>
           <Button icon="camera-outline" label={ui(lang, 'Otra foto')} onPress={() => void scan()} />
           <Button label={ui(lang, 'Continuar')} onPress={finish} variant="outline" />
+        </> : null}
+        {step === 'noCamera' ? <>
+          <AppText align="center" variant="heading">{ui(lang, 'Este dispositivo no tiene cámara para leer tu papel.')}</AppText>
+          <Button label={ui(lang, 'Continuar')} onPress={finish} />
         </> : null}
         {step === 'denied' ? <>
           <AppText align="center" variant="heading">{ui(lang, 'Para leer tu papel, permite la cámara en los ajustes.')}</AppText>
