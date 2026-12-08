@@ -292,13 +292,13 @@ def health() -> dict[str, str]:
 
 
 @app.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
-def privacy_policy():
-    return privacy_policy_html()
+def privacy_policy(lang: str = "es"):
+    return privacy_policy_html(lang)
 
 
 @app.get("/delete-account", response_class=HTMLResponse, include_in_schema=False)
-def account_deletion():
-    return account_deletion_html()
+def account_deletion(lang: str = "es"):
+    return account_deletion_html(lang)
 
 
 @app.get("/api/pronunciation/health")

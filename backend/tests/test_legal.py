@@ -25,6 +25,34 @@ class LegalPageTests(unittest.TestCase):
         self.assertIn("progreso", page)
         self.assertIn("intentos y respuestas", page)
 
+    def test_privacy_policy_discloses_neo_call_providers(self):
+        for lang in ("es", "en"):
+            page = legal.privacy_policy_html(lang)
+
+            self.assertIn("Neo", page)
+            self.assertIn("ElevenLabs", page)
+            self.assertIn("Simli", page)
+
+    def test_english_pages_are_served_on_request(self):
+        privacy = legal.privacy_policy_html("en")
+        deletion = legal.account_deletion_html("en-US")
+
+        self.assertIn('<html lang="en">', privacy)
+        self.assertIn("Privacy policy", privacy)
+        self.assertIn("Microsoft Azure Speech", privacy)
+        self.assertIn("OpenRouter", privacy)
+        self.assertIn('/delete-account?lang=en', privacy)
+        self.assertIn('href="/privacy">Español</a>', privacy)
+        self.assertIn("Delete your profile and your data", deletion)
+        self.assertIn("Eliminar mi perfil y mis datos", deletion)
+
+    def test_spanish_stays_the_default_and_links_to_english(self):
+        for lang in (None, "", "es", "fr"):
+            page = legal.privacy_policy_html(lang)
+
+            self.assertIn('<html lang="es">', page)
+            self.assertIn('href="/privacy?lang=en">English</a>', page)
+
     def test_support_email_is_escaped_before_rendering(self):
         with patch.object(legal, "SUPPORT_EMAIL", 'support@example.com"><script>'):
             page = legal.account_deletion_html()

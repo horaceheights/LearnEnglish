@@ -55,6 +55,7 @@ All of these must hold: `NEO_PILOT_ENABLED=true`; every key below is set; the le
 - Simli requires telling people they talk to an AI at first contact: the card and the page both say it.
 - Simli and ElevenLabs do not allow services aimed at children; the app's learners are adults.
 - No transcript or audio is stored by the app (ElevenLabs keeps its own conversation history under the account's retention setting). The learner's first name is sent to ElevenLabs for the greeting; nothing else of the profile is. The table `neo_sessions` holds only ticket, account id, unit and three times.
+- The privacy page's "Conversación opcional con Neo" section (`backend/app/legal.py`, Spanish and English) says all of this, and `backend/tests/test_legal.py` pins it. Deleting an account does not remove its `neo_sessions` rows; the deletion page says so.
 
 ## Not decided yet
 
