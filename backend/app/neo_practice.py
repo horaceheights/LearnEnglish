@@ -1,6 +1,6 @@
 """Neo live conversation pilot: a spoken unit review with a lip-synced face.
 
-QA accounts only, off unless NEO_PILOT_ENABLED=true. It never writes grades,
+Every signed-in account (user, 2026-12-07), off unless NEO_PILOT_ENABLED=true. It never writes grades,
 progress or entitlements. The app asks for a one-time ticket with the learner's
 session; the Neo page (opened in the phone's browser) redeems it for short-lived
 provider passes, so no provider key and no learner token ever reaches the page.
@@ -105,11 +105,6 @@ def configured() -> bool:
             and bool(catalog().get("face_id") and catalog().get("courses")))
 
 
-def qa_account(account) -> bool:
-    subjects = {item.strip() for item in os.getenv("CLERK_QA_SUBJECTS", "").split(",") if item.strip()}
-    return account["subject"] in subjects
-
-
 def ensure_table(db):
     db.execute(text("""CREATE TABLE IF NOT EXISTS neo_sessions (
         ticket TEXT PRIMARY KEY, user_id TEXT NOT NULL, unit_id TEXT NOT NULL,
@@ -124,7 +119,7 @@ def used_this_week(db, user_id: str, now: int) -> int:
 
 
 def status_for(account, unit_id: str) -> dict:
-    available = configured() and qa_account(account) and bool(course_key(unit_id))
+    available = configured() and bool(course_key(unit_id))
     remaining = 0
     if available:
         with tracking.engine.begin() as db:
@@ -217,7 +212,7 @@ async def status(unit_id: str, account=Depends(neo_account)):
 @router.post("/session")
 async def session(payload: SessionRequest, account=Depends(neo_account)):
     key = course_key(payload.unit_id, payload.help)
-    if not (configured() and qa_account(account) and key):
+    if not (configured() and key):
         raise HTTPException(403, UNAVAILABLE)
     ticket = await run_in_threadpool(issue_ticket, account, payload.unit_id)
     # The ticket travels in the fragment, which browsers do not send or log. The help language rides along
