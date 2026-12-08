@@ -5,16 +5,28 @@ import os
 SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "gorreonazul@gmail.com").strip()
 
 
-def _support_contact() -> str:
+def _language(lang: str | None) -> str:
+    return "en" if str(lang or "").strip().lower().startswith("en") else "es"
+
+
+def _support_contact(lang: str = "es") -> str:
     if SUPPORT_EMAIL:
         safe_email = html.escape(SUPPORT_EMAIL)
         return f'<a href="mailto:{safe_email}">{safe_email}</a>'
+    if lang == "en":
+        return "the support email published on our Google Play listing"
     return "el correo de soporte publicado en nuestra ficha de Google Play"
 
 
-def _page(title: str, body: str) -> str:
+def _page(title: str, body: str, lang: str = "es", path: str = "") -> str:
+    if lang == "en":
+        switch = f'<a href="{path}">Español</a>'
+        updated = "Last updated: 8 December 2026"
+    else:
+        switch = f'<a href="{path}?lang=en">English</a>'
+        updated = "Última actualización: 8 de diciembre de 2026"
     return f"""<!doctype html>
-<html lang="es">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,14 +45,78 @@ def _page(title: str, body: str) -> str:
     a {{ color: #176f73; font-weight: 700; }}
     .note {{ background: #fff1d5; border-left: 5px solid #e5ad3d; border-radius: 8px; padding: 14px 16px; }}
     footer {{ color: #657178; font-size: 13px; padding: 22px 4px; text-align: center; }}
+    nav {{ padding: 14px 6px 0; text-align: right; }}
   </style>
 </head>
-<body><main><header><p>Neoglot</p><h1>{html.escape(title)}</h1></header><article>{body}</article>
-<footer>Última actualización: 13 de octubre de 2026</footer></main></body>
+<body><main><header><p>Neoglot</p><h1>{html.escape(title)}</h1></header><nav>{switch}</nav><article>{body}</article>
+<footer>{updated}</footer></main></body>
 </html>"""
 
 
-def privacy_policy_html() -> str:
+def _privacy_policy_en() -> str:
+    return _page(
+        "Privacy policy",
+        f"""
+<h2>Who we are</h2>
+<p>Neoglot is an educational app for practising languages. This policy explains what information the app processes, what it is used for and what choices you have.</p>
+
+<h2>Information we process</h2>
+<ul>
+  <li><strong>Profile:</strong> display name, internal identifier and profile preferences.</li>
+  <li><strong>Account:</strong> email and sign-in identity managed by Clerk; Neoglot links that identity to your profile and progress.</li>
+  <li><strong>Learning activity:</strong> lessons visited, answers, attempts, results, progress and activity dates.</li>
+  <li><strong>Pronunciation:</strong> voice recordings you choose to send to receive an assessment.</li>
+  <li><strong>Optional feedback:</strong> answers to lesson surveys and the text you confirm after dictating a comment.</li>
+  <li><strong>Technical data:</strong> app version, device type, operating system, technical identifiers, crashes, performance and diagnostics.</li>
+</ul>
+
+<h2>How we use information</h2>
+<p>We use it to save your progress, grade exercises, assess pronunciation, operate and protect the service, investigate errors and improve how the app works.</p>
+
+<h2>Pronunciation and audio</h2>
+<p>When you use pronunciation practice, the audio is sent encrypted to our services and to Microsoft Azure Speech to produce the result. Neoglot processes that audio to answer the request and does not intentionally keep it in its progress database.</p>
+
+<h2>Surveys and spoken comments</h2>
+<p>When you choose to answer a survey, we save the options you selected and the written comment you confirm. If you use the microphone, the audio is sent encrypted to Microsoft Azure Speech to produce a transcription and is not intentionally kept in our database.</p>
+
+<h2>Providers</h2>
+<p>The AI Tutor is optional. When you open it or send a question, we share the card's context and the necessary conversation with OpenRouter and the model provider to prepare the explanation. When you use its microphone, we send the recording to be transcribed; you can edit the text before sending it as a question. If you ask to hear an explanation, we send that text to the voice provider. We do not send your name, email or account identifier to the tutor, and we do not save these conversations or recordings in the progress database. They are kept temporarily on the device during the activity; providers may keep records under their own policies. Avoid including personal information in your questions.</p>
+<p>We use providers that process information on Neoglot's behalf, including Clerk for accounts and sign-in, Render for infrastructure and database, Microsoft Azure Speech for pronunciation, ElevenLabs and Simli for the conversation with Neo, Sentry for diagnostics and performance, and Expo/EAS to build and distribute the app and its updates. Each provider may keep technical data under its own policies and security obligations.</p>
+
+<h2>Optional review with Liam</h2>
+<p>When you start the review, we share the lesson content and the necessary exchange with OpenRouter and the model provider. The recordings you send to be transcribed and the replies that are turned into speech are processed through OpenRouter and its model providers. You can review the transcription before sending it. The feedback is based on the text; it does not grade your pronunciation or change your progress. Neoglot does not save these exchanges or recordings in its progress database; providers may keep records under their own policies. Avoid including personal data.</p>
+
+<h2>Optional conversation with Neo</h2>
+<p>Neo is an artificial intelligence with a generated face and voice; it is not a person. The call is optional and uses only the microphone; it does not use the camera. When you start it, your voice is sent encrypted to ElevenLabs, which transcribes it, generates Neo's replies with a Google language model and turns them into speech. Neo's voice, not yours, is sent to Simli to animate his face. We share your first name with ElevenLabs for the greeting; we do not send your email or other profile data.</p>
+<p>Neoglot does not save the audio or the transcript of the call; the transcript is only shown on screen while the call lasts. We keep a minimal record of each call: the account identifier, the unit and the start and end times. ElevenLabs and Simli may keep records of the conversation under their own policies. Avoid including personal data.</p>
+
+<h2>Optional dictation</h2>
+<p>After finishing a lesson you can do a dictation on paper. The camera opens only when you ask for it. The photo of your handwriting is sent to OpenRouter and the model provider only to read the written text; Neoglot compares it with the correct sentence. We do not save the photo or the text that was read, and the dictation does not change your score or your progress. Providers may keep records under their own policies. Photograph only the paper, with no faces or personal data.</p>
+
+<h2>Diagnostics and session replay</h2>
+<p>Sentry may receive crashes, performance metrics and technical replays associated with an error. We configure replay to hide the interface's text, images and graphics. We do not use this data for advertising.</p>
+
+<h2>Sale, advertising and security</h2>
+<p>We do not sell personal information and we do not currently show ads. Information sent by the app travels over encrypted HTTPS connections.</p>
+
+<h2>Retention and deletion</h2>
+<p>We keep the profile and learning activity while the profile remains active. You can delete them from the app. Some technical records may be kept for limited periods for security, abuse prevention or provider obligations.</p>
+<p>See the <a href="/delete-account?lang=en">instructions for deleting your profile and your data</a>.</p>
+
+<h2>Age</h2>
+<p>Neoglot is intended for people aged 13 or older. We do not knowingly collect personal data from children under 13.</p>
+
+<h2>Contact</h2>
+<p>For privacy questions, write to {_support_contact("en")}.</p>
+""",
+        "en",
+        "/privacy",
+    )
+
+
+def privacy_policy_html(lang: str | None = None) -> str:
+    if _language(lang) == "en":
+        return _privacy_policy_en()
     return _page(
         "Política de privacidad",
         f"""
@@ -68,10 +144,14 @@ def privacy_policy_html() -> str:
 
 <h2>Proveedores</h2>
 <p>El Tutor IA es opcional. Al abrirlo o enviar una pregunta, compartimos el contexto de la tarjeta y la conversación necesaria con OpenRouter y el proveedor del modelo para preparar la explicación. Al usar su micrófono, enviamos la grabación para transcribirla; puedes editar el texto antes de enviarlo como pregunta. Si pides escuchar una explicación, enviamos ese texto al proveedor de voz. No enviamos tu nombre, correo o identificador de cuenta al tutor, ni guardamos estas conversaciones o grabaciones en la base de datos de progreso. Se mantienen temporalmente en el dispositivo durante la actividad; los proveedores pueden conservar registros según sus políticas. Evita incluir información personal en tus preguntas.</p>
-<p>Utilizamos proveedores que procesan información por cuenta de Neoglot, incluidos Clerk para cuentas y acceso, Render para infraestructura y base de datos, Microsoft Azure Speech para pronunciación, Sentry para diagnóstico y rendimiento, y Expo/EAS para crear y distribuir la aplicación y sus actualizaciones. Cada proveedor puede conservar datos técnicos conforme a sus propias políticas y obligaciones de seguridad.</p>
+<p>Utilizamos proveedores que procesan información por cuenta de Neoglot, incluidos Clerk para cuentas y acceso, Render para infraestructura y base de datos, Microsoft Azure Speech para pronunciación, ElevenLabs y Simli para la conversación con Neo, Sentry para diagnóstico y rendimiento, y Expo/EAS para crear y distribuir la aplicación y sus actualizaciones. Cada proveedor puede conservar datos técnicos conforme a sus propias políticas y obligaciones de seguridad.</p>
 
 <h2>Repaso opcional con Liam</h2>
 <p>Al iniciar el repaso, compartimos el contenido de la lección y el intercambio necesario con OpenRouter y el proveedor del modelo. Las grabaciones que envías para transcribir y las respuestas que se convierten en voz se procesan a través de OpenRouter y sus proveedores de modelos. Puedes revisar la transcripción antes de enviarla. El feedback se basa en el texto, no califica tu pronunciación ni cambia tu progreso. Neoglot no guarda estos intercambios ni grabaciones en su base de datos de progreso; los proveedores pueden conservar registros conforme a sus políticas. Evita incluir datos personales.</p>
+
+<h2>Conversación opcional con Neo</h2>
+<p>Neo es una inteligencia artificial con rostro y voz generados; no es una persona. La llamada es opcional y solo usa el micrófono; no usa la cámara. Al iniciarla, tu voz se envía cifrada a ElevenLabs, que la transcribe, genera las respuestas de Neo con un modelo de lenguaje de Google y las convierte en voz. La voz de Neo, no la tuya, se envía a Simli para animar su rostro. Compartimos tu nombre de pila con ElevenLabs para el saludo; no enviamos tu correo ni otros datos del perfil.</p>
+<p>Neoglot no guarda el audio ni la transcripción de la llamada; la transcripción solo se muestra en pantalla mientras dura. Guardamos un registro mínimo de cada llamada: el identificador de la cuenta, la unidad y las horas de inicio y fin. ElevenLabs y Simli pueden conservar registros de la conversación conforme a sus políticas. Evita incluir datos personales.</p>
 
 <h2>Dictado opcional</h2>
 <p>Al terminar una lección puedes hacer un dictado en papel. La cámara solo se abre cuando tú lo pides. La foto de tu escritura se envía a OpenRouter y al proveedor del modelo únicamente para leer el texto escrito; la comparación con la frase correcta la hace Neoglot. No guardamos la foto ni el texto leído, y el dictado no cambia tu puntuación ni tu progreso. Los proveedores pueden conservar registros conforme a sus políticas. Fotografía solo el papel, sin rostros ni datos personales.</p>
@@ -92,10 +172,51 @@ def privacy_policy_html() -> str:
 <h2>Contacto</h2>
 <p>Para preguntas sobre privacidad, escribe a {_support_contact()}.</p>
 """,
+        "es",
+        "/privacy",
     )
 
 
-def account_deletion_html() -> str:
+def _account_deletion_en() -> str:
+    return _page(
+        "Delete your profile and your data",
+        f"""
+<h2>Deleting from Neoglot</h2>
+<p>You can request deletion directly from the app:</p>
+<ol>
+  <li>Open Neoglot and go to your profile.</li>
+  <li>On the main screen, tap the round profile button next to the greeting.</li>
+  <li>Tap <strong>Eliminar mi perfil y mis datos</strong> (Delete my profile and my data).</li>
+  <li>Confirm <strong>Eliminar definitivamente</strong> (Delete permanently).</li>
+</ol>
+<p class="note"><strong>This action is permanent.</strong> Once confirmed, the learner profile is deleted and the local session on the device is closed.</p>
+<p>On the web version, use <strong>Eliminar mi cuenta</strong> (Delete my account). For accounts linked to Clerk, the sign-in account is deleted too.</p>
+
+<h2>What information is deleted</h2>
+<ul>
+  <li>The display name, internal identifier and profile preferences.</li>
+  <li>The progress, visits and results of the lessons.</li>
+  <li>The attempts and answers recorded for that profile.</li>
+  <li>The survey answers and comments associated with the profile.</li>
+</ul>
+
+<h2>Information that is not part of the profile</h2>
+<p>We keep a minimal reference to the deleted account in order to reject previously issued sessions and to stop deleted progress from reappearing through a late synchronisation. The record of calls with Neo (unit and times, with no audio or transcript) is kept with that reference.</p>
+<p>Neoglot does not intentionally keep pronunciation recordings in its progress database. Diagnostic and infrastructure providers may keep limited technical records for the period set by their policies or by security obligations.</p>
+
+<h2>If you cannot open the app</h2>
+<p>Request deletion through {_support_contact("en")}. Give the exact name of your Neoglot profile so we can find it. We may ask for additional information only to confirm that the request matches the right profile.</p>
+
+<p><a href="/privacy?lang=en">Read the privacy policy</a></p>
+""",
+        "en",
+        "/delete-account",
+    )
+
+
+def account_deletion_html(lang: str | None = None) -> str:
+    if _language(lang) == "en":
+        return _account_deletion_en()
     return _page(
         "Eliminar tu perfil y tus datos",
         f"""
@@ -119,7 +240,7 @@ def account_deletion_html() -> str:
 </ul>
 
 <h2>Información que no forma parte del perfil</h2>
-<p>Conservamos una referencia mínima de la cuenta eliminada para rechazar sesiones previamente emitidas y evitar que el progreso borrado reaparezca por una sincronización atrasada.</p>
+<p>Conservamos una referencia mínima de la cuenta eliminada para rechazar sesiones previamente emitidas y evitar que el progreso borrado reaparezca por una sincronización atrasada. El registro de llamadas con Neo (unidad y horas, sin audio ni transcripción) se conserva junto a esa referencia.</p>
 <p>Neoglot no conserva intencionalmente las grabaciones de pronunciación en su base de datos de progreso. Los proveedores de diagnóstico e infraestructura pueden conservar registros técnicos limitados durante el periodo establecido por sus políticas o por obligaciones de seguridad.</p>
 
 <h2>Si no puedes abrir la aplicación</h2>
@@ -127,4 +248,6 @@ def account_deletion_html() -> str:
 
 <p><a href="/privacy">Leer la política de privacidad</a></p>
 """,
+        "es",
+        "/delete-account",
     )
