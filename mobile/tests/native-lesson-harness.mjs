@@ -66,8 +66,9 @@ export function lessonHarness(viewport, options = {}) {
       if (id === 'expo-audio') return { RecordingPresets: { HIGH_QUALITY: {} },
         createAudioPlayer: () => { stats.audioPlayers++; return {}; }, createAudioPlaylist: () => ({}), useAudioPlaylistStatus: () => ({}),
         useAudioPlayer: () => ({}), useAudioPlayerStatus: () => ({}), useAudioRecorder: () => ({}), useAudioRecorderState: () => ({}) };
-      if (id.endsWith('/api') || id.endsWith('/tutorApi') || id.endsWith('/neoApi') || id.endsWith('/diagnostics') || id.endsWith('/lessonAudioCache') || id.includes('spanglish-speech/src')) return new Proxy({}, { get: () => () => false });
-      // Neo pilot entry: not the Preview channel here, so it renders nothing.
+      // Neo entry: the server says Neo is unavailable here, so it renders nothing.
+      if (id.endsWith('/neoApi')) return { neoStatus: async () => null, neoLink: async () => '' };
+      if (id.endsWith('/api') || id.endsWith('/tutorApi') || id.endsWith('/diagnostics') || id.endsWith('/lessonAudioCache') || id.includes('spanglish-speech/src')) return new Proxy({}, { get: () => () => false });
       if (id === 'expo-updates') return { channel: null };
       if (id === 'expo-web-browser') return { openBrowserAsync: async () => ({}) };
       if (id === 'expo-video') return { VideoView: 'View', useVideoPlayer: () => ({}) };

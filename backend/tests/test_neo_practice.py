@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, patch
 from backend.app import neo_practice as neo
 from backend.tests import test_lesson_tutor as fixture
 
-ENV = {"NEO_PILOT_ENABLED": "true", "ELEVENLABS_AGENTS_API_KEY": "k", "SIMLI_API_KEY": "s", "CLERK_QA_SUBJECTS": "other, learner"}
+ENV = {"NEO_PILOT_ENABLED": "true", "ELEVENLABS_AGENTS_API_KEY": "k", "SIMLI_API_KEY": "s"}
 UNITS = {"unit-1": "en", "es-a1-unit-1": "es", "de-a1-unit-1": "de", "fr-a1-unit-1": "fr", "pt-a1-unit-1": "pt", "it-a1-unit-1": "it"}
 PASSES = {"simli_token": "simli-pass", "signed_url": "wss://example.test/signed"}
 
@@ -49,14 +49,17 @@ class NeoPracticeTests(unittest.TestCase):
         self.assertEqual(204, self.client.post("/neo/practice/end", json={"ticket": ticket}).status_code)
         return ticket
 
-    def test_only_signed_in_qa_accounts_with_the_pilot_on_see_neo(self):
+    def test_every_signed_in_account_with_the_pilot_on_sees_neo(self):
         self.assertEqual(401, self.client.get("/api/account/neo/status", params={"unit_id": "unit-1"}).status_code)
         self.assertEqual(401, self.client.post("/api/account/neo/session", json={"unit_id": "unit-1"}).status_code)
         self.assertEqual({"available": True, "remaining": 1, "limit": 0, "reply_limit": 6}, self.status().json())
         with patch.object(neo, "WEEKLY_SESSIONS", 2):
             self.assertEqual({"available": True, "remaining": 2, "limit": 2, "reply_limit": 6}, self.status().json())
         self.assertFalse(self.status("unit-2").json()["available"])
-        for change in ({"CLERK_QA_SUBJECTS": "someone-else"}, {"NEO_PILOT_ENABLED": "false"}, {"SIMLI_API_KEY": ""}):
+        # Not only QA accounts any more (user, 2026-12-07: "all accounts").
+        with patch.dict(os.environ, {"CLERK_QA_SUBJECTS": "someone-else"}):
+            self.assertTrue(self.status().json()["available"])
+        for change in ({"NEO_PILOT_ENABLED": "false"}, {"SIMLI_API_KEY": ""}):
             with patch.dict(os.environ, change):
                 self.assertFalse(self.status().json()["available"], change)
                 response = self.client.post("/api/account/neo/session", headers=self.headers, json={"unit_id": "unit-1"})
