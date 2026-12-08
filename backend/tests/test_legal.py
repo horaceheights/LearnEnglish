@@ -53,6 +53,12 @@ class LegalPageTests(unittest.TestCase):
             self.assertIn('<html lang="es">', page)
             self.assertIn('href="/privacy?lang=en">English</a>', page)
 
+    def test_privacy_policy_states_an_adult_audience(self):
+        self.assertIn("18 años o más", legal.privacy_policy_html())
+        self.assertIn("aged 18 or older", legal.privacy_policy_html("en"))
+        for lang in ("es", "en"):
+            self.assertNotIn("13", legal.privacy_policy_html(lang).split("</style>")[1])
+
     def test_support_email_is_escaped_before_rendering(self):
         with patch.object(legal, "SUPPORT_EMAIL", 'support@example.com"><script>'):
             page = legal.account_deletion_html()
