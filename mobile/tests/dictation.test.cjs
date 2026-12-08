@@ -216,3 +216,54 @@ test('after a round with mistakes the learner can repeat only the lines they mis
   // A one-line round asks for a photo of "the line", never "las 1 frases".
   assert.ok(session.includes("items.length === 1 ? ui(lang, 'Ahora toma una foto de la frase.')"));
 });
+
+test('the camera stays optional on Android so Play keeps devices without one', () => {
+  // 2026-12-07: without uses-feature required=false, Play treated the camera as
+  // required and the 1.9.0 tester release dropped 457 devices (tablets, Chromebooks, cars, a TV).
+  const plugin = require('../plugins/withOptionalCamera');
+  assert.deepEqual(plugin.OPTIONAL_CAMERA_FEATURES, ['android.hardware.camera', 'android.hardware.camera.autofocus']);
+  const features = manifest => manifest.manifest['uses-feature'].map(feature => feature.$);
+  const fresh = plugin.markCameraOptional({ manifest: { $: {}, 'uses-permission': [{ $: { 'android:name': 'android.permission.CAMERA' } }] } });
+  assert.deepEqual(features(fresh), [
+    { 'android:name': 'android.hardware.camera', 'android:required': 'false' },
+    { 'android:name': 'android.hardware.camera.autofocus', 'android:required': 'false' },
+  ]);
+  // A library that declares the camera required is overruled, and a second run adds nothing.
+  const declared = plugin.markCameraOptional({ manifest: { 'uses-feature': [{ $: { 'android:name': 'android.hardware.camera', 'android:required': 'true' } }] } });
+  assert.deepEqual(features(plugin.markCameraOptional(declared)), features(fresh));
+  const config = require('../app.config.js')({ config: require('../app.json').expo });
+  assert.ok(config.plugins.includes('./plugins/withOptionalCamera'), 'app.config.js applies the plugin');
+  assert.ok(config.android.permissions.includes('android.permission.CAMERA'));
+
+  // A device without a camera app says so once, goes on, and is never offered the dictation again.
+  const camera = read('src/dictation/dictationCamera.ts');
+  assert.match(camera, /if \(!isMissingCameraError\(error\)\) throw error;\s+markCameraMissing\(\);\s+return \{ noCamera: true \};/);
+  assert.match(camera, /pickerInstalled && manipulatorInstalled && !cameraMissing/);
+  assert.match(camera, /new Set\(\['tv', 'car', 'watch'\]\)/);
+  const session = read('src/components/DictationSession.tsx');
+  assert.match(session, /if \('noCamera' in photo\) \{ setStep\('noCamera'\); return; \}/);
+  assert.match(session, /step === 'noCamera' \? <>[\s\S]*'Este dispositivo no tiene cámara para leer tu papel\.'[\s\S]*onPress=\{finish\}/);
+  const { UI_ENGLISH } = load('src/uiText.ts');
+  assert.ok('Este dispositivo no tiene cámara para leer tu papel.' in UI_ENGLISH);
+});
+
+test('the missing-camera rejection from expo-image-picker is recognised, other errors are not', () => {
+  const asyncStore = new Map();
+  const camera = load('src/dictation/dictationCamera.ts', {
+    '@react-native-async-storage/async-storage': { __esModule: true, default: {
+      getItem: async key => asyncStore.get(key) ?? null, setItem: async (key, value) => { asyncStore.set(key, value); } } },
+    expo: { requireOptionalNativeModule: () => ({}) },
+    'react-native': { Platform: { OS: 'android', constants: { uiMode: 'normal' } } },
+  });
+  assert.equal(camera.isMissingCameraError({ code: 'ERR_MISSING_ACTIVITY_TO_HANDLE_INTENT' }), true);
+  assert.equal(camera.isMissingCameraError(new Error("Failed to resolve activity to handle the intent of type 'null'")), true);
+  assert.equal(camera.isMissingCameraError(new Error('User rejected permissions')), false);
+  assert.equal(camera.isMissingCameraError(undefined), false);
+  assert.equal(camera.dictationCameraAvailable(), true);
+  const tv = load('src/dictation/dictationCamera.ts', {
+    '@react-native-async-storage/async-storage': { __esModule: true, default: { getItem: async () => null, setItem: async () => undefined } },
+    expo: { requireOptionalNativeModule: () => ({}) },
+    'react-native': { Platform: { OS: 'android', constants: { uiMode: 'tv' } } },
+  });
+  assert.equal(tv.dictationCameraAvailable(), false, 'a TV is never offered the dictation');
+});

@@ -29,6 +29,8 @@ module.exports = ({ config }) => {
       'expo-secure-store',
       '@clerk/expo',
       '@sentry/react-native',
+      // The dictation camera is optional hardware, so Play keeps camera-less devices (2026-12-07).
+      './plugins/withOptionalCamera',
       [
         'expo-build-properties',
         {

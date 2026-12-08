@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requireOptionalNativeModule } from 'expo';
 import { Platform } from 'react-native';
 
@@ -12,11 +13,33 @@ const manipulatorInstalled = Boolean(requireOptionalNativeModule('ExpoImageManip
 const LONGEST_SIDE = 1280;
 const JPEG_QUALITY = 0.6;
 
-export function dictationCameraAvailable() {
-  return Platform.OS === 'web' || (pickerInstalled && manipulatorInstalled);
+// The camera is optional Android hardware (2026-12-07): Play installs the app on
+// tablets, Chromebooks, car units and TVs without one. TVs, cars and watches are
+// known up front; any other device without a camera app is found at the first photo
+// and remembered here, so it never offers the dictation again.
+const NO_CAMERA_KEY = 'neoglot-dictation-no-camera';
+const NO_CAMERA_UI_MODES = new Set(['tv', 'car', 'watch']);
+let cameraMissing = NO_CAMERA_UI_MODES.has(String((Platform.constants as { uiMode?: string } | undefined)?.uiMode || ''));
+if (Platform.OS !== 'web' && !cameraMissing) {
+  void AsyncStorage.getItem(NO_CAMERA_KEY).then(value => { if (value === 'true') cameraMissing = true; }).catch(() => undefined);
 }
 
-export type DictationPhoto = { base64: string } | { cancelled: true } | { denied: true };
+function markCameraMissing() {
+  cameraMissing = true;
+  void AsyncStorage.setItem(NO_CAMERA_KEY, 'true').catch(() => undefined);
+}
+
+/** expo-image-picker rejects with this when nothing on the device can take a photo. */
+export function isMissingCameraError(error: unknown) {
+  const { code, message } = (error || {}) as { code?: unknown; message?: unknown };
+  return /MISSING_ACTIVITY/i.test(String(code || '')) || /resolve activity/i.test(String(message || ''));
+}
+
+export function dictationCameraAvailable() {
+  return Platform.OS === 'web' || (pickerInstalled && manipulatorInstalled && !cameraMissing);
+}
+
+export type DictationPhoto = { base64: string } | { cancelled: true } | { denied: true } | { noCamera: true };
 
 /** Asks for the camera the first time, takes one photo and returns it as a small JPEG. */
 export async function takeDictationPhoto(): Promise<DictationPhoto> {
@@ -26,7 +49,14 @@ export async function takeDictationPhoto(): Promise<DictationPhoto> {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) return { denied: true };
   }
-  const photo = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 1, allowsEditing: false, exif: false });
+  let photo: Awaited<ReturnType<typeof ImagePicker.launchCameraAsync>>;
+  try {
+    photo = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 1, allowsEditing: false, exif: false });
+  } catch (error) {
+    if (!isMissingCameraError(error)) throw error;
+    markCameraMissing();
+    return { noCamera: true };
+  }
   const asset = photo.canceled ? null : photo.assets?.[0];
   if (!asset?.uri) return { cancelled: true };
   const Manipulator = require('expo-image-manipulator') as typeof import('expo-image-manipulator');
