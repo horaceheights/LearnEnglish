@@ -135,9 +135,26 @@ test('the clue waits for the act moment to pass', () => {
   );
   assert.match(
     cueEffect,
-    /\|\| missionChapterBreak/u,
+    /\|\| missionChapterBreakHoldsAudio/u,
     'A clue that starts under the act card is a clue nobody hears.',
   );
+});
+
+test('no voice starts until the act bar has filled', () => {
+  // 2026-12-02 phone report: the next act's question and read-aloud voice
+  // started while the "Empieza en un momento" bar was still filling.
+  const promptEffect = lessonScreen.slice(
+    lessonScreen.indexOf('promptAutoplayFallbackTimerRef.current = setTimeout') - 1500,
+    lessonScreen.indexOf('promptAutoplayFallbackTimerRef.current = setTimeout'),
+  );
+  assert.match(promptEffect, /\|\| missionChapterBreakHoldsAudio/u,
+    'The next act question must wait for the act card.');
+  assert.match(lessonScreen,
+    /pronunciationAutoplayReady=\{!isPageTurning && !missionChapterBreakHoldsAudio\}/u,
+    'The read-aloud model voice must wait for the act card.');
+  assert.match(lessonScreen,
+    /missionChapterBreakHoldsAudio = Boolean\(missionChapterBreak\)\s*\|\| \(missionChapterBreakFrom !== null/u,
+    'The render before the break is set must already count as held.');
 });
 
 test('a fresh run never opens on a stale act card', () => {
