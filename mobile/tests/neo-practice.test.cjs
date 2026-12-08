@@ -43,10 +43,11 @@ test('both languages tell the learner Neo is an AI',()=>{
  assert.match(neo.NEO_COPY.en.body,/Neo is an AI/);
  assert.deepEqual(Object.keys(neo.NEO_COPY.es),Object.keys(neo.NEO_COPY.en));
 });
-test('the entry is Preview-only; Neo opens inside the app, or in a browser tab on builds without the web view',()=>{
+test('the entry shows on every channel when the server allows it; Neo opens inside the app, or in a browser tab on builds without the web view',()=>{
  const entry=read('src/components/NeoPracticeEntry.tsx');
- assert.match(entry,/Updates\.channel === 'preview'/);
- assert.match(entry,/if \(!preview \|\| !neoVisible\(status\)\) return null/);
+ // Production too (user, 2026-12-07): the server alone decides, never the update channel.
+ assert.doesNotMatch(entry,/Updates\.channel|expo-updates/);
+ assert.match(entry,/if \(!neoVisible\(status\)\) return null/);
  assert.match(entry,/icon="call"/); // a phone on the call button
  assert.match(entry,/if \(neoWebViewInstalled\(\) && await neoMicrophoneAllowed\(\)\) setPage\(url\);\s+else await WebBrowser\.openBrowserAsync\(url\)/);
  // The web view is a native module: never imported at load, so an update cannot crash an older build.

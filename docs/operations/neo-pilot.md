@@ -1,6 +1,6 @@
 # Neo conversation pilot
 
-Neo is a live talking face a learner can practise with after a unit's lessons. This is a **QA-only pilot in Preview** for Unit 1 of every language course: English, Spanish, German, French, Portuguese and Italian (English A1 Unit 1 from 2026-12-03; every course by user go-ahead 2026-12-06, after the comparison demo). It is not a Production feature and has no price yet.
+Neo is a live talking face a learner can practise with after a unit's lessons. This pilot is open to **every signed-in account on every channel**, Production included (user decision 2026-12-07, "all accounts"; it was QA accounts in Preview only before), for Unit 1 of every language course: English, Spanish, German, French, Portuguese and Italian (English A1 Unit 1 from 2026-12-03; every course by user go-ahead 2026-12-06, after the comparison demo). It has no price yet.
 
 ## What the learner sees
 
@@ -30,7 +30,7 @@ Code: `backend/app/neo_practice.py`, `backend/app/neo_practice.html`, `mobile/sr
 
 ## Who can use it
 
-All of these must hold: `NEO_PILOT_ENABLED=true`; every key below is set; the account's Clerk id is in `CLERK_QA_SUBJECTS`; the unit has a call in `backend/app/neo_courses.json`; the app runs on the Preview channel. Otherwise the card does not appear and the endpoints refuse.
+All of these must hold: `NEO_PILOT_ENABLED=true`; every key below is set; the learner is signed in; the unit has a call in `backend/app/neo_courses.json`. Neither the account's QA status nor the update channel matters since 2026-12-07. Otherwise the card does not appear and the endpoints refuse.
 
 ## Render settings
 
@@ -53,7 +53,7 @@ All of these must hold: `NEO_PILOT_ENABLED=true`; every key below is set; the ac
 ## Policy notes
 
 - Simli requires telling people they talk to an AI at first contact: the card and the page both say it.
-- Simli and ElevenLabs do not allow services aimed at children; the pilot is for adult QA accounts.
+- Simli and ElevenLabs do not allow services aimed at children; the app's learners are adults.
 - No transcript or audio is stored by the app (ElevenLabs keeps its own conversation history under the account's retention setting). The learner's first name is sent to ElevenLabs for the greeting; nothing else of the profile is. The table `neo_sessions` holds only ticket, account id, unit and three times.
 
 ## Not decided yet

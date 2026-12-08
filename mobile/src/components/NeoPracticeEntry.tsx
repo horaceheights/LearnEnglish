@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, StyleSheet } from 'react-native';
-import * as Updates from 'expo-updates';
 import * as WebBrowser from 'expo-web-browser';
 import { neoLink, neoStatus } from '../neoApi';
 import { neoMicrophoneAllowed, neoWebViewInstalled } from '../neoWebView';
@@ -11,7 +10,7 @@ import { spanishOrEnglish } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
 type Props = { unitId: string; disabled: boolean; onOpen?: () => void };
-/** Neo pilot entry: Preview only, and only for an account the server allows. Opens the Neo page in a browser tab. */
+/** Neo entry: every channel and every account (user, 2026-12-07), whenever the server says Neo is available. */
 export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
   const help = useUiLanguage();
   const copy = NEO_COPY[spanishOrEnglish(help)];
@@ -19,18 +18,16 @@ export function NeoPracticeEntry({ unitId, disabled, onOpen }: Props) {
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState(false);
   const [page, setPage] = useState('');
-  const preview = Updates.channel === 'preview';
   const refresh = useCallback(() => {
-    if (preview && !disabled) neoStatus(unitId).then(setStatus).catch(() => undefined);
-  }, [preview, disabled, unitId]);
+    if (!disabled) neoStatus(unitId).then(setStatus).catch(() => undefined);
+  }, [disabled, unitId]);
   useEffect(() => {
-    if (!preview) return undefined;
     refresh();
     // The browser tab returns here; the week's count may have changed.
     const listener = AppState.addEventListener('change', state => { if (state === 'active') refresh(); });
     return () => listener.remove();
-  }, [preview, refresh]);
-  if (!preview || !neoVisible(status)) return null;
+  }, [refresh]);
+  if (!neoVisible(status)) return null;
   const values = { n: neoUnitNumber(unitId) };
   const open = async () => {
     setOpening(true); setError(false);
