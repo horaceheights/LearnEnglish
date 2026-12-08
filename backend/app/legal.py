@@ -104,7 +104,7 @@ def _privacy_policy_en() -> str:
 <p>See the <a href="/delete-account?lang=en">instructions for deleting your profile and your data</a>.</p>
 
 <h2>Age</h2>
-<p>Neoglot is intended for people aged 13 or older. We do not knowingly collect personal data from children under 13.</p>
+<p>Neoglot is intended for adults aged 18 or older. We do not knowingly collect personal data from anyone under 18.</p>
 
 <h2>Contact</h2>
 <p>For privacy questions, write to {_support_contact("en")}.</p>
@@ -167,7 +167,7 @@ def privacy_policy_html(lang: str | None = None) -> str:
 <p>Consulta las <a href="/delete-account">instrucciones para eliminar tu perfil y tus datos</a>.</p>
 
 <h2>Edad</h2>
-<p>Neoglot está dirigido a personas de 13 años o más. No recopilamos intencionalmente datos personales de menores de 13 años.</p>
+<p>Neoglot está dirigido a personas adultas de 18 años o más. No recopilamos intencionalmente datos personales de menores de 18 años.</p>
 
 <h2>Contacto</h2>
 <p>Para preguntas sobre privacidad, escribe a {_support_contact()}.</p>
