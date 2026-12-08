@@ -201,3 +201,18 @@ test('a round plays five lines, grades one photo, then offers five more or the w
   assert.match(session, /pickDictationItems\(lesson, Math\.random, DICTATION_ITEM_COUNT, dictated\)/);
   assert.match(session, /label=\{ui\(lang, 'Continuar'\)\} onPress=\{finish\}/);
 });
+
+test('after a round with mistakes the learner can repeat only the lines they missed', () => {
+  // User request 2026-12-07.
+  const session = read('src/components/DictationSession.tsx');
+  // The missed lines are the round's lines read wrong, in the same order (results come back in the order asked).
+  assert.match(session, /const missed = step === 'result' && lines \? items\.filter\(\(_, position\) => lines\[position\] && !lines\[position\]\.correct\) : \[\];/);
+  // Repeating starts a new round of just those lines; they count as dictated for the next "Otras 5 frases".
+  assert.match(session, /const repeatMissed = useCallback\(\(\) => \{[\s\S]*?setUsed\([\s\S]*?setItems\(missed\);[\s\S]*?setLines\(null\);[\s\S]*?setIndex\(0\);[\s\S]*?setStep\('listen'\);/);
+  // Offered only when something was missed, next to another five and the way on.
+  assert.match(session, /\{missed\.length \? <>[\s\S]*'¿Repetimos las que fallaste\?'[\s\S]*onPress=\{repeatMissed\}[\s\S]*onPress=\{anotherRound\}[\s\S]*?<\/> : <>/);
+  assert.ok(session.includes("ui(lang, 'Repetir las {count} que fallé', { count: missed.length })"));
+  assert.ok(session.includes("ui(lang, 'Repetir la que fallé')"));
+  // A one-line round asks for a photo of "the line", never "las 1 frases".
+  assert.ok(session.includes("items.length === 1 ? ui(lang, 'Ahora toma una foto de la frase.')"));
+});
