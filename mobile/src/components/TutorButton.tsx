@@ -2,8 +2,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useUiLanguage } from '../uiLanguage';
+import { ui } from '../uiText';
 
 export function TutorButton({ onPress, more = false, active = true, compact = false }: { onPress: () => void; more?: boolean; active?: boolean; compact?: boolean }) {
+  const lang = useUiLanguage();
   const reducedMotion = useReducedMotion();
   const glow = useRef(new Animated.Value(0.25)).current;
   useEffect(() => {
@@ -14,12 +17,12 @@ export function TutorButton({ onPress, more = false, active = true, compact = fa
     ]));
     animation.start(); return () => animation.stop();
   }, [active, glow, more, reducedMotion]);
-  return <Pressable accessibilityRole="button" accessibilityLabel={more ? 'Saber más con el tutor IA' : 'Abrir tutor IA'}
+  return <Pressable accessibilityRole="button" accessibilityLabel={more ? ui(lang, 'Saber más con el tutor IA') : ui(lang, 'Abrir tutor IA')}
     onPress={onPress} style={[styles.button, more && styles.more, compact && styles.compact]}>
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.glow, { opacity: glow }]} />
     <View style={styles.icon}><Ionicons name="chatbubble-outline" color="#176f73" size={24} />
       <Ionicons name="sparkles" color="#176f73" size={12} style={styles.sparkle} /></View>
-    {!compact ? <Text maxFontSizeMultiplier={1.3} style={styles.text}>{more ? 'Saber más' : 'IA'}</Text> : null}
+    {!compact ? <Text maxFontSizeMultiplier={1.3} style={styles.text}>{more ? ui(lang, 'Saber más') : ui(lang, 'IA')}</Text> : null}
   </Pressable>;
 }
 const styles = StyleSheet.create({

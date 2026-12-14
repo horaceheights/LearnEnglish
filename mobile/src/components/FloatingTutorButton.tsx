@@ -2,8 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import { clampTutorPosition, initialTutorPosition, tutorDragMoved, type TutorBounds, type TutorPoint } from '../tutorPresentation';
 import { TutorActivity } from './TutorActivity';
+import { useUiLanguage } from '../uiLanguage';
+import { ui } from '../uiText';
 
 export function FloatingTutorButton({ onPress, visible, topInset = 0 }: { onPress: () => void; visible: boolean; topInset?: number }) {
+  const lang = useUiLanguage();
   const [bounds, setBounds] = useState<TutorBounds>({ left: 6, top: 6, right: 54, bottom: 54 });
   const [point, setPoint] = useState<TutorPoint | null>(null);
   const current = useRef({ bounds, point: point ?? initialTutorPosition(bounds) });
@@ -30,10 +33,10 @@ export function FloatingTutorButton({ onPress, visible, topInset = 0 }: { onPres
       : { left: 6, top: 6, right: width - 6, bottom: height - 6 });
   }}>
     <View {...responder.panHandlers} style={[styles.position, { left: position.x, top: position.y }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Abrir tutor IA" accessibilityHint="Toca para preguntar. Arrastra para mover el botón."
+      <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Abrir tutor IA')} accessibilityHint={ui(lang, 'Toca para preguntar. Arrastra para mover el botón.')}
         onPressIn={() => { moved.current = false; }} onPress={() => { if (!moved.current) onPress(); }}
-        accessibilityActions={[{ name: 'increment', label: 'Mover hacia abajo' }, { name: 'decrement', label: 'Mover hacia arriba' },
-          { name: 'left', label: 'Mover a la izquierda' }, { name: 'right', label: 'Mover a la derecha' }, { name: 'reset', label: 'Volver a la posición inicial' }]}
+        accessibilityActions={[{ name: 'increment', label: ui(lang, 'Mover hacia abajo') }, { name: 'decrement', label: ui(lang, 'Mover hacia arriba') },
+          { name: 'left', label: ui(lang, 'Mover a la izquierda') }, { name: 'right', label: ui(lang, 'Mover a la derecha') }, { name: 'reset', label: ui(lang, 'Volver a la posición inicial') }]}
         onAccessibilityAction={event => {
           const action = event.nativeEvent.actionName;
           if (action === 'reset') { setPoint(null); return; }

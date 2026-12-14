@@ -121,13 +121,17 @@ test('English courses see English stage names and instructions', () => {
   assert.equal(instructions.lessonPromptText('x', 'Listen and choose.', 'en'), 'Listen and choose!');
 });
 
-test('lessons and the course home take the learner help language; the Spanish-only tutor stays off', () => {
+test('lessons and the course home take the learner help language; the tutor follows it in every course', () => {
   // Since 2026-11-28 the learner's help language for the lesson's target language
   // wins when the course offers it; otherwise the course's default help language.
   assert.match(read('App.tsx'), /helpLanguageForLesson\(\s*screen\.lessonId,\s*learnerLanguageFor\(profile, targetLanguageForLesson\(screen\.lessonId\)\)\?\.help,/);
   assert.match(read('App.tsx'), /UiLanguageContext\.Provider value=\{lessonHelp\}/);
   assert.match(read('src/screens/CourseScreen.tsx'), /const lang = helpLanguage \|\| uiLanguageForCourse\(activeCourseId\)/);
-  assert.match(read('src/screens/LessonScreen.tsx'), /tutorContext = useMemo\(\(\) => lang === 'es' &&/);
+  // User decision 2026-12-14: the AI tutor is on in every course and explains in the help language.
+  assert.match(read('src/screens/LessonScreen.tsx'), /tutorContext = useMemo\(\(\) => lesson\?\.cards\[cardIndex\]\s*\? tutorCardContext\([^)]*tutorMission, lang\)/);
+  assert.doesNotMatch(read('src/screens/LessonScreen.tsx'), /lang === 'es' && lesson\?\.cards/);
+  // It starts lower right and steps aside for wrong-answer feedback, which has its own AI button.
+  assert.match(read('src/screens/LessonScreen.tsx'), /visible=\{isAppActive && !showHelp && !isPageTurning && !\(result === 'wrong' && !usesMissionGameSurface\)/);
   const guardrails = fs.readFileSync(path.join(repositoryRoot, 'docs/product/project-guardrails.md'), 'utf8');
   assert.match(guardrails, /uiLanguage/);
 });
@@ -136,9 +140,9 @@ test('learner screens put no hard-coded Spanish words on screen', () => {
   // User report 2026-12-14: a French lesson with English help showed "Entiendo",
   // "AHORA" and "10 tarjetas". Every button, label and hint a learner can reach
   // goes through ui() so it follows the help language. Exempt: QA-only screens,
-  // the Spanish-only tutor and Liam practice (A1 units only), and the unused login screen.
-  const exemptFiles = new Set(['EngineQAScreen.tsx', 'LoginScreen.tsx', 'LessonTutorSheet.tsx',
-    'TutorButton.tsx', 'FloatingTutorButton.tsx', 'LessonPracticeEntry.tsx']);
+  // Liam practice (A1 units only), and the unused login screen. The AI tutor is
+  // checked too since it runs in every help language (2026-12-14).
+  const exemptFiles = new Set(['EngineQAScreen.tsx', 'LoginScreen.tsx', 'LessonPracticeEntry.tsx']);
   // The QA bar inside the lesson screen is tester-only.
   const exemptText = new Set(['Lección anterior', 'Tarjeta anterior', 'Reiniciar tarjeta', 'Reiniciar',
     'Tarjeta siguiente', 'Lección siguiente', 'Avance automático']);

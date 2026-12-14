@@ -2,7 +2,7 @@ import { fetch } from 'expo/fetch';
 import { API_BASE_URL, APP_API_KEY } from './config';
 import { accountHeaders, captureAccountIdentity } from './accountSession';
 import { readTutorSpeech } from './tutorSpeechStream';
-import type { TutorContext, TutorTransport } from './lessonTutor';
+import { tutorPhrase, type TutorContext, type TutorHelpLanguage, type TutorTransport } from './lessonTutor';
 import { tutorVoiceIntent } from './tutorPresentation';
 
 const MESSAGES = {
@@ -12,8 +12,15 @@ const MESSAGES = {
     signInAgain: 'Vuelve a iniciar sesión para hacer el dictado.', failed: 'No pudimos revisar la foto. Inténtalo otra vez.' },
 };
 
+/** Tutor errors in the learner's help language; the server's own messages are Spanish. */
+function tutorMessages(language: TutorHelpLanguage) {
+  return { signIn: tutorPhrase(language, 'signIn'), offline: tutorPhrase(language, 'offline'),
+    signInAgain: tutorPhrase(language, 'signInAgain'), failed: tutorPhrase(language, 'failed') };
+}
+
 async function request<T>(path: string, body: object, signal: AbortSignal | undefined, read: (response: Response, check: () => void) => Promise<T>, service: 'tutor' | 'practice' | 'dictation' = 'tutor') {
-  const say = MESSAGES[service === 'dictation' ? 'dictation' : 'tutor'];
+  const language = (body as { help_language?: TutorHelpLanguage }).help_language || 'es';
+  const say = service === 'dictation' ? MESSAGES.dictation : language === 'es' ? MESSAGES.tutor : tutorMessages(language);
   const check = captureAccountIdentity();
   const headers = await accountHeaders();
   check();
@@ -26,6 +33,7 @@ async function request<T>(path: string, body: object, signal: AbortSignal | unde
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) throw new Error(say.signInAgain);
     const payload = await response.json().catch(() => ({}));
+    if (service !== 'dictation' && language !== 'es') throw new Error(response.status === 429 ? tutorPhrase(language, 'busy') : say.failed);
     throw new Error(typeof payload.detail === 'string' ? payload.detail : say.failed);
   }
   const result = await read(response, check);

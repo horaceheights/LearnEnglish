@@ -423,9 +423,9 @@ export function LessonScreen({
   const [isForegroundActive, setIsAppActive] = useState(AppState.currentState === 'active');
   const [tutorMission, setTutorMission] = useState<TutorMissionFocus | null>(null);
   const missionCuePosition = useRef({ card: -1, index: 0 });
-  // The AI tutor explains English in Spanish, so courses taught in English leave it off.
-  const tutorContext = useMemo(() => lang === 'es' && lesson?.cards[cardIndex]
-    ? tutorCardContext(lesson, lesson.cards[cardIndex], result, selectedIds.length ? selectedIds : selectedId ? [selectedId] : [], tutorMission) : null,
+  // The AI tutor explains in the learner's help language in every course (user decision 2026-12-14).
+  const tutorContext = useMemo(() => lesson?.cards[cardIndex]
+    ? tutorCardContext(lesson, lesson.cards[cardIndex], result, selectedIds.length ? selectedIds : selectedId ? [selectedId] : [], tutorMission, lang) : null,
   [lang, lesson, cardIndex, result, selectedIds, selectedId, tutorMission]);
   const tutor = useLessonTutor(`${profile.userId || 'guest'}:${lessonId}`, tutorContext, askTutor);
   // Use the engine's existing interruption/replay lifecycle for the tutor too.
@@ -3899,8 +3899,10 @@ export function LessonScreen({
             />
           ) : null}
         </Animated.View>
+        {/* Lower right by default (2026-12-14). Wrong-answer feedback sits at the bottom and carries its
+            own "Saber más" AI button, so the floating one steps aside until the learner retries. */}
         {tutorContext ? <FloatingTutorButton onPress={openTutor} topInset={usesMissionGameSurface ? tutorMissionInset : wideLandscapePrompt ? tutorPromptInset : 0}
-          visible={isAppActive && !showHelp && !isPageTurning && !isCompletedSectionPicker && !showMissionLandscapeMenu && !missionChapterBreak && !sectionBriefing && completedLessonMode !== 'prompt'} /> : null}
+          visible={isAppActive && !showHelp && !isPageTurning && !(result === 'wrong' && !usesMissionGameSurface) && !isCompletedSectionPicker && !showMissionLandscapeMenu && !missionChapterBreak && !sectionBriefing && completedLessonMode !== 'prompt'} /> : null}
       </View>
     </View>
   );

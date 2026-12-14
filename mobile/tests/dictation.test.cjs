@@ -105,7 +105,8 @@ test('one photo of the round goes to the signed-in dictation endpoint with only 
   const reply = { legible: true, lines: [{ correct: true }] };
   const fetch = async (url, init) => { calls.push({ url, init }); return { ok: true, json: async () => reply }; };
   const api = load('src/tutorApi.ts', { 'expo/fetch': { fetch }, './config': { API_BASE_URL: 'https://fixture.invalid', APP_API_KEY: 'k' },
-    './accountSession': account, './tutorSpeechStream': {}, './tutorPresentation': { tutorVoiceIntent: () => false } });
+    './accountSession': account, './tutorSpeechStream': {}, './tutorPresentation': { tutorVoiceIntent: () => false },
+    './lessonTutor': load('src/lessonTutor.ts') });
   const body = { lesson_id: 'l', content_revision: 2, lines: [{ slide_id: 'U1', asset_id: 'a1' }], image: 'abc' };
   assert.deepEqual(await api.gradeDictationSet(body), reply);
   assert.equal(calls[0].url, 'https://fixture.invalid/api/account/dictation/grade-set');
