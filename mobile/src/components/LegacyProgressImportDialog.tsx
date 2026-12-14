@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { colors, elevation, radii, spacing } from '../theme';
 import { AppText, Button } from '../ui';
+import { ui, type UiLanguage } from '../uiText';
 
 type Props = {
   visible: boolean;
@@ -13,9 +14,11 @@ type Props = {
   error: string;
   onImport: () => void;
   onSkip: () => void;
+  /** Account screens follow the device language (AccountGate). */
+  lang?: UiLanguage;
 };
 
-export function LegacyProgressImportDialog({ visible, previousName, accountName, importing, error, onImport, onSkip }: Props) {
+export function LegacyProgressImportDialog({ visible, previousName, accountName, importing, error, onImport, onSkip, lang = 'es' }: Props) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const dismiss = () => { if (!importing) onSkip(); };
@@ -28,27 +31,27 @@ export function LegacyProgressImportDialog({ visible, previousName, accountName,
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
           <View style={styles.heading}>
             <View accessible={false} style={styles.icon}><Ionicons name="cloud-upload-outline" size={28} color={colors.teal[600]} /></View>
-            <AppText accessibilityRole="header" align="center" variant="title">Tu progreso, contigo</AppText>
-            <AppText align="center" color={colors.ink.secondary}>Guarda tu avance en tu cuenta.</AppText>
+            <AppText accessibilityRole="header" align="center" variant="title">{ui(lang, 'Tu progreso, contigo')}</AppText>
+            <AppText align="center" color={colors.ink.secondary}>{ui(lang, 'Guarda tu avance en tu cuenta.')}</AppText>
           </View>
           <View style={styles.transfer}>
             <View style={styles.source}>
-              <AppText color={colors.ink.secondary} variant="caption">Este dispositivo</AppText>
+              <AppText color={colors.ink.secondary} variant="caption">{ui(lang, 'Este dispositivo')}</AppText>
               <AppText variant="bodyStrong">{previousName}</AppText>
             </View>
             <View accessible={false}><Ionicons name="arrow-forward" size={18} color={colors.ink.muted} /></View>
             <View style={styles.destination}>
-              <AppText color={colors.ink.secondary} variant="caption">Tu cuenta</AppText>
-              <AppText variant="bodyStrong">{accountName || 'Cuenta actual'}</AppText>
+              <AppText color={colors.ink.secondary} variant="caption">{ui(lang, 'Tu cuenta')}</AppText>
+              <AppText variant="bodyStrong">{accountName || ui(lang, 'Cuenta actual')}</AppText>
             </View>
           </View>
           {error ? <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" color={colors.status.error} style={styles.error}>{error}</AppText> : null}
           <View style={styles.actions}>
-            <Button disabled={importing} label={importing ? 'Guardando progreso…' : error ? 'Reintentar' : 'Conservar progreso'}
+            <Button disabled={importing} label={importing ? ui(lang, 'Guardando progreso…') : error ? ui(lang, 'Reintentar') : ui(lang, 'Conservar progreso')}
               onPress={() => { if (!importing) onImport(); }} />
-            <Button disabled={importing} label="Ahora no" onPress={dismiss} variant="ghost" />
+            <Button disabled={importing} label={ui(lang, 'Ahora no')} onPress={dismiss} variant="ghost" />
           </View>
-          <AppText align="center" color={colors.ink.muted} variant="label">Tu copia local se conserva.</AppText>
+          <AppText align="center" color={colors.ink.muted} variant="label">{ui(lang, 'Tu copia local se conserva.')}</AppText>
         </ScrollView>
       </View>
     </View>

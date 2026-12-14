@@ -576,9 +576,9 @@ export function LessonCardView({
                   {mistakeHint}
                 </Text>
               ) : null}
-              {awaitingRetry ? <Pressable accessibilityRole="button" accessibilityLabel="Reintentar"
+              {awaitingRetry ? <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Reintentar')}
                 onPress={onResetSelection} style={styles.retryButton}>
-                <Text style={styles.retryButtonText}>Reintentar</Text>
+                <Text style={styles.retryButtonText}>{ui(lang, 'Reintentar')}</Text>
               </Pressable> : null}
             </View>
           ) : null);
@@ -593,7 +593,7 @@ export function LessonCardView({
                   <Text style={styles.missionVoiceEyebrow}>{missionVoiceGate.heading}</Text>
                   <Text style={styles.missionVoiceTitle}>{missionVoiceGate.instruction}</Text>
                 </View>
-                <Text style={styles.missionVoiceCounter}>VOZ {missionVoiceGate.step}/{missionVoiceGate.total}</Text>
+                <Text style={styles.missionVoiceCounter}>{ui(lang, 'VOZ {step}/{total}', { step: missionVoiceGate.step, total: missionVoiceGate.total })}</Text>
               </View> : null}
               <View accessibilityLabel={ui(lang, 'Voz {step} de {total}', { step: missionVoiceGate.step, total: missionVoiceGate.total })} style={styles.missionVoiceLocks}>
                 {Array.from({ length: missionVoiceGate.total }, (_item, index) => {
@@ -619,7 +619,7 @@ export function LessonCardView({
                   <Ionicons color="#fff" name="chatbubble-ellipses" size={19} />
                 </View>
                 <View style={styles.missionVoiceQuestionCopy}>
-                  <Text style={styles.missionVoiceQuestionLabel}>TE PREGUNTAN</Text>
+                  <Text style={styles.missionVoiceQuestionLabel}>{ui(lang, 'TE PREGUNTAN')}</Text>
                   <Text style={styles.missionVoiceQuestionText}>{missionVoiceGate.question}</Text>
                 </View>
               </View>
@@ -906,7 +906,7 @@ export function LessonCardView({
       ) : null}
       {showHelp ? (
         <View style={styles.help}>
-          <Text maxFontSizeMultiplier={1.3} accessibilityRole="header" style={styles.helpTitle}>Ayuda</Text>
+          <Text maxFontSizeMultiplier={1.3} accessibilityRole="header" style={styles.helpTitle}>{ui(lang, 'Ayuda')}</Text>
           <Text maxFontSizeMultiplier={1.3} accessibilityLiveRegion="polite" style={styles.helpText}>
             {awaitingRetry ? completionRetryHelp(lang) : lessonHelpText(card, promptInteractionMode, lang)}
           </Text>
@@ -1024,7 +1024,7 @@ function MissionDraggableTile({
         accessibilityHint={selected
           ? ui(lang, 'Esta ficha ya está en la respuesta.')
           : ui(lang, 'Toca o arrastra esta ficha al área de respuesta.')}
-        accessibilityLabel={`Ficha ${option.label || option.id}`}
+        accessibilityLabel={ui(lang, 'Ficha {label}', { label: option.label || option.id })}
         accessibilityRole="button"
         accessibilityState={{ disabled: tileDisabled, selected }}
         disabled={tileDisabled}
@@ -1125,7 +1125,7 @@ function MissionTileBuilder({
           </View>
         ))}
       </View>
-      <View accessibilityLabel="Fichas disponibles" style={styles.missionTileBank}>
+      <View accessibilityLabel={ui(lang, 'Fichas disponibles')} style={styles.missionTileBank}>
         {card.options.map((option) => (
           <MissionDraggableTile
             disabled={disabled}
@@ -1150,10 +1150,10 @@ function MissionTileBuilder({
             pressed ? styles.missionControlPressed : null,
           ]}
         >
-          <Text style={styles.missionControlText}>Deshacer</Text>
+          <Text style={styles.missionControlText}>{ui(lang, 'Deshacer')}</Text>
         </Pressable>
         <Pressable
-          accessibilityLabel="Reiniciar respuesta"
+          accessibilityLabel={ui(lang, 'Reiniciar respuesta')}
           accessibilityRole="button"
           accessibilityState={{ disabled: disabled || selectedIds.length === 0 }}
           disabled={disabled || selectedIds.length === 0}
@@ -1164,7 +1164,7 @@ function MissionTileBuilder({
             pressed ? styles.missionControlPressed : null,
           ]}
         >
-          <Text style={styles.missionControlText}>Reiniciar</Text>
+          <Text style={styles.missionControlText}>{ui(lang, 'Reiniciar')}</Text>
         </Pressable>
       </View>
       <Text style={styles.missionTapHint}>{ui(lang, 'Toca o arrastra las fichas en orden.')}</Text>

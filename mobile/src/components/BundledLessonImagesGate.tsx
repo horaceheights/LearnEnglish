@@ -23,15 +23,16 @@ export function BundledLessonImagesGate({ children }: { children: ReactNode }) {
 
   if (status === 'ready') return children;
   // Part of the cold start: the launch screen stays up while the pictures are prepared.
-  if (status === 'loading') return <LaunchScreen label={ui(deviceHelpLanguage(), 'Preparando imágenes…')} />;
+  const lang = deviceHelpLanguage();
+  if (status === 'loading') return <LaunchScreen label={ui(lang, 'Preparando imágenes…')} />;
   return (
     <View style={styles.page}>
-      <Text style={styles.message}>No se pudieron preparar las imágenes. Intenta de nuevo.</Text>
+      <Text style={styles.message}>{ui(lang, 'No se pudieron preparar las imágenes. Intenta de nuevo.')}</Text>
       <Pressable accessibilityRole="button" onPress={() => {
         setStatus('loading');
         setAttempt(value => value + 1);
       }} style={styles.retry}>
-        <Text style={styles.retryText}>Reintentar</Text>
+        <Text style={styles.retryText}>{ui(lang, 'Reintentar')}</Text>
       </Pressable>
     </View>
   );

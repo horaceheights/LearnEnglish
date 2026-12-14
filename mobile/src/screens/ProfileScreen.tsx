@@ -209,6 +209,7 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
           <BrandHeader
             compact
             eyebrow={ui(lang, 'Tu cuenta')}
+            logoLabel={ui(lang, 'Ir a Inicio')}
             onLogoPress={onCancel}
             subtitle={isEditing ? ui(lang, 'Actualiza el nombre asociado con tu progreso.') : ui(lang, 'Consulta tu información de aprendizaje.')}
             title={isEditing ? ui(lang, 'Editar perfil') : ui(lang, 'Mi perfil')}

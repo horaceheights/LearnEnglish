@@ -1,6 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useConnectivity } from '../hooks/useConnectivity';
+import { deviceHelpLanguage } from '../learnerLanguages';
+import { ui } from '../uiText';
 
 export function ConnectivityBanner() {
   const isOffline = useConnectivity();
@@ -9,7 +11,7 @@ export function ConnectivityBanner() {
   return (
     <View accessible accessibilityLiveRegion="assertive" accessibilityRole="alert" style={styles.banner}>
       <Text style={styles.text}>
-        Sin conexión. El audio guardado sigue disponible. Si falta audio, pausaremos la actividad hasta poder cargarlo.
+        {ui(deviceHelpLanguage(), 'Sin conexión. El audio guardado sigue disponible. Si falta audio, pausaremos la actividad hasta poder cargarlo.')}
       </Text>
     </View>
   );

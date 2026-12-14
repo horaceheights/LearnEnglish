@@ -26,7 +26,7 @@ export function AudioConnectionNotice({ visible, waiting, busy, onRetry, onExit 
             <Text style={styles.retryText}>{busy ? ui(lang, 'Cargando…') : ui(lang, 'Reintentar')}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={onExit} style={styles.exit}>
-            <Text style={styles.exitText}>Salir</Text>
+            <Text style={styles.exitText}>{ui(lang, 'Salir')}</Text>
           </Pressable>
         </View>
       </View>

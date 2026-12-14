@@ -100,13 +100,13 @@ export function LessonSectionBriefing({ briefing, cards, lessonId, onContinue }:
         <Ionicons color={colors.line.strong} name="arrow-down-circle" size={26} />
 
         <Card style={[styles.panel, { borderColor: nextColor }]}>
-          <AppText align="center" color={nextColor} variant="eyebrow">AHORA</AppText>
+          <AppText align="center" color={nextColor} variant="eyebrow">{ui(lang, 'AHORA')}</AppText>
           <View style={styles.nextHeading}>
             <View style={[styles.stageBadge, { backgroundColor: nextColor }]}>
               <Ionicons color={foregroundFor(nextColor)} name={stageIcon(briefing.nextStage)} size={22} />
             </View>
             <AppText accessibilityRole="header" style={styles.nextTitle} variant="title">{briefing.nextLabel}</AppText>
-            <Chip label={`${briefing.nextCount} tarjetas`} style={styles.count} />
+            <Chip label={ui(lang, '{count} tarjetas', { count: briefing.nextCount })} style={styles.count} />
           </View>
           <AppText align="center" color={colors.ink.secondary}>{briefing.nextIntro}</AppText>
           <AppText align="center" color={nextColor} variant="heading">{briefing.nextMechanic}</AppText>

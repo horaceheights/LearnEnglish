@@ -47,7 +47,7 @@ export function MissionKickoff({ onExit, onReplay, onStart, presentation, ready,
         />
         <View style={styles.missionBadge}>
           <Ionicons color="#fff" name="sparkles" size={18} />
-          <Text style={styles.missionBadgeText}>{challengeCount} RETOS · 1 AVENTURA</Text>
+          <Text style={styles.missionBadgeText}>{ui(lang, '{count} RETOS · 1 AVENTURA', { count: challengeCount })}</Text>
         </View>
       </View>
 
