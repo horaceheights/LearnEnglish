@@ -20,7 +20,7 @@ function harness(platform, duringFetch) {
   account.setAccountSession({ ...initial }); account.setAccessTokenProvider(async () => 'test-token');
   const fetchMock = async (...args) => duringFetch(account, ...args);
   const api = platform === 'native'
-    ? load('mobile/src/tutorApi.ts', { 'expo/fetch': { fetch: fetchMock }, './config': { API_BASE_URL: 'https://fixture.invalid', APP_API_KEY: 'fixture' }, './accountSession': account, './tutorSpeechStream': speech, './tutorPresentation': presentation })
+    ? load('mobile/src/tutorApi.ts', { 'expo/fetch': { fetch: fetchMock }, './config': { API_BASE_URL: 'https://fixture.invalid', APP_API_KEY: 'fixture' }, './accountSession': account, './tutorSpeechStream': speech, './tutorPresentation': presentation, './lessonTutor': load('mobile/src/lessonTutor.ts') })
     : load('frontend/lib/tutorApi.js', { './api': { getApiBaseUrl: () => 'https://fixture.invalid' }, '../../mobile/src/accountSession': account, '../../mobile/src/tutorSpeechStream': speech, '../../mobile/src/tutorPresentation': presentation }, fetchMock);
   return { account, api };
 }
