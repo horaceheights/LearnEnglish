@@ -134,7 +134,7 @@ function Gate({ children }: Props) {
   if (!isLoaded || (busy && !snapshot)) return <LaunchScreen label={ui(lang, 'Preparando tu cuenta…')} />;
   if (isSignedIn && snapshot) return <View style={styles.signedIn}>
     {error ? <Pressable accessibilityRole="button" onPress={() => void restore()} style={styles.notice}><AppText color={colors.status.error} variant="label">{ui(lang, '{error} Toca para reintentar.', { error })}</AppText></Pressable> : null}
-    <LegacyProgressImportDialog visible={!!legacyProfile} previousName={legacyProfile?.displayName || ''}
+    <LegacyProgressImportDialog lang={lang} visible={!!legacyProfile} previousName={legacyProfile?.displayName || ''}
       accountName={snapshot.user.display_name === 'Student' ? '' : snapshot.user.display_name} importing={importing} error={importError}
       onImport={importPreviousProgress} onSkip={() => { if (!importPending.current) { setLegacyProfile(null); setImportError(''); } }} />
     {children({ ...DEFAULT_PROFILE, ...snapshot.user.profile, userId: snapshot.user.id,
@@ -157,7 +157,7 @@ function Gate({ children }: Props) {
 }
 
 export function AccountGate(props: Props) {
-  if (!publishableKey) return <View style={styles.page}><AppText align="center">El acceso a cuentas todavía no está disponible. Inténtalo más tarde.</AppText></View>;
+  if (!publishableKey) return <View style={styles.page}><AppText align="center">{ui(deviceHelpLanguage(), 'El acceso a cuentas todavía no está disponible. Inténtalo más tarde.')}</AppText></View>;
   return <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache} __experimental_resourceCache={resourceCache}><Gate {...props} /></ClerkProvider>;
 }
 

@@ -228,11 +228,11 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
   return <View ref={root} style={[styles.root, landscape ? styles.landscape : null]} onLayout={event => setSize(event.nativeEvent.layout)}>
     <View testID="construction-sentence-surface" style={[styles.importance, landscape ? styles.importancePhoneLandscape : null, wideSlots && !landscape ? styles.importanceWide : null]}>
       {landscape ? <View style={styles.constructionToolbar}>
-      {landscape && result !== 'correct' ? <Pressable accessibilityRole="button" accessibilityLabel={result === 'wrong' ? 'Reintentar' : ui(lang, 'Deshacer último movimiento')}
+      {landscape && result !== 'correct' ? <Pressable accessibilityRole="button" accessibilityLabel={result === 'wrong' ? ui(lang, 'Reintentar') : ui(lang, 'Deshacer último movimiento')}
         disabled={result !== 'wrong' && (locked || !history.current.length)} style={styles.control}
         onPress={() => { if (result === 'wrong') { history.current = []; cancel(); stopFlight(); onRetry(); }
           else { const previous = history.current.pop(); if (previous && !locked) { stopFlight(); onChange(previous); } } }}>
-        <Text maxFontSizeMultiplier={1.3} style={styles.controlText}>{result === 'wrong' ? 'Reintentar' : 'Deshacer'}</Text>
+        <Text maxFontSizeMultiplier={1.3} style={styles.controlText}>{result === 'wrong' ? ui(lang, 'Reintentar') : ui(lang, 'Deshacer')}</Text>
       </Pressable> : null}
       {result === 'wrong' && onTutor ? <TutorButton more onPress={onTutor} /> : null}
       {replayControl}
@@ -274,7 +274,7 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
       </View> : null}
       {!landscape && result !== 'wrong' ? <View style={styles.controls}>
         <Pressable style={styles.control} disabled={locked || !history.current.length} accessibilityRole="button" accessibilityLabel={ui(lang, 'Deshacer último movimiento')}
-          onPress={() => { const previous = history.current.pop(); if (previous && !locked) { stopFlight(); onChange(previous); } }}><Text style={styles.controlText}>Deshacer</Text></Pressable>
+          onPress={() => { const previous = history.current.pop(); if (previous && !locked) { stopFlight(); onChange(previous); } }}><Text style={styles.controlText}>{ui(lang, 'Deshacer')}</Text></Pressable>
       </View> : null}
       <Text maxFontSizeMultiplier={landscape ? 1.3 : undefined} accessibilityLiveRegion="polite"
         adjustsFontSizeToFit={landscape} minimumFontScale={landscape ? 1 / Math.min(viewport.fontScale, 1.3) : undefined}
@@ -285,9 +285,9 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
       </Text>
       {!landscape && result === 'wrong' ? <View style={styles.controls}>
       {onTutor ? <TutorButton more onPress={onTutor} /> : null}
-      <Pressable accessibilityRole="button" accessibilityLabel="Reintentar"
+      <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Reintentar')}
         style={[styles.control, styles.retryControl]} onPress={() => { history.current = []; cancel(); stopFlight(); onRetry(); }}>
-        <Text style={[styles.controlText, styles.retryControlText]}>Reintentar</Text>
+        <Text style={[styles.controlText, styles.retryControlText]}>{ui(lang, 'Reintentar')}</Text>
       </Pressable></View> : null}
       </>}
     </CardContainer>

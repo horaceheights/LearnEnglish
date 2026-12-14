@@ -325,7 +325,7 @@ export function MissionGameSurface({
     <View style={styles.progressDots}>
       {game.cues.map((cue, index) => (
         <View
-          accessibilityLabel={`Pista ${index + 1}`}
+          accessibilityLabel={ui(lang, 'Pista {number}', { number: index + 1 })}
           key={cue.id}
           style={[
             styles.progressDot,

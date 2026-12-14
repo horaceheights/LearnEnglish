@@ -30,7 +30,7 @@ export function LessonLandscapeRail({ location, stage, color, progress, flag, th
       <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Volver a lecciones')} onPress={onBack} style={styles.button}>
         <Ionicons name="arrow-back" size={24} color="#245f53" />
       </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Neoglot: inicio" onPress={onHome} style={styles.button}>
+      <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Neoglot: inicio')} onPress={onHome} style={styles.button}>
         <Ionicons name="home-outline" size={24} color="#dd6844" />
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Secciones, ayuda y opciones')} onPress={onMenu} style={styles.button}>

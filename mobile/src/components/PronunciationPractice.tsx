@@ -2106,7 +2106,7 @@ export function PronunciationPractice({
             {missionVoiceGate && passed ? (
               <View pointerEvents="none" style={styles.missionGuestConfirmed}>
                 <Ionicons color="#fff" name="checkmark-circle" size={24} />
-                <Text style={styles.missionGuestConfirmedText}>INVITADO RECIBIDO</Text>
+                <Text style={styles.missionGuestConfirmedText}>{ui(lang, 'INVITADO RECIBIDO')}</Text>
               </View>
             ) : null}
           </LessonMediaFrame>
@@ -2181,7 +2181,7 @@ export function PronunciationPractice({
         {!isLandscape && !missionVoiceGate ? listeningMascot : null}
         <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={[styles.message, { color: statusColor }]}>{message}</Text>
       </View>
-      {attempt > 0 && phase !== 'success' ? <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.attempt}>Intento {attempt + 1}</Text> : null}
+      {attempt > 0 && phase !== 'success' ? <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.attempt}>{ui(lang, 'Intento {number}', { number: attempt + 1 })}</Text> : null}
       {serviceUnavailable ? (
         <View style={styles.offlineActions}>
           <Pressable
@@ -2239,9 +2239,8 @@ export function PronunciationPractice({
             </View>
           </View>
           <View
-            accessibilityLabel={`Resultado: ${finalWordFeedback.map(({ good, token }) => {
-              return `${token}, ${good ? 'bien' : 'necesita mejorar'}`;
-            }).join('. ')}`}
+            accessibilityLabel={ui(lang, 'Resultado: {words}', { words: finalWordFeedback.map(({ good, token }) =>
+              good ? ui(lang, '{word}, bien', { word: token }) : ui(lang, '{word}, necesita mejorar', { word: token })).join('. ') })}
             style={styles.words}
           >
             {finalWordFeedback.map(({ good, token }, index) => {

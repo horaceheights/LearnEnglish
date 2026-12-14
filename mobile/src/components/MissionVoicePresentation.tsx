@@ -96,7 +96,7 @@ export function MissionVoicePresentation({
 
   const label = ui(lang, accepted ? successLabel : STAGE_LABELS[stage]);
   // Denied microphone access turns the replay control into the way back to recording.
-  const replayText = unavailable ? 'Reintentar' : permissionNeeded ? ui(lang, 'Activar micrófono') : ui(lang, 'Repetir pregunta');
+  const replayText = unavailable ? ui(lang, 'Reintentar') : permissionNeeded ? ui(lang, 'Activar micrófono') : ui(lang, 'Repetir pregunta');
   const badgeScale = stage === 'ready' ? micPop : accepted ? successScale : 1;
   // The level bars belong to the live microphone, so they appear only while it
   // opens, listens and grades; the settled states keep the full width for copy.

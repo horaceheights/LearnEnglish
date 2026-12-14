@@ -10,6 +10,8 @@ type Props = {
   compact?: boolean;
   prominentLogo?: boolean;
   onLogoPress?: () => void;
+  /** Spoken name of the logo button, in the screen's help language. */
+  logoLabel?: string;
 };
 
 // The one logo picture: small speech bubbles above the name, the sound wave
@@ -17,7 +19,7 @@ type Props = {
 // every box here is `height` by `2 * height` and shows no empty margin.
 const LOGO = require('../../assets/neoglot-logo-trimmed.png');
 
-export function BrandHeader({ eyebrow, title, subtitle, compact = false, prominentLogo = false, onLogoPress }: Props) {
+export function BrandHeader({ eyebrow, title, subtitle, compact = false, prominentLogo = false, onLogoPress, logoLabel = 'Ir a Inicio' }: Props) {
   const logo = (
     <Image
       accessible={false}
@@ -31,7 +33,7 @@ export function BrandHeader({ eyebrow, title, subtitle, compact = false, promine
   return (
     <View style={styles.hero}>
       {onLogoPress ? (
-        <Pressable accessibilityLabel="Ir a Inicio" accessibilityRole="button" onPress={onLogoPress}>{logo}</Pressable>
+        <Pressable accessibilityLabel={logoLabel} accessibilityRole="button" onPress={onLogoPress}>{logo}</Pressable>
       ) : logo}
       {eyebrow ? <AppText align="center" color={colors.ink.muted} style={styles.eyebrow} variant="eyebrow">{eyebrow}</AppText> : null}
       <AppText accessibilityRole="header" align="center" variant={compact ? 'title' : 'display'}>{title}</AppText>

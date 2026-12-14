@@ -55,7 +55,7 @@ export function MissionConversationDecision(props: Props) {
       <Text style={styles.hint}>× {hint}</Text>
     </ScrollView>
     <View style={styles.actions}>
-      <Pressable accessibilityRole="button" disabled={paused} onPress={() => controller.retry()} style={[styles.retry, styles.retryAction]}><Text style={styles.buttonText}>Reintentar</Text></Pressable>
+      <Pressable accessibilityRole="button" disabled={paused} onPress={() => controller.retry()} style={[styles.retry, styles.retryAction]}><Text style={styles.buttonText}>{ui(lang, 'Reintentar')}</Text></Pressable>
       {onTutor ? <TutorButton more onPress={onTutor} /> : null}
     </View>
   </View> : null;
@@ -84,7 +84,7 @@ export function MissionConversationDecision(props: Props) {
         : { width: nativeEvent.layout.width, height: nativeEvent.layout.height })}>
       {mistakeFeedback || (state.phase === 'response-error' ? <View accessibilityLiveRegion="assertive" style={styles.feedback}>
         <Text style={styles.hint}>{hasResponse ? ui(lang, 'La respuesta no se pudo escuchar completa.') : ui(lang, 'La continuación se interrumpió.')}</Text>
-        <Pressable accessibilityRole="button" disabled={paused} onPress={() => controller.retryResponse()} style={styles.retry}><Text style={styles.buttonText}>{hasResponse ? ui(lang, 'Repetir respuesta') : 'Continuar'}</Text></Pressable>
+        <Pressable accessibilityRole="button" disabled={paused} onPress={() => controller.retryResponse()} style={styles.retry}><Text style={styles.buttonText}>{hasResponse ? ui(lang, 'Repetir respuesta') : ui(lang, 'Continuar')}</Text></Pressable>
       </View> : completion ? <>
         <View style={styles.hero}><OptionMediaImage imageUrl={completion.image_url} accessibilityLabel={completion.context_es} /></View>
         <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Continuar la historia')} disabled={paused}
@@ -95,12 +95,12 @@ export function MissionConversationDecision(props: Props) {
         {!interactionReady && !cueUnavailable && state.phase === 'choosing' ? <Text accessibilityLiveRegion="polite" style={styles.status}>{ui(lang, 'Escucha…')}</Text> : null}
         <View style={[styles.options, images ? styles.imageOptions : null]}>
           {state.options.map((option, index) => <Pressable key={option.id} accessibilityRole="button"
-            accessibilityLabel={option.image_url ? `Imagen ${index + 1}` : option.label || ''}
+            accessibilityLabel={option.image_url ? ui(lang, 'Imagen {number}', { number: index + 1 }) : option.label || ''}
             accessibilityState={{ disabled, selected: state.selectedId === option.id }} disabled={disabled}
             onPress={() => controller.choose(option.id)} style={[styles.option,
               images ? { width: imageWidth, aspectRatio: 1.5, padding: 3 } : styles.textOption,
               state.selectedId === option.id ? (state.phase === 'wrong' ? styles.wrong : styles.correct) : null]}>
-            {option.image_url ? <OptionMediaImage imageUrl={option.image_url} accessibilityLabel={`Imagen ${index + 1}`} />
+            {option.image_url ? <OptionMediaImage imageUrl={option.image_url} accessibilityLabel={ui(lang, 'Imagen {number}', { number: index + 1 })} />
               : <>
                 <Text style={styles.optionText}>{option.label}</Text>
                 {optionTranslationText(option, translationsVisible) ? <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.15}

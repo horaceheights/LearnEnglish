@@ -45,7 +45,7 @@ export function SentenceHelpOverlay({ message, mode, onDismiss, onSuppress }: Pr
           <View style={styles.buttonRow}>
             <Pressable accessibilityRole="button" onPress={onDismiss}
               style={({ pressed }) => [styles.button, pressed ? styles.buttonPressed : null]}>
-              <Text style={styles.buttonText}>Entiendo</Text>
+              <Text style={styles.buttonText}>{ui(lang, 'Entiendo')}</Text>
             </Pressable>
             {!isReminder ? <Pressable accessibilityRole="button" onPress={onSuppress}
               style={({ pressed }) => [styles.button, styles.secondaryButton, pressed ? styles.buttonPressed : null]}>

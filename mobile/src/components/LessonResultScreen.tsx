@@ -128,7 +128,7 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
         </View>
         {!summary.pending && lesson && practiceAfterLesson(lesson, catalog) ? <LessonPracticeEntry lesson={lesson} scope={result.userId + ":" + result.id} active={active} disabled={actionsDisabled || offline} onOpen={stopMissionSound} /> : null}
         {!summary.pending && lesson && neoAfterLesson(lesson, catalog) ? <NeoPracticeEntry unitId={neoAfterLesson(lesson, catalog)} disabled={actionsDisabled || offline} onOpen={stopMissionSound} /> : null}
-        {saving ? <ActivityIndicator accessibilityLabel="Guardando progreso" color={colors.teal[600]} /> : null}
+        {saving ? <ActivityIndicator accessibilityLabel={ui(lang, 'Guardando progreso')} color={colors.teal[600]} /> : null}
         {offline && !saving && !error ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Tu progreso está guardado en este dispositivo. Se sincronizará cuando vuelva la conexión.')}</AppText> : null}
         {result.reviewAvailable === false && !summary.passed ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Este intento anterior no tiene el detalle de errores. Reintenta la lección para activar el repaso.')}</AppText> : null}
         {error ? <View style={styles.actions}><AppText accessibilityRole="alert" align="center" color={colors.status.error}>{error}</AppText>
