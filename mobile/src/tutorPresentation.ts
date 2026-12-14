@@ -16,8 +16,9 @@ export function clampTutorPosition(point: TutorPoint, bounds: TutorBounds): Tuto
     y: Math.max(bounds.top, Math.min(point.y, Math.max(bounds.top, bounds.bottom - TUTOR_BUTTON_SIZE))),
   };
 }
+/** Lower-right corner of the lesson area, clear of the prompt and answers (user decision 2026-12-14). */
 export function initialTutorPosition(bounds: TutorBounds): TutorPoint {
-  return clampTutorPosition({ x: bounds.right - TUTOR_BUTTON_SIZE, y: bounds.top + 16 }, bounds);
+  return clampTutorPosition({ x: bounds.right - TUTOR_BUTTON_SIZE, y: bounds.bottom - TUTOR_BUTTON_SIZE }, bounds);
 }
 export function tutorDragMoved(dx: number, dy: number): boolean {
   return Math.hypot(dx, dy) > TUTOR_DRAG_THRESHOLD;

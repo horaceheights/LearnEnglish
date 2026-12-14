@@ -3,10 +3,13 @@ import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import type { TutorActivityState } from '../tutorPresentation';
+import { useUiLanguage } from '../uiLanguage';
+import { ui } from '../uiText';
 
 export function TutorActivity({ state = 'available', active = true, level = 0 }: {
   state?: TutorActivityState; active?: boolean; level?: number;
 }) {
+  const lang = useUiLanguage();
   const reducedMotion = useReducedMotion();
   const pulse = useRef(new Animated.Value(0)).current;
   const orbit = useRef(new Animated.Value(0)).current;
@@ -35,7 +38,7 @@ export function TutorActivity({ state = 'available', active = true, level = 0 }:
           transform: [{ scaleY: state === 'listening' ? Math.max(0.25, Math.min(1.3, level))
             : pulse.interpolate({ inputRange: [0, 0.5, 1], outputRange: index % 2 ? [0.4, 1, 0.6] : [1, 0.4, 1] }) }] }]} />)}</View>
         : <Ionicons name="sparkles" color="#ecfff7" size={23} />}
-      <Text allowFontScaling={false} style={styles.label}>IA</Text>
+      <Text allowFontScaling={false} style={styles.label}>{ui(lang, 'IA')}</Text>
     </View>
   </View>;
 }

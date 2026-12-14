@@ -27,6 +27,15 @@ assert.equal(contract.tutorCardContext(lesson,card,null,[],{...focus,slide_id:ca
 assert.ok(contract.tutorSubmittedAnswer(search,missionContext),'Mission target attempts are shown as the submitted answer.');
 assert.match(contract.tutorOpeningQuestion(missionContext),/mi respuesta/);
 assert.deepEqual(contract.tutorCardContext(lesson, card, 'wrong', ['a', 'man', 'he', 'is']).selected_option_ids, ['a', 'man', 'he', 'is']);
+// User decision 2026-12-14: the tutor runs in every help language and is asked in it.
+assert.equal(contract.tutorCardContext(lesson, card, null, []).help_language, 'es');
+const englishHelp = contract.tutorCardContext(lesson, card, 'wrong', ['he'], null, 'en');
+assert.equal(englishHelp.help_language, 'en');
+assert.equal(contract.tutorOpeningQuestion(englishHelp), 'Why is my answer right or wrong?');
+assert.match(contract.tutorOpeningQuestion({ ...englishHelp, selected_option_ids: [], help_language: 'de' }), /Hinweis/);
+assert.deepEqual([...contract.tutorSuggestions('fr')].length, 3);
+assert.deepEqual(contract.TUTOR_SUGGESTIONS, contract.tutorSuggestions('es'), 'The Spanish web tutor keeps its list.');
+assert.equal(contract.tutorPhrase('en', 'timeout'), 'The connection took too long. Try again.');
 
 function harness() {
   let cursor = 0, dirty = true, effects = [], value;

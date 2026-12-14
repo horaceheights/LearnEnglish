@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import re
 
-LANGUAGES = {"de": "German", "es": "Spanish"}
+LANGUAGES = {"de": "German", "es": "Spanish", "fr": "French", "it": "Italian", "pt": "Brazilian Portuguese"}
+# The learner's help language: the tutor explains in it (user decision 2026-12-14,
+# the tutor is on in every course and help language).
+HELP_LANGUAGE_NAMES = {"es": "Spanish", "en": "English", "de": "German", "fr": "French"}
 _WORD = re.compile(r"[\w']+(?:-[\w']+)*", re.UNICODE)
 
 
@@ -40,7 +43,15 @@ def answer_difference(submitted, expected, ordered):
             "only_in_expected": [w for w in want if w not in got]}
 
 
-def build_tutor_context(lesson, card, selected=(), cue_index=None, target_id=None):
+def _help_text(part, field, help_language, translate=None):
+    """The help text in the learner's help language (the lesson file's own `_i18n`
+    entry, then the course's help-translation table), else the reviewed default text."""
+    text = getattr(part, field, None)
+    translations = (getattr(part, "model_extra", None) or {}).get(f"{field}_i18n") or {}
+    return translations.get(help_language) or (translate(text) if translate and text else None) or text
+
+
+def build_tutor_context(lesson, card, selected=(), cue_index=None, target_id=None, help_language="es", translate=None):
     options = {option.id: option.label or "" for option in card.options}
     expected = card.correct_option_ids or [card.correct_option_id]
     if (any(key not in options for key in expected)
@@ -65,13 +76,15 @@ def build_tutor_context(lesson, card, selected=(), cue_index=None, target_id=Non
     if unordered:
         correct = (sorted(selected) == sorted(expected) if image_bank else
                    sorted(normalize(submitted_words)) == sorted(normalize(expected_words)))
+    language = LANGUAGES.get(getattr(card, "target_language", None), "English")
     context = {
         "level": lesson.level,
-        "language": LANGUAGES.get(getattr(card, "target_language", None), "English"),
+        "language": language,
+        "help_language": HELP_LANGUAGE_NAMES.get(help_language, "Spanish"),
         "mode": "before_answer" if not selected else "after_correct" if correct else "after_error",
     }
     if getattr(card, "context_es", None):
-        context["visible_story_context"] = card.context_es
+        context["visible_story_context"] = _help_text(card, "context_es", help_language, translate)
     # A Listen target is heard, not shown: its text and translation stay hidden until answered.
     hidden_question = card.stage == "Listen" or bool(game)
     question_visible = card.stage not in ("Learn", "Speak") and not hidden_question
@@ -98,9 +111,9 @@ def build_tutor_context(lesson, card, selected=(), cue_index=None, target_id=Non
             # No other clue, whole-card audio or scene geometry is disclosed.
             return context
     elif card.stage == "Learn":
-        context["task"] = "Understand the visible English model; no answer has been submitted."
+        context["task"] = f"Understand the visible {language} model; no answer has been submitted."
     elif card.stage == "Speak":
-        context["task"] = "Practise saying the visible English model. Tutor dictation does not assess pronunciation."
+        context["task"] = f"Practise saying the visible {language} model. Tutor dictation does not assess pronunciation."
     elif card.stage == "Listen":
         context["task"] = "Listen again and choose the matching option; the heard target is hidden."
     elif (card.interaction_type or "").startswith("i2t"):
@@ -108,7 +121,7 @@ def build_tutor_context(lesson, card, selected=(), cue_index=None, target_id=Non
                            if card.prompt.rstrip().endswith("?") else
                            "Choose the written phrase matching the image. Do not construct a sentence.")
     elif (card.interaction_type or "").startswith("t2i"):
-        context["task"] = "Choose the image matching the English phrase."
+        context["task"] = f"Choose the image matching the {language} phrase."
     elif card.stage == "Use":
         context["task"] = "Place whole word tiles into the blank spaces in order."
         context["visible_scaffold"] = card.prompt
@@ -120,13 +133,13 @@ def build_tutor_context(lesson, card, selected=(), cue_index=None, target_id=Non
     if question_visible or (selected and card.stage != "Use" and not game):
         context["question"] = card.prompt
         if card.spanish_translation:
-            context["question_meaning"] = card.spanish_translation
+            context["question_meaning"] = _help_text(card, "spanish_translation", help_language, translate)
     labels = [option.label for option in card.options if option.label]
     # Scene-search and voice-gate labels are the answers to hidden clues: never listed.
     if labels and card.stage not in ("Learn", "Speak") and (not game or game.kind == "conversation-decision"):
         # Alphabetical, so authored order never hints at the expected option.
         context["options"] = sorted(dict.fromkeys(labels), key=str.casefold)
-        meanings = {option.label: option.spanish_translation for option in card.options
+        meanings = {option.label: _help_text(option, "spanish_translation", help_language, translate) for option in card.options
                     if option.label and getattr(option, "spanish_translation", None)}
         if meanings:
             context["option_meanings"] = meanings
@@ -142,7 +155,7 @@ def build_tutor_context(lesson, card, selected=(), cue_index=None, target_id=Non
         if image_bank:
             context["submitted_image_option_ids"] = list(selected)
             context["expected_image_option_ids"] = list(expected)
-            context["image_choice_policy"] = "These are authored image identifiers, not words typed or spoken by the learner. Explain using the heard English and authored meanings; do not claim to have inspected an image."
+            context["image_choice_policy"] = f"These are authored image identifiers, not words typed or spoken by the learner. Explain using the heard {language} and authored meanings; do not claim to have inspected an image."
     # Before submission: no assessment target, hidden heard text, media name or answer ID.
     return {key: value for key, value in context.items() if value not in (None, "", [], {})}
 

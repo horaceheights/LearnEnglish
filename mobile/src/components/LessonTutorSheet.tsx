@@ -5,7 +5,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AudioModule, RecordingPresets, setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, useAudioRecorder, useAudioRecorderState } from 'expo-audio';
 import { File, Paths } from 'expo-file-system';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TUTOR_SUGGESTIONS, tutorContextKey, type TutorContext } from '../lessonTutor';
+import { tutorContextKey, tutorSuggestions, type TutorContext } from '../lessonTutor';
+import { ui } from '../uiText';
 import type { useLessonTutor } from '../hooks/useLessonTutor';
 import { speakTutor, transcribeTutor } from '../tutorApi';
 import { useTutorVoicePreference } from '../hooks/useTutorVoicePreference';
@@ -22,6 +23,8 @@ import { TutorActivity } from './TutorActivity';
 
 type Props = { tutor: ReturnType<typeof useLessonTutor>; context: TutorContext; title: string; answer: string; active: boolean; practice?: PracticePresentation };
 export function LessonTutorSheet({ tutor, context, title, answer, active, practice }: Props) {
+  // The help language rides on the tutor context; this sheet's voice test loads it without React context.
+  const lang = context.help_language || 'es';
   const speechTransport = practice?.speak || speakTutor;
   const transcriptionTransport = practice?.transcribe || transcribeTutor;
   const insets = useSafeAreaInsets();
@@ -125,10 +128,10 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
       controller.abort();
       await queue.finish().catch(() => undefined);
       if (generation === run.current && visible.current) {
-        reveal(messageKey); setVoiceError('No pudimos reproducir la voz. Puedes leer la explicación.'); setPhase('idle');
+        reveal(messageKey); setVoiceError(ui(lang, 'No pudimos reproducir la voz. Puedes leer la explicación.')); setPhase('idle');
       }
     } finally { clearTimeout(timer); if (generation === run.current) voiceAbort.current = null; }
-  }, [context, latestKey, player, reveal, speechTransport, stopVoice]);
+  }, [context, lang, latestKey, player, reveal, speechTransport, stopVoice]);
   useEffect(() => {
     const last = tutor.messages[tutor.messages.length - 1];
     const messageKey = latestKey;
@@ -156,9 +159,9 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
             if (resumeCapture.current === resume) resumeCapture.current = null;
             if (error) reject(error); else resolve();
           };
-          const cancel = () => finish(new Error('Grabación cancelada.'));
+          const cancel = () => finish(new Error(ui(lang, 'Grabación cancelada.')));
           const resume = () => { if (foreground.current && visible.current) finish(); };
-          const timer = setTimeout(() => finish(new Error('Vuelve a tocar el micrófono para grabar.')), 10000);
+          const timer = setTimeout(() => finish(new Error(ui(lang, 'Vuelve a tocar el micrófono para grabar.'))), 10000);
           resumeCapture.current = resume;
           controller.signal.addEventListener('abort', cancel, { once: true });
           if (controller.signal.aborted) cancel(); else resume();
@@ -166,7 +169,7 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
       }
       if (permissionRun.current === generation) permissionRun.current = null;
       if (generation !== run.current || !visible.current || !foreground.current) return;
-      if (!permission.granted) throw new Error('Permite el micrófono en Ajustes, o escribe tu respuesta.');
+      if (!permission.granted) throw new Error(ui(lang, 'Permite el micrófono en Ajustes, o escribe tu respuesta.'));
       await serializeRecorder(async () => {
         if (generation !== run.current || !visible.current || !foreground.current) return;
         await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
@@ -187,7 +190,7 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
       lastSpoken.current = latestKey;
       setPhase('recording');
     } catch (cause) {
-      if (generation === run.current) { setPhase('idle'); setVoiceError(cause instanceof Error ? cause.message : 'No pudimos abrir el micrófono.'); }
+      if (generation === run.current) { setPhase('idle'); setVoiceError(cause instanceof Error ? cause.message : ui(lang, 'No pudimos abrir el micrófono.')); }
     } finally {
       if (permissionRun.current === generation) permissionRun.current = null;
       if (voiceAbort.current === controller) voiceAbort.current = null;
@@ -214,12 +217,12 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
       const text = await transcriptionTransport(context, encoded, Platform.OS === 'web' ? 'webm' : 'm4a', controller.signal);
       if (generation === run.current && visible.current) setDraft(text);
     } catch {
-      if (generation === run.current && visible.current) setVoiceError('No pudimos transcribir tu pregunta. Graba otra vez o escríbela.');
+      if (generation === run.current && visible.current) setVoiceError(ui(lang, 'No pudimos transcribir tu pregunta. Graba otra vez o escríbela.'));
     } finally {
       clearTimeout(timer); if (file) { try { file.delete(); } catch {} }
       if (generation === run.current) { voiceAbort.current = null; setPhase('idle'); }
     }
-  }, [context, recorder, serializeRecorder, transcriptionTransport]);
+  }, [context, lang, recorder, serializeRecorder, transcriptionTransport]);
   useEffect(() => {
     if (phase !== 'recording') return;
     const timer = setTimeout(() => void finishRecording(), 60000);
@@ -234,19 +237,19 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
   const voiceBusy = phase === 'preparing' || phase === 'recording' || phase === 'transcribing';
   const landscape = viewport.width > viewport.height;
   const avatarState = phase === 'speaking' && playback.playing ? 'speaking' : phase === 'recording' ? 'listening' : tutor.busy || phase === 'loading' ? 'thinking' : practice?.complete ? 'complete' : 'idle';
-  const avatarCaption = avatarState === 'speaking' ? 'Liam está hablando' : avatarState === 'listening' ? 'Te escucho' : avatarState === 'thinking' ? 'Preparando tu respuesta…' : avatarState === 'complete' ? '¡Buen trabajo!' : 'Tu turno · Toca el micrófono';
+  const avatarCaption = avatarState === 'speaking' ? ui(lang, 'Liam está hablando') : avatarState === 'listening' ? ui(lang, 'Te escucho') : avatarState === 'thinking' ? ui(lang, 'Preparando tu respuesta…') : avatarState === 'complete' ? ui(lang, '¡Buen trabajo!') : ui(lang, 'Tu turno · Toca el micrófono');
   return <Modal visible={tutor.visible} transparent animationType="fade" onRequestClose={close}>
     <View style={[styles.backdrop, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8 }]}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.sheet}>
         <View style={styles.heading}>
-          <View style={styles.headingRow}><View style={styles.headingText}><Text accessibilityRole="header" style={styles.title}>{practice ? 'Practica con Liam' : 'Tutor IA'}</Text></View>
-            <Pressable accessibilityRole="switch" accessibilityLabel="Respuestas con voz" accessibilityState={{ checked: voiceReplies }}
+          <View style={styles.headingRow}><View style={styles.headingText}><Text accessibilityRole="header" style={styles.title}>{practice ? ui(lang, 'Practica con Liam') : ui(lang, 'Tutor IA')}</Text></View>
+            <Pressable accessibilityRole="switch" accessibilityLabel={ui(lang, 'Respuestas con voz')} accessibilityState={{ checked: voiceReplies }}
               onPress={() => { setVoiceReplies(!voiceReplies); if (voiceReplies && (phase === 'speaking' || phase === 'loading')) stopVoice(); }} style={styles.voiceToggle}>
               <Ionicons name={voiceReplies ? 'volume-high-outline' : 'volume-mute-outline'} size={23} color={colors.teal[600]} />
-              <Text maxFontSizeMultiplier={1.3} style={styles.preferenceText}>{voiceReplies ? 'Voz' : 'Sin voz'}</Text>
+              <Text maxFontSizeMultiplier={1.3} style={styles.preferenceText}>{voiceReplies ? ui(lang, 'Voz') : ui(lang, 'Sin voz')}</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={practice ? 'Cerrar repaso y volver al curso' : 'Cerrar tutor y volver a la lección'} onPress={close} style={styles.iconButton}><Ionicons name="close" size={26} color={colors.ink.secondary} /></Pressable>
-          </View><Text style={styles.subheading}>{title} · {practice ? 'Repaso opcional' : 'Lección en pausa'}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={practice ? ui(lang, 'Cerrar repaso y volver al curso') : ui(lang, 'Cerrar tutor y volver a la lección')} onPress={close} style={styles.iconButton}><Ionicons name="close" size={26} color={colors.ink.secondary} /></Pressable>
+          </View><Text style={styles.subheading}>{title} · {practice ? ui(lang, 'Repaso opcional') : ui(lang, 'Lección en pausa')}</Text>
         </View>
         <View style={[styles.conversation, practice && landscape ? styles.conversationLandscape : null]}>
         {practice ? <View style={[styles.avatarStage, landscape ? styles.avatarStageLandscape : null]}>
@@ -256,33 +259,33 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
         </View> : null}
         <ScrollView ref={scroll} style={styles.messages} contentContainerStyle={styles.messageContent} keyboardShouldPersistTaps="handled"
           onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })}>
-          {practice ? <Text style={styles.context}>Liam guía el intercambio. {practice.answers} de {practice.limit} respuestas. Tu progreso no cambia.</Text> : answer ? <Text style={styles.context}>Tu respuesta: {answer}</Text> : <Text style={styles.context}>Una pista para esta tarjeta. Tú eliges la respuesta.</Text>}
+          {practice ? <Text style={styles.context}>{ui(lang, 'Liam guía el intercambio. {answers} de {limit} respuestas. Tu progreso no cambia.', { answers: practice.answers, limit: practice.limit })}</Text> : answer ? <Text style={styles.context}>{ui(lang, 'Tu respuesta: {answer}', { answer })}</Text> : <Text style={styles.context}>{ui(lang, 'Una pista para esta tarjeta. Tú eliges la respuesta.')}</Text>}
           {tutor.messages.map((message, index) => waiting && index === tutor.messages.length - 1 ? null : <View key={index} style={[styles.bubble, message.role === 'user' && styles.userBubble]}>
             <Text selectable style={styles.message}>{message.content}</Text>
-            {message.role === 'assistant' ? <Pressable accessibilityRole="button" accessibilityLabel="Escuchar explicación" disabled={voiceBusy}
+            {message.role === 'assistant' ? <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Escuchar explicación')} disabled={voiceBusy}
               onPress={() => void play(message.content)} style={styles.speaker}><Ionicons name="volume-medium-outline" size={24} color={colors.teal[600]} /></Pressable> : null}
           </View>)}
           {tutor.busy || waiting || phase === 'loading' || phase === 'speaking' ? <View style={[styles.status, (tutor.busy || waiting) && styles.pending]}>
             {!practice ? <TutorActivity state={phase === 'speaking' && playback.playing ? 'speaking' : 'thinking'} active={tutor.visible && active} /> : null}
-            <Text accessibilityLiveRegion="polite" style={styles.statusText}>{tutor.busy || waiting || phase === 'loading' ? 'Pensando…' : 'Hablando…'}</Text></View> : null}
-          {tutor.error ? <View accessibilityLiveRegion="polite"><Text style={styles.error}>{tutor.error}</Text><Pressable accessibilityRole="button" onPress={tutor.retry} style={styles.chip}><Text style={styles.chipText}>Reintentar</Text></Pressable></View> : null}
-          {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length > 0 ? <View style={styles.suggestions}>{(practice ? ['Dame una pista.', 'Más fácil, por favor.'] : TUTOR_SUGGESTIONS).map(text => <Pressable key={text} accessibilityRole="button" disabled={voiceBusy}
+            <Text accessibilityLiveRegion="polite" style={styles.statusText}>{tutor.busy || waiting || phase === 'loading' ? ui(lang, 'Pensando…') : ui(lang, 'Hablando…')}</Text></View> : null}
+          {tutor.error ? <View accessibilityLiveRegion="polite"><Text style={styles.error}>{tutor.error}</Text><Pressable accessibilityRole="button" onPress={tutor.retry} style={styles.chip}><Text style={styles.chipText}>{ui(lang, 'Reintentar')}</Text></Pressable></View> : null}
+          {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length > 0 ? <View style={styles.suggestions}>{(practice ? [ui(lang, 'Dame una pista.'), ui(lang, 'Más fácil, por favor.')] : tutorSuggestions(lang)).map(text => <Pressable key={text} accessibilityRole="button" disabled={voiceBusy}
             onPress={() => void send(text)} style={styles.chip}><Text style={styles.chipText}>{text}</Text></Pressable>)}</View> : null}
         </ScrollView>
         </View>
         <View style={styles.composer}>
-          {voiceError ? <View><Text accessibilityLiveRegion="polite" style={styles.error}>{voiceError}</Text>{tutor.messages.at(-1)?.role === 'assistant' ? <Pressable accessibilityRole="button" accessibilityLabel="Reintentar voz" onPress={() => void play(tutor.messages.at(-1)!.content)} style={styles.chip}><Text style={styles.chipText}>Reintentar voz</Text></Pressable> : null}</View> : null}
-          {practice?.complete ? <View style={styles.recording}><Text accessibilityLiveRegion="polite" style={styles.statusText}>{waiting ? 'Preparando tu feedback…' : 'Repaso terminado · Tu feedback está arriba.'}</Text><Pressable accessibilityRole="button" onPress={close} style={styles.finish}><Text style={styles.finishText}>Volver a mi resultado</Text></Pressable></View> : voiceBusy ? <View style={styles.recording}>
-            <Text accessibilityLiveRegion="polite" style={styles.statusText}>{phase === 'recording' ? `Grabando… ${Math.floor(recording.durationMillis / 1000)} s` : phase === 'transcribing' ? 'Transcribiendo…' : 'Abriendo micrófono…'}</Text>
-            {phase === 'recording' ? <><View style={styles.recordingVisual}><TutorActivity state="listening" active={tutor.visible && active} level={Math.max(0.2, ((recording.metering ?? -60) + 60) / 45)} /></View><Pressable accessibilityRole="button" accessibilityLabel="Terminar grabación" onPress={() => void finishRecording()} style={styles.finish}><Text style={styles.finishText}>Terminar grabación</Text></Pressable></> : <ActivityIndicator color={colors.teal[600]} />}
-            <Pressable accessibilityRole="button" onPress={() => stopVoice()} style={styles.chip}><Text style={styles.chipText}>Cancelar</Text></Pressable>
+          {voiceError ? <View><Text accessibilityLiveRegion="polite" style={styles.error}>{voiceError}</Text>{tutor.messages.at(-1)?.role === 'assistant' ? <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Reintentar voz')} onPress={() => void play(tutor.messages.at(-1)!.content)} style={styles.chip}><Text style={styles.chipText}>{ui(lang, 'Reintentar voz')}</Text></Pressable> : null}</View> : null}
+          {practice?.complete ? <View style={styles.recording}><Text accessibilityLiveRegion="polite" style={styles.statusText}>{waiting ? ui(lang, 'Preparando tu feedback…') : ui(lang, 'Repaso terminado · Tu feedback está arriba.')}</Text><Pressable accessibilityRole="button" onPress={close} style={styles.finish}><Text style={styles.finishText}>{ui(lang, 'Volver a mi resultado')}</Text></Pressable></View> : voiceBusy ? <View style={styles.recording}>
+            <Text accessibilityLiveRegion="polite" style={styles.statusText}>{phase === 'recording' ? ui(lang, 'Grabando… {seconds} s', { seconds: Math.floor(recording.durationMillis / 1000) }) : phase === 'transcribing' ? ui(lang, 'Transcribiendo…') : ui(lang, 'Abriendo micrófono…')}</Text>
+            {phase === 'recording' ? <><View style={styles.recordingVisual}><TutorActivity state="listening" active={tutor.visible && active} level={Math.max(0.2, ((recording.metering ?? -60) + 60) / 45)} /></View><Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Terminar grabación')} onPress={() => void finishRecording()} style={styles.finish}><Text style={styles.finishText}>{ui(lang, 'Terminar grabación')}</Text></Pressable></> : <ActivityIndicator color={colors.teal[600]} />}
+            <Pressable accessibilityRole="button" onPress={() => stopVoice()} style={styles.chip}><Text style={styles.chipText}>{ui(lang, 'Cancelar')}</Text></Pressable>
           </View> : <View style={styles.inputRow}>
-            <TextInput accessibilityLabel={practice ? "Tu respuesta para Liam" : "Tu pregunta para el tutor"} placeholder={practice ? "Escribe o graba tu respuesta…" : "Escribe tu pregunta…"} multiline maxLength={1200} value={draft} onChangeText={setDraft} style={styles.input} />
-            <Pressable accessibilityRole="button" accessibilityLabel={practice ? "Grabar respuesta" : "Grabar pregunta"} disabled={tutor.busy} onPress={() => void startRecording()} style={styles.iconButton}><Ionicons name="mic-outline" size={25} color={colors.teal[600]} /></Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={practice ? "Enviar respuesta" : "Enviar pregunta"} disabled={tutor.busy || !draft.trim()} onPress={() => void send()} style={[styles.send, (tutor.busy || !draft.trim()) && styles.disabled]}><Ionicons name="send" size={23} color={colors.ink.inverse} /></Pressable>
+            <TextInput accessibilityLabel={practice ? ui(lang, 'Tu respuesta para Liam') : ui(lang, 'Tu pregunta para el tutor')} placeholder={practice ? ui(lang, 'Escribe o graba tu respuesta…') : ui(lang, 'Escribe tu pregunta…')} multiline maxLength={1200} value={draft} onChangeText={setDraft} style={styles.input} />
+            <Pressable accessibilityRole="button" accessibilityLabel={practice ? ui(lang, 'Grabar respuesta') : ui(lang, 'Grabar pregunta')} disabled={tutor.busy} onPress={() => void startRecording()} style={styles.iconButton}><Ionicons name="mic-outline" size={25} color={colors.teal[600]} /></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={practice ? ui(lang, 'Enviar respuesta') : ui(lang, 'Enviar pregunta')} disabled={tutor.busy || !draft.trim()} onPress={() => void send()} style={[styles.send, (tutor.busy || !draft.trim()) && styles.disabled]}><Ionicons name="send" size={23} color={colors.ink.inverse} /></Pressable>
           </View>}
-          {phase === 'speaking' || phase === 'loading' ? <Pressable accessibilityRole="button" onPress={() => stopVoice()} style={styles.chip}><Text style={styles.chipText}>Detener voz</Text></Pressable> : null}
-          <Text style={styles.notice}>{practice ? 'Práctica con IA · La transcripción no es una nota de pronunciación.' : 'Tutor con IA · Puede equivocarse. Se necesita internet.'}</Text>
+          {phase === 'speaking' || phase === 'loading' ? <Pressable accessibilityRole="button" onPress={() => stopVoice()} style={styles.chip}><Text style={styles.chipText}>{ui(lang, 'Detener voz')}</Text></Pressable> : null}
+          <Text style={styles.notice}>{practice ? ui(lang, 'Práctica con IA · La transcripción no es una nota de pronunciación.') : ui(lang, 'Tutor con IA · Puede equivocarse. Se necesita internet.')}</Text>
         </View>
       </KeyboardAvoidingView>
     </View>

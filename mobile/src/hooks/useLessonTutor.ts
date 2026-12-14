@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { tutorContextKey, tutorOpeningQuestion, type TutorContext, type TutorMessage, type TutorTransport } from '../lessonTutor';
+import { tutorContextKey, tutorOpeningQuestion, tutorPhrase, type TutorContext, type TutorMessage, type TutorTransport } from '../lessonTutor';
 
 /** No mount, idle, wrong-answer or audio event can open the tutor. Only open(). */
 export function useLessonTutor(scope: string, context: TutorContext | null, transport: TutorTransport, openingQuestion?: string) {
@@ -44,8 +44,8 @@ export function useLessonTutor(scope: string, context: TutorContext | null, tran
       if (epoch.current !== run || currentKey.current !== requestKey || !visibleRef.current) return false;
       setMessages(previous);
       failed.current = { message, initial };
-      setError(controller.signal.aborted ? 'La conexión tardó demasiado. Inténtalo otra vez.'
-        : cause instanceof Error ? cause.message : 'No pudimos conectar con el tutor.');
+      setError(controller.signal.aborted ? tutorPhrase(context.help_language, 'timeout')
+        : cause instanceof Error ? cause.message : tutorPhrase(context.help_language, 'failed'));
       return false;
     } finally {
       clearTimeout(timeout);

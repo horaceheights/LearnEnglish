@@ -226,7 +226,7 @@ class LessonTutorTests(unittest.TestCase):
     def test_segment_stream_starts_before_remainder_and_cancels_pending_work(self):
         async def exercise():
             cancelled = asyncio.Event()
-            async def generate(text, *_):
+            async def generate(text, *_, **__):
                 if text.startswith('Con he'): return b'first'
                 try: await asyncio.Event().wait()
                 finally: cancelled.set()
@@ -305,6 +305,30 @@ class LessonTutorTests(unittest.TestCase):
         self.assertEqual(0.1, sent['temperature'])
         self.assertIn('tested_words', tutor.SYSTEM_PROMPT)
         self.assertIn('no la terminación -ing', tutor.SYSTEM_PROMPT)
+
+    def test_tutor_explains_in_the_learners_help_language(self):
+        # User decision 2026-12-14: the tutor is on in every course and help language.
+        lesson = LESSONS['de-a1-unit-1-lesson-1-2']
+        card = next(c for c in lesson.cards if c.slide_id == 'R3')
+        body = dict(lesson_id=lesson.id, slide_id=card.slide_id, content_revision=lesson.content_revision)
+        english = tutor.resolve_context(tutor.CardContext(**body, help_language='en'))
+        spanish = tutor.resolve_context(tutor.CardContext(**body, help_language='es'))
+        self.assertEqual(('English', 'German'), (english['help_language'], english['language']))
+        self.assertEqual('The boy is eating.', english['option_meanings']['Der Junge isst.'])
+        self.assertEqual('El niño está comiendo.', spanish['option_meanings']['Der Junge isst.'])
+        # Apps from before the change send no help language and keep the Spanish tutor.
+        legacy = tutor.resolve_context(tutor.CardContext(**self.body))
+        self.assertEqual(('Spanish', 'English'), (legacy['help_language'], legacy['language']))
+        self.assertIs(tutor.TUTOR_SPEECH_INSTRUCTIONS, tutor.speech_instructions(legacy))
+        notes = tutor.speech_instructions(english)
+        self.assertIn('Speak English with a natural American English accent', notes)
+        self.assertIn('native natural standard German pronunciation for every German word', notes)
+        system = tutor.chat_body(tutor.ChatRequest(**body, help_language='en', message='Why?'), english)['messages'][0]['content']
+        self.assertIn('CONTEXTO.help_language', system)
+        self.assertTrue(system.endswith('solo los ejemplos y las palabras citadas van en German.'))
+        self.assertIn('IDIOMA DE LA RESPUESTA: English.', system)
+        with self.assertRaises(ValueError):
+            tutor.CardContext(**body, help_language='it')
 
     def test_tile_order_mistakes_name_each_wrong_slot(self):
         lesson, _, _ = self.painting_card()
