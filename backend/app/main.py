@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, Response, RedirectResponse
 
 from .api_auth import api_request_is_authorized
-from . import accounts, account_routes, clerk_webhooks, lesson_tutor, lesson_practice, neo_practice, lesson_dictation
+from . import accounts, account_routes, clerk_webhooks, lesson_tutor, lesson_practice, neo_practice, lesson_dictation, spending
 from .diagnostics import initialize_diagnostics
 from .deploy_source import deployed_identity
 from .course_audio import audio_debug, ready_cue_wav
@@ -61,10 +61,12 @@ initialize_diagnostics()
 app = FastAPI(title="Learn English API", version="0.1.0")
 init_db()
 accounts.init_account_db()
+spending.init_spending_db()
 app.include_router(account_routes.router)
 app.include_router(lesson_tutor.router)
 app.include_router(lesson_practice.router)
 app.include_router(lesson_dictation.router)
+app.include_router(spending.router)
 app.include_router(neo_practice.router)
 app.include_router(neo_practice.pages)
 app.add_api_route('/api/webhooks/clerk', clerk_webhooks.receive, methods=['POST'])

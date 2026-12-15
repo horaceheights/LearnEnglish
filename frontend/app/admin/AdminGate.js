@@ -13,15 +13,14 @@ export default function AdminGate({ access }) {
     );
   }
   return (
-    <main className={styles.page}>
-      <section className={styles.errorCard}>
-        <p className={styles.eyebrow}>Admin dashboard</p>
+    <main className={styles.gate}>
+      <section className={styles.panel}>
         <h1>This page is private</h1>
         {access.status === "denied" ? (
           <>
             <p>This account does not have admin access.</p>
             <p>Your account ID: <code>{access.userId}</code></p>
-            <SignOutButton redirectUrl="/admin"><button type="button">Use another account</button></SignOutButton>
+            <SignOutButton redirectUrl="/admin"><button type="button" className={styles.primary}>Use another account</button></SignOutButton>
           </>
         ) : <p>Sign-in is not set up here, so the dashboard stays closed.</p>}
       </section>
