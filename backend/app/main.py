@@ -561,6 +561,9 @@ def delete_user(user_id: str):
 
 @app.delete("/api/users/{user_id}/activity")
 def reset_user_progress(user_id: str):
+    # Only the admin dashboard resets learners; the shipped app key is public.
+    if not accounts.operator_access.get():
+        raise HTTPException(status_code=403, detail="Not authorized.")
     if not reset_user_activity(user_id):
         raise HTTPException(status_code=404, detail="User not found")
     return {"reset": True}
