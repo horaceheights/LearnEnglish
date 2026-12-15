@@ -1,4 +1,4 @@
-"""What SpanGlish costs per service and month, for the admin Spending tab.
+"""What Neoglot costs per service and month, for the admin Spending tab.
 
 Amounts come from four places, best first: the service's own billing API
 (live), a reading saved earlier, an amount the owner typed in, or a published

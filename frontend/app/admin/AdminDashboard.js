@@ -34,7 +34,7 @@ export default function AdminDashboard({ summary, error, now }) {
   return (
     <div className={styles.shell}>
       <header className={styles.sidebar}>
-        <p className={styles.brand}>SpanGlish <span>Admin</span></p>
+        <p className={styles.brand}><img src="/neoglot-logo.svg" alt="Neoglot" /> <span>Admin</span></p>
         <nav className={styles.nav} aria-label="Admin sections">
           {TABS.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={id === active ? "page" : undefined}>{label}</a>

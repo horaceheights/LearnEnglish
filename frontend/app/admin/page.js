@@ -6,7 +6,7 @@ import AdminDashboard from "./AdminDashboard";
 import AdminGate from "./AdminGate";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "SpanGlish admin" };
+export const metadata = { title: "Neoglot admin" };
 
 const font = Hanken_Grotesk({ subsets: ["latin"], display: "swap" });
 
