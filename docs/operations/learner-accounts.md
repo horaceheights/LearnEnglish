@@ -17,7 +17,7 @@ preserved, including an explicitly chosen `Student`.
 | Location | Variables |
 | --- | --- |
 | Backend / Render | `CLERK_SECRET_KEY`, `CLERK_ISSUER`, `CLERK_AUTHORIZED_PARTIES`, `CLERK_WEBHOOK_SIGNING_SECRET` |
-| Vercel server | `CLERK_SECRET_KEY` |
+| Vercel server | `CLERK_SECRET_KEY`, `ADMIN_CLERK_USER_IDS` (accounts allowed to open `/admin`; empty keeps it closed) |
 | Browser / Vercel | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `NEXT_PUBLIC_API_BASE_URL` |
 | Expo Preview and Production environments | `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` |
 

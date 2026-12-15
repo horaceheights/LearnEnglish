@@ -1168,6 +1168,7 @@ Existing automated guardrails cover lesson order, vocabulary contracts, the five
 - The Preview publisher injects the current seven-character Git commit into the OTA bundle so the app, Expo, and Vercel identify the same code snapshot.
 - CDN verification resilience (2026-10-06): startup and protected release verification may make at most three immutable read attempts for transient connections/timeouts and HTTP 429/500/502/503/504, with bounded backoff. Every attempt retains exact receipt, ETag, size, checksum, provenance and MP3 checks; media retries discard partial streams and recompute the full checksum. Missing or invalid objects fail immediately, exhausted retries block readiness/publication, and reads never generate or overwrite audio.
 - Backend access-control changes must remain compatible with every active mobile channel. Do not enforce a new client credential on the shared backend until the matching client code has reached Preview and Production; server-only admin credentials must never be committed, bundled, or given a source-code fallback.
+- Admin dashboard access (2026-12-15): `/admin` and all its server actions require a verified Clerk session whose user ID is listed in the server-only `ADMIN_CLERK_USER_IDS`. The check lives in the single admin request function as well as the page, and missing configuration keeps the dashboard closed. Resetting a learner requires the operator key on the backend. New admin tabs must use the same gate.
 
 ## 12. Decision Log
 

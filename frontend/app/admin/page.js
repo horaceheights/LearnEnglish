@@ -1,8 +1,15 @@
 import { getAdminSummary } from "../../lib/adminApi";
+import { getAdminAccess } from "../../lib/adminSession";
 import AdminDashboard from "./AdminDashboard";
+import AdminGate from "./AdminGate";
 import styles from "./admin.module.css";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPage() {
+  const access = await getAdminAccess();
+  if (access.status !== "allowed") return <AdminGate access={access} />;
+
   let summary;
 
   try {

@@ -1,3 +1,4 @@
+import { requireAdmin } from "./adminSession";
 import { getApiBaseUrl } from "./api";
 
 // Server-only. Never import this file from a "use client" component --
@@ -12,7 +13,10 @@ function getAdminApiKey() {
   return adminApiKey;
 }
 
+// Every admin read and mutation passes here, so the sign-in check also covers
+// server actions called directly without opening the page.
 async function adminRequest(path, options = {}) {
+  await requireAdmin();
   const apiBaseUrl = getApiBaseUrl();
   const response = await fetch(`${apiBaseUrl}${path}`, {
     ...options,
