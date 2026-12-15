@@ -31,6 +31,7 @@ Durable project knowledge is organized by purpose. Application and tool-specific
 
 - [Web/backend deployment](operations/deploy.md): Vercel and backend deployment notes.
 - [Clerk account setup](operations/learner-accounts.md): identity keys, hosted environments, callbacks and deletion webhook.
+- [Admin spending tab](operations/admin-spending.md): where each cost comes from and the read-only billing keys it needs.
 - [Cloudflare course media](operations/cloudflare-course-media.md): default R2 publication, immutable audio validation and Render storage migration.
 - [Mobile release workflow](../mobile/RELEASE.md): Preview and Production controls for Expo updates and builds.
 - [Mobile Sentry setup](../mobile/SENTRY_SETUP.md): crash reporting and tracing configuration.
