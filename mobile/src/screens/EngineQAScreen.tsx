@@ -5,6 +5,7 @@ import {
   Alert,
   BackHandler,
   FlatList,
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -35,12 +36,25 @@ type Props = {
 
 // QA previews any pair, including ones not yet offered, without signing up again.
 const QA_HELP_CHOICES: Array<{ id: UiLanguage | null; label: string }> = [
-  { id: null, label: 'Auto' }, { id: 'es', label: 'ES' }, { id: 'en', label: 'EN' }, { id: 'de', label: 'DE' }, { id: 'fr', label: 'FR' },
+  { id: null, label: 'Auto (según el curso)' }, { id: 'es', label: 'Español' }, { id: 'en', label: 'English' },
+  { id: 'de', label: 'Deutsch' }, { id: 'fr', label: 'Français' },
 ];
 
 type QaLocation = {
   lessonId: string;
   cardIndex: number;
+};
+
+// Dropdown pickers (2026-12-20): one field per level, options in a bottom sheet.
+type MenuId = 'help' | 'course' | 'unit' | 'lesson' | 'group';
+
+type MenuOption = {
+  key: string;
+  label: string;
+  title: string;
+  detail?: string;
+  selected: boolean;
+  onPress: () => void;
 };
 
 type VisibleCard = {
@@ -100,6 +114,7 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
   const [isLoading, setIsLoading] = useState(true);
   const [loadingLessonId, setLoadingLessonId] = useState('');
   const [toolsExpanded, setToolsExpanded] = useState(false);
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [error, setError] = useState('');
   const lessonRequestIdRef = useRef(0);
   const cardListRef = useRef<FlatList<VisibleCard>>(null);
@@ -270,6 +285,90 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
   const groupPlural = missionExperience ? 'capítulos' : 'etapas';
   const groupReference = missionExperience ? 'este capítulo' : 'esta etapa';
 
+  const menus: Record<MenuId, { title: string; options: MenuOption[] }> = {
+    help: {
+      title: 'Idioma de ayuda',
+      options: QA_HELP_CHOICES.map(choice => ({
+        key: choice.label,
+        label: `Idioma de ayuda ${choice.label}`,
+        title: choice.label,
+        selected: helpLanguage === choice.id,
+        onPress: () => onHelpLanguageChange?.(choice.id),
+      })),
+    },
+    course: {
+      title: 'Curso',
+      options: courses.map(course => ({
+        key: course.id,
+        label: `Curso ${course.title}`,
+        title: course.title,
+        selected: selectedCourseId === course.id,
+        onPress: () => chooseCourse(course.id),
+      })),
+    },
+    unit: {
+      title: 'Unidad',
+      options: unitGroups.map((unit) => {
+        const firstLesson = unit.lessons[0];
+        return {
+          key: unit.id,
+          label: `Unidad ${unitNumber(firstLesson)}. ${unitName(firstLesson)}. ${unit.lessons.length} lecciones.`,
+          title: `Unidad ${unitNumber(firstLesson)} · ${unitName(firstLesson)}`,
+          detail: `${unit.lessons.length} lecciones`,
+          selected: selectedUnitId === unit.id,
+          onPress: () => chooseUnit(unit.id),
+        };
+      }),
+    },
+    lesson: {
+      title: 'Lección',
+      options: selectedUnitLessons.map((lesson) => ({
+        key: lesson.id,
+        label: `${lessonNumber(lesson)}. ${lessonName(lesson)}`,
+        title: `${lessonNumber(lesson)} · ${lessonName(lesson)}`,
+        selected: activeLessonId === lesson.id,
+        onPress: () => void chooseLesson(lesson.id),
+      })),
+    },
+    group: {
+      title: missionExperience ? 'Capítulo' : 'Etapa',
+      options: navigationGroups.map((group, groupIndex) => {
+        const count = group.cardIndexes.length;
+        return {
+          key: group.id,
+          label: `${missionExperience ? `Capítulo ${groupIndex + 1}.` : 'Etapa'} ${group.label}. ${count} tarjetas.${group.description ? ` ${group.description}` : ''}`,
+          title: missionExperience ? `${groupIndex + 1} · ${group.label}` : group.label,
+          detail: `${count} tarjetas`,
+          selected: selectedGroupId === group.id,
+          onPress: () => chooseGroup(group.id),
+        };
+      }),
+    },
+  };
+  const activeMenu = openMenu ? menus[openMenu] : null;
+
+  const field = (menu: MenuId, step: string, meta: string, value: string, busy = false) => (
+    <Pressable
+      accessibilityLabel={`Elegir ${menus[menu].title.toLowerCase()}`}
+      accessibilityRole="button"
+      accessibilityState={{ busy, expanded: openMenu === menu }}
+      accessibilityValue={{ text: value }}
+      onPress={() => setOpenMenu(menu)}
+      style={styles.field}
+    >
+      <View style={styles.fieldCopy}>
+        <View style={styles.fieldHeading}>
+          <Text style={styles.stepLabel}>{step}</Text>
+          <Text style={styles.navigatorCount}>{meta}</Text>
+        </View>
+        <Text numberOfLines={1} style={styles.fieldValue}>{value || '…'}</Text>
+      </View>
+      {busy
+        ? <ActivityIndicator color="#67418c" size="small" />
+        : <Text style={styles.fieldArrow}>▾</Text>}
+    </Pressable>
+  );
+
   const navigator = (
     <View style={styles.listHeader}>
       <View style={styles.header}>
@@ -289,19 +388,8 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
       </View>
 
       {onHelpLanguageChange ? (
-        <View accessibilityLabel="Idioma de ayuda" style={styles.helpLanguageRow}>
-          <Text style={styles.helpLanguageLabel}>Idioma de ayuda</Text>
-          {QA_HELP_CHOICES.map(choice => (
-            <Pressable
-              key={choice.label}
-              accessibilityRole="button"
-              accessibilityState={{ selected: helpLanguage === choice.id }}
-              onPress={() => onHelpLanguageChange(choice.id)}
-              style={[styles.helpLanguageChip, helpLanguage === choice.id ? styles.helpLanguageChipSelected : null]}
-            >
-              <Text style={[styles.helpLanguageChipText, helpLanguage === choice.id ? styles.helpLanguageChipTextSelected : null]}>{choice.label}</Text>
-            </Pressable>
-          ))}
+        <View style={styles.standaloneField}>
+          {field('help', 'IDIOMA DE AYUDA', 'solo en QA', QA_HELP_CHOICES.find(choice => choice.id === helpLanguage)?.label || '')}
         </View>
       ) : null}
 
@@ -360,123 +448,18 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <View style={styles.navigatorPanel}>
-        {courses.length > 1 ? <>
-          <Text style={styles.stepLabel}>CURSO</Text>
-          <View accessibilityRole="tablist" style={styles.unitList}>
-            {courses.map(course => <Pressable key={course.id} accessibilityRole="tab"
-              accessibilityLabel={`Curso ${course.title}`}
-              accessibilityState={{ selected: selectedCourseId === course.id }}
-              onPress={() => chooseCourse(course.id)}
-              style={[styles.unitButton, selectedCourseId === course.id && styles.unitButtonSelected]}>
-              <Text style={[styles.unitButtonText, selectedCourseId === course.id && styles.unitButtonTextSelected]}>
-                {course.title}
-              </Text>
-            </Pressable>)}
-          </View>
-        </> : null}
-        <View style={styles.navigatorHeading}>
-          <Text style={styles.stepLabel}>1 · UNIDAD</Text>
-          <Text style={styles.navigatorCount}>{unitGroups.length} unidades</Text>
-        </View>
-        <View style={styles.unitList}>
-          {unitGroups.map((unit) => {
-            const selected = selectedUnitId === unit.id;
-            const firstLesson = unit.lessons[0];
-            return (
-              <Pressable
-                accessibilityLabel={`Unidad ${unitNumber(firstLesson)}. ${unitName(firstLesson)}. ${unit.lessons.length} lecciones.`}
-                accessibilityRole="button"
-                accessibilityState={{ selected }}
-                key={unit.id}
-                onPress={() => chooseUnit(unit.id)}
-                style={[styles.unitButton, selected ? styles.unitButtonSelected : null]}
-              >
-                <Text style={[styles.unitButtonText, selected ? styles.unitButtonTextSelected : null]}>
-                  {unitNumber(firstLesson)}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        <View style={styles.navigatorHeading}>
-          <Text style={styles.stepLabel}>2 · LECCIÓN</Text>
-          <Text style={styles.navigatorCount}>{selectedUnitLessons.length} lecciones</Text>
-        </View>
-        <View style={styles.lessonGrid}>
-          {selectedUnitLessons.map((lesson) => {
-            const selected = activeLessonId === lesson.id;
-            return (
-              <Pressable
-                accessibilityLabel={`${lessonNumber(lesson)}. ${lessonName(lesson)}`}
-                accessibilityRole="button"
-                accessibilityState={{ busy: loadingLessonId === lesson.id, selected }}
-                disabled={Boolean(loadingLessonId)}
-                key={lesson.id}
-                onPress={() => void chooseLesson(lesson.id)}
-                style={[
-                  styles.lessonButton,
-                  selected ? styles.lessonButtonSelected : null,
-                  loadingLessonId && !selected ? styles.lessonButtonDisabled : null,
-                ]}
-              >
-                {loadingLessonId === lesson.id ? (
-                  <ActivityIndicator color="#fff" size="small" />
-                ) : (
-                  <Text style={[styles.lessonButtonText, selected ? styles.lessonButtonTextSelected : null]}>
-                    {lessonNumber(lesson)}
-                  </Text>
-                )}
-              </Pressable>
-            );
-          })}
-        </View>
-
-        {selectedLessonSummary ? (
-          <View style={styles.selectedLessonBanner}>
-            <View style={styles.selectedLessonCopy}>
-              <Text style={styles.selectedLessonEyebrow}>
-                UNIT {unitNumber(selectedLessonSummary)} · LESSON {lessonNumber(selectedLessonSummary)}
-              </Text>
-              <Text numberOfLines={2} style={styles.selectedLessonTitle}>{lessonName(selectedLessonSummary)}</Text>
-            </View>
-            <Text style={styles.selectedLessonCount}>
-              {selectedLesson?.cards.length || '…'} tarjetas
-            </Text>
-          </View>
-        ) : null}
-
-        <View style={styles.navigatorHeading}>
-          <Text style={styles.stepLabel}>3 · {groupSingular.toUpperCase()}</Text>
-          <Text style={styles.navigatorCount}>{navigationGroups.length} {groupPlural}</Text>
-        </View>
-        <ScrollView
-          contentContainerStyle={styles.stageList}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-        >
-          {navigationGroups.map((group, groupIndex) => {
-            const selected = selectedGroupId === group.id;
-            const count = group.cardIndexes.length;
-            const groupLabel = missionExperience
-              ? `${groupIndex + 1} · ${group.label}`
-              : group.label;
-            return (
-              <Pressable
-                accessibilityLabel={`${missionExperience ? `Capítulo ${groupIndex + 1}.` : 'Etapa'} ${group.label}. ${count} tarjetas.${group.description ? ` ${group.description}` : ''}`}
-                accessibilityRole="button"
-                accessibilityState={{ selected }}
-                key={group.id}
-                onPress={() => chooseGroup(group.id)}
-                style={[styles.stageButton, selected ? styles.stageButtonSelected : null]}
-              >
-                <Text style={[styles.stageText, selected ? styles.stageTextSelected : null]}>
-                  {groupLabel} <Text style={styles.stageCount}>{count}</Text>
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+        {courses.length > 1
+          ? field('course', 'CURSO', `${courses.length} cursos`, courses.find(course => course.id === selectedCourseId)?.title || '')
+          : null}
+        {field('unit', '1 · UNIDAD', `${unitGroups.length} unidades`,
+          selectedUnitLessons[0] ? `Unidad ${unitNumber(selectedUnitLessons[0])} · ${unitName(selectedUnitLessons[0])}` : '')}
+        {field('lesson', '2 · LECCIÓN', `${selectedUnitLessons.length} lecciones · ${selectedLesson?.cards.length || '…'} tarjetas`,
+          selectedLessonSummary ? `${lessonNumber(selectedLessonSummary)} · ${lessonName(selectedLessonSummary)}` : '',
+          Boolean(loadingLessonId))}
+        {field('group', `3 · ${groupSingular.toUpperCase()}`, `${navigationGroups.length} ${groupPlural}`,
+          selectedGroup
+            ? `${missionExperience ? `${selectedGroupPosition + 1} · ` : ''}${selectedGroup.label} · ${selectedGroup.cardIndexes.length} tarjetas`
+            : '')}
       </View>
 
       <View style={styles.cardHeading}>
@@ -542,6 +525,43 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
           showsVerticalScrollIndicator={false}
         />
       </View>
+      <Modal
+        animationType="fade"
+        onRequestClose={() => setOpenMenu(null)}
+        transparent
+        visible={Boolean(activeMenu)}
+      >
+        <Pressable
+          accessibilityLabel="Cerrar lista"
+          accessibilityRole="button"
+          onPress={() => setOpenMenu(null)}
+          style={styles.sheetBackdrop}
+        />
+        <View style={styles.sheet}>
+          <Text accessibilityRole="header" style={styles.sheetTitle}>{activeMenu?.title}</Text>
+          <ScrollView contentContainerStyle={styles.sheetList}>
+            {(activeMenu?.options || []).map(option => (
+              <Pressable
+                accessibilityLabel={option.label}
+                accessibilityRole="button"
+                accessibilityState={{ selected: option.selected }}
+                key={option.key}
+                onPress={() => {
+                  setOpenMenu(null);
+                  option.onPress();
+                }}
+                style={[styles.sheetOption, option.selected ? styles.sheetOptionSelected : null]}
+              >
+                <Text numberOfLines={2} style={[styles.sheetOptionTitle, option.selected ? styles.sheetOptionTitleSelected : null]}>
+                  {option.title}
+                </Text>
+                {option.detail ? <Text style={styles.sheetOptionDetail}>{option.detail}</Text> : null}
+                {option.selected ? <Text style={styles.sheetCheck}>✓</Text> : null}
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -558,12 +578,6 @@ const styles = StyleSheet.create({
   subtitle: { color: '#675f6f', fontSize: 12, lineHeight: 17, marginTop: 2 },
   exitButton: { backgroundColor: '#fff', borderColor: '#cdbbdd', borderRadius: 13, borderWidth: 1, justifyContent: 'center', minHeight: 44, paddingHorizontal: 12 },
   exitText: { color: '#533278', fontSize: 12, fontWeight: '900' },
-  helpLanguageRow: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  helpLanguageLabel: { color: '#533278', fontSize: 12, fontWeight: '900', marginRight: 4 },
-  helpLanguageChip: { backgroundColor: '#fff', borderColor: '#cdbbdd', borderRadius: 11, borderWidth: 1, justifyContent: 'center', minHeight: 36, paddingHorizontal: 11 },
-  helpLanguageChipSelected: { backgroundColor: '#533278', borderColor: '#533278' },
-  helpLanguageChipText: { color: '#533278', fontSize: 12, fontWeight: '900' },
-  helpLanguageChipTextSelected: { color: '#fff' },
   toolsToggle: { alignItems: 'center', backgroundColor: '#eee3f7', borderRadius: 14, flexDirection: 'row', minHeight: 48, paddingHorizontal: 13, paddingVertical: 8 },
   toolsCopy: { flex: 1, minWidth: 0 },
   toolsTitle: { color: '#3f2859', fontSize: 12, fontWeight: '900' },
@@ -581,31 +595,24 @@ const styles = StyleSheet.create({
   reportingButtonText: { color: '#fff', fontSize: 11, fontWeight: '900' },
   error: { backgroundColor: '#fbeceb', borderRadius: 12, color: '#a34842', padding: 12, textAlign: 'center' },
   navigatorPanel: { backgroundColor: '#fff', borderColor: '#ded3e7', borderRadius: 20, borderWidth: 1, gap: 9, padding: 12 },
-  navigatorHeading: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', marginTop: 2 },
   stepLabel: { color: '#76559e', fontSize: 9, fontWeight: '900', letterSpacing: 0.9 },
   navigatorCount: { color: '#827888', fontSize: 9, fontWeight: '800' },
-  unitList: { flexDirection: 'row', gap: 5 },
-  unitButton: { alignItems: 'center', backgroundColor: '#f7f2fb', borderColor: '#d8cbe3', borderRadius: 12, borderWidth: 1, flex: 1, justifyContent: 'center', minHeight: 44 },
-  unitButtonSelected: { backgroundColor: '#67418c', borderColor: '#67418c' },
-  unitButtonText: { color: '#5f5765', fontSize: 13, fontWeight: '900' },
-  unitButtonTextSelected: { color: '#fff' },
-  lessonGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 7 },
-  lessonButton: { alignItems: 'center', backgroundColor: '#f8f5fa', borderColor: '#ded3e7', borderRadius: 11, borderWidth: 1, justifyContent: 'center', minHeight: 44, width: '18.4%' },
-  lessonButtonSelected: { backgroundColor: '#67418c', borderColor: '#67418c' },
-  lessonButtonDisabled: { opacity: 0.5 },
-  lessonButtonText: { color: '#514858', fontSize: 11, fontWeight: '900' },
-  lessonButtonTextSelected: { color: '#fff' },
-  selectedLessonBanner: { alignItems: 'center', backgroundColor: '#f3ecf8', borderRadius: 13, flexDirection: 'row', gap: 10, minHeight: 58, paddingHorizontal: 11, paddingVertical: 8 },
-  selectedLessonCopy: { flex: 1, minWidth: 0 },
-  selectedLessonEyebrow: { color: '#76559e', fontSize: 8, fontWeight: '900', letterSpacing: 0.7 },
-  selectedLessonTitle: { color: '#302837', fontSize: 14, fontWeight: '900', lineHeight: 17, marginTop: 2 },
-  selectedLessonCount: { color: '#76559e', fontSize: 9, fontWeight: '900' },
-  stageList: { gap: 7, paddingRight: 8 },
-  stageButton: { alignItems: 'center', backgroundColor: '#f8f5fa', borderColor: '#d8cbe3', borderRadius: 999, borderWidth: 1, justifyContent: 'center', minHeight: 44, minWidth: 84, paddingHorizontal: 11 },
-  stageButtonSelected: { backgroundColor: '#e1caef', borderColor: '#9b71b8' },
-  stageText: { color: '#5f5765', fontSize: 11, fontWeight: '800' },
-  stageTextSelected: { color: '#4f2769' },
-  stageCount: { fontSize: 9 },
+  standaloneField: { backgroundColor: '#fff', borderRadius: 13 },
+  field: { alignItems: 'center', backgroundColor: '#f8f5fa', borderColor: '#d8cbe3', borderRadius: 13, borderWidth: 1, flexDirection: 'row', gap: 10, minHeight: 56, paddingHorizontal: 12, paddingVertical: 8 },
+  fieldCopy: { flex: 1, minWidth: 0 },
+  fieldHeading: { alignItems: 'center', flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
+  fieldValue: { color: '#302837', fontSize: 15, fontWeight: '900', marginTop: 3 },
+  fieldArrow: { color: '#67418c', fontSize: 18, fontWeight: '900' },
+  sheetBackdrop: { backgroundColor: 'rgba(43, 36, 51, 0.45)', flex: 1 },
+  sheet: { alignSelf: 'center', backgroundColor: '#fff', borderTopLeftRadius: 22, borderTopRightRadius: 22, maxHeight: '70%', maxWidth: 760, paddingBottom: 28, paddingHorizontal: 14, paddingTop: 16, width: '100%' },
+  sheetTitle: { color: '#2b2433', fontSize: 17, fontWeight: '900', marginBottom: 10, paddingHorizontal: 4 },
+  sheetList: { gap: 6, paddingBottom: 6 },
+  sheetOption: { alignItems: 'center', backgroundColor: '#f8f5fa', borderColor: '#e6dcee', borderRadius: 13, borderWidth: 1, flexDirection: 'row', gap: 10, minHeight: 50, paddingHorizontal: 13, paddingVertical: 8 },
+  sheetOptionSelected: { backgroundColor: '#f1e6f9', borderColor: '#9b71b8', borderWidth: 2 },
+  sheetOptionTitle: { color: '#3b3342', flex: 1, fontSize: 14, fontWeight: '800' },
+  sheetOptionTitleSelected: { color: '#4f2769', fontWeight: '900' },
+  sheetOptionDetail: { color: '#827888', fontSize: 11, fontWeight: '800' },
+  sheetCheck: { color: '#67418c', fontSize: 17, fontWeight: '900' },
   cardHeading: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 2, paddingTop: 1 },
   sectionTitle: { color: '#2b2433', fontSize: 14, fontWeight: '900' },
   cardCount: { color: '#766f7b', fontSize: 10, fontWeight: '700' },
