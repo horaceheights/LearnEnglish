@@ -28,18 +28,17 @@ const oneAssets = standaloneOneCards.flatMap((card) => card.audio_assets.filter(
   (asset) => asset.text === 'One',
 ));
 // Since the 2026-09-24 reuse pass the standalone One is on its Learn and one Recognize card.
-assert.equal(oneAssets.length, 4, 'The reviewed One override must bind exactly four immutable assets.');
+assert.equal(oneAssets.length, 4, 'The standalone One must own exactly four immutable assets.');
 assert.equal(new Set(oneAssets.map((asset) => asset.id)).size, 4, 'Every One contract needs its own asset ID.');
 
 const contractCounts = new Map();
 for (const asset of oneAssets) {
   const contract = `${asset.speaker_role}|${asset.mode}|${asset.variant}`;
   contractCounts.set(contract, (contractCounts.get(contract) || 0) + 1);
-  assert.equal(
-    registry.bindings[asset.id]?.take_id,
-    approvedHash,
-    `${asset.id} must bind to the exact reviewed One bytes.`,
-  );
+  // Since 2026-12-21 every course clip, One included, is an ElevenLabs v4 recording.
+  const take = registry.takes[registry.bindings[asset.id]?.take_id];
+  assert.equal(take?.provenance.model_id, 'eleven_v4', `${asset.id} must play a v4 recording.`);
+  assert.equal(take.text, 'One');
 }
 assert.deepEqual(
   Object.fromEntries([...contractCounts.entries()].sort()),
@@ -47,11 +46,11 @@ assert.deepEqual(
     'answer|prompt|answer': 2,
     'teacher|prompt|prompt': 2,
   },
-  'The One override must stay limited to the approved Learn and Recognize contracts.',
+  'The standalone One must stay on its Learn and Recognize contracts.',
 );
 
 const approvedTake = registry.takes[approvedHash];
-assert.ok(approvedTake, 'The approved One take must remain in the persistent registry.');
+assert.ok(approvedTake, 'The earlier approved One take must remain in the registry as history.');
 assert.equal(approvedTake.audio_sha256, approvedHash);
 assert.equal(approvedTake.text, 'One');
 assert.equal(approvedTake.bytes, 12_141);
