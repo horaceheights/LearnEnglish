@@ -30,6 +30,7 @@ import {
   type CourseAudioVoice,
 } from '../config';
 import type { CourseAudioTurnPlayback } from '../courseAudioSources';
+import { turnSpeaker } from '../speakerBubble';
 import type { TeachingClock } from '../types';
 import {
   addDiagnosticBreadcrumb,
@@ -2088,8 +2089,8 @@ export function PronunciationPractice({
               imageUrl={activeModelTurnImageUrl || imageUrl || ''}
               clockCues={modelSequenceActive ? audioTurns?.[modelPlaylistStatus.currentIndex]?.turn.clock_cues : clockCues}
               speakerRole={modelSequenceActive
-                ? audioTurns?.[modelPlaylistStatus.currentIndex]?.turn.speaker_role
-                : audioTurns?.[0]?.turn.speaker_role ?? speakerRole}
+                ? turnSpeaker(audioTurns?.[modelPlaylistStatus.currentIndex]?.turn, [imageUrl])
+                : turnSpeaker(audioTurns?.[0]?.turn, [imageUrl]) ?? speakerRole}
               speaking={modelSequenceActive ? modelPlaylistStatus.playing : modelStatus.playing}
             />
             {videoName && !reduceMotion ? (

@@ -1,8 +1,9 @@
 import photoSpeakers from './photoSpeakers.json';
+import photoTalkers from './photoTalkers.json';
 import type { CourseAudioTurn, LessonCard } from './types';
 
 /**
- * The speaker bubble marks the pictured cast member who is talking, so a line said by someone in
+ * The speaker bubble marks the pictured person who is talking, so a line said by someone in
  * the photo is told apart from narration and a first-person line (*This is my older brother.*)
  * points at its speaker (user decisions, 2026-11-12 and 2026-11-28). It also marks a person who is
  * alone in the photo, and it never covers a head: it sits beside the talker's head, over the
@@ -33,8 +34,16 @@ export type PhotoSpeakerRegistry = { version: number; description: string; photo
  */
 export type BubbleLayout = { left: number; top: number; size: number; height: number; pointer: number; side: 'above' | 'left' | 'right' | 'below'; tailX: number };
 
-/** Lines in these voices are said by a pictured cast member; narration never gets a bubble. */
+/** The named cast. */
 export const CAST_SPEAKERS = ['ana', 'luis', 'sofia', 'diego'] as const;
+/**
+ * Every role a person in a photo can talk in: the named cast, and the unnamed man, woman or child who
+ * says a line (user decision, 2026-12-21). A line in one of these roles gets a bubble only when the
+ * registry holds that person's anchor in the photo, so *The grandfather is happy.* over the
+ * grandfather marks nobody. A narrator voice (`teacher`, `co-teacher`) gets one only for a line that
+ * photoTalkers.json lists as said by someone in that photo.
+ */
+export const PICTURED_SPEAKERS = [...CAST_SPEAKERS, 'male-character', 'female-character'] as const;
 /** The complete runtime photo is 3:2, and every lesson frame shows it with a centred cover crop. */
 export const PHOTO_ASPECT = 3 / 2;
 
@@ -42,71 +51,123 @@ export const PHOTO_ASPECT = 3 / 2;
 const GRID_CROP = [0.2333, 0.7667];
 
 const REGISTRY = photoSpeakers as PhotoSpeakerRegistry;
+/** Photo, then the person talking in it, then their exact lines in every course. */
+const TALKERS = (photoTalkers as { photos: Record<string, Record<string, string[]>> }).photos;
 
 type SpeakerCard = Pick<LessonCard, 'stage' | 'interaction_type' | 'audio_speaker' | 'answer_audio_speaker'
-  | 'audio_turns' | 'answer_audio_turns' | 'mission_game'> & { options?: Array<{ image_url?: string | null }> | null };
+  | 'audio_turns' | 'answer_audio_turns' | 'mission_game'>
+  & Partial<Pick<LessonCard, 'prompt_image_url' | 'audio_text' | 'answer_audio_text'>>
+  & { options?: Array<{ image_url?: string | null }> | null };
+type SpokenTurn = Pick<CourseAudioTurn, 'speaker_role'> & Partial<Pick<CourseAudioTurn, 'text' | 'image_url'>>;
 
-export function isCastSpeaker(role: string | null | undefined): boolean {
-  return Boolean(role && (CAST_SPEAKERS as readonly string[]).includes(role));
+export function isPicturedSpeaker(role: string | null | undefined): boolean {
+  return Boolean(role && (PICTURED_SPEAKERS as readonly string[]).includes(role));
 }
 
 function isMission(card: SpeakerCard) {
   return Boolean(card.mission_game) || (card.interaction_type ?? '').startsWith('mission-');
 }
 
-/** Whether any line on the card is said by a pictured cast member. */
-export function cardHasCastLine(card: SpeakerCard | null | undefined): boolean {
+const WOMEN: readonly string[] = ['ana', 'sofia', 'female-character'];
+
+/**
+ * A teacher records as a woman and a co-teacher as a man, in every course (`de-teacher`,
+ * `fr-co-teacher`). A line with no authored speaker plays the teacher's voice too.
+ */
+function voiceFits(voice: string, person: string) {
+  if (/(^|-)co-teacher$/.test(voice)) return !WOMEN.includes(person);
+  return /(^|-)teacher$|^(question|answer)$/.test(voice) ? WOMEN.includes(person) : true;
+}
+
+/**
+ * The person in the photo who says a line, or the recorded voice itself when nobody pictured says it.
+ * Most courses record every line with their two teachers, so the voice alone cannot tell Ana's *Ich
+ * trinke Tee.* from narration: photoTalkers.json lists the lines people say in each photo. The bubble
+ * still needs a voice that can be theirs; Luis's line read by a woman is narration (2026-12-21).
+ */
+export function picturedVoice(voice: string | null | undefined, text: string | null | undefined, imageUrls: Array<string | null | undefined>) {
+  if (!text || isPicturedSpeaker(voice)) return voice || null;
+  for (const url of imageUrls) {
+    const person = Object.entries((url && TALKERS[url]) || {})
+      .find(([role, lines]) => lines.includes(text) && voiceFits(voice || 'teacher', role));
+    if (person) return person[0];
+  }
+  return voice || null;
+}
+
+function cardPhotos(card: SpeakerCard) {
+  return [card.prompt_image_url, ...(card.options ?? []).map(option => option.image_url)];
+}
+
+/** Who says one turn of an exchange, over the turn's own photo or the card's. */
+export function turnSpeaker(turn: SpokenTurn | null | undefined, photos: Array<string | null | undefined> = []) {
+  return turn ? picturedVoice(turn.speaker_role, turn.text, turn.image_url ? [turn.image_url] : photos) : null;
+}
+
+/** Who says a clip that plays on the card, so the bubble moves only while its own person talks. */
+export function clipSpeaker(card: SpeakerCard, voice: string | null | undefined, text: string) {
+  return picturedVoice(voice, text, cardPhotos(card));
+}
+
+/** Everyone who says a line on the card: a person in its photos, or the voice that narrates it. */
+function cardSpeakers(card: SpeakerCard) {
+  const photos = cardPhotos(card);
+  return [
+    picturedVoice(card.audio_speaker, card.audio_text || card.answer_audio_text, photos),
+    picturedVoice(card.answer_audio_speaker || card.audio_speaker, card.answer_audio_text, photos),
+    ...[...(card.audio_turns ?? []), ...(card.answer_audio_turns ?? [])].map(turn => turnSpeaker(turn, photos)),
+  ];
+}
+
+/** Whether any line on the card is said by a person in its photos. */
+export function cardHasPicturedLine(card: SpeakerCard | null | undefined): boolean {
   if (!card || isMission(card)) return false;
-  return [card.audio_speaker, card.answer_audio_speaker,
-    ...(card.audio_turns ?? []).map(turn => turn.speaker_role),
-    ...(card.answer_audio_turns ?? []).map(turn => turn.speaker_role)].some(isCastSpeaker);
+  return cardSpeakers(card).some(isPicturedSpeaker);
 }
 
 /**
  * Who says the line a card's own photo shows right now: the turn that is playing, otherwise the
  * card's single line. Missions keep their own markers.
  */
-export function lineSpeaker(card: SpeakerCard | null | undefined, activeTurn?: Pick<CourseAudioTurn, 'speaker_role'> | null) {
+export function lineSpeaker(card: SpeakerCard | null | undefined, activeTurn?: SpokenTurn | null) {
   if (!card || isMission(card)) return null;
-  if (activeTurn) return activeTurn.speaker_role || null;
-  return card.audio_speaker || card.answer_audio_speaker || null;
-}
-
-function castSpeakers(card: SpeakerCard) {
-  return [card.audio_speaker, card.answer_audio_speaker,
-    ...(card.audio_turns ?? []).map(turn => turn.speaker_role),
-    ...(card.answer_audio_turns ?? []).map(turn => turn.speaker_role)].filter(isCastSpeaker);
+  const photos = cardPhotos(card);
+  if (activeTurn) return turnSpeaker(activeTurn, photos);
+  return card.audio_text || card.audio_speaker
+    ? picturedVoice(card.audio_speaker, card.audio_text || card.answer_audio_text, photos)
+    : picturedVoice(card.answer_audio_speaker, card.answer_audio_text, photos);
 }
 
 /**
- * On a picture choice each photo marks its own speaker, the cast member whose line it was made for.
+ * On a picture choice each photo marks its own speaker, the person whose line it was made for.
  * Marking only the voice that plays would single out the answer (only Diego's photo would carry a
- * bubble for *I have one brother.*). A photo of one person marks that person only when someone who
- * talks on the card is pictured in one of its photos: when Ana asks *Where does Luis go?* over
- * photos of Luis alone, nobody in them is talking. On a four-picture card they mark nobody either
- * when a cell crops one of those people's heads away (Luis at the edge of his sofa), because one
- * photo without a bubble among three with one would stand out.
+ * bubble for *I have one brother.*). For the same reason a choice marks every photo or none: when
+ * one of them has no speaker (a dog on its own, beside a photo of Ana cooking), or a cell of a
+ * four-picture card crops a speaker's head away (Luis at the edge of his sofa), the photos that
+ * could be marked would stand out. Photos of one person are marked only when someone who talks on
+ * the card is pictured in one of the photos: when Ana asks *Where does Luis go?* over photos of
+ * Luis alone, nobody in them is talking.
  */
 export function optionSpeaker(card: SpeakerCard | null | undefined, imageUrl: string | null | undefined) {
-  if (!imageUrl || !card || !cardHasCastLine(card)) return null;
+  if (!imageUrl || !card || !cardHasPicturedLine(card)) return null;
   const photo = REGISTRY.photos[imageUrl];
   if (!photo?.owner) return null;
-  if (photo.people >= 2) return photo.owner;
-  const speakers = castSpeakers(card);
-  const photos = (card.options ?? []).map(option => (option.image_url ? REGISTRY.photos[option.image_url] : undefined))
-    .filter((option): option is PhotoSpeakerRecord => Boolean(option?.owner));
-  if (!photos.some(option => speakers.includes(option.owner as string))) return null;
-  const grid = (card.options ?? []).filter(option => option.image_url).length === 4;
-  const cropped = grid && photos.some(option => {
-    const crown = option.people === 1 ? option.anchors[option.owner as string] : null;
-    return Boolean(crown && !(crown.x > GRID_CROP[0] && crown.x < GRID_CROP[1]));
+  const photos = (card.options ?? []).filter(option => option.image_url)
+    .map(option => REGISTRY.photos[option.image_url as string] as PhotoSpeakerRecord | undefined);
+  if (photos.some(option => !option?.owner)) return null;
+  const speakers = cardSpeakers(card);
+  if ([photo, ...photos].some(option => option?.people === 1)
+    && !photos.some(option => speakers.includes(option?.owner as string))) return null;
+  const cropped = photos.length === 4 && photos.some(option => {
+    const crown = option?.anchors[option.owner as string];
+    return !crown || !(crown.x > GRID_CROP[0] && crown.x < GRID_CROP[1]);
   });
   return cropped ? null : photo.owner;
 }
 
 /** The reviewed crown and head of `role` in the photo, or null when `role` is not pictured in it. */
 export function speakerAnchor(imageUrl: string | null | undefined, role: string | null | undefined): SpeakerAnchor | null {
-  if (!imageUrl || !isCastSpeaker(role)) return null;
+  if (!imageUrl || !isPicturedSpeaker(role)) return null;
   return REGISTRY.photos[imageUrl]?.anchors[role as string] ?? null;
 }
 

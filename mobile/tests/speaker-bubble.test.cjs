@@ -1,5 +1,5 @@
 // The speaker bubble (user decisions, 2026-11-12, 2026-11-28 and 2026-12-21): an orange voice bubble
-// beside the pictured cast member who is talking, over the empty side, never on a head. These checks
+// beside the pictured person who is talking, over the empty side, never on a head. These checks
 // pin the shared rules, the crop geometry, the reviewed registry and both clients.
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -11,18 +11,20 @@ const ts = require('typescript');
 const root = path.join(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const registry = JSON.parse(read('mobile/src/photoSpeakers.json'));
+const talkers = JSON.parse(read('mobile/src/photoTalkers.json'));
 const mod = { exports: {} };
 new Function('exports', 'module', 'require', ts.transpileModule(read('mobile/src/speakerBubble.ts'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
 }).outputText)(mod.exports, mod, request => {
-  assert.equal(request, './photoSpeakers.json');
-  return registry;
+  assert.ok(['./photoSpeakers.json', './photoTalkers.json'].includes(request), request);
+  return request === './photoSpeakers.json' ? registry : talkers;
 });
-const { BUBBLE_BARS, bubbleLayout, bubbleTail, cardHasCastLine, lineSpeaker, optionSpeaker, speakerAnchor, CAST_SPEAKERS } = mod.exports;
+const { BUBBLE_BARS, bubbleLayout, bubbleTail, cardHasPicturedLine, clipSpeaker, lineSpeaker, optionSpeaker, picturedVoice, turnSpeaker, speakerAnchor, CAST_SPEAKERS, PICTURED_SPEAKERS } = mod.exports;
 
 const courses = JSON.parse(read('mobile/src/generated/all-courses.json'));
 // Lessons whose photos have been reviewed for the bubble. A rebuilt lesson joins this list when its
-// photos are registered (docs/product/new-content-engine.md); A1 photos follow in a later sweep.
+// photos are registered (docs/product/new-content-engine.md). A1 and A2 are checked card by card below:
+// every photo shown with a pictured person's line is registered.
 // The 1.13, 2.15, 3.16 and 7.15 missions keep their own markers and draw no bubble.
 const REGISTERED_LESSONS = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => `a1plus-unit-1-lesson-1-${n}`),
@@ -114,14 +116,14 @@ test('the bubble never covers a head: it changes side before that, and goes unde
   assert.ok(drawn > 900);
 });
 
-test('only a pictured cast member who is talking gets a bubble, never narration or a mission', () => {
+test('only a pictured person who is talking gets a bubble, never narration or a mission', () => {
   assert.deepEqual([...CAST_SPEAKERS], ['ana', 'luis', 'sofia', 'diego']);
   assert.ok(speakerAnchor(g05, 'luis'));
   for (const role of ['teacher', 'co-teacher', 'male-character', null, undefined]) assert.equal(speakerAnchor(g05, role), null);
   // Ana is not in Luis's photo.
   assert.equal(speakerAnchor(g05, 'ana'), null);
   // A person alone in the photo is marked too, so their line is told apart from narration
-  // (2026-11-28); another cast member's line about them (*Where does Luis go?*) marks no one.
+  // (2026-11-28); another person's line about them (*Where does Luis go?*) marks no one.
   const single = Object.keys(registry.photos).find(url => url.includes('a1plus-unit-1-q01-'));
   assert.equal(registry.photos[single].people, 1);
   assert.ok(speakerAnchor(single, 'luis'), 'Luis alone, saying his own line');
@@ -134,13 +136,13 @@ test('only a pictured cast member who is talking gets a bubble, never narration 
   assert.equal(lineSpeaker(card, { speaker_role: 'ana' }), 'ana', 'the turn that is playing names the speaker');
   for (const mission of [{ ...card, mission_game: { kind: 'voice-gate' } }, { ...card, interaction_type: 'mission-decision' }]) {
     assert.equal(lineSpeaker(mission, null), null);
-    assert.equal(cardHasCastLine(mission), false);
+    assert.equal(cardHasPicturedLine(mission), false);
   }
 });
 
 test('each photo in a picture choice marks its own speaker, so a bubble never singles out the answer', () => {
   const choice = { stage: 'Listen', audio_turns: [{ speaker_role: 'ana' }, { speaker_role: 'diego' }] };
-  assert.equal(cardHasCastLine(choice), true);
+  assert.equal(cardHasPicturedLine(choice), true);
   assert.equal(optionSpeaker(choice, g05), 'luis');
   assert.equal(optionSpeaker({ stage: 'Recognize', audio_speaker: 'co-teacher' }, g05), null, 'narration marks no one');
   // A1+ 1.5 R9 *I have one brother.*: Diego's, Ana's and Luis's photos each mark their own speaker.
@@ -170,6 +172,93 @@ test('one-person photos in a picture choice mark their people only when a pictur
   assert.ok(speakerAnchor(sofa, 'luis'));
 });
 
+test('a picture choice marks every photo or none, in every course', () => {
+  let marked = 0;
+  for (const lesson of courses) for (const card of lesson.cards) {
+    const options = (card.options || []).filter(option => option.image_url);
+    if (options.length < 2) continue;
+    const bubbles = options.filter(option => speakerAnchor(option.image_url, optionSpeaker(card, option.image_url)));
+    assert.ok(bubbles.length === 0 || bubbles.length === options.length,
+      `${lesson.id} ${card.slide_id}: ${bubbles.length} of ${options.length} photos carry a bubble`);
+    if (bubbles.length) marked++;
+  }
+  assert.ok(marked > 200);
+  // A photo with nobody in it, or one that is not reviewed, leaves the talker's photo unmarked too.
+  const talker = Object.keys(registry.photos).find(url => registry.photos[url].owner === 'ana');
+  const empty = Object.keys(registry.photos).find(url => registry.photos[url].people === 0);
+  const choice = (...urls) => ({ stage: 'Recognize', answer_audio_speaker: 'ana', options: urls.map(image_url => ({ image_url })) });
+  assert.equal(optionSpeaker(choice(talker, talker), talker), 'ana');
+  assert.equal(optionSpeaker(choice(talker, empty), talker), null);
+  assert.equal(optionSpeaker(choice(talker, '/lesson-assets/unregistered.webp'), talker), null);
+});
+
+test('people without a name are marked when they talk, and never when a voice only describes them', () => {
+  assert.deepEqual([...PICTURED_SPEAKERS], [...CAST_SPEAKERS, 'male-character', 'female-character']);
+  const find = text => Object.keys(registry.photos).find(url => registry.photos[url].observed.startsWith(text));
+  // Two people take turns over one photo: each one's line marks that person.
+  const bakery = find('An old baker (right) shows the bread');
+  assert.ok(speakerAnchor(bakery, 'male-character').x > 0.6 && speakerAnchor(bakery, 'female-character').x < 0.4);
+  // *The grandfather is happy.* and *Today is Friday.*: the voice is not in the photo.
+  for (const url of [find('A happy grandfather'), find('A wall calendar with Friday')]) {
+    for (const role of PICTURED_SPEAKERS) assert.equal(speakerAnchor(url, role), null);
+  }
+  const marked = Object.values(registry.photos).filter(photo => photo.anchors['male-character'] || photo.anchors['female-character']);
+  assert.ok(marked.length > 150);
+});
+
+test('a line read by a course teacher marks the pictured person who says it, only in a voice that can be theirs', () => {
+  const inCourses = new Set();
+  for (const lesson of courses) for (const card of lesson.cards) {
+    const photos = [card.prompt_image_url, ...(card.options || []).map(option => option.image_url)];
+    for (const text of [card.audio_text, card.answer_audio_text]) for (const url of photos) inCourses.add(`${url}|${text}`);
+    for (const turn of [...(card.audio_turns || []), ...(card.answer_audio_turns || [])]) {
+      for (const url of turn.image_url ? [turn.image_url] : photos) inCourses.add(`${url}|${turn.text}`);
+    }
+  }
+  let lines = 0;
+  for (const [url, people] of Object.entries(talkers.photos)) for (const [role, said] of Object.entries(people)) {
+    assert.ok(speakerAnchor(url, role), `${url}: ${role} talks but has no reviewed place`);
+    assert.ok(said.length && new Set(said).size === said.length, `${url} ${role}`);
+    for (const text of said) { lines++; assert.ok(inCourses.has(`${url}|${text}`), `${url} ${role}: no card says ${text}`); }
+  }
+  assert.ok(lines > 2000);
+
+  const [url, ana] = Object.entries(talkers.photos).map(([photo, people]) => [photo, people.ana]).find(([, said]) => said?.some(text => text.startsWith('Ich ')));
+  const text = ana.find(line => line.startsWith('Ich '));
+  assert.equal(picturedVoice('de-teacher', text, [url]), 'ana');
+  assert.equal(picturedVoice(null, text, [url]), 'ana', 'a line with no authored speaker plays the teacher\'s voice');
+  // A man's voice cannot be Ana's: he reads her line as the narrator. Neither can a line nobody says.
+  assert.equal(picturedVoice('de-co-teacher', text, [url]), 'de-co-teacher');
+  assert.equal(picturedVoice('de-teacher', 'Das ist Ana.', [url]), 'de-teacher');
+  assert.equal(picturedVoice('de-teacher', text, ['/lesson-assets/unregistered.webp', null]), 'de-teacher');
+  const card = { stage: 'Speak', audio_speaker: 'de-teacher', audio_text: text, prompt_image_url: url };
+  assert.equal(lineSpeaker(card, null), 'ana');
+  assert.equal(clipSpeaker(card, 'de-teacher', text), 'ana');
+  assert.equal(turnSpeaker({ speaker_role: 'de-teacher', text, image_url: url }), 'ana');
+  assert.equal(lineSpeaker({ ...card, mission_game: { kind: 'voice-gate' } }, null), null);
+
+  // Every course shows the bubble, not only the English one.
+  for (const course of ['de-a1-', 'es-a1-', 'fr-a1-', 'it-a1-', 'pt-a1-']) {
+    const marked = courses.filter(lesson => lesson.id.startsWith(course)).flatMap(lesson => lesson.cards).filter(cardHasPicturedLine);
+    assert.ok(marked.length > 900, `${course}: ${marked.length} cards`);
+  }
+});
+
+test('every photo shown with a pictured person\'s line is registered', () => {
+  let checked = 0;
+  for (const lesson of courses) for (const card of lesson.cards) {
+    if (!cardHasPicturedLine(card)) continue;
+    // A turn's own photo belongs to whoever says that turn.
+    const urls = [card.prompt_image_url, ...(card.options || []).map(option => option.image_url),
+      ...['audio_turns', 'answer_audio_turns'].flatMap(key => (card[key] || []).filter(turn => PICTURED_SPEAKERS.includes(turnSpeaker(turn, [card.prompt_image_url]))).map(turn => turn.image_url))].filter(Boolean);
+    for (const url of urls) { checked++; assert.ok(registry.photos[url], `${lesson.id} ${card.slide_id}: ${url} has no reviewed speakers`); }
+  }
+  assert.ok(checked > 1000);
+  // A1 3.1: Ana says Hello and Luis answers in the same photo.
+  const hello = Object.keys(registry.photos).filter(url => registry.photos[url].observed.startsWith('Ana (left) waves to Luis'));
+  assert.ok(hello.length && hello.every(url => speakerAnchor(url, 'ana') && speakerAnchor(url, 'luis')));
+});
+
 test('A1+ 1.5 R10: the bubble shows that Luis, on the right, says This is my older brother.', () => {
   const r10 = lessons.find(l => l.id === 'a1plus-unit-1-lesson-1-5').cards.find(c => c.slide_id === 'R10');
   assert.equal(r10.prompt_image_url, g05);
@@ -189,7 +278,7 @@ test('the registry is reviewed, bound to the exact runtime images and covers eve
     assert.ok(photo.observed.length >= 20, url);
     const box = value => Array.isArray(value) && value.length === 4 && value.every(n => n > 0 && n < 1) && value[0] < value[2] && value[1] < value[3];
     for (const [role, anchor] of Object.entries(photo.anchors)) {
-      assert.ok(CAST_SPEAKERS.includes(role), `${url} ${role}`);
+      assert.ok(PICTURED_SPEAKERS.includes(role), `${url} ${role}`);
       assert.ok(anchor.x > 0 && anchor.x < 1 && anchor.y > 0 && anchor.y < 1, `${url} ${role}`);
       // The measured head holds the crown, so a bubble that clears the box clears the head.
       assert.ok(box(anchor.head), `${url} ${role}: the head is not measured`);
@@ -240,6 +329,8 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   assert.match(bubble, /pointerEvents="none"/);
   const screen = read('mobile/src/screens/LessonScreen.tsx');
   assert.match(screen, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, activeVisualTurn\) : null;/);
+  assert.match(screen, /setActiveClipSpeaker\(clipSpeaker\(card, asset\.speaker_role, text\)\);/);
+  assert.match(read('mobile/src/components/PronunciationPractice.tsx'), /turnSpeaker\(audioTurns\?\.\[modelPlaylistStatus\.currentIndex\]\?\.turn, \[imageUrl\]\)/);
   const card = read('mobile/src/components/LessonCardView.tsx');
   assert.match(card, /speakerRole=\{card\.options\.length === 1 \? speakerRole : optionSpeaker\(card, option\.image_url\)\}/);
   const web = read('frontend/components/LessonPlayer.js');

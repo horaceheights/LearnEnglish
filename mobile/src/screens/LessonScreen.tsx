@@ -138,7 +138,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { spanishTranslationFor } from '../sentenceTranslations';
 import { replyImageAfterPrompt } from '../lessonTurnImages';
 import { cardClockCues, visibleClockCues } from '../teachingClock';
-import { lineSpeaker } from '../speakerBubble';
+import { clipSpeaker, lineSpeaker } from '../speakerBubble';
 import { learnTranslationText, useLearnTranslationPreview } from '../hooks/useLearnTranslationPreview';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../optionTranslations';
@@ -857,7 +857,7 @@ export function LessonScreen({
       return;
     }
     playAudioSource(lessonAudioAssetSource(asset), mode, variant);
-    setActiveClipSpeaker(asset.speaker_role);
+    setActiveClipSpeaker(clipSpeaker(card, asset.speaker_role, text));
   }, [cardIndex, lesson, playAudioSource]);
 
   const playSuccessChime = useCallback(async () => {
