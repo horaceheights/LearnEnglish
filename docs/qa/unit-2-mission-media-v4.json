@@ -1514,153 +1514,6 @@
       "runtime_sha256": "4750c17de06722ed2ba75648b04ac660c08f22048cdeca4315d7d48bd94ee3ee"
     },
     {
-      "asset_id": "mission-these-those",
-      "runtime_filename": "a1_u2_meeting_v5_these_those.webp",
-      "receipt": {
-        "status": "image_saved",
-        "generation_requests_sent": 1,
-        "automatic_retries": 0,
-        "client_request_id": "8bdccd89-7c7c-4fd3-9602-8b1b190b022b",
-        "asset_id": "mission-these-those",
-        "pack_sha256": "d228ea1ebe75a5492083fed260bdc4b661da7d6866bc60096cbbc5686a54ac49",
-        "started_at": "2026-09-24T23:46:31.796587+00:00",
-        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent",
-        "request": {
-          "model": "gemini-3-pro-image",
-          "prompt": "Precise edit of Image 1. Turn every object into a matching PAIR of two identical objects and change nothing else. NEAR: keep the red book in the left hand and the phone in the right hand exactly as they are, and add a second identical red book lying flat on the table just left of the held book, and a second identical blue-cased phone lying flat on the table just right of the held phone, each fully visible and touching nothing else. FAR: the far red book becomes two identical red books side by side with a small gap, and the far phone becomes two identical blue-cased phones side by side with a small gap, in the same far places and the same size as before. Exactly four red books and four phones in the whole photo: two of each near, two of each far. Keep the hands, sleeves, table, light, shadows and camera identical. No text, logos, extra hands or other objects.",
-          "image_config": {
-            "aspectRatio": "3:2",
-            "imageSize": "2K"
-          }
-        },
-        "reference": {
-          "path": "Lessons/Lesson1/images/a1_u2_meeting_v4_near_far_tight.webp",
-          "sha256": "3da4d4b5670fa04ab800eda29bae5a9cd3c097b24c522820d6fea6190cf8d723"
-        },
-        "human_approval": "pending",
-        "provider_response_id": "Wra1asm6EfCwqtsPztOP8QE",
-        "usage": {
-          "promptTokenCount": 453,
-          "candidatesTokenCount": 1323,
-          "totalTokenCount": 1915,
-          "promptTokensDetails": [
-            {
-              "modality": "TEXT",
-              "tokenCount": 195
-            },
-            {
-              "modality": "IMAGE",
-              "tokenCount": 258
-            }
-          ],
-          "candidatesTokensDetails": [
-            {
-              "modality": "IMAGE",
-              "tokenCount": 1120
-            }
-          ],
-          "thoughtsTokenCount": 139,
-          "serviceTier": "standard"
-        },
-        "cost": {
-          "usd": "0.136574",
-          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
-          "basis": "Reported usage at list prices checked 2026-09-24; before tax, not an invoice.",
-          "input_tokens": 453,
-          "image_output_tokens": 1120,
-          "text_and_thinking_output_tokens": 139
-        },
-        "elapsed_seconds": 22.92,
-        "output": "output/imagegen/unit-2-lesson-v5/mission-these-those.png",
-        "sha256": "20f2bf9a1c2b1b939eae22c5817d57d31637ecc9d48edaa86cf152e21a46b0cb",
-        "byte_count": 5536765,
-        "pixel_size": [
-          2528,
-          1696
-        ],
-        "returned_mime_type": "image/jpeg"
-      },
-      "agent_review": {
-        "disposition": "usable",
-        "sha256": "20f2bf9a1c2b1b939eae22c5817d57d31637ecc9d48edaa86cf152e21a46b0cb",
-        "reviewer_type": "agent_visual_inspection",
-        "human_approval": "pending",
-        "notes": "2026-09-24 Gemini edit of the reviewed near/far scene for Lesson 2.10: two red books and two blue phones near (one of each held, the added ones slightly trimmed at the frame edges), two red books far and one phone far. Clues follow the photo: these/those books, these phones, that phone.",
-        "targets": [
-          {
-            "rect": {
-              "x": 0.0,
-              "y": 0.355,
-              "width": 0.46,
-              "height": 0.46
-            },
-            "head_anchors": [
-              {
-                "x": 0.074,
-                "y": 0.385
-              },
-              {
-                "x": 0.344,
-                "y": 0.36
-              }
-            ]
-          },
-          {
-            "rect": {
-              "x": 0.08,
-              "y": 0.045,
-              "width": 0.41,
-              "height": 0.285
-            },
-            "head_anchors": [
-              {
-                "x": 0.19,
-                "y": 0.05
-              },
-              {
-                "x": 0.395,
-                "y": 0.05
-              }
-            ]
-          },
-          {
-            "rect": {
-              "x": 0.62,
-              "y": 0.36,
-              "width": 0.38,
-              "height": 0.43
-            },
-            "head_anchors": [
-              {
-                "x": 0.7,
-                "y": 0.37
-              },
-              {
-                "x": 0.925,
-                "y": 0.405
-              }
-            ]
-          },
-          {
-            "rect": {
-              "x": 0.555,
-              "y": 0.095,
-              "width": 0.245,
-              "height": 0.19
-            },
-            "head_anchors": [
-              {
-                "x": 0.68,
-                "y": 0.12
-              }
-            ]
-          }
-        ]
-      },
-      "human_approval": "pending",
-      "runtime_sha256": "a084f0c80e721d3c176f28b15b50aaaef41e19071c9aa8f2d6a952f2c69370b2"
-    },
-    {
       "asset_id": "gate-number-8",
       "runtime_filename": "a1_u2_meeting_v5_voice_number_8.webp",
       "receipt": {
@@ -2263,7 +2116,75 @@
         ],
         "observed_description": "First-person view of a small slatted wooden table on a sunny lawn: two red books lie near on the left under the left hand, a blue backpack stands near on the right under the right hand, two black phones lie at the far left of the table and one wooden folding chair stands on the grass beyond the table at the far right.",
         "note": "Usable in 3:2, the only way a mission scene is shown. Counted at full size: two books, one backpack, two phones, one chair, two hands with five fingers each. The four groups are separate and each is plain at 180 px. Nothing in the photo is written.",
-        "cost_usd": "0.038852"
+        "cost_usd": "0.038852",
+        "reviewer_type": "agent_visual_inspection",
+        "human_approval": "pending",
+        "targets": [
+          {
+            "rect": {
+              "x": 0.24,
+              "y": 0.6,
+              "width": 0.2,
+              "height": 0.23
+            },
+            "head_anchors": [
+              {
+                "x": 0.305,
+                "y": 0.615
+              },
+              {
+                "x": 0.39,
+                "y": 0.622
+              }
+            ]
+          },
+          {
+            "rect": {
+              "x": 0.29,
+              "y": 0.385,
+              "width": 0.14,
+              "height": 0.17
+            },
+            "head_anchors": [
+              {
+                "x": 0.337,
+                "y": 0.442
+              },
+              {
+                "x": 0.386,
+                "y": 0.442
+              }
+            ]
+          },
+          {
+            "rect": {
+              "x": 0.52,
+              "y": 0.34,
+              "width": 0.23,
+              "height": 0.45
+            },
+            "head_anchors": [
+              {
+                "x": 0.64,
+                "y": 0.35
+              }
+            ]
+          },
+          {
+            "rect": {
+              "x": 0.66,
+              "y": 0.1,
+              "width": 0.2,
+              "height": 0.22
+            },
+            "head_anchors": [
+              {
+                "x": 0.77,
+                "y": 0.125
+              }
+            ]
+          }
+        ]
       },
       "human_approval": "pending",
       "runtime_sha256": "49bd41dd1df81394c0c1cd72632d29ca3f6a544e9058aa014744721998b2569b"
@@ -4325,6 +4246,160 @@
         },
         "human_approval": "pending",
         "runtime_sha256": "0b32202cfabe41ef44cae20ce940f84a77df5db7799d196f3b3dcc15c8a5e85f"
+      }
+    },
+    {
+      "lesson_id": "lesson-2-10-around-me-mission",
+      "old_filename": "a1_u2_meeting_v5_these_those.webp",
+      "old_sha256": "a084f0c80e721d3c176f28b15b50aaaef41e19071c9aa8f2d6a952f2c69370b2",
+      "issue": "User rule 2026-12-20: near and far things must be different kinds; this scene showed red books and blue phones both near and far, so its clues were 'These are books. Those are books.'",
+      "observation": "First-person view of a park table: two red books and two blue-cased phones near (one of each held), two red books and one phone far; the same kinds of thing in both places.",
+      "retired_asset": {
+        "asset_id": "mission-these-those",
+        "runtime_filename": "a1_u2_meeting_v5_these_those.webp",
+        "receipt": {
+          "status": "image_saved",
+          "generation_requests_sent": 1,
+          "automatic_retries": 0,
+          "client_request_id": "8bdccd89-7c7c-4fd3-9602-8b1b190b022b",
+          "asset_id": "mission-these-those",
+          "pack_sha256": "d228ea1ebe75a5492083fed260bdc4b661da7d6866bc60096cbbc5686a54ac49",
+          "started_at": "2026-09-24T23:46:31.796587+00:00",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent",
+          "request": {
+            "model": "gemini-3-pro-image",
+            "prompt": "Precise edit of Image 1. Turn every object into a matching PAIR of two identical objects and change nothing else. NEAR: keep the red book in the left hand and the phone in the right hand exactly as they are, and add a second identical red book lying flat on the table just left of the held book, and a second identical blue-cased phone lying flat on the table just right of the held phone, each fully visible and touching nothing else. FAR: the far red book becomes two identical red books side by side with a small gap, and the far phone becomes two identical blue-cased phones side by side with a small gap, in the same far places and the same size as before. Exactly four red books and four phones in the whole photo: two of each near, two of each far. Keep the hands, sleeves, table, light, shadows and camera identical. No text, logos, extra hands or other objects.",
+            "image_config": {
+              "aspectRatio": "3:2",
+              "imageSize": "2K"
+            }
+          },
+          "reference": {
+            "path": "Lessons/Lesson1/images/a1_u2_meeting_v4_near_far_tight.webp",
+            "sha256": "3da4d4b5670fa04ab800eda29bae5a9cd3c097b24c522820d6fea6190cf8d723"
+          },
+          "human_approval": "pending",
+          "provider_response_id": "Wra1asm6EfCwqtsPztOP8QE",
+          "usage": {
+            "promptTokenCount": 453,
+            "candidatesTokenCount": 1323,
+            "totalTokenCount": 1915,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 195
+              },
+              {
+                "modality": "IMAGE",
+                "tokenCount": 258
+              }
+            ],
+            "candidatesTokensDetails": [
+              {
+                "modality": "IMAGE",
+                "tokenCount": 1120
+              }
+            ],
+            "thoughtsTokenCount": 139,
+            "serviceTier": "standard"
+          },
+          "cost": {
+            "usd": "0.136574",
+            "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+            "basis": "Reported usage at list prices checked 2026-09-24; before tax, not an invoice.",
+            "input_tokens": 453,
+            "image_output_tokens": 1120,
+            "text_and_thinking_output_tokens": 139
+          },
+          "elapsed_seconds": 22.92,
+          "output": "output/imagegen/unit-2-lesson-v5/mission-these-those.png",
+          "sha256": "20f2bf9a1c2b1b939eae22c5817d57d31637ecc9d48edaa86cf152e21a46b0cb",
+          "byte_count": 5536765,
+          "pixel_size": [
+            2528,
+            1696
+          ],
+          "returned_mime_type": "image/jpeg"
+        },
+        "agent_review": {
+          "disposition": "usable",
+          "sha256": "20f2bf9a1c2b1b939eae22c5817d57d31637ecc9d48edaa86cf152e21a46b0cb",
+          "reviewer_type": "agent_visual_inspection",
+          "human_approval": "pending",
+          "notes": "2026-09-24 Gemini edit of the reviewed near/far scene for Lesson 2.10: two red books and two blue phones near (one of each held, the added ones slightly trimmed at the frame edges), two red books far and one phone far. Clues follow the photo: these/those books, these phones, that phone.",
+          "targets": [
+            {
+              "rect": {
+                "x": 0.0,
+                "y": 0.355,
+                "width": 0.46,
+                "height": 0.46
+              },
+              "head_anchors": [
+                {
+                  "x": 0.074,
+                  "y": 0.385
+                },
+                {
+                  "x": 0.344,
+                  "y": 0.36
+                }
+              ]
+            },
+            {
+              "rect": {
+                "x": 0.08,
+                "y": 0.045,
+                "width": 0.41,
+                "height": 0.285
+              },
+              "head_anchors": [
+                {
+                  "x": 0.19,
+                  "y": 0.05
+                },
+                {
+                  "x": 0.395,
+                  "y": 0.05
+                }
+              ]
+            },
+            {
+              "rect": {
+                "x": 0.62,
+                "y": 0.36,
+                "width": 0.38,
+                "height": 0.43
+              },
+              "head_anchors": [
+                {
+                  "x": 0.7,
+                  "y": 0.37
+                },
+                {
+                  "x": 0.925,
+                  "y": 0.405
+                }
+              ]
+            },
+            {
+              "rect": {
+                "x": 0.555,
+                "y": 0.095,
+                "width": 0.245,
+                "height": 0.19
+              },
+              "head_anchors": [
+                {
+                  "x": 0.68,
+                  "y": 0.12
+                }
+              ]
+            }
+          ]
+        },
+        "human_approval": "pending",
+        "runtime_sha256": "a084f0c80e721d3c176f28b15b50aaaef41e19071c9aa8f2d6a952f2c69370b2"
       }
     }
   ]
