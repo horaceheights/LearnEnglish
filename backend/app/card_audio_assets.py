@@ -46,6 +46,16 @@ VISUAL_PLACEHOLDER_PATTERN = re.compile(
 )
 
 
+# Clips recorded before ElevenLabs v4 and retired on 2026-12-21. A contract whose
+# ID is listed moves to a higher revision, so it owns a new immutable ID while the
+# lesson text, picture, voice and every clip already on v4 stay unchanged.
+V4_REPLACEMENT_REVISION_OFFSET = 100
+V4_REPLACEMENTS_PATH = Path(__file__).with_name("course_audio_v4_replacements.json")
+RETIRED_PRE_V4_ASSET_IDS = frozenset(
+    json.loads(V4_REPLACEMENTS_PATH.read_text(encoding="utf-8"))["retired_asset_ids"]
+)
+
+
 def storage_dir() -> Path:
     configured = os.getenv("COURSE_AUDIO_STORAGE_DIR", "").strip()
     return Path(configured) if configured else DEFAULT_STORAGE_DIR
@@ -128,6 +138,12 @@ def _asset(
     ).hexdigest()[:20]
     safe_lesson_id = re.sub(r"[^a-z0-9-]+", "-", lesson_id.lower()).strip("-")
     asset_id = f"{safe_lesson_id}-c{card_index + 1:03d}-{purpose}-{digest}"
+    if asset_id in RETIRED_PRE_V4_ASSET_IDS:
+        return _asset(
+            lesson_id, card_index, card, purpose=purpose, text=text, mode=mode, variant=variant,
+            semantic_role=semantic_role, speaker_role=speaker_role,
+            revision=revision + V4_REPLACEMENT_REVISION_OFFSET, image_ref=image_ref, delivery=delivery,
+        )
     return CourseAudioAsset(
         id=asset_id,
         purpose=purpose,
