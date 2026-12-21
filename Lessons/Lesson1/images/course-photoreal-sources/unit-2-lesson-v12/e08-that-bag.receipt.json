@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "d851b7d1-d6a6-48c2-bfc9-438cde19d18d",
+  "asset_id": "e08-that-bag",
+  "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+  "started_at": "2026-12-20T23:07:17.061420+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nIn the upper right of the photo, farther away on the wooden floor, stands a second wooden chair, and the right index finger points toward it. REMOVE that far chair completely, so that bare floorboards show where it stood, and put in its place ONE red backpack with black straps standing upright on the floor, complete, sharp and in focus, its middle where the removed chair's seat was, about as wide as that seat, so that it is unmistakably a backpack on a small screen. The finger now points at the far backpack and does not touch it. The near chair in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE chair (the near one, gripped) and exactly ONE backpack (the far one). No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_that_chair_v1.webp",
+    "sha256": "32285c972af50ccc767b4ed99082c2a9050760ddb61dd95221575ede3f3de177"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "pl8oa4jaEeKCmtkPhZ_A8A4",
+  "usage": {
+    "promptTokenCount": 588,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1878,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 330
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038876",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 588,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.28,
+  "output": "output/imagegen/unit-2-lesson-v12/e08-that-bag.png",
+  "sha256": "1378686975050173e871900c369f05ade534a7d60affd83ab7780e22af918011",
+  "byte_count": 1352468,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

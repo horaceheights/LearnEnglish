@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "pack": "unit-2-near-far-different-things-flash-photos",
+  "revision": 2,
+  "output_namespace": "unit-2-lesson-v12",
+  "authorization": "2026-12-20: the user sent a Preview screenshot of Lesson 2.10 (near books and far books under \"These are books.\" / \"Those are books.\") and asked for the fix: \"these and those, this should be one item type and those should be another item type not both books, or both phones etc. please use this same logic to scan around and see which other type mistakes are there and fix them\". Gemini 2.5 Flash is the standing image tool (2026-11-17). Revision 1 sent one request (e01), refused with HTTP 402 RESOURCE_EXHAUSTED because the image credit was empty: no image and no charge. Revision 2 repeats the unchanged prompts once the credit is restored. Ceiling US$1.20 for this revision. Revision 2 is frozen: a changed prompt is a new revision in a new file, and every rejected output is reported with its cost.",
+  "image_settings": {
+    "provider": "google-gemini",
+    "model": "gemini-2.5-flash-image",
+    "aspect_ratio": "3:2",
+    "image_size": "1K",
+    "runtime_size": "1536x1024",
+    "runtime_format": "webp",
+    "n": 1
+  },
+  "production": {
+    "price_per_image_usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+    "planned_images": 16,
+    "expected_cost_usd": "0.64",
+    "requested_ceiling_usd": "1.20",
+    "no_automatic_retries": true,
+    "order": "e01 and e14 first (a small object swap and the hardest scene change); the rest only after both pass inspection. Each photo is an edit of the current course photo that changes only the far thing, so the hands, the near thing and the room stay as approved on 2026-09-19 and 2026-09-24. A rejected output is reported with its cost; a redo needs a changed prompt in a new revision file."
+  },
+  "shared_prompts": {
+    "edit": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout."
+  },
+  "assets": [
+    {
+      "id": "e01-this-book",
+      "order": 1,
+      "lesson": "2.5/2.10",
+      "item": "This is a book.",
+      "runtime_filename": "a1_photo_u2_this_book_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_this_book_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_this_book_v1.webp",
+        "sha256": "3b5dfe615dd284be5d1b01404ef4c63804ac81ce42c2ad2bc4109a795da70a23",
+        "observed_description": "First-person view of an oak dining table: the left hand holds a large green book, the right index finger points at it, and a second small green book lies far away at the back of the table."
+      },
+      "prompt": "At the back of the wooden table, far away in the upper middle of the photo, lies one small green book. REMOVE that far green book completely and put in its exact place ONE smartphone lying flat, screen up: a black phone with a blank dark screen in a bright orange protective case, complete, sharp and in focus, about three quarters as wide as the removed book, so that it is unmistakably a phone on a small screen. Bare table shows around it. The large green book in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE book (the near one, held) and exactly ONE phone (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e02-that-phone",
+      "order": 2,
+      "lesson": "2.5/2.10",
+      "item": "That is a phone.",
+      "runtime_filename": "a1_photo_u2_that_phone_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_that_phone_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_that_book_v1.webp",
+        "sha256": "fdb1a5393469505b444203caaddcc8abc27f3b76e0e4beedf964dbf77d4f8e4d",
+        "observed_description": "First-person view of an oak dining table: the left hand holds a large green book, and the right index finger points away at a second small green book lying far away at the back of the table."
+      },
+      "prompt": "At the back of the wooden table, far away in the upper middle of the photo, lies one small green book, and the right index finger points toward it. REMOVE that far green book completely and put in its exact place ONE smartphone lying flat, screen up: a black phone with a blank dark screen in a bright orange protective case, complete, sharp and in focus, about three quarters as wide as the removed book, so that it is unmistakably a phone on a small screen. The finger now points at the far phone and does not touch it. Bare table shows around the phone. The large green book in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE book (the near one, held) and exactly ONE phone (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e03-this-phone",
+      "order": 3,
+      "lesson": "2.5/2.8/2.10",
+      "item": "This is a phone.",
+      "runtime_filename": "a1_photo_u2_this_phone_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_this_phone_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_this_phone_v1.webp",
+        "sha256": "87971ea8050e0f7549dd6033e1b20b69be7043d4e24d5e2f4e9f1a1eee14802b",
+        "observed_description": "First-person view of a grey stone kitchen counter: the left hand holds a black phone in an orange case, the right index finger points at it, and a second identical phone lies far away on the counter."
+      },
+      "prompt": "On the grey stone counter, far away in the upper middle of the photo, lies one small phone in an orange case. REMOVE that far phone completely and put in its exact place ONE closed dark-green hardcover book with a plain blank cloth cover, lying flat, complete, sharp and in focus, about three times as wide as the removed phone, so that it is unmistakably a book on a small screen. Bare counter shows around it. The phone in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE phone (the near one, held) and exactly ONE book (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e04-that-book",
+      "order": 4,
+      "lesson": "2.5/2.10",
+      "item": "That is a book.",
+      "runtime_filename": "a1_photo_u2_that_book_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_that_book_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_that_phone_v1.webp",
+        "sha256": "5627ada550bae79ea27ef4b661a3f6380c53ff2b210416349298b6d66931efe0",
+        "observed_description": "First-person view of a grey stone kitchen counter: the left hand holds a black phone in an orange case, and the right index finger points away at a second identical phone lying far away on the counter."
+      },
+      "prompt": "On the grey stone counter, far away in the upper middle of the photo, lies one small phone in an orange case, and the right index finger points toward it. REMOVE that far phone completely and put in its exact place ONE closed dark-green hardcover book with a plain blank cloth cover, lying flat, complete, sharp and in focus, about three times as wide as the removed phone, so that it is unmistakably a book on a small screen. The finger now points at the far book and does not touch it. Bare counter shows around the book. The phone in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE phone (the near one, held) and exactly ONE book (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e05-this-bag",
+      "order": 5,
+      "lesson": "2.5",
+      "item": "This is a bag.",
+      "runtime_filename": "a1_photo_u2_this_bag_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_this_bag_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_this_bag_v1.webp",
+        "sha256": "25ddd00de0fa1173a6d9510cf174319bcc6e7be22c32b73e47188e539d0544e1",
+        "observed_description": "First-person view down a bright hallway: the left hand holds up a large red backpack, the right index finger points at it, and a second small red backpack stands far away on the floor before a white door."
+      },
+      "prompt": "At the far end of the hallway, in the upper middle of the photo, one small red backpack stands on the floor in front of the white door. REMOVE that far backpack completely and put in its exact place ONE natural light-oak wooden chair with a slatted backrest, standing on the floor and facing the camera, complete with its seat and four legs, sharp and in focus, about as wide as the removed backpack and about one and a half times as tall, so that it is unmistakably a chair on a small screen. The large red backpack in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE backpack (the near one, held) and exactly ONE chair (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e06-that-chair",
+      "order": 6,
+      "lesson": "2.5",
+      "item": "That is a chair.",
+      "runtime_filename": "a1_photo_u2_that_chair_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_that_chair_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_that_bag_v1.webp",
+        "sha256": "97c7cbc609f0d67dd189ade4779f22eef6a98b145b7fe0d08e0ed98a118d213c",
+        "observed_description": "First-person view down a bright hallway: the left hand holds up a large red backpack, and the right index finger points away at a second small red backpack standing far away on the floor before a white door."
+      },
+      "prompt": "At the far end of the hallway, in the upper middle of the photo, one small red backpack stands on the floor in front of the white door, and the right index finger points toward it. REMOVE that far backpack completely and put in its exact place ONE natural light-oak wooden chair with a slatted backrest, standing on the floor and facing the camera, complete with its seat and four legs, sharp and in focus, about as wide as the removed backpack and about one and a half times as tall, so that it is unmistakably a chair on a small screen. The finger now points at the far chair and does not touch it. The large red backpack in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE backpack (the near one, held) and exactly ONE chair (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e07-this-chair",
+      "order": 7,
+      "lesson": "2.5",
+      "item": "This is a chair.",
+      "runtime_filename": "a1_photo_u2_this_chair_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_this_chair_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_this_chair_v1.webp",
+        "sha256": "53b0f0775887108749d62cfe3e0dbca7c2951908ad270f0a12b81f061799b1f1",
+        "observed_description": "First-person view down at an oak floor: the left hand grips the backrest of a near light-oak chair, the right index finger points at it, and a second identical chair stands farther away at the top right."
+      },
+      "prompt": "In the upper right of the photo, farther away on the wooden floor, stands a second wooden chair. REMOVE that far chair completely, so that bare floorboards show where it stood, and put in its place ONE red backpack with black straps standing upright on the floor, complete, sharp and in focus, its middle where the removed chair's seat was, about as wide as that seat, so that it is unmistakably a backpack on a small screen. The near chair in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE chair (the near one, gripped) and exactly ONE backpack (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e08-that-bag",
+      "order": 8,
+      "lesson": "2.5",
+      "item": "That is a bag.",
+      "runtime_filename": "a1_photo_u2_that_bag_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_that_bag_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_that_chair_v1.webp",
+        "sha256": "32285c972af50ccc767b4ed99082c2a9050760ddb61dd95221575ede3f3de177",
+        "observed_description": "First-person view down at an oak floor: the left hand grips the backrest of a near light-oak chair, and the right index finger points up and away at a second identical chair standing farther away at the top right."
+      },
+      "prompt": "In the upper right of the photo, farther away on the wooden floor, stands a second wooden chair, and the right index finger points toward it. REMOVE that far chair completely, so that bare floorboards show where it stood, and put in its place ONE red backpack with black straps standing upright on the floor, complete, sharp and in focus, its middle where the removed chair's seat was, about as wide as that seat, so that it is unmistakably a backpack on a small screen. The finger now points at the far backpack and does not touch it. The near chair in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE chair (the near one, gripped) and exactly ONE backpack (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e09-these-books",
+      "order": 9,
+      "lesson": "2.10",
+      "item": "These are books.",
+      "runtime_filename": "a1_photo_u2_these_books_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_these_books_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_these_books_v1.webp",
+        "sha256": "07e2225567bf95e8d0476b21fadc56304391d6e123df576e83ac92af25f0e192",
+        "observed_description": "First-person view of a long oak table: two large green books lie side by side near the camera, the left hand touches one and the right index finger points at them, and two small green books lie far away at the back."
+      },
+      "prompt": "At the back of the long wooden table, far away in the upper middle of the photo, lie two small green books side by side. REMOVE both far green books completely and put in their exact place exactly TWO identical black smartphones lying flat side by side with a small gap between them, screens up, blank dark screens, no cases, complete, sharp and in focus, each about half as wide as one removed book, so that they are unmistakably two phones on a small screen. Bare table shows around them. The two large green books in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly TWO books (the near ones) and exactly TWO phones (the far ones). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e10-those-phones",
+      "order": 10,
+      "lesson": "2.10",
+      "item": "Those are phones.",
+      "runtime_filename": "a1_photo_u2_those_phones_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_those_phones_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_those_books_v1.webp",
+        "sha256": "d1798932a64dffd0513f085127d419fed4061c628e4268c10e4ff87aa83e88d6",
+        "observed_description": "First-person view of a long oak table: two large green books lie side by side near the camera with the left hand on one, and the right index finger points away at two small green books lying far away at the back."
+      },
+      "prompt": "At the back of the long wooden table, far away in the upper middle of the photo, lie two small green books side by side, and the right index finger points toward them. REMOVE both far green books completely and put in their exact place exactly TWO identical black smartphones lying flat side by side with a small gap between them, screens up, blank dark screens, no cases, complete, sharp and in focus, each about half as wide as one removed book, so that they are unmistakably two phones on a small screen. The finger now points at the far phones and does not touch them. Bare table shows around them. The two large green books in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly TWO books (the near ones) and exactly TWO phones (the far ones). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e11-these-phones",
+      "order": 11,
+      "lesson": "2.10",
+      "item": "These are phones.",
+      "runtime_filename": "a1_photo_u2_these_phones_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_these_phones_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_these_phones_v1.webp",
+        "sha256": "caf79de33e16bb81192da4e08844043b1498d61169e50ca07af7aa06d7ae60e8",
+        "observed_description": "First-person view of a long oak table: two black phones lie side by side near the camera, the left hand rests beside them and the right index finger points at them, and two small black phones lie far away at the back."
+      },
+      "prompt": "At the back of the long wooden table, far away in the upper middle of the photo, lie two small black phones side by side. REMOVE both far phones completely and put in their exact place exactly TWO identical closed dark-green hardcover books with plain blank cloth covers, lying flat side by side with a small gap between them, complete, sharp and in focus, each about twice as wide as one removed phone, so that they are unmistakably two books on a small screen. Bare table shows around them. The two black phones in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly TWO phones (the near ones) and exactly TWO books (the far ones). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e12-those-books",
+      "order": 12,
+      "lesson": "2.10",
+      "item": "Those are books.",
+      "runtime_filename": "a1_photo_u2_those_books_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_those_books_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_those_phones_v1.webp",
+        "sha256": "af5d9de401d89ca6aed96c181d6c28bb48da553a3b011db34660fc23f6520583",
+        "observed_description": "First-person view of a long oak table: two black phones lie side by side near the camera with the left hand beside them, and the right index finger points away at two small black phones lying far away at the back."
+      },
+      "prompt": "At the back of the long wooden table, far away in the upper middle of the photo, lie two small black phones side by side, and the right index finger points toward them. REMOVE both far phones completely and put in their exact place exactly TWO identical closed dark-green hardcover books with plain blank cloth covers, lying flat side by side with a small gap between them, complete, sharp and in focus, each about twice as wide as one removed phone, so that they are unmistakably two books on a small screen. The finger now points at the far books and does not touch them. Bare table shows around them. The two black phones in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly TWO phones (the near ones) and exactly TWO books (the far ones). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e13-review-this-bag",
+      "order": 13,
+      "lesson": "2.9",
+      "item": "This is a bag.",
+      "runtime_filename": "a1_u2_review_this_bag_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_u2_review_v1_near_bag.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_u2_review_v1_near_bag.webp",
+        "sha256": "a1b9828c0e917cdc2b05946d73bef9251073534f8eb123dfd142a073a8f24c9f",
+        "observed_description": "First-person view of a tiled entryway: the left hand holds up a rust-orange handbag, the right index finger points at it, and a second identical handbag sits far away on a wooden bench by the wall."
+      },
+      "prompt": "Against the back wall, far away in the upper middle of the photo, stands a low wooden bench with a small rust-orange handbag on top of it and shoes underneath. REMOVE the bench, the handbag on it and the shoes completely, so that the plain wall and tiled floor show there, and put in the same place ONE blue painted wooden chair with a slatted backrest, standing on the tiled floor and facing the camera, complete with its seat and four legs, sharp and in focus, about 20 percent of the photo width, so that it is unmistakably a chair on a small screen. The plant and the basket may stay. The large rust-orange handbag in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE handbag (the near one, held) and exactly ONE chair (the far one), and no bench. No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e14-review-that-chair",
+      "order": 14,
+      "lesson": "2.9",
+      "item": "That is a chair.",
+      "runtime_filename": "a1_u2_review_that_chair_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_u2_review_v1_far_chair.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_u2_review_v1_far_bag.webp",
+        "sha256": "85560bdf90bf59042b67be80981803f650aac354a52add97b37cdd8e901c311d",
+        "observed_description": "First-person view of a tiled entryway: the left hand holds up a rust-orange handbag, and the right index finger points away at a second identical handbag sitting far away on a wooden bench by the wall."
+      },
+      "prompt": "Against the back wall, far away in the upper middle of the photo, stands a low wooden bench with a small rust-orange handbag on top of it and shoes underneath, and the right index finger points toward that far handbag. REMOVE the bench, the handbag on it and the shoes completely, so that the plain wall and tiled floor show there, and put ONE blue painted wooden chair with a slatted backrest exactly where the finger points, standing on the tiled floor and facing the camera, complete with its seat and four legs, sharp and in focus, about 20 percent of the photo width, so that it is unmistakably a chair on a small screen. The finger now points at the far chair and does not touch it. The plant and the basket may stay. The large rust-orange handbag in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE handbag (the near one, held) and exactly ONE chair (the far one), and no bench. No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e15-review-this-chair",
+      "order": 15,
+      "lesson": "2.9",
+      "item": "This is a chair.",
+      "runtime_filename": "a1_u2_review_this_chair_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_u2_review_v1_near_chair.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_u2_review_v1_near_chair.webp",
+        "sha256": "f3d2313833c698177cf4284e448f3cbfbbb9a92df183d51afafd77fa9a97213f",
+        "observed_description": "First-person view down at a tiled entryway: the left hand grips the backrest of a near blue wooden chair, the right index finger points at it, and a second identical blue chair stands farther away at the top right."
+      },
+      "prompt": "In the upper right of the photo, farther away on the tiled floor, stands a second blue wooden chair. REMOVE that far chair completely, so that bare floor tiles show where it stood, and put in its place ONE rust-orange fabric handbag with two short handles standing upright on the floor, complete, sharp and in focus, its middle where the removed chair's seat was, about as wide as that seat, so that it is unmistakably a handbag on a small screen. The near blue chair in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE chair (the near one, gripped) and exactly ONE handbag (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e16-review-that-bag",
+      "order": 16,
+      "lesson": "2.9",
+      "item": "That is a bag.",
+      "runtime_filename": "a1_u2_review_that_bag_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_u2_review_v1_far_bag.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_u2_review_v1_far_chair.webp",
+        "sha256": "68d30540acf0c21d51b2d26acde44381451b9503385bf1f2f3a1dcc7eff0fab9",
+        "observed_description": "First-person view down at a tiled entryway: the left hand grips the backrest of a near blue wooden chair, and the right index finger points up and away at a second identical blue chair standing farther away at the top right."
+      },
+      "prompt": "In the upper right of the photo, farther away on the tiled floor, stands a second blue wooden chair, and the right index finger points toward it. REMOVE that far chair completely, so that bare floor tiles show where it stood, and put in its place ONE rust-orange fabric handbag with two short handles standing upright on the floor, complete, sharp and in focus, its middle where the removed chair's seat was, about as wide as that seat, so that it is unmistakably a handbag on a small screen. The finger now points at the far handbag and does not touch it. The near blue chair in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE chair (the near one, gripped) and exactly ONE handbag (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    }
+  ]
+}

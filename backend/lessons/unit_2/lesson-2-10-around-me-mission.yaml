@@ -10,7 +10,7 @@
   "sub_lesson_id": "2.15",
   "sub_lesson_title": "Encuentro en el parque",
   "experience_type": "mission",
-  "content_revision": 8,
+  "content_revision": 9,
   "mission": {
     "voice_heading": "CONFIRMA EL ENCUENTRO",
     "voice_instruction": "Lee cada respuesta en voz alta para confirmar",
@@ -842,8 +842,8 @@
       "mission_chapter_id": "prepare-the-objects",
       "interaction_type": "mission-game",
       "stage": "Listen",
-      "prompt": "These are books. Those are books. These are phones. That is a phone.",
-      "prompt_image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp",
+      "prompt": "These are books. Those are phones. This is a bag. That is a chair.",
+      "prompt_image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp",
       "options": [
         {
           "id": "near-far-tight-1",
@@ -852,17 +852,17 @@
         },
         {
           "id": "near-far-tight-2",
-          "label": "Those are books.",
+          "label": "Those are phones.",
           "image_url": ""
         },
         {
           "id": "near-far-tight-3",
-          "label": "These are phones.",
+          "label": "This is a bag.",
           "image_url": ""
         },
         {
           "id": "near-far-tight-4",
-          "label": "That is a phone.",
+          "label": "That is a chair.",
           "image_url": ""
         }
       ],
@@ -873,30 +873,30 @@
         "near-far-tight-3",
         "near-far-tight-4"
       ],
-      "audio_text": "These are books. Those are books. These are phones. That is a phone.",
+      "audio_text": "These are books. Those are phones. This is a bag. That is a chair.",
       "audio_turns": [
         {
           "text": "These are books.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         },
         {
-          "text": "Those are books.",
+          "text": "Those are phones.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         },
         {
-          "text": "These are phones.",
+          "text": "This is a bag.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         },
         {
-          "text": "That is a phone.",
+          "text": "That is a chair.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         }
       ],
-      "spanish_translation": "Estos son libros. Esos son libros. Estos son teléfonos. Ese es un teléfono.",
+      "spanish_translation": "Estos son libros. Esos son teléfonos. Esta es una bolsa. Esa es una silla.",
       "pedagogy_note": "Mission beat 05/16: Distingue lo que tienes en las manos de lo que dejaste más allá sobre la mesa.",
       "mission_game": {
         "kind": "crowd-search",
@@ -911,87 +911,83 @@
               "near-far-tight-1"
             ],
             "rect": {
-              "x": 0.0,
-              "y": 0.355,
-              "width": 0.46,
-              "height": 0.46
+              "x": 0.24,
+              "y": 0.6,
+              "width": 0.2,
+              "height": 0.23
             },
             "head_anchors": [
               {
-                "x": 0.074,
-                "y": 0.385
+                "x": 0.305,
+                "y": 0.615
               },
               {
-                "x": 0.344,
-                "y": 0.36
+                "x": 0.39,
+                "y": 0.622
               }
             ]
           },
           {
             "id": "near-far-tight-2",
-            "label_es": "Esos son libros.",
+            "label_es": "Esos son teléfonos.",
             "subject_kind": "object",
             "accepted_option_ids": [
               "near-far-tight-2"
             ],
             "rect": {
-              "x": 0.08,
-              "y": 0.045,
-              "width": 0.41,
-              "height": 0.285
+              "x": 0.29,
+              "y": 0.385,
+              "width": 0.14,
+              "height": 0.17
             },
             "head_anchors": [
               {
-                "x": 0.19,
-                "y": 0.05
+                "x": 0.337,
+                "y": 0.442
               },
               {
-                "x": 0.395,
-                "y": 0.05
+                "x": 0.386,
+                "y": 0.442
               }
             ]
           },
           {
             "id": "near-far-tight-3",
-            "label_es": "Estos son teléfonos.",
+            "label_es": "Esta es una bolsa.",
             "subject_kind": "object",
             "accepted_option_ids": [
               "near-far-tight-3"
             ],
             "rect": {
-              "x": 0.62,
-              "y": 0.36,
-              "width": 0.38,
-              "height": 0.43
+              "x": 0.52,
+              "y": 0.34,
+              "width": 0.23,
+              "height": 0.45
             },
             "head_anchors": [
               {
-                "x": 0.7,
-                "y": 0.37
-              },
-              {
-                "x": 0.925,
-                "y": 0.405
+                "x": 0.64,
+                "y": 0.35
               }
             ]
           },
           {
             "id": "near-far-tight-4",
-            "label_es": "Ese es un teléfono.",
+            "label_es": "Esa es una silla.",
             "subject_kind": "object",
             "accepted_option_ids": [
               "near-far-tight-4"
             ],
             "rect": {
-              "x": 0.555,
-              "y": 0.095,
-              "width": 0.245,
-              "height": 0.19
+              "x": 0.66,
+              "y": 0.1,
+              "width": 0.2,
+              "height": 0.22
             },
             "head_anchors": [
               {
-                "x": 0.68,
-                "y": 0.12
+                "x": 0.77,
+                "y": 0.125
               }
             ]
           }
@@ -1006,22 +1002,22 @@
           },
           {
             "id": "cue-near-far-tight-2",
-            "text": "Those are books.",
-            "answer_text": "Those are books.",
+            "text": "Those are phones.",
+            "answer_text": "Those are phones.",
             "target_id": "near-far-tight-2",
             "option_id": "near-far-tight-2"
           },
           {
             "id": "cue-near-far-tight-3",
-            "text": "These are phones.",
-            "answer_text": "These are phones.",
+            "text": "This is a bag.",
+            "answer_text": "This is a bag.",
             "target_id": "near-far-tight-3",
             "option_id": "near-far-tight-3"
           },
           {
             "id": "cue-near-far-tight-4",
-            "text": "That is a phone.",
-            "answer_text": "That is a phone.",
+            "text": "That is a chair.",
+            "answer_text": "That is a chair.",
             "target_id": "near-far-tight-4",
             "option_id": "near-far-tight-4"
           }

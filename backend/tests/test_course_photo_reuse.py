@@ -56,20 +56,25 @@ class PhotoReuseTests(unittest.TestCase):
         current=lessons(ROOT);bound=images(current['lesson-2-5-this-and-that'])
         proof=json.loads((ROOT/'docs/qa/course-photo-reuse-v1.json').read_text(encoding='utf-8'))['assets']
         records={r['candidate_filename']:r for r in proof if r['kind']=='contract-violating-photo-retirement'}
+        # 2026-12-20 (user rule): the near thing and the far thing are different kinds, so each
+        # v2 photo is an edit of a 2026-09-19 pair photo that swaps only the far thing. The THIS
+        # photo comes from the same noun's v1 THIS photo; the THAT photo comes from the partner
+        # noun's v1 THAT photo, whose far thing became this noun.
+        partner={'book':'phone','phone':'book','bag':'chair','chair':'bag'}
         for noun in ('book','phone','bag','chair'):
-            this,that=f'a1_photo_u2_this_{noun}_v1.webp',f'a1_photo_u2_that_{noun}_v1.webp'
+            this,that=f'a1_photo_u2_this_{noun}_v2.webp',f'a1_photo_u2_that_{noun}_v2.webp'
             with self.subTest(noun=noun):
                 self.assertFalse({f'a1_near-{noun}.webp',f'a1_far-{noun}.webp'} & bound)
+                self.assertFalse({this.replace('_v2','_v1'),that.replace('_v2','_v1')} & bound)
                 self.assertLessEqual({this,that},bound)
                 near,far=records[this],records[that]
                 self.assertEqual((near['old_filename'],far['old_filename']),(f'a1_near-{noun}.webp',f'a1_far-{noun}.webp'))
-                # One state is generated and the other is an edit of exactly that output,
-                # so the pair shares room and objects and only the pointing hand differs.
-                generated,edited=sorted((near,far),key=lambda r:len(r['generation']['receipt']['references']))
-                self.assertEqual(generated['generation']['receipt']['references'],[])
-                self.assertEqual([r['sha256'] for r in edited['generation']['receipt']['references']],
-                                 [generated['generation']['receipt']['sha256']])
+                self.assertEqual(Path(near['generation']['receipt']['reference']['path']).name,
+                                 f'a1_photo_u2_this_{noun}_v1.webp')
+                self.assertEqual(Path(far['generation']['receipt']['reference']['path']).name,
+                                 f'a1_photo_u2_that_{partner[noun]}_v1.webp')
                 for record in (near,far):
+                    self.assertEqual(record['generation']['receipt']['status'],'image_saved')
                     self.assertEqual(record['generation']['agent_review']['disposition'],'usable')
                     self.assertEqual(record['human_approval'],'pending')
         # 4.1 R7 once reused the near book; the 2026-09-26 Unit 4 rebuild dropped that card, and the

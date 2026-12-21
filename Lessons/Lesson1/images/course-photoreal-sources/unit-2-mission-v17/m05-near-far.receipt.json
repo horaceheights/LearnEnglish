@@ -1,0 +1,55 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "da48b87a-a1d5-433b-8e59-022106360ed7",
+  "asset_id": "m05-near-far",
+  "pack_sha256": "362da8cf1a6576e535ef19f403070758a6d4571910b84c7553259b84824cf9fc",
+  "started_at": "2026-12-20T23:32:22.631040+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English, used as a 'listen and find' game scene: the learner hears a sentence and taps the matching subject. Natural everyday photographic detail, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. Every subject named below must be instantly recognizable on a small phone screen. Do not imitate earlier course photos.\n\nFIRST-PERSON VIEW AT A SMALL WOODEN TABLE IN A SUNNY PARK, seen from the learner's own eyes looking down and slightly forward; green grass around and beyond the table. The table is a plain small square wooden garden table with NO benches attached. There are exactly FOUR groups of things, each large, sharp and well apart from the others:\n(1) NEAR LEFT, on the table edge closest to the camera: exactly TWO identical closed red hardback books lying flat side by side. The learner's LEFT hand rests flat on top of them.\n(2) NEAR RIGHT, on the table edge closest to the camera: exactly ONE blue backpack standing upright. The learner's RIGHT hand holds its top handle.\n(3) FAR LEFT, lying flat on the far half of the table, well beyond the books: exactly TWO identical black smartphones side by side with blank dark screens. Together they are at least 16 percent of the photo width.\n(4) FAR RIGHT, standing on the grass just beyond the far edge of the table, well beyond the backpack: exactly ONE simple wooden chair facing the camera, complete with its backrest, seat and four legs, at least 16 percent of the photo width.\nThe two near groups fill the lower half of the photo and are touched by the hands; the two far groups sit in the upper half and nothing touches them. Clear empty wood or grass separates all four groups and there is free space above each group. Two forearms in plain grey sleeves enter from the bottom edge, each hand with five natural fingers; no other people. Exactly two books, one backpack, two phones and one chair in the whole photo; no other chair, bench, bag, book, phone, cup or object. This is ONE single continuous photograph: NOT a collage, grid or panels. No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": null,
+  "human_approval": "pending",
+  "provider_response_id": "hmUoa_aUOvGfz7IP15SXoQM",
+  "usage": {
+    "promptTokenCount": 506,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1796,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 506
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038852",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 506,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 6.38,
+  "output": "output/imagegen/unit-2-mission-v17/m05-near-far.png",
+  "sha256": "f552de07e844f42e3378eaf9a1c7a1c51bee351b3a8700fab32d43020e366d0c",
+  "byte_count": 2305232,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

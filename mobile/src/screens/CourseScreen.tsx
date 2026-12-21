@@ -163,7 +163,7 @@ const VISUALS: Record<string, { image: string; description: string; color: strin
     color: '#dff4ef',
   },
   'lesson-2-these-those': {
-    image: 'a1_photo_u2_these_books_v1.webp',
+    image: 'a1_photo_u2_these_books_v2.webp',
     description: 'Estos y esos: varias cosas cerca y lejos.',
     color: '#dff4ef',
   },
