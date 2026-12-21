@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "pack": "unit-2-choice-question-flash-photos",
+ "revision": 1,
+ "output_namespace": "unit-2-lesson-v15",
+ "authorization": "2026-12-20: testing A1 2.10 and 2.12 in Preview the user asked that a card teaching an open choice show the choice still open, with two hands and a question mark (\"should be more like showing the two hands showing palms in a 'which' kind of question ... and maybe a question mark in the middle\"; \"same here we need to use question marks, two hands\"), then \"Make the samples\" and, after seeing them, \"install these three as they are\". The three outputs kept here are those approved samples. They were requested as samples before this pack file existed, by a scratch script that sent the reference photo as WebP with exactly the prompt recorded here and aspect ratio 3:2; the receipts say so and carry list-price cost because the script did not keep the usage block. Two more sample requests are not installed: the first pencil-or-notebook try (hands over the notebook edge and touching the pencil, about US$0.039) and nothing else was rejected. Total spend about US$0.16.",
+ "image_settings": {
+  "provider": "google-gemini",
+  "model": "gemini-2.5-flash-image",
+  "aspect_ratio": "3:2",
+  "image_size": "1K",
+  "runtime_size": "1536x1024",
+  "runtime_format": "webp",
+  "n": 1
+ },
+ "production": {
+  "price_per_image_usd": "0.0387",
+  "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+  "planned_images": 3,
+  "expected_cost_usd": "0.12",
+  "requested_ceiling_usd": "0.20",
+  "no_automatic_retries": true,
+  "order": "Independent edits. Revision 1 is frozen: a changed prompt is a new revision in a new file."
+ },
+ "shared_prompts": {},
+ "assets": [
+  {
+   "id": "q01-which-one",
+   "order": 1,
+   "lesson": "2.10",
+   "item": "Which one? (bare question, Learn L3 and Speak S1)",
+   "runtime_filename": "a1_photo_u2_which_one_ask_v1.webp",
+   "four_card": false,
+   "shared": [],
+   "replaces_on_question_cards": "a1_photo_u2_which_red_bag_v1.webp",
+   "problem": "The bare question was taught on the photo of its answer: a finger on the red bag.",
+   "reference_file": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_which_red_bag_v1.webp",
+    "sha256": "ddd5b49116258a2d77071927d57c148e0203ab6d5cb68ea31e78b736b3065079",
+    "observed_description": "A red backpack and a blue backpack stand side by side on a wooden table; an arm in a grey sleeve reaches in from the lower right and points at the red backpack."
+   },
+   "prompt": "Edit this photograph. Keep the red backpack, the blue backpack, the wooden table, the room, the lighting and the camera angle exactly as they are. Remove the pointing arm and hand completely. Instead, show two open adult hands of the same person, wearing the same grey sleeves, entering from the bottom edge of the frame in a first-person view: the left hand in front of the red backpack and the right hand in front of the blue backpack. Both hands are fully open with palms facing up and fingers relaxed and spread, in the classic questioning gesture of someone who cannot decide between two things. No finger points at anything and neither hand touches a backpack. Each hand is large and clear, about one fifth of the image width, with all five fingers visible and anatomically correct. On the table exactly in the middle between the two hands, in front of where the two backpacks meet, stands one small plain white card showing a single large bold black question mark. The question mark is the only symbol in the image: no letters, no words, no other text, no logos. Photorealistic, natural daylight, sharp focus, landscape 3:2."
+  },
+  {
+   "id": "q02-pencil-or-notebook",
+   "order": 2,
+   "lesson": "2.12",
+   "item": "A pencil or a notebook (Learn L8, six courses)",
+   "runtime_filename": "a1_photo_u2_classroom_choose_v2.webp",
+   "four_card": false,
+   "shared": [],
+   "replaces": "a1_photo_u2_classroom_choose_v1.webp",
+   "problem": "One flat hand between the two things says nothing about or.",
+   "reference_file": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_classroom_choose_v1.webp",
+    "sha256": "a44c7b8febc6dd0c805d7588091e1c665f41d8bc15d28f7af554d3ad7da696ca",
+    "observed_description": "Seen from above on a light grey wooden surface: a yellow pencil on the left, an open hand lying flat in the middle, a blue spiral notebook on the right."
+   },
+   "prompt": "Edit this top-down photograph. Keep the yellow pencil on the left, the blue spiral notebook on the right, the light grey wooden surface, the lighting and the overhead camera angle exactly as they are. Remove the single hand in the middle completely. Instead, show two open adult hands of one person entering from the bottom edge of the frame, both placed in the empty middle area between the pencil and the notebook, low in the frame. Both hands are fully open with palms facing up and fingers relaxed and spread, in the classic questioning gesture of someone who cannot decide between two things. Each hand is small, about one eighth of the image width. There is a clear visible gap of empty grey surface between the left hand and the pencil, and between the right hand and the notebook: no finger or thumb touches, overlaps or covers the pencil or the notebook. All five fingers of each hand are visible and anatomically correct, bare forearms. In the upper middle of the image, between the pencil and the notebook and above the hands, lies one small plain white card showing a single large bold black question mark. The question mark is the only symbol in the image: no letters, no words, no other text, no logos. Photorealistic, soft even daylight, sharp focus, landscape 3:2."
+  },
+  {
+   "id": "q03-pen-or-pencil",
+   "order": 3,
+   "lesson": "2.12",
+   "item": "Is it a pen or a pencil? (Recognize R1 and Speak S5, six courses)",
+   "runtime_filename": "a1_photo_u2_classroom_ask_v2.webp",
+   "four_card": false,
+   "shared": [],
+   "replaces": "a1_photo_u2_classroom_ask_v1.webp",
+   "problem": "The asker held up only a pencil, so the pen of the question was never in the picture.",
+   "reference_file": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_classroom_choose_v1.webp",
+    "sha256": "a44c7b8febc6dd0c805d7588091e1c665f41d8bc15d28f7af554d3ad7da696ca",
+    "observed_description": "Seen from above on a light grey wooden surface: a yellow pencil on the left, an open hand lying flat in the middle, a blue spiral notebook on the right."
+   },
+   "prompt": "Edit this top-down photograph. Keep the light grey wooden surface, the lighting and the overhead camera angle. Remove the hand and remove the blue notebook. Keep one yellow wooden pencil with a pink eraser, lying vertically in the right half of the image. Add one blue ballpoint pen with a blue cap and a metal clip, clearly a pen and not a pencil, lying vertically in the left half of the image, parallel to the pencil. The pen and the pencil are large, each about half the image height, and about one third of the image width apart. Two adult hands of one person enter from the bottom edge of the frame: the left hand points with its index finger straight up at the pen, and the right hand points with its index finger straight up at the pencil. On each hand only the index finger is extended; the other fingers are curled into the palm. Each fingertip stops with a clear gap of empty surface below its object: no finger touches or covers the pen or the pencil. Hands anatomically correct, bare forearms. Exactly in the centre of the image, between the pen and the pencil, lies one small plain white card showing a single large bold black question mark. The question mark is the only symbol in the image: no letters, no words, no other text, no logos. Photorealistic, soft even daylight, sharp focus, landscape 3:2."
+  }
+ ]
+}

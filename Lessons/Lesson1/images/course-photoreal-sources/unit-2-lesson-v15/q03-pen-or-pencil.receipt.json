@@ -1,0 +1,39 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": null,
+  "asset_id": "q03-pen-or-pencil",
+  "pack_sha256": "861d20affd8a546be49604f53aaa1aaa92b05b8b8f322292c7ac8b1914daad43",
+  "started_at": "2026-12-20",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit this top-down photograph. Keep the light grey wooden surface, the lighting and the overhead camera angle. Remove the hand and remove the blue notebook. Keep one yellow wooden pencil with a pink eraser, lying vertically in the right half of the image. Add one blue ballpoint pen with a blue cap and a metal clip, clearly a pen and not a pencil, lying vertically in the left half of the image, parallel to the pencil. The pen and the pencil are large, each about half the image height, and about one third of the image width apart. Two adult hands of one person enter from the bottom edge of the frame: the left hand points with its index finger straight up at the pen, and the right hand points with its index finger straight up at the pencil. On each hand only the index finger is extended; the other fingers are curled into the palm. Each fingertip stops with a clear gap of empty surface below its object: no finger touches or covers the pen or the pencil. Hands anatomically correct, bare forearms. Exactly in the centre of the image, between the pen and the pencil, lies one small plain white card showing a single large bold black question mark. The question mark is the only symbol in the image: no letters, no words, no other text, no logos. Photorealistic, soft even daylight, sharp focus, landscape 3:2.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_classroom_choose_v1.webp",
+    "sha256": "a44c7b8febc6dd0c805d7588091e1c665f41d8bc15d28f7af554d3ad7da696ca",
+    "sent_as": "image/webp"
+  },
+  "human_approval": "approved by the user 2026-12-20 (\"install these three as they are\")",
+  "provenance_note": "Written by hand after the fact. The image was generated as a sample by a scratch script before the pack was frozen, with this exact prompt and reference; the provider response id and usage block were not kept.",
+  "provider_response_id": null,
+  "usage": null,
+  "cost": {
+    "usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "List price per image; usage was not recorded. Before tax, not an invoice."
+  },
+  "output": "output/imagegen/unit-2-lesson-v15/q03-pen-or-pencil.png",
+  "sha256": "fd8e09eea4d3f981c6ef4140a451020a93e507fdfbef15f364356318c8209da2",
+  "byte_count": 1586606,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
