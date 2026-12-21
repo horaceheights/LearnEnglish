@@ -74,7 +74,7 @@
     "M14",
     "M15"
   ],
-  "content_revision": 8,
+  "content_revision": 9,
   "cards": [
     {
       "slide_id": "M01",
@@ -143,7 +143,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "lesson-2-10-around-me-mission-c001-mission-intro-d184555b8f40ebb97c15",
+          "id": "lesson-2-10-around-me-mission-c001-mission-intro-2594588518a0c45be9d0",
           "purpose": "mission-intro",
           "text": "El encuentro ser\u00e1 en el parque. Encuentra el lugar, reconoce el transporte y prepara los objetos con los colores y cantidades que escuches. Al final, lee cuatro respuestas en voz alta para confirmar que todo est\u00e1 listo. Primero escucha la pista completa; despu\u00e9s toca el punto de la respuesta.",
           "mode": "prompt",
@@ -152,7 +152,7 @@
           "semantic_role": "teacher",
           "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 8
+          "revision": 9
         },
         {
           "id": "lesson-2-10-around-me-mission-c001-prompt-turn-1-cf172fd39b6ac15f12fd",
@@ -1099,7 +1099,7 @@
     {
       "slide_id": "M05",
       "interaction_type": "mission-game",
-      "prompt": "These are books. Those are books. These are phones. That is a phone.",
+      "prompt": "These are books. Those are phones. This is a bag. That is a chair.",
       "stage": "Listen",
       "correct_option_id": "near-far-tight-1",
       "correct_option_ids": [
@@ -1117,23 +1117,23 @@
         {
           "id": "near-far-tight-2",
           "image_url": "",
-          "label": "Those are books."
+          "label": "Those are phones."
         },
         {
           "id": "near-far-tight-3",
           "image_url": "",
-          "label": "These are phones."
+          "label": "This is a bag."
         },
         {
           "id": "near-far-tight-4",
           "image_url": "",
-          "label": "That is a phone."
+          "label": "That is a chair."
         }
       ],
-      "audio_text": "These are books. Those are books. These are phones. That is a phone.",
+      "audio_text": "These are books. Those are phones. This is a bag. That is a chair.",
       "answer_audio_text": null,
-      "prompt_image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp",
-      "spanish_translation": "Estos son libros. Esos son libros. Estos son tel\u00e9fonos. Ese es un tel\u00e9fono.",
+      "prompt_image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp",
+      "spanish_translation": "Estos son libros. Esos son tel\u00e9fonos. Esta es una bolsa. Esa es una silla.",
       "pedagogy_note": "Mission beat 05/16: Distingue lo que tienes en las manos de lo que dejaste m\u00e1s all\u00e1 sobre la mesa.",
       "audio_speaker": null,
       "answer_audio_speaker": null,
@@ -1141,82 +1141,82 @@
         {
           "text": "These are books.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         },
         {
-          "text": "Those are books.",
+          "text": "Those are phones.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         },
         {
-          "text": "These are phones.",
+          "text": "This is a bag.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         },
         {
-          "text": "That is a phone.",
+          "text": "That is a chair.",
           "speaker_role": "teacher",
-          "image_url": "/lesson-assets/a1_u2_meeting_v5_these_those.webp"
+          "image_url": "/lesson-assets/a1_u2_meeting_v6_these_those.webp"
         }
       ],
       "audio_revision": 1,
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-1-5e9d9f9b3a00f177d21b",
+          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-1-499cdaa36932e3029703",
           "purpose": "prompt-turn-1",
           "text": "These are books.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "/lesson-assets/a1_u2_meeting_v5_these_those.webp",
+          "image_ref": "/lesson-assets/a1_u2_meeting_v6_these_those.webp",
           "semantic_role": "teacher",
           "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-2-4c4fcf1a8bc6ea578f01",
+          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-2-cc78667679150cf02732",
           "purpose": "prompt-turn-2",
-          "text": "Those are books.",
+          "text": "Those are phones.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "/lesson-assets/a1_u2_meeting_v5_these_those.webp",
+          "image_ref": "/lesson-assets/a1_u2_meeting_v6_these_those.webp",
           "semantic_role": "teacher",
           "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-3-1b123aa50767f0a071d1",
+          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-3-69e1c0b2f53160dfddd9",
           "purpose": "prompt-turn-3",
-          "text": "These are phones.",
+          "text": "This is a bag.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "/lesson-assets/a1_u2_meeting_v5_these_those.webp",
+          "image_ref": "/lesson-assets/a1_u2_meeting_v6_these_those.webp",
           "semantic_role": "teacher",
           "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-4-1d5c35e12cf033a547f7",
+          "id": "lesson-2-10-around-me-mission-c005-prompt-turn-4-72eeb3109494004b5d71",
           "purpose": "prompt-turn-4",
-          "text": "That is a phone.",
+          "text": "That is a chair.",
           "mode": "prompt",
           "variant": "prompt",
-          "image_ref": "/lesson-assets/a1_u2_meeting_v5_these_those.webp",
+          "image_ref": "/lesson-assets/a1_u2_meeting_v6_these_those.webp",
           "semantic_role": "teacher",
           "speaker_role": "teacher",
           "profile_id": "a1-elevenlabs-character-cast-v1",
           "revision": 1
         },
         {
-          "id": "lesson-2-10-around-me-mission-c005-answer-0803576c2c78f27429f6",
+          "id": "lesson-2-10-around-me-mission-c005-answer-ac8df81d56addddfc0c3",
           "purpose": "answer",
           "text": "These are books.",
           "mode": "prompt",
           "variant": "answer",
-          "image_ref": "/lesson-assets/a1_u2_meeting_v5_these_those.webp",
+          "image_ref": "/lesson-assets/a1_u2_meeting_v6_these_those.webp",
           "semantic_role": "answer",
           "speaker_role": "answer",
           "profile_id": "a1-elevenlabs-character-cast-v1",
@@ -1233,22 +1233,22 @@
             "id": "near-far-tight-1",
             "label_es": "Estos son libros.",
             "rect": {
-              "x": 0.0,
-              "y": 0.355,
-              "width": 0.46,
-              "height": 0.46
+              "x": 0.24,
+              "y": 0.6,
+              "width": 0.2,
+              "height": 0.23
             },
             "accepted_option_ids": [
               "near-far-tight-1"
             ],
             "head_anchors": [
               {
-                "x": 0.074,
-                "y": 0.385
+                "x": 0.305,
+                "y": 0.615
               },
               {
-                "x": 0.344,
-                "y": 0.36
+                "x": 0.39,
+                "y": 0.622
               }
             ],
             "group_chest_anchor": null,
@@ -1256,24 +1256,24 @@
           },
           {
             "id": "near-far-tight-2",
-            "label_es": "Esos son libros.",
+            "label_es": "Esos son tel\u00e9fonos.",
             "rect": {
-              "x": 0.08,
-              "y": 0.045,
-              "width": 0.41,
-              "height": 0.285
+              "x": 0.29,
+              "y": 0.385,
+              "width": 0.14,
+              "height": 0.17
             },
             "accepted_option_ids": [
               "near-far-tight-2"
             ],
             "head_anchors": [
               {
-                "x": 0.19,
-                "y": 0.05
+                "x": 0.337,
+                "y": 0.442
               },
               {
-                "x": 0.395,
-                "y": 0.05
+                "x": 0.386,
+                "y": 0.442
               }
             ],
             "group_chest_anchor": null,
@@ -1281,24 +1281,20 @@
           },
           {
             "id": "near-far-tight-3",
-            "label_es": "Estos son tel\u00e9fonos.",
+            "label_es": "Esta es una bolsa.",
             "rect": {
-              "x": 0.62,
-              "y": 0.36,
-              "width": 0.38,
-              "height": 0.43
+              "x": 0.52,
+              "y": 0.34,
+              "width": 0.23,
+              "height": 0.45
             },
             "accepted_option_ids": [
               "near-far-tight-3"
             ],
             "head_anchors": [
               {
-                "x": 0.7,
-                "y": 0.37
-              },
-              {
-                "x": 0.925,
-                "y": 0.405
+                "x": 0.64,
+                "y": 0.35
               }
             ],
             "group_chest_anchor": null,
@@ -1306,20 +1302,20 @@
           },
           {
             "id": "near-far-tight-4",
-            "label_es": "Ese es un tel\u00e9fono.",
+            "label_es": "Esa es una silla.",
             "rect": {
-              "x": 0.555,
-              "y": 0.095,
-              "width": 0.245,
-              "height": 0.19
+              "x": 0.66,
+              "y": 0.1,
+              "width": 0.2,
+              "height": 0.22
             },
             "accepted_option_ids": [
               "near-far-tight-4"
             ],
             "head_anchors": [
               {
-                "x": 0.68,
-                "y": 0.12
+                "x": 0.77,
+                "y": 0.125
               }
             ],
             "group_chest_anchor": null,
@@ -1336,22 +1332,22 @@
           },
           {
             "id": "cue-near-far-tight-2",
-            "text": "Those are books.",
-            "answer_text": "Those are books.",
+            "text": "Those are phones.",
+            "answer_text": "Those are phones.",
             "target_id": "near-far-tight-2",
             "option_id": "near-far-tight-2"
           },
           {
             "id": "cue-near-far-tight-3",
-            "text": "These are phones.",
-            "answer_text": "These are phones.",
+            "text": "This is a bag.",
+            "answer_text": "This is a bag.",
             "target_id": "near-far-tight-3",
             "option_id": "near-far-tight-3"
           },
           {
             "id": "cue-near-far-tight-4",
-            "text": "That is a phone.",
-            "answer_text": "That is a phone.",
+            "text": "That is a chair.",
+            "answer_text": "That is a chair.",
             "target_id": "near-far-tight-4",
             "option_id": "near-far-tight-4"
           }
@@ -3219,7 +3215,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "lesson-2-10-around-me-mission-c013-mission-cue-9d0899b25e0c8ef30155",
+          "id": "lesson-2-10-around-me-mission-c013-mission-cue-8073b6ac4bc416910153",
           "purpose": "mission-cue",
           "text": "What color is it?",
           "mode": "pronunciation_slow",
@@ -3228,7 +3224,7 @@
           "semantic_role": "question",
           "speaker_role": "female-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 8
+          "revision": 9
         },
         {
           "id": "lesson-2-10-around-me-mission-c013-prompt-turn-1-7e3543494fcde5ade323",
@@ -3309,7 +3305,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "lesson-2-10-around-me-mission-c014-mission-cue-58bf50ba14d4c0955f25",
+          "id": "lesson-2-10-around-me-mission-c014-mission-cue-74e1930a9e54fed6664b",
           "purpose": "mission-cue",
           "text": "What number is it?",
           "mode": "pronunciation_slow",
@@ -3318,7 +3314,7 @@
           "semantic_role": "question",
           "speaker_role": "female-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 8
+          "revision": 9
         },
         {
           "id": "lesson-2-10-around-me-mission-c014-prompt-turn-1-dfa317b8511b163209ce",
@@ -3399,7 +3395,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "lesson-2-10-around-me-mission-c015-mission-cue-4f411317c4626ef4c706",
+          "id": "lesson-2-10-around-me-mission-c015-mission-cue-4f10bc4775272b82cbe1",
           "purpose": "mission-cue",
           "text": "What is it?",
           "mode": "pronunciation_slow",
@@ -3408,7 +3404,7 @@
           "semantic_role": "question",
           "speaker_role": "female-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 8
+          "revision": 9
         },
         {
           "id": "lesson-2-10-around-me-mission-c015-prompt-turn-1-a2174c3a125771a29440",
@@ -3489,7 +3485,7 @@
       "answer_audio_revision": 1,
       "audio_assets": [
         {
-          "id": "lesson-2-10-around-me-mission-c016-mission-cue-c543ae38f0a668884cda",
+          "id": "lesson-2-10-around-me-mission-c016-mission-cue-e8dd43233a90adbe5b1e",
           "purpose": "mission-cue",
           "text": "What is it?",
           "mode": "pronunciation_slow",
@@ -3498,7 +3494,7 @@
           "semantic_role": "question",
           "speaker_role": "female-character",
           "profile_id": "a1-elevenlabs-character-cast-v1",
-          "revision": 8
+          "revision": 9
         },
         {
           "id": "lesson-2-10-around-me-mission-c016-prompt-turn-1-a435f7a3135eb2afe37f",

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "rule": "User rule, 2026-12-20: in a photo that teaches this/that or these/those, the near thing and the far thing are different kinds (book near, phone far), never two of the same.",
+  "photos": {
+    "a1_photo_u2_this_book_v2.webp": {
+      "near": "book",
+      "far": "phone",
+      "sha256": "d8c9c331ef7fc603f2063e8716f7b84e635c4d91f07cb72a23767a65bb9e1fb5"
+    },
+    "a1_photo_u2_that_phone_v2.webp": {
+      "near": "book",
+      "far": "phone",
+      "sha256": "3d90c425932d984717000fc2a9ac02039eb62e171595016d347442b8812b89a8"
+    },
+    "a1_photo_u2_this_phone_v2.webp": {
+      "near": "phone",
+      "far": "book",
+      "sha256": "d4bf49aa311157a8caf293d507d0a5b635b8221b59440fabe0ee24783fd34263"
+    },
+    "a1_photo_u2_that_book_v2.webp": {
+      "near": "phone",
+      "far": "book",
+      "sha256": "5e59ac51a35e0784c413fb8afc58f262e5f3385812741f28e264169d0e11a4fb"
+    },
+    "a1_photo_u2_this_bag_v2.webp": {
+      "near": "bag",
+      "far": "chair",
+      "sha256": "35dbd62b2fc8427f0ab5ae3ec1ed5ca26db4c6484621735f737a5ae0f3d10613"
+    },
+    "a1_photo_u2_that_chair_v2.webp": {
+      "near": "bag",
+      "far": "chair",
+      "sha256": "d26f0d717a5587fc9324b78878ad0a5fb3d23250cf2a99d8c31941f65c95352b"
+    },
+    "a1_photo_u2_this_chair_v2.webp": {
+      "near": "chair",
+      "far": "bag",
+      "sha256": "24a0000ff5a474431297363a249403b5e03862f1a1efed9cf00efc4a68a56fd2"
+    },
+    "a1_photo_u2_that_bag_v2.webp": {
+      "near": "chair",
+      "far": "bag",
+      "sha256": "2d4e0398fe3256ca000196ba856d158a1b7b5ea94b57e6313bc9645720db7605"
+    },
+    "a1_photo_u2_these_books_v2.webp": {
+      "near": "books",
+      "far": "phones",
+      "sha256": "e05897bab1b2604c1c344e026f1285b342701f3f115d4b7a58f7761c38215d86"
+    },
+    "a1_photo_u2_those_phones_v2.webp": {
+      "near": "books",
+      "far": "phones",
+      "sha256": "49bcc4fe753742db8090c3088dd9be44e459e2f5e9b7935bb51091ce09bc24e0"
+    },
+    "a1_photo_u2_these_phones_v2.webp": {
+      "near": "phones",
+      "far": "books",
+      "sha256": "68e2ae24bc8bde0c17ea87aceccdf7baa2685dad001b9e31b8eb4453993b01c4"
+    },
+    "a1_photo_u2_those_books_v2.webp": {
+      "near": "phones",
+      "far": "books",
+      "sha256": "7974b7acf20581b33e8e27bafedf97a458e0f88e54b96663b0422274cbc90789"
+    },
+    "a1_photo_u2_these_bags_v2.webp": {
+      "near": "bags",
+      "far": "books",
+      "sha256": "1c89aba9e2146743e24f743ffe4a3c998bcc1110e0c9c78bfa3a843d6f9dae5b"
+    },
+    "a1_u2_review_this_bag_v2.webp": {
+      "near": "bag",
+      "far": "chair",
+      "sha256": "3aa602a1f860aca47df29fff4dd87c62709296c0442ff8d70e13c7f301a941ce"
+    },
+    "a1_u2_review_that_chair_v2.webp": {
+      "near": "bag",
+      "far": "chair",
+      "sha256": "0adfc077ee9691bd0528dd8ecd3294c6d642820e88337560c17b99e25ddc4cbc"
+    },
+    "a1_u2_review_this_chair_v2.webp": {
+      "near": "chair",
+      "far": "bag",
+      "sha256": "d2fad31ec34d7d5d2bcd9f815238df93df7b0a3e07fe4faa44c94b030dd8c800"
+    },
+    "a1_u2_review_that_bag_v2.webp": {
+      "near": "chair",
+      "far": "bag",
+      "sha256": "053e8048aec289c48bdaeff90cdc2b780240bfb593224b2f727e11a947322bd5"
+    }
+  },
+  "mission_scenes": {
+    "a1_u2_meeting_v6_these_those.webp": {
+      "near": [
+        "books",
+        "bag"
+      ],
+      "far": [
+        "phones",
+        "chair"
+      ],
+      "sha256": "49bd41dd1df81394c0c1cd72632d29ca3f6a544e9058aa014744721998b2569b"
+    }
+  },
+  "retired": [
+    "a1_photo_u2_that_bag_v1.webp",
+    "a1_photo_u2_that_book_v1.webp",
+    "a1_photo_u2_that_chair_v1.webp",
+    "a1_photo_u2_that_phone_v1.webp",
+    "a1_photo_u2_these_bags_v1.webp",
+    "a1_photo_u2_these_books_v1.webp",
+    "a1_photo_u2_these_phones_v1.webp",
+    "a1_photo_u2_this_bag_v1.webp",
+    "a1_photo_u2_this_book_v1.webp",
+    "a1_photo_u2_this_chair_v1.webp",
+    "a1_photo_u2_this_phone_v1.webp",
+    "a1_photo_u2_those_books_v1.webp",
+    "a1_photo_u2_those_phones_v1.webp",
+    "a1_u2_meeting_v5_these_those.webp",
+    "a1_u2_review_v1_far_bag.webp",
+    "a1_u2_review_v1_far_chair.webp",
+    "a1_u2_review_v1_near_bag.webp",
+    "a1_u2_review_v1_near_chair.webp"
+  ]
+}

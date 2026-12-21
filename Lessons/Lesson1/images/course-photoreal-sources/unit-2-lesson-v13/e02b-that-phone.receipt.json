@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "95cae39a-5528-47ba-873f-f654b04fba69",
+  "asset_id": "e02b-that-phone",
+  "pack_sha256": "fc344d041712479cad0a7c42c0509fbc1a42a89e3166d87b28a0b7e9d5b38108",
+  "started_at": "2026-12-20T23:09:32.905755+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nAt the FAR END of the wooden table, in the top third of the photo, lies one small green book, and the right index finger points toward it from a distance. REMOVE that far green book completely and put ONE smartphone at that SAME far spot at the far end of the table, in the top third of the photo: a black phone with a blank dark screen in a bright orange protective case, lying flat, screen up, complete, sharp and in focus, between 8 and 10 percent of the photo width. The phone is far away: it is well beyond the fingertip, with a wide stretch of bare table between the fingertip and the phone, and the finger points at it from a distance without touching it. Nothing new appears in the lower two thirds of the photo: the table right beside the large near book stays bare wood. The large green book in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE book (the near one, held) and exactly ONE phone (the far one). No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_that_book_v1.webp",
+    "sha256": "fdb1a5393469505b444203caaddcc8abc27f3b76e0e4beedf964dbf77d4f8e4d"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "MWAoa79QiaGq2w-uprqYCA",
+  "usage": {
+    "promptTokenCount": 647,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1937,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 389
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038894",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 647,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 14.23,
+  "output": "output/imagegen/unit-2-lesson-v13/e02b-that-phone.png",
+  "sha256": "dc16ab105222397e315381c6092561264a54af3495739eb569810bfa80124c3a",
+  "byte_count": 1586017,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

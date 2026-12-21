@@ -419,63 +419,75 @@
     },
     {
       "asset_id": "near-bag",
-      "runtime_filename": "a1_u2_review_v1_near_bag.webp",
-      "runtime_sha256": "a1b9828c0e917cdc2b05946d73bef9251073534f8eb123dfd142a073a8f24c9f",
-      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/near-bag.png",
+      "runtime_filename": "a1_u2_review_this_bag_v2.webp",
+      "runtime_sha256": "3aa602a1f860aca47df29fff4dd87c62709296c0442ff8d70e13c7f301a941ce",
+      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2-lesson-v12/e13-review-this-bag.png",
       "receipt": {
         "status": "image_saved",
         "generation_requests_sent": 1,
         "automatic_retries": 0,
-        "client_request_id": "37e8a383-a808-4f4b-a54e-9f7bdfcf0ec5",
-        "asset_id": "near-bag",
-        "pack_sha256": "eb2490cb33b8d66f64fd2f8806672974592d2d2395d9f6bb457b10cedd3fbf55",
-        "started_at": "2026-09-13T21:48:39.758000+00:00",
+        "client_request_id": "ed95b41c-de17-4474-ba34-d138b9dd136c",
+        "asset_id": "e13-review-this-bag",
+        "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+        "started_at": "2026-12-20T23:08:07.871223+00:00",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
         "request": {
-          "model": "gpt-image-2.5-sunburst-2026-09-08",
-          "prompt": "Use case: photorealistic-natural. Asset type: one clear real-world photograph for a Spanish-speaking beginner's English review. Natural everyday photographic detail, real material grain and plausible lighting, NOT an illustration, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, internal padding, fake blur bands, watermarks, answer captions, letters or logos. Show exactly the requested subject and quantities, fully visible. A first-time learner must recognize the meaning at phone size. Fresh scenes for this review only; no imitation of previous course photos. Each scene is a separate review station, not one continuous cast or event.\n\nFirst-person view looking down and across a small bright entry room. Learner's LEFT hand holds the handle of a complete small rust-orange fabric handbag close to the camera; the bag is clearly visible in the lower middle. A SECOND identical rust-orange handbag rests on a low wooden shelf one meter beyond, upper middle, smaller but still at least one fifth the image width. Learner's RIGHT hand points with its index finger at the NEAR bag held by the left hand, clearly short of the bag and not hiding it. Two plausible attached forearms enter from bottom, five fingers per hand, complete bags and handles. No other bags. Cream walls and pale tile floor; honest near/far depth, both sharp. Near bag within central 60 percent. The gesture means THIS, not THAT.",
-          "n": 1,
-          "size": "1536x1024",
-          "quality": "high",
-          "output_format": "png"
+          "model": "gemini-2.5-flash-image",
+          "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nAgainst the back wall, far away in the upper middle of the photo, stands a low wooden bench with a small rust-orange handbag on top of it and shoes underneath. REMOVE the bench, the handbag on it and the shoes completely, so that the plain wall and tiled floor show there, and put in the same place ONE blue painted wooden chair with a slatted backrest, standing on the tiled floor and facing the camera, complete with its seat and four legs, sharp and in focus, about 20 percent of the photo width, so that it is unmistakably a chair on a small screen. The plant and the basket may stay. The large rust-orange handbag in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE handbag (the near one, held) and exactly ONE chair (the far one), and no bench. No letters, words, numbers, logos or brand marks anywhere.",
+          "image_config": {
+            "aspectRatio": "3:2"
+          }
         },
-        "references": [],
-        "endpoint": "https://api.openai.com/v1/images/generations",
+        "reference": {
+          "path": "Lessons/Lesson1/images/a1_u2_review_v1_near_bag.webp",
+          "sha256": "a1b9828c0e917cdc2b05946d73bef9251073534f8eb123dfd142a073a8f24c9f"
+        },
         "human_approval": "pending",
-        "provider_request_id": "req_f10701ab200349a0a14ac3efc77860dc",
+        "provider_response_id": "218oa4-GBsXRz7IPifDPkA4",
         "usage": {
-          "input_tokens": 298,
-          "input_tokens_details": {
-            "image_tokens": 0,
-            "text_tokens": 298
-          },
-          "output_tokens": 1372,
-          "output_tokens_details": {
-            "image_tokens": 1372,
-            "text_tokens": 0
-          },
-          "total_tokens": 1670
+          "promptTokenCount": 611,
+          "candidatesTokenCount": 1290,
+          "totalTokenCount": 1901,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 353
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 258
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1290
+            }
+          ],
+          "serviceTier": "standard"
         },
         "cost": {
-          "usd": "0.04265",
-          "mxn": "0.723800355",
-          "basis": "Reported usage at uncached list rates; before tax or discounts, not an invoice.",
-          "fx_mxn_per_usd": "16.9707",
-          "fx_date": "2026-09-11",
-          "rates_checked_on": "2026-09-13",
-          "price_source": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-          "text_input_tokens": 298,
-          "image_input_tokens": 0,
-          "image_output_tokens": 1372
+          "usd": "0.038883",
+          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+          "input_tokens": 611,
+          "image_output_tokens": 1290,
+          "text_and_thinking_output_tokens": 0
         },
-        "elapsed_seconds": 27.38,
-        "output": "output/imagegen/unit-2-review-v1/near-bag.png",
-        "sha256": "e8d190fcd7ec81ea52d1ed4555825e137cfeb9008079dc4c19456eb078208a33",
-        "byte_count": 2244811
+        "elapsed_seconds": 11.07,
+        "output": "output/imagegen/unit-2-lesson-v12/e13-review-this-bag.png",
+        "sha256": "c05dd4861d6dc1915130b5a0e184c4dc85fb7fa8bbd06a01b703483bf3a349be",
+        "byte_count": 1464445,
+        "pixel_size": [
+          1248,
+          832
+        ],
+        "returned_mime_type": "image/png"
       },
       "agent_review": {
         "disposition": "usable",
-        "sha256": "e8d190fcd7ec81ea52d1ed4555825e137cfeb9008079dc4c19456eb078208a33",
-        "notes": "Viewed source: two matching rust-orange bags. Left hand holds near handle; right finger indicates near bag with air gap. Full bags visible; far bag ~14 percent width, recognizable at two-choice phone size, no conflicting pointing.",
+        "sha256": "c05dd4861d6dc1915130b5a0e184c4dc85fb7fa8bbd06a01b703483bf3a349be",
+        "notes": "First-person view of a tiled entryway: the left hand holds up a rust-orange handbag, the right index finger points at that near handbag, and one blue wooden chair stands far away by the wall between a plant and a basket. Near and far are different kinds (user rule 2026-12-20).",
         "human_approval": "pending"
       },
       "change_control": {
@@ -484,140 +496,182 @@
           "a1_near-bag.webp"
         ]
       },
-      "human_approval": "pending"
+      "human_approval": "pending",
+      "supersedes": {
+        "runtime_filename": "a1_u2_review_v1_near_bag.webp",
+        "runtime_sha256": "a1b9828c0e917cdc2b05946d73bef9251073534f8eb123dfd142a073a8f24c9f",
+        "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/near-bag.png",
+        "agent_review": {
+          "disposition": "usable",
+          "sha256": "e8d190fcd7ec81ea52d1ed4555825e137cfeb9008079dc4c19456eb078208a33",
+          "notes": "Viewed source: two matching rust-orange bags. Left hand holds near handle; right finger indicates near bag with air gap. Full bags visible; far bag ~14 percent width, recognizable at two-choice phone size, no conflicting pointing.",
+          "human_approval": "pending"
+        },
+        "reason": "2026-12-20: near and far showed the same kind of thing; the user asked for different kinds."
+      }
     },
     {
       "asset_id": "far-bag",
-      "runtime_filename": "a1_u2_review_v1_far_bag.webp",
-      "runtime_sha256": "85560bdf90bf59042b67be80981803f650aac354a52add97b37cdd8e901c311d",
-      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/far-bag.png",
+      "runtime_filename": "a1_u2_review_that_bag_v2.webp",
+      "runtime_sha256": "053e8048aec289c48bdaeff90cdc2b780240bfb593224b2f727e11a947322bd5",
+      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2-lesson-v12/e16-review-that-bag.png",
       "receipt": {
         "status": "image_saved",
         "generation_requests_sent": 1,
         "automatic_retries": 0,
-        "client_request_id": "5fc55252-7aae-494a-8c12-04bb293260ff",
-        "asset_id": "far-bag",
-        "pack_sha256": "bc6843559b1043ae2531bcfe8c6ca9bb18262daad92c1a0cf9e45f0084e22009",
-        "started_at": "2026-09-13T21:55:07.015146+00:00",
+        "client_request_id": "64f89788-2b79-4fe1-8d1a-70e55f46a20c",
+        "asset_id": "e16-review-that-bag",
+        "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+        "started_at": "2026-12-20T23:08:29.621514+00:00",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
         "request": {
-          "model": "gpt-image-2.5-sunburst-2026-09-08",
-          "prompt": "Use case: photorealistic-natural. Asset type: one clear real-world photograph for a Spanish-speaking beginner's English review. Natural everyday photographic detail, real material grain and plausible lighting, NOT an illustration, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, internal padding, fake blur bands, watermarks, answer captions, letters or logos. Show exactly the requested subject and quantities, fully visible. A first-time learner must recognize the meaning at phone size. Fresh scenes for this review only; no imitation of previous course photos. Each scene is a separate review station, not one continuous cast or event.\n\nUse case: precise-object-edit. Image 1 is the exact room and two-bag continuity reference. Change ONLY the right pointing hand: now it points toward the FAR rust-orange handbag on the shelf, stopping visibly short of its silhouette and never touching it. Preserve the camera, lighting, two exact bags, depth, left hand continuously holding the NEAR bag, and all proportions. Both whole bags remain visible and sharp. Natural anatomically attached right forearm. The fingertip must indicate the far bag unambiguously. No extra hands, objects, labels or letters. This gesture means THAT.",
-          "n": 1,
-          "size": "1536x1024",
-          "quality": "high",
-          "output_format": "png"
-        },
-        "references": [
-          {
-            "filename": "near-bag.png",
-            "sha256": "e8d190fcd7ec81ea52d1ed4555825e137cfeb9008079dc4c19456eb078208a33",
-            "byte_count": 2244811
+          "model": "gemini-2.5-flash-image",
+          "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nIn the upper right of the photo, farther away on the tiled floor, stands a second blue wooden chair, and the right index finger points toward it. REMOVE that far chair completely, so that bare floor tiles show where it stood, and put in its place ONE rust-orange fabric handbag with two short handles standing upright on the floor, complete, sharp and in focus, its middle where the removed chair's seat was, about as wide as that seat, so that it is unmistakably a handbag on a small screen. The finger now points at the far handbag and does not touch it. The near blue chair in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE chair (the near one, gripped) and exactly ONE handbag (the far one). No letters, words, numbers, logos or brand marks anywhere.",
+          "image_config": {
+            "aspectRatio": "3:2"
           }
-        ],
-        "endpoint": "https://api.openai.com/v1/images/edits",
+        },
+        "reference": {
+          "path": "Lessons/Lesson1/images/a1_u2_review_v1_far_chair.webp",
+          "sha256": "68d30540acf0c21d51b2d26acde44381451b9503385bf1f2f3a1dcc7eff0fab9"
+        },
         "human_approval": "pending",
-        "provider_request_id": "req_b18c2b22632d4bc1aa2a6f1bb67eaf7f",
+        "provider_response_id": "8F8oa9qgPJOw6dkP8Y7FgAk",
         "usage": {
-          "input_tokens": 1804,
-          "input_tokens_details": {
-            "image_tokens": 1536,
-            "text_tokens": 268
-          },
-          "output_tokens": 1372,
-          "output_tokens_details": {
-            "image_tokens": 1372,
-            "text_tokens": 0
-          },
-          "total_tokens": 3176
+          "promptTokenCount": 594,
+          "candidatesTokenCount": 1290,
+          "totalTokenCount": 1884,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 336
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 258
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1290
+            }
+          ],
+          "serviceTier": "standard"
         },
         "cost": {
-          "usd": "0.054788",
-          "mxn": "0.9297907116",
-          "basis": "Reported usage at uncached list rates; before tax or discounts, not an invoice.",
-          "fx_mxn_per_usd": "16.9707",
-          "fx_date": "2026-09-11",
-          "rates_checked_on": "2026-09-13",
-          "price_source": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-          "text_input_tokens": 268,
-          "image_input_tokens": 1536,
-          "image_output_tokens": 1372
+          "usd": "0.038878",
+          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+          "input_tokens": 594,
+          "image_output_tokens": 1290,
+          "text_and_thinking_output_tokens": 0
         },
-        "elapsed_seconds": 26.61,
-        "output": "output/imagegen/unit-2-review-v1/far-bag.png",
-        "sha256": "272fa9e9e3f98a685d9060588c7c675973fb0081a4610bc5375c7c427238e682",
-        "byte_count": 2164909
+        "elapsed_seconds": 11.22,
+        "output": "output/imagegen/unit-2-lesson-v12/e16-review-that-bag.png",
+        "sha256": "6be1d0ae6c0c473e8e9bac4efa87756d115f01b32165f7252ce7331210f3f649",
+        "byte_count": 1298777,
+        "pixel_size": [
+          1248,
+          832
+        ],
+        "returned_mime_type": "image/png"
       },
       "agent_review": {
         "disposition": "usable",
-        "sha256": "272fa9e9e3f98a685d9060588c7c675973fb0081a4610bc5375c7c427238e682",
-        "notes": "Viewed against near-bag reference: same two rust-orange bags, left hand continues holding near bag, same room/camera/props. Only right-hand gesture changes to indicate far bag; fingertip stops short and no bag is covered. Both near and far remain identifiable.",
+        "sha256": "6be1d0ae6c0c473e8e9bac4efa87756d115f01b32165f7252ce7331210f3f649",
+        "notes": "First-person view down at a tiled entryway: the left hand grips the backrest of a near blue chair and the right index finger points away toward one rust-orange handbag standing farther away on the floor. Near and far are different kinds (user rule 2026-12-20).",
         "human_approval": "pending"
       },
       "change_control": {
         "kind": "new-review-scene",
         "reason": "Add the missing same-object far contrast so listening must distinguish this from that, not just bag from chair."
       },
-      "human_approval": "pending"
+      "human_approval": "pending",
+      "supersedes": {
+        "runtime_filename": "a1_u2_review_v1_far_bag.webp",
+        "runtime_sha256": "85560bdf90bf59042b67be80981803f650aac354a52add97b37cdd8e901c311d",
+        "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/far-bag.png",
+        "agent_review": {
+          "disposition": "usable",
+          "sha256": "272fa9e9e3f98a685d9060588c7c675973fb0081a4610bc5375c7c427238e682",
+          "notes": "Viewed against near-bag reference: same two rust-orange bags, left hand continues holding near bag, same room/camera/props. Only right-hand gesture changes to indicate far bag; fingertip stops short and no bag is covered. Both near and far remain identifiable.",
+          "human_approval": "pending"
+        },
+        "reason": "2026-12-20: near and far showed the same kind of thing; the user asked for different kinds."
+      }
     },
     {
       "asset_id": "far-chair-clear",
-      "runtime_filename": "a1_u2_review_v1_far_chair.webp",
-      "runtime_sha256": "68d30540acf0c21d51b2d26acde44381451b9503385bf1f2f3a1dcc7eff0fab9",
-      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/far-chair-clear.png",
+      "runtime_filename": "a1_u2_review_that_chair_v2.webp",
+      "runtime_sha256": "0adfc077ee9691bd0528dd8ecd3294c6d642820e88337560c17b99e25ddc4cbc",
+      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2-lesson-v12/e14-review-that-chair.png",
       "receipt": {
         "status": "image_saved",
         "generation_requests_sent": 1,
         "automatic_retries": 0,
-        "client_request_id": "a677ae37-e97f-4002-bf99-f9b8bcd2b1d4",
-        "asset_id": "far-chair-clear",
-        "pack_sha256": "bc6843559b1043ae2531bcfe8c6ca9bb18262daad92c1a0cf9e45f0084e22009",
-        "started_at": "2026-09-13T21:54:32.848035+00:00",
+        "client_request_id": "5eedb09c-974b-4cac-aea5-91ca9d340eae",
+        "asset_id": "e14-review-that-chair",
+        "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+        "started_at": "2026-12-20T23:05:31.332361+00:00",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
         "request": {
-          "model": "gpt-image-2.5-sunburst-2026-09-08",
-          "prompt": "Use case: photorealistic-natural. Asset type: one clear real-world photograph for a Spanish-speaking beginner's English review. Natural everyday photographic detail, real material grain and plausible lighting, NOT an illustration, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, internal padding, fake blur bands, watermarks, answer captions, letters or logos. Show exactly the requested subject and quantities, fully visible. A first-time learner must recognize the meaning at phone size. Fresh scenes for this review only; no imitation of previous course photos. Each scene is a separate review station, not one continuous cast or event.\n\nFirst-person photograph looking steeply DOWN from standing eye height into a SMALL entry room. Exactly TWO matching blue wooden chairs on pale tiles, BOTH COMPLETELY inside the photograph, including every leg and seat; leave at least 8 percent visible floor below every chair foot. NEAR chair is lower-center-left, occupying at most 45 percent of photo height, NOT cropped by the bottom. FAR chair is only 80 centimeters beyond it at upper-center-right and occupies at least 25 percent of image WIDTH: it is large and sharp, NOT a tiny chair across a long room. Both whole chairs fit within the same compact patch of floor; background wall need not show. Learner's LEFT hand grips the NEAR backrest while the RIGHT index finger indicates the FAR chair from below, fingertip stopping clearly short of its silhouette. Two anatomically plausible forearms enter from lower corners, never cover seats or legs. Use a high downward camera to show both complete chairs and honest modest depth. Both chairs and pointing direction immediately legible at phone size. Real blue painted wood, daylight, no extra chairs, tables, text, labels or inset panels. The right finger clearly means THAT far chair; preserve nearby gripped chair as reference.",
-          "n": 1,
-          "size": "1536x1024",
-          "quality": "high",
-          "output_format": "png"
+          "model": "gemini-2.5-flash-image",
+          "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nAgainst the back wall, far away in the upper middle of the photo, stands a low wooden bench with a small rust-orange handbag on top of it and shoes underneath, and the right index finger points toward that far handbag. REMOVE the bench, the handbag on it and the shoes completely, so that the plain wall and tiled floor show there, and put ONE blue painted wooden chair with a slatted backrest exactly where the finger points, standing on the tiled floor and facing the camera, complete with its seat and four legs, sharp and in focus, about 20 percent of the photo width, so that it is unmistakably a chair on a small screen. The finger now points at the far chair and does not touch it. The plant and the basket may stay. The large rust-orange handbag in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE handbag (the near one, held) and exactly ONE chair (the far one), and no bench. No letters, words, numbers, logos or brand marks anywhere.",
+          "image_config": {
+            "aspectRatio": "3:2"
+          }
         },
-        "references": [],
-        "endpoint": "https://api.openai.com/v1/images/generations",
+        "reference": {
+          "path": "Lessons/Lesson1/images/a1_u2_review_v1_far_bag.webp",
+          "sha256": "85560bdf90bf59042b67be80981803f650aac354a52add97b37cdd8e901c311d"
+        },
         "human_approval": "pending",
-        "provider_request_id": "req_e40526b3f3c2438a8d17915717ad3239",
+        "provider_response_id": "Q18oa7jAKoXAqtsP5YLioA0",
         "usage": {
-          "input_tokens": 386,
-          "input_tokens_details": {
-            "image_tokens": 0,
-            "text_tokens": 386
-          },
-          "output_tokens": 1372,
-          "output_tokens_details": {
-            "image_tokens": 1372,
-            "text_tokens": 0
-          },
-          "total_tokens": 1758
+          "promptTokenCount": 637,
+          "candidatesTokenCount": 1290,
+          "totalTokenCount": 1927,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 379
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 258
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1290
+            }
+          ],
+          "serviceTier": "standard"
         },
         "cost": {
-          "usd": "0.04309",
-          "mxn": "0.731267463",
-          "basis": "Reported usage at uncached list rates; before tax or discounts, not an invoice.",
-          "fx_mxn_per_usd": "16.9707",
-          "fx_date": "2026-09-11",
-          "rates_checked_on": "2026-09-13",
-          "price_source": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-          "text_input_tokens": 386,
-          "image_input_tokens": 0,
-          "image_output_tokens": 1372
+          "usd": "0.038891",
+          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+          "input_tokens": 637,
+          "image_output_tokens": 1290,
+          "text_and_thinking_output_tokens": 0
         },
-        "elapsed_seconds": 26.99,
-        "output": "output/imagegen/unit-2-review-v1/far-chair-clear.png",
-        "sha256": "6cc47654e0f3cae4ec17c80b61139b321ab62d0491c15a8938499ef9be2e6ece",
-        "byte_count": 2043844
+        "elapsed_seconds": 17.22,
+        "output": "output/imagegen/unit-2-lesson-v12/e14-review-that-chair.png",
+        "sha256": "fe655cd11a2afd5828a3e85d6f6b95c4e043f0afce183f07da8ede7bcb2d9080",
+        "byte_count": 1453742,
+        "pixel_size": [
+          1248,
+          832
+        ],
+        "returned_mime_type": "image/png"
       },
       "agent_review": {
         "disposition": "usable",
-        "sha256": "6cc47654e0f3cae4ec17c80b61139b321ab62d0491c15a8938499ef9be2e6ece",
-        "notes": "Viewed corrected source: far blue chair now ~23 percent width and fully recognizable, right finger points to it, left hand grips near chair. High downward view preserves both seats/backrests and spatial relation. A near front foot meets the bottom edge; it is reference context, not the distant selected target, and no identity/distance evidence is lost. Do not claim perfect margin compliance; human framing review pending.",
+        "sha256": "fe655cd11a2afd5828a3e85d6f6b95c4e043f0afce183f07da8ede7bcb2d9080",
+        "notes": "First-person view of a tiled entryway: the left hand holds up a rust-orange handbag and the right index finger points away at one blue wooden chair standing far away by the wall. Near and far are different kinds (user rule 2026-12-20).",
         "human_approval": "pending"
       },
       "change_control": {
@@ -626,80 +680,110 @@
           "a1_far-chair.webp"
         ]
       },
-      "human_approval": "pending"
+      "human_approval": "pending",
+      "supersedes": {
+        "runtime_filename": "a1_u2_review_v1_far_chair.webp",
+        "runtime_sha256": "68d30540acf0c21d51b2d26acde44381451b9503385bf1f2f3a1dcc7eff0fab9",
+        "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/far-chair-clear.png",
+        "agent_review": {
+          "disposition": "usable",
+          "sha256": "6cc47654e0f3cae4ec17c80b61139b321ab62d0491c15a8938499ef9be2e6ece",
+          "notes": "Viewed corrected source: far blue chair now ~23 percent width and fully recognizable, right finger points to it, left hand grips near chair. High downward view preserves both seats/backrests and spatial relation. A near front foot meets the bottom edge; it is reference context, not the distant selected target, and no identity/distance evidence is lost. Do not claim perfect margin compliance; human framing review pending.",
+          "human_approval": "pending"
+        },
+        "reason": "2026-12-20: near and far showed the same kind of thing; the user asked for different kinds."
+      }
     },
     {
       "asset_id": "near-chair",
-      "runtime_filename": "a1_u2_review_v1_near_chair.webp",
-      "runtime_sha256": "f3d2313833c698177cf4284e448f3cbfbbb9a92df183d51afafd77fa9a97213f",
-      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/near-chair.png",
+      "runtime_filename": "a1_u2_review_this_chair_v2.webp",
+      "runtime_sha256": "d2fad31ec34d7d5d2bcd9f815238df93df7b0a3e07fe4faa44c94b030dd8c800",
+      "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2-lesson-v12/e15-review-this-chair.png",
       "receipt": {
         "status": "image_saved",
         "generation_requests_sent": 1,
         "automatic_retries": 0,
-        "client_request_id": "32226d63-1735-4d45-a58b-828cdfde0d23",
-        "asset_id": "near-chair",
-        "pack_sha256": "bc6843559b1043ae2531bcfe8c6ca9bb18262daad92c1a0cf9e45f0084e22009",
-        "started_at": "2026-09-13T21:57:58.737928+00:00",
+        "client_request_id": "9ae9e82a-9541-4adc-a566-9bb334518657",
+        "asset_id": "e15-review-this-chair",
+        "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+        "started_at": "2026-12-20T23:08:19.544946+00:00",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
         "request": {
-          "model": "gpt-image-2.5-sunburst-2026-09-08",
-          "prompt": "Use case: photorealistic-natural. Asset type: one clear real-world photograph for a Spanish-speaking beginner's English review. Natural everyday photographic detail, real material grain and plausible lighting, NOT an illustration, collage, cutout or app UI. Full-bleed 3:2 landscape; no frames, internal padding, fake blur bands, watermarks, answer captions, letters or logos. Show exactly the requested subject and quantities, fully visible. A first-time learner must recognize the meaning at phone size. Fresh scenes for this review only; no imitation of previous course photos. Each scene is a separate review station, not one continuous cast or event.\n\nUse case: precise-object-edit. Image 1 establishes the exact room, camera, two blue chairs, distance, light and learner's two arms. Change ONLY the right hand so its index finger points at the NEAR chair gripped by the LEFT hand. Preserve both complete chairs and all legs; far chair remains clearly visible and smaller. Left hand keeps holding the near backrest. Right fingertip stops just short without covering any chair. No extra arms, objects, text or scene changes. The gesture now clearly indicates THIS nearby chair.",
-          "n": 1,
-          "size": "1536x1024",
-          "quality": "high",
-          "output_format": "png"
-        },
-        "references": [
-          {
-            "filename": "far-chair-clear.png",
-            "sha256": "6cc47654e0f3cae4ec17c80b61139b321ab62d0491c15a8938499ef9be2e6ece",
-            "byte_count": 2043844
+          "model": "gemini-2.5-flash-image",
+          "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nIn the upper right of the photo, farther away on the tiled floor, stands a second blue wooden chair. REMOVE that far chair completely, so that bare floor tiles show where it stood, and put in its place ONE rust-orange fabric handbag with two short handles standing upright on the floor, complete, sharp and in focus, its middle where the removed chair's seat was, about as wide as that seat, so that it is unmistakably a handbag on a small screen. The near blue chair in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE chair (the near one, gripped) and exactly ONE handbag (the far one). No letters, words, numbers, logos or brand marks anywhere.",
+          "image_config": {
+            "aspectRatio": "3:2"
           }
-        ],
-        "endpoint": "https://api.openai.com/v1/images/edits",
+        },
+        "reference": {
+          "path": "Lessons/Lesson1/images/a1_u2_review_v1_near_chair.webp",
+          "sha256": "f3d2313833c698177cf4284e448f3cbfbbb9a92df183d51afafd77fa9a97213f"
+        },
         "human_approval": "pending",
-        "provider_request_id": "req_ca77a5729b99472785e89a59f16d8951",
+        "provider_response_id": "5V8oa9L-A_yLqtsPiufs-Ak",
         "usage": {
-          "input_tokens": 1792,
-          "input_tokens_details": {
-            "image_tokens": 1536,
-            "text_tokens": 256
-          },
-          "output_tokens": 1372,
-          "output_tokens_details": {
-            "image_tokens": 1372,
-            "text_tokens": 0
-          },
-          "total_tokens": 3164
+          "promptTokenCount": 571,
+          "candidatesTokenCount": 1290,
+          "totalTokenCount": 1861,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 313
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 258
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1290
+            }
+          ],
+          "serviceTier": "standard"
         },
         "cost": {
-          "usd": "0.054728",
-          "mxn": "0.9287724696",
-          "basis": "Reported usage at uncached list rates; before tax or discounts, not an invoice.",
-          "fx_mxn_per_usd": "16.9707",
-          "fx_date": "2026-09-11",
-          "rates_checked_on": "2026-09-13",
-          "price_source": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-          "text_input_tokens": 256,
-          "image_input_tokens": 1536,
-          "image_output_tokens": 1372
+          "usd": "0.038871",
+          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+          "input_tokens": 571,
+          "image_output_tokens": 1290,
+          "text_and_thinking_output_tokens": 0
         },
-        "elapsed_seconds": 25.79,
-        "output": "output/imagegen/unit-2-review-v1/near-chair.png",
-        "sha256": "1c9d40444733e0dcb02556d16a9d04bf219c2762248f0f477c8d9163dd540e3e",
-        "byte_count": 1949464
+        "elapsed_seconds": 9.5,
+        "output": "output/imagegen/unit-2-lesson-v12/e15-review-this-chair.png",
+        "sha256": "63f97ece71b1c6434dae9a955bb23583e17b436d8097c97b86750d579ea1a65f",
+        "byte_count": 1279931,
+        "pixel_size": [
+          1248,
+          832
+        ],
+        "returned_mime_type": "image/png"
       },
       "agent_review": {
         "disposition": "usable",
-        "sha256": "1c9d40444733e0dcb02556d16a9d04bf219c2762248f0f477c8d9163dd540e3e",
-        "notes": "Viewed source: same room, blue chairs and two learner arms as far-chair-clear. Right index now points at the near seat held by the left hand; far chair remains distinct. Near front foot meets the lower edge as in the reference, so this is usable for distance recognition, not a claim of perfect full-object margins. Human framing review pending.",
+        "sha256": "63f97ece71b1c6434dae9a955bb23583e17b436d8097c97b86750d579ea1a65f",
+        "notes": "First-person view down at a tiled entryway: the left hand grips the backrest of a near blue chair, the right index finger points at that near chair, and one rust-orange handbag stands farther away on the floor. Near and far are different kinds (user rule 2026-12-20).",
         "human_approval": "pending"
       },
       "change_control": {
         "kind": "new-review-scene",
         "reason": "Add a same-chair near contrast; old bag distractor allowed answering a distance task from the noun alone."
       },
-      "human_approval": "pending"
+      "human_approval": "pending",
+      "supersedes": {
+        "runtime_filename": "a1_u2_review_v1_near_chair.webp",
+        "runtime_sha256": "f3d2313833c698177cf4284e448f3cbfbbb9a92df183d51afafd77fa9a97213f",
+        "source_path": "Lessons/Lesson1/images/course-photoreal-sources/unit-2/review-v1/near-chair.png",
+        "agent_review": {
+          "disposition": "usable",
+          "sha256": "1c9d40444733e0dcb02556d16a9d04bf219c2762248f0f477c8d9163dd540e3e",
+          "notes": "Viewed source: same room, blue chairs and two learner arms as far-chair-clear. Right index now points at the near seat held by the left hand; far chair remains distinct. Near front foot meets the lower edge as in the reference, so this is usable for distance recognition, not a claim of perfect full-object margins. Human framing review pending.",
+          "human_approval": "pending"
+        },
+        "reason": "2026-12-20: near and far showed the same kind of thing; the user asked for different kinds."
+      }
     },
     {
       "asset_id": "green-books",

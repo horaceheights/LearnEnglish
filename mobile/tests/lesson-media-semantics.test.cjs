@@ -528,13 +528,15 @@ for (const noun of demonstrativeNouns) {
   const far = demonstrativeContracts.get(`far-${noun}`);
   assert.ok(near, `missing near-${noun} demonstrative contract`);
   assert.ok(far, `missing far-${noun} demonstrative contract`);
-  // The reviewed #164 pairs: the near photo points at the held object, the far photo aims up at its
-  // identical twin, and the fingertip never reaches either object.
-  assert.match(near.description, /left hand (?:still holds|grips) the near .+index finger (?:now )?points left at the (?:held|gripped)/);
-  assert.match(near.description, /identical far \w+ (?:stays complete|stands alone).*un-pointed/);
-  assert.match(far.description, /left hand (?:holds|gripping) /);
-  assert.match(far.description, /finger (?:aims up|now points up)/);
-  assert.match(far.description, /(?:fingertip stops (?:well short|clearly below|visibly below and short)|separates the fingertip from the far chair)/i);
+  // User rule 2026-12-20: the near thing and the far thing are different kinds. The near photo points at
+  // the held object; the far photo aims away at one far thing of another kind.
+  assert.match(near.description, /left hand (?:holds|grips) .+index finger points at that near/);
+  assert.match(far.description, /left hand (?:holds|grips) .+index finger points (?:up and )?away (?:at|toward) one /);
+  for (const contract of [near, far]) {
+    assert.match(contract.description, /Near and far are different kinds \(user rule 2026-12-20\): (\w+) near, (?!\1 )\w+ far/);
+    assert.doesNotMatch(contract.description, /identical far|identical twin/);
+    assert.match(contract.filename, /_v2\.webp$/);
+  }
 
   for (const filename of [near.filename, far.filename]) {
     const canonicalPath = path.join(repositoryRoot, 'Lessons', 'Lesson1', 'images', filename);
@@ -548,9 +550,9 @@ for (const noun of demonstrativeNouns) {
     );
   }
 }
-assert.match(demonstrativeContracts.get('near-chair').description, /far chair stands alone .*about 14 percent width/);
-assert.match(demonstrativeContracts.get('far-chair').description, /empty floor separates the fingertip from the far chair's feet/);
-assert.match(demonstrativeContracts.get('near-bag').description, /identical far backpack stays complete/);
+assert.match(demonstrativeContracts.get('near-chair').description, /chair near, bag far/);
+assert.match(demonstrativeContracts.get('far-chair').description, /bag near, chair far/);
+assert.match(demonstrativeContracts.get('near-bag').description, /bag near, chair far/);
 
 requiredAssets.push(
   'a1_u1_review_baby_sleeping.webp',
@@ -590,7 +592,10 @@ for (const filename of ['a1_u2_scene_01_park_path.webp', 'a1_u2_scene_02_bench.w
   // 2026-09-24: the Unit 2 mission's single near/far scene and phone gate gave way to
   // the these/those pairs and the What number is it? gate.
   'a1_u2_meeting_v4_near_far_tight.webp', 'a1_u2_meeting_v4_voice_phone_response.webp',
-  'a1_u2_meeting_v4_voice_phone_question.webp']) {
+  'a1_u2_meeting_v4_voice_phone_question.webp',
+  // 2026-12-20: near and far things are different kinds; the same-kind scene and review photos stay byte-for-byte.
+  'a1_u2_meeting_v5_these_those.webp', 'a1_u2_review_v1_near_bag.webp', 'a1_u2_review_v1_far_bag.webp',
+  'a1_u2_review_v1_near_chair.webp', 'a1_u2_review_v1_far_chair.webp']) {
   const source = fs.readFileSync(path.join(repositoryRoot, 'Lessons/Lesson1/images', filename));
   for (const folder of ['mobile/assets/lesson-assets', 'frontend/public/lesson-assets']) {
     assert.deepEqual(fs.readFileSync(path.join(repositoryRoot, folder, filename)), source);

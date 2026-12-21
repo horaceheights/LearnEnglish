@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "90a71cfc-99e2-4861-96af-0c58700ff93f",
+  "asset_id": "e12-those-books",
+  "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+  "started_at": "2026-12-20T23:07:58.158210+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nAt the back of the long wooden table, far away in the upper middle of the photo, lie two small black phones side by side, and the right index finger points toward them. REMOVE both far phones completely and put in their exact place exactly TWO identical closed dark-green hardcover books with plain blank cloth covers, lying flat side by side with a small gap between them, complete, sharp and in focus, each about twice as wide as one removed phone, so that they are unmistakably two books on a small screen. The finger now points at the far books and does not touch them. Bare table shows around them. The two black phones in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly TWO phones (the near ones) and exactly TWO books (the far ones). No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_those_phones_v1.webp",
+    "sha256": "af5d9de401d89ca6aed96c181d6c28bb48da553a3b011db34660fc23f6520583"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "z18oa9HsNPrVz7IPx9qvkQc",
+  "usage": {
+    "promptTokenCount": 597,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1887,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038879",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 597,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.18,
+  "output": "output/imagegen/unit-2-lesson-v12/e12-those-books.png",
+  "sha256": "f18276980c806534d078ce0b9808425ae4d7c365b7a3636dc56d1a910eeb8678",
+  "byte_count": 1348470,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
