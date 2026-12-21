@@ -1,5 +1,5 @@
-// The speaker bubble (user decisions, 2026-11-12 and 2026-11-28): a talking-head badge marks the
-// pictured cast member who is talking, alone or with others, and never covers a head. These checks
+// The speaker bubble (user decisions, 2026-11-12, 2026-11-28 and 2026-12-21): an orange voice bubble
+// beside the pictured cast member who is talking, over the empty side, never on a head. These checks
 // pin the shared rules, the crop geometry, the reviewed registry and both clients.
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -18,7 +18,7 @@ new Function('exports', 'module', 'require', ts.transpileModule(read('mobile/src
   assert.equal(request, './photoSpeakers.json');
   return registry;
 });
-const { bubbleLayout, cardHasCastLine, lineSpeaker, optionSpeaker, speakerAnchor, CAST_SPEAKERS } = mod.exports;
+const { BUBBLE_BARS, bubbleLayout, bubbleTail, cardHasCastLine, lineSpeaker, optionSpeaker, speakerAnchor, CAST_SPEAKERS } = mod.exports;
 
 const courses = JSON.parse(read('mobile/src/generated/all-courses.json'));
 // Lessons whose photos have been reviewed for the bubble. A rebuilt lesson joins this list when its
@@ -40,7 +40,7 @@ const cardImages = card => [card.prompt_image_url, ...(card.options || []).map(o
 const g05 = Object.keys(registry.photos).find(url => url.includes('a1plus-unit-1-g05-'));
 
 const overlaps = (layout, box) => layout.left < box[2] && layout.left + layout.size > box[0]
-  && layout.top < box[3] && layout.top + layout.size > box[1];
+  && layout.top < box[3] && layout.top + layout.height > box[1];
 // Phone frames: the full-width photo, a stacked pair, the 4:5 grid cell; and the web photo.
 const FRAMES = [[330, 220], [245, 163], [150, 188], [600, 400]];
 const photoBox = (box, width, height) => {
@@ -50,23 +50,40 @@ const photoBox = (box, width, height) => {
 };
 
 test('the bubble follows the centred cover crop and hides a crown that is cropped away', () => {
-  // A 3:2 frame shows the whole photo: with room above, the pointer ends just above the crown.
-  const full = bubbleLayout({ x: 0.5, y: 0.3, head: [0.44, 0.3, 0.56, 0.52] }, 300, 200);
+  // A photo reviewed for above (a flag on either side): the tail ends just above the crown.
+  const full = bubbleLayout({ x: 0.5, y: 0.3, head: [0.44, 0.3, 0.56, 0.52], side: 'above' }, 300, 200);
   assert.equal(full.side, 'above');
   assert.ok(Math.abs(full.left + full.tailX - 150) < 1);
-  assert.ok(full.top + full.size + full.pointer <= 60 && full.top + full.size + full.pointer > 50);
+  assert.ok(full.top + full.height + full.pointer <= 60 && full.top + full.height + full.pointer > 50);
   // A 4:5 grid cell keeps only the middle 53% of the width.
   assert.equal(bubbleLayout({ x: 0.2, y: 0.2 }, 160, 200), null);
   assert.equal(bubbleLayout({ x: 0.8, y: 0.2 }, 160, 200), null);
   const cell = bubbleLayout({ x: 0.5, y: 0.2 }, 160, 200);
-  assert.ok(cell && cell.side === 'above' && Math.abs(cell.left + cell.tailX - 80) < 1);
+  assert.ok(cell && cell.side === 'right' && cell.left >= 0.5 * 160 + 0.07 * 300 && cell.left + cell.size <= 158);
   assert.equal(bubbleLayout({ x: 0.5, y: 0.5 }, 0, 0), null);
   assert.equal(bubbleLayout(null, 300, 200), null);
 });
 
-test('the bubble never covers a head: beside it when there is no room above, under the chin last', () => {
-  // A crown near the top edge leaves no room above: the bubble moves beside the head, on the side
-  // nearer the frame edge, and points back at it.
+test('the bubble sits on the reviewed empty side of the head, with its tail toward the talker', () => {
+  const head = [0.44, 0.3, 0.56, 0.52];
+  for (const side of ['left', 'right']) {
+    const layout = bubbleLayout({ x: 0.5, y: 0.3, head, side, cy: 0.35 }, 330, 220);
+    assert.equal(layout.side, side, 'beside the head even when there is room above it');
+    assert.ok(Math.abs(layout.top + layout.height / 2 - 0.35 * 220) < 1);
+    const { tip } = bubbleTail(layout);
+    const x = layout.left + tip.x;
+    // The tip leaves the body toward the head and stops short of it.
+    if (side === 'right') assert.ok(tip.x < 0 && x > 0.56 * 330);
+    else assert.ok(tip.x > layout.size && x < 0.44 * 330);
+  }
+  // No room on the reviewed side of a narrow cell: the other side, not above.
+  assert.equal(bubbleLayout({ x: 0.68, y: 0.3, head: [0.62, 0.3, 0.74, 0.5], side: 'right', cy: 0.35 }, 150, 188).side, 'left');
+  // Every bubble keeps readable bars unless no place fits it at that size.
+  assert.ok(bubbleLayout({ x: 0.5, y: 0.3, head, side: 'left', cy: 0.35 }, 245, 163).size >= 28);
+});
+
+test('the bubble never covers a head: it changes side before that, and goes under the chin last', () => {
+  // With no reviewed side, the side nearer the frame edge.
   const head = [0.55, 0.05, 0.67, 0.3];
   const beside = bubbleLayout({ x: 0.61, y: 0.05, head }, 300, 200);
   assert.equal(beside.side, 'right');
@@ -78,6 +95,7 @@ test('the bubble never covers a head: beside it when there is no room above, und
   const between = bubbleLayout({ x: 0.61, y: 0.05, head, avoid: [[0.7, 0.05, 0.82, 0.3], [0.4, 0.05, 0.52, 0.3]] }, 300, 200);
   assert.equal(between.side, 'below');
   assert.ok(between.top >= 0.3 * 200 + between.pointer);
+  assert.ok(bubbleTail(between).tip.y < 0, 'its tail points up');
   // Every registered bubble, in every frame the clients draw: inside the frame, off the speaker's
   // head and off every other head, and present whenever the crown is visible.
   let drawn = 0;
@@ -88,7 +106,7 @@ test('the bubble never covers a head: beside it when there is no room above, und
       const where = `${url} ${role} ${width}x${height}`;
       if (!layout) { assert.ok(crownX < 0 || crownX > width, `${where}: no place for the bubble`); continue; }
       drawn++;
-      assert.ok(layout.left >= 2 && layout.top >= 2 && layout.left + layout.size <= width - 2 && layout.top + layout.size <= height - 2, where);
+      assert.ok(layout.left >= 2 && layout.top >= 2 && layout.left + layout.size <= width - 2 && layout.top + layout.height <= height - 2, where);
       assert.ok(layout.size >= 16, where);
       for (const box of [anchor.head, ...(anchor.avoid || [])]) assert.ok(!overlaps(layout, photoBox(box, width, height)), `${where}: the bubble covers a head`);
     }
@@ -177,6 +195,10 @@ test('the registry is reviewed, bound to the exact runtime images and covers eve
       assert.ok(box(anchor.head), `${url} ${role}: the head is not measured`);
       assert.ok(anchor.head[0] < anchor.x && anchor.x < anchor.head[2] && anchor.head[1] <= anchor.y && anchor.y < anchor.head[3], `${url} ${role}`);
       for (const other of anchor.avoid || []) assert.ok(box(other), `${url} ${role}`);
+      // The reviewed side, unless people stand too close on both sides.
+      if (anchor.side === undefined) assert.ok(anchor.avoid?.length, `${url} ${role}: no reviewed side`);
+      else assert.ok(['left', 'right', 'above'].includes(anchor.side), `${url} ${role}`);
+      if (anchor.side === 'left' || anchor.side === 'right') assert.ok(anchor.cy > 0 && anchor.cy < 1, `${url} ${role}`);
     }
     if (photo.people === 0) assert.deepEqual([photo.owner, photo.anchors], [null, {}], url);
     // A photo of one person marks that person when they are a cast member.
@@ -208,12 +230,12 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   const bubble = read('mobile/src/components/SpeakerBubble.tsx');
   assert.doesNotMatch(bubble, /import \{[^}]*\bImage\b[^}]*\} from 'react-native'/, 'teaching-photo-slot counts one Image per photo');
   assert.doesNotMatch(bubble, /<Image\b/);
-  // The talking head comes from the bundled icon font (no native dependency), in outline.
-  assert.match(bubble, /import MaterialCommunityIcons from '@expo\/vector-icons\/MaterialCommunityIcons';/);
-  assert.match(bubble, /<MaterialCommunityIcons name="head-outline"/);
-  // The badge stays still; its sound waves play while the person talks (2026-11-29).
+  // The bubble stays still; its sound bars rise and fall while the person talks, unless the phone
+  // asks for reduced motion (2026-12-21).
   assert.doesNotMatch(bubble, /scale: pulse/);
-  assert.match(bubble, /opacity: speaking \? voice\.interpolate\(/);
+  assert.match(bubble, /const moving = speaking && !reduceMotion;/);
+  assert.match(bubble, /transform: \[\{ scaleY: moving \? barScale\(voice, bar\.phase\) : 1 \}\]/);
+  assert.equal(BUBBLE_BARS.length, 5);
   assert.match(bubble, /Animated\.loop\(Animated\.timing\(voice,/);
   assert.match(bubble, /pointerEvents="none"/);
   const screen = read('mobile/src/screens/LessonScreen.tsx');
@@ -229,4 +251,9 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   const webBubble = read('frontend/components/SpeakerBubble.js');
   assert.match(webBubble, /from '\.\.\/\.\.\/mobile\/src\/speakerBubble'/);
   assert.match(webBubble, /data-side=\{layout\.side\}/);
+  for (const source of [bubble, webBubble]) {
+    assert.match(source, /const VOICE = '#e4572e';/);
+    assert.match(source, /BUBBLE_BARS\.map\(/);
+    assert.match(source, /bubbleTail\(layout\)/);
+  }
 });

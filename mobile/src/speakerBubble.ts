@@ -5,18 +5,20 @@ import type { CourseAudioTurn, LessonCard } from './types';
  * The speaker bubble marks the pictured cast member who is talking, so a line said by someone in
  * the photo is told apart from narration and a first-person line (*This is my older brother.*)
  * points at its speaker (user decisions, 2026-11-12 and 2026-11-28). It also marks a person who is
- * alone in the photo, and it never covers a head: it sits above the head when there is room,
- * otherwise beside it. The photo must still read on its own; the bubble is an app layer, never part
- * of the picture. Web and mobile share these rules.
+ * alone in the photo, and it never covers a head: it sits beside the talker's head, over the
+ * emptier side of the photo (user decision, 2026-12-21). The photo must still read on its own; the
+ * bubble is an app layer, never part of the picture. Web and mobile share these rules.
  */
 /** Left, top, right, bottom. The registry is JSON, so a box is typed as the numbers it holds. */
 export type HeadBox = number[];
 /**
  * `x`, `y` is the crown the bubble points at; `head` is the measured box around the whole head and
  * hair (left, top, right, bottom), which the bubble stays out of, as it stays out of the `avoid`
- * boxes around the other heads in the photo. All are 0..1 of the 3:2 photo.
+ * boxes around the other heads in the photo. `side` is the reviewed empty side of the head (above it
+ * only when both sides hold something the card is about) and `cy` the height of the bubble's centre
+ * beside it. All are 0..1 of the 3:2 photo.
  */
-export type SpeakerAnchor = { x: number; y: number; head?: HeadBox; avoid?: HeadBox[] };
+export type SpeakerAnchor = { x: number; y: number; head?: HeadBox; avoid?: HeadBox[]; side?: 'left' | 'right' | 'above'; cy?: number };
 export type PhotoSpeakerRecord = {
   sha256: string;
   people: number;
@@ -25,8 +27,11 @@ export type PhotoSpeakerRecord = {
   observed: string;
 };
 export type PhotoSpeakerRegistry = { version: number; description: string; photos: Record<string, PhotoSpeakerRecord> };
-/** `side` is where the bubble sits relative to the head; its pointer faces the head. */
-export type BubbleLayout = { left: number; top: number; size: number; pointer: number; side: 'above' | 'left' | 'right' | 'below'; tailX: number };
+/**
+ * `side` is where the bubble sits relative to the head; its tail faces the head. `size` is the
+ * width of the bubble's body, `height` its height, and `pointer` how far the tail reaches out of it.
+ */
+export type BubbleLayout = { left: number; top: number; size: number; height: number; pointer: number; side: 'above' | 'left' | 'right' | 'below'; tailX: number };
 
 /** Lines in these voices are said by a pictured cast member; narration never gets a bubble. */
 export const CAST_SPEAKERS = ['ana', 'luis', 'sofia', 'diego'] as const;
@@ -108,15 +113,18 @@ export function speakerAnchor(imageUrl: string | null | undefined, role: string 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const EDGE = 2;
 const MIN_SIZE = 16;
+/** Below this the sound bars get hard to read, so another place is tried before shrinking further. */
+const CLEAR_SIZE = 24;
+const BODY_ASPECT = 0.79;
 
 /**
  * Places the bubble in a frame that shows the 3:2 photo with a centred cover crop. It never covers
- * a head: it sits above the crown with its pointer down when the frame has room there, otherwise
- * beside the head (on the side nearer the frame edge first) with its pointer toward the head, and
- * it shrinks before it would touch another person's head. When people stand too close for either
- * (Ana between her sisters), it sits under the speaker's chin with its pointer up. Returns null
- * when the crown is cropped away (the centred 4:5 grid cell keeps only the middle 53% of the
- * photo's width) or when no place is free.
+ * a head: it sits beside the talker's head on the reviewed empty side, with its tail toward the
+ * head, or on the other side when the frame has no room there. Only then does it go above the
+ * crown, and it shrinks before it would touch another person's head. When people stand too close
+ * for any of these (Ana between her sisters), it sits under the speaker's chin with its tail up.
+ * Returns null when the crown is cropped away (the centred 4:5 grid cell keeps only the middle 53%
+ * of the photo's width) or when no place is free.
  */
 export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidth: number, frameHeight: number): BubbleLayout | null {
   if (!anchor || !(frameWidth > 0) || !(frameHeight > 0)) return null;
@@ -135,20 +143,57 @@ export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidt
   const headTop = Math.min(y, measuredTop);
   const others = (anchor.avoid ?? []).map(inFrame);
   const gap = Math.max(2, photoHeight * 0.012);
-  const beside: Array<BubbleLayout['side']> = x >= frameWidth / 2 ? ['above', 'right', 'left'] : ['above', 'left', 'right'];
-  const fullSize = Math.round(clamp(frameWidth * 0.1, 20, 32));
-  for (const sides of [beside, ['below'] as Array<BubbleLayout['side']>]) for (let size = fullSize; size >= MIN_SIZE; size -= 2) {
-    const pointer = Math.round(size * 0.24);
-    for (const side of sides) {
-      const vertical = side === 'above' || side === 'below';
-      const left = vertical ? clamp((side === 'above' ? x : (headLeft + headRight) / 2) - size / 2, EDGE, Math.max(EDGE, frameWidth - size - EDGE))
-        : side === 'right' ? headRight + gap + pointer : headLeft - gap - pointer - size;
-      const top = side === 'above' ? headTop - gap - pointer - size : side === 'below' ? headBottom + gap + pointer
-        : clamp(headTop + Math.min(size * 0.5, (headBottom - headTop) * 0.25) - size / 2, EDGE, Math.max(EDGE, frameHeight - size - EDGE));
-      if (left < EDGE || left + size > frameWidth - EDGE || top < EDGE || top + size > frameHeight - EDGE) continue;
-      if (others.some(box => left < box[2] && left + size > box[0] && top < box[3] && top + size > box[1])) continue;
-      return { left, top, size, pointer, side, tailX: side === 'above' ? clamp(x - left, size * 0.3, size * 0.7) : size / 2 };
+  const near = anchor.side && anchor.side !== 'above' ? anchor.side : x >= frameWidth / 2 ? 'right' : 'left';
+  const beside: Array<BubbleLayout['side']> = [near, near === 'right' ? 'left' : 'right'];
+  const reviewed: Array<BubbleLayout['side']> = anchor.side ? [anchor.side] : [];
+  const centre = anchor.cy === undefined ? headTop + (headBottom - headTop) * 0.25 : offsetY + anchor.cy * photoHeight;
+  const fullSize = Math.round(clamp(frameWidth * 0.145, 28, 44));
+
+  const place = (side: BubbleLayout['side'], size: number): BubbleLayout | null => {
+    const height = Math.round(size * BODY_ASPECT);
+    const pointer = Math.round(size * 0.2);
+    const vertical = side === 'above' || side === 'below';
+    const left = vertical ? clamp((side === 'above' ? x : (headLeft + headRight) / 2) - size / 2, EDGE, Math.max(EDGE, frameWidth - size - EDGE))
+      : side === 'right' ? headRight + gap + pointer : headLeft - gap - pointer - size;
+    const top = side === 'above' ? headTop - gap - pointer - height : side === 'below' ? headBottom + gap + pointer
+      : clamp(centre - height / 2, EDGE, Math.max(EDGE, frameHeight - height - pointer - EDGE));
+    if (left < EDGE || left + size > frameWidth - EDGE || top < EDGE || top + height > frameHeight - EDGE) return null;
+    // The tail of a bubble beside the head hangs under its body, so it is kept off other heads too.
+    const bottom = top + height + (vertical ? 0 : pointer);
+    if (others.some(box => left < box[2] && left + size > box[0] && top < box[3] && bottom > box[1])) return null;
+    return { left, top, size, height, pointer, side, tailX: side === 'above' ? clamp(x - left, size * 0.3, size * 0.7) : size / 2 };
+  };
+
+  for (const [sides, from, to] of [[[...reviewed, ...beside], fullSize, CLEAR_SIZE], [['above'], fullSize, CLEAR_SIZE],
+    [[...beside, 'above'], CLEAR_SIZE, MIN_SIZE], [['below'], fullSize, MIN_SIZE]] as Array<[Array<BubbleLayout['side']>, number, number]>) {
+    for (const side of sides) for (let size = from; size >= to; size -= 2) {
+      const layout = place(side, size);
+      if (layout) return layout;
     }
   }
   return null;
+}
+
+/** The sound bars, as fractions of the bubble's width; `phase` is where each starts in the cycle. */
+export const BUBBLE_BARS = [
+  { x: 0.24, width: 0.08, height: 0.21, phase: 0 },
+  { x: 0.37, width: 0.08, height: 0.38, phase: 0.3 },
+  { x: 0.5, width: 0.08, height: 0.52, phase: 0.6 },
+  { x: 0.63, width: 0.08, height: 0.38, phase: 0.9 },
+  { x: 0.76, width: 0.08, height: 0.21, phase: 0.2 },
+];
+
+/**
+ * The tail, from the centre of its base inside the body to its tip, in the body's own coordinates.
+ * Beside a head it leaves the lower corner nearest the talker; above or below it goes straight.
+ */
+export function bubbleTail({ size, height, pointer, side, tailX }: BubbleLayout) {
+  const base = side === 'above' ? { x: tailX, y: height * 0.7 } : side === 'below' ? { x: tailX, y: height * 0.3 }
+    : { x: size * (side === 'right' ? 0.24 : 0.76), y: height * 0.72 };
+  const tip = side === 'above' ? { x: tailX, y: height + pointer } : side === 'below' ? { x: tailX, y: -pointer }
+    : { x: side === 'right' ? -pointer * 0.6 : size + pointer * 0.6, y: height + pointer * 0.7 };
+  const length = Math.hypot(tip.x - base.x, tip.y - base.y);
+  // Degrees clockwise from a tail that hangs straight down.
+  const turn = Math.atan2(base.x - tip.x, tip.y - base.y) * 180 / Math.PI;
+  return { base, tip, length, turn, width: size * 0.34 };
 }
