@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decisions 2026-11-12 and 2026-11-28) marks the pictured cast member who is talking, also when that person is alone in the photo. Each anchor is the crown the bubble points at (`x`, `y`) and the measured box around the whole head and hair (`head`: left, top, right, bottom), which the bubble never covers, with the boxes around the other heads in the photo (`avoid`); all are 0..1 of the complete 3:2 runtime image, bound to the image's sha256. `owner` is the cast member whose own line the photo was made for (the pictured cast member when the photo shows one person); picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A1 photos follow in a later sweep.",
+  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decisions 2026-11-12, 2026-11-28 and 2026-12-21) marks the pictured cast member who is talking, also when that person is alone in the photo. Each anchor is the crown the bubble points at (`x`, `y`) and the measured box around the whole head and hair (`head`: left, top, right, bottom), which the bubble never covers, with the boxes around the other heads in the photo (`avoid`); all are 0..1 of the complete 3:2 runtime image, bound to the image's sha256. `owner` is the cast member whose own line the photo was made for (the pictured cast member when the photo shows one person); picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A1 photos follow in a later sweep. `side` is the reviewed empty side of the head where the bubble sits (above the head only when both sides hold something the card is about) and `cy` the height of its centre there.",
   "photos": {
     "/lesson-assets/a1plus-unit-1-f01-a668117345db103e.webp": {
       "sha256": "a668117345db103e1a0be808cebfaa792f75ff79393f2bae1b1201312d7212be",
@@ -83,7 +83,9 @@
               0.522,
               0.307
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.237
         }
       },
       "observed": "Older sister (left) and Ana (right) in the garden."
@@ -109,7 +111,9 @@
               0.594,
               0.298
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.14
         }
       },
       "observed": "Ana (left) and her younger sister (right) in the garden."
@@ -167,7 +171,9 @@
               0.52,
               0.32
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.117
         }
       },
       "observed": "Older brother (left) and Luis (right) in the living room."
@@ -193,7 +199,9 @@
               0.664,
               0.297
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis (left) and his younger brother (right) in the living room."
@@ -219,7 +227,9 @@
               0.642,
               0.344
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.174
         }
       },
       "observed": "Diego (left) and his brother (right) in a town square in Spain."
@@ -237,7 +247,9 @@
             0.126,
             0.629,
             0.42
-          ]
+          ],
+          "side": "left",
+          "cy": 0.2
         }
       },
       "observed": "Diego alone at his desk at home at night, studying."
@@ -255,7 +267,9 @@
             0.279,
             0.438,
             0.524
-          ]
+          ],
+          "side": "right",
+          "cy": 0.34
         }
       },
       "observed": "Ana alone at a library table at night, studying."
@@ -273,7 +287,9 @@
             0.008,
             0.627,
             0.357
-          ]
+          ],
+          "side": "left",
+          "cy": 0.148
         }
       },
       "observed": "Sofia alone at her desk at home in daylight, working on a laptop."
@@ -291,7 +307,9 @@
             0.106,
             0.46,
             0.433
-          ]
+          ],
+          "side": "left",
+          "cy": 0.188
         }
       },
       "observed": "Luis alone in the driver's seat of an empty city bus."
@@ -317,7 +335,8 @@
               0.532,
               0.448
             ]
-          ]
+          ],
+          "side": "above"
         }
       },
       "observed": "Ana (left) and her aunt (right) in front of a house in Canada."
@@ -343,7 +362,9 @@
               0.509,
               0.371
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.319
         }
       },
       "observed": "Ana (left) and her uncle (right) in front of a house in Mexico."
@@ -369,7 +390,8 @@
               0.81,
               0.316
             ]
-          ]
+          ],
+          "side": "above"
         }
       },
       "observed": "Ana (left) and her cousin (right, partly outside the centered 4:5 crop) at the grandparents' house."
@@ -407,7 +429,8 @@
               0.797,
               0.32
             ]
-          ]
+          ],
+          "side": "above"
         }
       },
       "observed": "Ana (left), the grandmother, the grandfather and the cousin at the grandparents' house."
@@ -425,7 +448,9 @@
             0.253,
             0.444,
             0.378
-          ]
+          ],
+          "side": "left",
+          "cy": 0.284
         }
       },
       "observed": "Ana alone on the porch of her house in the United States."
@@ -443,7 +468,9 @@
             0.078,
             0.52,
             0.249
-          ]
+          ],
+          "side": "left",
+          "cy": 0.121
         }
       },
       "observed": "Luis alone in a doorway (tall)."
@@ -469,7 +496,9 @@
               0.609,
               0.193
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.21
         },
         "luis": {
           "x": 0.568,
@@ -487,7 +516,9 @@
               0.489,
               0.323
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Sofia (left, short) and Luis (right, tall) back to back; only narrated lines use it."
@@ -505,7 +536,9 @@
             0.047,
             0.616,
             0.3
-          ]
+          ],
+          "side": "left",
+          "cy": 0.11
         }
       },
       "observed": "Ana alone in a park, her long hair."
@@ -523,7 +556,9 @@
             0.001,
             0.632,
             0.446
-          ]
+          ],
+          "side": "right",
+          "cy": 0.112
         }
       },
       "observed": "Diego alone in a cafe (beard)."
@@ -562,7 +597,9 @@
             0.033,
             0.63,
             0.446
-          ]
+          ],
+          "side": "left",
+          "cy": 0.136
         }
       },
       "observed": "Luis alone, drinking coffee."
@@ -580,7 +617,9 @@
             0.018,
             0.497,
             0.352
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana alone on a sofa, reading."
@@ -598,7 +637,9 @@
             0.001,
             0.603,
             0.377
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Sofia alone at a desk, writing."
@@ -616,7 +657,9 @@
             0.014,
             0.605,
             0.437
-          ]
+          ],
+          "side": "left",
+          "cy": 0.12
         }
       },
       "observed": "Diego alone, eating an apple."
@@ -642,7 +685,9 @@
               0.746,
               0.54
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.324
         },
         "luis": {
           "x": 0.667,
@@ -660,7 +705,9 @@
               0.412,
               0.553
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.326
         }
       },
       "observed": "Sofia (left) and Luis (right) swimming side by side; Sofia says We swim."
@@ -678,7 +725,9 @@
             0.137,
             0.64,
             0.52
-          ]
+          ],
+          "side": "left",
+          "cy": 0.233
         }
       },
       "observed": "Ana alone, swimming."
@@ -704,7 +753,9 @@
               0.62,
               0.19
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.225
         },
         "luis": {
           "x": 0.583,
@@ -722,7 +773,9 @@
               0.43,
               0.325
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Sofia (left) and Luis (right) running in the park; only narrated lines use it."
@@ -740,7 +793,9 @@
             0.067,
             0.556,
             0.221
-          ]
+          ],
+          "side": "right",
+          "cy": 0.106
         }
       },
       "observed": "Diego alone, running."
@@ -758,7 +813,9 @@
             0.043,
             0.655,
             0.303
-          ]
+          ],
+          "side": "left",
+          "cy": 0.108
         }
       },
       "observed": "Ana alone at her stove at home in the evening, cooking dinner."
@@ -776,7 +833,9 @@
             0.222,
             0.647,
             0.495
-          ]
+          ],
+          "side": "right",
+          "cy": 0.29
         }
       },
       "observed": "Diego alone at a restaurant table in the evening, eating dinner."
@@ -794,7 +853,9 @@
             0.242,
             0.31,
             0.553
-          ]
+          ],
+          "side": "right",
+          "cy": 0.32
         }
       },
       "observed": "Luis alone on his sofa in the evening, watching TV."
@@ -812,7 +873,9 @@
             0.124,
             0.377,
             0.475
-          ]
+          ],
+          "side": "right",
+          "cy": 0.212
         }
       },
       "observed": "Sofia alone in her armchair in the evening, reading; her TV is off."
@@ -830,7 +893,9 @@
             0.083,
             0.578,
             0.309
-          ]
+          ],
+          "side": "right",
+          "cy": 0.14
         }
       },
       "observed": "Luis crouches in the park with his tan dog, which holds its yellow ball."
@@ -848,7 +913,9 @@
             0.021,
             0.705,
             0.306
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Sofia kneels by her sofa beside her cat lying on its round grey bed."
@@ -866,7 +933,9 @@
             0.013,
             0.66,
             0.325
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Diego stands by the birdcage where his parakeet drinks its water."
@@ -884,7 +953,9 @@
             0.023,
             0.692,
             0.307
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana kneels in her garden while her rabbit eats from its blue bowl."
@@ -986,7 +1057,9 @@
             0.051,
             0.608,
             0.424
-          ]
+          ],
+          "side": "left",
+          "cy": 0.144
         }
       },
       "observed": "Luis looks at the watch on his wrist in his kitchen."
@@ -1004,7 +1077,9 @@
             0.021,
             0.708,
             0.411
-          ]
+          ],
+          "side": "left",
+          "cy": 0.118
         }
       },
       "observed": "Diego holds his open wallet in his kitchen."
@@ -1022,7 +1097,9 @@
             0.025,
             0.597,
             0.414
-          ]
+          ],
+          "side": "right",
+          "cy": 0.122
         }
       },
       "observed": "Ana wears headphones on her sofa."
@@ -1040,7 +1117,9 @@
             0.022,
             0.569,
             0.407
-          ]
+          ],
+          "side": "right",
+          "cy": 0.118
         }
       },
       "observed": "Sofia holds a camera in a garden."
@@ -1086,7 +1165,9 @@
             0.062,
             0.675,
             0.344
-          ]
+          ],
+          "side": "right",
+          "cy": 0.133
         }
       },
       "observed": "Luis lifts a dumbbell at the gym, a dumbbell rack and treadmills behind him."
@@ -1104,7 +1185,9 @@
             0.055,
             0.68,
             0.304
-          ]
+          ],
+          "side": "left",
+          "cy": 0.117
         }
       },
       "observed": "Diego puts his cup on his desk in an open-plan office."
@@ -1122,7 +1205,9 @@
             0.224,
             0.544,
             0.352
-          ]
+          ],
+          "side": "right",
+          "cy": 0.294
         }
       },
       "observed": "Sofia walks along a park path between lawns and trees."
@@ -1140,7 +1225,9 @@
             0.081,
             0.503,
             0.23
-          ]
+          ],
+          "side": "left",
+          "cy": 0.118
         }
       },
       "observed": "Ana rides her light-blue bike along a street, a towel in the basket."
@@ -1158,7 +1245,9 @@
             0.147,
             0.657,
             0.32
-          ]
+          ],
+          "side": "left",
+          "cy": 0.268
         }
       },
       "observed": "Diego stands in the open front door of a city bus."
@@ -1176,7 +1265,9 @@
             0.152,
             0.64,
             0.459
-          ]
+          ],
+          "side": "right",
+          "cy": 0.367
         }
       },
       "observed": "Luis drives his red car, a sports bag on the passenger seat."
@@ -1222,7 +1313,9 @@
             0.09,
             0.42,
             0.33
-          ]
+          ],
+          "side": "right",
+          "cy": 0.15
         }
       },
       "observed": "Ana from behind looks down at the red bag on her shoulder and touches it; a blue bag sits on a far chair."
@@ -1240,7 +1333,9 @@
             0.06,
             0.34,
             0.32
-          ]
+          ],
+          "side": "right",
+          "cy": 0.125
         }
       },
       "observed": "Ana from behind, a red bag on her shoulder, points down at a blue bag on a far chair."
@@ -1258,7 +1353,9 @@
             0.08,
             0.36,
             0.33
-          ]
+          ],
+          "side": "left",
+          "cy": 0.143
         }
       },
       "observed": "Ana from behind looks down at the blue bag on her shoulder and touches it; a red bag sits on a far chair."
@@ -1276,7 +1373,9 @@
             0.06,
             0.33,
             0.32
-          ]
+          ],
+          "side": "right",
+          "cy": 0.125
         }
       },
       "observed": "Ana from behind, a blue bag on her shoulder, points down at a red bag on a far chair."
@@ -1294,7 +1393,9 @@
             0.148,
             0.362,
             0.334
-          ]
+          ],
+          "side": "left",
+          "cy": 0.195
         }
       },
       "observed": "Luis from behind looks down at the white bike beside him, a hand on its saddle; a black bike leans on the far wall."
@@ -1312,7 +1413,9 @@
             0.127,
             0.409,
             0.311
-          ]
+          ],
+          "side": "right",
+          "cy": 0.173
         }
       },
       "observed": "Luis from behind, a hand on the white bike's saddle, points down at the black bike on the far wall."
@@ -1330,7 +1433,9 @@
             0.155,
             0.364,
             0.33
-          ]
+          ],
+          "side": "left",
+          "cy": 0.199
         }
       },
       "observed": "Luis from behind looks down at the black bike beside him, a hand on its saddle; a white bike leans on the far wall."
@@ -1348,7 +1453,9 @@
             0.127,
             0.41,
             0.309
-          ]
+          ],
+          "side": "right",
+          "cy": 0.172
         }
       },
       "observed": "Luis from behind, a hand on the black bike's saddle, points down at the white bike on the far wall."
@@ -1366,7 +1473,9 @@
             0.06,
             0.358,
             0.241
-          ]
+          ],
+          "side": "left",
+          "cy": 0.105
         }
       },
       "observed": "Diego from behind, a hand on the green chair beside him, looks down at it; a black chair stands by the far wall."
@@ -1384,7 +1493,9 @@
             0.079,
             0.449,
             0.251
-          ]
+          ],
+          "side": "right",
+          "cy": 0.122
         }
       },
       "observed": "Diego from behind, a hand on the green chair, points down at the black chair by the far wall."
@@ -1430,7 +1541,9 @@
             0.251,
             0.617,
             0.479
-          ]
+          ],
+          "side": "right",
+          "cy": 0.308
         }
       },
       "observed": "Ana stands by the elevator; a large 6 on the wall."
@@ -1448,7 +1561,9 @@
             0.184,
             0.493,
             0.387
-          ]
+          ],
+          "side": "left",
+          "cy": 0.235
         }
       },
       "observed": "Diego stands by the elevator; a large 7 on the wall."
@@ -1466,7 +1581,9 @@
             0.205,
             0.417,
             0.397
-          ]
+          ],
+          "side": "right",
+          "cy": 0.253
         }
       },
       "observed": "Luis stands by the elevator; a large 8 on the wall."
@@ -1484,7 +1601,9 @@
             0.258,
             0.642,
             0.472
-          ]
+          ],
+          "side": "left",
+          "cy": 0.311
         }
       },
       "observed": "Sofia stands by the elevator; a large 9 on the wall."
@@ -1544,7 +1663,9 @@
             0.115,
             0.642,
             0.323
-          ]
+          ],
+          "side": "right",
+          "cy": 0.167
         }
       },
       "observed": "Ana paints a wall purple with a roller."
@@ -1562,7 +1683,9 @@
             0.059,
             0.486,
             0.281
-          ]
+          ],
+          "side": "left",
+          "cy": 0.115
         }
       },
       "observed": "Luis paints a wall yellow with a roller."
@@ -1580,7 +1703,9 @@
             0.119,
             0.628,
             0.319
-          ]
+          ],
+          "side": "left",
+          "cy": 0.169
         }
       },
       "observed": "Sofia paints a wall pink with a roller."
@@ -1598,7 +1723,9 @@
             0.076,
             0.43,
             0.332
-          ]
+          ],
+          "side": "left",
+          "cy": 0.14
         }
       },
       "observed": "Diego paints a wall green with a roller."
@@ -1616,7 +1743,9 @@
             0.017,
             0.48,
             0.384
-          ]
+          ],
+          "side": "right",
+          "cy": 0.109
         }
       },
       "observed": "Sofia holds a red shoe in a shoe store; black shoes beside her."
@@ -1634,7 +1763,9 @@
             0.026,
             0.495,
             0.372
-          ]
+          ],
+          "side": "right",
+          "cy": 0.112
         }
       },
       "observed": "Ana holds green apples at a market stall; red apples beside her."
@@ -1652,7 +1783,9 @@
             0.036,
             0.612,
             0.329
-          ]
+          ],
+          "side": "left",
+          "cy": 0.109
         }
       },
       "observed": "Luis holds one blue book in a bookstore; two red books beside him."
@@ -1670,7 +1803,9 @@
             0.051,
             0.657,
             0.387
-          ]
+          ],
+          "side": "left",
+          "cy": 0.135
         }
       },
       "observed": "Diego holds two white cups; two black cups beside him."
@@ -1737,7 +1872,9 @@
             0.027,
             0.43,
             0.291
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana reaches out to shake hands with the newcomer, whose shoulder shows at the right edge."
@@ -1755,7 +1892,9 @@
             0.075,
             0.704,
             0.385
-          ]
+          ],
+          "side": "left",
+          "cy": 0.152
         }
       },
       "observed": "Diego reaches out to shake hands with the newcomer, whose back shows at the left edge."
@@ -1787,7 +1926,9 @@
               0.116,
               0.329
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         },
         "sofia": {
           "x": 0.81,
@@ -1811,7 +1952,9 @@
               0.116,
               0.329
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.347
         }
       },
       "observed": "Sofia (right) presents Luis (middle), who shakes hands with a newcomer in a light-blue shirt (left edge)."
@@ -1843,7 +1986,9 @@
               0.94,
               0.423
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         },
         "sofia": {
           "x": 0.469,
@@ -1867,7 +2012,9 @@
               0.94,
               0.423
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.24
         }
       },
       "observed": "Luis (left) presents Sofia (middle), who reaches out to the newcomer in a light-blue shirt (right edge)."
@@ -1941,7 +2088,9 @@
             0.165,
             0.523,
             0.272
-          ]
+          ],
+          "side": "right",
+          "cy": 0.192
         }
       },
       "observed": "Ana teaches in an empty classroom; the chalkboard is blank."
@@ -1959,7 +2108,9 @@
             0.037,
             0.615,
             0.331
-          ]
+          ],
+          "side": "right",
+          "cy": 0.111
         }
       },
       "observed": "Sofia in nurse scrubs smooths the sheet of a hospital bed."
@@ -1977,7 +2128,9 @@
             0.197,
             0.424,
             0.442
-          ]
+          ],
+          "side": "left",
+          "cy": 0.197
         }
       },
       "observed": "Luis sits at the wheel of a city bus."
@@ -2072,7 +2225,9 @@
             0.195,
             0.537,
             0.433
-          ]
+          ],
+          "side": "right",
+          "cy": 0.255
         }
       },
       "observed": "Diego sits at a classroom desk, writing in a notebook."
@@ -2090,7 +2245,9 @@
             0.167,
             0.556,
             0.368
-          ]
+          ],
+          "side": "left",
+          "cy": 0.217
         }
       },
       "observed": "Diego stands beside his classroom desk."
@@ -2108,7 +2265,9 @@
             0.115,
             0.532,
             0.469
-          ]
+          ],
+          "side": "right",
+          "cy": 0.204
         }
       },
       "observed": "Sofia writes on a sheet of paper at a classroom desk."
@@ -2126,7 +2285,9 @@
             0.13,
             0.628,
             0.43
-          ]
+          ],
+          "side": "right",
+          "cy": 0.205
         }
       },
       "observed": "Luis eats a sandwich at a classroom desk."
@@ -2144,7 +2305,9 @@
             0.048,
             0.599,
             0.408
-          ]
+          ],
+          "side": "right",
+          "cy": 0.138
         }
       },
       "observed": "Ana uses her phone at a classroom desk."
@@ -2162,7 +2325,9 @@
             0.069,
             0.821,
             0.418
-          ]
+          ],
+          "side": "left",
+          "cy": 0.111
         }
       },
       "observed": "Sofia scribbles with a pencil on the desk; blank paper beside her."
@@ -2180,7 +2345,9 @@
             0.042,
             0.587,
             0.303
-          ]
+          ],
+          "side": "right",
+          "cy": 0.107
         }
       },
       "observed": "Ana holds a light blue bag in a white hallway."
@@ -2198,7 +2365,9 @@
             0.043,
             0.588,
             0.304
-          ]
+          ],
+          "side": "right",
+          "cy": 0.108
         }
       },
       "observed": "Ana holds a dark blue bag in a white hallway."
@@ -2216,7 +2385,9 @@
             0.128,
             0.598,
             0.472
-          ]
+          ],
+          "side": "right",
+          "cy": 0.214
         }
       },
       "observed": "Diego in a light green shirt against a white wall."
@@ -2234,7 +2405,9 @@
             0.122,
             0.599,
             0.472
-          ]
+          ],
+          "side": "right",
+          "cy": 0.209
         }
       },
       "observed": "Diego in a dark green shirt against a white wall."
@@ -2260,7 +2433,9 @@
               0.565,
               0.614
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.117
         }
       },
       "observed": "Luis crouches on a park path behind a light brown dog."
@@ -2278,7 +2453,9 @@
             0.066,
             0.607,
             0.259
-          ]
+          ],
+          "side": "left",
+          "cy": 0.114
         }
       },
       "observed": "Luis crouches on a park path behind a dark brown dog."
@@ -2296,7 +2473,9 @@
             0.13,
             0.647,
             0.415
-          ]
+          ],
+          "side": "left",
+          "cy": 0.201
         }
       },
       "observed": "Luis asks a question in the park."
@@ -2314,7 +2493,9 @@
             0.087,
             0.652,
             0.396
-          ]
+          ],
+          "side": "left",
+          "cy": 0.164
         }
       },
       "observed": "Diego asks a question in the park."
@@ -2332,7 +2513,9 @@
             0.149,
             0.659,
             0.436
-          ]
+          ],
+          "side": "right",
+          "cy": 0.183
         }
       },
       "observed": "Sofia asks a question by the park lake."
@@ -2350,7 +2533,9 @@
             0.203,
             0.546,
             0.446
-          ]
+          ],
+          "side": "right",
+          "cy": 0.264
         }
       },
       "observed": "Ana sits on the park grass with her rabbit Coco on her lap."
@@ -2424,7 +2609,9 @@
             0.292,
             0.552,
             0.425
-          ]
+          ],
+          "side": "right",
+          "cy": 0.325
         }
       },
       "observed": "Ana waves on a park path."
@@ -2484,7 +2671,9 @@
             0.149,
             0.625,
             0.281
-          ]
+          ],
+          "side": "right",
+          "cy": 0.182
         }
       },
       "observed": "Ana stops her bike on a park path."
@@ -2502,7 +2691,9 @@
             0.206,
             0.581,
             0.312
-          ]
+          ],
+          "side": "right",
+          "cy": 0.232
         }
       },
       "observed": "Ana holds a purple kite in the park, in a purple T-shirt."
@@ -2520,7 +2711,9 @@
             0.238,
             0.319,
             0.399
-          ]
+          ],
+          "side": "left",
+          "cy": 0.278
         }
       },
       "observed": "Ana steps out of an elevator by a large 6."
@@ -2623,7 +2816,9 @@
               0.652,
               0.473
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.217
         }
       },
       "observed": "Ana teaches at the front of her classroom; one girl stands by the front desk while four children sit at their desks."
@@ -2641,7 +2836,9 @@
             0.035,
             0.696,
             0.338
-          ]
+          ],
+          "side": "right",
+          "cy": 0.111
         }
       },
       "observed": "Diego paints a landscape at a wooden easel by a window at home."
@@ -2667,7 +2864,9 @@
               0.581,
               0.227
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.249
         },
         "luis": {
           "x": 0.531,
@@ -2685,7 +2884,9 @@
               0.417,
               0.395
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Sofia with a small red handbag and Luis with a big black travel bag stand side by side in a hallway."
@@ -2829,7 +3030,9 @@
             0.005,
             0.531,
             0.18
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "A1 6.5: Ana steps onto a city bus."
@@ -2959,7 +3162,9 @@
             0.001,
             0.75,
             0.359
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Diego in his burgundy shirt stands in a bright hallway holding a grey backpack in front of him by its top strap, smiling at the camera."
@@ -2985,7 +3190,9 @@
               0.7,
               0.334
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "In a hallway by an open front door Ana, holding a dark-blue rolling suitcase, reaches for a dark-red passport that a grey-haired woman in a light-blue cardigan holds out to her."
@@ -3059,7 +3266,9 @@
             0.231,
             0.729,
             0.437
-          ]
+          ],
+          "side": "right",
+          "cy": 0.283
         }
       },
       "observed": "Ana in a summer dress holding a rolled towel stands on the grassy shore of a lake beside a round red no-swimming sign (a crossed-out swimmer)."
@@ -3077,7 +3286,9 @@
             0.136,
             0.501,
             0.356
-          ]
+          ],
+          "side": "left",
+          "cy": 0.191
         }
       },
       "observed": "Ana in her green overshirt holds her light-blue bike on a park path beside a round red no-bikes sign (a crossed-out bicycle)."
@@ -3095,7 +3306,9 @@
             0.186,
             0.678,
             0.498
-          ]
+          ],
+          "side": "right",
+          "cy": 0.223
         }
       },
       "observed": "Sofia in her blue blazer holds up a black camera in a museum room beside a round red no-photos sign (a crossed-out camera)."
@@ -3239,7 +3452,9 @@
             0.228,
             0.382,
             0.379
-          ]
+          ],
+          "side": "left",
+          "cy": 0.266
         }
       },
       "observed": "Ana in her green overshirt steps off a silver train with her dark-blue suitcase into a big glass-roofed station with a city skyline beyond."
@@ -3355,7 +3570,9 @@
             0.174,
             0.398,
             0.323
-          ]
+          ],
+          "side": "left",
+          "cy": 0.174
         }
       },
       "observed": "Luis in his navy T-shirt runs along a sidewalk with a worried face, one arm reaching toward a long city bus pulling away beside him."
@@ -3380,7 +3597,9 @@
             0.256,
             0.54,
             0.406
-          ]
+          ],
+          "side": "right",
+          "cy": 0.256
         }
       },
       "observed": "Diego in his burgundy shirt reads a book alone in a row of empty grey seats at an airport gate; the jet bridge has no airplane."
@@ -3573,7 +3792,9 @@
             0.013,
             0.639,
             0.338
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "A1 4.5: Ana eats toast and drinks coffee at her kitchen table."
@@ -3591,7 +3812,9 @@
             0.057,
             0.546,
             0.374
-          ]
+          ],
+          "side": "left",
+          "cy": 0.136
         }
       },
       "observed": "A1 4.5: Ana brushes her teeth at the bathroom mirror; her reflection shows."
@@ -3609,7 +3832,9 @@
             0.007,
             0.552,
             0.259
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "A1 4.5: Ana pulls on her green overshirt in her bedroom."
@@ -3627,7 +3852,9 @@
             0.119,
             0.64,
             0.346
-          ]
+          ],
+          "side": "left",
+          "cy": 0.176
         }
       },
       "observed": "A1 4.5: Ana stretches on her bed in the morning."
@@ -3645,7 +3872,9 @@
             0.028,
             0.612,
             0.415
-          ]
+          ],
+          "side": "left",
+          "cy": 0.125
         }
       },
       "observed": "A1 4.5: Ana splashes water on her face at the sink."
@@ -3698,7 +3927,8 @@
             0.252,
             0.477,
             0.487
-          ]
+          ],
+          "side": "above"
         }
       },
       "observed": "Luis in a grey T-shirt sits up in bed and stretches both arms in morning light."
@@ -3716,7 +3946,9 @@
             0.001,
             0.632,
             0.291
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Luis brushes his teeth with a blue toothbrush in a white bathroom."
@@ -3734,7 +3966,9 @@
             0.147,
             0.523,
             0.409
-          ]
+          ],
+          "side": "left",
+          "cy": 0.2
         }
       },
       "observed": "Luis bends over a white sink and splashes water on his face."
@@ -3752,7 +3986,9 @@
             0.074,
             0.619,
             0.312
-          ]
+          ],
+          "side": "left",
+          "cy": 0.134
         }
       },
       "observed": "Luis buttons an open light-blue shirt over a grey T-shirt by his bed and open wardrobe."
@@ -3770,7 +4006,9 @@
             0.001,
             0.724,
             0.43
-          ]
+          ],
+          "side": "left",
+          "cy": 0.108
         }
       },
       "observed": "Diego types on a silver laptop at a wooden desk by a window; the screen shows a sunny beach."
@@ -3788,7 +4026,9 @@
             0.006,
             0.72,
             0.432
-          ]
+          ],
+          "side": "left",
+          "cy": 0.113
         }
       },
       "observed": "The same photo of Diego at his laptop with the screen plain black."
@@ -3806,7 +4046,9 @@
             0.303,
             0.413,
             0.562
-          ]
+          ],
+          "side": "left",
+          "cy": 0.368
         }
       },
       "observed": "At night Ana sits on a grey sofa and holds the switch of a tall floor lamp, which is on and lights the room."
@@ -3824,7 +4066,9 @@
             0.291,
             0.421,
             0.571
-          ]
+          ],
+          "side": "left",
+          "cy": 0.361
         }
       },
       "observed": "The same night photo with the floor lamp off and the room dark blue."
@@ -3842,7 +4086,9 @@
             0.222,
             0.326,
             0.556
-          ]
+          ],
+          "side": "right",
+          "cy": 0.305
         }
       },
       "observed": "In the evening Luis points one remote at a TV showing mountains and a lake; a lit tripod lamp stands behind."
@@ -3860,7 +4106,9 @@
             0.221,
             0.327,
             0.557
-          ]
+          ],
+          "side": "right",
+          "cy": 0.305
         }
       },
       "observed": "The same photo of Luis pointing his remote with the TV screen plain black."
@@ -3928,7 +4176,9 @@
               0.782,
               0.393
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.169
         },
         "luis": {
           "x": 0.75,
@@ -3946,7 +4196,9 @@
               0.372,
               0.381
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.158
         }
       },
       "observed": "Ana (left) and Luis (right) talk at a small café table with two white cups."
@@ -4013,7 +4265,9 @@
             0.214,
             0.498,
             0.438
-          ]
+          ],
+          "side": "right",
+          "cy": 0.304
         }
       },
       "observed": "Ana crouches and finds a grey cat under a wooden table."
@@ -4031,7 +4285,9 @@
             0.015,
             0.548,
             0.294
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana kneels and finds her phone under the bed."
@@ -4056,7 +4312,9 @@
             0.054,
             0.449,
             0.322
-          ]
+          ],
+          "side": "right",
+          "cy": 0.121
         }
       },
       "observed": "Ana gives a blue book to a friend with short blond hair, seen from behind."
@@ -4074,7 +4332,9 @@
             0.013,
             0.706,
             0.307
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana cooks scrambled eggs in a pan for breakfast in her kitchen."
@@ -4092,7 +4352,9 @@
             0.011,
             0.74,
             0.337
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana types at a desktop computer at a wooden desk."
@@ -4118,7 +4380,9 @@
               0.78,
               0.388
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.176
         },
         "luis": {
           "x": 0.75,
@@ -4136,7 +4400,9 @@
               0.375,
               0.386
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.157
         }
       },
       "observed": "Ana (left) and Luis (right) talk at a small café table with two white cups; Ana gives a thumb up."
@@ -4162,7 +4428,9 @@
               0.783,
               0.384
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.215
         },
         "luis": {
           "x": 0.75,
@@ -4180,7 +4448,9 @@
               0.372,
               0.385
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.164
         }
       },
       "observed": "Ana (left) and Luis (right) talk at a small café table with two white cups; Ana gives a thumb down."
@@ -4219,7 +4489,9 @@
             0.001,
             0.551,
             0.179
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana leaves her house through the front door with her bag."
@@ -4237,7 +4509,9 @@
             0.035,
             0.414,
             0.182
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana walks into her house through the front door, her back to the camera."
@@ -4255,7 +4529,9 @@
             0.001,
             0.62,
             0.285
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana sits down at her office desk and opens her laptop."
@@ -4273,7 +4549,9 @@
             0.002,
             0.61,
             0.241
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana stands at her office desk with her bag and closes her laptop."
@@ -4299,7 +4577,9 @@
               0.766,
               0.377
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.128
         },
         "ana": {
           "x": 0.74,
@@ -4309,7 +4589,9 @@
             0.095,
             0.794,
             0.377
-          ]
+          ],
+          "side": "left",
+          "cy": 0.129
         }
       },
       "observed": "Luis (left) and Ana (right) talk at a kitchen table."
@@ -4327,7 +4609,9 @@
             0.001,
             0.639,
             0.278
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis stands at his office desk with his backpack and closes his laptop."
@@ -4345,7 +4629,9 @@
             0.022,
             0.55,
             0.205
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Luis walks out of his brick house with his backpack."
@@ -4363,7 +4649,9 @@
             0.066,
             0.576,
             0.282
-          ]
+          ],
+          "side": "left",
+          "cy": 0.12
         }
       },
       "observed": "Luis works at his laptop at an office desk."
@@ -4381,7 +4669,9 @@
             0.033,
             0.602,
             0.193
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis walks into his brick house with his backpack, his back to the camera."
@@ -4399,7 +4689,9 @@
             0.165,
             0.647,
             0.536
-          ]
+          ],
+          "side": "right",
+          "cy": 0.258
         }
       },
       "observed": "A1 4.14's photo of Ana alone at her birthday cake in a party hat."
@@ -4417,7 +4709,9 @@
             0.219,
             0.603,
             0.528
-          ]
+          ],
+          "side": "left",
+          "cy": 0.296
         }
       },
       "observed": "Luis (short dark curly hair, clean-shaven, navy T-shirt) sits alone at a wooden table in a bright kitchen in a kraft party hat and smiles down at a white cake with six lit thin candles; red, yellow and light-blue balloons float behind him."
@@ -4435,7 +4729,9 @@
             0.188,
             0.588,
             0.517
-          ]
+          ],
+          "side": "left",
+          "cy": 0.27
         }
       },
       "observed": "Sofia (dark curly shoulder-length hair, warm brown skin, blue blazer over a white blouse) sits alone at a wooden table by bright windows in a kraft party hat and smiles at a white cake with lit thin candles; yellow, red and blue balloons behind her."
@@ -4453,7 +4749,9 @@
             0.268,
             0.61,
             0.572
-          ]
+          ],
+          "side": "right",
+          "cy": 0.344
         }
       },
       "observed": "Diego (dark curly hair, short full beard, burgundy button shirt) sits alone at a wooden table in a bright room in a kraft party hat and smiles at a white cake with six lit thin candles; red, yellow and blue balloons float behind him."
@@ -4471,7 +4769,9 @@
             0.058,
             0.588,
             0.214
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana (long dark wavy hair, grey T-shirt, jeans) paints a bedroom wall light blue with a long-handled roller; the top of the wall is blue and the bottom still white; a paint tray stands on a sheet on the floor; the bed is covered with a white sheet and a small wardrobe stands behind it."
@@ -4489,7 +4789,9 @@
             0.017,
             0.638,
             0.239
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis (short dark curly hair, navy T-shirt) washes a silver car with a blue sponge in a parking area in front of an apartment building; soap foam covers the hood and windshield and a red bucket stands by his feet; no number plate shows."
@@ -4626,7 +4928,9 @@
             0.018,
             0.616,
             0.424
-          ]
+          ],
+          "side": "left",
+          "cy": 0.119
         }
       },
       "observed": "Diego with a big bowl of fruit."
@@ -4644,7 +4948,9 @@
             0.026,
             0.708,
             0.384
-          ]
+          ],
+          "side": "right",
+          "cy": 0.115
         }
       },
       "observed": "Ana with a small bowl of strawberries."
@@ -4662,7 +4968,9 @@
             0.03,
             0.6,
             0.38
-          ]
+          ],
+          "side": "left",
+          "cy": 0.117
         }
       },
       "observed": "Luis with a basket full of strawberries."
@@ -4680,7 +4988,9 @@
             0.001,
             0.624,
             0.368
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Sofia eats a little rice."
@@ -4698,7 +5008,9 @@
             0.047,
             0.643,
             0.42
-          ]
+          ],
+          "side": "left",
+          "cy": 0.14
         }
       },
       "observed": "Luis eats a huge bowl of pasta."
@@ -4716,7 +5028,9 @@
             0.111,
             0.629,
             0.425
-          ]
+          ],
+          "side": "left",
+          "cy": 0.19
         }
       },
       "observed": "Diego drinks coffee after breakfast."
@@ -4734,7 +5048,9 @@
             0.291,
             0.573,
             0.401
-          ]
+          ],
+          "side": "left",
+          "cy": 0.319
         }
       },
       "observed": "Sofia runs in the park."
@@ -4780,7 +5096,9 @@
             0.001,
             0.659,
             0.378
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana looks at her sandwich."
@@ -5065,7 +5383,9 @@
               0.773,
               0.436
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         },
         "luis": {
           "x": 0.76,
@@ -5083,7 +5403,9 @@
               0.338,
               0.259
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.252
         }
       },
       "observed": "Ana holds out a cup of tea; Luis takes it."
@@ -5109,7 +5431,9 @@
               0.713,
               0.365
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.109
         },
         "diego": {
           "x": 0.69,
@@ -5127,7 +5451,9 @@
               0.445,
               0.361
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana holds out a mug of coffee; Diego raises an open hand."
@@ -5153,7 +5479,9 @@
               0.678,
               0.191
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.385
         },
         "luis": {
           "x": 0.65,
@@ -5171,7 +5499,9 @@
               0.347,
               0.491
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis holds out a mug of hot chocolate; Sofia raises an open hand."
@@ -5204,7 +5534,9 @@
               0.753,
               0.461
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.259
         },
         "sofia": {
           "x": 0.783,
@@ -5222,7 +5554,9 @@
               0.38,
               0.42
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.309
         }
       },
       "observed": "Diego holds out a glass of juice; Sofia takes it."
@@ -5248,7 +5582,9 @@
               0.788,
               0.488
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.134
         },
         "ana": {
           "x": 0.8,
@@ -5266,7 +5602,9 @@
               0.416,
               0.387
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.259
         }
       },
       "observed": "Luis holds out a glass of water; Ana raises an open hand."
@@ -5319,7 +5657,9 @@
             0.026,
             0.692,
             0.364
-          ]
+          ],
+          "side": "left",
+          "cy": 0.11
         }
       },
       "observed": "Diego asks at a market stall."
@@ -5337,7 +5677,9 @@
             0.096,
             0.487,
             0.341
-          ]
+          ],
+          "side": "right",
+          "cy": 0.157
         }
       },
       "observed": "Luis orders a sandwich at a café counter."
@@ -5355,7 +5697,9 @@
             0.024,
             0.632,
             0.305
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana at a café counter with tea."
@@ -5373,7 +5717,9 @@
             0.039,
             0.519,
             0.384
-          ]
+          ],
+          "side": "left",
+          "cy": 0.125
         }
       },
       "observed": "Sofia at a café counter with juice."
@@ -5391,7 +5737,9 @@
             0.083,
             0.701,
             0.387
-          ]
+          ],
+          "side": "right",
+          "cy": 0.159
         }
       },
       "observed": "Diego at a café counter with cake."
@@ -5409,7 +5757,9 @@
             0.047,
             0.569,
             0.34
-          ]
+          ],
+          "side": "right",
+          "cy": 0.12
         }
       },
       "observed": "Ana finishes shopping at a stall."
@@ -5427,7 +5777,9 @@
             0.06,
             0.658,
             0.349
-          ]
+          ],
+          "side": "left",
+          "cy": 0.132
         }
       },
       "observed": "Luis points at bananas at a stall."
@@ -5453,7 +5805,9 @@
               0.713,
               0.335
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.21
         },
         "luis": {
           "x": 0.633,
@@ -5471,7 +5825,9 @@
               0.43,
               0.404
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.115
         }
       },
       "observed": "Ana and Luis both enjoy strawberries."
@@ -5515,7 +5871,9 @@
               0.375,
               0.502
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.233
         }
       },
       "observed": "Sofia and Diego both push away fish."
@@ -5541,7 +5899,9 @@
               0.745,
               0.469
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.267
         },
         "diego": {
           "x": 0.675,
@@ -5559,7 +5919,9 @@
               0.414,
               0.442
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.267
         }
       },
       "observed": "Ana and Diego both enjoy coffee."
@@ -5585,7 +5947,9 @@
               0.723,
               0.48
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.37
         },
         "luis": {
           "x": 0.667,
@@ -5603,7 +5967,9 @@
               0.361,
               0.522
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.334
         }
       },
       "observed": "Sofia and Luis both push away milk."
@@ -5629,7 +5995,9 @@
               0.79,
               0.387
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.303
         },
         "luis": {
           "x": 0.765,
@@ -5647,7 +6015,9 @@
               0.24,
               0.464
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.194
         }
       },
       "observed": "Ana passes Luis the salt."
@@ -5673,7 +6043,9 @@
               0.793,
               0.45
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.231
         },
         "diego": {
           "x": 0.8,
@@ -5691,7 +6063,9 @@
               0.303,
               0.442
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.251
         }
       },
       "observed": "Sofia passes Diego the sugar."
@@ -5717,7 +6091,9 @@
               0.791,
               0.459
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.266
         },
         "ana": {
           "x": 0.79,
@@ -5735,7 +6111,9 @@
               0.357,
               0.444
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.294
         }
       },
       "observed": "Diego passes Ana the water."
@@ -5768,7 +6146,9 @@
               0.815,
               0.402
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.2
         },
         "diego": {
           "x": 0.8,
@@ -5786,7 +6166,9 @@
               0.291,
               0.409
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.174
         }
       },
       "observed": "Sofia offers Diego a piece of cake."
@@ -5812,7 +6194,9 @@
               0.815,
               0.525
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.313
         },
         "sofia": {
           "x": 0.81,
@@ -5830,7 +6214,9 @@
               0.306,
               0.475
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.341
         }
       },
       "observed": "Luis passes Sofia the bread."
@@ -5932,7 +6318,9 @@
             0.034,
             0.623,
             0.37
-          ]
+          ],
+          "side": "left",
+          "cy": 0.168
         }
       },
       "observed": "Ana at the fridge with an empty milk bottle."
@@ -5950,7 +6338,9 @@
             0.108,
             0.598,
             0.354
-          ]
+          ],
+          "side": "left",
+          "cy": 0.169
         }
       },
       "observed": "Luis after a run with a water bottle."
@@ -5968,7 +6358,9 @@
             0.003,
             0.756,
             0.38
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Diego points at a sandwich in a café."
@@ -5986,7 +6378,9 @@
             0.001,
             0.708,
             0.296
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Sofia ready to cook dinner."
@@ -6004,7 +6398,9 @@
             0.054,
             0.429,
             0.379
-          ]
+          ],
+          "side": "right",
+          "cy": 0.135
         }
       },
       "observed": "Luis points at a cake in a bakery window."
@@ -6050,7 +6446,9 @@
             0.026,
             0.719,
             0.353
-          ]
+          ],
+          "side": "left",
+          "cy": 0.108
         }
       },
       "observed": "Ana eats lunch at work."
@@ -6068,7 +6466,9 @@
             0.002,
             0.666,
             0.225
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana washes her hands before dinner."
@@ -6086,7 +6486,9 @@
             0.023,
             0.571,
             0.266
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis cooks dinner at the stove."
@@ -6104,7 +6506,9 @@
             0.131,
             0.62,
             0.353
-          ]
+          ],
+          "side": "right",
+          "cy": 0.186
         }
       },
       "observed": "Luis cleans the table after dinner."
@@ -6122,7 +6526,9 @@
             0.054,
             0.393,
             0.331
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana reads after dinner."
@@ -6302,7 +6708,9 @@
               0.767,
               0.294
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana (left, olive overshirt) asks a woman in a burgundy jacket for help at a bus stop, puzzled."
@@ -6328,7 +6736,9 @@
               0.884,
               0.302
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana (left, olive overshirt) asks a man behind a station ticket counter, puzzled."
@@ -6479,7 +6889,9 @@
             0.428,
             0.58,
             0.637
-          ]
+          ],
+          "side": "right",
+          "cy": 0.543
         }
       },
       "observed": "Ana alone with a birthday cake under spring blossom."
@@ -6497,7 +6909,9 @@
             0.024,
             0.617,
             0.382
-          ]
+          ],
+          "side": "right",
+          "cy": 0.113
         }
       },
       "observed": "Luis alone with a birthday cake on a summer beach."
@@ -6515,7 +6929,9 @@
             0.216,
             0.635,
             0.544
-          ]
+          ],
+          "side": "left",
+          "cy": 0.298
         }
       },
       "observed": "Sofia alone with a birthday cake in a fall park."
@@ -6533,7 +6949,9 @@
             0.008,
             0.581,
             0.378
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Diego alone with a birthday cake by a snowy window."
@@ -6551,7 +6969,9 @@
             0.005,
             0.548,
             0.263
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis alone in a long-sleeved black jacket in front of an apartment building."
@@ -6569,7 +6989,9 @@
             0.069,
             0.561,
             0.238
-          ]
+          ],
+          "side": "left",
+          "cy": 0.111
         }
       },
       "observed": "Sofia alone in a blue dress in a garden."
@@ -6587,7 +7009,9 @@
             0.214,
             0.549,
             0.352
-          ]
+          ],
+          "side": "left",
+          "cy": 0.248
         }
       },
       "observed": "Ana alone in a green skirt on a tree-lined street."
@@ -6605,7 +7029,9 @@
             0.001,
             0.543,
             0.189
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Diego alone in a red shirt in a living room."
@@ -6623,7 +7049,9 @@
             0.055,
             0.567,
             0.298
-          ]
+          ],
+          "side": "left",
+          "cy": 0.116
         }
       },
       "observed": "Sofia alone hitting a tennis ball on a clay court."
@@ -6641,7 +7069,9 @@
             0.115,
             0.539,
             0.324
-          ]
+          ],
+          "side": "left",
+          "cy": 0.23
         }
       },
       "observed": "Luis alone sitting on a tennis court among missed balls."
@@ -6659,7 +7089,9 @@
             0.001,
             0.743,
             0.465
-          ]
+          ],
+          "side": "left",
+          "cy": 0.117
         }
       },
       "observed": "Sofia alone at her desk pressing her head in pain."
@@ -6677,7 +7109,9 @@
             0.078,
             0.605,
             0.291
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Luis alone on a park bench holding both bare feet."
@@ -6695,7 +7129,9 @@
             0.029,
             0.577,
             0.317
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Diego alone on park grass holding his legs after a run."
@@ -6713,7 +7149,9 @@
             0.048,
             0.52,
             0.377
-          ]
+          ],
+          "side": "left",
+          "cy": 0.13
         }
       },
       "observed": "Ana alone at a laptop pressing her closed eyes."
@@ -6731,7 +7169,9 @@
             0.146,
             0.663,
             0.443
-          ]
+          ],
+          "side": "left",
+          "cy": 0.22
         }
       },
       "observed": "Sofia invites a guest (shoulder and cheek at the right edge) into her party at her door."
@@ -6749,7 +7189,9 @@
             0.042,
             0.652,
             0.392
-          ]
+          ],
+          "side": "right",
+          "cy": 0.13
         }
       },
       "observed": "Luis alone on a sidewalk, delighted, hand on his chest."
@@ -6767,7 +7209,9 @@
             0.188,
             0.602,
             0.446
-          ]
+          ],
+          "side": "left",
+          "cy": 0.219
         }
       },
       "observed": "Diego alone at a desk buried in papers, apologetic."
@@ -6785,7 +7229,9 @@
             0.08,
             0.647,
             0.265
-          ]
+          ],
+          "side": "left",
+          "cy": 0.126
         }
       },
       "observed": "Sofia alone at her door pulling on a red coat; snow outside."
@@ -6803,7 +7249,9 @@
             0.001,
             0.4,
             0.295
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Diego alone in hot sun pulling off a heavy jacket."
@@ -6821,7 +7269,9 @@
             0.057,
             0.549,
             0.361
-          ]
+          ],
+          "side": "right",
+          "cy": 0.133
         }
       },
       "observed": "Ana alone on a snowy street pulling on a red glove."
@@ -6839,7 +7289,9 @@
             0.035,
             0.7,
             0.233
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis alone on a bench by his door in the rain, pulling at a boot."
@@ -6857,7 +7309,9 @@
             0.022,
             0.509,
             0.354
-          ]
+          ],
+          "side": "right",
+          "cy": 0.105
         }
       },
       "observed": "Luis alone by his window with a mug, watching heavy rain."
@@ -6875,7 +7329,9 @@
             0.238,
             0.609,
             0.448
-          ]
+          ],
+          "side": "left",
+          "cy": 0.29
         }
       },
       "observed": "Ana alone in a park while snow falls."
@@ -6893,7 +7349,9 @@
             0.096,
             0.58,
             0.443
-          ]
+          ],
+          "side": "left",
+          "cy": 0.183
         }
       },
       "observed": "Luis alone on his sofa pressing his stomach."
@@ -6911,7 +7369,9 @@
             0.041,
             0.576,
             0.415
-          ]
+          ],
+          "side": "left",
+          "cy": 0.135
         }
       },
       "observed": "Diego alone coughing into his elbow in his kitchen."
@@ -6929,7 +7389,9 @@
             0.044,
             0.806,
             0.4
-          ]
+          ],
+          "side": "right",
+          "cy": 0.133
         }
       },
       "observed": "Ana alone in bed with a fever and a thermometer."
@@ -7052,7 +7514,9 @@
             0.054,
             0.54,
             0.208
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Sofia alone running on a park path and drinking water."
@@ -7070,7 +7534,9 @@
             0.011,
             0.665,
             0.308
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Diego alone kneeling by his sick dog."
@@ -7229,7 +7695,9 @@
               0.79,
               0.315
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.131
         },
         "luis": {
           "x": 0.76,
@@ -7247,7 +7715,9 @@
               0.312,
               0.344
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana holds out a glass cup of tea; Luis takes it."
@@ -7273,7 +7743,9 @@
               0.72,
               0.371
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.162
         },
         "diego": {
           "x": 0.7,
@@ -7291,7 +7763,9 @@
               0.425,
               0.377
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.138
         }
       },
       "observed": "Ana holds out black coffee; Diego raises a hand."
@@ -7317,7 +7791,9 @@
               0.804,
               0.416
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.104
         },
         "luis": {
           "x": 0.77,
@@ -7335,7 +7811,9 @@
               0.416,
               0.356
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.171
         }
       },
       "observed": "Sofia holds out lemonade; Luis takes it."
@@ -7368,7 +7846,9 @@
               0.711,
               0.383
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.113
         },
         "ana": {
           "x": 0.66,
@@ -7386,7 +7866,9 @@
               0.44,
               0.333
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.297
         }
       },
       "observed": "Luis holds out water; Ana raises an open hand."
@@ -7412,7 +7894,9 @@
               0.792,
               0.383
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.125
         },
         "sofia": {
           "x": 0.76,
@@ -7462,7 +7946,9 @@
             0.072,
             0.588,
             0.424
-          ]
+          ],
+          "side": "left",
+          "cy": 0.16
         }
       },
       "observed": "Diego calls for the menu at an empty table."
@@ -7480,7 +7966,9 @@
             0.001,
             0.638,
             0.388
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Sofia asks for the bill with her wallet out."
@@ -7498,7 +7986,9 @@
             0.038,
             0.585,
             0.402
-          ]
+          ],
+          "side": "left",
+          "cy": 0.129
         }
       },
       "observed": "Luis at the counter with a lemonade."
@@ -7516,7 +8006,9 @@
             0.001,
             0.593,
             0.362
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Luis points at bananas at a stall."
@@ -7534,7 +8026,9 @@
             0.001,
             0.497,
             0.325
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Diego points at apples at a stall."
@@ -7552,7 +8046,9 @@
             0.001,
             0.483,
             0.349
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Luis holds bananas and points at oranges."
@@ -7570,7 +8066,9 @@
             0.001,
             0.756,
             0.279
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana points at lemons at a stall."
@@ -7596,7 +8094,9 @@
               0.701,
               0.391
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.234
         },
         "luis": {
           "x": 0.61,
@@ -7614,7 +8114,9 @@
               0.454,
               0.455
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.159
         }
       },
       "observed": "Ana and Luis both enjoy strawberries."
@@ -7640,7 +8142,9 @@
               0.727,
               0.4
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.249
         },
         "luis": {
           "x": 0.64,
@@ -7658,7 +8162,9 @@
               0.408,
               0.487
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.136
         }
       },
       "observed": "Sofia and Luis both push away milk."
@@ -7684,7 +8190,9 @@
               0.812,
               0.403
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.216
         },
         "luis": {
           "x": 0.77,
@@ -7702,7 +8210,9 @@
               0.284,
               0.409
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.18
         }
       },
       "observed": "Ana passes Luis the salt shaker."
@@ -7728,7 +8238,9 @@
               0.788,
               0.465
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.214
         },
         "diego": {
           "x": 0.77,
@@ -7746,7 +8258,9 @@
               0.333,
               0.467
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.227
         }
       },
       "observed": "Sofia passes Diego the sugar bowl."
@@ -7772,7 +8286,9 @@
               0.807,
               0.527
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.12
         },
         "sofia": {
           "x": 0.82,
@@ -7790,7 +8306,9 @@
               0.322,
               0.478
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.12
         }
       },
       "observed": "Luis passes Sofia the bread basket."
@@ -7816,7 +8334,9 @@
               0.857,
               0.365
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.122
         },
         "ana": {
           "x": 0.86,
@@ -7834,7 +8354,9 @@
               0.285,
               0.367
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.159
         }
       },
       "observed": "Diego passes Ana the butter dish."
@@ -7881,7 +8403,9 @@
               0.83,
               0.351
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.108
         },
         "ana": {
           "x": 0.86,
@@ -7899,7 +8423,9 @@
               0.318,
               0.323
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.123
         }
       },
       "observed": "Luis passes Ana a fork across the table."
@@ -7925,7 +8451,9 @@
               0.813,
               0.485
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.241
         },
         "diego": {
           "x": 0.8,
@@ -7943,7 +8471,9 @@
               0.315,
               0.485
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.251
         }
       },
       "observed": "Sofia passes Diego a soup spoon."
@@ -7969,7 +8499,9 @@
               0.866,
               0.347
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.185
         },
         "luis": {
           "x": 0.82,
@@ -7987,7 +8519,9 @@
               0.259,
               0.376
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.147
         }
       },
       "observed": "Ana passes Luis a table knife."
@@ -8096,7 +8630,9 @@
             0.001,
             0.597,
             0.392
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Sofia (curly dark hair, warm brown skin, blue blazer over a white blouse) stands in a bright shoe store and holds up red shoes in both hands, two in each hand; shelves of shoes and two blurred shoppers behind her."
@@ -8114,7 +8650,9 @@
             0.001,
             0.551,
             0.294
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana (long dark wavy hair, sage-green overshirt over a white top) fries sunny-side-up eggs in a black pan on her stove, holding a spatula; separate round yolks are clearly visible."
@@ -8132,7 +8670,9 @@
             0.028,
             0.494,
             0.366
-          ]
+          ],
+          "side": "right",
+          "cy": 0.112
         }
       },
       "observed": "Sofia holds a pair of red shoes, one in each hand, in a shoe store; a pair of black shoes beside her."
@@ -8150,7 +8690,9 @@
             0.019,
             0.584,
             0.378
-          ]
+          ],
+          "side": "left",
+          "cy": 0.15
         }
       },
       "observed": "Ana alone, fists raised, behind a birthday cake with balloons."
@@ -8168,7 +8710,9 @@
             0.001,
             0.609,
             0.318
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Luis alone in a blue T-shirt in a park."
@@ -8186,7 +8730,9 @@
             0.043,
             0.559,
             0.209
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana alone in jeans and a white T-shirt on a street."
@@ -8204,7 +8750,9 @@
             0.071,
             0.569,
             0.339
-          ]
+          ],
+          "side": "right",
+          "cy": 0.138
         }
       },
       "observed": "Diego alone, soaked, in heavy rain with no umbrella."
@@ -8222,7 +8770,9 @@
             0.408,
             0.584,
             0.566
-          ]
+          ],
+          "side": "right",
+          "cy": 0.45
         }
       },
       "observed": "Luis alone, jumping to the hoop with the basketball on the rim."
@@ -8240,7 +8790,9 @@
             0.021,
             0.511,
             0.304
-          ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Ana alone playing an upright piano."
@@ -8265,7 +8817,9 @@
             0.038,
             0.471,
             0.346
-          ]
+          ],
+          "side": "left",
+          "cy": 0.115
         }
       },
       "observed": "Luis in his navy T-shirt walks through a bright airport hall seen from the side, a large grey backpack on his back, turning to smile at the camera; rows of empty seats behind and one small blurred yellow sign with nothing readable."
@@ -8283,7 +8837,9 @@
             0.124,
             0.552,
             0.27
-          ]
+          ],
+          "side": "left",
+          "cy": 0.161
         }
       },
       "observed": "Ana in her sage-green overshirt and jeans steps from the platform up into the open door of a silver train, lifting her dark-blue suitcase with one hand, seen from the side."
@@ -8386,7 +8942,9 @@
               0.29,
               0.156
             ]
-          ]
+          ],
+          "side": "right",
+          "cy": 0.251
         }
       },
       "observed": "Change panel: Diego standing beside his desk (muted, left), an arrow, then Diego seated at the same desk (right)."
@@ -8412,7 +8970,9 @@
               0.25,
               0.391
             ]
-          ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Change panel: Diego seated at his desk (muted, left), an arrow, then Diego standing beside the same desk (right)."
