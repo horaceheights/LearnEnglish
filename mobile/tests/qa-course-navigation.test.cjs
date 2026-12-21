@@ -27,7 +27,7 @@ const modules = {
     useEffect: fn => { if (initial) effects.push(fn); },
   },
   'react/jsx-runtime': require('react/jsx-runtime'),
-  'react-native': { ...Object.fromEntries(['ActivityIndicator','FlatList','Pressable','ScrollView','Text','View'].map(n => [n,n])),
+  'react-native': { ...Object.fromEntries(['ActivityIndicator','FlatList','Modal','Pressable','ScrollView','Text','View'].map(n => [n,n])),
     StyleSheet: { create: s => s }, BackHandler: { addEventListener: () => ({ remove() {} }) } },
   'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
   '@react-native-async-storage/async-storage': { __esModule: true, default: {
@@ -47,12 +47,21 @@ function walk(node, predicate) {
 }
 const label = (tree, value) => walk(tree, n => n.props?.accessibilityLabel === value)[0];
 const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+// Dropdown pickers (2026-12-20): options exist only while their list is open.
+const open = name => { label(render(), `Elegir ${name}`).props.onPress(); return render(); };
+const closed = () => assert.equal(walk(render(), n => n.type === 'Modal')[0].props.visible, false, 'Choosing an option closes its list.');
 (async () => {
   render(); effects.forEach(fn => fn()); await settle();
   let tree = render();
+  assert.equal(label(tree, 'Curso A1'), undefined, 'Course options stay hidden until the dropdown opens.');
+  assert.equal(walk(tree, n => n.type === 'Pressable' && /^Elegir /.test(n.props?.accessibilityLabel || '')).length, 4,
+    'Course, unit, lesson and stage are four dropdowns (help language needs its handler).');
+  tree = open('curso');
   assert.ok(label(tree, 'Curso A1')); assert.ok(label(tree, 'Curso A1+'));
-  label(tree, 'Curso A1+').props.onPress(); await settle(); tree = render();
-  assert.equal(label(tree, 'Curso A1+').props.accessibilityState.selected, true);
+  label(tree, 'Curso A1+').props.onPress(); await settle(); closed();
+  assert.equal(label(render(), 'Elegir curso').props.accessibilityValue.text, 'A1+');
+  assert.equal(label(open('curso'), 'Curso A1+').props.accessibilityState.selected, true);
+  tree = open('lección');
   const lessonButtons = walk(tree, n => n.type === 'Pressable' && /^1\.\d+\./.test(n.props?.accessibilityLabel || ''));
   assert.equal(lessonButtons.length, 13, 'A1+ must expose all thirteen lessons without A1 unit-number collisions.');
   for (const [position, button] of lessonButtons.entries()) {
@@ -62,20 +71,21 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 0));
     lessonList.props.renderItem({ item: lessonList.props.data[0] }).props.onPress();
     assert.equal(opened[0], catalogs.find(course => course.id === 'a1-plus').lessonIds[position]);
   }
-  label(tree, 'Curso A1+').props.onPress(); await settle(); tree = render();
+  label(open('curso'), 'Curso A1+').props.onPress(); await settle(); tree = render();
   const list = walk(tree, n => n.type === 'FlatList')[0];
   assert.ok(list.props.data.length);
   const item = list.props.data[0];
   list.props.renderItem({ item }).props.onPress();
   assert.equal(opened[0], 'a1plus-unit-1-lesson-1-1');
   assert.equal(JSON.parse(stored).lessonId, opened[0]);
-  label(tree, 'Curso A1').props.onPress(); await settle(); tree = render();
-  assert.equal(label(tree, 'Curso A1').props.accessibilityState.selected, true);
+  label(open('curso'), 'Curso A1').props.onPress(); await settle();
+  assert.equal(label(open('curso'), 'Curso A1').props.accessibilityState.selected, true);
+  tree = open('unidad');
   assert.equal(walk(tree, n => n.type === 'Pressable' && /^Unidad /.test(n.props?.accessibilityLabel || '')).length, 7);
   // A saved A1+ location must restore both the course tab and the exact card.
   stored = JSON.stringify({ lessonId: 'a1plus-unit-1-lesson-1-1', cardIndex: 16 });
   state.length = 0; effects.length = 0; initial = true; render(); effects.forEach(fn => fn()); await settle();
-  tree = render(); assert.equal(label(tree, 'Curso A1+').props.accessibilityState.selected, true);
+  assert.equal(label(open('curso'), 'Curso A1+').props.accessibilityState.selected, true); tree = render();
   const restored = walk(tree, n => n.type === 'FlatList')[0];
   const target = restored.props.data.find(row => row.index === 16);
   assert.ok(target, 'Restored QA must expose the reported listening card.');
