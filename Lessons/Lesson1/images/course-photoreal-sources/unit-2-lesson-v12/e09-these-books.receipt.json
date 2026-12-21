@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "153a45ca-5c1c-4da2-bdcf-8df0058484d1",
+  "asset_id": "e09-these-books",
+  "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+  "started_at": "2026-12-20T23:07:26.885565+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nAt the back of the long wooden table, far away in the upper middle of the photo, lie two small green books side by side. REMOVE both far green books completely and put in their exact place exactly TWO identical black smartphones lying flat side by side with a small gap between them, screens up, blank dark screens, no cases, complete, sharp and in focus, each about half as wide as one removed book, so that they are unmistakably two phones on a small screen. Bare table shows around them. The two large green books in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly TWO books (the near ones) and exactly TWO phones (the far ones). No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_these_books_v1.webp",
+    "sha256": "07e2225567bf95e8d0476b21fadc56304391d6e123df576e83ac92af25f0e192"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "sF8oa56iDoqDmtkP3aySqAc",
+  "usage": {
+    "promptTokenCount": 576,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1866,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 318
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038873",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 576,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.22,
+  "output": "output/imagegen/unit-2-lesson-v12/e09-these-books.png",
+  "sha256": "bbc5d719c3f3d685712e228730b78abf56231e039ec8fe9053f0f5daa772522f",
+  "byte_count": 1288222,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "7bf2a38b-c723-475f-b1a4-766503ad486a",
+  "asset_id": "e04-that-book",
+  "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+  "started_at": "2026-12-20T23:06:33.520955+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nOn the grey stone counter, far away in the upper middle of the photo, lies one small phone in an orange case, and the right index finger points toward it. REMOVE that far phone completely and put in its exact place ONE closed dark-green hardcover book with a plain blank cloth cover, lying flat, complete, sharp and in focus, about three times as wide as the removed phone, so that it is unmistakably a book on a small screen. The finger now points at the far book and does not touch it. Bare counter shows around the book. The phone in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE phone (the near one, held) and exactly ONE book (the far one). No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_that_phone_v1.webp",
+    "sha256": "5627ada550bae79ea27ef4b661a3f6380c53ff2b210416349298b6d66931efe0"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "e18oa5zmIfT4qtsP2ZyIgAM",
+  "usage": {
+    "promptTokenCount": 585,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1875,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 327
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038876",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 585,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 10.62,
+  "output": "output/imagegen/unit-2-lesson-v12/e04-that-book.png",
+  "sha256": "2368e1f3c972ae61519a74ff5559fd28f15800c6be5f8517d8c24417fa50e6a0",
+  "byte_count": 1585002,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}
