@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decisions 2026-11-12, 2026-11-28 and 2026-12-21) marks the pictured cast member who is talking, also when that person is alone in the photo. Each anchor is the crown the bubble points at (`x`, `y`) and the measured box around the whole head and hair (`head`: left, top, right, bottom), which the bubble never covers, with the boxes around the other heads in the photo (`avoid`); all are 0..1 of the complete 3:2 runtime image, bound to the image's sha256. `owner` is the cast member whose own line the photo was made for (the pictured cast member when the photo shows one person); picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A photo of a past self as a child, or of people the speaker only describes, has no owner. `side` is the reviewed empty side of the head where the bubble sits (above the head only when both sides hold something the card is about) and `cy` the height of its centre there.",
+  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decisions 2026-11-12, 2026-11-28 and 2026-12-21) marks the pictured person who is talking, with a name or without one (`male-character`, `female-character`), also when that person is alone in the photo. Each anchor is the crown the bubble points at (`x`, `y`) and the measured box around the whole head and hair (`head`: left, top, right, bottom), which the bubble never covers, with the boxes around the other heads in the photo (`avoid`); all are 0..1 of the complete 3:2 runtime image, bound to the image's sha256. `owner` is the person whose own line the photo was made for (the pictured person when a photo shows one person who talks); picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A photo of a past self as a child, or of people the speaker only describes, has no owner. `side` is the reviewed empty side of the head where the bubble sits (above the head only when both sides hold something the card is about) and `cy` the height of its centre there.",
   "photos": {
     "/lesson-assets/a1plus-unit-1-f01-a668117345db103e.webp": {
       "sha256": "a668117345db103e1a0be808cebfaa792f75ff79393f2bae1b1201312d7212be",
@@ -2029,8 +2029,21 @@
     "/lesson-assets/a1_photo_u3_age_12_girl_v1.webp": {
       "sha256": "c5e5e1ffc9863fc1fe244fdea1b9a3b529de5ef619097b206c2dc0a107d24094",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.49,
+          "y": 0.04,
+          "head": [
+            0.38,
+            0.04,
+            0.6,
+            0.42
+          ],
+          "side": "left",
+          "cy": 0.135
+        }
+      },
       "observed": "One child: a girl of twelve behind a cake with number candles 12; not a cast member."
     },
     "/lesson-assets/a1_photo_u3_age_13_boy_v1.webp": {
@@ -2043,15 +2056,41 @@
     "/lesson-assets/a1_photo_u3_age_14_girl_v1.webp": {
       "sha256": "8e3e8b3577f1af445ba12f9968fb987ac8548c81fd63bc1af21a7543187e450b",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.505,
+          "y": 0.01,
+          "head": [
+            0.37,
+            0.01,
+            0.64,
+            0.41
+          ],
+          "side": "right",
+          "cy": 0.11
+        }
+      },
       "observed": "One child: a girl of fourteen behind a cake with number candles 14; not a cast member."
     },
     "/lesson-assets/a1_photo_u3_age_15_boy_v1.webp": {
       "sha256": "b8c9b058477d67c5680dcb721500d9e5c2d620e5b760811747358638fbdd5341",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.505,
+          "y": 0.03,
+          "head": [
+            0.4,
+            0.03,
+            0.61,
+            0.47
+          ],
+          "side": "left",
+          "cy": 0.14
+        }
+      },
       "observed": "One child: a boy of fifteen behind a cake with number candles 15; not a cast member."
     },
     "/lesson-assets/a1plus-unit-3-e01-3a00730c09712631.webp": {
@@ -2721,29 +2760,137 @@
     "/lesson-assets/a1_ownership_their_books_v1.webp": {
       "sha256": "2ef43896c86f4d1e79f79eb0a358a3605937cc4d8bce567e45455aafd1021d45",
       "people": 3,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.16,
+          "y": 0.01,
+          "head": [
+            0.04,
+            0.01,
+            0.28,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.5,
+              0.05,
+              0.62,
+              0.35
+            ],
+            [
+              0.63,
+              0.1,
+              0.78,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.115
+        }
+      },
       "observed": "A man at a table points at the blue and red books in front of a couple beside him."
     },
     "/lesson-assets/a1_ownership_their_car_v1.webp": {
       "sha256": "76325bb40de207d853f436ecbab526452a98f65fbb1ea08f99c1a83bb09aacd7",
       "people": 3,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.135,
+          "y": 0.02,
+          "head": [
+            0.07,
+            0.02,
+            0.2,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.45,
+              0.17,
+              0.54,
+              0.33
+            ],
+            [
+              0.55,
+              0.1,
+              0.64,
+              0.27
+            ]
+          ],
+          "side": "right",
+          "cy": 0.174
+        }
+      },
       "observed": "A man points at a couple who stand by their blue car in a driveway."
     },
     "/lesson-assets/a1_ownership_their_house_v1.webp": {
       "sha256": "8cc3e51ddb15b0e79214e3051dc3ad8e99e0f4b36a900347c936dab0361c90d9",
       "people": 5,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.215,
+          "y": 0.12,
+          "head": [
+            0.14,
+            0.12,
+            0.29,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.49,
+              0.35,
+              0.545,
+              0.48
+            ],
+            [
+              0.57,
+              0.33,
+              0.64,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.29
+        }
+      },
       "observed": "A man on the path points at a family of four in front of their yellow house."
     },
     "/lesson-assets/a1_ownership_their_phones_v1.webp": {
       "sha256": "f7735539269ea1ddbd929ea5a8ef32c45c9e404a8066bd1b662c0e82bfc79658",
       "people": 3,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.16,
+          "y": 0.01,
+          "head": [
+            0.04,
+            0.01,
+            0.28,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.5,
+              0.05,
+              0.62,
+              0.35
+            ],
+            [
+              0.63,
+              0.1,
+              0.78,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.115
+        }
+      },
       "observed": "A man at a table points at the two phones in front of a couple beside him."
     },
     "/lesson-assets/a1_photo_u3_jobs_police_officer_v1.webp": {
@@ -3006,15 +3153,41 @@
     "/lesson-assets/a1_photo_u6_man_boards_taxi_v1.webp": {
       "sha256": "5cd09e44f3c1ffe9e798ed36bb4c20425a85760dce76af17442531586a4be287",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.435,
+          "y": 0.05,
+          "head": [
+            0.37,
+            0.05,
+            0.5,
+            0.23
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
       "observed": "A1 6.2: a man gets into a yellow taxi."
     },
     "/lesson-assets/a1_photo_u6_man_boards_train_v1.webp": {
       "sha256": "b07a5521083807fb19f63e94a659a21267ea6800e3849182a75d25356dd3c920",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.48,
+          "y": 0.02,
+          "head": [
+            0.42,
+            0.02,
+            0.54,
+            0.18
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
       "observed": "A1 6.2: a man with a backpack boards a train."
     },
     "/lesson-assets/a1_photo_u6_story_ana_bus_on_v1.webp": {
@@ -3047,8 +3220,21 @@
     "/lesson-assets/a1_photo_u6_story_help_route_v1.webp": {
       "sha256": "a2f8861422bd2932ee600a8b20d537da8801aa8f04c9f93348e0304c6b69a5c7",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.635,
+          "y": 0.01,
+          "head": [
+            0.57,
+            0.01,
+            0.7,
+            0.28
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
       "observed": "A1 6.10: the man shows Ana a short route on a street map."
     },
     "/lesson-assets/a1_photo_u6_story_help_second_question_v1.webp": {
@@ -3642,8 +3828,21 @@
     "/lesson-assets/a1_photo_u6_story_help_second_yes_v1.webp": {
       "sha256": "59e703c45ef1ffafeaa675ab59f161f1b66b4722c257e4ec936b3b71958de133",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.705,
+          "y": 0.03,
+          "head": [
+            0.62,
+            0.03,
+            0.79,
+            0.26
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
       "observed": "A1 6.10: the man answers Ana with a thumbs-up on a street."
     },
     "/lesson-assets/a1_bedroom.webp": {
@@ -3684,50 +3883,165 @@
     "/lesson-assets/a1_photo_u4_rebuild_morning_breakfast_v1.webp": {
       "sha256": "a5db26903ccf743a58ebc76fb1b20c4bc0114197b74af8763f8647fbce13fdc5",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.51,
+          "y": 0.08,
+          "head": [
+            0.41,
+            0.08,
+            0.61,
+            0.47
+          ],
+          "side": "right",
+          "cy": 0.177
+        }
+      },
       "observed": "A1 4.6: the schoolboy eats cereal at the kitchen table."
     },
     "/lesson-assets/a1_photo_u4_rebuild_morning_dress_v1.webp": {
       "sha256": "f9b5fa2ca46c9d04013abf904b19abdde8c105c0191121a1794b2cb681ede674",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.505,
+          "y": 0.02,
+          "head": [
+            0.43,
+            0.02,
+            0.58,
+            0.34
+          ],
+          "side": "right",
+          "cy": 0.148
+        }
+      },
       "observed": "A1 4.6: the schoolboy buttons his blue shirt."
     },
     "/lesson-assets/a1_photo_u4_rebuild_morning_wake_v1.webp": {
       "sha256": "a7628ab93f7eb85b9869949dcf36b42e9c1590d7f189091115c30a543a7bc4d4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.535,
+          "y": 0.18,
+          "head": [
+            0.46,
+            0.18,
+            0.61,
+            0.49
+          ],
+          "side": "left",
+          "cy": 0.18
+        }
+      },
       "observed": "A1 4.6: the schoolboy stretches in bed."
     },
     "/lesson-assets/a1_photo_u4_rebuild_morning_wash_face_v1.webp": {
       "sha256": "0a21ef8161421af6c94b298fff8fb0d538ee5a8f7d43c87d1d6e133ed2420006",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.485,
+          "y": 0.01,
+          "head": [
+            0.37,
+            0.01,
+            0.6,
+            0.45
+          ],
+          "side": "left",
+          "cy": 0.12
+        }
+      },
       "observed": "A1 4.6: the schoolboy washes his face at the sink."
     },
     "/lesson-assets/a1_photo_u4_rebuild_sequence_1_forward_v1.webp": {
       "sha256": "b233dd156a95c9b8d9e9ecbf0e194fe3da60743aad8948687ee6692fb662d2c4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.745,
+          "y": 0.18,
+          "head": [
+            0.67,
+            0.18,
+            0.82,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.21,
+              0.27,
+              0.32,
+              0.49
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        }
+      },
       "observed": "A1 4.6's two-panel photo of the schoolboy: he wakes up (left), then he washes his face (right)."
     },
     "/lesson-assets/a1_photo_u4_rebuild_sequence_2_forward_v1.webp": {
       "sha256": "c61e5bb1569aa1f6c862cb9ba5456c4a37b4782ddc440cd9d5750815c27b2b26",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.745,
+          "y": 0.08,
+          "head": [
+            0.68,
+            0.08,
+            0.81,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.1,
+              0.36,
+              0.43
+            ]
+          ],
+          "side": "left",
+          "cy": 0.147
+        }
+      },
       "observed": "A1 4.6's two-panel photo of the schoolboy: he washes his face (left), then he gets dressed (right)."
     },
     "/lesson-assets/a1_photo_u4_rebuild_sequence_3_forward_v1.webp": {
       "sha256": "15b3c993774bef3b6dbb524de2d6966da38d8ab431ca7306bd43bcedb8f1d9d4",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.77,
+          "y": 0.22,
+          "head": [
+            0.71,
+            0.22,
+            0.83,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.17,
+              0.3,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.22
+        }
+      },
       "observed": "A1 4.6's two-panel photo of the schoolboy: he gets dressed (left), then he eats breakfast (right)."
     },
     "/lesson-assets/a1_photo_u4_rebuild_sequence_3_reverse_v1.webp": {
@@ -3740,8 +4054,29 @@
     "/lesson-assets/a1_photo_u4_rebuild_sequence_4_forward_v1.webp": {
       "sha256": "de17e55250961f1edd9c05800f44cffbb44c79857d025a1d64f2057d0c22f63c",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.76,
+          "y": 0.08,
+          "head": [
+            0.66,
+            0.08,
+            0.86,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.2,
+              0.09,
+              0.39,
+              0.47
+            ]
+          ],
+          "side": "left",
+          "cy": 0.127
+        }
+      },
       "observed": "A1 4.6's two-panel photo of the schoolboy: he eats breakfast (left), then he brushes his teeth (right)."
     },
     "/lesson-assets/a1_photo_u4_rebuild_sequence_4_reverse_v1.webp": {
@@ -3754,8 +4089,29 @@
     "/lesson-assets/a1_photo_u4_rebuild_sequence_5_forward_v1.webp": {
       "sha256": "6c768241894f683befeaa359853e2aeb5393c9b9ead8389149fd6326e0051eea",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.785,
+          "y": 0.12,
+          "head": [
+            0.74,
+            0.12,
+            0.83,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.2,
+              0.1,
+              0.37,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.16
+        }
+      },
       "observed": "A1 4.6's two-panel photo of the schoolboy: he brushes his teeth (left), then he goes to school (right)."
     },
     "/lesson-assets/a1_photo_u4_three_books_on_table_v1.webp": {
@@ -4206,15 +4562,49 @@
     "/lesson-assets/a1_photo_u4_rebuild_home_clean_single_v1.webp": {
       "sha256": "a8c053b9a0612c626c1c8c0c7e4186291d0616b5c13e925bbdd424485cc22a04",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.51,
+          "y": 0.02,
+          "head": [
+            0.42,
+            0.02,
+            0.6,
+            0.4
+          ],
+          "side": "right",
+          "cy": 0.115
+        }
+      },
       "observed": "The schoolboy's mother cleans the dining table with a cloth."
     },
     "/lesson-assets/a1_photo_u4_rebuild_home_clean_you_v1.webp": {
       "sha256": "ea63c6133622a29d1cb1e9408aef2313b33f95394bb87a708ba0bdbaeda8f232",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.66,
+          "y": 0.02,
+          "head": [
+            0.58,
+            0.02,
+            0.74,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.37,
+              0.14,
+              0.5,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
       "observed": "The schoolboy cleans the table while his mother only gestures; no cast."
     },
     "/lesson-assets/a1_photo_u4_rebuild_home_open_boy_fixed_v1.webp": {
@@ -4227,29 +4617,105 @@
     "/lesson-assets/a1_photo_u4_rebuild_home_open_corrected_v1.webp": {
       "sha256": "82ae57ad9d4a6b69144970f37b2257c3f59555483ae036df07f58973473a0648",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.22,
+          "y": 0.12,
+          "head": [
+            0.14,
+            0.12,
+            0.3,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.57,
+              0.12,
+              0.73,
+              0.44
+            ]
+          ],
+          "side": "right",
+          "cy": 0.24
+        }
+      },
       "observed": "A1 4.7's two-panel photo: the schoolboy's mother opens the front door, shut on the left and open on the right."
     },
     "/lesson-assets/a1_photo_u4_rebuild_home_wash_pair_v1.webp": {
       "sha256": "6e144caf92ce36efbe7e678517302c8621e3073464dfcbee92b48a690a6b9f44",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.4,
+          "y": 0.01,
+          "head": [
+            0.32,
+            0.01,
+            0.48,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.56,
+              0.12,
+              0.7,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.248
+        }
+      },
       "observed": "The schoolboy and his mother both wash clothes in a tub; no cast."
     },
     "/lesson-assets/a1_photo_u4_rebuild_home_wash_single_v1.webp": {
       "sha256": "13c4f497ab5058c2640a8e2ae35f28c8a14c37e946dc28f80df37af8c3161fa0",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.51,
+          "y": 0.02,
+          "head": [
+            0.42,
+            0.02,
+            0.6,
+            0.4
+          ],
+          "side": "left",
+          "cy": 0.115
+        }
+      },
       "observed": "The schoolboy's mother washes blue clothes in a white tub."
     },
     "/lesson-assets/a1_photo_u4_rebuild_home_wash_you_v1.webp": {
       "sha256": "27b1c93b5b906badf4cfda5fe3ce69a36c28a552140a96fe16c5fd9606e5a007",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.3,
+          "y": 0.02,
+          "head": [
+            0.2,
+            0.02,
+            0.4,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.53,
+              0.13,
+              0.71,
+              0.44
+            ]
+          ],
+          "side": "left",
+          "cy": 0.286
+        }
+      },
       "observed": "The schoolboy washes clothes in a tub while his mother only gestures; no cast."
     },
     "/lesson-assets/a1_photo_u4_verbs_find_cat_v1.webp": {
@@ -4465,8 +4931,29 @@
     "/lesson-assets/a1_u4_review_repair_clean_kitchen_v1.webp": {
       "sha256": "babdb585c8aaf4e185ee898bcffac8d0efc820b3624eba9a266947e076544ce1",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.34,
+          "y": 0.11,
+          "head": [
+            0.27,
+            0.11,
+            0.41,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.57,
+              0.25,
+              0.68,
+              0.47
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
+        }
+      },
       "observed": "The schoolboy and his mother clean the kitchen table; no cast."
     },
     "/lesson-assets/a1_u4_review_repair_clean_living_v1.webp": {
@@ -10197,6 +10684,26 @@
           ],
           "side": "right",
           "cy": 0.123
+        },
+        "female-character": {
+          "x": 0.15,
+          "y": 0.1,
+          "head": [
+            0.04,
+            0.1,
+            0.26,
+            0.55
+          ],
+          "avoid": [
+            [
+              0.55,
+              0.05,
+              0.72,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
         }
       },
       "observed": "Luis (right) points to himself with a United States card; a woman listens."
@@ -11146,8 +11653,29 @@
     "/lesson-assets/a1_ownership_our_car_v1.webp": {
       "sha256": "bf5960f905facf6bac5d7e2364012d3473d164819e26d9896a201faf3a5e444c",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.415,
+          "y": 0.04,
+          "head": [
+            0.37,
+            0.04,
+            0.46,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.21,
+              0.12,
+              0.32,
+              0.3
+            ]
+          ],
+          "side": "right",
+          "cy": 0.166
+        }
+      },
       "observed": "An unnamed couple beside a blue car; neither is a cast member."
     },
     "/lesson-assets/a1_scene_he-has-car_b3fa0ff.webp": {
@@ -11415,6 +11943,26 @@
           ],
           "side": "left",
           "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.79,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.89,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.3,
+              0.07,
+              0.46,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Ana (left) at a library desk, hand on her chest; a man (right) listens."
@@ -11617,6 +12165,24 @@
           ],
           "side": "right",
           "cy": 0.128
+        },
+        "male-character": {
+          "x": 0.075,
+          "y": 0.01,
+          "head": [
+            0.01,
+            0.01,
+            0.14,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.3,
+              0.02,
+              0.58,
+              0.45
+            ]
+          ]
         }
       },
       "observed": "Sofia (centre) works on a laptop; a man (left) listens."
@@ -11693,6 +12259,26 @@
           ],
           "side": "right",
           "cy": 0.118
+        },
+        "male-character": {
+          "x": 0.76,
+          "y": 0.25,
+          "head": [
+            0.68,
+            0.25,
+            0.84,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.29,
+              0.05,
+              0.48,
+              0.32
+            ]
+          ],
+          "side": "left",
+          "cy": 0.28
         }
       },
       "observed": "Sofia (left, standing) shows a phone to an unnamed young man."
@@ -12462,6 +13048,26 @@
           ],
           "side": "right",
           "cy": 0.177
+        },
+        "male-character": {
+          "x": 0.285,
+          "y": 0.04,
+          "head": [
+            0.2,
+            0.04,
+            0.37,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.11,
+              0.8,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
         }
       },
       "observed": "Ana (right) and Luis (left) talk outside."
@@ -12534,6 +13140,26 @@
           ],
           "side": "right",
           "cy": 0.424
+        },
+        "male-character": {
+          "x": 0.905,
+          "y": 0.33,
+          "head": [
+            0.82,
+            0.33,
+            0.99,
+            0.64
+          ],
+          "avoid": [
+            [
+              0.33,
+              0.32,
+              0.52,
+              0.58
+            ]
+          ],
+          "side": "left",
+          "cy": 0.408
         }
       },
       "observed": "Ana in the back of a taxi; the driver is in front."
@@ -12994,6 +13620,26 @@
           ],
           "side": "right",
           "cy": 0.158
+        },
+        "male-character": {
+          "x": 0.86,
+          "y": 0.05,
+          "head": [
+            0.77,
+            0.05,
+            0.95,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.05,
+              0.34,
+              0.32
+            ]
+          ],
+          "side": "left",
+          "cy": 0.118
         }
       },
       "observed": "Ana (left) asks the ticket clerk (right)."
@@ -13021,6 +13667,26 @@
             ]
           ],
           "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.895,
+          "y": 0.01,
+          "head": [
+            0.8,
+            0.01,
+            0.99,
+            0.18
+          ],
+          "avoid": [
+            [
+              0.05,
+              0.01,
+              0.28,
+              0.14
+            ]
+          ],
+          "side": "left",
           "cy": 0.101
         }
       },
@@ -13570,6 +14236,26 @@
           ],
           "side": "right",
           "cy": 0.123
+        },
+        "male-character": {
+          "x": 0.865,
+          "y": 0.05,
+          "head": [
+            0.77,
+            0.05,
+            0.96,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.05,
+              0.34,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.12
         }
       },
       "observed": "Ana (left) asks the clerk (right) for a ticket."
@@ -14126,6 +14812,26 @@
           ],
           "side": "right",
           "cy": 0.13
+        },
+        "female-character": {
+          "x": 0.815,
+          "y": 0.01,
+          "head": [
+            0.72,
+            0.01,
+            0.91,
+            0.2
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.13,
+              0.38,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
         }
       },
       "observed": "Luis (left) reaches for the water the waitress (right) brings."
@@ -14785,6 +15491,26 @@
           ],
           "side": "right",
           "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.665,
+          "y": 0.09,
+          "head": [
+            0.57,
+            0.09,
+            0.76,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.05,
+              0.38,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.152
         }
       },
       "observed": "Ana (left) talks to a woman (right) who points down the street."
@@ -14901,6 +15627,26 @@
           ],
           "side": "left",
           "cy": 0.16
+        },
+        "male-character": {
+          "x": 0.35,
+          "y": 0.08,
+          "head": [
+            0.25,
+            0.08,
+            0.45,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.09,
+              0.86,
+              0.37
+            ]
+          ],
+          "side": "right",
+          "cy": 0.15
         }
       },
       "observed": "Diego (right) thinks; a man in grey (left) shows the cloudy window."
@@ -15148,6 +15894,26 @@
           ],
           "side": "right",
           "cy": 0.085
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.07,
+          "head": [
+            0.69,
+            0.07,
+            0.87,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.07,
+              0.28,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.252
         }
       },
       "observed": "Sofia (left) takes a photo of a man (right)."
@@ -15393,6 +16159,5794 @@
       "owner": null,
       "anchors": {},
       "observed": "A shy little boy, long ago; not talking now."
+    },
+    "/lesson-assets/a1_who_question_father.webp": {
+      "sha256": "861a2f39eaf07b4cf678bb36fa608ef7f66a73256517a80ab6e74cc8cb95e7bd",
+      "people": 3,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.25,
+          "y": 0.03,
+          "head": [
+            0.15,
+            0.03,
+            0.35,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.56,
+              0.06,
+              0.615,
+              0.2
+            ],
+            [
+              0.75,
+              0.11,
+              0.99,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man (left) asks a woman (right) about the father at the door."
+    },
+    "/lesson-assets/a1_who_question_mother.webp": {
+      "sha256": "482c5a342b48db5be03c8b72a084e5c557a73468e66a514cd65a5a6ebeb924ce",
+      "people": 3,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.32,
+          "y": 0.03,
+          "head": [
+            0.26,
+            0.03,
+            0.38,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.14,
+              0.21,
+              0.43
+            ],
+            [
+              0.76,
+              0.14,
+              0.89,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.103
+        }
+      },
+      "observed": "A man (centre) points to the mother and asks a woman (left)."
+    },
+    "/lesson-assets/a1_who_question_parents.webp": {
+      "sha256": "c548458bebb358874c2585ff8eca76dc9ce245e52c4eba697723886197a7382a",
+      "people": 4,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.72,
+          "y": 0.04,
+          "head": [
+            0.66,
+            0.04,
+            0.78,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.8,
+              0.13,
+              0.97,
+              0.45
+            ],
+            [
+              0.06,
+              0.32,
+              0.18,
+              0.49
+            ],
+            [
+              0.23,
+              0.36,
+              0.34,
+              0.53
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "A man (right) points to the parents and asks a woman (far right)."
+    },
+    "/lesson-assets/a1_who_question_children.webp": {
+      "sha256": "0d96ba9a03b563a8aa64be48f5e4f3d6d72f972975b4b6f8f90cbe87978d8608",
+      "people": 4,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.31,
+          "y": 0.09,
+          "head": [
+            0.23,
+            0.09,
+            0.39,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.1,
+              0.24,
+              0.5
+            ],
+            [
+              0.69,
+              0.29,
+              0.78,
+              0.46
+            ],
+            [
+              0.83,
+              0.31,
+              0.93,
+              0.49
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man points to two children and asks a woman (left)."
+    },
+    "/lesson-assets/a1_who_question_grandparents.webp": {
+      "sha256": "2512009b2bfaf36e6bd66d9eb454ebfaa8c0ef6350b78d82e878835a83b0e02c",
+      "people": 4,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.2,
+          "y": 0.09,
+          "head": [
+            0.1,
+            0.09,
+            0.3,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.75,
+              0.14,
+              0.97,
+              0.5
+            ],
+            [
+              0.49,
+              0.06,
+              0.56,
+              0.2
+            ],
+            [
+              0.54,
+              0.08,
+              0.62,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.134
+        }
+      },
+      "observed": "A man (left) points to the grandparents and asks a woman (right)."
+    },
+    "/lesson-assets/a1_ownership_our_house_v1.webp": {
+      "sha256": "4dc4822512a7d7e9f0b775bd00c7f88317b05c1b1de1b8636ca156a9089a4eec",
+      "people": 4,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.4,
+          "y": 0.19,
+          "head": [
+            0.35,
+            0.19,
+            0.45,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.26,
+              0.29,
+              0.47
+            ],
+            [
+              0.27,
+              0.4,
+              0.36,
+              0.56
+            ],
+            [
+              0.37,
+              0.52,
+              0.44,
+              0.66
+            ]
+          ],
+          "side": "right",
+          "cy": 0.214
+        }
+      },
+      "observed": "A father with his family points to their house."
+    },
+    "/lesson-assets/a1_ownership_our_books_v1.webp": {
+      "sha256": "402df98ad0fb85311014178f80ecb272aa3b75508972c9a0ca0f0006240045a2",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.405,
+          "y": 0.01,
+          "head": [
+            0.33,
+            0.01,
+            0.48,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.49,
+              0.09,
+              0.64,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man points to the couple's books; the woman smiles."
+    },
+    "/lesson-assets/a1_ownership_our_phones_v1.webp": {
+      "sha256": "dd07d6528eed672687c1cbaeb68b991c0f81209223c6b123077a7c12c5cec2b0",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.4,
+          "y": 0.01,
+          "head": [
+            0.32,
+            0.01,
+            0.48,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.49,
+              0.09,
+              0.65,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man points to the couple's phones; the woman smiles."
+    },
+    "/lesson-assets/a1_u3_review_v1_hello.webp": {
+      "sha256": "7c5a477f85c31fcb5d6dd1c006f4be16e573e38b2bc1a7a4b96dd3176a0b069c",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.23,
+          "y": 0.04,
+          "head": [
+            0.18,
+            0.04,
+            0.28,
+            0.2
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.3,
+              0.83,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man (left) waves to a woman in the garden (right)."
+    },
+    "/lesson-assets/a1_u3_review_v1_good_morning.webp": {
+      "sha256": "f5fbb3b522f0610d1a160ae7b20b18c90595403e658b99be37c8b9527f672731",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.755,
+          "y": 0.17,
+          "head": [
+            0.7,
+            0.17,
+            0.81,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.15,
+              0.29,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.17
+        }
+      },
+      "observed": "A baker (right) waves to a woman (left) in the morning."
+    },
+    "/lesson-assets/a1_u3_review_v1_we_talking.webp": {
+      "sha256": "35785c0ab2dd8022928f21124ac7e871cba909a943d6df356e5c0aac58a6e8e0",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.21,
+          "y": 0.02,
+          "head": [
+            0.09,
+            0.02,
+            0.33,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.01,
+              0.95,
+              0.45
+            ]
+          ],
+          "side": "right",
+          "cy": 0.115
+        }
+      },
+      "observed": "A woman (left), hand on her chest, talks with a friend (right)."
+    },
+    "/lesson-assets/a1_u3_review_v2_our_house.webp": {
+      "sha256": "196515d4f5ddb5b37fe99bae9e711886ecf52bc3f31add41c8d3719ee5023cf9",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.55,
+          "y": 0.2,
+          "head": [
+            0.5,
+            0.2,
+            0.6,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.57,
+              0.35,
+              0.7,
+              0.58
+            ]
+          ],
+          "side": "left",
+          "cy": 0.255
+        }
+      },
+      "observed": "A man points to the couple's house; the woman holds a box."
+    },
+    "/lesson-assets/a1_photo_u4_where_is_it_v1.webp": {
+      "sha256": "f62486091ab94c72271c8e679138db9f8fbb53b28ed40ef810f886f95f27e8d2",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.605,
+          "y": 0.01,
+          "head": [
+            0.52,
+            0.01,
+            0.69,
+            0.35
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, looking for his phone in the sofa."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_morning_teeth_v1.webp": {
+      "sha256": "fe7687e6be0ac881b62c55be93e84c6a1a28808944ddede2cc5c03144540f206",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.51,
+          "y": 0.08,
+          "head": [
+            0.41,
+            0.08,
+            0.61,
+            0.46
+          ],
+          "side": "left",
+          "cy": 0.175
+        }
+      },
+      "observed": "A boy alone, brushing his teeth at the mirror."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_morning_school_v2_v1.webp": {
+      "sha256": "32cc3e7fe988a0cd939cbe17e0532efa3eeb68d0a1837484b734c9180ad070a3",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.525,
+          "y": 0.11,
+          "head": [
+            0.48,
+            0.11,
+            0.57,
+            0.28
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "A boy alone, from behind, going into his school."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_home_close_boy_swap_v1.webp": {
+      "sha256": "da7d6195610b0e69abacbcd32ead1f57444e5c168f310ede2c4c6328441b93cc",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.833,
+          "y": 0.35,
+          "head": [
+            0.79,
+            0.35,
+            0.875,
+            0.54
+          ],
+          "avoid": [
+            [
+              0.58,
+              0.13,
+              0.71,
+              0.45
+            ],
+            [
+              0.08,
+              0.13,
+              0.21,
+              0.45
+            ],
+            [
+              0.19,
+              0.45,
+              0.28,
+              0.62
+            ]
+          ]
+        },
+        "female-character": {
+          "x": 0.645,
+          "y": 0.13,
+          "head": [
+            0.58,
+            0.13,
+            0.71,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.79,
+              0.35,
+              0.875,
+              0.54
+            ],
+            [
+              0.08,
+              0.13,
+              0.21,
+              0.45
+            ],
+            [
+              0.19,
+              0.45,
+              0.28,
+              0.62
+            ]
+          ],
+          "side": "right",
+          "cy": 0.21
+        }
+      },
+      "observed": "A boy closes the door in two pictures; his mother talks to him."
+    },
+    "/lesson-assets/a1_photo_time_07_ask_v2.webp": {
+      "sha256": "b30fac2a8d1e49cb412b807b6d288750bb725b9aed51f6a41166f57d42e9419b",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.225,
+          "y": 0.1,
+          "head": [
+            0.1,
+            0.1,
+            0.35,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.02,
+              0.81,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        }
+      },
+      "observed": "A woman (left) points to a man's watch and asks at sunrise."
+    },
+    "/lesson-assets/a1_photo_time_07_am_ask_v2.webp": {
+      "sha256": "b30fac2a8d1e49cb412b807b6d288750bb725b9aed51f6a41166f57d42e9419b",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.225,
+          "y": 0.1,
+          "head": [
+            0.1,
+            0.1,
+            0.35,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.02,
+              0.81,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        }
+      },
+      "observed": "A woman (left) points to a man's watch and asks at sunrise."
+    },
+    "/lesson-assets/a1_photo_time_03_pm_ask_v2.webp": {
+      "sha256": "c36a366519c3b1058bd3568e3e4b4434ba584c2441fc45852522427ad207344a",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.225,
+          "y": 0.1,
+          "head": [
+            0.1,
+            0.1,
+            0.35,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.02,
+              0.81,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        }
+      },
+      "observed": "A woman (left) points to a man's watch and asks in the afternoon."
+    },
+    "/lesson-assets/a1_photo_time_07_pm_ask_v2.webp": {
+      "sha256": "eef51aed0f6a485a726754d63c036788ebd794d6ed9342099364055944f89f6e",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.225,
+          "y": 0.1,
+          "head": [
+            0.1,
+            0.1,
+            0.35,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.02,
+              0.81,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        }
+      },
+      "observed": "A woman (left) points to a man's watch and asks in the evening."
+    },
+    "/lesson-assets/a1_photo_time_09_pm_ask_v2.webp": {
+      "sha256": "97c60c1d3d07b901e1c75b9d44cebbba24fbf27321afc0fecfb1431c944e8be7",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.225,
+          "y": 0.1,
+          "head": [
+            0.1,
+            0.1,
+            0.35,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.02,
+              0.81,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        }
+      },
+      "observed": "A woman (left) points to a man's watch and asks at night."
+    },
+    "/lesson-assets/a1_photo_time_03_am_ask_v2.webp": {
+      "sha256": "7807c9dd4e9fa5577e7356e44570fac80ff8e909df53d76bc88f0cdadca86528",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.225,
+          "y": 0.1,
+          "head": [
+            0.1,
+            0.1,
+            0.35,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.02,
+              0.81,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        }
+      },
+      "observed": "A woman (left) points to a man's watch and asks late at night."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_wash_pair_v1.webp": {
+      "sha256": "4be35fff24e6d229dfc6498a5d6831a8cf83f1cdc14fd03189e0a05834941dd9",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.4,
+          "y": 0.01,
+          "head": [
+            0.31,
+            0.01,
+            0.49,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.14,
+              0.8,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A father and his son wash clothes."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_wake_wash_v1.webp": {
+      "sha256": "5d79fa14017a240a7db15f01ac18e5ad31119c6fc230171eb942c2bcb2d251e5",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.255,
+          "y": 0.24,
+          "head": [
+            0.18,
+            0.24,
+            0.33,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.67,
+              0.14,
+              0.85,
+              0.5
+            ]
+          ],
+          "side": "right",
+          "cy": 0.422
+        }
+      },
+      "observed": "The same boy twice: waking up, then washing his face."
+    },
+    "/lesson-assets/a1_u4_review_repair_no_v1.webp": {
+      "sha256": "38da1e418485c9aa632cb310d589db855f5d5a3d396f330ab94d1c5d2a0def2e",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.55,
+          "y": 0.06,
+          "head": [
+            0.43,
+            0.06,
+            0.67,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.01,
+              0.3,
+              0.45
+            ]
+          ],
+          "side": "right",
+          "cy": 0.165
+        },
+        "male-character": {
+          "x": 0.155,
+          "y": 0.01,
+          "head": [
+            0.01,
+            0.01,
+            0.3,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.43,
+              0.06,
+              0.67,
+              0.48
+            ]
+          ]
+        }
+      },
+      "observed": "A woman (right) says no to a man (left, from behind)."
+    },
+    "/lesson-assets/a1_time_review_photo_clock_03_am_v3.webp": {
+      "sha256": "67a9bb268a853e399e04d1185706f92ef7bea0968174102ada8ab278e331c660",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at three; no person."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_bedroom_v2_v1.webp": {
+      "sha256": "61df39c55bc7e3f3064f97e2ec5c45702d3b174cc49abd07b963876b13a86b9c",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A bedroom with a blue book by a computer; no person."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_open_you_v2_v1.webp": {
+      "sha256": "901281178fb9833a4d56402859d44d0ea2457600c2cacf18bd94af3736ba67a9",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.88,
+          "y": 0.08,
+          "head": [
+            0.82,
+            0.08,
+            0.94,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.31,
+              0.08,
+              0.43,
+              0.35
+            ],
+            [
+              0.22,
+              0.25,
+              0.3,
+              0.41
+            ],
+            [
+              0.71,
+              0.25,
+              0.79,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.116
+        }
+      },
+      "observed": "A mother talks to her son, who opens the door in two pictures."
+    },
+    "/lesson-assets/a1_recognize_review_yes_v1.webp": {
+      "sha256": "1500d77a462dacb15fb370a50b7d5916f3b19c8ea02eb308c99bc33e64354b2d",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.62,
+          "y": 0.04,
+          "head": [
+            0.53,
+            0.04,
+            0.71,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.03,
+              0.01,
+              0.28,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.135
+        }
+      },
+      "observed": "A man (right) says yes, thumb up, to a woman (left)."
+    },
+    "/lesson-assets/a1_recognize_review_no_v1.webp": {
+      "sha256": "254992c2804a196d0cf6015898223e3ea535c728d85ffd7f22071f84e908cfeb",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.575,
+          "y": 0.06,
+          "head": [
+            0.48,
+            0.06,
+            0.67,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.01,
+              0.29,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.158
+        }
+      },
+      "observed": "A woman (right) says no, thumb down, to a man (left)."
+    },
+    "/lesson-assets/a1_u4_review_repair_yes_v1.webp": {
+      "sha256": "aad22361b3a6434c855403f4e3fd3a707f4d215da0a5a7fd734bbed7d06a64bc",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.62,
+          "y": 0.04,
+          "head": [
+            0.53,
+            0.04,
+            0.71,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.01,
+              0.28,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.135
+        },
+        "female-character": {
+          "x": 0.145,
+          "y": 0.01,
+          "head": [
+            0.01,
+            0.01,
+            0.28,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.53,
+              0.04,
+              0.71,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.128
+        }
+      },
+      "observed": "A man (right) says yes, thumb up, to a woman (left)."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_door_group_sequence_v2_v1.webp": {
+      "sha256": "89b1884aa81aa5b334f076f203255dcc2af8b4fe664d3f30a474ef6af507861f",
+      "people": 3,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.345,
+          "y": 0.04,
+          "head": [
+            0.29,
+            0.04,
+            0.4,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.8,
+              0.07,
+              0.91,
+              0.28
+            ],
+            [
+              0.23,
+              0.26,
+              0.31,
+              0.42
+            ],
+            [
+              0.73,
+              0.25,
+              0.81,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.855,
+          "y": 0.07,
+          "head": [
+            0.8,
+            0.07,
+            0.91,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.29,
+              0.04,
+              0.4,
+              0.22
+            ],
+            [
+              0.23,
+              0.26,
+              0.31,
+              0.42
+            ],
+            [
+              0.73,
+              0.25,
+              0.81,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A father and son open the door; the mother talks to the son who closes it."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_breakfast_teeth_v1.webp": {
+      "sha256": "5a035df8c85c5e8b03e37d9cad69d43df7cc80a8aa315251b560d5f08a7ee326",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.335,
+          "y": 0.05,
+          "head": [
+            0.23,
+            0.05,
+            0.44,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.06,
+              0.8,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "The same boy twice: eating breakfast, then brushing his teeth."
+    },
+    "/lesson-assets/a1_time_review_photo_clock_03_pm_v3.webp": {
+      "sha256": "d99ae14bf022d00f7a02737009a4265db1ee9d6160b1bcd6e549cea3a36980f6",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at three; no person."
+    },
+    "/lesson-assets/a1_u4_review_gap_make_breakfast_v1.webp": {
+      "sha256": "889317ac5b2ba0a4dae97c19acf4c9d6f832e58dc6b0fa04c9170759b00ff325",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.48,
+          "y": 0.01,
+          "head": [
+            0.38,
+            0.01,
+            0.58,
+            0.32
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, making breakfast."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_conversation_question_v1.webp": {
+      "sha256": "607b20ce7fb297af12764fecbd583e9c5f9478a1521b1612f3f01b42380b1ab5",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.305,
+          "y": 0.07,
+          "head": [
+            0.21,
+            0.07,
+            0.4,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.11,
+              0.82,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.153
+        }
+      },
+      "observed": "A woman (left) asks a man (right) on a sofa."
+    },
+    "/lesson-assets/a1_u4_review_repair_male_no_v1.webp": {
+      "sha256": "9bb2d7468711b38e696ded135da8ef6ef494d1a7195c8df4cf719ee216bacfef",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.615,
+          "y": 0.05,
+          "head": [
+            0.52,
+            0.05,
+            0.71,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.01,
+              0.28,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.145
+        }
+      },
+      "observed": "A man (right) says no to a woman (left)."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_close_we_v2_v1.webp": {
+      "sha256": "ec84a39c1db4ac40668da32930bfc00a01f1a64c0bb87b3fe4a4eeedd3b22f37",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.35,
+          "y": 0.04,
+          "head": [
+            0.29,
+            0.04,
+            0.41,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.22,
+              0.27,
+              0.3,
+              0.43
+            ],
+            [
+              0.78,
+              0.04,
+              0.9,
+              0.22
+            ],
+            [
+              0.74,
+              0.25,
+              0.81,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A father and his son close the door in two pictures."
+    },
+    "/lesson-assets/a1_u4_review_gap_see_cat_v1.webp": {
+      "sha256": "c0c5afb846c33601b0c418bbdda5f0689ee70b03ef5f3b2263a97cd592fe63f5",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.37,
+          "y": 0.02,
+          "head": [
+            0.28,
+            0.02,
+            0.46,
+            0.3
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, looking at a cat on the sofa."
+    },
+    "/lesson-assets/a1_photo_u5_woman_drinking_water_v1.webp": {
+      "sha256": "1f505b50ba6ca54aa35b1e70693ff438d17a9e55d336bc0e0f184f765d82cea6",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.435,
+          "y": 0.03,
+          "head": [
+            0.31,
+            0.03,
+            0.56,
+            0.48
+          ],
+          "side": "left",
+          "cy": 0.142
+        }
+      },
+      "observed": "A woman alone, drinking water."
+    },
+    "/lesson-assets/a1_photo_u5_coffee_breakfast_v1.webp": {
+      "sha256": "f4d03706464e10134d187f6310e58798adcafb82ce559866450cedaba068c5b2",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.52,
+          "y": 0.01,
+          "head": [
+            0.42,
+            0.01,
+            0.62,
+            0.34
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, drinking coffee at breakfast."
+    },
+    "/lesson-assets/a1_photo_likes_apples_v1.webp": {
+      "sha256": "f576f02fdd5f0a84a1ab27799f8d63048894ae850c5c3bbeb90ca7c1d3dfc016",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.5,
+          "y": 0.01,
+          "head": [
+            0.34,
+            0.01,
+            0.66,
+            0.53
+          ],
+          "side": "left",
+          "cy": 0.14
+        }
+      },
+      "observed": "A woman alone, thumb up beside a bowl of apples."
+    },
+    "/lesson-assets/a1_photo_dislikes_fish_crop_v1.webp": {
+      "sha256": "64092c99c953d072755ef2a26a26fd5bcb3c0ff0e2669c66b7b4a3d679ca9c9d",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.53,
+          "y": 0.01,
+          "head": [
+            0.42,
+            0.01,
+            0.64,
+            0.4
+          ],
+          "side": "left",
+          "cy": 0.107
+        }
+      },
+      "observed": "A woman alone, pushing a plate of fish away."
+    },
+    "/lesson-assets/a1_scene_i-like-juice_b1740dd.webp": {
+      "sha256": "7241895d9025359365a37d80af8c8156e4c47e866c14a6a0c235e3ef9755a5e4",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.62,
+          "y": 0.01,
+          "head": [
+            0.46,
+            0.01,
+            0.78,
+            0.48
+          ],
+          "side": "right",
+          "cy": 0.128
+        }
+      },
+      "observed": "A woman alone, drinking orange juice."
+    },
+    "/lesson-assets/a1_u5_revision_want_juice_v1.webp": {
+      "sha256": "7de371b408c61a954116a1923dd51f7f4e98191457a4a16d8d9f8008ec7b30cf",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.16,
+          "y": 0.26,
+          "head": [
+            0.05,
+            0.26,
+            0.27,
+            0.56
+          ],
+          "avoid": [
+            [
+              0.79,
+              0.24,
+              0.95,
+              0.47
+            ]
+          ],
+          "side": "right",
+          "cy": 0.47
+        },
+        "male-character": {
+          "x": 0.87,
+          "y": 0.24,
+          "head": [
+            0.79,
+            0.24,
+            0.95,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.05,
+              0.26,
+              0.27,
+              0.56
+            ]
+          ],
+          "side": "left",
+          "cy": 0.297
+        }
+      },
+      "observed": "A woman (left) points to the juice; the seller (right) looks."
+    },
+    "/lesson-assets/a1_u5_revision_not_want_milk_v1.webp": {
+      "sha256": "0dc3887360892668d0df6d6461a0f2a437a8eab999e700cc264e929c0a7be4c0",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.17,
+          "y": 0.25,
+          "head": [
+            0.06,
+            0.25,
+            0.28,
+            0.56
+          ],
+          "avoid": [
+            [
+              0.76,
+              0.24,
+              0.93,
+              0.46
+            ]
+          ],
+          "side": "right",
+          "cy": 0.467
+        },
+        "male-character": {
+          "x": 0.845,
+          "y": 0.24,
+          "head": [
+            0.76,
+            0.24,
+            0.93,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.06,
+              0.25,
+              0.28,
+              0.56
+            ]
+          ],
+          "side": "left",
+          "cy": 0.295
+        }
+      },
+      "observed": "A woman (left) says no to the milk the seller (right) holds."
+    },
+    "/lesson-assets/a1_scene_i-need-water_3031cd6.webp": {
+      "sha256": "e59f89ccf454153873dc236e45110927fa352c66998922cebd0a8ccd4d430507",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.305,
+          "y": 0.06,
+          "head": [
+            0.23,
+            0.06,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.1,
+              0.95,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.14
+        },
+        "female-character": {
+          "x": 0.835,
+          "y": 0.1,
+          "head": [
+            0.72,
+            0.1,
+            0.95,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.23,
+              0.06,
+              0.38,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.18
+        }
+      },
+      "observed": "A tired runner (left) reaches for water from a woman (right)."
+    },
+    "/lesson-assets/a1_u5_revision_not_need_juice_v1.webp": {
+      "sha256": "2c2d7181171564ddacea704620ada778787d9e66cc64b631bee733c63cb89148",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.22,
+          "y": 0.03,
+          "head": [
+            0.14,
+            0.03,
+            0.3,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.1,
+              0.99,
+              0.45
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.855,
+          "y": 0.1,
+          "head": [
+            0.72,
+            0.1,
+            0.99,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.14,
+              0.03,
+              0.3,
+              0.3
+            ]
+          ],
+          "side": "left",
+          "cy": 0.188
+        }
+      },
+      "observed": "A runner (left) says no to the juice a woman (right) offers."
+    },
+    "/lesson-assets/a1_photo_u5_eggs_breakfast_v1.webp": {
+      "sha256": "cec84e9ddf118edc10a9739623ff6d88336664654d24c989551639a8ce874083",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.54,
+          "y": 0.01,
+          "head": [
+            0.43,
+            0.01,
+            0.65,
+            0.43
+          ],
+          "side": "right",
+          "cy": 0.115
+        }
+      },
+      "observed": "A woman alone, eating eggs at breakfast."
+    },
+    "/lesson-assets/a1_photo_u5_tea_breakfast_v1.webp": {
+      "sha256": "db779fb1a2de2ece007755c8bd49a915daf860fda6b7c6f33e61ee9eb57413b8",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.54,
+          "y": 0.01,
+          "head": [
+            0.43,
+            0.01,
+            0.65,
+            0.48
+          ],
+          "side": "left",
+          "cy": 0.128
+        }
+      },
+      "observed": "A woman alone, drinking tea at breakfast."
+    },
+    "/lesson-assets/a1_photo_u5_one_egg_breakfast_v1.webp": {
+      "sha256": "d35c420380e01a823cfd88df4ccc95c780d1ab1be53961ab7cb7c5427207b1ac",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.53,
+          "y": 0.01,
+          "head": [
+            0.41,
+            0.01,
+            0.65,
+            0.47
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A woman alone, eating an egg at breakfast."
+    },
+    "/lesson-assets/a1_u5_revision_rice_lunch_statement_v1.webp": {
+      "sha256": "5d5c700028a12f48271ecdf3ee2b4b8f3996155b202f517500ebfdeebd19ec4b",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.71,
+          "y": 0.1,
+          "head": [
+            0.6,
+            0.1,
+            0.82,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.04,
+              0.4,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.309
+        },
+        "male-character": {
+          "x": 0.29,
+          "y": 0.04,
+          "head": [
+            0.18,
+            0.04,
+            0.4,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.1,
+              0.82,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A woman (right) eats rice; a man (left) listens."
+    },
+    "/lesson-assets/a1_u5_revision_rice_lunch_reply_v1.webp": {
+      "sha256": "6984cff87e8d34d610e2e21add90ef797060855a4d4d89d7d8546876dc1cae92",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.29,
+          "y": 0.04,
+          "head": [
+            0.18,
+            0.04,
+            0.4,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.1,
+              0.82,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.71,
+          "y": 0.1,
+          "head": [
+            0.6,
+            0.1,
+            0.82,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.04,
+              0.4,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.309
+        }
+      },
+      "observed": "A man (left), hand on his chest, talks to a woman (right) at lunch."
+    },
+    "/lesson-assets/a1_photo_u5_eggs_dinner_v1.webp": {
+      "sha256": "7e7e5ec4dd4bba2abe09344f9c9fe98440d7d0a5469bfa6162bc57f330d4e49d",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.525,
+          "y": 0.01,
+          "head": [
+            0.41,
+            0.01,
+            0.64,
+            0.41
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "A woman alone, eating eggs at dinner."
+    },
+    "/lesson-assets/a1_u5_revision_price_bread_ask_v1.webp": {
+      "sha256": "f186b8e77bc93701d0a27933cf42b2e8719b0f567ef4974953e07c3b0000e8c2",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.146
+        }
+      },
+      "observed": "A woman (left) points to the bread; the seller (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_price_bread_reply_v1.webp": {
+      "sha256": "461a73f33dcc1d1a2f89cf47ae7478e39aad74adf521deec5e123d73c8f0297d",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.142
+        },
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        }
+      },
+      "observed": "The seller (right) shows the bread to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_revision_price_milk_ask_v1.webp": {
+      "sha256": "5bb7dde180707d0fc26f1e321bd787ecd62681a453d96270ddd9e504caa85869",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.01,
+              0.87,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        },
+        "male-character": {
+          "x": 0.775,
+          "y": 0.01,
+          "head": [
+            0.68,
+            0.01,
+            0.87,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.142
+        }
+      },
+      "observed": "A woman (left) points to the milk; the seller (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_price_milk_reply_v1.webp": {
+      "sha256": "0bd54206eea1d07b6ebfaac4bc8e3757bee7a55d7c2f4b7d3c9b99a5b34b2b06",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.142
+        },
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        }
+      },
+      "observed": "The seller (right) shows the milk and its price to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_revision_price_juice_ask_v1.webp": {
+      "sha256": "052f7b4165f4fc870e3ae079c9829ceb2eb79a72c6f333a0e94243a7e772d4c6",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.146
+        }
+      },
+      "observed": "A woman (left) points to the juice; the seller (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_price_juice_reply_v1.webp": {
+      "sha256": "6ab93faacb68a2750acbcec46dc3d236f0f2590b7767c342be90532376666e11",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.142
+        },
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        }
+      },
+      "observed": "The seller (right) shows the juice price to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_revision_price_bag_ask_v1.webp": {
+      "sha256": "8139f59e8a32e76621c3d87910f4463103247c8024594e0b7f95a7349d30672e",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.22
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A woman (left) points to a blue bag; the seller (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_price_bag_reply_v1.webp": {
+      "sha256": "700d4d66dd370afcafb826c539391f3fde5cb45c3cd2561f37bf82e734c6985f",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.79,
+          "y": 0.01,
+          "head": [
+            0.7,
+            0.01,
+            0.88,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.01,
+              0.88,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.16
+        }
+      },
+      "observed": "The seller (right) shows the blue bag to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_revision_cafe_greeting_v1.webp": {
+      "sha256": "f108b724b7fb1cad74a66d6de42ba0e88f7d5d17a25d87c2f15f2103f0fbf0b0",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.805,
+          "y": 0.11,
+          "head": [
+            0.71,
+            0.11,
+            0.9,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.01,
+              0.33,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        },
+        "male-character": {
+          "x": 0.225,
+          "y": 0.01,
+          "head": [
+            0.12,
+            0.01,
+            0.33,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.11,
+              0.9,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A cafe worker (right) greets a man (left)."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_coffee_request_v1.webp": {
+      "sha256": "5ba0c69b14b79237777f88637d19f03ca396649f4bdb9bdaf6c5d6bb196653bf",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.23,
+          "y": 0.01,
+          "head": [
+            0.12,
+            0.01,
+            0.34,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.11,
+              0.9,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.805,
+          "y": 0.11,
+          "head": [
+            0.71,
+            0.11,
+            0.9,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.01,
+              0.34,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "A man (left) points to a coffee picture; the cafe worker (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_cafe_coffee_handover_v1.webp": {
+      "sha256": "2e19ee2cc54ad8b8a5ac6ee40ce753ae5f006167d2f929ab3612852c160b04a4",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.805,
+          "y": 0.11,
+          "head": [
+            0.71,
+            0.11,
+            0.9,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.13,
+              0.01,
+              0.33,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        },
+        "male-character": {
+          "x": 0.23,
+          "y": 0.01,
+          "head": [
+            0.13,
+            0.01,
+            0.33,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.11,
+              0.9,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The cafe worker (right) hands a coffee to a man (left)."
+    },
+    "/lesson-assets/a1_u5_revision_cafe_thanks_v1.webp": {
+      "sha256": "52e28d9aaa22e7dddd626b459de2b13f09e3fe34e3a1dd642bd6b52d8425d3c7",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.23,
+          "y": 0.01,
+          "head": [
+            0.12,
+            0.01,
+            0.34,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.11,
+              0.89,
+              0.37
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.79,
+          "y": 0.11,
+          "head": [
+            0.69,
+            0.11,
+            0.89,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.01,
+              0.34,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "A man (left) holds his coffee; the cafe worker (right) smiles."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_water_greeting_v1.webp": {
+      "sha256": "3f4eed6d5051ac224d4d977afc6edccb845064132256f472be5897231d93e307",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.795,
+          "y": 0.05,
+          "head": [
+            0.71,
+            0.05,
+            0.88,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.1,
+              0.31,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.125
+        },
+        "female-character": {
+          "x": 0.19,
+          "y": 0.1,
+          "head": [
+            0.07,
+            0.1,
+            0.31,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.05,
+              0.88,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A cafe worker (right) greets a woman (left)."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_water_request_v1.webp": {
+      "sha256": "9464d583699d41d96ca23be8eb8acada94d89a0c2faf605b4b14b08250675f01",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.19,
+          "y": 0.1,
+          "head": [
+            0.07,
+            0.1,
+            0.31,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.05,
+              0.88,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.795,
+          "y": 0.05,
+          "head": [
+            0.71,
+            0.05,
+            0.88,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.1,
+              0.31,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.125
+        }
+      },
+      "observed": "A woman (left) points to the water; the cafe worker (right) listens."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_water_handover_v1.webp": {
+      "sha256": "8623352f0474a4b46fcfbb5fe6d2a64915ab3e3ee0810ea40bc0e71016829b9a",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.795,
+          "y": 0.05,
+          "head": [
+            0.71,
+            0.05,
+            0.88,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.1,
+              0.31,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.125
+        },
+        "female-character": {
+          "x": 0.19,
+          "y": 0.1,
+          "head": [
+            0.07,
+            0.1,
+            0.31,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.05,
+              0.88,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The cafe worker (right) hands a glass of water to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_water_thanks_v1.webp": {
+      "sha256": "bce22675ffc4ebaebef81e5d721428687c7bbc63ffabaec13ea6188264d2084c",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.19,
+          "y": 0.1,
+          "head": [
+            0.07,
+            0.1,
+            0.31,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.05,
+              0.88,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.795,
+          "y": 0.05,
+          "head": [
+            0.71,
+            0.05,
+            0.88,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.1,
+              0.31,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.125
+        }
+      },
+      "observed": "A woman (left), hand on her chest, holds her water."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_combo_greeting_v1.webp": {
+      "sha256": "3b8dda123e8cae83bdd013f69607dd1a141572272dc829586281980d4bbe20ba",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.81,
+          "y": 0.11,
+          "head": [
+            0.71,
+            0.11,
+            0.91,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.01,
+              0.33,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        },
+        "male-character": {
+          "x": 0.225,
+          "y": 0.01,
+          "head": [
+            0.12,
+            0.01,
+            0.33,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.11,
+              0.91,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A cafe worker (right) greets a man (left)."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_combo_request_v1.webp": {
+      "sha256": "a00770e30b6b347379db2bc3fa6cfe02947390ebd9f274b6be6c370dd3f4c59c",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.23,
+          "y": 0.01,
+          "head": [
+            0.12,
+            0.01,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.11,
+              0.91,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.81,
+          "y": 0.11,
+          "head": [
+            0.71,
+            0.11,
+            0.91,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.01,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "A man (left) points to a coffee and eggs picture."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_combo_handover_v1.webp": {
+      "sha256": "5b1dbc1f7b4496b79535d5f042c28e06f6335a7a8a316bdda4dc240118c08c63",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.81,
+          "y": 0.11,
+          "head": [
+            0.71,
+            0.11,
+            0.91,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.01,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        },
+        "male-character": {
+          "x": 0.23,
+          "y": 0.01,
+          "head": [
+            0.12,
+            0.01,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.11,
+              0.91,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The cafe worker (right) hands coffee and eggs to a man (left)."
+    },
+    "/lesson-assets/a1_u5_sequence_cafe_combo_thanks_v1.webp": {
+      "sha256": "7cefaf2ae630109be2bf8cb4618b1cf52f53b1ddad91e3b20c5adae88b8c6353",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.23,
+          "y": 0.01,
+          "head": [
+            0.12,
+            0.01,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.11,
+              0.91,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.81,
+          "y": 0.11,
+          "head": [
+            0.71,
+            0.11,
+            0.91,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.01,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "A man (left) has his coffee and eggs; the cafe worker (right) smiles."
+    },
+    "/lesson-assets/a1_u5_revision_shop_offer_bag_v1.webp": {
+      "sha256": "67492f60d4b4bc4cc8893acb3ffc50747860d4aa333ec0317276bfa4656294cc",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.785,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.88,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.03,
+              0.07,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.134
+        },
+        "female-character": {
+          "x": 0.15,
+          "y": 0.07,
+          "head": [
+            0.03,
+            0.07,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.88,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.117
+        }
+      },
+      "observed": "The seller (right) offers a paper bag to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_revision_shop_accept_bag_v1.webp": {
+      "sha256": "010a8a73e92ac469deb82aea1b34db098e8d59924f1c6f6d736ab4b3dc125069",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.15,
+          "y": 0.07,
+          "head": [
+            0.03,
+            0.07,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.88,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.117
+        },
+        "male-character": {
+          "x": 0.785,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.88,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.03,
+              0.07,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.134
+        }
+      },
+      "observed": "A woman (left) takes the paper bag from the seller (right)."
+    },
+    "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp": {
+      "sha256": "888bf22862b3294c58b65f544348877cdc5172a2de3bcda493a03780166fd377",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.785,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.88,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.03,
+              0.06,
+              0.25,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.134
+        },
+        "female-character": {
+          "x": 0.14,
+          "y": 0.06,
+          "head": [
+            0.03,
+            0.06,
+            0.25,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.88,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The seller (right) offers a paper bag to an older woman (left)."
+    },
+    "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp": {
+      "sha256": "94b0f34d903823ae4c452c2b28ce498964f9c346ee6e9377aca5914676160037",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.14,
+          "y": 0.06,
+          "head": [
+            0.03,
+            0.06,
+            0.25,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.88,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.785,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.88,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.03,
+              0.06,
+              0.25,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.134
+        }
+      },
+      "observed": "An older woman (left) says no to the paper bag."
+    },
+    "/lesson-assets/a1_u5_revision_market_apples_request_v1.webp": {
+      "sha256": "dc7052113c7ed254efff3922ed0d206e8e4ff071e6e74996f414e41b1c8441da",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.142
+        }
+      },
+      "observed": "A woman (left) points to three apples; the seller (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_market_apples_handover_v1.webp": {
+      "sha256": "4b272dbc30d1643fd9a9b9ca6d8c69591f068cad89efc1346636c7fd7abea7f2",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.142
+        },
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.108
+        }
+      },
+      "observed": "The seller (right) hands three apples to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_revision_shop_bag_handover_v1.webp": {
+      "sha256": "3b41d3028077026856c1fde34d6fa3dea4071a14602f237ab7c33e4adfcca9d4",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.79,
+          "y": 0.01,
+          "head": [
+            0.7,
+            0.01,
+            0.88,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.06,
+              0.27,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.155,
+          "y": 0.06,
+          "head": [
+            0.04,
+            0.06,
+            0.27,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.01,
+              0.88,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.16
+        }
+      },
+      "observed": "The seller (right) hands the blue bag to a woman (left)."
+    },
+    "/lesson-assets/a1_photo_u5_buying_buy_milk_v1.webp": {
+      "sha256": "369392f1b3befd5426d9d10f42d75be74865d0239c9b265cf5438d552de4b11b",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.17,
+          "y": 0.11,
+          "head": [
+            0.05,
+            0.11,
+            0.29,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.9,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
+        },
+        "male-character": {
+          "x": 0.81,
+          "y": 0.01,
+          "head": [
+            0.72,
+            0.01,
+            0.9,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.05,
+              0.11,
+              0.29,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A woman (left) buys milk from the seller (right)."
+    },
+    "/lesson-assets/a1_photo_u5_buying_pay_two_v1.webp": {
+      "sha256": "cfd13cb1cd349df31f3b68790d6852b5fab103f118ace2cfa61f17bb69f88725",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.215,
+          "y": 0.08,
+          "head": [
+            0.09,
+            0.08,
+            0.34,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.18
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.09,
+              0.08,
+              0.34,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.134
+        }
+      },
+      "observed": "A woman (left) pays for the milk."
+    },
+    "/lesson-assets/a1_photo_u5_buying_pay_five_v1.webp": {
+      "sha256": "6f62cb8dd72183ccab292e56092a0c5cbfc6d28893e9fa17b1ef0d0d195d2f7c",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.18,
+          "y": 0.1,
+          "head": [
+            0.06,
+            0.1,
+            0.3,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.87,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.01,
+          "head": [
+            0.69,
+            0.01,
+            0.87,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.06,
+              0.1,
+              0.3,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.134
+        }
+      },
+      "observed": "A woman (left) pays for the bread."
+    },
+    "/lesson-assets/a1_photo_u5_buying_buy_bread_v1.webp": {
+      "sha256": "465bd102449fb3411f694c67343049d6645df6e550c6972163ae0d83a20dd348",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.165,
+          "y": 0.12,
+          "head": [
+            0.05,
+            0.12,
+            0.28,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.01,
+              0.88,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.21
+        },
+        "male-character": {
+          "x": 0.79,
+          "y": 0.01,
+          "head": [
+            0.7,
+            0.01,
+            0.88,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.05,
+              0.12,
+              0.28,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A woman (left) buys bread from the seller (right)."
+    },
+    "/lesson-assets/a1_photo_u5_buying_find_money_v1.webp": {
+      "sha256": "8ce1c94f0d559c5631bd8eceedb8344beab57ac7ee4b639173acb75d96b9cc87",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.19,
+          "y": 0.09,
+          "head": [
+            0.07,
+            0.09,
+            0.31,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.01,
+              0.87,
+              0.31
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.785,
+          "y": 0.01,
+          "head": [
+            0.7,
+            0.01,
+            0.87,
+            0.31
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.09,
+              0.31,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "A woman (left) finds the money in her bag."
+    },
+    "/lesson-assets/a1_u5_review_v1_likes_fish.webp": {
+      "sha256": "a412590587c0361e5319ff113053928849bcd9fade36a13398c32a7752526763",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.575,
+          "y": 0.01,
+          "head": [
+            0.37,
+            0.01,
+            0.78,
+            0.5
+          ],
+          "side": "left",
+          "cy": 0.133
+        }
+      },
+      "observed": "A woman alone, eating fish."
+    },
+    "/lesson-assets/a1_u5_review_v1_dislikes_milk.webp": {
+      "sha256": "5118eecc3ef646decb8aab53520e185ccc915ad2c9985e311dbc67a16fe2d576",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.675,
+          "y": 0.01,
+          "head": [
+            0.55,
+            0.01,
+            0.8,
+            0.36
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, pushing a glass of milk away."
+    },
+    "/lesson-assets/a1_u5_revision_review_bread_price_v1.webp": {
+      "sha256": "43b378ef81d75a35dc60989157668def36dae93f2118a3c07e7d861b45ca2c1e",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.825,
+          "y": 0.01,
+          "head": [
+            0.72,
+            0.01,
+            0.93,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.1,
+              0.03,
+              0.35,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.225,
+          "y": 0.03,
+          "head": [
+            0.1,
+            0.03,
+            0.35,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.93,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.122
+        }
+      },
+      "observed": "An old baker (right) shows the bread to a woman (left)."
+    },
+    "/lesson-assets/a1_u5_sequence_review_cafe_greeting_v1.webp": {
+      "sha256": "cc5315f9e5b0228d553c32a1ed1d049212b0cbb30e91b72d64e15bc3988e090e",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.85,
+          "y": 0.01,
+          "head": [
+            0.73,
+            0.01,
+            0.97,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.02,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.23,
+          "y": 0.02,
+          "head": [
+            0.12,
+            0.02,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.01,
+              0.97,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A cafe worker (right) greets a man (left)."
+    },
+    "/lesson-assets/a1_u5_revision_review_decline_milk_v1.webp": {
+      "sha256": "3cdae6d9e28c52fefe662a3aecf0fe8ee4875806753dc9a49e025b6899a62e76",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.2,
+          "y": 0.03,
+          "head": [
+            0.07,
+            0.03,
+            0.33,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.01,
+              0.97,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.87,
+          "y": 0.01,
+          "head": [
+            0.77,
+            0.01,
+            0.97,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.03,
+              0.33,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A woman (left) says no to the milk a seller (right) offers."
+    },
+    "/lesson-assets/a1_u5_revision_review_dislike_milk_v1.webp": {
+      "sha256": "7e7ad3430596ce8520530b1454356ec8274f01aae2833e63f555fd83fea293ec",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.205,
+          "y": 0.13,
+          "head": [
+            0.09,
+            0.13,
+            0.32,
+            0.52
+          ],
+          "avoid": [
+            [
+              0.67,
+              0.01,
+              0.88,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.177
+        },
+        "male-character": {
+          "x": 0.775,
+          "y": 0.01,
+          "head": [
+            0.67,
+            0.01,
+            0.88,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.09,
+              0.13,
+              0.32,
+              0.52
+            ]
+          ],
+          "side": "left",
+          "cy": 0.102
+        }
+      },
+      "observed": "A woman (left) pushes her milk away; a man (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_review_neither_v1.webp": {
+      "sha256": "3c4961cc5814c6097877d5b3e45ba87278ad5d6a8279c2deca45910a1ded0735",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.765,
+          "y": 0.01,
+          "head": [
+            0.66,
+            0.01,
+            0.87,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.08,
+              0.13,
+              0.31,
+              0.52
+            ]
+          ],
+          "side": "left",
+          "cy": 0.102
+        },
+        "female-character": {
+          "x": 0.195,
+          "y": 0.13,
+          "head": [
+            0.08,
+            0.13,
+            0.31,
+            0.52
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.01,
+              0.87,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.177
+        }
+      },
+      "observed": "A man (right), hand on his chest, pushes the milk away."
+    },
+    "/lesson-assets/a1_u5_review_v2_can_i_have_bread.webp": {
+      "sha256": "ef48272bea2ce07ab538c9153c092803417940f7e8f12175ce69809b088591d8",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.29,
+          "y": 0.15,
+          "head": [
+            0.21,
+            0.15,
+            0.37,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.19,
+              0.85,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.228
+        },
+        "female-character": {
+          "x": 0.77,
+          "y": 0.19,
+          "head": [
+            0.69,
+            0.19,
+            0.85,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.21,
+              0.15,
+              0.37,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.247
+        }
+      },
+      "observed": "A man (left) points to the bread; the baker (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_review_fish_agreement_v1.webp": {
+      "sha256": "1b87f8680d58d73829df509eb5e536f87b96bb0ce5bd29bda480c6b82a4dbe21",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.835,
+          "y": 0.01,
+          "head": [
+            0.7,
+            0.01,
+            0.97,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.06,
+              0.4,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.112
+        },
+        "female-character": {
+          "x": 0.26,
+          "y": 0.06,
+          "head": [
+            0.12,
+            0.06,
+            0.4,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.01,
+              0.97,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.16
+        }
+      },
+      "observed": "A man (right), hand on his chest, talks to a woman (left) over fish."
+    },
+    "/lesson-assets/a1_u5_revision_review_cafe_handover_v1.webp": {
+      "sha256": "4b0c3af42de38eb696ad46ffe9c7d2272e0db12e827c91de5a959848ab4d3223",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.85,
+          "y": 0.01,
+          "head": [
+            0.73,
+            0.01,
+            0.97,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.02,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.23,
+          "y": 0.02,
+          "head": [
+            0.12,
+            0.02,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.01,
+              0.97,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The cafe worker (right) hands coffee and eggs to a man (left)."
+    },
+    "/lesson-assets/a1_u5_revision_review_cafe_thanks_v1.webp": {
+      "sha256": "09bf10687ef87953422fcf45cb38a9522e24e55c1f2584099d074ad4becedb69",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.23,
+          "y": 0.02,
+          "head": [
+            0.12,
+            0.02,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.01,
+              0.97,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.85,
+          "y": 0.01,
+          "head": [
+            0.73,
+            0.01,
+            0.97,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.02,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man (left), hand on his chest, has his coffee and eggs."
+    },
+    "/lesson-assets/a1_u5_revision_review_decline_juice_v1.webp": {
+      "sha256": "02051ffcdf3f5c32ebe9452a6c1a5d1cab47e3b4171b4eb2315ebbcfea1fe59a",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.255,
+          "y": 0.02,
+          "head": [
+            0.16,
+            0.02,
+            0.35,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.79,
+              0.09,
+              0.99,
+              0.45
+            ]
+          ],
+          "side": "right",
+          "cy": 0.107
+        },
+        "female-character": {
+          "x": 0.89,
+          "y": 0.09,
+          "head": [
+            0.79,
+            0.09,
+            0.99,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.02,
+              0.35,
+              0.37
+            ]
+          ],
+          "side": "left",
+          "cy": 0.133
+        }
+      },
+      "observed": "A man (left) says no to the juice a woman (right) offers."
+    },
+    "/lesson-assets/a1_photo_u5_review_eggs_breakfast_v1.webp": {
+      "sha256": "7bc0c307b2da0435d9bc74c51a1d159abd4b0fa54a0256a740fec9d62f958dc4",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.5,
+          "y": 0.01,
+          "head": [
+            0.36,
+            0.01,
+            0.64,
+            0.47
+          ],
+          "side": "left",
+          "cy": 0.125
+        }
+      },
+      "observed": "A woman alone, eating eggs at breakfast."
+    },
+    "/lesson-assets/a1_u5_sequence_review_cafe_request_v1.webp": {
+      "sha256": "5e426322c8f2c244dc06c96f771d16f6dd29a896cf9a838169fe3a1e21836348",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.23,
+          "y": 0.02,
+          "head": [
+            0.12,
+            0.02,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.01,
+              0.97,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.85,
+          "y": 0.01,
+          "head": [
+            0.73,
+            0.01,
+            0.97,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.02,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man (left) points to a coffee and eggs picture."
+    },
+    "/lesson-assets/a1_u5_review_v1_yes_please.webp": {
+      "sha256": "efda28672c13019405f9ce9b139afc438eb889ebd3a3bccc70bbc7d06cbdf197",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.805,
+          "y": 0.15,
+          "head": [
+            0.69,
+            0.15,
+            0.92,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.05,
+              0.01,
+              0.28,
+              0.27
+            ]
+          ],
+          "side": "left",
+          "cy": 0.326
+        },
+        "female-character": {
+          "x": 0.165,
+          "y": 0.01,
+          "head": [
+            0.05,
+            0.01,
+            0.28,
+            0.27
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.15,
+              0.92,
+              0.47
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man (right) takes a croissant from a waitress (left)."
+    },
+    "/lesson-assets/a1_photo_u6_story_family_supermarket_v1.webp": {
+      "sha256": "301a78b163eb98218370b01533f45523e3d3d74e4979e6b178e744010295e001",
+      "people": 4,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.31,
+          "y": 0.05,
+          "head": [
+            0.21,
+            0.05,
+            0.41,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.63,
+              0.01,
+              0.76,
+              0.25
+            ],
+            [
+              0.49,
+              0.28,
+              0.62,
+              0.47
+            ],
+            [
+              0.71,
+              0.35,
+              0.85,
+              0.6
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A mother (left) shops for apples with her family."
+    },
+    "/lesson-assets/a1_photo_u6_story_travellers_boat_v1.webp": {
+      "sha256": "caa6f1f483d1160523e64a202e9b627897b1c37b50c8c1a9f17b602f725f9736",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.48,
+          "y": 0.17,
+          "head": [
+            0.43,
+            0.17,
+            0.53,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.23,
+              0.21,
+              0.36,
+              0.41
+            ]
+          ],
+          "side": "right",
+          "cy": 0.213
+        }
+      },
+      "observed": "A man (right) and a woman (left) ride in a boat."
+    },
+    "/lesson-assets/a1_photo_u6_story_family_going_museum_v1.webp": {
+      "sha256": "b3e061e0cf6dc988debc4763c88f274cd2c605775a01ee1047b06177c8b2e354",
+      "people": 4,
+      "owner": null,
+      "anchors": {},
+      "observed": "A family of four walks into the museum, from behind; nobody is talking."
+    },
+    "/lesson-assets/a1_photo_u6_story_traveller_train_off_v1.webp": {
+      "sha256": "6846a03763e9fb130f9c86551adbcddd24957998ebc7960d08c5aae88ec2e1f6",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.445,
+          "y": 0.04,
+          "head": [
+            0.4,
+            0.04,
+            0.49,
+            0.22
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, getting off the train."
+    },
+    "/lesson-assets/a1_photo_u6_story_traveller_plane_on_v1.webp": {
+      "sha256": "58358c0d89e37023a2d39c22586fd4052a0466e3ecd4154304059905aa90ec8e",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.5,
+          "y": 0.05,
+          "head": [
+            0.45,
+            0.05,
+            0.55,
+            0.19
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, getting on the airplane."
+    },
+    "/lesson-assets/a1_photo_u6_story_traveller_boat_off_v1.webp": {
+      "sha256": "7b1e7c6f85258d3d66c30d81e53fd21ef0c062729245210fbae2bff6420a45a0",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.54,
+          "y": 0.03,
+          "head": [
+            0.49,
+            0.03,
+            0.59,
+            0.2
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man alone, getting off the boat."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_juice_handover_v1.webp": {
+      "sha256": "179a593101f8228f39b9b3becb70e9bd29883065d92299136327c70b025e2b6b",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.805,
+          "y": 0.02,
+          "head": [
+            0.72,
+            0.02,
+            0.89,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.06,
+              0.35,
+              0.35
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "ana": {
+          "x": 0.26,
+          "y": 0.06,
+          "head": [
+            0.17,
+            0.06,
+            0.35,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.02,
+              0.89,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The barista (right) hands a juice to Ana (left)."
+    },
+    "/lesson-assets/a1_photo_u6_story_help_first_refusal_v1.webp": {
+      "sha256": "de53d9da83eba7bfa4a2be46028f6f5227980ff28fc88e55a0cd6ad623f525f6",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.73,
+          "y": 0.1,
+          "head": [
+            0.64,
+            0.1,
+            0.82,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.08,
+              0.38,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.168
+        },
+        "ana": {
+          "x": 0.285,
+          "y": 0.08,
+          "head": [
+            0.19,
+            0.08,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.1,
+              0.82,
+              0.37
+            ]
+          ],
+          "side": "right",
+          "cy": 0.155
+        }
+      },
+      "observed": "An older woman (right) says no to Ana (left)."
+    },
+    "/lesson-assets/a1_photo_u6_story_help_mall_left_v1.webp": {
+      "sha256": "adadaf3f47abdb830a24606c285859a325b0a9dba86441fb35f5f3ea934ff6e2",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A street with a mall on the left; no person near."
+    },
+    "/lesson-assets/a1_photo_u6_story_bus_museum_stop_v1.webp": {
+      "sha256": "32c671dbbe02d8c0ddd8abc604520fbd43d0f68dc11f3ee1b30785c8366d6ff1",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "Ana seen from behind on a bus near the museum; she is not talking."
+    },
+    "/lesson-assets/a1_photo_u6_story_ticket_handover_v1.webp": {
+      "sha256": "11e12d0caf3a2f8fd7d61a963db79ad416602b548c1692f2d3a67f03b3e3e3f9",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.86,
+          "y": 0.05,
+          "head": [
+            0.77,
+            0.05,
+            0.95,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.05,
+              0.35,
+              0.32
+            ]
+          ],
+          "side": "left",
+          "cy": 0.118
+        },
+        "ana": {
+          "x": 0.26,
+          "y": 0.05,
+          "head": [
+            0.17,
+            0.05,
+            0.35,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.05,
+              0.95,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.199
+        }
+      },
+      "observed": "The clerk (right) hands a ticket to Ana (left)."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_neighborhood_v2.webp": {
+      "sha256": "46ea8f51506f75f0a90a0f421c69c25641dd2e58e80bae406afd739243741e17",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A drawn map of a neighborhood with a route; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_help_no_v1.webp": {
+      "sha256": "a43b79fbe328c08b404919467729cdce53b625e0f9bb20f9626b3e6d5af7efd9",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.645,
+          "y": 0.05,
+          "head": [
+            0.59,
+            0.05,
+            0.7,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.28,
+              0.04,
+              0.42,
+              0.27
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "ana": {
+          "x": 0.35,
+          "y": 0.04,
+          "head": [
+            0.28,
+            0.04,
+            0.42,
+            0.27
+          ],
+          "avoid": [
+            [
+              0.59,
+              0.05,
+              0.7,
+              0.22
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "An older woman (right) says no to Ana (left)."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_help_yes_v1.webp": {
+      "sha256": "7249068d351ebc40b1f2389e38cfed79cc6eb0a3767a7d47123340b41c87f22f",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.62,
+          "y": 0.05,
+          "head": [
+            0.57,
+            0.05,
+            0.67,
+            0.21
+          ],
+          "avoid": [
+            [
+              0.32,
+              0.1,
+              0.41,
+              0.3
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "ana": {
+          "x": 0.365,
+          "y": 0.1,
+          "head": [
+            0.32,
+            0.1,
+            0.41,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.57,
+              0.05,
+              0.67,
+              0.21
+            ]
+          ],
+          "side": "left",
+          "cy": 0.124
+        }
+      },
+      "observed": "Luis (right) says yes to Ana (left) on a street."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_crossing_blocked_v1.webp": {
+      "sha256": "3e2329ffcd8d77642c9704fee60a2a495ac8afa8618e2e752e6383f98066198e",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A drawn map of a crossing that is closed; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_crossing_open_v1.webp": {
+      "sha256": "94de3d2232c42cb8a2b702c0415599baa23ce723b543f9951b0981b212e4259b",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A drawn map of a crossing that is open; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_ticket_handover_v1.webp": {
+      "sha256": "8719ba0673b159d3ef9f82918d6d94816372ecebcd0fb16523469a4f2ef60077",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.865,
+          "y": 0.05,
+          "head": [
+            0.77,
+            0.05,
+            0.96,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.05,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.12
+        },
+        "ana": {
+          "x": 0.25,
+          "y": 0.05,
+          "head": [
+            0.16,
+            0.05,
+            0.34,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.05,
+              0.96,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.12
+        }
+      },
+      "observed": "The clerk (right) hands a ticket to Ana (left)."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_airport_v1.webp": {
+      "sha256": "cb61862afa54074dcd06d5b01ca75f5de36da733486fbffd622787d5e3aa56c4",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "Ana seen from behind on a train near the airport; she is not talking."
+    },
+    "/lesson-assets/a1_photo_u7_approved_weather_question_v1.webp": {
+      "sha256": "c61ce39235a770cd08884b74be9ab1a16c1816b67c454ee6e66a37705812c6ef",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.315,
+          "y": 0.03,
+          "head": [
+            0.23,
+            0.03,
+            0.4,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.76,
+              0.12,
+              0.97,
+              0.55
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
+        },
+        "female-character": {
+          "x": 0.865,
+          "y": 0.12,
+          "head": [
+            0.76,
+            0.12,
+            0.97,
+            0.55
+          ],
+          "avoid": [
+            [
+              0.23,
+              0.03,
+              0.4,
+              0.35
+            ]
+          ],
+          "side": "left",
+          "cy": 0.228
+        }
+      },
+      "observed": "A man (left) asks a woman (right) with open hands."
+    },
+    "/lesson-assets/a1_photo_u7_approved_repair_station_helper_v1.webp": {
+      "sha256": "a8be8398f7ccc8964d58b7b08ad73a515371ac2bf49f63e86b3d2422353055c4",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.865,
+          "y": 0.05,
+          "head": [
+            0.77,
+            0.05,
+            0.96,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.06,
+              0.36,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.221
+        },
+        "ana": {
+          "x": 0.24,
+          "y": 0.06,
+          "head": [
+            0.12,
+            0.06,
+            0.36,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.05,
+              0.96,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.15
+        }
+      },
+      "observed": "The clerk (right) explains the buses to Ana (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_friends_need_v1.webp": {
+      "sha256": "0421445cdf51c71f8f24abc2d213a34a3e1b8729063bf3458fe8c9090613e4ac",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.74,
+          "y": 0.06,
+          "head": [
+            0.62,
+            0.06,
+            0.86,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.01,
+              0.22,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.16
+        },
+        "sofia": {
+          "x": 0.115,
+          "y": 0.01,
+          "head": [
+            0.01,
+            0.01,
+            0.22,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.06,
+              0.86,
+              0.46
+            ]
+          ],
+          "side": "right",
+          "cy": 0.128
+        }
+      },
+      "observed": "A man in a yellow shirt (right), hungry, talks to Sofia (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_friend_tired_v1.webp": {
+      "sha256": "8f096a590c7ffba08223cf1480a3ded02f7fbc04ca95e7fcd712785f7f57429b",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.81,
+          "y": 0.06,
+          "head": [
+            0.69,
+            0.06,
+            0.93,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.11,
+              0.08,
+              0.34,
+              0.47
+            ]
+          ],
+          "side": "left",
+          "cy": 0.152
+        },
+        "sofia": {
+          "x": 0.225,
+          "y": 0.08,
+          "head": [
+            0.11,
+            0.08,
+            0.34,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.06,
+              0.93,
+              0.43
+            ]
+          ],
+          "side": "right",
+          "cy": 0.353
+        }
+      },
+      "observed": "A tired man in a yellow shirt (right) says no to Sofia (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_visitor_station_v1.webp": {
+      "sha256": "67155f7cbc3cfd08d5956b4d9c8033ce5839fbbffbdfc08228675e63e348fdc9",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.27,
+          "y": 0.11,
+          "head": [
+            0.15,
+            0.11,
+            0.39,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.74,
+              0.01,
+              0.97,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
+        },
+        "male-character": {
+          "x": 0.855,
+          "y": 0.01,
+          "head": [
+            0.74,
+            0.01,
+            0.97,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.11,
+              0.39,
+              0.37
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A visitor (left) asks the station clerk (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_visitor_street_v1.webp": {
+      "sha256": "ef5a25801e69793b334cb9da891fb0433996d7465bccd50d3dd18162bfc58bf4",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.26,
+          "y": 0.11,
+          "head": [
+            0.15,
+            0.11,
+            0.37,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.04,
+              0.83,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.144
+        },
+        "male-character": {
+          "x": 0.74,
+          "y": 0.04,
+          "head": [
+            0.65,
+            0.04,
+            0.83,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.11,
+              0.37,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.115
+        }
+      },
+      "observed": "A visitor (left) asks a man (right) on the street."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_hot_question_v1.webp": {
+      "sha256": "2af2f5cdc2f90abe9c936c6401b9722b105f59d32ce25d6285fee4bc67882d72",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.39,
+          "y": 0.05,
+          "head": [
+            0.34,
+            0.05,
+            0.44,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.55,
+              0.04,
+              0.66,
+              0.23
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "diego": {
+          "x": 0.605,
+          "y": 0.04,
+          "head": [
+            0.55,
+            0.04,
+            0.66,
+            0.23
+          ],
+          "avoid": [
+            [
+              0.34,
+              0.05,
+              0.44,
+              0.22
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man in grey (left) asks Diego (right) in the sun."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_bread_request_v1.webp": {
+      "sha256": "7e8c337563d03c7ffc46fac0dfd93606c3a8c702ad4c81175fee37b3f6e2a5f0",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.82,
+          "y": 0.17,
+          "head": [
+            0.72,
+            0.17,
+            0.92,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.22,
+              0.03,
+              0.39,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.235
+        },
+        "sofia": {
+          "x": 0.305,
+          "y": 0.03,
+          "head": [
+            0.22,
+            0.03,
+            0.39,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.17,
+              0.92,
+              0.43
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man in a yellow shirt (right) asks Sofia (left) for bread."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_bread_thanks_v1.webp": {
+      "sha256": "db561c9cb9c272c18045cc6a47df4990c1de53f3a5bcfe0d2d51555a039f8f84",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.81,
+          "y": 0.09,
+          "head": [
+            0.69,
+            0.09,
+            0.93,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.14,
+              0.01,
+              0.35,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.168
+        },
+        "sofia": {
+          "x": 0.245,
+          "y": 0.01,
+          "head": [
+            0.14,
+            0.01,
+            0.35,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.09,
+              0.93,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.102
+        }
+      },
+      "observed": "A man in a yellow shirt (right), hand on his chest, thanks Sofia."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_watch_tv_v1.webp": {
+      "sha256": "8d4cd8a59ec940385d9a963adc32002c81ee07cffa2b160db539b9bb48224b6f",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.205,
+          "y": 0.22,
+          "head": [
+            0.11,
+            0.22,
+            0.3,
+            0.47
+          ],
+          "side": "right",
+          "cy": 0.282
+        }
+      },
+      "observed": "A man in a yellow shirt alone, from behind, watching TV."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_music_accept_v1.webp": {
+      "sha256": "c7189a279946b5e5c33726087375e25b40166f4ea6ed3503fad9c10a2c7fc890",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.8,
+          "y": 0.06,
+          "head": [
+            0.69,
+            0.06,
+            0.91,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.1,
+              0.08,
+              0.32,
+              0.47
+            ]
+          ],
+          "side": "left",
+          "cy": 0.155
+        },
+        "sofia": {
+          "x": 0.21,
+          "y": 0.08,
+          "head": [
+            0.1,
+            0.08,
+            0.32,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.06,
+              0.91,
+              0.44
+            ]
+          ],
+          "side": "right",
+          "cy": 0.353
+        }
+      },
+      "observed": "A man in a yellow shirt (right), thumb up, talks to Sofia (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_ride_bike_v1.webp": {
+      "sha256": "712ae661f0bfcd34477caf8b264f9ebb79407be51c104a53b0cd87ffe72f8dd3",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.445,
+          "y": 0.02,
+          "head": [
+            0.39,
+            0.02,
+            0.5,
+            0.2
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A man in a yellow shirt alone, riding a bike."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_read_accept_v1.webp": {
+      "sha256": "1ff47892fba6fca44a319b97a517b241febfa73432770de008f7ce2ebb074a49",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.79,
+          "y": 0.06,
+          "head": [
+            0.67,
+            0.06,
+            0.91,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.09,
+              0.08,
+              0.34,
+              0.44
+            ]
+          ],
+          "side": "left",
+          "cy": 0.152
+        },
+        "sofia": {
+          "x": 0.215,
+          "y": 0.08,
+          "head": [
+            0.09,
+            0.08,
+            0.34,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.67,
+              0.06,
+              0.91,
+              0.43
+            ]
+          ],
+          "side": "right",
+          "cy": 0.332
+        }
+      },
+      "observed": "A man in a yellow shirt (right), thumb up, talks to Sofia (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_station_helper_v1.webp": {
+      "sha256": "8a4d828827235cfb7285c84a9d11b20e9439df8e6e3ef16b8cfe6a31df2758cf",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.81,
+          "y": 0.02,
+          "head": [
+            0.71,
+            0.02,
+            0.91,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.11,
+              0.37,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.26,
+          "y": 0.11,
+          "head": [
+            0.15,
+            0.11,
+            0.37,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.02,
+              0.91,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
+        }
+      },
+      "observed": "The station clerk (right) answers a visitor (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_street_helper_v1.webp": {
+      "sha256": "a166334acf1645e324c22b357b52a7042c9b71182b77d65a241cd7a8ab3e9126",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.735,
+          "y": 0.04,
+          "head": [
+            0.64,
+            0.04,
+            0.83,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.1,
+              0.37,
+              0.41
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        },
+        "female-character": {
+          "x": 0.265,
+          "y": 0.1,
+          "head": [
+            0.16,
+            0.1,
+            0.37,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.04,
+              0.83,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.177
+        }
+      },
+      "observed": "A man (right) points the way for a visitor (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_visitor_park_v1.webp": {
+      "sha256": "7e04814ec071ec364ca9c40ee570795933328e6b1575894bd3904cd17b702c1d",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.3,
+          "y": 0.05,
+          "head": [
+            0.21,
+            0.05,
+            0.39,
+            0.32
+          ],
+          "side": "right",
+          "cy": 0.118
+        }
+      },
+      "observed": "A visitor alone in the park, showing it with her hand."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_mateo_photos_question_v1.webp": {
+      "sha256": "3223cd656118cd2bc2595ae74dc54fb39083b4dcfa5e218b733ed53ad4cead40",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.765,
+          "y": 0.07,
+          "head": [
+            0.68,
+            0.07,
+            0.85,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.08,
+              0.29,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.252
+        },
+        "sofia": {
+          "x": 0.165,
+          "y": 0.08,
+          "head": [
+            0.04,
+            0.08,
+            0.29,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.07,
+              0.85,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.3
+        }
+      },
+      "observed": "A man in a yellow shirt (right) asks Sofia (left) about her camera."
+    },
+    "/lesson-assets/a1_photo_u4_days_week_board_thursday_v1.webp": {
+      "sha256": "13e14465ce800f201d1dfc6dc90897520470aa683a3df5b9e1eb2e68c978ef9b",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall calendar with Thursday circled; no person."
+    },
+    "/lesson-assets/a1_photo_u4_days_week_board_friday_v1.webp": {
+      "sha256": "9e8f9b731a8021beee9207a4601472ea748711760cc11aec86fdb42c43e1ec6c",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall calendar with Friday circled; no person."
+    },
+    "/lesson-assets/a1_photo_u4_days_week_board_saturday_v1.webp": {
+      "sha256": "7a791a4886b4af700337204dfbb0aabb491a09a3a361467d8f583f23556fdd8a",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall calendar with Saturday circled; no person."
+    },
+    "/lesson-assets/a1_photo_u4_days_week_board_sunday_v1.webp": {
+      "sha256": "e42911915ca06e6ae1029d457522ceddff4c290861ce2292694620e7ee703f51",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall calendar with Sunday circled; no person."
+    },
+    "/lesson-assets/a1_recognize_review_monday_v1.webp": {
+      "sha256": "48490e224cd953a1240a97dbdf430bbc17d4f0148c30e5ea4f8da7e345a842d8",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A desk calendar with Monday circled; no person."
+    },
+    "/lesson-assets/a1_recognize_review_thursday_v1.webp": {
+      "sha256": "a6c2342b4ba818944ae21b4a2c8e6ca878ce6a5b0fdb47b9d2a811470ac5347d",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A desk calendar with Thursday circled; no person."
+    },
+    "/lesson-assets/a1_u4_review_repair_calendar_tuesday_v1.webp": {
+      "sha256": "8a6b0dc614d1ae932dc73b006dc146b7a4874de507e23e4f5335cd554b0b2a23",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A desk calendar with Tuesday circled; no person."
+    },
+    "/lesson-assets/a1_u4_review_repair_calendar_wednesday_v1.webp": {
+      "sha256": "dcca2b626928ef3063a272e99aec268f01e70ebd2b0b290c3e42245acca6f66d",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A desk calendar with Wednesday circled; no person."
+    },
+    "/lesson-assets/a1_u4_review_repair_calendar_friday_v1.webp": {
+      "sha256": "03b71789b9c791507ec9e6fdd3dc22236adab608763203319a4061f662699217",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A desk calendar with Friday circled; no person."
+    },
+    "/lesson-assets/a1_u4_review_repair_calendar_saturday_v1.webp": {
+      "sha256": "163fa24f39cedd20ce55b3b577d2c0be12a3519fd737a2cf961555bb775915c4",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A desk calendar with Saturday circled; no person."
+    },
+    "/lesson-assets/a1_u4_review_repair_calendar_sunday_v1.webp": {
+      "sha256": "0772f259bc63ec9f04ed9f392624a8b4abfb81e46219e2d2d701c37920055cd6",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A desk calendar with Sunday circled; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_bus_leaves_four_v2.webp": {
+      "sha256": "c151d7808ee8a5699c61c0ee7c570f46cd147101c41519b84cb36c9175c0a088",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A bus leaves its stop under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_mall_supermarket_v1.webp": {
+      "sha256": "b8440b5ece0ffd0e9c0c12a4d4a38f362b8462e772d66ba6e10e030f60d53d7e",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A supermarket beside a mall; only passers-by far away."
+    },
+    "/lesson-assets/a1_windy.webp": {
+      "sha256": "95f9b1a4065617612fa715df4d2bc849fb357db95ae2c39007f2b93a9092c75b",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Trees bend in the wind in a park; no person."
+    },
+    "/lesson-assets/a1_scene_it-is-hot_14659ab.webp": {
+      "sha256": "378cb1a49259212b5d0df47a8e848f17de9e009435696e0f6e117496f4856db1",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A man takes his shirt off in the heat; he is not talking."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_girl_sad_v1.webp": {
+      "sha256": "9433b52957e6b1563b1666568c78f7681b5a011ebd3ad70bb9bf804313d484eb",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A sad girl on a sofa; she is not talking."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_grandfather_happy_v1.webp": {
+      "sha256": "acc20e9d86118a6701c1dea62e4deeb00cd138584b681cba7d4da8eb9a57fd13",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A happy grandfather in an armchair; he is not talking."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_baby_hungry_v1.webp": {
+      "sha256": "b2deb6c4bd0c186b6b75ff3ee32fd0de6651ee0ccf8758e25843b7cf25e16fa7",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A baby takes food from a spoon; nobody is talking."
+    },
+    "/lesson-assets/a1_u3_review_v1_goodbye.webp": {
+      "sha256": "3d19c1d7723869f7d134cfdbf6b8247ea393dc9f1ed1025a6d27d366d5951ba3",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.65,
+          "y": 0.1,
+          "head": [
+            0.6,
+            0.1,
+            0.7,
+            0.29
+          ],
+          "avoid": [
+            [
+              0.11,
+              0.11,
+              0.16,
+              0.24
+            ]
+          ],
+          "side": "left",
+          "cy": 0.233
+        },
+        "female-character": {
+          "x": 0.135,
+          "y": 0.11,
+          "head": [
+            0.11,
+            0.11,
+            0.16,
+            0.24
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.1,
+              0.7,
+              0.29
+            ]
+          ],
+          "side": "right",
+          "cy": 0.143
+        }
+      },
+      "observed": "A man (right) leaves and waves back at a woman in the doorway."
+    },
+    "/lesson-assets/a1_u3_review_v2_their_car.webp": {
+      "sha256": "96798689c75d35458a2671e9b8cc73b98e2ef6a46dddf93eb2fe028fe8f558a0",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "An old couple, far away, loads their green car; not talking."
+    },
+    "/lesson-assets/a1_u3_review_v2_diego_bag.webp": {
+      "sha256": "f9347ea209ca6fde34d3ae0ae1a62db51993896c917c5b90305953753d76e5f3",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.55,
+          "y": 0.05,
+          "head": [
+            0.46,
+            0.05,
+            0.64,
+            0.4
+          ],
+          "side": "right",
+          "cy": 0.138
+        }
+      },
+      "observed": "Diego alone with his green bag at a station."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_sequence_1_reverse_v1.webp": {
+      "sha256": "4f51cb01a85b54b1f5c5a4bdc1391f65a600aae63e8952b45ab09b95191e84ad",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.28,
+          "y": 0.14,
+          "head": [
+            0.2,
+            0.14,
+            0.36,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.25,
+              0.82,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.223
+        }
+      },
+      "observed": "The same boy twice: washing his face, then waking up."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_sequence_2_reverse_v1.webp": {
+      "sha256": "98db4b01612a014bf6d330ba7bb4122dde18b72acd83b606a7deee01b6c94472",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.25,
+          "y": 0.05,
+          "head": [
+            0.18,
+            0.05,
+            0.32,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.08,
+              0.83,
+              0.44
+            ]
+          ],
+          "side": "right",
+          "cy": 0.15
+        }
+      },
+      "observed": "The same boy twice: getting dressed, then washing his face."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_sequence_5_reverse_v1.webp": {
+      "sha256": "5627a858d5b9c6d9da02a61b285a40ea53e0631ddefbc7a4d2c4178cad0f1322",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.79,
+          "y": 0.1,
+          "head": [
+            0.7,
+            0.1,
+            0.88,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.24,
+              0.12,
+              0.34,
+              0.29
+            ]
+          ],
+          "side": "left",
+          "cy": 0.142
+        }
+      },
+      "observed": "The same boy twice: going to school, then brushing his teeth."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_home_close_mother_swap_v1.webp": {
+      "sha256": "e98d238d42b62495e4dc52af0dd4493c936bf990146eea21ac194461b162f7bd",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.725,
+          "y": 0.12,
+          "head": [
+            0.66,
+            0.12,
+            0.79,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.09,
+              0.13,
+              0.24,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.24
+        }
+      },
+      "observed": "The same woman twice: opening the door, then closing it."
+    },
+    "/lesson-assets/a1_time_photo_clock_03_v4.webp": {
+      "sha256": "40f7e11f6869f26ea34f145b3c56867f4586abe3f12343838beb6983b5d2df97",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at three; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_06_v4.webp": {
+      "sha256": "583d49f0e4777adc1a9238bb51b66bc3b728b800119e0fca24e0904120650dc9",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at six; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_08_v4.webp": {
+      "sha256": "cf8eb0d23d160d19af6f759f6735ad260a0b8e1cd8e12145e177d3c6616cce69",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at eight; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_10_v4.webp": {
+      "sha256": "8a0c18d8327cff02ac65de6783c7ab59150ca959a84790d056658b4de739dfd8",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at ten; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_11_v4.webp": {
+      "sha256": "542af7c8b1f62a4d12886e5ab70bb486b04a6f4b2d2b728caadba33c18a85ea9",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at eleven; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_12_v4.webp": {
+      "sha256": "10253bc1604c2c2fde9839c64aef80902196d1f83c57a2c939b8a0d00b943cfc",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock at twelve; no person."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_open_we_v3_v1.webp": {
+      "sha256": "f7e712c599c80c943ac1a5fea575b458814cd0240303a3e4dfc9cb84ff1ece51",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.34,
+          "y": 0.05,
+          "head": [
+            0.29,
+            0.05,
+            0.39,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.23,
+              0.25,
+              0.31,
+              0.4
+            ],
+            [
+              0.79,
+              0.05,
+              0.89,
+              0.22
+            ],
+            [
+              0.7,
+              0.26,
+              0.78,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "A father and his son close the door in two pictures."
+    },
+    "/lesson-assets/a1_u4_review_gap_find_pen_v1.webp": {
+      "sha256": "8c563364d61f93edeb3f0bcbb987452c3894101b6100209bf6908d8df969bee0",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.575,
+          "y": 0.01,
+          "head": [
+            0.46,
+            0.01,
+            0.69,
+            0.31
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis alone, finding a pen next to a chair."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_breakfast_v1.webp": {
+      "sha256": "be2ae074a2e10a831437a7a12ef0fb56a44f5e346f4f003d2a9f22dfa90d0e2b",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.58,
+          "y": 0.02,
+          "head": [
+            0.46,
+            0.02,
+            0.7,
+            0.48
+          ],
+          "side": "right",
+          "cy": 0.135
+        }
+      },
+      "observed": "A boy alone, eating breakfast in the kitchen."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_teeth_v1.webp": {
+      "sha256": "9772a362f6b86d7b803e0acc995e6c22c4dc5ff47a8ebd512214778a05031b76",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.425,
+          "y": 0.05,
+          "head": [
+            0.3,
+            0.05,
+            0.55,
+            0.49
+          ],
+          "side": "left",
+          "cy": 0.16
+        }
+      },
+      "observed": "A boy alone, brushing his teeth in the bathroom."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_dress_v1.webp": {
+      "sha256": "35bb8d8b50b72ca3a9486592c33f07d88d63f2c0ad879d155f1a93a0c4644eb4",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.535,
+          "y": 0.02,
+          "head": [
+            0.45,
+            0.02,
+            0.62,
+            0.37
+          ],
+          "side": "right",
+          "cy": 0.107
+        }
+      },
+      "observed": "A boy alone, getting dressed in the bedroom."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_wash_face_v1.webp": {
+      "sha256": "360500b6026a49fa3a7e5e2abc46cccdf7791f95496be6cd9b914fae743172b3",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.465,
+          "y": 0.04,
+          "head": [
+            0.33,
+            0.04,
+            0.6,
+            0.47
+          ],
+          "side": "left",
+          "cy": 0.147
+        }
+      },
+      "observed": "A boy alone, washing his face in the bathroom."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_teeth_school_forward_v1.webp": {
+      "sha256": "5fcbcd1d3a6b11bcc349b3cbc6df1b95b6811c106c1b19354d8292f175b127b4",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.205,
+          "y": 0.06,
+          "head": [
+            0.1,
+            0.06,
+            0.31,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.13,
+              0.84,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The same boy twice: brushing his teeth, then at school."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_teeth_school_reverse_v1.webp": {
+      "sha256": "46db926d48c4fb581827ec96f9bb1406a51070afb2ecf387124951fc714a58f3",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.705,
+          "y": 0.06,
+          "head": [
+            0.6,
+            0.06,
+            0.81,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.22,
+              0.13,
+              0.34,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.14
+        }
+      },
+      "observed": "The same boy twice: at school, then brushing his teeth."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_clean_dining_v1.webp": {
+      "sha256": "2a9b6340ce7cf7077f7fd40563a8cbaa6e6e9af4858413973b18198b62b442c0",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.37,
+          "y": 0.12,
+          "head": [
+            0.29,
+            0.12,
+            0.45,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.04,
+              0.75,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.195
+        },
+        "male-character": {
+          "x": 0.68,
+          "y": 0.04,
+          "head": [
+            0.61,
+            0.04,
+            0.75,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.29,
+              0.12,
+              0.45,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.113
+        }
+      },
+      "observed": "A woman (left) and a man (right) clean the dining table."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_clean_single_kitchen_v1.webp": {
+      "sha256": "f098e0fe9ee29808675f71a02efd1355872b8693177fcbe8a6dd2616750d62fc",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.55,
+          "y": 0.04,
+          "head": [
+            0.43,
+            0.04,
+            0.67,
+            0.42
+          ],
+          "side": "right",
+          "cy": 0.135
+        }
+      },
+      "observed": "A woman alone, cleaning the kitchen table."
+    },
+    "/lesson-assets/a1_photo_u5_review_tea_breakfast_v1.webp": {
+      "sha256": "d0ec5db5bae8ff0cdd0ec0ee2c16b132b636042dff57d90cd4e276bee8ee86ce",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.515,
+          "y": 0.01,
+          "head": [
+            0.41,
+            0.01,
+            0.62,
+            0.42
+          ],
+          "side": "right",
+          "cy": 0.112
+        }
+      },
+      "observed": "A woman alone, drinking tea at breakfast."
+    },
+    "/lesson-assets/a1_photo_u5_review_tea_dinner_v1.webp": {
+      "sha256": "707e5d443fff90f1d6c053192a39d6de65052dfb9048a56fbc34cc3c4a6fc019",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.5,
+          "y": 0.01,
+          "head": [
+            0.38,
+            0.01,
+            0.62,
+            0.39
+          ],
+          "side": "left",
+          "cy": 0.105
+        }
+      },
+      "observed": "A woman alone, drinking tea at dinner."
+    },
+    "/lesson-assets/a1_photo_u5_review_dislikes_bananas_v1.webp": {
+      "sha256": "adb8c11b7fd60c997b522c97dbbe0da8bc36396ad6f3a0d45c7b9f1ac63994ca",
+      "people": 1,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.62,
+          "y": 0.01,
+          "head": [
+            0.51,
+            0.01,
+            0.73,
+            0.43
+          ],
+          "side": "left",
+          "cy": 0.115
+        }
+      },
+      "observed": "A woman alone, pushing a plate of bananas away."
+    },
+    "/lesson-assets/a1_photo_u6_story_bus_leaves_five_v2.webp": {
+      "sha256": "b351581cd65ebe7edac1a4ba73e6ecf513dfa8e1688d4d5962bf875471b97fc6",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A bus leaves its stop under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_dance_v1.webp": {
+      "sha256": "99ba409b7707499cb2b05c8b1b807b204c0c9df07dd2fd0e0edbaa9caa634a81",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.29,
+          "y": 0.03,
+          "head": [
+            0.23,
+            0.03,
+            0.35,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.81,
+              0.22,
+              0.91,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.86,
+          "y": 0.22,
+          "head": [
+            0.81,
+            0.22,
+            0.91,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.23,
+              0.03,
+              0.35,
+              0.22
+            ]
+          ],
+          "side": "left",
+          "cy": 0.242
+        }
+      },
+      "observed": "Sofia dances (left); a man in a yellow shirt watches (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_paint_corrected_v1.webp": {
+      "sha256": "4ab7b0db6a495f22365e98656968a6a8432f90e07439128047844c66fd2e02ba",
+      "people": 1,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.245,
+          "y": 0.05,
+          "head": [
+            0.11,
+            0.05,
+            0.38,
+            0.48
+          ],
+          "side": "right",
+          "cy": 0.351
+        }
+      },
+      "observed": "A man in a yellow shirt alone, painting apples."
     }
   }
 }
