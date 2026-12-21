@@ -1,0 +1,4343 @@
+{
+ "version": 1,
+ "description": "Lines a pictured person says in a photo while the recording belongs to a teacher voice: photo, then the talker (a role with an anchor in photoSpeakers.json), then the exact lines in every course. The speaker bubble marks the talker only when the voice can be theirs (`teacher` a woman's, `co-teacher` a man's); a line that is not listed is narration. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs.",
+ "photos": {
+  "/lesson-assets/a1_ana.webp": {
+   "ana": [
+    "Eu me chamo Ana.",
+    "Ich heiße Ana.",
+    "Je m'appelle Ana.",
+    "Me llamo Ana.",
+    "Mi chiamo Ana."
+   ]
+  },
+  "/lesson-assets/a1_luis.webp": {
+   "luis": [
+    "Ho diciotto anni.",
+    "Ich bin achtzehn Jahre alt.",
+    "J'ai dix-huit ans.",
+    "Tengo dieciocho años.",
+    "Tenho dezoito anos."
+   ]
+  },
+  "/lesson-assets/a1_ownership_our_car_v1.webp": {
+   "male-character": [
+    "C'est notre voiture.",
+    "Das ist unser Auto.",
+    "Este es nuestro carro.",
+    "Este é nosso carro.",
+    "Questa è la nostra macchina."
+   ]
+  },
+  "/lesson-assets/a1_ownership_our_house_v1.webp": {
+   "male-character": [
+    "C'est notre maison.",
+    "Das ist unser Haus.",
+    "Esta es nuestra casa.",
+    "Esta é nossa casa.",
+    "Questa è la nostra casa."
+   ]
+  },
+  "/lesson-assets/a1_ownership_their_car_v1.webp": {
+   "male-character": [
+    "C'est leur voiture.",
+    "Este es su carro.",
+    "Este é o carro deles.",
+    "Questa è la loro macchina."
+   ]
+  },
+  "/lesson-assets/a1_ownership_their_house_v1.webp": {
+   "male-character": [
+    "C'est leur maison.",
+    "Das ist ihr Haus.",
+    "Esa es su casa.",
+    "Essa é a casa deles.",
+    "Quella è la loro casa."
+   ]
+  },
+  "/lesson-assets/a1_photo_dislikes_fish_crop_v1.webp": {
+   "female-character": [
+    "Eu não gosto de peixe.",
+    "Ich mag keinen Fisch.",
+    "Je n'aime pas le poisson.",
+    "No me gusta el pescado.",
+    "Non mi piace il pesce."
+   ]
+  },
+  "/lesson-assets/a1_photo_likes_apples_v1.webp": {
+   "female-character": [
+    "Eu gosto de maçãs.",
+    "Ich mag Äpfel.",
+    "J'aime les pommes.",
+    "Me gustan las manzanas.",
+    "Mi piacciono le mele."
+   ]
+  },
+  "/lesson-assets/a1_photo_time_03_am_ask_v2.webp": {
+   "female-character": [
+    "Che ore sono?",
+    "Il est quelle heure?",
+    "Que horas são?",
+    "Wie spät ist es?",
+    "¿Qué hora es?"
+   ]
+  },
+  "/lesson-assets/a1_photo_time_03_pm_ask_v2.webp": {
+   "female-character": [
+    "Che ore sono?",
+    "Il est quelle heure?",
+    "Que horas são?",
+    "Wie spät ist es?",
+    "¿Qué hora es?"
+   ]
+  },
+  "/lesson-assets/a1_photo_time_07_am_ask_v2.webp": {
+   "female-character": [
+    "Che ore sono?",
+    "Il est quelle heure?",
+    "Que horas são?",
+    "Wie spät ist es?",
+    "¿Qué hora es?"
+   ]
+  },
+  "/lesson-assets/a1_photo_time_07_ask_v2.webp": {
+   "female-character": [
+    "Che ore sono?",
+    "Il est quelle heure?",
+    "Que horas são?",
+    "Wie spät ist es?",
+    "¿Qué hora es?"
+   ]
+  },
+  "/lesson-assets/a1_photo_time_07_pm_ask_v2.webp": {
+   "female-character": [
+    "Che ore sono?",
+    "Il est quelle heure?",
+    "Que horas são?",
+    "Wie spät ist es?",
+    "¿Qué hora es?"
+   ]
+  },
+  "/lesson-assets/a1_photo_time_09_pm_ask_v2.webp": {
+   "female-character": [
+    "Che ore sono?",
+    "Il est quelle heure?",
+    "Que horas são?",
+    "Wie spät ist es?",
+    "¿Qué hora es?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_age_12_girl_v1.webp": {
+   "female-character": [
+    "Ho dodici anni.",
+    "Ich bin zwölf Jahre alt.",
+    "J'ai douze ans.",
+    "Tengo doce años.",
+    "Tenho doze anos."
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_age_14_girl_v1.webp": {
+   "female-character": [
+    "Ho quattordici anni.",
+    "Ich bin vierzehn Jahre alt.",
+    "J'ai quatorze ans.",
+    "Tengo catorce años.",
+    "Tenho catorze anos."
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_age_15_boy_v1.webp": {
+   "male-character": [
+    "Ho quindici anni.",
+    "Ich bin fünfzehn Jahre alt.",
+    "J'ai quinze ans.",
+    "Tengo quince años.",
+    "Tenho quinze anos."
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_contact_ask_address_v1.webp": {
+   "luis": [
+    "Qual è il tuo indirizzo?",
+    "Qual é o seu endereço?",
+    "Quelle est ton adresse?",
+    "Wie ist deine Adresse?",
+    "¿Cuál es tu dirección?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_contact_ask_phone_v1.webp": {
+   "luis": [
+    "Qual è il tuo numero di telefono?",
+    "Qual é o seu número de telefone?",
+    "Quel est ton numéro de téléphone?",
+    "Wie ist deine Telefonnummer?",
+    "¿Cuál es tu número de teléfono?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_is_it_yours_v1.webp": {
+   "ana": [
+    "C'est ton téléphone?",
+    "Este é seu celular?",
+    "Ist das dein Handy?",
+    "Questo è il tuo telefono?",
+    "¿Este es tu teléfono?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_mine_v1.webp": {
+   "luis": [
+    "C'est mon téléphone.",
+    "Das ist mein Handy.",
+    "Este es mi teléfono.",
+    "Este é meu celular.",
+    "Ja, das ist mein Handy.",
+    "Oui, c'est mon téléphone.",
+    "Questo è il mio telefono.",
+    "Sim, este é meu celular.",
+    "Sì, questo è il mio telefono.",
+    "Sí, este es mi teléfono."
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_no_v1.webp": {
+   "luis": [
+    "Nein.",
+    "No.",
+    "Non.",
+    "Não."
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_yes_v1.webp": {
+   "ana": [
+    "Ja.",
+    "Oui.",
+    "Sim.",
+    "Sì.",
+    "Sí."
+   ]
+  },
+  "/lesson-assets/a1_photo_u3_yours_v1.webp": {
+   "ana": [
+    "C'est ton livre.",
+    "Das ist dein Buch.",
+    "Este es tu libro.",
+    "Este é seu livro.",
+    "Questo è il tuo libro."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_birthday_ana_v1.webp": {
+   "ana": [
+    "My birthday is on March fifth."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_do_you_question_v1.webp": {
+   "luis": [
+    "Arbeitest du?",
+    "Corri al parco?",
+    "Did you clean the kitchen?",
+    "Giochi al parco?",
+    "Lavori?",
+    "Lernst du im Park?",
+    "Lernst du?",
+    "Magst du Milch?",
+    "Rennst du im Park?",
+    "Spielst du im Park?",
+    "Studi al parco?",
+    "Studi?",
+    "Ti piace il latte?",
+    "Tu aimes le lait?",
+    "Tu cours au parc?",
+    "Tu joues au parc?",
+    "Tu lavori?",
+    "Tu travailles?",
+    "Tu étudies au parc?",
+    "Tu étudies?",
+    "Você brinca no parque?",
+    "Você corre no parque?",
+    "Você estuda no parque?",
+    "Você estuda?",
+    "Você gosta de leite?",
+    "Você trabalha?",
+    "¿Corres en el parque?",
+    "¿Estudias en el parque?",
+    "¿Estudias?",
+    "¿Juegas en el parque?",
+    "¿Te gusta la leche?",
+    "¿Trabajas?",
+    "¿Tú trabajas?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_home_clean_single_v1.webp": {
+   "female-character": [
+    "Ich putze den Tisch.",
+    "Je nettoie la table.",
+    "Limpio la mesa.",
+    "Limpo a mesa.",
+    "Pulisco il tavolo.",
+    "Yes, I did. I cleaned the table."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_home_clean_you_v1.webp": {
+   "female-character": [
+    "Du putzt den Tisch.",
+    "Limpias la mesa.",
+    "Pulisci il tavolo.",
+    "Tu nettoies la table.",
+    "Você limpa a mesa."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_home_close_boy_swap_v1.webp": {
+   "male-character": [
+    "Chiudo la porta.",
+    "Cierro la puerta.",
+    "Fecho a porta.",
+    "Ich schließe die Tür.",
+    "Je ferme la porte."
+   ],
+   "female-character": [
+    "Chiudi la porta.",
+    "Cierras la puerta.",
+    "Tu fermes la porte.",
+    "Você fecha a porta."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_home_open_corrected_v1.webp": {
+   "female-character": [
+    "Abro a porta.",
+    "Abro la puerta.",
+    "Apro la porta.",
+    "Ich öffne die Tür.",
+    "J'ouvre la porte."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_home_wash_pair_v1.webp": {
+   "female-character": [
+    "Lavamos nossa roupa.",
+    "Lavamos nuestra ropa.",
+    "Laviamo i nostri vestiti.",
+    "Nous lavons nos vêtements.",
+    "Wir waschen unsere Kleidung."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_home_wash_single_v1.webp": {
+   "female-character": [
+    "Ich wasche meine Kleidung.",
+    "Je lave mes vêtements.",
+    "Lavo i miei vestiti.",
+    "Lavo mi ropa.",
+    "Lavo minha roupa."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_home_wash_you_v1.webp": {
+   "female-character": [
+    "Du wäschst deine Kleidung.",
+    "Lavas tu ropa.",
+    "Lavi i tuoi vestiti.",
+    "Tu laves tes vêtements.",
+    "Você lava sua roupa."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_morning_breakfast_v1.webp": {
+   "male-character": [
+    "Dann frühstücke ich.",
+    "Em seguida, tomo café da manhã.",
+    "Luego, desayuno.",
+    "Poi, faccio colazione.",
+    "Puis, je prends mon petit-déjeuner."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_morning_dress_v1.webp": {
+   "male-character": [
+    "Après, je m'habille.",
+    "Danach ziehe ich mich an.",
+    "Depois, eu me visto.",
+    "Después, me visto.",
+    "Dopo, mi vesto."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_morning_school_v2_v1.webp": {
+   "male-character": [
+    "Enfin, je vais à l'école.",
+    "Infine, vado a scuola.",
+    "Por último, vou para a escola.",
+    "Por último, voy a la escuela.",
+    "Zum Schluss gehe ich zur Schule."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_morning_teeth_v1.webp": {
+   "male-character": [
+    "Après, je me brosse les dents.",
+    "Danach putze ich mir die Zähne.",
+    "Depois, escovo os dentes.",
+    "Después, me cepillo los dientes.",
+    "Dopo, mi lavo i denti."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_morning_wake_v1.webp": {
+   "male-character": [
+    "D'abord, je me réveille.",
+    "Prima, mi sveglio.",
+    "Primeiro, eu acordo.",
+    "Primero, me despierto.",
+    "Zuerst wache ich auf."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_morning_wash_face_v1.webp": {
+   "male-character": [
+    "Dann wasche ich mir das Gesicht.",
+    "Em seguida, lavo o rosto.",
+    "Luego, me lavo la cara.",
+    "Poi, mi lavo la faccia.",
+    "Puis, je me lave le visage."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_breakfast_teeth_v1.webp": {
+   "male-character": [
+    "Dann frühstücke ich. Danach putze ich mir die Zähne.",
+    "Em seguida, tomo café da manhã. Depois, escovo os dentes.",
+    "Luego, desayuno. Después, me cepillo los dientes.",
+    "Poi, faccio colazione. Dopo, mi lavo i denti.",
+    "Puis, je prends mon petit-déjeuner. Après, je me brosse les dents."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_breakfast_v1.webp": {
+   "male-character": [
+    "Desayuno en la cocina.",
+    "Faccio colazione in cucina.",
+    "Ich frühstücke in der Küche.",
+    "Je prends mon petit-déjeuner dans la cuisine.",
+    "Tomo café da manhã na cozinha."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_close_we_v2_v1.webp": {
+   "male-character": [
+    "Cerramos la puerta.",
+    "Chiudiamo la porta.",
+    "Fechamos a porta.",
+    "Nous fermons la porte.",
+    "Wir schließen die Tür."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_conversation_question_v1.webp": {
+   "female-character": [
+    "Arbeitest du?",
+    "Corri al parco?",
+    "Rennst du im Park?",
+    "Tu cours au parc?",
+    "Tu lavori?",
+    "Tu travailles?",
+    "Você corre no parque?",
+    "Você trabalha?",
+    "¿Corres en el parque?",
+    "¿Tú trabajas?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_door_group_sequence_v2_v1.webp": {
+   "male-character": [
+    "Abrimos a porta.",
+    "Abrimos la puerta.",
+    "Apriamo la porta.",
+    "Nous ouvrons la porte.",
+    "Wir öffnen die Tür."
+   ],
+   "female-character": [
+    "Chiudi la porta.",
+    "Cierras la puerta.",
+    "Du schließt die Tür.",
+    "Tu fermes la porte.",
+    "Você fecha a porta."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_dress_v1.webp": {
+   "male-character": [
+    "Eu me visto no quarto.",
+    "Ich ziehe mich im Schlafzimmer an.",
+    "Je m'habille dans la chambre.",
+    "Me visto en la recámara.",
+    "Mi vesto in camera da letto."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_home_exterior_v1.webp": {
+   "female-character": [
+    "C'est notre maison.",
+    "Das ist unser Zuhause.",
+    "Esta é nossa casa.",
+    "Este es nuestro hogar.",
+    "Questa è la nostra casa.",
+    "This is our home."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_open_you_v2_v1.webp": {
+   "female-character": [
+    "Abres la puerta.",
+    "Apri la porta.",
+    "Du öffnest die Tür.",
+    "Tu ouvres la porte.",
+    "Você abre a porta."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_teeth_school_forward_v1.webp": {
+   "male-character": [
+    "Après, je me brosse les dents. Enfin, je vais à l'école.",
+    "Danach putze ich mir die Zähne. Zum Schluss gehe ich zur Schule.",
+    "Depois, escovo os dentes. Por último, vou para a escola.",
+    "Después, me cepillo los dientes. Por último, voy a la escuela.",
+    "Dopo, mi lavo i denti. Infine, vado a scuola."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_wake_wash_v1.webp": {
+   "male-character": [
+    "D'abord, je me réveille le matin. Puis, je me lave le visage.",
+    "Prima, mi sveglio la mattina. Poi, mi lavo la faccia.",
+    "Primeiro, eu acordo de manhã. Em seguida, lavo o rosto.",
+    "Primero, me despierto en la mañana. Luego, me lavo la cara.",
+    "Zuerst wache ich am Morgen auf. Dann wasche ich mir das Gesicht."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_review_wash_pair_v1.webp": {
+   "male-character": [
+    "Lavamos nossa roupa no banheiro.",
+    "Lavamos nossa roupa.",
+    "Lavamos nuestra ropa en el baño.",
+    "Lavamos nuestra ropa.",
+    "Laviamo i nostri vestiti in bagno.",
+    "Laviamo i nostri vestiti.",
+    "Nous lavons nos vêtements dans la salle de bain.",
+    "Nous lavons nos vêtements.",
+    "Wir waschen unsere Kleidung im Badezimmer.",
+    "Wir waschen unsere Kleidung."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_sequence_1_forward_v1.webp": {
+   "male-character": [
+    "D'abord, je me réveille. Puis, je me lave le visage.",
+    "Dann wasche ich mir das Gesicht.",
+    "Em seguida, lavo o rosto.",
+    "Luego, me lavo la cara.",
+    "Poi, mi lavo la faccia.",
+    "Prima, mi sveglio. Poi, mi lavo la faccia.",
+    "Primeiro, eu acordo. Em seguida, lavo o rosto.",
+    "Primero, me despierto. Luego, me lavo la cara.",
+    "Puis, je me lave le visage.",
+    "Zuerst wache ich auf. Dann wasche ich mir das Gesicht."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_sequence_2_forward_v1.webp": {
+   "male-character": [
+    "Après, je m'habille.",
+    "Danach ziehe ich mich an.",
+    "Depois, eu me visto.",
+    "Después, me visto.",
+    "Dopo, mi vesto.",
+    "Ich wasche mir das Gesicht. Danach ziehe ich mich an.",
+    "Je me lave le visage. Après, je m'habille.",
+    "Lavo o rosto. Depois, eu me visto.",
+    "Me lavo la cara. Después, me visto.",
+    "Mi lavo la faccia. Dopo, mi vesto."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_sequence_3_forward_v1.webp": {
+   "male-character": [
+    "Dann frühstücke ich.",
+    "Em seguida, tomo café da manhã.",
+    "Eu me visto. Em seguida, tomo café da manhã.",
+    "Ich ziehe mich an. Dann frühstücke ich.",
+    "Je m'habille. Puis, je prends mon petit-déjeuner.",
+    "Luego, desayuno.",
+    "Me visto. Luego, desayuno.",
+    "Mi vesto. Poi, faccio colazione.",
+    "Poi, faccio colazione.",
+    "Puis, je prends mon petit-déjeuner."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_sequence_4_forward_v1.webp": {
+   "male-character": [
+    "Après le petit-déjeuner, je me brosse les dents.",
+    "Après, je me brosse les dents.",
+    "Danach putze ich mir die Zähne.",
+    "Depois, escovo os dentes.",
+    "Desayuno. Después, me cepillo los dientes.",
+    "Después, me cepillo los dientes.",
+    "Dopo, mi lavo i denti.",
+    "Faccio colazione. Dopo, mi lavo i denti.",
+    "Ich frühstücke. Danach putze ich mir die Zähne.",
+    "Tomo café da manhã. Depois, escovo os dentes."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_rebuild_sequence_5_forward_v1.webp": {
+   "male-character": [
+    "Enfin, je vais à l'école.",
+    "Escovo os dentes. Por último, vou para a escola.",
+    "Ich putze mir die Zähne. Zum Schluss gehe ich zur Schule.",
+    "Infine, vado a scuola.",
+    "Je me brosse les dents. Enfin, je vais à l'école.",
+    "Me cepillo los dientes. Por último, voy a la escuela.",
+    "Mi lavo i denti. Infine, vado a scuola.",
+    "Por último, vou para a escola.",
+    "Por último, voy a la escuela.",
+    "Zum Schluss gehe ich zur Schule."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_come_home_v1.webp": {
+   "ana": [
+    "Ich komme nach Hause.",
+    "Je viens à la maison.",
+    "Vengo a casa.",
+    "Venho para casa."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_find_book_v1.webp": {
+   "ana": [
+    "Encontro meu livro embaixo do sofá.",
+    "Encuentro mi libro debajo del sofá.",
+    "Ich finde mein Buch unter dem Sofa.",
+    "Je trouve mon livre sous le canapé.",
+    "Trovo il mio libro sotto il divano."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_find_cat_v1.webp": {
+   "ana": [
+    "Encontro o gato embaixo da mesa.",
+    "Encuentro al gato debajo de la mesa.",
+    "Ich finde die Katze unter dem Tisch.",
+    "Je trouve le chat sous la table.",
+    "Trovo il gatto sotto il tavolo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_find_phone_v1.webp": {
+   "ana": [
+    "Encontro meu celular embaixo da cama.",
+    "Encuentro mi teléfono debajo de la cama.",
+    "Ich finde mein Handy unter dem Bett.",
+    "Je trouve mon téléphone sous le lit.",
+    "Trovo il mio telefono sotto il letto."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_give_friend_v1.webp": {
+   "ana": [
+    "Do il libro alla mia amica.",
+    "Dou o livro para minha amiga.",
+    "Ich gebe meiner Freundin das Buch.",
+    "Je donne le livre à mon amie.",
+    "Le doy el libro a mi amiga."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_make_breakfast_v1.webp": {
+   "ana": [
+    "Faço o café da manhã.",
+    "Hago el desayuno.",
+    "Ich mache Frühstück.",
+    "Je fais le petit-déjeuner.",
+    "Preparo la colazione.",
+    "Yes, I did."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_see_bus_v1.webp": {
+   "ana": [
+    "Ich sehe den Bus.",
+    "Je vois le bus.",
+    "Vedo l'autobus.",
+    "Vejo o ônibus.",
+    "Veo el autobús."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_verbs_use_computer_v1.webp": {
+   "ana": [
+    "Ich benutze den Computer.",
+    "J'utilise l'ordinateur.",
+    "Uso il computer.",
+    "Uso la computadora.",
+    "Uso o computador."
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_where_is_it_v1.webp": {
+   "male-character": [
+    "Dov'è il telefono?",
+    "Onde está o celular?",
+    "Où est le téléphone?",
+    "Wo ist das Handy?",
+    "¿Dónde está el teléfono?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u4_yes_i_do_v1.webp": {
+   "ana": [
+    "Ja, ich arbeite.",
+    "Ja, ich mag Kaffee.",
+    "Ja, ich renne.",
+    "Ja, ich spiele.",
+    "Oui, j'aime ça.",
+    "Oui, je bois du café.",
+    "Oui.",
+    "Sim, eu gosto.",
+    "Sim, eu tomo café.",
+    "Sim.",
+    "Sì, bevo il caffè.",
+    "Sì, mi piace.",
+    "Sì.",
+    "Sí, me gusta.",
+    "Sí, tomo café.",
+    "Sí.",
+    "Yes, I did."
+   ],
+   "luis": [
+    "Did you clean the kitchen?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_buying_buy_bread_v1.webp": {
+   "female-character": [
+    "Compro il pane.",
+    "Compro pan.",
+    "Compro pão.",
+    "Ich kaufe Brot.",
+    "J'achète du pain."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_buying_buy_milk_v1.webp": {
+   "female-character": [
+    "Compro il latte.",
+    "Compro leche.",
+    "Compro leite.",
+    "Ich kaufe Milch.",
+    "J'achète du lait."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_buying_find_money_v1.webp": {
+   "female-character": [
+    "Encontro meu dinheiro na minha bolsa.",
+    "Encuentro mi dinero en mi bolsa.",
+    "Ich finde mein Geld in meiner Tasche.",
+    "Je trouve mon argent dans mon sac.",
+    "Trovo i miei soldi nella mia borsa."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_buying_pay_five_v1.webp": {
+   "female-character": [
+    "Do i soldi all'uomo.",
+    "Dou o dinheiro ao homem.",
+    "Ich bezahle fünf Dollar.",
+    "Ich gebe dem Mann das Geld.",
+    "Je donne l'argent à l'homme.",
+    "Je paie cinq dollars.",
+    "Le doy el dinero al hombre.",
+    "Pago cinco dólares.",
+    "Pago cinque dollari."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_buying_pay_two_v1.webp": {
+   "female-character": [
+    "Ich bezahle zwei Dollar.",
+    "Je paie deux dollars.",
+    "Pago dois dólares.",
+    "Pago dos dólares.",
+    "Pago due dollari."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_coffee_breakfast_v1.webp": {
+   "male-character": [
+    "Bevo il caffè a colazione.",
+    "Bevo il caffè la mattina.",
+    "Eu tomo café de manhã.",
+    "Ich trinke Kaffee zum Frühstück.",
+    "Ich trinke am Morgen Kaffee.",
+    "Je bois du café au petit-déjeuner.",
+    "Je bois du café le matin.",
+    "Tomo café en el desayuno.",
+    "Tomo café en la mañana.",
+    "Tomo café no café da manhã."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_eggs_breakfast_v1.webp": {
+   "female-character": [
+    "Como huevos en el desayuno.",
+    "Como ovos no café da manhã.",
+    "Ich esse Eier zum Frühstück.",
+    "Je mange des œufs au petit-déjeuner.",
+    "Mangio le uova a colazione."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_eggs_dinner_v1.webp": {
+   "female-character": [
+    "Como huevos en la cena.",
+    "Como ovos no jantar.",
+    "Ich esse Eier zum Abendessen.",
+    "Je mange des œufs au dîner.",
+    "Mangio le uova a cena."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_luis_how_many_v1.webp": {
+   "luis": [
+    "Combien?",
+    "Il y a combien de pommes?",
+    "Quantas maçãs tem?",
+    "Quante mele ci sono?",
+    "Quanti?",
+    "Quantos?",
+    "Wie viele Äpfel gibt es?",
+    "¿Cuántas manzanas hay?",
+    "¿Cuántos?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_luis_me_too_v1.webp": {
+   "luis": [
+    "A mí también.",
+    "Anche a me.",
+    "Eu também.",
+    "Ich auch.",
+    "Moi aussi."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_morefood_ana_eats_salad_v1.webp": {
+   "ana": [
+    "Eu gosto de salada.",
+    "Ich mag Salat.",
+    "J'aime la salade.",
+    "Me gusta la ensalada.",
+    "Mi piace l'insalata."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_morefood_ana_likes_soup_v1.webp": {
+   "ana": [
+    "Eu gosto de sopa.",
+    "Ich mag Suppe.",
+    "J'aime la soupe.",
+    "Me gusta la sopa.",
+    "Mi piace la zuppa."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_one_egg_breakfast_v1.webp": {
+   "female-character": [
+    "Como um ovo no café da manhã.",
+    "Como un huevo en el desayuno.",
+    "Ich esse ein Ei zum Frühstück.",
+    "Je mange un œuf au petit-déjeuner.",
+    "Mangio un uovo a colazione."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_review_eggs_breakfast_v1.webp": {
+   "female-character": [
+    "Como huevos en el desayuno.",
+    "Como ovos no café da manhã.",
+    "Ich esse Eier zum Frühstück.",
+    "Je mange des œufs au petit-déjeuner.",
+    "Mangio le uova a colazione."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_review_rice_lunch_v1.webp": {
+   "male-character": [
+    "Comemos arroz en el almuerzo.",
+    "Comemos arroz no almoço.",
+    "Mangiamo il riso a pranzo.",
+    "Nous mangeons du riz au déjeuner.",
+    "Wir essen Reis zum Mittagessen."
+   ],
+   "female-character": [
+    "Comemos arroz en el almuerzo.",
+    "Comemos arroz no almoço.",
+    "Mangiamo il riso a pranzo.",
+    "Nous mangeons du riz au déjeuner.",
+    "We eat rice for lunch.",
+    "Wir essen Reis zum Mittagessen."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_review_tea_breakfast_v1.webp": {
+   "female-character": [
+    "Bevo il tè a colazione.",
+    "Ich trinke Tee zum Frühstück.",
+    "Je bois du thé au petit-déjeuner.",
+    "Tomo chá no café da manhã.",
+    "Tomo té en el desayuno."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_tea_breakfast_v1.webp": {
+   "female-character": [
+    "Bevo il tè a colazione.",
+    "Ich trinke Tee zum Frühstück.",
+    "Je bois du thé au petit-déjeuner.",
+    "Tomo chá no café da manhã.",
+    "Tomo té en el desayuno."
+   ]
+  },
+  "/lesson-assets/a1_photo_u5_woman_drinking_water_v1.webp": {
+   "female-character": [
+    "Bevo l'acqua la mattina.",
+    "Eu bebo água de manhã.",
+    "Ich trinke am Morgen Wasser.",
+    "Je bois de l'eau le matin.",
+    "Tomo agua en la mañana."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_city_luis_drives_v1.webp": {
+   "luis": [
+    "Conduire",
+    "Dirigir",
+    "Dirijo um carro.",
+    "Guidare",
+    "Guido una macchina.",
+    "Ich fahre Auto.",
+    "Je conduis une voiture.",
+    "Manejar",
+    "Manejo un carro."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_man_boards_taxi_v1.webp": {
+   "male-character": [
+    "Ich fahre mit dem Taxi zum Einkaufszentrum.",
+    "Je vais au centre commercial en taxi.",
+    "Vado al centro commerciale in taxi.",
+    "Vou ao shopping de táxi.",
+    "Voy a la plaza en taxi."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_man_boards_train_v1.webp": {
+   "male-character": [
+    "Eu subo no trem.",
+    "Ich fahre mit dem Zug zum Einkaufszentrum.",
+    "Ich fahre mit dem Zug.",
+    "Ich steige in den Zug ein.",
+    "Je monte dans le train.",
+    "Je vais au centre commercial en train.",
+    "Je vais en train.",
+    "Me subo al tren.",
+    "Salgo sul treno.",
+    "Vado al centro commerciale in treno.",
+    "Vado in treno.",
+    "Vou ao shopping de trem.",
+    "Vou de trem.",
+    "Voy a la plaza en tren.",
+    "Voy en tren."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_airport_taxi_v1.webp": {
+   "ana": [
+    "Ich fahre mit dem Taxi zum Flughafen.",
+    "Ich fahre mit dem Taxi.",
+    "Ich gehe zum Flughafen.",
+    "Je vais en taxi.",
+    "Je vais à l'aéroport en taxi.",
+    "Je vais à l'aéroport.",
+    "Vado all'aeroporto in taxi.",
+    "Vado all'aeroporto.",
+    "Vado in taxi.",
+    "Vou ao aeroporto de táxi.",
+    "Vou ao aeroporto.",
+    "Vou de táxi.",
+    "Voy al aeropuerto en taxi.",
+    "Voy al aeropuerto.",
+    "Voy en taxi."
+   ],
+   "male-character": [
+    "Aonde você vai?",
+    "Dove vai?",
+    "Tu vas où?",
+    "Wohin gehst du?",
+    "¿Adónde vas?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_at_library_v1.webp": {
+   "ana": [
+    "Enfin, je suis à la bibliothèque.",
+    "Infine, sono in biblioteca.",
+    "Por último, estou na biblioteca.",
+    "Por último, estoy en la biblioteca.",
+    "Zum Schluss bin ich in der Bibliothek."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_at_mall_v1.webp": {
+   "ana": [
+    "Enfin, je suis au centre commercial.",
+    "Infine, sono al centro commerciale.",
+    "Por último, estou no shopping.",
+    "Por último, estoy en la plaza.",
+    "Zum Schluss bin ich im Einkaufszentrum."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_at_museum_v1.webp": {
+   "ana": [
+    "Enfin, je suis au musée.",
+    "Infine, sono al museo.",
+    "Por último, estou no museu.",
+    "Por último, estoy en el museo.",
+    "Zum Schluss bin ich im Museum."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_at_station_v1.webp": {
+   "ana": [
+    "Enfin, je suis à la gare.",
+    "Infine, sono in stazione.",
+    "Por último, estou na estação.",
+    "Por último, estoy en la estación.",
+    "Zum Schluss bin ich am Bahnhof."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_bus_off_v1.webp": {
+   "ana": [
+    "Eu desço do ônibus no shopping.",
+    "Eu desço do ônibus.",
+    "Ich steige am Einkaufszentrum aus.",
+    "Ich steige aus dem Bus aus.",
+    "Je descends du bus au centre commercial.",
+    "Je descends du bus.",
+    "Me bajo del autobús en la plaza.",
+    "Me bajo del autobús.",
+    "Scendo dall'autobus al centro commerciale.",
+    "Scendo dall'autobus."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_bus_on_v1.webp": {
+   "ana": [
+    "Dann steige ich in den Bus ein.",
+    "Então, eu subo no ônibus.",
+    "Eu subo no ônibus.",
+    "I take the bus to work.",
+    "Ich nehme den Bus.",
+    "Ich nehme den blauen Bus.",
+    "Ich steige in den Bus ein.",
+    "Je monte dans le bus.",
+    "Je prends le bus bleu.",
+    "Je prends le bus.",
+    "Luego, me subo al autobús.",
+    "Me subo al autobús.",
+    "Pego o ônibus azul.",
+    "Pego o ônibus.",
+    "Poi, salgo sull'autobus.",
+    "Prendo l'autobus blu.",
+    "Prendo l'autobus.",
+    "Puis, je monte dans le bus.",
+    "Salgo sull'autobus.",
+    "Tomo el autobús azul.",
+    "Tomo el autobús."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_bus_seat_v1.webp": {
+   "ana": [
+    "Ich fahre mit dem Bus.",
+    "Je vais en bus.",
+    "Vado in autobus.",
+    "Vou de ônibus.",
+    "Voy en autobús."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_going_mall_v1.webp": {
+   "ana": [
+    "Après, je vais au centre commercial à pied.",
+    "Caminho até o shopping.",
+    "Camino a la plaza.",
+    "Danach gehe ich zu Fuß zum Einkaufszentrum.",
+    "Dann gehe ich zu Fuß zum Einkaufszentrum.",
+    "Depois, caminho até o shopping.",
+    "Después, camino a la plaza.",
+    "Dopo, vado a piedi al centro commerciale.",
+    "Ich gehe zu Fuß zum Einkaufszentrum.",
+    "Ich gehe zum Einkaufszentrum.",
+    "Je vais au centre commercial à pied.",
+    "Je vais au centre commercial.",
+    "Luego, camino a la plaza.",
+    "Poi, vado a piedi al centro commerciale.",
+    "Puis, je vais au centre commercial à pied.",
+    "Vado a piedi al centro commerciale.",
+    "Vado al centro commerciale.",
+    "Vou ao shopping.",
+    "Voy a la plaza."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_going_museum_v1.webp": {
+   "ana": [
+    "Ich gehe zum Museum.",
+    "Je vais au musée.",
+    "Vado al museo.",
+    "Vou ao museu.",
+    "Voy al museo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_going_post_office_v1.webp": {
+   "ana": [
+    "Ich gehe zur Post.",
+    "Je vais à la poste.",
+    "Vado all'ufficio postale.",
+    "Vou ao correio.",
+    "Voy al correo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_going_station_v1.webp": {
+   "ana": [
+    "Ich gehe zum Bahnhof.",
+    "Je vais à la gare.",
+    "Vado in stazione.",
+    "Vou à estação.",
+    "Voy a la estación."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_juice_handover_v1.webp": {
+   "male-character": [
+    "Aqui está seu suco.",
+    "Aquí está su jugo.",
+    "Ecco il suo succo.",
+    "Hier ist Ihr Saft.",
+    "Voici votre jus."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_juice_request_v1.webp": {
+   "ana": [
+    "Je voudrais du jus, s'il vous plaît.",
+    "Kann ich bitte Saft haben?",
+    "Me dá suco, por favor?",
+    "Mi dà del succo, per favore?",
+    "¿Me da jugo, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_juice_thanks_v1.webp": {
+   "ana": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_luis_going_v1.webp": {
+   "ana": [
+    "Aonde ela vai?",
+    "Aonde ele vai?",
+    "Dove va lei?",
+    "Dove va lui?",
+    "Elle va où?",
+    "Il va où?",
+    "Wohin geht er?",
+    "Wohin geht sie?",
+    "¿Adónde va ella?",
+    "¿Adónde va él?"
+   ],
+   "male-character": [
+    "Aonde eles vão?",
+    "Aonde você vai?",
+    "Dove vai?",
+    "Dove vanno loro?",
+    "Ils vont où?",
+    "Tu vas où?",
+    "Wohin gehen sie?",
+    "Wohin gehst du?",
+    "¿Adónde van ellos?",
+    "¿Adónde vas?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_museum_bus_off_v1.webp": {
+   "ana": [
+    "Dann steige ich aus dem Bus aus.",
+    "Dann steige ich aus dem Bus aus. Ich gehe zu Fuß zum Museum.",
+    "Depois, eu desço do ônibus.",
+    "Depois, eu desço do ônibus. Caminho até o museu.",
+    "Luego, me bajo del autobús.",
+    "Luego, me bajo del autobús. Camino al museo.",
+    "Poi, scendo dall'autobus.",
+    "Poi, scendo dall'autobus. Vado a piedi al museo.",
+    "Puis, je descends du bus.",
+    "Puis, je descends du bus. Je vais au musée à pied."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_plane_travel_v1.webp": {
+   "ana": [
+    "Ich fliege mit dem Flugzeug.",
+    "Je vais en avion.",
+    "Vado in aereo.",
+    "Vou de avião.",
+    "Voy en avión."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_taxi_in_v1.webp": {
+   "ana": [
+    "Eu subo no táxi.",
+    "Ich steige ins Taxi ein.",
+    "Je monte dans le taxi.",
+    "Me subo al taxi.",
+    "Salgo sul taxi.",
+    "Subo no táxi."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_taxi_out_station_v3.webp": {
+   "ana": [
+    "Desço do táxi.",
+    "Ich steige aus dem Taxi aus.",
+    "Je descends du taxi.",
+    "Me bajo del taxi.",
+    "Scendo dal taxi."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_taxi_out_v1.webp": {
+   "ana": [
+    "Enfin, je descends du taxi.",
+    "Eu desço do táxi.",
+    "Ich steige aus dem Taxi aus.",
+    "Infine, scendo dal taxi.",
+    "Je descends du taxi.",
+    "Me bajo del taxi.",
+    "Por último, eu desço do táxi.",
+    "Por último, me bajo del taxi.",
+    "Scendo dal taxi.",
+    "Zum Schluss steige ich aus dem Taxi aus."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_train_off_v1.webp": {
+   "ana": [
+    "Der Zug kommt um zehn Uhr an. Dann steige ich aus dem Zug aus.",
+    "El tren llega a las diez. Luego, me bajo del tren.",
+    "Enfin, je descends du train.",
+    "Il treno arriva alle dieci. Poi, scendo dal treno.",
+    "Infine, scendo dal treno.",
+    "Le train arrive à dix heures. Puis, je descends du train.",
+    "O trem chega às dez horas. Depois, eu desço do trem.",
+    "Por último, eu desço do trem.",
+    "Por último, me bajo del tren.",
+    "Zum Schluss steige ich aus dem Zug aus."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_train_on_v1.webp": {
+   "ana": [
+    "Eu subo no trem.",
+    "Ich steige in den Zug ein.",
+    "Je monte dans le train.",
+    "Me subo al tren.",
+    "Salgo sul treno."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_walk_bus_stop_v1.webp": {
+   "ana": [
+    "D'abord, je vais à l'arrêt de bus à pied.",
+    "Prima, vado a piedi alla fermata dell'autobus.",
+    "Primeiro, caminho até o ponto de ônibus.",
+    "Primero, camino a la parada de autobús.",
+    "Zuerst gehe ich zu Fuß zur Bushaltestelle."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ana_walk_library_v1.webp": {
+   "ana": [
+    "Caminho até a biblioteca.",
+    "Camino a la biblioteca.",
+    "Dann gehe ich zu Fuß zur Bibliothek.",
+    "Depois, caminho até a biblioteca.",
+    "Enfin, je vais à la bibliothèque à pied.",
+    "Ich gehe zu Fuß zur Bibliothek.",
+    "Ich gehe zur Bibliothek.",
+    "Infine, vado a piedi in biblioteca.",
+    "Je vais à la bibliothèque à pied.",
+    "Je vais à la bibliothèque.",
+    "Luego, camino a la biblioteca.",
+    "Poi, vado a piedi in biblioteca.",
+    "Por último, caminho até a biblioteca.",
+    "Por último, camino a la biblioteca.",
+    "Puis, je vais à la bibliothèque à pied.",
+    "Vado a piedi in biblioteca.",
+    "Vado in biblioteca.",
+    "Vou à biblioteca.",
+    "Voy a la biblioteca.",
+    "Zum Schluss gehe ich zu Fuß zur Bibliothek."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_bus_schedule_v2.webp": {
+   "ana": [
+    "A che ora arriva l'autobus?",
+    "A che ora parte l'autobus?",
+    "A que horas chega o ônibus?",
+    "A que horas sai o ônibus?",
+    "Wann fährt der Bus ab?",
+    "Wann kommt der Bus an?",
+    "¿A qué hora llega el autobús?",
+    "¿A qué hora sale el autobús?",
+    "À quelle heure arrive le bus?",
+    "À quelle heure part le bus?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_family_bus_seat_v1.webp": {
+   "ana": [
+    "Andiamo in autobus.",
+    "On va en bus.",
+    "Vamos de ônibus.",
+    "Vamos en autobús."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_family_going_mall_v2.webp": {
+   "ana": [
+    "Andiamo al centro commerciale.",
+    "Eles vão ao shopping.",
+    "Ellos van a la plaza.",
+    "Ils vont au centre commercial.",
+    "Loro vanno al centro commerciale.",
+    "On va au centre commercial.",
+    "Sie gehen zum Einkaufszentrum.",
+    "They are going to the mall.",
+    "Vamos a la plaza.",
+    "Vamos ao shopping.",
+    "Wir gehen zum Einkaufszentrum."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_family_supermarket_v1.webp": {
+   "female-character": [
+    "Ho bisogno di cibo.",
+    "Ho bisogno di una mela.",
+    "Ich brauche Essen.",
+    "Ich brauche einen Apfel.",
+    "J'ai besoin d'une pomme.",
+    "J'ai besoin de nourriture.",
+    "Necesito comida.",
+    "Necesito una manzana.",
+    "Preciso de comida.",
+    "Preciso de uma maçã."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp": {
+   "ana": [
+    "Com licença, por favor.",
+    "Com licença.",
+    "Com licença. Você pode me ajudar?",
+    "Could you tell me where the bakery is?",
+    "Disculpa, por favor.",
+    "Disculpa.",
+    "Disculpa. ¿Me puedes ayudar?",
+    "Entschuldige bitte.",
+    "Entschuldige bitte. Kannst du mir helfen?",
+    "Excuse-moi, s'il te plaît.",
+    "Excuse-moi.",
+    "Excuse-moi. Tu peux m'aider?",
+    "Is there a bookstore near here?",
+    "Is there a gas station near here?",
+    "Is there a police station near here?",
+    "Kannst du mir helfen?",
+    "Mi puoi aiutare?",
+    "Scusa, per favore.",
+    "Scusa.",
+    "Scusa. Mi puoi aiutare?",
+    "Tu peux m'aider?",
+    "Você pode me ajudar?",
+    "¿Me puedes ayudar?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_help_first_refusal_v1.webp": {
+   "female-character": [
+    "Desculpe, não.",
+    "Désolée, non.",
+    "Lo siento, no.",
+    "Mi dispiace, no.",
+    "Nein, tut mir leid."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_help_route_v1.webp": {
+   "male-character": [
+    "Geh geradeaus.",
+    "Geh geradeaus. Dann bieg rechts ab.",
+    "Go straight.",
+    "No, it's near here.",
+    "Siga reto.",
+    "Siga reto. Depois, vire à direita.",
+    "Sigue derecho.",
+    "Sigue derecho. Luego, dobla a la derecha.",
+    "Va tout droit.",
+    "Va tout droit. Puis, tourne à droite.",
+    "Vai dritto.",
+    "Vai dritto. Poi, gira a destra."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_help_second_question_v1.webp": {
+   "ana": [
+    "Come arrivo al centro commerciale?",
+    "Como eu chego ao shopping?",
+    "How do I get to the bank?",
+    "Ich brauche Hilfe.",
+    "Is it far?",
+    "Kannst du mir helfen?",
+    "Mi puoi aiutare?",
+    "Pour aller au centre commercial?",
+    "Tu peux m'aider?",
+    "Você pode me ajudar?",
+    "Wie komme ich zum Einkaufszentrum?",
+    "¿Cómo llego a la plaza?",
+    "¿Me puedes ayudar?"
+   ],
+   "male-character": [
+    "Turn right at the bakery and then turn left."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_help_second_yes_v1.webp": {
+   "male-character": [
+    "Ja, das kann ich.",
+    "Oui, je peux!",
+    "Sim, posso.",
+    "Sì, posso.",
+    "Sí, puedo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_help_thanks_v1.webp": {
+   "ana": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_boat_off_v1.webp": {
+   "ana": [
+    "Dann steigen wir aus dem Boot aus. Danach gehe ich zu Fuß zum Einkaufszentrum.",
+    "Depois, nós descemos do barco.",
+    "Depois, nós descemos do barco. Em seguida, caminho até o shopping.",
+    "Luego, nos bajamos del barco.",
+    "Luego, nos bajamos del barco. Después, camino a la plaza.",
+    "Poi, scendiamo dalla barca.",
+    "Poi, scendiamo dalla barca. Dopo, vado a piedi al centro commerciale.",
+    "Puis, on descend du bateau.",
+    "Puis, on descend du bateau. Après, je vais au centre commercial à pied."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_boat_on_v1.webp": {
+   "ana": [
+    "Andiamo al centro commerciale in barca. Prima, saliamo sulla barca.",
+    "Andiamo al centro commerciale.",
+    "Nos subimos al barco.",
+    "Nós subimos no barco.",
+    "On monte dans le bateau.",
+    "On va au centre commercial en bateau. D'abord, on monte dans le bateau.",
+    "On va au centre commercial.",
+    "Saliamo sulla barca.",
+    "Vamos a la plaza en barco. Primero, nos subimos al barco.",
+    "Vamos a la plaza.",
+    "Vamos ao shopping de barco. Primeiro, nós subimos no barco.",
+    "Vamos ao shopping.",
+    "Wir gehen zum Einkaufszentrum.",
+    "Wir steigen ins Boot ein."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_bus_choice_v1.webp": {
+   "ana": [
+    "Quale autobus va al museo?",
+    "Que ônibus vai ao museu?",
+    "Quel bus va au musée?",
+    "Welcher Bus fährt zum Museum?",
+    "¿Qué autobús va al museo?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_family_supermarket_v2.webp": {
+   "ana": [
+    "Ho bisogno di cibo.",
+    "Ich brauche Essen.",
+    "J'ai besoin de nourriture.",
+    "Necesito comida.",
+    "Preciso de comida."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_help_no_v1.webp": {
+   "female-character": [
+    "Desculpe, não.",
+    "Désolée, non.",
+    "Lo siento, no.",
+    "Mi dispiace, no.",
+    "Nein, tut mir leid."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_help_question_v1.webp": {
+   "ana": [
+    "Com licença. Você pode me ajudar? Como eu chego ao ponto de ônibus?",
+    "Disculpa. ¿Me puedes ayudar? ¿Cómo llego a la parada de autobús?",
+    "Entschuldige bitte. Kannst du mir helfen? Wie komme ich zur Bushaltestelle?",
+    "Excuse-moi. Tu peux m'aider? Pour aller à l'arrêt de bus?",
+    "Scusa. Mi puoi aiutare? Come arrivo alla fermata dell'autobus?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_help_second_question_v1.webp": {
+   "ana": [
+    "Com licença. Você pode me ajudar?",
+    "Come arrivo al museo?",
+    "Como eu chego ao museu?",
+    "Disculpa. ¿Me puedes ayudar?",
+    "Entschuldige bitte. Kannst du mir helfen?",
+    "Excuse-moi. Tu peux m'aider?",
+    "Kannst du mir helfen?",
+    "Mi puoi aiutare?",
+    "Pour aller au musée?",
+    "Scusa. Mi puoi aiutare?",
+    "Tu peux m'aider?",
+    "Você pode me ajudar?",
+    "Wie komme ich zum Museum?",
+    "¿Cómo llego al museo?",
+    "¿Me puedes ayudar?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_help_yes_v1.webp": {
+   "male-character": [
+    "Ja, das kann ich.",
+    "Oui, je peux!",
+    "Sim, posso.",
+    "Sì, posso.",
+    "Sí, puedo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_plane_on_v1.webp": {
+   "ana": [
+    "Eu subo no avião.",
+    "Ich steige ins Flugzeug ein.",
+    "Je monte dans l'avion.",
+    "Me subo al avión.",
+    "Salgo sull'aereo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_taxi_in_v1.webp": {
+   "ana": [
+    "Das Hotel ist weit weg vom Einkaufszentrum. Ich steige ins Taxi ein.",
+    "El hotel está lejos de la plaza. Me subo al taxi.",
+    "Eu subo no táxi.",
+    "Ich steige ins Taxi ein.",
+    "Je monte dans le taxi.",
+    "L'albergo è lontano dal centro commerciale. Salgo sul taxi.",
+    "L'hôtel est loin du centre commercial. Je monte dans le taxi.",
+    "Me subo al taxi.",
+    "O hotel está longe do shopping. Eu subo no táxi.",
+    "Salgo sul taxi."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_taxi_out_v2.webp": {
+   "ana": [
+    "Enfin, je descends du taxi.",
+    "Infine, scendo dal taxi.",
+    "Por último, eu desço do táxi.",
+    "Por último, me bajo del taxi.",
+    "Zum Schluss steige ich aus dem Taxi aus."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_ticket_handover_v1.webp": {
+   "male-character": [
+    "Aqui está sua passagem.",
+    "Aquí está su boleto.",
+    "Ecco il suo biglietto.",
+    "Hier ist Ihr Ticket.",
+    "Voici votre billet."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_ticket_request_v1.webp": {
+   "ana": [
+    "Je voudrais un billet, s'il vous plaît.",
+    "Kann ich bitte ein Ticket haben?",
+    "Me dá uma passagem, por favor?",
+    "Mi dà un biglietto, per favore?",
+    "¿Me da un boleto, por favor?"
+   ],
+   "male-character": [
+    "A passagem custa três dólares.",
+    "Das Ticket kostet drei Dollar.",
+    "El boleto cuesta tres dólares.",
+    "Il biglietto costa tre dollari.",
+    "Le billet coûte trois dollars."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_ticket_thanks_v1.webp": {
+   "ana": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_review_train_schedule_v1.webp": {
+   "ana": [
+    "A che ora arriva il treno?",
+    "A che ora parte il treno?",
+    "A que horas chega o trem?",
+    "A que horas sai o trem?",
+    "Estou na estação. Vou ao aeroporto. O trem sai às nove horas.",
+    "Estoy en la estación. Voy al aeropuerto. El tren sale a las nueve.",
+    "Ich bin am Bahnhof. Ich gehe zum Flughafen. Der Zug fährt um neun Uhr ab.",
+    "Je suis à la gare. Je vais à l'aéroport. Le train part à neuf heures.",
+    "Sono in stazione. Vado all'aeroporto. Il treno parte alle nove.",
+    "Wann fährt der Zug ab?",
+    "Wann kommt der Zug an?",
+    "¿A qué hora llega el tren?",
+    "¿A qué hora sale el tren?",
+    "À quelle heure arrive le train?",
+    "À quelle heure part le train?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ticket_handover_v1.webp": {
+   "male-character": [
+    "Aqui está sua passagem.",
+    "Aquí está su boleto.",
+    "Ecco il suo biglietto.",
+    "Hier ist Ihr Ticket.",
+    "Voici votre billet."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ticket_price_v1.webp": {
+   "ana": [
+    "Combien coûte le billet?",
+    "Quanto costa il biglietto?",
+    "Quanto custa a passagem?",
+    "Wie viel kostet das Ticket?",
+    "¿Cuánto cuesta el boleto?"
+   ],
+   "male-character": [
+    "A passagem custa dois dólares.",
+    "Das Ticket kostet zwei Dollar.",
+    "El boleto cuesta dos dólares.",
+    "Il biglietto costa due dollari.",
+    "Le billet coûte deux dollars."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ticket_request_v1.webp": {
+   "ana": [
+    "Ich gehe zum Museum.",
+    "Ich gehe zum Museum. Welcher Bus fährt zum Museum?",
+    "Je vais au musée.",
+    "Je vais au musée. Quel bus va au musée?",
+    "Je voudrais un billet, s'il vous plaît.",
+    "Kann ich bitte ein Ticket haben?",
+    "Me dá uma passagem, por favor?",
+    "Mi dà un biglietto, per favore?",
+    "Vado al museo.",
+    "Vado al museo. Quale autobus va al museo?",
+    "Vou ao museu.",
+    "Vou ao museu. Que ônibus vai ao museu?",
+    "Voy al museo.",
+    "Voy al museo. ¿Qué autobús va al museo?",
+    "¿Me da un boleto, por favor?"
+   ],
+   "male-character": [
+    "Aonde você vai?",
+    "Dove vai?",
+    "Tu vas où?",
+    "Wohin gehst du?",
+    "¿Adónde vas?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_ticket_thanks_v1.webp": {
+   "ana": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_train_schedule_v2.webp": {
+   "ana": [
+    "A che ora arriva il treno?",
+    "A che ora parte il treno?",
+    "A que horas chega o trem?",
+    "A que horas sai o trem?",
+    "Wann fährt der Zug ab?",
+    "Wann kommt der Zug an?",
+    "¿A qué hora llega el tren?",
+    "¿A qué hora sale el tren?",
+    "À quelle heure arrive le train?",
+    "À quelle heure part le train?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_traveller_boat_off_v1.webp": {
+   "male-character": [
+    "Eu desço do barco.",
+    "Ich steige aus dem Boot aus.",
+    "Je descends du bateau.",
+    "Me bajo del barco.",
+    "Scendo dalla barca."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_traveller_plane_on_v1.webp": {
+   "male-character": [
+    "Eu subo no avião.",
+    "Ich steige ins Flugzeug ein.",
+    "Je monte dans l'avion.",
+    "Me subo al avión.",
+    "Salgo sull'aereo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_traveller_train_off_v1.webp": {
+   "male-character": [
+    "Eu desço do trem.",
+    "Ich steige aus dem Zug aus.",
+    "Je descends du train.",
+    "Me bajo del tren.",
+    "Scendo dal treno."
+   ]
+  },
+  "/lesson-assets/a1_photo_u6_story_travellers_boat_v1.webp": {
+   "male-character": [
+    "Ich fahre mit dem Boot.",
+    "Je vais en bateau.",
+    "Vado in barca.",
+    "Vou de barco.",
+    "Voy en barco."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_feel_happy_question_v1.webp": {
+   "ana": [
+    "Che tempo fa oggi?",
+    "Come stai?",
+    "Comment ça va?",
+    "Como você está?",
+    "Dove sono i guanti?",
+    "Onde estão as luvas?",
+    "Où sont les gants?",
+    "Quel temps fait-il aujourd'hui?",
+    "Wie geht es dir?",
+    "Wie ist das Wetter heute?",
+    "Wo sind die Handschuhe?",
+    "¿Cómo estás?",
+    "¿Dónde están los guantes?",
+    "¿Qué tiempo hace hoy?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_feel_happy_reply_v1.webp": {
+   "luis": [
+    "Estou feliz.",
+    "Estoy feliz.",
+    "Ich bin glücklich.",
+    "Je suis content.",
+    "Sono felice."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_feel_hungry_question_v1.webp": {
+   "ana": [
+    "Come sta il bebè?",
+    "Comment va le bébé?",
+    "Como está o bebê?",
+    "Wie geht es dem Baby?",
+    "¿Cómo está el bebé?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_feel_sad_question_v1.webp": {
+   "ana": [
+    "Come sta lei?",
+    "Comment va-t-elle?",
+    "Como ela está?",
+    "Wie geht es ihr?",
+    "¿Cómo está ella?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_feel_thirsty_question_v1.webp": {
+   "ana": [
+    "Come stai?",
+    "Comment ça va?",
+    "Como você está?",
+    "Wie geht es dir?",
+    "¿Cómo estás?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp": {
+   "ana": [
+    "Comment va le grand-père?",
+    "Como está o avô?",
+    "E il nonno, come sta?",
+    "Wie geht es dem Großvater?",
+    "¿Cómo está el abuelo?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_football_question_v1.webp": {
+   "sofia": [
+    "Spielst du gern Fußball?",
+    "Ti piace giocare a calcio?",
+    "Tu aimes jouer au foot?",
+    "Você gosta de jogar futebol?",
+    "¿Te gusta jugar fútbol?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_dance_luis_v1.webp": {
+   "luis": [
+    "Balliamo domenica.",
+    "D'accord.",
+    "Está bien.",
+    "Ja, gern.",
+    "On va danser dimanche.",
+    "Tudo bem.",
+    "Va bene.",
+    "Vamos a bailar el domingo.",
+    "Vamos dançar no domingo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_dance_sofia_v1.webp": {
+   "sofia": [
+    "Balliamo domenica.",
+    "Lass uns am Sonntag tanzen.",
+    "On va danser dimanche.",
+    "Vamos a bailar el domingo.",
+    "Vamos dançar no domingo."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp": {
+   "male-character": [
+    "Sorry, I'm tired."
+   ],
+   "female-character": [
+    "Would you like to play football?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp": {
+   "female-character": [
+    "Would you like to play football?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_music_luis_v1.webp": {
+   "luis": [
+    "D'accord.",
+    "D'accord. On va écouter de la musique.",
+    "Está bien.",
+    "Está bien. Vamos a escuchar música.",
+    "Ja, danke.",
+    "Ja, gern.",
+    "Ja, gern. Lass uns Musik hören.",
+    "Oui, merci.",
+    "Sim, obrigado.",
+    "Sì, grazie.",
+    "Sí, gracias.",
+    "Tudo bem.",
+    "Tudo bem. Vamos escutar música.",
+    "Va bene.",
+    "Va bene. Ascoltiamo la musica."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_music_sofia_v1.webp": {
+   "female-character": [
+    "Would you like to listen to music?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_read_luis_v1.webp": {
+   "male-character": [
+    "Lass uns am Samstag lesen.",
+    "Leggiamo sabato.",
+    "On va lire samedi.",
+    "Vamos a leer el sábado.",
+    "Vamos ler no sábado.",
+    "Would you like to read a book?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_read_sofia_v1.webp": {
+   "sofia": [
+    "D'accord.",
+    "D'accord. On va lire samedi.",
+    "Está bien.",
+    "Está bien. Vamos a leer el sábado.",
+    "Ja, danke.",
+    "Ja, gern.",
+    "Leggiamo.",
+    "On va lire.",
+    "Oui, merci.",
+    "Sim, obrigado.",
+    "Sì, grazie.",
+    "Sí, gracias.",
+    "Tudo bem.",
+    "Tudo bem. Vamos ler no sábado.",
+    "Va bene.",
+    "Va bene. Leggiamo sabato.",
+    "Vamos a leer.",
+    "Vamos ler."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_invite_tv_luis_v1.webp": {
+   "male-character": [
+    "I'd love to!",
+    "Ja, gern.",
+    "Ja, gern. Lass uns fernsehen."
+   ],
+   "female-character": [
+    "Would you like to watch TV?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_photos_question_v1.webp": {
+   "luis": [
+    "Machst du gern Fotos?",
+    "Ti piace fare foto?",
+    "Tu aimes prendre des photos?",
+    "Você gosta de tirar fotos?",
+    "¿Te gusta tomar fotos?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_photos_yes_v1.webp": {
+   "ana": [
+    "Ja, ich mache gern Fotos.",
+    "Oui, j'aime ça.",
+    "Sim, eu gosto.",
+    "Sì, mi piace.",
+    "Sí, me gusta."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_read_v1.webp": {
+   "luis": [
+    "Tu veux lire?",
+    "Você quer ler?",
+    "Vuoi leggere?",
+    "¿Quieres leer?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_repair_ana_route_question_v1.webp": {
+   "ana": [
+    "Bitte sprich langsam.",
+    "Fale devagar, por favor.",
+    "Grazie mille.",
+    "Habla despacio, por favor.",
+    "Hablas rápido. Habla despacio, por favor.",
+    "Ich verstehe das nicht. Bitte sprich langsam.",
+    "Je ne comprends pas. Parle lentement, s'il te plaît.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "No entiendo. Habla despacio, por favor.",
+    "Non capisco. Parla piano, per favore.",
+    "Não entendo. Fale devagar, por favor.",
+    "Parla piano, per favore.",
+    "Parle lentement, s'il te plaît.",
+    "Parli veloce. Parla piano, per favore.",
+    "Tu parles vite. Parle lentement, s'il te plaît.",
+    "Vielen Dank.",
+    "Você fala rápido. Fale devagar, por favor."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_repair_ana_station_question_v1.webp": {
+   "ana": [
+    "A che ora parte l'autobus?",
+    "A que horas sai o ônibus?",
+    "Desculpe. Preciso de ajuda.",
+    "Desculpe. Que ônibus vai ao museu?",
+    "Disculpa. Necesito ayuda.",
+    "Disculpa. ¿Qué autobús va al museo?",
+    "Du sprichst schnell. Bitte sprich langsam.",
+    "Entschuldige bitte. Ich brauche Hilfe.",
+    "Entschuldige bitte. Welcher Bus fährt zum Museum?",
+    "Excuse-moi. J'ai besoin d'aide.",
+    "Excuse-moi. Quel bus va au musée?",
+    "Hablas rápido. Habla despacio, por favor.",
+    "Ich verstehe das nicht.",
+    "Ich verstehe das nicht. Bitte wiederhole das.",
+    "Je ne comprends pas.",
+    "Je ne comprends pas. Répète, s'il te plaît.",
+    "No entiendo.",
+    "No entiendo. Repite, por favor.",
+    "Non capisco.",
+    "Non capisco. Ripeti, per favore.",
+    "Não entendo.",
+    "Não entendo. Repita, por favor.",
+    "Parli veloce. Parla piano, per favore.",
+    "Repita, por favor.",
+    "Repite, por favor.",
+    "Ripeti, per favore.",
+    "Répète, s'il te plaît.",
+    "Scusa. Ho bisogno di aiuto.",
+    "Scusa. Quale autobus va al museo?",
+    "Tu parles vite. Parle lentement, s'il te plaît.",
+    "Você fala rápido. Fale devagar, por favor.",
+    "Wann fährt der Bus ab?",
+    "¿A qué hora sale el autobús?",
+    "À quelle heure part le bus?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_repair_station_helper_v1.webp": {
+   "male-character": [
+    "Der Bus fährt um neun Uhr ab.",
+    "Der blaue Bus fährt zum Museum.",
+    "El autobús azul va al museo.",
+    "El autobús sale a las nueve.",
+    "L'autobus blu va al museo.",
+    "L'autobus parte alle nove.",
+    "Le bus bleu va au musée.",
+    "Le bus part à neuf heures.",
+    "O ônibus azul vai ao museu.",
+    "O ônibus sai às nove horas."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_repair_street_guide_v1.webp": {
+   "female-character": [
+    "Geh geradeaus. Dann bieg an der Ecke links ab.",
+    "Siga reto. Depois, vire à esquerda na esquina.",
+    "Siga reto. Depois, vire à esquerda.",
+    "Sigue derecho. Luego, dobla a la izquierda en la esquina.",
+    "Sigue derecho. Luego, dobla a la izquierda.",
+    "Va tout droit. Puis, tourne à gauche au coin.",
+    "Va tout droit. Puis, tourne à gauche.",
+    "Vai dritto. Poi, gira a sinistra all'angolo.",
+    "Vai dritto. Poi, gira a sinistra."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_body_face_v1.webp": {
+   "diego": [
+    "Ho il naso freddo.",
+    "J'ai le nez froid.",
+    "La mia testa, i miei occhi, le mie orecchie, il mio naso e la mia bocca.",
+    "Ma tête, mes yeux, mes oreilles, mon nez et ma bouche.",
+    "Mein Kopf, meine Augen, meine Ohren, meine Nase und mein Mund.",
+    "Meine Nase ist kalt.",
+    "Mi cabeza, mis ojos, mis orejas, mi nariz y mi boca.",
+    "Minha cabeça, meus olhos, minhas orelhas, meu nariz e minha boca.",
+    "Tengo la nariz fría.",
+    "Tenho o nariz frio."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_body_lower_v1.webp": {
+   "diego": [
+    "Ho le dita dei piedi fredde. Ho bisogno di calzini e stivali.",
+    "Ho le dita dei piedi fredde. Ho bisogno di stivali.",
+    "J'ai les orteils froids. J'ai besoin de bottes.",
+    "J'ai les orteils froids. J'ai besoin de chaussettes et de bottes.",
+    "Le mie gambe, i miei piedi e le dita dei miei piedi.",
+    "Meine Beine, meine Füße und meine Zehen.",
+    "Meine Zehen sind kalt. Ich brauche Socken und Stiefel.",
+    "Meine Zehen sind kalt. Ich brauche Stiefel.",
+    "Mes jambes, mes pieds et mes orteils.",
+    "Minhas pernas, meus pés e meus dedos dos pés.",
+    "Mis piernas, mis pies y mis dedos de los pies.",
+    "Tengo los dedos de los pies fríos. Necesito botas.",
+    "Tengo los dedos de los pies fríos. Necesito calcetines y botas.",
+    "Tenho os dedos dos pés frios. Preciso de botas.",
+    "Tenho os dedos dos pés frios. Preciso de meias e botas."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_body_upper_v1.webp": {
+   "diego": [
+    "Le mie braccia, le mie mani e le mie dita.",
+    "Meine Arme, meine Hände und meine Finger.",
+    "Mes bras, mes mains et mes doigts.",
+    "Meus braços, minhas mãos e meus dedos.",
+    "Mis brazos, mis manos y mis dedos."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_bread_handover_v1.webp": {
+   "sofia": [
+    "Aqui está seu pão.",
+    "Aquí está su pan.",
+    "Ecco il suo pane.",
+    "Hier ist Ihr Brot.",
+    "Voici votre pain."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_bread_request_v1.webp": {
+   "male-character": [
+    "Estou com fome. Me dá pão, por favor?",
+    "Ho fame. Mi dà del pane, per favore?",
+    "Ich habe Hunger. Kann ich bitte Brot haben?",
+    "J'ai faim. Je voudrais du pain, s'il vous plaît.",
+    "Tengo hambre. ¿Me da pan, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_bread_thanks_v1.webp": {
+   "male-character": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_draw_v1.webp": {
+   "sofia": [
+    "Eu gosto de desenhar.",
+    "Eu gosto de desenhar. Eu gosto de pintar.",
+    "Ich zeichne gern.",
+    "Ich zeichne gern. Ich male gern.",
+    "J'aime dessiner.",
+    "J'aime dessiner. J'aime peindre.",
+    "Me gusta dibujar.",
+    "Me gusta dibujar. Me gusta pintar.",
+    "Mi piace disegnare.",
+    "Mi piace disegnare. Mi piace dipingere."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_friend_tired_v1.webp": {
+   "male-character": [
+    "Desculpe, não.",
+    "Desculpe, não. Estou cansado.",
+    "Désolé, non.",
+    "Désolé, non. Je suis fatigué.",
+    "Estou cansado.",
+    "Estoy cansado.",
+    "Ich bin müde.",
+    "Je suis fatigué.",
+    "Lo siento, no.",
+    "Lo siento, no. Estoy cansado.",
+    "Mi dispiace, no.",
+    "Mi dispiace, no. Sono stanco.",
+    "Nein, ich spiele nicht gern Fußball.",
+    "Nein, tut mir leid.",
+    "Nein, tut mir leid. Ich bin müde.",
+    "No, no me gusta.",
+    "No, non mi piace.",
+    "Non, je n'aime pas ça.",
+    "Não, eu não gosto.",
+    "Sono stanco."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_friends_need_v1.webp": {
+   "male-character": [
+    "Estou com fome e sede.",
+    "Estou com sede. Preciso de água.",
+    "Ho fame e sete.",
+    "Ho sete. Ho bisogno di acqua.",
+    "Ich habe Durst. Ich brauche Wasser.",
+    "Ich habe Hunger und Durst.",
+    "J'ai faim et soif.",
+    "J'ai soif. J'ai besoin d'eau.",
+    "Tengo hambre y sed.",
+    "Tengo sed. Necesito agua."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_hot_question_v1.webp": {
+   "male-character": [
+    "Che tempo fa oggi?",
+    "Como está o tempo hoje?",
+    "Quel temps fait-il aujourd'hui?",
+    "Wie ist das Wetter heute?",
+    "¿Qué tiempo hace hoy?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_hot_shorts_hat_v1.webp": {
+   "diego": [
+    "Es ist heiß und sonnig.",
+    "Es ist heiß und sonnig. Ich habe Shorts und einen Hut.",
+    "Fa caldo e c'è il sole.",
+    "Fa caldo e c'è il sole. Ho i pantaloncini e un cappello.",
+    "Faz calor e sol.",
+    "Faz calor e sol. Tenho shorts e um chapéu.",
+    "Hace calor y sol.",
+    "Hace calor y sol. Tengo shorts y un sombrero.",
+    "Il fait chaud et il y a du soleil.",
+    "Il fait chaud et il y a du soleil. J'ai un short et un chapeau."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_mateo_photos_question_v1.webp": {
+   "male-character": [
+    "Machst du gern Fotos?",
+    "Ti piace fare foto?",
+    "Tu aimes prendre des photos?",
+    "Você gosta de tirar fotos?",
+    "¿Te gusta tomar fotos?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_music_accept_v1.webp": {
+   "male-character": [
+    "D'accord.",
+    "D'accord. On va écouter de la musique.",
+    "Está bien.",
+    "Está bien. Vamos a escuchar música.",
+    "Eu gosto de escutar música.",
+    "Ich höre gern Musik.",
+    "J'aime écouter de la musique.",
+    "Ja, gern.",
+    "Ja, gern. Lass uns Musik hören.",
+    "Me gusta escuchar música.",
+    "Mi piace ascoltare la musica.",
+    "Tudo bem.",
+    "Tudo bem. Vamos escutar música.",
+    "Va bene.",
+    "Va bene. Ascoltiamo la musica."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_music_offer_v1.webp": {
+   "sofia": [
+    "Ascoltiamo la musica.",
+    "Lass uns Musik hören.",
+    "Möchtest du Musik hören?",
+    "On va écouter de la musique.",
+    "Tu veux écouter de la musique?",
+    "Vamos a escuchar música.",
+    "Vamos escutar música.",
+    "Você quer escutar música?",
+    "Vuoi ascoltare la musica?",
+    "¿Quieres escuchar música?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_need_gloves_v1.webp": {
+   "diego": [
+    "Ho le dita fredde. Ho bisogno di guanti.",
+    "J'ai les doigts froids. J'ai besoin de gants.",
+    "Meine Finger sind kalt. Ich brauche Handschuhe.",
+    "Tengo los dedos fríos. Necesito guantes.",
+    "Tenho os dedos frios. Preciso de luvas."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_rain_umbrella_v1.webp": {
+   "diego": [
+    "Es regnet. Ich brauche einen Regenschirm.",
+    "Es regnet. Ich habe einen Regenschirm.",
+    "Es regnet. Ich habe meinen Regenschirm.",
+    "Está chovendo. Preciso de um guarda-chuva.",
+    "Está chovendo. Tenho meu guarda-chuva.",
+    "Está chovendo. Tenho um guarda-chuva.",
+    "Está lloviendo. Necesito un paraguas.",
+    "Está lloviendo. Tengo mi paraguas.",
+    "Está lloviendo. Tengo un paraguas.",
+    "Il pleut. J'ai besoin d'un parapluie.",
+    "Il pleut. J'ai mon parapluie.",
+    "Il pleut. J'ai un parapluie.",
+    "Sta piovendo. Ho bisogno di un ombrello.",
+    "Sta piovendo. Ho il mio ombrello.",
+    "Sta piovendo. Ho un ombrello."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_read_accept_v1.webp": {
+   "male-character": [
+    "D'accord.",
+    "Está bien.",
+    "Ja, gern.",
+    "Tudo bem.",
+    "Va bene."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_read_v1.webp": {
+   "sofia": [
+    "Lass uns am Samstag lesen.",
+    "Leggiamo sabato.",
+    "On va lire samedi.",
+    "Vamos a leer el sábado.",
+    "Vamos ler no sábado."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_ride_bike_v1.webp": {
+   "male-character": [
+    "Eu gosto de andar de bicicleta.",
+    "Ich fahre gern Fahrrad.",
+    "J'aime faire du vélo.",
+    "Me gusta andar en bicicleta.",
+    "Mi piace andare in bicicletta."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_sofia_question_v1.webp": {
+   "sofia": [
+    "Come stai?",
+    "Comment ça va?",
+    "Como você está?",
+    "Eu gosto de dançar.",
+    "Eu gosto de pintar.",
+    "Eu gosto de tirar fotos.",
+    "Ich mache gern Fotos.",
+    "Ich male gern.",
+    "Ich tanze gern.",
+    "J'aime danser.",
+    "J'aime peindre.",
+    "J'aime prendre des photos.",
+    "Me gusta bailar.",
+    "Me gusta pintar.",
+    "Me gusta tomar fotos.",
+    "Mi piace ballare.",
+    "Mi piace dipingere.",
+    "Mi piace fare foto.",
+    "Möchtest du Fußball spielen?",
+    "Spielst du gern Fußball?",
+    "Ti piace ballare?",
+    "Ti piace giocare a calcio?",
+    "Tu aimes danser?",
+    "Tu aimes jouer au foot?",
+    "Tu veux jouer au foot?",
+    "Você gosta de dançar?",
+    "Você gosta de jogar futebol?",
+    "Você quer jogar futebol?",
+    "Vuoi giocare a calcio?",
+    "Wie geht es dir?",
+    "¿Cómo estás?",
+    "¿Quieres jugar fútbol?",
+    "¿Te gusta bailar?",
+    "¿Te gusta jugar fútbol?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_station_helper_v1.webp": {
+   "male-character": [
+    "Der Bus fährt um neun Uhr ab.",
+    "Der Bus kommt um zehn Uhr an.",
+    "El autobús llega a las diez.",
+    "El autobús sale a las nueve.",
+    "L'autobus arriva alle dieci.",
+    "L'autobus parte alle nove.",
+    "Le bus arrive à dix heures.",
+    "Le bus part à neuf heures.",
+    "O ônibus chega às dez horas.",
+    "O ônibus sai às nove horas."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_street_helper_v1.webp": {
+   "male-character": [
+    "Geh geradeaus. Dann bieg links ab.",
+    "Siga reto. Depois, vire à esquerda.",
+    "Sigue derecho. Luego, dobla a la izquierda.",
+    "Va tout droit. Puis, tourne à gauche.",
+    "Vai dritto. Poi, gira a sinistra."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_take_photos_v1.webp": {
+   "sofia": [
+    "Eu gosto de tirar fotos.",
+    "Ich mache gern Fotos.",
+    "J'aime prendre des photos.",
+    "Ja. Ich mache gern Fotos.",
+    "Me gusta tomar fotos.",
+    "Mi piace fare foto.",
+    "Oui, j'aime ça. J'aime prendre des photos.",
+    "Sim, eu gosto. Eu gosto de tirar fotos.",
+    "Sì, mi piace. Mi piace fare foto.",
+    "Sí, me gusta. Me gusta tomar fotos."
+   ],
+   "male-character": [
+    "Estou feliz. Estou no parque.",
+    "Estoy feliz. Estoy en el parque.",
+    "Ich bin glücklich. Ich bin im Park.",
+    "Je suis content. Je suis au parc.",
+    "Sono felice. Sono al parco."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_visitor_park_v1.webp": {
+   "female-character": [
+    "Enfin, je suis au parc.",
+    "Infine, sono al parco.",
+    "Por último, estou no parque.",
+    "Por último, estoy en el parque.",
+    "Zum Schluss bin ich im Park."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_visitor_station_v1.webp": {
+   "female-character": [
+    "A che ora arriva l'autobus?",
+    "A che ora parte l'autobus?",
+    "A que horas chega o ônibus?",
+    "A que horas sai o ônibus?",
+    "Ich fahre mit dem Bus zum Park.",
+    "Ich verstehe das nicht. Bitte wiederhole das.",
+    "Je ne comprends pas. Répète, s'il te plaît.",
+    "Je vais au parc en bus.",
+    "No entiendo. Repite, por favor.",
+    "Non capisco. Ripeti, per favore.",
+    "Não entendo. Repita, por favor.",
+    "Vado al parco in autobus.",
+    "Vou ao parque de ônibus.",
+    "Voy al parque en autobús.",
+    "Wann fährt der Bus ab?",
+    "Wann kommt der Bus an?",
+    "¿A qué hora llega el autobús?",
+    "¿A qué hora sale el autobús?",
+    "À quelle heure arrive le bus?",
+    "À quelle heure part le bus?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_visitor_street_v1.webp": {
+   "female-character": [
+    "Du sprichst schnell. Bitte sprich langsam.",
+    "Hablas rápido. Habla despacio, por favor.",
+    "Parli veloce. Parla piano, per favore.",
+    "Tu parles vite. Parle lentement, s'il te plaît.",
+    "Você fala rápido. Fale devagar, por favor."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_watch_tv_v1.webp": {
+   "male-character": [
+    "Eu gosto de ver TV.",
+    "Ich sehe gern fern.",
+    "J'aime regarder la télé.",
+    "Me gusta ver la tele.",
+    "Mi piace guardare la TV."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_weather_cold_cloudy_v1.webp": {
+   "diego": [
+    "Es ist kalt und bewölkt.",
+    "Fa freddo ed è nuvoloso.",
+    "Faz frio e está nublado.",
+    "Hace frío y está nublado.",
+    "Il fait froid et il y a des nuages."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_weather_cold_windy_v1.webp": {
+   "diego": [
+    "Es ist kalt und windig.",
+    "Fa freddo e c'è vento.",
+    "Faz frio e vento.",
+    "Hace frío y viento.",
+    "Il fait froid et il y a du vent."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_review_weather_question_v1.webp": {
+   "male-character": [
+    "Che tempo fa oggi?",
+    "Como está o tempo hoje?",
+    "Quel temps fait-il aujourd'hui?",
+    "Wie ist das Wetter heute?",
+    "¿Qué tiempo hace hoy?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_ride_bike_v1.webp": {
+   "sofia": [
+    "Eu gosto de andar de bicicleta.",
+    "Ich fahre gern Fahrrad.",
+    "J'aime faire du vélo.",
+    "Me gusta andar en bicicleta.",
+    "Mi piace andare in bicicletta."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_sofia_arms_v1.webp": {
+   "sofia": [
+    "Ho due braccia.",
+    "Ich habe zwei Arme.",
+    "J'ai deux bras.",
+    "Tengo dos brazos.",
+    "Tenho dois braços."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_sofia_ears_v1.webp": {
+   "sofia": [
+    "Ho due orecchie.",
+    "Ich habe zwei Ohren.",
+    "J'ai deux oreilles.",
+    "Tengo dos orejas.",
+    "Tenho duas orelhas."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_sofia_eyes_v1.webp": {
+   "sofia": [
+    "Ho due occhi.",
+    "Ich habe zwei Augen.",
+    "J'ai deux yeux.",
+    "Tengo dos ojos.",
+    "Tenho dois olhos."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_sofia_head_v1.webp": {
+   "sofia": [
+    "C'est ma tête.",
+    "Das ist mein Kopf.",
+    "Esta es mi cabeza.",
+    "Esta é minha cabeça.",
+    "Questa è la mia testa."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_sofia_mouth_v1.webp": {
+   "sofia": [
+    "C'est ma bouche.",
+    "Das ist mein Mund.",
+    "Esta es mi boca.",
+    "Esta é minha boca.",
+    "Questa è la mia bocca."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_sofia_nose_v1.webp": {
+   "sofia": [
+    "C'est mon nez.",
+    "Das ist meine Nase.",
+    "Esta es mi nariz.",
+    "Este é meu nariz.",
+    "Questo è il mio naso."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_sweater_scarf_v1.webp": {
+   "ana": [
+    "Ho un maglione e una sciarpa.",
+    "Ich habe einen Pullover und einen Schal.",
+    "J'ai un pull et une écharpe.",
+    "Tengo un suéter y una bufanda.",
+    "Tenho um suéter e um cachecol."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_take_photos_v1.webp": {
+   "ana": [
+    "Eu gosto de tirar fotos.",
+    "Ich mache gern Fotos.",
+    "J'aime prendre des photos.",
+    "Me gusta tomar fotos.",
+    "Mi piace fare foto."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_water_handover_v1.webp": {
+   "female-character": [
+    "Aqui está sua água.",
+    "Aquí está su agua.",
+    "Ecco la sua acqua.",
+    "Hier ist Ihr Wasser.",
+    "Voici votre eau."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_water_request_v1.webp": {
+   "luis": [
+    "Je voudrais de l'eau, s'il vous plaît.",
+    "Kann ich bitte Wasser haben?",
+    "Me dá água, por favor?",
+    "Mi dà dell'acqua, per favore?",
+    "¿Me da agua, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_water_thanks_v1.webp": {
+   "luis": [
+    "Grazie mille.",
+    "Grazie mille. Ho l'acqua.",
+    "Merci beaucoup.",
+    "Merci beaucoup. J'ai de l'eau.",
+    "Muchas gracias.",
+    "Muchas gracias. Tengo agua.",
+    "Muito obrigado.",
+    "Muito obrigado. Tenho água.",
+    "Vielen Dank.",
+    "Vielen Dank. Ich habe Wasser."
+   ]
+  },
+  "/lesson-assets/a1_photo_u7_approved_weather_question_v1.webp": {
+   "male-character": [
+    "Che tempo fa oggi?",
+    "Como está o tempo hoje?",
+    "Quel temps fait-il aujourd'hui?",
+    "Wie ist das Wetter heute?",
+    "¿Qué tiempo hace hoy?"
+   ]
+  },
+  "/lesson-assets/a1_recognize_ana_no_v1.webp": {
+   "ana": [
+    "I didn't work on Sunday.",
+    "Nein, ich lerne nicht.",
+    "Nein, ich mag keine Milch.",
+    "Nein, ich renne nicht.",
+    "No, I didn't.",
+    "No, no estudio en el parque.",
+    "No, no me gusta.",
+    "No, no tomo leche.",
+    "No, non bevo il latte.",
+    "No, non mi piace.",
+    "No, non studio al parco.",
+    "No.",
+    "Non, je n'aime pas ça.",
+    "Non, je n'étudie pas au parc.",
+    "Non, je ne bois pas de lait.",
+    "Non.",
+    "Não, eu não bebo leite.",
+    "Não, eu não gosto.",
+    "Não, não estudo no parque.",
+    "Não."
+   ],
+   "luis": [
+    "Did you open the door?",
+    "Did you wash the clothes?",
+    "Did you work on Sunday?"
+   ]
+  },
+  "/lesson-assets/a1_recognize_review_no_v1.webp": {
+   "female-character": [
+    "Nein, ich lerne nicht.",
+    "No.",
+    "Non.",
+    "Não."
+   ]
+  },
+  "/lesson-assets/a1_recognize_review_yes_v1.webp": {
+   "male-character": [
+    "Ja, ich lerne.",
+    "Oui.",
+    "Sim.",
+    "Sì.",
+    "Sí."
+   ]
+  },
+  "/lesson-assets/a1_scene_age-ana-answers-20_a9aeaf1.webp": {
+   "ana": [
+    "Ho venti anni.",
+    "Ich bin zwanzig Jahre alt.",
+    "J'ai vingt ans.",
+    "Tengo veinte años.",
+    "Tenho vinte anos."
+   ]
+  },
+  "/lesson-assets/a1_scene_age-luis-answers-18_27d08d5.webp": {
+   "luis": [
+    "Ho diciotto anni.",
+    "Ich bin achtzehn Jahre alt.",
+    "J'ai dix-huit ans.",
+    "Tengo dieciocho años.",
+    "Tenho dezoito anos."
+   ]
+  },
+  "/lesson-assets/a1_scene_age-luis-asks-ana_132f348.webp": {
+   "luis": [
+    "Quanti anni hai?",
+    "Quantos anos você tem?",
+    "Tu as quel âge?",
+    "Wie alt bist du?",
+    "¿Cuántos años tienes?"
+   ]
+  },
+  "/lesson-assets/a1_scene_ana-badge_785def3.webp": {
+   "ana": [
+    "Eu me chamo Ana.",
+    "Eu sou Ana.",
+    "Ich bin Ana.",
+    "Ich heiße Ana.",
+    "Io sono Ana.",
+    "Je m'appelle Ana.",
+    "Je suis Ana.",
+    "Me llamo Ana.",
+    "Mi chiamo Ana.",
+    "Yo soy Ana."
+   ]
+  },
+  "/lesson-assets/a1_scene_ana-breakfast_e7fbea5.webp": {
+   "ana": [
+    "Desayuno en la cocina.",
+    "Desayuno.",
+    "Eu tomo café da manhã.",
+    "Faccio colazione in cucina.",
+    "Faccio colazione.",
+    "Ich frühstücke in der Küche.",
+    "Ich frühstücke.",
+    "Io faccio colazione.",
+    "Je prends mon petit-déjeuner dans la cuisine.",
+    "Je prends mon petit-déjeuner.",
+    "Tomo café da manhã na cozinha.",
+    "Tomo café da manhã.",
+    "Yo desayuno."
+   ]
+  },
+  "/lesson-assets/a1_scene_ana-brush-teeth_d6ccad2.webp": {
+   "ana": [
+    "Eu escovo os dentes no banheiro.",
+    "Eu escovo os dentes.",
+    "Ich putze mir die Zähne im Badezimmer.",
+    "Ich putze mir die Zähne.",
+    "Je me brosse les dents dans la salle de bain.",
+    "Je me brosse les dents.",
+    "Me cepillo los dientes en el baño.",
+    "Me cepillo los dientes.",
+    "Mi lavo i denti in bagno.",
+    "Mi lavo i denti."
+   ]
+  },
+  "/lesson-assets/a1_scene_ana-dressed_5135d82.webp": {
+   "ana": [
+    "Eu me visto no quarto.",
+    "Eu me visto.",
+    "I get dressed.",
+    "Ich ziehe mich an.",
+    "Ich ziehe mich im Schlafzimmer an.",
+    "Je m'habille dans la chambre.",
+    "Je m'habille.",
+    "Me visto en la recámara.",
+    "Me visto.",
+    "Mi vesto in camera da letto.",
+    "Mi vesto."
+   ]
+  },
+  "/lesson-assets/a1_scene_ana-mexican_1fca9cc.webp": {
+   "ana": [
+    "Ich bin Mexikanerin.",
+    "Je suis mexicaine.",
+    "Sono messicana.",
+    "Sou mexicana.",
+    "Soy mexicana."
+   ]
+  },
+  "/lesson-assets/a1_scene_ana-wake_d91086e.webp": {
+   "ana": [
+    "Eu acordo.",
+    "Ich wache auf.",
+    "Je me réveille.",
+    "Me despierto.",
+    "Mi sveglio."
+   ]
+  },
+  "/lesson-assets/a1_scene_ana-wash-face_4ea6c79.webp": {
+   "ana": [
+    "Eu lavo o rosto.",
+    "Ich wasche mir das Gesicht.",
+    "Je me lave le visage.",
+    "Me lavo la cara.",
+    "Mi lavo la faccia."
+   ]
+  },
+  "/lesson-assets/a1_scene_ana_mexico.webp": {
+   "ana": [
+    "Ich komme aus Mexiko.",
+    "Je viens du Mexique.",
+    "Sou do México.",
+    "Soy de México.",
+    "Vengo dal Messico."
+   ],
+   "luis": [
+    "De onde você é?",
+    "Di dove sei?",
+    "Tu viens d'où?",
+    "Woher kommst du?",
+    "¿De dónde eres?"
+   ]
+  },
+  "/lesson-assets/a1_scene_breakfast-morning_e501f0d.webp": {
+   "ana": [
+    "Desayuno en la mañana.",
+    "Faccio colazione la mattina.",
+    "Ich frühstücke am Morgen.",
+    "Je prends mon petit-déjeuner le matin.",
+    "Tomo café da manhã de manhã."
+   ]
+  },
+  "/lesson-assets/a1_scene_diego-spanish_5d1c02d.webp": {
+   "diego": [
+    "Ich bin Spanier.",
+    "Ich komme aus Spanien.",
+    "Je suis espagnol.",
+    "Je viens d'Espagne.",
+    "Sono spagnolo.",
+    "Sou da Espanha.",
+    "Sou espanhol.",
+    "Soy de España.",
+    "Soy español.",
+    "Vengo dalla Spagna."
+   ]
+  },
+  "/lesson-assets/a1_scene_driver-luis_111aa43.webp": {
+   "luis": [
+    "Ich bin Fahrer.",
+    "Je suis chauffeur.",
+    "Sono autista.",
+    "Sou motorista.",
+    "Soy conductor."
+   ]
+  },
+  "/lesson-assets/a1_scene_goodbye-luis-speaker_b18c04c.webp": {
+   "luis": [
+    "Adiós, Ana.",
+    "Arrivederci, Ana.",
+    "Au revoir, Ana.",
+    "Tchau, Ana.",
+    "Tschüss, Ana."
+   ]
+  },
+  "/lesson-assets/a1_scene_he-has-car_b3fa0ff.webp": {
+   "luis": [
+    "C'est ma voiture.",
+    "Das ist mein Auto.",
+    "Este es mi carro.",
+    "Este é meu carro.",
+    "Questa è la mia macchina."
+   ]
+  },
+  "/lesson-assets/a1_scene_hello-ana-speaker_591cb45.webp": {
+   "ana": [
+    "Ciao, Luis.",
+    "Ciao.",
+    "Hallo, Luis.",
+    "Hallo.",
+    "Hola, Luis.",
+    "Hola.",
+    "Olá, Luis.",
+    "Olá.",
+    "Salut, Luis.",
+    "Salut."
+   ]
+  },
+  "/lesson-assets/a1_scene_his-name-luis_2989c80.webp": {
+   "sofia": [
+    "Il suo nome è Luis.",
+    "O nome dele é Luis.",
+    "Sein Name ist Luis.",
+    "Son nom est Luis.",
+    "Su nombre es Luis."
+   ]
+  },
+  "/lesson-assets/a1_scene_i-ana_8c940c9.webp": {
+   "ana": [
+    "Eu sou Ana.",
+    "Ich bin Ana.",
+    "Io sono Ana.",
+    "Je suis Ana.",
+    "Yo soy Ana."
+   ]
+  },
+  "/lesson-assets/a1_scene_i-like-juice_b1740dd.webp": {
+   "female-character": [
+    "Eu gosto de suco.",
+    "Ich mag Saft.",
+    "J'aime le jus.",
+    "Me gusta el jugo.",
+    "Mi piace il succo."
+   ]
+  },
+  "/lesson-assets/a1_scene_i-need-water_3031cd6.webp": {
+   "male-character": [
+    "Ho bisogno di acqua.",
+    "Ich brauche Wasser.",
+    "J'ai besoin d'eau.",
+    "Necesito agua.",
+    "Preciso de água."
+   ]
+  },
+  "/lesson-assets/a1_scene_i-reading_941304e.webp": {
+   "ana": [
+    "Adesso",
+    "Agora",
+    "Ahora",
+    "Estou lendo agora.",
+    "Estoy leyendo ahora.",
+    "Eu estou lendo.",
+    "Ich lese jetzt.",
+    "Ich lese.",
+    "Io sto leggendo.",
+    "Je lis maintenant.",
+    "Je lis.",
+    "Maintenant",
+    "Sto leggendo adesso.",
+    "Yo estoy leyendo."
+   ]
+  },
+  "/lesson-assets/a1_scene_job-dialogue-driver_acd1aee.webp": {
+   "ana": [
+    "Che lavoro fai?",
+    "No que você trabalha?",
+    "Quel est ton métier?",
+    "Was bist du von Beruf?",
+    "¿En qué trabajas?"
+   ]
+  },
+  "/lesson-assets/a1_scene_job-dialogue-teacher_be7d927.webp": {
+   "luis": [
+    "Che lavoro fai?",
+    "No que você trabalha?",
+    "Quel est ton métier?",
+    "Was bist du von Beruf?",
+    "¿En qué trabajas?"
+   ]
+  },
+  "/lesson-assets/a1_scene_luis-american_5a29f49.webp": {
+   "luis": [
+    "Ich bin Amerikaner.",
+    "Ich komme aus den USA.",
+    "Je suis américain.",
+    "Je viens des États-Unis.",
+    "Sono americano.",
+    "Sou dos Estados Unidos.",
+    "Sou estadunidense.",
+    "Soy de Estados Unidos.",
+    "Soy estadounidense.",
+    "Vengo dagli Stati Uniti."
+   ]
+  },
+  "/lesson-assets/a1_scene_luis-badge_80bb288.webp": {
+   "luis": [
+    "Eu me chamo Luis.",
+    "Ich heiße Luis.",
+    "Je m'appelle Luis.",
+    "Me llamo Luis.",
+    "Mi chiamo Luis."
+   ]
+  },
+  "/lesson-assets/a1_scene_morning-ana-speaker_716da9f.webp": {
+   "ana": [
+    "Bom dia.",
+    "Bonjour.",
+    "Buenos días.",
+    "Buongiorno.",
+    "Guten Morgen."
+   ]
+  },
+  "/lesson-assets/a1_scene_my-book-ana_7f764c0.webp": {
+   "ana": [
+    "C'est mon livre.",
+    "Das ist mein Buch.",
+    "Este es mi libro.",
+    "Este é meu livro.",
+    "Questo è il mio libro."
+   ]
+  },
+  "/lesson-assets/a1_scene_my-name-ana_bbf315f.webp": {
+   "ana": [
+    "Eu me chamo Ana.",
+    "Je m'appelle Ana.",
+    "Me llamo Ana.",
+    "Mein Name ist Ana.",
+    "Mi chiamo Ana."
+   ]
+  },
+  "/lesson-assets/a1_scene_name-dialogue-ana_04d12f0.webp": {
+   "luis": [
+    "Come ti chiami?",
+    "Comment tu t'appelles?",
+    "Como você se chama?",
+    "Wie heißt du?",
+    "¿Cómo te llamas?"
+   ]
+  },
+  "/lesson-assets/a1_scene_name-dialogue-luis_8ac00a9.webp": {
+   "ana": [
+    "Come ti chiami?",
+    "Comment tu t'appelles?",
+    "Como você se chama?",
+    "Wie heißt du?",
+    "¿Cómo te llamas?"
+   ]
+  },
+  "/lesson-assets/a1_scene_origin-ana-asks-diego_ac9e717.webp": {
+   "ana": [
+    "De onde você é?",
+    "Di dove sei?",
+    "Tu viens d'où?",
+    "Woher kommst du?",
+    "¿De dónde eres?"
+   ]
+  },
+  "/lesson-assets/a1_scene_origin-ana-asks-sofia_1c3c0bc.webp": {
+   "ana": [
+    "De onde você é?",
+    "Di dove sei?",
+    "Tu viens d'où?",
+    "Woher kommst du?",
+    "¿De dónde eres?"
+   ]
+  },
+  "/lesson-assets/a1_scene_origin-sofia_83856b9.webp": {
+   "sofia": [
+    "Ich komme aus Kanada.",
+    "Je viens du Canada.",
+    "Sou do Canadá.",
+    "Soy de Canadá.",
+    "Vengo dal Canada."
+   ]
+  },
+  "/lesson-assets/a1_scene_sofia-canadian_adf798e.webp": {
+   "sofia": [
+    "Ich bin Kanadierin.",
+    "Je suis canadienne.",
+    "Sono canadese.",
+    "Sou canadense.",
+    "Soy canadiense."
+   ]
+  },
+  "/lesson-assets/a1_scene_teacher-ana_0e983a0.webp": {
+   "ana": [
+    "Ich bin Lehrerin.",
+    "Je suis professeure.",
+    "Sono insegnante.",
+    "Sou professora.",
+    "Soy maestra."
+   ]
+  },
+  "/lesson-assets/a1_scene_we-ana-luis_d8d7dd2.webp": {
+   "ana": [
+    "Noi siamo Ana e Luis.",
+    "Nosotros somos Ana y Luis.",
+    "Nous sommes Ana et Luis.",
+    "Nós somos Ana e Luis.",
+    "Wir sind Ana und Luis."
+   ]
+  },
+  "/lesson-assets/a1_scene_we-talking_dcb733a.webp": {
+   "ana": [
+    "Noi stiamo parlando.",
+    "Nosotros estamos hablando.",
+    "Nous parlons.",
+    "Nós estamos falando.",
+    "Wir reden."
+   ]
+  },
+  "/lesson-assets/a1_scene_you-luis_016338a.webp": {
+   "ana": [
+    "Du bist Luis.",
+    "Tu es Luis.",
+    "Tu sei Luis.",
+    "Tú eres Luis.",
+    "Você é Luis."
+   ]
+  },
+  "/lesson-assets/a1_scene_you-writing_36b614d.webp": {
+   "ana": [
+    "Du schreibst.",
+    "Tu stai scrivendo.",
+    "Tu écris.",
+    "Tú estás escribiendo.",
+    "Você está escrevendo."
+   ]
+  },
+  "/lesson-assets/a1_u3_l33_cooking_answer_v1.webp": {
+   "luis": [
+    "Estou cozinhando.",
+    "Estoy cocinando.",
+    "Ich koche.",
+    "Je cuisine.",
+    "Sto cucinando."
+   ]
+  },
+  "/lesson-assets/a1_u3_l33_cooking_question_v1.webp": {
+   "ana": [
+    "Cosa stai facendo?",
+    "O que você está fazendo?",
+    "Qu'est-ce que tu fais?",
+    "Was machst du?",
+    "¿Qué estás haciendo?"
+   ]
+  },
+  "/lesson-assets/a1_u3_l33_v1_reading_answer.webp": {
+   "ana": [
+    "Estou lendo.",
+    "Estoy leyendo.",
+    "Ich lese.",
+    "Ja, ich lese.",
+    "Je lis.",
+    "Oui, je lis.",
+    "Sim, estou lendo.",
+    "Sto leggendo.",
+    "Sì, sto leggendo.",
+    "Sí, estoy leyendo."
+   ]
+  },
+  "/lesson-assets/a1_u3_l33_v1_reading_question.webp": {
+   "luis": [
+    "Liest du?",
+    "Stai leggendo?",
+    "Tu lis?",
+    "Você está lendo?",
+    "¿Estás leyendo?"
+   ]
+  },
+  "/lesson-assets/a1_u3_l33_v1_writing_answer.webp": {
+   "luis": [
+    "Estou escrevendo.",
+    "Estoy escribiendo.",
+    "Ich schreibe.",
+    "J'écris.",
+    "Nein, ich lese nicht.",
+    "No, no estoy leyendo.",
+    "No, non sto leggendo.",
+    "Non, je ne lis pas.",
+    "Não, não estou lendo.",
+    "Sto scrivendo."
+   ]
+  },
+  "/lesson-assets/a1_u3_l33_v1_writing_question.webp": {
+   "ana": [
+    "Cosa stai facendo?",
+    "O que você está fazendo?",
+    "Qu'est-ce que tu fais?",
+    "Was machst du?",
+    "¿Qué estás haciendo?"
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_ana_age.webp": {
+   "ana": [
+    "Ho venti anni.",
+    "Ich bin zwanzig Jahre alt.",
+    "J'ai vingt ans.",
+    "Tengo veinte años.",
+    "Tenho vinte anos."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_ana_mexico.webp": {
+   "ana": [
+    "Ich bin Mexikanerin.",
+    "Ich komme aus Mexiko. Ich bin Mexikanerin.",
+    "Je suis mexicaine.",
+    "Je viens du Mexique. Je suis mexicaine.",
+    "Sono messicana.",
+    "Sou do México. Sou mexicana.",
+    "Sou mexicana.",
+    "Soy de México. Soy mexicana.",
+    "Soy mexicana.",
+    "Vengo dal Messico. Sono messicana."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_ana_name.webp": {
+   "ana": [
+    "Eu me chamo Ana.",
+    "Ich heiße Ana.",
+    "Je m'appelle Ana.",
+    "Me llamo Ana.",
+    "Mi chiamo Ana."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_ana_teacher.webp": {
+   "ana": [
+    "Ho un libro.",
+    "Ich bin Lehrerin. Ich habe ein Buch.",
+    "Ich habe ein Buch.",
+    "J'ai un livre.",
+    "Je suis professeure. J'ai un livre.",
+    "Sono insegnante. Ho un libro.",
+    "Sou professora. Tenho um livro.",
+    "Soy maestra. Tengo un libro.",
+    "Tengo un libro.",
+    "Tenho um livro."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_good_morning.webp": {
+   "male-character": [
+    "Bom dia.",
+    "Bonjour.",
+    "Buenos días.",
+    "Buongiorno.",
+    "Guten Morgen."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_goodbye.webp": {
+   "male-character": [
+    "Adiós.",
+    "Arrivederci.",
+    "Au revoir.",
+    "Tchau.",
+    "Tschüss."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_luis_age.webp": {
+   "luis": [
+    "Ho diciotto anni.",
+    "Ich bin achtzehn Jahre alt.",
+    "J'ai dix-huit ans.",
+    "Tengo dieciocho años.",
+    "Tenho dezoito anos."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_luis_driver.webp": {
+   "luis": [
+    "Ich bin Fahrer.",
+    "Je suis chauffeur.",
+    "Sono autista.",
+    "Sou motorista.",
+    "Soy conductor."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_we_talking.webp": {
+   "female-character": [
+    "Estamos falando.",
+    "Estamos hablando.",
+    "Nous parlons.",
+    "Stiamo parlando.",
+    "Wir reden."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v1_working.webp": {
+   "sofia": [
+    "Estou trabalhando.",
+    "Estoy trabajando.",
+    "Ich arbeite.",
+    "Je travaille.",
+    "Sto lavorando."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v2_our_house.webp": {
+   "male-character": [
+    "C'est notre maison.",
+    "Das ist unser Haus.",
+    "Esta es nuestra casa.",
+    "Esta é nossa casa.",
+    "Questa è la nostra casa."
+   ]
+  },
+  "/lesson-assets/a1_u3_review_v2_sofia_yours.webp": {
+   "sofia": [
+    "C'est ton téléphone?",
+    "Este é seu celular?",
+    "Ist das dein Handy?",
+    "Questo è il tuo telefono?",
+    "¿Este es tu teléfono?"
+   ],
+   "male-character": [
+    "Ja, das ist mein Handy.",
+    "Oui, c'est mon téléphone.",
+    "Sim, este é meu celular.",
+    "Sì, questo è il mio telefono.",
+    "Sí, este es mi teléfono."
+   ]
+  },
+  "/lesson-assets/a1_u4_review_gap_find_pen_v1.webp": {
+   "male-character": [
+    "Encontro minha caneta ao lado da cadeira.",
+    "Encuentro mi pluma al lado de la silla.",
+    "Ich finde meinen Stift neben dem Stuhl.",
+    "Je trouve mon stylo à côté de la chaise.",
+    "Trovo la mia penna accanto alla sedia."
+   ]
+  },
+  "/lesson-assets/a1_u4_review_gap_make_breakfast_v1.webp": {
+   "male-character": [
+    "Faço o café da manhã na cozinha.",
+    "Hago el desayuno en la cocina.",
+    "Ich mache Frühstück in der Küche.",
+    "Je fais le petit-déjeuner dans la cuisine.",
+    "Preparo la colazione in cucina."
+   ]
+  },
+  "/lesson-assets/a1_u4_review_gap_see_cat_v1.webp": {
+   "male-character": [
+    "Ich sehe die Katze auf dem Sofa.",
+    "Je vois le chat sur le canapé.",
+    "Vedo il gatto sul divano.",
+    "Vejo o gato sobre o sofá.",
+    "Veo al gato sobre el sofá."
+   ]
+  },
+  "/lesson-assets/a1_u4_review_repair_clean_kitchen_v1.webp": {
+   "female-character": [
+    "Limpamos a mesa na cozinha.",
+    "Limpamos a mesa.",
+    "Limpiamos la mesa en la cocina.",
+    "Limpiamos la mesa.",
+    "Nous nettoyons la table dans la cuisine.",
+    "Nous nettoyons la table.",
+    "Puliamo il tavolo in cucina.",
+    "Puliamo il tavolo.",
+    "Wir putzen den Tisch in der Küche.",
+    "Wir putzen den Tisch."
+   ]
+  },
+  "/lesson-assets/a1_u4_review_repair_male_no_v1.webp": {
+   "male-character": [
+    "Nein, ich arbeite nicht.",
+    "No, no trabajo.",
+    "No, non lavoro.",
+    "Non, je ne travaille pas.",
+    "Não, não trabalho."
+   ]
+  },
+  "/lesson-assets/a1_u4_review_repair_no_v1.webp": {
+   "male-character": [
+    "Corri al parco?",
+    "Giochi al parco?",
+    "Lernst du im Park?",
+    "Lernst du?",
+    "Rennst du im Park?",
+    "Spielst du im Park?",
+    "Studi al parco?",
+    "Studi?",
+    "Tu cours au parc?",
+    "Tu joues au parc?",
+    "Tu étudies au parc?",
+    "Tu étudies?",
+    "Você brinca no parque?",
+    "Você corre no parque?",
+    "Você estuda no parque?",
+    "Você estuda?",
+    "¿Corres en el parque?",
+    "¿Estudias en el parque?",
+    "¿Estudias?",
+    "¿Juegas en el parque?"
+   ],
+   "female-character": [
+    "Giochi al parco? No, non gioco al parco.",
+    "Nein, ich lerne nicht.",
+    "Nein, ich renne nicht.",
+    "Nein, ich spiele nicht.",
+    "No, no juego en el parque.",
+    "No, non gioco al parco.",
+    "Non, je ne joue pas au parc.",
+    "Não, não brinco no parque.",
+    "Studi? No, non studio.",
+    "Tu joues au parc? Non, je ne joue pas au parc.",
+    "Tu étudies? Non, je n'étudie pas.",
+    "Você brinca no parque? Não, não brinco no parque.",
+    "Você estuda? Não, não estudo.",
+    "¿Estudias? No, no estudio.",
+    "¿Juegas en el parque? No, no juego en el parque."
+   ]
+  },
+  "/lesson-assets/a1_u4_review_repair_yes_v1.webp": {
+   "male-character": [
+    "Ja, ich arbeite.",
+    "Ja, ich lerne.",
+    "Ja, ich renne.",
+    "Ja, ich spiele im Park.",
+    "Oui, j'étudie au parc.",
+    "Oui, je cours au parc.",
+    "Sim, corro no parque.",
+    "Sim, estudo no parque.",
+    "Studi al parco? Sì, studio al parco.",
+    "Sì, corro al parco.",
+    "Sì, studio al parco.",
+    "Sí, corro en el parque.",
+    "Sí, estudio en el parque.",
+    "Tu étudies au parc? Oui, j'étudie au parc.",
+    "Você estuda no parque? Sim, estudo no parque.",
+    "¿Estudias en el parque? Sí, estudio en el parque."
+   ],
+   "female-character": [
+    "Arbeitest du im Park?",
+    "Giochi al parco?",
+    "Lavori al parco?",
+    "Lernst du im Park?",
+    "Spielst du im Park?",
+    "Studi al parco?",
+    "Tu joues au parc?",
+    "Tu travailles au parc?",
+    "Tu étudies au parc?",
+    "Você brinca no parque?",
+    "Você estuda no parque?",
+    "Você trabalha no parque?",
+    "¿Estudias en el parque?",
+    "¿Juegas en el parque?",
+    "¿Trabajas en el parque?"
+   ]
+  },
+  "/lesson-assets/a1_u5_review_v1_dislikes_milk.webp": {
+   "male-character": [
+    "Eu não gosto de leite.",
+    "Ich mag keine Milch.",
+    "Je n'aime pas le lait.",
+    "No me gusta la leche.",
+    "Non mi piace il latte."
+   ]
+  },
+  "/lesson-assets/a1_u5_review_v1_likes_fish.webp": {
+   "female-character": [
+    "Eu gosto de peixe.",
+    "Ich mag Fisch.",
+    "J'aime le poisson.",
+    "Me gusta el pescado.",
+    "Mi piace il pesce."
+   ]
+  },
+  "/lesson-assets/a1_u5_review_v1_yes_please.webp": {
+   "male-character": [
+    "Ja, bitte.",
+    "Oui, s'il vous plaît.",
+    "Sim, por favor.",
+    "Sì, per favore.",
+    "Sí, por favor."
+   ]
+  },
+  "/lesson-assets/a1_u5_review_v2_can_i_have_bread.webp": {
+   "male-character": [
+    "Je voudrais du pain, s'il vous plaît.",
+    "Kann ich bitte Brot haben?",
+    "Mi dà del pane, per favore?",
+    "Pode me dar pão, por favor?",
+    "¿Me da pan, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_cafe_coffee_handover_v1.webp": {
+   "female-character": [
+    "Aqui está seu café.",
+    "Aquí está su café.",
+    "Ecco il suo caffè.",
+    "Hier ist Ihr Kaffee.",
+    "Voici votre café."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_cafe_greeting_v1.webp": {
+   "female-character": [
+    "Bonjour! Je peux vous aider?",
+    "Buongiorno! Come posso aiutarla?",
+    "Hallo! Wie kann ich Ihnen helfen?",
+    "Oi! Em que posso ajudar?",
+    "¡Hola! ¿En qué le puedo ayudar?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_cafe_thanks_v1.webp": {
+   "male-character": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_dislikes_milk_reply_v1.webp": {
+   "luis": [
+    "A mí tampoco.",
+    "Eu também não.",
+    "Ich auch nicht.",
+    "Moi non plus.",
+    "Neanche a me."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_dislikes_milk_statement_v1.webp": {
+   "ana": [
+    "Eu não gosto de leite.",
+    "Ich mag keine Milch.",
+    "Je n'aime pas le lait.",
+    "No me gusta la leche.",
+    "Non mi piace il latte."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_likes_coffee_statement_v1.webp": {
+   "ana": [
+    "Eu gosto de café.",
+    "Ich mag Kaffee.",
+    "J'aime le café.",
+    "Me gusta el café.",
+    "Mi piace il caffè."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_market_apples_handover_v1.webp": {
+   "male-character": [
+    "Aqui estão suas três maçãs.",
+    "Aquí están sus tres manzanas.",
+    "Ecco le sue tre mele.",
+    "Hier sind Ihre drei Äpfel.",
+    "Voici vos trois pommes."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_market_apples_request_v1.webp": {
+   "female-character": [
+    "Je voudrais trois pommes, s'il vous plaît.",
+    "Kann ich bitte drei Äpfel haben?",
+    "Mi dà tre mele, per favore?",
+    "Pode me dar três maçãs, por favor?",
+    "¿Me da tres manzanas, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_not_need_juice_v1.webp": {
+   "male-character": [
+    "Ich brauche keinen Saft.",
+    "Je n'ai pas besoin de jus.",
+    "No necesito jugo.",
+    "Non ho bisogno di succo.",
+    "Não preciso de suco."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_not_want_milk_v1.webp": {
+   "female-character": [
+    "Ich möchte keine Milch.",
+    "Je ne veux pas de lait.",
+    "No quiero leche.",
+    "Non voglio latte.",
+    "Não quero leite."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_bag_ask_v1.webp": {
+   "female-character": [
+    "Combien coûte le sac?",
+    "Je voudrais le sac bleu, s'il vous plaît.",
+    "Kann ich bitte die blaue Tasche haben?",
+    "Mi dà la borsa blu, per favore?",
+    "Pode me dar a bolsa azul, por favor?",
+    "Quanto costa la borsa?",
+    "Quanto custa a bolsa?",
+    "Wie viel kostet die Tasche?",
+    "¿Cuánto cuesta la bolsa?",
+    "¿Me da la bolsa azul, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_bag_reply_v1.webp": {
+   "male-character": [
+    "A bolsa custa sete dólares.",
+    "Die Tasche kostet sieben Dollar.",
+    "La bolsa cuesta siete dólares.",
+    "La borsa costa sette dollari.",
+    "Le sac coûte sept dollars."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_bread_ask_v1.webp": {
+   "female-character": [
+    "Combien coûte le pain?",
+    "Quanto costa il pane?",
+    "Quanto custa o pão?",
+    "Wie viel kostet das Brot?",
+    "¿Cuánto cuesta el pan?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_bread_reply_v1.webp": {
+   "male-character": [
+    "Das Brot kostet fünf Dollar.",
+    "El pan cuesta cinco dólares.",
+    "El precio es de cinco dólares.",
+    "Il pane costa cinque dollari.",
+    "Il prezzo è di cinque dollari.",
+    "Le pain coûte cinq dollars.",
+    "Le prix est de cinq dollars.",
+    "O preço é cinco dólares.",
+    "O pão custa cinco dólares."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_juice_ask_v1.webp": {
+   "female-character": [
+    "Combien coûte le jus?",
+    "Quanto costa il succo?",
+    "Quanto custa o suco?",
+    "Wie viel kostet der Saft?",
+    "¿Cuánto cuesta el jugo?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_juice_reply_v1.webp": {
+   "male-character": [
+    "Der Saft kostet vier Dollar.",
+    "El jugo cuesta cuatro dólares.",
+    "Il succo costa quattro dollari.",
+    "Le jus coûte quatre dollars.",
+    "O suco custa quatro dólares."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_milk_ask_v1.webp": {
+   "female-character": [
+    "Combien coûte le lait?",
+    "Quanto costa il latte?",
+    "Quanto custa o leite?",
+    "Wie viel kostet die Milch?",
+    "¿Cuánto cuesta la leche?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_price_milk_reply_v1.webp": {
+   "male-character": [
+    "Der Preis ist zwei Dollar.",
+    "Die Milch kostet zwei Dollar.",
+    "El precio es de dos dólares.",
+    "Il latte costa due dollari.",
+    "Il prezzo è di due dollari.",
+    "La leche cuesta dos dólares.",
+    "Le lait coûte deux dollars.",
+    "Le prix est de deux dollars.",
+    "O leite custa dois dólares.",
+    "O preço é dois dólares."
+   ],
+   "female-character": [
+    "Qual è il prezzo?",
+    "Qual é o preço?",
+    "Quel est le prix?",
+    "¿Cuál es el precio?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_bread_price_v1.webp": {
+   "male-character": [
+    "Das Brot kostet vier Dollar.",
+    "El pan cuesta cuatro dólares.",
+    "Il pane costa quattro dollari.",
+    "Le pain coûte quatre dollars.",
+    "O pão custa quatro dólares."
+   ],
+   "female-character": [
+    "Combien coûte le pain?",
+    "Quanto costa il pane?",
+    "Quanto custa o pão?",
+    "Wie viel kostet das Brot?",
+    "¿Cuánto cuesta el pan?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_cafe_handover_v1.webp": {
+   "female-character": [
+    "Aqui está. Aqui estão seu café e seus ovos.",
+    "Aqui estão seu café e seus ovos.",
+    "Aquí están su café y sus huevos.",
+    "Aquí tiene. Aquí están su café y sus huevos.",
+    "Bitte schön. Hier sind Ihr Kaffee und Ihre Eier.",
+    "Ecco a Lei. Ecco il suo caffè e le sue uova.",
+    "Ecco il suo caffè e le sue uova.",
+    "Hier sind Ihr Kaffee und Ihre Eier.",
+    "Voici votre café et vos œufs.",
+    "Voilà. Voici votre café et vos œufs."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_cafe_thanks_v1.webp": {
+   "male-character": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_decline_juice_v1.webp": {
+   "male-character": [
+    "Ich brauche keinen Saft.",
+    "Je n'ai pas besoin de jus.",
+    "No necesito jugo.",
+    "Non ho bisogno di succo.",
+    "Não preciso de suco."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_decline_milk_v1.webp": {
+   "female-character": [
+    "Ich möchte keine Milch.",
+    "Je ne veux pas de lait.",
+    "No quiero leche.",
+    "Non voglio latte.",
+    "Não quero leite."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_dislike_milk_v1.webp": {
+   "female-character": [
+    "Eu não gosto de leite.",
+    "Ich mag keine Milch.",
+    "Je n'aime pas le lait.",
+    "No me gusta la leche.",
+    "Non mi piace il latte."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_fish_agreement_v1.webp": {
+   "male-character": [
+    "A mí también.",
+    "Anche a me.",
+    "Eu também.",
+    "Ich auch.",
+    "Moi aussi."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_review_neither_v1.webp": {
+   "male-character": [
+    "A mí tampoco.",
+    "Eu também não.",
+    "Ich auch nicht.",
+    "Moi non plus.",
+    "Neanche a me."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_rice_lunch_reply_v1.webp": {
+   "male-character": [
+    "A mí también.",
+    "Anche a me.",
+    "Eu também.",
+    "Ich auch.",
+    "Moi aussi."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_shop_accept_bag_v1.webp": {
+   "female-character": [
+    "Grazie mille.",
+    "Ja, bitte.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Oui, s'il vous plaît.",
+    "Sim, por favor.",
+    "Sì, per favore.",
+    "Sí, por favor.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_shop_bag_handover_v1.webp": {
+   "male-character": [
+    "Aqui está sua bolsa azul.",
+    "Aquí está su bolsa azul.",
+    "Ecco la sua borsa blu.",
+    "Hier ist die blaue Tasche.",
+    "Voici votre sac bleu."
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_shop_offer_bag_v1.webp": {
+   "male-character": [
+    "Möchten Sie eine Tüte?",
+    "Você quer uma bolsa?",
+    "Vous voulez un sac?",
+    "Vuole una borsa?",
+    "¿Quiere una bolsa?"
+   ]
+  },
+  "/lesson-assets/a1_u5_revision_want_juice_v1.webp": {
+   "female-character": [
+    "Ich möchte Saft.",
+    "Je veux du jus.",
+    "Quero suco.",
+    "Quiero jugo.",
+    "Voglio del succo."
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_coffee_request_v1.webp": {
+   "male-character": [
+    "Je voudrais un café, s'il vous plaît.",
+    "Kann ich bitte einen Kaffee haben?",
+    "Mi dà un caffè, per favore?",
+    "Pode me dar café, por favor?",
+    "¿Me da café, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_combo_greeting_v1.webp": {
+   "female-character": [
+    "Bonjour! Je peux vous aider?",
+    "Buongiorno! Come posso aiutarla?",
+    "Hallo! Wie kann ich Ihnen helfen?",
+    "Oi! Em que posso ajudar?",
+    "¡Hola! ¿En qué le puedo ayudar?"
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_combo_handover_v1.webp": {
+   "female-character": [
+    "Aqui estão seu café e seus ovos.",
+    "Aquí están su café y sus huevos.",
+    "Ecco il suo caffè e le sue uova.",
+    "Hier sind Ihr Kaffee und Ihre Eier.",
+    "Voici votre café et vos œufs."
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_combo_request_v1.webp": {
+   "male-character": [
+    "Je voudrais un café et des œufs, s'il vous plaît.",
+    "Kann ich bitte Kaffee und Eier haben?",
+    "Mi dà un caffè e delle uova, per favore?",
+    "Pode me dar café e ovos, por favor?",
+    "¿Me da café y huevos, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_combo_thanks_v1.webp": {
+   "male-character": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_water_greeting_v1.webp": {
+   "male-character": [
+    "Bonjour! Je peux vous aider?",
+    "Buongiorno! Come posso aiutarla?",
+    "Hallo! Wie kann ich Ihnen helfen?",
+    "Oi! Em que posso ajudar?",
+    "¡Hola! ¿En qué le puedo ayudar?"
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_water_handover_v1.webp": {
+   "male-character": [
+    "Aqui está.",
+    "Aquí tiene.",
+    "Bitte schön.",
+    "Ecco a Lei.",
+    "Tenez, voilà.",
+    "Voilà."
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_water_request_v1.webp": {
+   "female-character": [
+    "Acqua, per favore.",
+    "Agua, por favor.",
+    "De l'eau, s'il vous plaît.",
+    "Wasser, bitte.",
+    "Água, por favor."
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_cafe_water_thanks_v1.webp": {
+   "female-character": [
+    "Grazie mille.",
+    "Merci beaucoup.",
+    "Muchas gracias.",
+    "Muito obrigado.",
+    "Vielen Dank."
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_review_cafe_greeting_v1.webp": {
+   "female-character": [
+    "Bonjour! Je peux vous aider?",
+    "Buongiorno! Come posso aiutarla?",
+    "Hallo! Wie kann ich Ihnen helfen?",
+    "Oi! Em que posso ajudar?",
+    "¡Hola! ¿En qué le puedo ayudar?"
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_review_cafe_request_v1.webp": {
+   "male-character": [
+    "Je voudrais un café et des œufs, s'il vous plaît.",
+    "Kann ich bitte Kaffee und Eier haben?",
+    "Mi dà un caffè e delle uova, per favore?",
+    "Pode me dar café e ovos, por favor?",
+    "¿Me da café y huevos, por favor?"
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_shop_decline_bag_second_customer_v1.webp": {
+   "female-character": [
+    "Nein, danke.",
+    "No, gracias.",
+    "No, grazie.",
+    "Non, merci.",
+    "Não, obrigado."
+   ]
+  },
+  "/lesson-assets/a1_u5_sequence_shop_offer_bag_second_customer_v1.webp": {
+   "male-character": [
+    "Möchten Sie eine Tüte?",
+    "Você quer uma bolsa?",
+    "Vous voulez un sac?",
+    "Vuole una borsa?",
+    "¿Quiere una bolsa?"
+   ]
+  },
+  "/lesson-assets/a1_who_question_children.webp": {
+   "male-character": [
+    "Chi sono loro?",
+    "Quem são eles?",
+    "Qui sont-ils?",
+    "Wer sind sie?",
+    "¿Quiénes son ellos?"
+   ]
+  },
+  "/lesson-assets/a1_who_question_grandparents.webp": {
+   "male-character": [
+    "Chi sono loro?",
+    "Quem são eles?",
+    "Qui sont-ils?",
+    "Wer sind sie?",
+    "¿Quiénes son ellos?"
+   ]
+  },
+  "/lesson-assets/a1_who_question_parents.webp": {
+   "male-character": [
+    "Chi sono loro?",
+    "Quem são eles?",
+    "Qui sont-ils?",
+    "Wer sind sie?",
+    "¿Quiénes son ellos?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-03-4b46d47974611e0e.webp": {
+   "ana": [
+    "I start work at half past eight.",
+    "Yes, I did."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-04-171744c29f68887e.webp": {
+   "ana": [
+    "I finish work at four o'clock."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-05-5f0e93499fa3f0fc.webp": {
+   "ana": [
+    "I finish work at four o'clock.",
+    "What time do you start work?"
+   ],
+   "luis": [
+    "I start work at half past nine.",
+    "What time do you finish work?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-16-c619dda46ab94abc.webp": {
+   "luis": [
+    "I finish work at six o'clock."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-b01-d1e626b861ebbb7f.webp": {
+   "luis": [
+    "Its name is Max.",
+    "Se llama Max.",
+    "Tengo un perro. Se llama Max."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-b02-e5098e7e718583b7.webp": {
+   "sofia": [
+    "Se llama Luna.",
+    "Tengo un gato. Se llama Luna."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-b03-9722659da781298a.webp": {
+   "diego": [
+    "Se llama Rio.",
+    "Tengo un pájaro. Se llama Rio."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-b04-cfc73ca2e29a1a65.webp": {
+   "ana": [
+    "Se llama Coco.",
+    "Tengo un conejo. Se llama Coco."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-e01-475ff38c766cace5.webp": {
+   "ana": [
+    "Cocino la cena.",
+    "No ceno en un restaurante."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-e02-8fd92cdf4aae14de.webp": {
+   "diego": [
+    "Ceno en un restaurante.",
+    "No cocino la cena."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-e03-404d00e7aea3f372.webp": {
+   "luis": [
+    "I watch TV every weekend.",
+    "Veo la tele en la noche."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-e04-6d90a3fba7400492.webp": {
+   "sofia": [
+    "Leo libros en la noche.",
+    "No veo la tele en la noche."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-g01-9f04896425c66f5f.webp": {
+   "ana": [
+    "Tengo dos hermanas."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-g02-45009300e898db07.webp": {
+   "ana": [
+    "Esta es mi hermana mayor."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-g03-8a7645cb8c2f616c.webp": {
+   "ana": [
+    "Esta es mi hermana menor."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-g04-01a9cbabd8e566b9.webp": {
+   "luis": [
+    "Tengo dos hermanos."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-g05-6d99e453d89e2973.webp": {
+   "luis": [
+    "Este es mi hermano mayor.",
+    "Mi hermano es mayor que yo.",
+    "Soy menor que mi hermano."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-g06-5614633158152642.webp": {
+   "luis": [
+    "Este es mi hermano menor.",
+    "Soy mayor que mi hermano."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-g07-a86a53af0604c407.webp": {
+   "diego": [
+    "Tengo un hermano."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-h01-115cef31c1fa18ca.webp": {
+   "diego": [
+    "Normalmente estudio de noche."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-h02-27c01cda625fd5ac.webp": {
+   "ana": [
+    "A veces estudio de noche.",
+    "Yes, I did."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-h03-11a3eeaec2846aa2.webp": {
+   "sofia": [
+    "Siempre trabajo en casa."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-h04-a1241d4e35824d3b.webp": {
+   "luis": [
+    "Nunca trabajo en casa."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-k01-74c66f74ce4ad390.webp": {
+   "ana": [
+    "Ella vive en Canadá.",
+    "Esta es mi tía.",
+    "Esta es mi tía. Ella vive en Canadá.",
+    "Mi tía vive en Canadá.",
+    "No, ella no vive en México."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-k02-8fc41067842757fb.webp": {
+   "ana": [
+    "Es mi tío.",
+    "Este es mi tío.",
+    "Mi tío vive en México.",
+    "Él vive en México."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-k03-ed95a237e9e627a7.webp": {
+   "ana": [
+    "Es mi primo.",
+    "Este es mi primo.",
+    "Mi primo vive en México."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-k04-a3ea44bdfdd04521.webp": {
+   "ana": [
+    "Mi primo vive con mis abuelos.",
+    "Él vive con mi abuela.",
+    "Él vive con mis abuelos."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-k05-9b9a22eb4f01e486.webp": {
+   "ana": [
+    "Vivo en Estados Unidos."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-q01-135c3f8f772bcbe4.webp": {
+   "luis": [
+    "Tomo café."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-q02-c2b4398b65207eff.webp": {
+   "ana": [
+    "Leo libros.",
+    "My favorite room is the living room."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-q04-ded74a2cb6021167.webp": {
+   "diego": [
+    "Como fruta."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-s01-2ebd24dc956daca4.webp": {
+   "luis": [
+    "Nadamos en la mañana.",
+    "We swim in the morning."
+   ],
+   "sofia": [
+    "Nadamos."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-s02-6a10ecb13ff623c8.webp": {
+   "ana": [
+    "I swim twice a week.",
+    "I'm going to the pool to swim.",
+    "Voy a la alberca."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-1-s03-eb8f34195803a0a8.webp": {
+   "luis": [
+    "Corremos en el parque.",
+    "We run in the park."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-f06-2565f804540d9d4d.webp": {
+   "ana": [
+    "Vivo en el sexto piso."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-f07-4a03310ba0206784.webp": {
+   "diego": [
+    "Vivo en el séptimo piso."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-f08-1ceca4d4945563be.webp": {
+   "luis": [
+    "Vivo en el octavo piso."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-f09-d011daa457df1b6d.webp": {
+   "sofia": [
+    "Vivo en el noveno piso."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-h01-9ecb67786559a2b0.webp": {
+   "luis": [
+    "No tengo una cámara.",
+    "Sí, tengo un reloj.",
+    "Tengo un reloj."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-h02-84caaeda1eaf7f4f.webp": {
+   "diego": [
+    "Tengo una cartera."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-h03-21995d19a2c990df.webp": {
+   "ana": [
+    "Escucho música con ellos.",
+    "Tengo audífonos."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-h04-c7fb5877da8d06c5.webp": {
+   "sofia": [
+    "Tengo una cámara."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-k01-79cef51d02502bfc.webp": {
+   "ana": [
+    "Es azul claro.",
+    "Mi bolsa es azul claro."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-k02-dafbd5435cb26eed.webp": {
+   "ana": [
+    "Mi bolsa es azul oscuro."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-k03-c57fb10a69aa333d.webp": {
+   "diego": [
+    "Mi camisa es verde claro."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-k04-6d33c99179c07e13.webp": {
+   "diego": [
+    "Mi camisa es verde oscuro.",
+    "Mi color favorito es el verde oscuro."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-l02-9128802379c2ff09.webp": {
+   "luis": [
+    "Esa es negra.",
+    "Esta es blanca, pero esa no.",
+    "pero esa bicicleta es negra."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-n04-e3ff5a2c75ecd73b.webp": {
+   "ana": [
+    "Esa es azul.",
+    "Esta es roja, pero esa no.",
+    "pero esa bolsa es azul.",
+    "pero esa es azul."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-n05-4a0ff0ea183eca1a.webp": {
+   "diego": [
+    "Esa es negra.",
+    "Esta es verde, pero esa no.",
+    "pero esa es negra.",
+    "pero esa silla es negra."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-p01-912dc10dce3e0e81.webp": {
+   "luis": [
+    "Voy al gimnasio."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-p02-4f9df2712ec9cb2c.webp": {
+   "diego": [
+    "Voy a la oficina."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-p03-fd066bfcbd288353.webp": {
+   "sofia": [
+    "Camino."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-r01-f09016e66cbd30a8.webp": {
+   "ana": [
+    "I go by bike.",
+    "Voy en bicicleta."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-r03-25906e003b1ad6b1.webp": {
+   "luis": [
+    "Voy en carro."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-s01-b8d519391198354d.webp": {
+   "luis": [
+    "Esta bicicleta es negra,",
+    "Esta es negra,",
+    "Esta es negra."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-s02-17f9b375e93c5dd2.webp": {
+   "luis": [
+    "Esa es blanca.",
+    "pero esa bicicleta es blanca.",
+    "pero esa es blanca."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-s03-4c960b25cb348ebf.webp": {
+   "ana": [
+    "Esta bolsa es azul,",
+    "Esta es azul,",
+    "Esta es azul."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-s04-81f39d4a73d6e004.webp": {
+   "ana": [
+    "Esa es roja.",
+    "pero esa bolsa es roja.",
+    "pero esa es roja."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-t06-c96ad553e5b2b97d.webp": {
+   "luis": [
+    "Esta bicicleta es blanca,",
+    "Esta es blanca."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-t07-30e3448396fd2193.webp": {
+   "ana": [
+    "Esta bolsa es roja,",
+    "Esta es roja,",
+    "Esta es roja."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-t09-196debb0ff0f071b.webp": {
+   "diego": [
+    "Esta es verde,",
+    "Esta es verde.",
+    "Esta silla es verde,"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-v01-ce11ed685f7e9872.webp": {
+   "ana": [
+    "Mi color favorito es el morado.",
+    "No. Es el morado."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-v02-1222fc9a470f7645.webp": {
+   "luis": [
+    "Mi color favorito es el amarillo."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-v03-d353471d0dbd586e.webp": {
+   "sofia": [
+    "Mi color favorito es el rosa."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-v04-cbaf8d9fd3fab7a5.webp": {
+   "diego": [
+    "Mi color favorito es el verde."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-w02-aa3f2fba1ae36933.webp": {
+   "ana": [
+    "Las verdes.",
+    "Quiero las verdes."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-w03-35187916681c2f92.webp": {
+   "luis": [
+    "Quiero el azul."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-w04-91eb780318682e99.webp": {
+   "diego": [
+    "Las blancas.",
+    "Quiero las blancas."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-2-w11-a055f3b360a0b28a.webp": {
+   "sofia": [
+    "Los rojos.",
+    "Quiero los rojos."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-3-v01-109e0e0be344a19f.webp": {
+   "female-character": [
+    "This is my sister."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-3-v09-81fde02bbef73939.webp": {
+   "male-character": [
+    "Please sit down.",
+    "Please stand up."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-4-m01-8cefbfdbef7f4175.webp": {
+   "luis": [
+    "I wake up."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-4-y02-a8aa222a7525b1a1.webp": {
+   "sofia": [
+    "My birthday is on October tenth."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-4-z01-e27d67460bc3ee99.webp": {
+   "ana": [
+    "I painted my bedroom last year.",
+    "Yes, I did."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-5-v05-24da1629b5a4da81.webp": {
+   "female-character": [
+    "I like cake."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-5-v39-05ede33cd6e6bf67.webp": {
+   "male-character": [
+    "Can you pass the butter, please?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-5-v40-6c891e43be862efc.webp": {
+   "male-character": [
+    "I'd like the bill, please."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-5-v42-74fec8989db4e65d.webp": {
+   "male-character": [
+    "Would you like some lemonade?"
+   ],
+   "female-character": [
+    "No, thank you."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-d06-594cf68d0fceb6a4.webp": {
+   "ana": [
+    "Where's my suitcase? Here it is!"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-n04-9ae023aad8f7bf04.webp": {
+   "diego": [
+    "Can I sit down here?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-p01-6aa4bdc255a3ecb7.webp": {
+   "ana": [
+    "I'm going to the bakery to buy bread."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-p03-8512e54e83af7341.webp": {
+   "luis": [
+    "I'm going to the bank to get money."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-p06-04e4afea834e19f0.webp": {
+   "luis": [
+    "We're going to the park to run."
+   ],
+   "sofia": [
+    "We're going to the park to run."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-t01-32f5dcfc47db5eec.webp": {
+   "sofia": [
+    "I take the subway to work."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-t03-1194a71acc61480b.webp": {
+   "diego": [
+    "I go to work by motorcycle."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-v05-082139b018ef05be.webp": {
+   "female-character": [
+    "Don't forget your backpack!"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-v09-ad5e02cae84f4372.webp": {
+   "female-character": [
+    "Can I swim here?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-v12-033cf4271f509cc3.webp": {
+   "male-character": [
+    "I have a reservation."
+   ],
+   "female-character": [
+    "Here's your key."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-x03-c1b43783df0d91a4.webp": {
+   "sofia": [
+    "Can I have a round-trip ticket, please?",
+    "No, that's all, thank you.",
+    "Round-trip, please.",
+    "Round-trip, please. I go there once a week.",
+    "Two tickets to the airport, please."
+   ],
+   "male-character": [
+    "Do you need anything else?",
+    "Do you want one-way or round-trip?",
+    "One-way or round-trip?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-x04-e3b8ba3fa1edcd4f.webp": {
+   "diego": [
+    "How much is a round-trip ticket?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-y01-afcf32c082cc2aa0.webp": {
+   "luis": [
+    "I'm late!"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp": {
+   "ana": [
+    "I start work at half past eight.",
+    "I'm on time."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-z01-129d6e79e344e481.webp": {
+   "ana": [
+    "I have a reservation."
+   ],
+   "male-character": [
+    "When is your reservation?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-z02-baacaee429ba8d9d.webp": {
+   "ana": [
+    "No, that's all, thanks."
+   ],
+   "male-character": [
+    "Do you need anything else?",
+    "Here's your key."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-z03-893afc20dc5b6173.webp": {
+   "ana": [
+    "Where's my room?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-6-z05-4486c39f715205a8.webp": {
+   "ana": [
+    "I want to visit the market. Is it far?"
+   ],
+   "male-character": [
+    "No, it's near here."
+   ]
+  },
+  "/lesson-assets/a1plus-unit-7-i01-0c9afdeed5b3c2a9.webp": {
+   "sofia": [
+    "Would you like to come to my party?"
+   ]
+  },
+  "/lesson-assets/a1plus-unit-7-v06-070f123024a5d4ab.webp": {
+   "male-character": [
+    "Would you like to play football?"
+   ]
+  },
+  "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp": {
+   "ana": [
+    "My sister is funny."
+   ]
+  }
+ }
+}

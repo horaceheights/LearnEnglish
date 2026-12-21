@@ -11,14 +11,15 @@ const ts = require('typescript');
 const root = path.join(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const registry = JSON.parse(read('mobile/src/photoSpeakers.json'));
+const talkers = JSON.parse(read('mobile/src/photoTalkers.json'));
 const mod = { exports: {} };
 new Function('exports', 'module', 'require', ts.transpileModule(read('mobile/src/speakerBubble.ts'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
 }).outputText)(mod.exports, mod, request => {
-  assert.equal(request, './photoSpeakers.json');
-  return registry;
+  assert.ok(['./photoSpeakers.json', './photoTalkers.json'].includes(request), request);
+  return request === './photoSpeakers.json' ? registry : talkers;
 });
-const { BUBBLE_BARS, bubbleLayout, bubbleTail, cardHasPicturedLine, lineSpeaker, optionSpeaker, speakerAnchor, CAST_SPEAKERS, PICTURED_SPEAKERS } = mod.exports;
+const { BUBBLE_BARS, bubbleLayout, bubbleTail, cardHasPicturedLine, clipSpeaker, lineSpeaker, optionSpeaker, picturedVoice, turnSpeaker, speakerAnchor, CAST_SPEAKERS, PICTURED_SPEAKERS } = mod.exports;
 
 const courses = JSON.parse(read('mobile/src/generated/all-courses.json'));
 // Lessons whose photos have been reviewed for the bubble. A rebuilt lesson joins this list when its
@@ -205,13 +206,51 @@ test('people without a name are marked when they talk, and never when a voice on
   assert.ok(marked.length > 150);
 });
 
+test('a line read by a course teacher marks the pictured person who says it, only in a voice that can be theirs', () => {
+  const inCourses = new Set();
+  for (const lesson of courses) for (const card of lesson.cards) {
+    const photos = [card.prompt_image_url, ...(card.options || []).map(option => option.image_url)];
+    for (const text of [card.audio_text, card.answer_audio_text]) for (const url of photos) inCourses.add(`${url}|${text}`);
+    for (const turn of [...(card.audio_turns || []), ...(card.answer_audio_turns || [])]) {
+      for (const url of turn.image_url ? [turn.image_url] : photos) inCourses.add(`${url}|${turn.text}`);
+    }
+  }
+  let lines = 0;
+  for (const [url, people] of Object.entries(talkers.photos)) for (const [role, said] of Object.entries(people)) {
+    assert.ok(speakerAnchor(url, role), `${url}: ${role} talks but has no reviewed place`);
+    assert.ok(said.length && new Set(said).size === said.length, `${url} ${role}`);
+    for (const text of said) { lines++; assert.ok(inCourses.has(`${url}|${text}`), `${url} ${role}: no card says ${text}`); }
+  }
+  assert.ok(lines > 2000);
+
+  const [url, ana] = Object.entries(talkers.photos).map(([photo, people]) => [photo, people.ana]).find(([, said]) => said?.some(text => text.startsWith('Ich ')));
+  const text = ana.find(line => line.startsWith('Ich '));
+  assert.equal(picturedVoice('de-teacher', text, [url]), 'ana');
+  assert.equal(picturedVoice(null, text, [url]), 'ana', 'a line with no authored speaker plays the teacher\'s voice');
+  // A man's voice cannot be Ana's: he reads her line as the narrator. Neither can a line nobody says.
+  assert.equal(picturedVoice('de-co-teacher', text, [url]), 'de-co-teacher');
+  assert.equal(picturedVoice('de-teacher', 'Das ist Ana.', [url]), 'de-teacher');
+  assert.equal(picturedVoice('de-teacher', text, ['/lesson-assets/unregistered.webp', null]), 'de-teacher');
+  const card = { stage: 'Speak', audio_speaker: 'de-teacher', audio_text: text, prompt_image_url: url };
+  assert.equal(lineSpeaker(card, null), 'ana');
+  assert.equal(clipSpeaker(card, 'de-teacher', text), 'ana');
+  assert.equal(turnSpeaker({ speaker_role: 'de-teacher', text, image_url: url }), 'ana');
+  assert.equal(lineSpeaker({ ...card, mission_game: { kind: 'voice-gate' } }, null), null);
+
+  // Every course shows the bubble, not only the English one.
+  for (const course of ['de-a1-', 'es-a1-', 'fr-a1-', 'it-a1-', 'pt-a1-']) {
+    const marked = courses.filter(lesson => lesson.id.startsWith(course)).flatMap(lesson => lesson.cards).filter(cardHasPicturedLine);
+    assert.ok(marked.length > 900, `${course}: ${marked.length} cards`);
+  }
+});
+
 test('every photo shown with a pictured person\'s line is registered', () => {
   let checked = 0;
   for (const lesson of courses) for (const card of lesson.cards) {
     if (!cardHasPicturedLine(card)) continue;
     // A turn's own photo belongs to whoever says that turn.
     const urls = [card.prompt_image_url, ...(card.options || []).map(option => option.image_url),
-      ...['audio_turns', 'answer_audio_turns'].flatMap(key => (card[key] || []).filter(turn => PICTURED_SPEAKERS.includes(turn.speaker_role)).map(turn => turn.image_url))].filter(Boolean);
+      ...['audio_turns', 'answer_audio_turns'].flatMap(key => (card[key] || []).filter(turn => PICTURED_SPEAKERS.includes(turnSpeaker(turn, [card.prompt_image_url]))).map(turn => turn.image_url))].filter(Boolean);
     for (const url of urls) { checked++; assert.ok(registry.photos[url], `${lesson.id} ${card.slide_id}: ${url} has no reviewed speakers`); }
   }
   assert.ok(checked > 1000);
@@ -290,6 +329,8 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   assert.match(bubble, /pointerEvents="none"/);
   const screen = read('mobile/src/screens/LessonScreen.tsx');
   assert.match(screen, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, activeVisualTurn\) : null;/);
+  assert.match(screen, /setActiveClipSpeaker\(clipSpeaker\(card, asset\.speaker_role, text\)\);/);
+  assert.match(read('mobile/src/components/PronunciationPractice.tsx'), /turnSpeaker\(audioTurns\?\.\[modelPlaylistStatus\.currentIndex\]\?\.turn, \[imageUrl\]\)/);
   const card = read('mobile/src/components/LessonCardView.tsx');
   assert.match(card, /speakerRole=\{card\.options\.length === 1 \? speakerRole : optionSpeaker\(card, option\.image_url\)\}/);
   const web = read('frontend/components/LessonPlayer.js');

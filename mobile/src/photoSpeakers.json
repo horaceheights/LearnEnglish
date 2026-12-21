@@ -3062,8 +3062,33 @@
     "/lesson-assets/a1plus-unit-3-v01-109e0e0be344a19f.webp": {
       "sha256": "109e0e0be344a19fe8fcde9a7749e34604cc6e8f8c85714d4b3996652a621df1",
       "people": 3,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.24,
+          "y": 0.14,
+          "head": [
+            0.15,
+            0.14,
+            0.33,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.4,
+              0.13,
+              0.5,
+              0.36
+            ],
+            [
+              0.66,
+              0.04,
+              0.82,
+              0.32
+            ]
+          ]
+        }
+      },
       "observed": "At an open front door, a red-haired woman with her sister shakes hands with a man in glasses."
     },
     "/lesson-assets/a1plus-unit-3-v02-fbcc8d3cdf51cf26.webp": {
@@ -3118,8 +3143,53 @@
     "/lesson-assets/a1plus-unit-3-v09-81fde02bbef73939.webp": {
       "sha256": "81fde02bbef73939f580c48c8619df8c8a1fdeb56000ddcd86f02cdff7f8a59b",
       "people": 7,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.5,
+          "y": 0.29,
+          "head": [
+            0.47,
+            0.29,
+            0.53,
+            0.365
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.28,
+              0.15,
+              0.41
+            ],
+            [
+              0.17,
+              0.31,
+              0.25,
+              0.4
+            ],
+            [
+              0.71,
+              0.32,
+              0.78,
+              0.42
+            ],
+            [
+              0.77,
+              0.32,
+              0.85,
+              0.46
+            ],
+            [
+              0.84,
+              0.27,
+              0.94,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.309
+        }
+      },
       "observed": "A teacher at the front of a classroom lifts his hands while six teenagers stand."
     },
     "/lesson-assets/a1plus-unit-3-v10-5b8f704b7692fa8f.webp": {
@@ -3213,8 +3283,49 @@
     "/lesson-assets/a1_photo_u6_story_help_first_question_v1.webp": {
       "sha256": "99040d7160ce656f8066aa1831c653c6903216b1dd6eddb23e9cce7064d2b9ef",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.27,
+          "y": 0.08,
+          "head": [
+            0.15,
+            0.08,
+            0.39,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.11,
+              0.85,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.165
+        },
+        "female-character": {
+          "x": 0.745,
+          "y": 0.11,
+          "head": [
+            0.64,
+            0.11,
+            0.85,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.08,
+              0.39,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.177
+        }
+      },
       "observed": "A1 6.10: Ana asks a grey-haired woman for help on a street."
     },
     "/lesson-assets/a1_photo_u6_story_help_route_v1.webp": {
@@ -3233,6 +3344,26 @@
           ],
           "side": "right",
           "cy": 0.101
+        },
+        "ana": {
+          "x": 0.31,
+          "y": 0.06,
+          "head": [
+            0.21,
+            0.06,
+            0.41,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.56,
+              0.01,
+              0.71,
+              0.3
+            ]
+          ],
+          "side": "left",
+          "cy": 0.14
         }
       },
       "observed": "A1 6.10: the man shows Ana a short route on a street map."
@@ -3240,8 +3371,49 @@
     "/lesson-assets/a1_photo_u6_story_help_second_question_v1.webp": {
       "sha256": "fcde6f6292862f69ff1c900d6ec513d687f4870d22bb07b4454f2a2cfbc0ff94",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.265,
+          "y": 0.12,
+          "head": [
+            0.17,
+            0.12,
+            0.36,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.03,
+              0.79,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.156
+        },
+        "male-character": {
+          "x": 0.705,
+          "y": 0.03,
+          "head": [
+            0.62,
+            0.03,
+            0.79,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.12,
+              0.36,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.103
+        }
+      },
       "observed": "A1 6.10: Ana asks a man with curly hair for help on a street."
     },
     "/lesson-assets/a1_photo_u6_story_neighborhood_across_v1.webp": {
@@ -3502,15 +3674,69 @@
     "/lesson-assets/a1plus-unit-6-n04-9ae023aad8f7bf04.webp": {
       "sha256": "9ae023aad8f7bf04dfa77a0b7c1aa0e873a782c093e1cd4fb813db1af649e122",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.68,
+          "y": 0.1,
+          "head": [
+            0.61,
+            0.1,
+            0.75,
+            0.34
+          ],
+          "side": "right",
+          "cy": 0.196
+        }
+      },
       "observed": "Diego in his burgundy shirt stands in a sunny park and points at an empty wooden bench, smiling at the camera; no signs."
     },
     "/lesson-assets/a1plus-unit-6-p01-6aa4bdc255a3ecb7.webp": {
       "sha256": "6aa4bdc255a3ecb7e36ee350b6c960b5c220e87eb693a68fd9faf0df35e782a5",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.235,
+          "y": 0.23,
+          "head": [
+            0.16,
+            0.23,
+            0.31,
+            0.55
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.13,
+              0.87,
+              0.43
+            ]
+          ],
+          "side": "right",
+          "cy": 0.31
+        },
+        "male-character": {
+          "x": 0.8,
+          "y": 0.13,
+          "head": [
+            0.73,
+            0.13,
+            0.87,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.23,
+              0.31,
+              0.55
+            ]
+          ],
+          "side": "left",
+          "cy": 0.295
+        }
+      },
       "observed": "Inside a bakery Ana in her green overshirt takes a paper bag with a loaf of bread from a baker in a white apron and cap across a wooden counter; shelves of bread behind him."
     },
     "/lesson-assets/a1plus-unit-6-p02-eeb56427ba2ad824.webp": {
@@ -3523,22 +3749,69 @@
     "/lesson-assets/a1plus-unit-6-p03-8512e54e83af7341.webp": {
       "sha256": "8512e54e83af7341f9f0f1ecf52dab962102f1eca05c8819a5521800bbbe0419",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.56,
+          "y": 0.06,
+          "head": [
+            0.48,
+            0.06,
+            0.64,
+            0.43
+          ],
+          "side": "right",
+          "cy": 0.152
+        }
+      },
       "observed": "Luis in his navy T-shirt takes green banknotes from a cash machine set in the stone wall of a building and smiles at the camera; the screen is plain blue."
     },
     "/lesson-assets/a1plus-unit-6-t01-32f5dcfc47db5eec.webp": {
       "sha256": "32f5dcfc47db5eecbedc8e55213e861812985b3ebc31e2585530d57d1bb38e99",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.52,
+          "y": 0.1,
+          "head": [
+            0.42,
+            0.1,
+            0.62,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.43,
+              0.8,
+              0.56
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
       "observed": "Sofia in her blue blazer stands inside a subway car holding a silver pole; the window behind her shows a dark tunnel wall and one passenger sits further back."
     },
     "/lesson-assets/a1plus-unit-6-t03-1194a71acc61480b.webp": {
       "sha256": "1194a71acc61480bf09a595a2a73e663526c65075559ae16f09c354a7dd1bcfc",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.54,
+          "y": 0.03,
+          "head": [
+            0.49,
+            0.03,
+            0.59,
+            0.21
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
       "observed": "Diego in his burgundy shirt and an open-face black helmet sits on a dark-red motorcycle in the middle of a quiet city street, smiling at the camera."
     },
     "/lesson-assets/a1plus-unit-6-v01-c22adfdc7f097a54.webp": {
@@ -3565,8 +3838,29 @@
     "/lesson-assets/a1plus-unit-6-v05-082139b018ef05be.webp": {
       "sha256": "082139b018ef05becdd928e4b0197c641449844aeeba0f1d755e692c5f2435f4",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.305,
+          "y": 0.04,
+          "head": [
+            0.2,
+            0.04,
+            0.41,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.16,
+              0.79,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
+        }
+      },
       "observed": "A mother at an open front door hands a yellow backpack to her daughter in a red raincoat."
     },
     "/lesson-assets/a1plus-unit-6-v06-891a634d610af5a0.webp": {
@@ -3593,8 +3887,21 @@
     "/lesson-assets/a1plus-unit-6-v09-ad5e02cae84f4372.webp": {
       "sha256": "ad5e02cae84f437273f5d15a8e424cd3480ff24f5d6234d78076d8a0258bdc0e",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.575,
+          "y": 0.18,
+          "head": [
+            0.52,
+            0.18,
+            0.63,
+            0.38
+          ],
+          "side": "right",
+          "cy": 0.23
+        }
+      },
       "observed": "A teenage girl with a towel on a beach looks at a round red no-swimming sign."
     },
     "/lesson-assets/a1plus-unit-6-v10-9912baeab5e5e8cf.webp": {
@@ -3614,8 +3921,49 @@
     "/lesson-assets/a1plus-unit-6-v12-033cf4271f509cc3.webp": {
       "sha256": "033cf4271f509cc384a7dd4d83a37fae5364b40e820dc14a414ad1fdb3ca9b9e",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.185,
+          "y": 0.19,
+          "head": [
+            0.1,
+            0.19,
+            0.27,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.08,
+              0.88,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.255
+        },
+        "male-character": {
+          "x": 0.805,
+          "y": 0.08,
+          "head": [
+            0.73,
+            0.08,
+            0.88,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.1,
+              0.19,
+              0.27,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.155
+        }
+      },
       "observed": "A receptionist with a dark braid hands a brass key across a hotel desk to an old man with a white moustache."
     },
     "/lesson-assets/a1plus-unit-6-v13-b1ad6f4214c21dc1.webp": {
@@ -3732,15 +4080,97 @@
     "/lesson-assets/a1plus-unit-6-x03-c1b43783df0d91a4.webp": {
       "sha256": "c1b43783df0d91a47b7b03fa44b7a03b6491e61f9e053cf4f84563e8c0cc93f3",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.175,
+          "y": 0.21,
+          "head": [
+            0.06,
+            0.21,
+            0.29,
+            0.54
+          ],
+          "avoid": [
+            [
+              0.78,
+              0.14,
+              0.92,
+              0.41
+            ]
+          ],
+          "side": "right",
+          "cy": 0.292
+        },
+        "male-character": {
+          "x": 0.85,
+          "y": 0.14,
+          "head": [
+            0.78,
+            0.14,
+            0.92,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.06,
+              0.21,
+              0.29,
+              0.54
+            ]
+          ],
+          "side": "left",
+          "cy": 0.208
+        }
+      },
       "observed": "Sofia in her blue blazer takes a paper ticket from a smiling clerk in a grey shirt behind the glass of a station ticket window; a blurred sign hangs far behind."
     },
     "/lesson-assets/a1plus-unit-6-x04-e3b8ba3fa1edcd4f.webp": {
       "sha256": "e3b8ba3fa1edcd4fe436e0bf52fa4a3860ed235bfb42b07c6ed6e55dcfb00274",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.72,
+          "y": 0.13,
+          "head": [
+            0.63,
+            0.13,
+            0.81,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.07,
+              0.31,
+              0.24,
+              0.57
+            ]
+          ],
+          "side": "left",
+          "cy": 0.13
+        },
+        "female-character": {
+          "x": 0.155,
+          "y": 0.31,
+          "head": [
+            0.07,
+            0.31,
+            0.24,
+            0.57
+          ],
+          "avoid": [
+            [
+              0.63,
+              0.13,
+              0.81,
+              0.44
+            ]
+          ],
+          "side": "right",
+          "cy": 0.341
+        }
+      },
       "observed": "Diego in his burgundy shirt with a grey backpack hands banknotes to a smiling clerk with a grey bun at a bus-station ticket window; buses blurred behind."
     },
     "/lesson-assets/a1plus-unit-6-y01-afcf32c082cc2aa0.webp": {
@@ -3766,8 +4196,21 @@
     "/lesson-assets/a1plus-unit-6-y02-1c48856fd2e6b9cc.webp": {
       "sha256": "1c48856fd2e6b9ccc1f29c401b1a06eab03bd2a7de8fc84e04975aa2da1397fc",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.44,
+          "y": 0.14,
+          "head": [
+            0.39,
+            0.14,
+            0.49,
+            0.32
+          ],
+          "side": "left",
+          "cy": 0.14
+        }
+      },
       "observed": "Ana in her green overshirt pulls her dark-blue suitcase along a platform and smiles beside a silver train waiting with its door open."
     },
     "/lesson-assets/a1plus-unit-6-y04-9c0e4345e1a43e62.webp": {
@@ -3800,22 +4243,117 @@
     "/lesson-assets/a1plus-unit-6-z01-129d6e79e344e481.webp": {
       "sha256": "129d6e79e344e4815064e243c836167fba41efd22ef34297f5ce50592a11996b",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.18,
+          "head": [
+            0.3,
+            0.18,
+            0.46,
+            0.52
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.19,
+              0.84,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.265
+        },
+        "male-character": {
+          "x": 0.785,
+          "y": 0.19,
+          "head": [
+            0.73,
+            0.19,
+            0.84,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.3,
+              0.18,
+              0.46,
+              0.52
+            ]
+          ],
+          "side": "left",
+          "cy": 0.237
+        }
+      },
       "observed": "Ana in her green overshirt with her dark-blue suitcase stands at a hotel front desk talking to a smiling young receptionist in a white shirt and dark vest; a dark passport lies on the counter."
     },
     "/lesson-assets/a1plus-unit-6-z02-baacaee429ba8d9d.webp": {
       "sha256": "baacaee429ba8d9def8102ead08edbb0a7229eff73d7831e13a844080b0f2989",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.655,
+          "y": 0.18,
+          "head": [
+            0.59,
+            0.18,
+            0.72,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.2,
+              0.34,
+              0.56
+            ]
+          ],
+          "side": "left",
+          "cy": 0.237
+        },
+        "ana": {
+          "x": 0.245,
+          "y": 0.2,
+          "head": [
+            0.15,
+            0.2,
+            0.34,
+            0.56
+          ],
+          "avoid": [
+            [
+              0.59,
+              0.18,
+              0.72,
+              0.41
+            ]
+          ],
+          "side": "right",
+          "cy": 0.29
+        }
+      },
       "observed": "At the hotel desk the receptionist holds out a brass key on a wooden tag and Ana reaches for it."
     },
     "/lesson-assets/a1plus-unit-6-z03-893afc20dc5b6173.webp": {
       "sha256": "893afc20dc5b61738e1d2b86fc671636e3771715d0fefbb84cb5a9e7ccd88a26",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.39,
+          "y": 0.15,
+          "head": [
+            0.34,
+            0.15,
+            0.44,
+            0.34
+          ],
+          "side": "right",
+          "cy": 0.198
+        }
+      },
       "observed": "Ana with her suitcase and a brass key steps out of an open steel elevator into a hotel hallway."
     },
     "/lesson-assets/a1plus-unit-6-z04-1fe6dacb083fec63.webp": {
@@ -6725,8 +7263,29 @@
     "/lesson-assets/a1plus-unit-5-v05-24da1629b5a4da81.webp": {
       "sha256": "24da1629b5a4da810889d833a3173c8176f97af4d4fe07eafd4f8388184b9f38",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.41,
+          "y": 0.17,
+          "head": [
+            0.31,
+            0.17,
+            0.51,
+            0.58
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.05,
+              0.91,
+              0.58
+            ]
+          ],
+          "side": "left",
+          "cy": 0.272
+        }
+      },
       "observed": "A1+ 5.15 review photo of new people; no cast member."
     },
     "/lesson-assets/a1plus-unit-5-v06-d9b158eabbb890f6.webp": {
@@ -6753,8 +7312,21 @@
     "/lesson-assets/a1plus-unit-5-v09-48088eef8df38a13.webp": {
       "sha256": "48088eef8df38a138afa2c2e5e3f1ac32282371a000e701b80e9072ca1265597",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.695,
+          "y": 0.2,
+          "head": [
+            0.61,
+            0.2,
+            0.78,
+            0.46
+          ],
+          "side": "right",
+          "cy": 0.265
+        }
+      },
       "observed": "A1+ 5.15 review photo of new people; no cast member."
     },
     "/lesson-assets/a1plus-unit-5-v10-cb85a683df4af261.webp": {
@@ -7100,43 +7672,283 @@
     "/lesson-assets/a1_photo_u7_approved_invite_decline_luis_v1.webp": {
       "sha256": "2a64eef30b07a21404b670d27559132db39bf5a8a494ca2ccb542bdb30a3f6a0",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.24,
+          "y": 0.03,
+          "head": [
+            0.15,
+            0.03,
+            0.33,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.25,
+              0.9,
+              0.46
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.835,
+          "y": 0.25,
+          "head": [
+            0.77,
+            0.25,
+            0.9,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.03,
+              0.33,
+              0.28
+            ]
+          ],
+          "side": "left",
+          "cy": 0.397
+        }
+      },
       "observed": "A woman with a football invites a yawning man on a bench, who holds up a hand; narrated only."
     },
     "/lesson-assets/a1_photo_u7_approved_invite_football_sofia_v1.webp": {
       "sha256": "54940199610eaff9fcd3b26a9b7c0ffe906876252f7c9c116325d09862309646",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.245,
+          "y": 0.03,
+          "head": [
+            0.16,
+            0.03,
+            0.33,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.74,
+              0.25,
+              0.9,
+              0.46
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.82,
+          "y": 0.25,
+          "head": [
+            0.74,
+            0.25,
+            0.9,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.03,
+              0.33,
+              0.28
+            ]
+          ],
+          "side": "left",
+          "cy": 0.397
+        }
+      },
       "observed": "A woman holding a football invites a man sitting on a park bench; narrated only."
     },
     "/lesson-assets/a1_photo_u7_approved_invite_music_sofia_v1.webp": {
       "sha256": "169a93c954d5cd7c144cc56271d753e72baa8aa0906879e5aaf5f2a6479a4fbc",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.41,
+          "y": 0.09,
+          "head": [
+            0.32,
+            0.09,
+            0.5,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.13,
+              0.85,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.168
+        },
+        "male-character": {
+          "x": 0.755,
+          "y": 0.13,
+          "head": [
+            0.66,
+            0.13,
+            0.85,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.32,
+              0.09,
+              0.5,
+              0.4
+            ]
+          ]
+        }
+      },
       "observed": "A woman holds out a speaker to a man beside her on a park bench; narrated only."
     },
     "/lesson-assets/a1_photo_u7_approved_invite_read_luis_v1.webp": {
       "sha256": "e6277cc48ffff151a72a58962d950808806d5345c19b025b29ffe4aec8e07e22",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.27,
+          "y": 0.01,
+          "head": [
+            0.17,
+            0.01,
+            0.37,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.08,
+              0.89,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.785,
+          "y": 0.08,
+          "head": [
+            0.68,
+            0.08,
+            0.89,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.01,
+              0.37,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.121
+        }
+      },
       "observed": "A man holds out a book to a woman at a wooden table; narrated only."
     },
     "/lesson-assets/a1_photo_u7_approved_invite_tv_ana_v1.webp": {
       "sha256": "db16d56dba60e09be116cf7069153181a41b2a677481ffcfc0d97687d3317378",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.46,
+          "y": 0.08,
+          "head": [
+            0.36,
+            0.08,
+            0.56,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.01,
+              0.89,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "male-character": {
+          "x": 0.785,
+          "y": 0.01,
+          "head": [
+            0.68,
+            0.01,
+            0.89,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.36,
+              0.08,
+              0.56,
+              0.4
+            ]
+          ]
+        }
+      },
       "observed": "A woman points a remote at the TV and turns to a man beside her on the sofa; narrated only."
     },
     "/lesson-assets/a1_photo_u7_approved_invite_tv_luis_v1.webp": {
       "sha256": "82e3dc3efebafc0610a83903ec075778363834deb372f42ed54296d800b1e508",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.77,
+          "y": 0.02,
+          "head": [
+            0.66,
+            0.02,
+            0.88,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.36,
+              0.08,
+              0.56,
+              0.4
+            ]
+          ]
+        },
+        "female-character": {
+          "x": 0.46,
+          "y": 0.08,
+          "head": [
+            0.36,
+            0.08,
+            0.56,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.02,
+              0.88,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
       "observed": "On the sofa the man answers the woman with a thumbs-up; narrated only."
     },
     "/lesson-assets/a1_photo_u7_approved_library_umbrella_v1.webp": {
@@ -7261,15 +8073,41 @@
     "/lesson-assets/a1_photo_u7_feelings_ana_fine_v1.webp": {
       "sha256": "625e64f5f59378d183b9129dd0db63c629bdd2d64a09ba4380b2fcb14c4d48fe",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.54,
+          "y": 0.05,
+          "head": [
+            0.4,
+            0.05,
+            0.68,
+            0.62
+          ],
+          "side": "right",
+          "cy": 0.193
+        }
+      },
       "observed": "One woman in an olive overshirt makes an OK sign."
     },
     "/lesson-assets/a1_photo_u7_feelings_luis_great_v1.webp": {
       "sha256": "ea831316af1c859c4fb0451122dbe2b9398f0cfdff09444e610a192c156c1b3a",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.52,
+          "y": 0.19,
+          "head": [
+            0.42,
+            0.19,
+            0.62,
+            0.68
+          ],
+          "side": "left",
+          "cy": 0.312
+        }
+      },
       "observed": "One man in a navy shirt raises both fists, very happy."
     },
     "/lesson-assets/a1_photo_u7_feelings_sick_on_sofa_v1.webp": {
@@ -7942,15 +8780,69 @@
     "/lesson-assets/a1plus-unit-7-v06-070f123024a5d4ab.webp": {
       "sha256": "070f123024a5d4abb58c8ea532f735d411bdd3ce51ea91bb950d04a93e3c4854",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.45,
+          "y": 0.11,
+          "head": [
+            0.4,
+            0.11,
+            0.5,
+            0.28
+          ],
+          "side": "left",
+          "cy": 0.178
+        }
+      },
       "observed": "A boy alone with a football under his arm holds out his hand toward the right edge."
     },
     "/lesson-assets/a1plus-unit-7-v07-5decdcd11076bbbc.webp": {
       "sha256": "5decdcd11076bbbc409a62d94d4930aef6ddf2a74c3febd5d7005863138e0bad",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.41,
+          "y": 0.22,
+          "head": [
+            0.32,
+            0.22,
+            0.5,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.18,
+              0.84,
+              0.41
+            ]
+          ],
+          "side": "left",
+          "cy": 0.29
+        },
+        "male-character": {
+          "x": 0.78,
+          "y": 0.18,
+          "head": [
+            0.72,
+            0.18,
+            0.84,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.32,
+              0.22,
+              0.5,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.237
+        }
+      },
       "observed": "A tourist talks to a man behind a museum desk; narrated only."
     },
     "/lesson-assets/a1plus-unit-7-v08-2c254633cf0320dc.webp": {
@@ -9037,15 +9929,69 @@
     "/lesson-assets/a1plus-unit-5-v39-05ede33cd6e6bf67.webp": {
       "sha256": "05ede33cd6e6bf67efb711b4b6411b62f1218542cccf67a0f4faa5c3d7e98043",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.81,
+          "y": 0.06,
+          "head": [
+            0.7,
+            0.06,
+            0.92,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.11,
+              0.08,
+              0.34,
+              0.44
+            ]
+          ],
+          "side": "left",
+          "cy": 0.165
+        },
+        "female-character": {
+          "x": 0.225,
+          "y": 0.08,
+          "head": [
+            0.11,
+            0.08,
+            0.34,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.06,
+              0.92,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.123
+        }
+      },
       "observed": "A1+ 5.15 review photo of new people; no cast member."
     },
     "/lesson-assets/a1plus-unit-5-v40-6c891e43be862efc.webp": {
       "sha256": "6c891e43be862efc09ee7819549fdbaa299d625fae6f98e482b44f787331a11d",
       "people": 1,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.495,
+          "y": 0.06,
+          "head": [
+            0.4,
+            0.06,
+            0.59,
+            0.42
+          ],
+          "side": "right",
+          "cy": 0.15
+        }
+      },
       "observed": "A1+ 5.15 review photo of new people; no cast member."
     },
     "/lesson-assets/a1plus-unit-5-v41-9167d9a1041d98b6.webp": {
@@ -9058,8 +10004,49 @@
     "/lesson-assets/a1plus-unit-5-v42-74fec8989db4e65d.webp": {
       "sha256": "74fec8989db4e65d64e9af477dafac72bf7e480b9f4f0b784b0396984fb646f9",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.25,
+          "y": 0.07,
+          "head": [
+            0.15,
+            0.07,
+            0.35,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.08,
+              0.99,
+              0.5
+            ]
+          ],
+          "side": "right",
+          "cy": 0.117
+        },
+        "female-character": {
+          "x": 0.8,
+          "y": 0.08,
+          "head": [
+            0.61,
+            0.08,
+            0.99,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.07,
+              0.35,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
       "observed": "A1+ 5.15 review photo of new people; no cast member."
     },
     "/lesson-assets/a1plus-unit-5-v43-35ff3b493aebe364.webp": {
@@ -9348,8 +10335,49 @@
     "/lesson-assets/a1plus-unit-6-p06-04e4afea834e19f0.webp": {
       "sha256": "04e4afea834e19f0d44adf53859fffb7a8a258e63cd2b5c569d36b8d76bb6020",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.38,
+          "y": 0.16,
+          "head": [
+            0.33,
+            0.16,
+            0.43,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.55,
+              0.17,
+              0.67,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.205
+        },
+        "sofia": {
+          "x": 0.61,
+          "y": 0.17,
+          "head": [
+            0.55,
+            0.17,
+            0.67,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.33,
+              0.16,
+              0.43,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.228
+        }
+      },
       "observed": "Luis (short dark curly hair, navy T-shirt, grey shorts) and Sofia (curly dark hair in a high bun, bright blue T-shirt, black leggings) run side by side toward the camera on a wide path in a green park with trees."
     },
     "/lesson-assets/a1plus-unit-6-w06-6b041fb363ce35a4.webp": {
@@ -9362,8 +10390,49 @@
     "/lesson-assets/a1plus-unit-6-z05-4486c39f715205a8.webp": {
       "sha256": "4486c39f715205a873e173f652be4f28a73f337f467a558146cbfa65be076622",
       "people": 2,
-      "owner": null,
-      "anchors": {},
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.765,
+          "y": 0.06,
+          "head": [
+            0.67,
+            0.06,
+            0.86,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.15,
+              0.07,
+              0.26,
+              0.28
+            ]
+          ],
+          "side": "left",
+          "cy": 0.108
+        },
+        "male-character": {
+          "x": 0.205,
+          "y": 0.07,
+          "head": [
+            0.15,
+            0.07,
+            0.26,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.67,
+              0.06,
+              0.86,
+              0.46
+            ]
+          ],
+          "side": "right",
+          "cy": 0.123
+        }
+      },
       "observed": "At a hotel's wooden front desk a smiling young receptionist in a white shirt and dark vest holds out a large unfolded street map, with green parks and a blue river line and no writing, to Ana in her sage-green overshirt, who takes it with both hands."
     },
     "/lesson-assets/a1plus-unit-4-y01-339c23a4d5a41950.webp": {
@@ -21947,6 +23016,162 @@
         }
       },
       "observed": "A man in a yellow shirt alone, painting apples."
+    },
+    "/lesson-assets/a1_photo_u4_rebuild_review_home_exterior_v1.webp": {
+      "sha256": "ab4738d439a897e24a3c1007baa7df372a59049d46d3c70445ba7e52707e0ccf",
+      "people": 2,
+      "owner": "male-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.46,
+          "y": 0.03,
+          "head": [
+            0.39,
+            0.03,
+            0.53,
+            0.31
+          ],
+          "avoid": [
+            [
+              0.51,
+              0.16,
+              0.7,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "female-character": {
+          "x": 0.605,
+          "y": 0.16,
+          "head": [
+            0.51,
+            0.16,
+            0.7,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.39,
+              0.03,
+              0.53,
+              0.31
+            ]
+          ],
+          "side": "right",
+          "cy": 0.16
+        }
+      },
+      "observed": "A couple shows their home from the front door."
+    },
+    "/lesson-assets/a1_photo_u5_review_rice_lunch_v1.webp": {
+      "sha256": "7b643346313429fe30a554e0d2b5a3c22aaace394f3b98ebb9c093accfbed24f",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "male-character": {
+          "x": 0.395,
+          "y": 0.005,
+          "head": [
+            0.3,
+            0.005,
+            0.49,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.55,
+              0.05,
+              0.76,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.2
+        },
+        "female-character": {
+          "x": 0.655,
+          "y": 0.05,
+          "head": [
+            0.55,
+            0.05,
+            0.76,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.3,
+              0.005,
+              0.49,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.158
+        }
+      },
+      "observed": "A man (left) and a woman (right) eat rice at lunch."
+    },
+    "/lesson-assets/a1_photo_u5_review_rice_dinner_v1.webp": {
+      "sha256": "b4b9d97f5977e5e2cda0edb05ac49b5aca8d54ac6756248f214c24a604193bab",
+      "people": 2,
+      "owner": "female-character",
+      "anchors": {
+        "female-character": {
+          "x": 0.375,
+          "y": 0.07,
+          "head": [
+            0.27,
+            0.07,
+            0.48,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.57,
+              0.005,
+              0.81,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.112
+        },
+        "male-character": {
+          "x": 0.69,
+          "y": 0.005,
+          "head": [
+            0.57,
+            0.005,
+            0.81,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.27,
+              0.07,
+              0.48,
+              0.42
+            ]
+          ]
+        }
+      },
+      "observed": "A woman (left) and a man (right) eat rice at dinner beside a clock showing 7:00."
+    },
+    "/lesson-assets/a2-unit-1-f02-9ec8489aa164d58d.webp": {
+      "sha256": "9ec8489aa164d58d1c5a4a953e009a15a033b5dc415510f24dcda966dca7d43f",
+      "people": 5,
+      "owner": null,
+      "anchors": {},
+      "observed": "Diego (middle) smiles over his coffee while four friends laugh and clap; nobody says a line here."
+    },
+    "/lesson-assets/a2-unit-1-f08-e73edb582d4b5242.webp": {
+      "sha256": "e73edb582d4b524209996265b2e62903c6c4a63a0a83ab381fb7ceb289c78fba",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "A man (left) gives flowers to an older woman (right) at a door; nobody says a line here."
     }
   }
 }
