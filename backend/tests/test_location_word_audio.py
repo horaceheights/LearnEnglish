@@ -1,11 +1,11 @@
 """Keep the reviewed short words and explicit object practice in both clients."""
 import copy
-import hashlib
 import json
 import re
 import unittest
 from pathlib import Path
 
+from backend.app.card_audio_assets import V4_REPLACEMENT_REVISION_OFFSET
 from backend.app.course_audio_receipts import NATURAL_LOCATION_WORD_ASSET_IDS, validate_provenance
 from backend.app.course_audio_registry import load_approved_take_registry, resolve_approved_take
 from backend.app.data import LESSONS
@@ -26,32 +26,30 @@ class LocationWordAudioTests(unittest.TestCase):
         cls.assets = {a.id: a for lesson in LESSONS.values() for card in lesson.cards
                       for a in card.audio_assets}
 
-    def test_every_active_rejected_take_is_replaced_with_the_reviewed_bytes(self):
-        expected = set().union(*NATURAL_LOCATION_WORD_ASSET_IDS.values())
-        affected = {a.id for a in self.assets.values()
-                    if a.text in REJECTED and a.speaker_role in {"teacher", "answer"}}
-        self.assertEqual(affected, expected)
-        for sha256, identifiers in NATURAL_LOCATION_WORD_ASSET_IDS.items():
-            active = {a.id for a in self.assets.values()
-                      if self.registry["bindings"].get(a.id, {}).get("take_id") == sha256}
-            self.assertEqual(active, identifiers)
-            for identifier in identifiers:
-                asset = self.assets[identifier]
+    def test_every_corrected_short_word_is_now_a_v4_recording(self):
+        historical = set().union(*NATURAL_LOCATION_WORD_ASSET_IDS.values())
+        affected = [a for a in self.assets.values()
+                    if a.text in REJECTED and a.speaker_role in {"teacher", "answer"}]
+        self.assertEqual(len(affected), len(historical))
+        self.assertFalse({a.id for a in affected} & historical)
+        for asset in affected:
+            with self.subTest(asset=asset.id):
+                self.assertEqual(asset.revision, 2 + V4_REPLACEMENT_REVISION_OFFSET)
                 resolved = resolve_approved_take(asset, self.registry)
-                self.assertEqual(asset.revision, 2)
-                self.assertEqual(hashlib.sha256(resolved.payload).hexdigest(), sha256)
-                self.assertEqual(resolved.provenance["settings"]["speed"], 0.85)
-                self.assertEqual(resolved.provenance["model_id"], "eleven_flash_v2")
-        self.assertFalse({self.registry["bindings"].get(a.id, {}).get("take_id")
-                          for a in self.assets.values()} & set(REJECTED.values()))
+                self.assertEqual(resolved.provenance["model_id"], "eleven_v4")
         # Historical files and approval records remain available for audit.
-        for rejected in REJECTED.values():
-            self.assertIn(rejected, self.registry["takes"])
+        for old in [*REJECTED.values(), *NATURAL_LOCATION_WORD_ASSET_IDS]:
+            self.assertIn(old, self.registry["takes"])
+        for sha256, identifiers in NATURAL_LOCATION_WORD_ASSET_IDS.items():
+            for identifier in identifiers:
+                self.assertEqual(self.registry["bindings"][identifier]["take_id"], sha256)
 
     def test_short_word_exception_cannot_change_other_audio_or_voices(self):
         for sha256, identifiers in NATURAL_LOCATION_WORD_ASSET_IDS.items():
-            asset = self.assets[next(iter(identifiers))]
-            provenance = resolve_approved_take(asset, self.registry).provenance
+            provenance = self.registry["takes"][sha256]["provenance"]
+            current = next(a for a in self.assets.values()
+                           if a.text == self.registry["takes"][sha256]["text"] and a.speaker_role in {"teacher", "answer"})
+            asset = current.model_copy(update={"id": min(identifiers), "revision": 2})
             for changed, checksum in [(asset, "0" * 64),
                                        (asset.model_copy(update={"id": "other-card"}), sha256)]:
                 with self.assertRaisesRegex(ValueError, "profile field: model_id"):

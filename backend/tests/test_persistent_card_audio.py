@@ -14,6 +14,8 @@ from starlette.datastructures import Headers
 import yaml
 
 from backend.app.card_audio_assets import (
+    RETIRED_PRE_V4_ASSET_IDS,
+    V4_REPLACEMENT_REVISION_OFFSET,
     ImmutableAssetConflict,
     asset_index,
     assets_for_card,
@@ -122,6 +124,15 @@ def copied_asset(asset: CourseAudioAsset, **updates: object) -> CourseAudioAsset
     values.update(updates)
     return CourseAudioAsset(**values)
 
+def historical_asset(asset):
+    """The contract a clip had before the 2026-12-21 move to ElevenLabs v4."""
+    if asset.revision <= V4_REPLACEMENT_REVISION_OFFSET:
+        return asset
+    prefix = asset.id.rsplit("-", 1)[0] + "-"
+    (retired_id,) = [key for key in RETIRED_PRE_V4_ASSET_IDS if key.startswith(prefix)]
+    return copied_asset(asset, id=retired_id, revision=asset.revision - V4_REPLACEMENT_REVISION_OFFSET)
+
+
 
 class PersistentCardAudioTests(unittest.TestCase):
     def test_formatted_spoken_exchange_keeps_two_voices_without_a_single_voice_duplicate(self):
@@ -146,7 +157,7 @@ class PersistentCardAudioTests(unittest.TestCase):
         self.assertEqual(1, len(intro))
         self.assertEqual(mission.mission.briefing, intro[0].text)
         self.assertEqual(mission.mission.kickoff_image_url, intro[0].image_ref)
-        self.assertEqual(mission.content_revision, intro[0].revision)
+        self.assertEqual(mission.content_revision, intro[0].revision % V4_REPLACEMENT_REVISION_OFFSET)
 
         for card in mission.cards:
             with self.subTest(slide=card.slide_id):
@@ -376,12 +387,17 @@ class PersistentCardAudioTests(unittest.TestCase):
             asset for asset in recognize_card.audio_assets if asset.purpose == "prompt"
         )
         registry = load_approved_take_registry()
+        current = [resolve_approved_take(asset, registry) for asset in (learn_asset, recognize_asset)]
+        self.assertEqual(current[0].take_id, current[1].take_id)
+        self.assertEqual("eleven_v4", current[0].provenance["model_id"])
+        # The reviewed pre-v4 Hello stays pinned to both historical contracts.
+        learn_asset, recognize_asset = historical_asset(learn_asset), historical_asset(recognize_asset)
         learn_take = resolve_approved_take(learn_asset, registry)
         recognize_take = resolve_approved_take(recognize_asset, registry)
 
         self.assertNotEqual(learn_asset.id, recognize_asset.id)
-        self.assertEqual(2, learn_asset.revision)
-        self.assertEqual(1, recognize_asset.revision)
+        self.assertEqual(2, learn_asset.revision % V4_REPLACEMENT_REVISION_OFFSET)
+        self.assertEqual(1, recognize_asset.revision % V4_REPLACEMENT_REVISION_OFFSET)
         self.assertEqual("ana", learn_asset.speaker_role)
         self.assertEqual("ana", recognize_asset.speaker_role)
         self.assertEqual(COURSE_AUDIO_PROFILE_ID, learn_asset.profile_id)
@@ -404,6 +420,9 @@ class PersistentCardAudioTests(unittest.TestCase):
         self.assertEqual(4, len(assets))  # Learn and Recognize since the 2026-09-24 reuse pass
 
         registry = load_approved_take_registry()
+        # Since 2026-12-21 the cards play v4; the reviewed correction is history.
+        self.assertEqual({"eleven_v4"}, {resolve_approved_take(asset, registry).provenance["model_id"] for asset in assets})
+        assets = [historical_asset(asset) for asset in assets]
         resolved = [resolve_approved_take(asset, registry) for asset in assets]
         self.assertTrue(all(take is not None for take in resolved))
         self.assertEqual(
@@ -442,6 +461,7 @@ class PersistentCardAudioTests(unittest.TestCase):
             for asset in card.audio_assets
             if asset.text == "One"
         )
+        asset = historical_asset(asset)
         resolved = resolve_approved_take(asset, load_approved_take_registry())
         provenance = {
             key: value
@@ -505,6 +525,7 @@ class PersistentCardAudioTests(unittest.TestCase):
             for asset in card.audio_assets
             if asset.text == "One"
         )
+        asset = historical_asset(asset)
         resolved = resolve_approved_take(asset, load_approved_take_registry())
 
         with TemporaryDirectory() as directory, patch.dict(
@@ -521,7 +542,7 @@ class PersistentCardAudioTests(unittest.TestCase):
             receipt["registry_binding"]["take_id"],
         )
 
-    def test_renderer_reuses_exact_one_take_without_rewriting_its_approval(self):
+    def test_renderer_reuses_only_the_v4_one_take_and_keeps_approvals(self):
         assets = [
             asset
             for lesson in LESSONS.values()
@@ -531,20 +552,16 @@ class PersistentCardAudioTests(unittest.TestCase):
         ]
         job = RenderJob(kind="ordinary", assets=assets, text="One")
         registry = copy.deepcopy(load_approved_take_registry())
+        notes = {asset.id: registry["bindings"][asset.id]["approval_note"] for asset in assets}
 
         take_id = matching_take_id(registry, job)
-        self.assertEqual(APPROVED_ONE_AUDIO_SHA256, take_id)
+        self.assertNotEqual(APPROVED_ONE_AUDIO_SHA256, take_id)
+        self.assertEqual("eleven_v4", registry["takes"][take_id]["provenance"]["model_id"])
         bind_take(registry, take_id, job, "generic renderer reuse note")
 
         for asset in assets:
-            self.assertEqual(
-                APPROVED_ONE_AUDIO_BINDING_NOTE,
-                registry["bindings"][asset.id]["approval_note"],
-            )
-            self.assertEqual(
-                APPROVED_ONE_AUDIO_SHA256,
-                resolve_approved_take(asset, registry).take_id,
-            )
+            self.assertEqual(notes[asset.id], registry["bindings"][asset.id]["approval_note"])
+            self.assertEqual(take_id, resolve_approved_take(asset, registry).take_id)
 
     def test_renderer_reuse_never_rewrites_an_existing_binding(self):
         assets = [

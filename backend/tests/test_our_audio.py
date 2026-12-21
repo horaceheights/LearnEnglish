@@ -1,10 +1,11 @@
-"""Keep the user-approved Our take immutable and scoped to its three cards."""
+"""Our is a v4 recording since 2026-12-21; the earlier approved take stays as history."""
 import copy
 import hashlib
 import json
 import unittest
 from pathlib import Path
 
+from backend.app.card_audio_assets import V4_REPLACEMENT_REVISION_OFFSET
 from backend.app.course_audio_profile import render_profile_for
 from backend.app.course_audio_receipts import (
     NATURAL_OUR_ASSET_IDS, NATURAL_OUR_AUDIO_SHA256, validate_provenance,
@@ -23,30 +24,25 @@ class OurAudioTests(unittest.TestCase):
         cls.assets = [a for lesson in LESSONS.values() for card in lesson.cards
                       for a in card.audio_assets if a.text == "Our"]
 
-    def test_all_standalone_our_uses_the_approved_revision_and_original_bytes(self):
-        self.assertEqual({a.id for a in self.assets}, NATURAL_OUR_ASSET_IDS)
+    def test_all_standalone_our_moved_from_the_historical_take_to_v4(self):
         review = json.loads((ROOT / "docs/qa/our-audio-2026-10-07.json").read_text(encoding='utf-8'))
         self.assertEqual(review["audio_sha256"], NATURAL_OUR_AUDIO_SHA256)
         self.assertEqual(set(review["asset_ids"]), NATURAL_OUR_ASSET_IDS)
+        self.assertEqual(len(self.assets), len(NATURAL_OUR_ASSET_IDS))
+        self.assertFalse({a.id for a in self.assets} & NATURAL_OUR_ASSET_IDS)
         for asset in self.assets:
             with self.subTest(asset=asset.id):
-                self.assertEqual(asset.revision, 2)
+                self.assertEqual(asset.revision, 2 + V4_REPLACEMENT_REVISION_OFFSET)
                 self.assertEqual(asset.speaker_role, "male-character")
                 take = resolve_approved_take(asset, self.registry)
-                self.assertEqual(hashlib.sha256(take.payload).hexdigest(), NATURAL_OUR_AUDIO_SHA256)
-                self.assertEqual(take.provenance["settings"]["speed"], 1.0)
-                self.assertEqual(take.provenance["request_id"], "ADRw1rTt4TXvXDiRkzip")
-        all_assets = [a for lesson in LESSONS.values() for card in lesson.cards for a in card.audio_assets]
-        active = {a.id for a in all_assets
-                  if self.registry["bindings"].get(a.id, {}).get("take_id") == NATURAL_OUR_AUDIO_SHA256}
-        self.assertEqual(active, NATURAL_OUR_ASSET_IDS)
-        self.assertNotIn(REJECTED, {self.registry["bindings"].get(a.id, {}).get("take_id") for a in all_assets})
-        old = ROOT / "backend/approved-course-audio" / self.registry["takes"][REJECTED]["file"]
-        self.assertEqual(hashlib.sha256(old.read_bytes()).hexdigest(), REJECTED)
+                self.assertEqual(take.provenance["model_id"], "eleven_v4")
+        for sha256 in (REJECTED, NATURAL_OUR_AUDIO_SHA256):
+            old = ROOT / "backend/approved-course-audio" / self.registry["takes"][sha256]["file"]
+            self.assertEqual(hashlib.sha256(old.read_bytes()).hexdigest(), sha256)
 
     def test_exception_rejects_changed_bytes_binding_or_voice(self):
-        asset = self.assets[0]
-        provenance = resolve_approved_take(asset, self.registry).provenance
+        asset = self.assets[0].model_copy(update={"id": min(NATURAL_OUR_ASSET_IDS), "revision": 2})
+        provenance = self.registry["takes"][NATURAL_OUR_AUDIO_SHA256]["provenance"]
         for candidate, checksum in [(asset, "0" * 64),
                                     (asset.model_copy(update={"id": "other-card"}), NATURAL_OUR_AUDIO_SHA256)]:
             with self.assertRaisesRegex(ValueError, "profile field: model_id"):

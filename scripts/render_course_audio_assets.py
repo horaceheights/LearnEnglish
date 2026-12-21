@@ -309,6 +309,14 @@ def matching_take_id(registry: dict[str, Any], job: RenderJob) -> str | None:
         provenance = take.get("provenance") or {}
         if provenance.get("generation_delivery") != job.delivery:
             continue
+        # A new v4 job never falls back to an older model's recording. Fully
+        # blank completions are local silence, not speech from any model.
+        if (
+            job.model_id == DEFAULT_GENERATION_MODEL_ID
+            and job.request_fragments()
+            and provenance.get("model_id") != DEFAULT_GENERATION_MODEL_ID
+        ):
+            continue
         is_reviewed_exact_override = (
             provenance.get("source") == REVIEWED_EXACT_OVERRIDE_SOURCE
         )
