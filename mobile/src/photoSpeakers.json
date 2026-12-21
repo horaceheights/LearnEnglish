@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decisions 2026-11-12, 2026-11-28 and 2026-12-21) marks the pictured cast member who is talking, also when that person is alone in the photo. Each anchor is the crown the bubble points at (`x`, `y`) and the measured box around the whole head and hair (`head`: left, top, right, bottom), which the bubble never covers, with the boxes around the other heads in the photo (`avoid`); all are 0..1 of the complete 3:2 runtime image, bound to the image's sha256. `owner` is the cast member whose own line the photo was made for (the pictured cast member when the photo shows one person); picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A1 photos follow in a later sweep. `side` is the reviewed empty side of the head where the bubble sits (above the head only when both sides hold something the card is about) and `cy` the height of its centre there.",
+  "description": "Who could be speaking in each reviewed lesson photo, and where. A speaker bubble (user decisions 2026-11-12, 2026-11-28 and 2026-12-21) marks the pictured cast member who is talking, also when that person is alone in the photo. Each anchor is the crown the bubble points at (`x`, `y`) and the measured box around the whole head and hair (`head`: left, top, right, bottom), which the bubble never covers, with the boxes around the other heads in the photo (`avoid`); all are 0..1 of the complete 3:2 runtime image, bound to the image's sha256. `owner` is the cast member whose own line the photo was made for (the pictured cast member when the photo shows one person); picture choices mark it. Rules: mobile/src/speakerBubble.ts; checks: mobile/tests/speaker-bubble.test.cjs. A photo of a past self as a child, or of people the speaker only describes, has no owner. `side` is the reviewed empty side of the head where the bubble sits (above the head only when both sides hold something the card is about) and `cy` the height of its centre there.",
   "photos": {
     "/lesson-assets/a1plus-unit-1-f01-a668117345db103e.webp": {
       "sha256": "a668117345db103e1a0be808cebfaa792f75ff79393f2bae1b1201312d7212be",
@@ -8983,6 +8983,6416 @@
       "owner": null,
       "anchors": {},
       "observed": "A library next to a hotel entrance on a quiet street; about ten small strangers walk by or sit inside; no cast member; narrated only."
+    },
+    "/lesson-assets/a1_photo_u2_classroom_ask_v2.webp": {
+      "sha256": "8fc4a6a4e7313cb01265279b91c92148a084c6659c01c0d86f65be723638fcaf",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Two hands point to a pen and a pencil beside a question card; no face."
+    },
+    "/lesson-assets/a1_photo_u2_classroom_pencil_v1.webp": {
+      "sha256": "60567cfe7cbb2c62ac09b85a3c1f85ba0e30ba45d5ade67dfcfc9ee63d32c7f4",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A pencil on a white table; no person."
+    },
+    "/lesson-assets/a1_photo_u2_classroom_desk_v1.webp": {
+      "sha256": "adbf36b0e438c328cc8e27f625a2e1359fee6ea5da1de6734808167a7625f6ff",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "An empty school desk; no person."
+    },
+    "/lesson-assets/a1_scene_hello-ana-speaker_591cb45.webp": {
+      "sha256": "591cb45ff788a5e864400d7af8876e1e238d7326b9635f98300cef1b48025f08",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.255,
+          "y": 0.085,
+          "head": [
+            0.18,
+            0.085,
+            0.33,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.07,
+              0.72,
+              0.22
+            ]
+          ],
+          "side": "right",
+          "cy": 0.144
+        },
+        "luis": {
+          "x": 0.68,
+          "y": 0.07,
+          "head": [
+            0.64,
+            0.07,
+            0.72,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.085,
+              0.33,
+              0.32
+            ]
+          ],
+          "side": "left",
+          "cy": 0.108
+        }
+      },
+      "observed": "Ana (left) waves to Luis (right), who walks toward her."
+    },
+    "/lesson-assets/a1_scene_morning-ana-speaker_716da9f.webp": {
+      "sha256": "716da9fc05b53b1ba46231b3aeb5314249d838660dd79fe1edefb0d7ae80d0db",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.25,
+          "y": 0.27,
+          "head": [
+            0.18,
+            0.27,
+            0.32,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.135,
+              0.82,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.323
+        },
+        "luis": {
+          "x": 0.74,
+          "y": 0.135,
+          "head": [
+            0.66,
+            0.135,
+            0.82,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.27,
+              0.32,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.191
+        }
+      },
+      "observed": "Ana (left) waves to Luis (right) at the bus stop in the morning."
+    },
+    "/lesson-assets/a1_scene_goodbye-luis-speaker_b18c04c.webp": {
+      "sha256": "b18c04c2c68b685e6e75f1060de084a010f9048cc1f2646433e9445fd25db02d",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.24,
+          "y": 0.275,
+          "head": [
+            0.17,
+            0.275,
+            0.31,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.67,
+              0.09,
+              0.77,
+              0.26
+            ],
+            [
+              0.53,
+              0.14,
+              0.59,
+              0.26
+            ]
+          ],
+          "side": "right",
+          "cy": 0.326
+        },
+        "luis": {
+          "x": 0.72,
+          "y": 0.09,
+          "head": [
+            0.67,
+            0.09,
+            0.77,
+            0.26
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.275,
+              0.31,
+              0.48
+            ],
+            [
+              0.53,
+              0.14,
+              0.59,
+              0.26
+            ]
+          ],
+          "side": "right",
+          "cy": 0.158
+        }
+      },
+      "observed": "Luis (right) waves from the bus door; Ana (left) stays at the stop."
+    },
+    "/lesson-assets/a1_scene_name-dialogue-ana_04d12f0.webp": {
+      "sha256": "73de1beab1ef66e6c09b3249113f1b4eaeebc96b2ae74742576cd4124f630d9b",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.272,
+          "y": 0.15,
+          "head": [
+            0.19,
+            0.15,
+            0.355,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.635,
+              0.035,
+              0.81,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.215
+        },
+        "luis": {
+          "x": 0.723,
+          "y": 0.035,
+          "head": [
+            0.635,
+            0.035,
+            0.81,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.15,
+              0.355,
+              0.41
+            ]
+          ],
+          "side": "left",
+          "cy": 0.116
+        }
+      },
+      "observed": "Luis (right) asks with an open hand; Ana (left) points to her badge."
+    },
+    "/lesson-assets/a1_scene_ana-badge_785def3.webp": {
+      "sha256": "e2b48410a47276ef942dafdc37e63d63219f5d18cfde975b4daf945fc57fb1ad",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.272,
+          "y": 0.15,
+          "head": [
+            0.19,
+            0.15,
+            0.355,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.035,
+              0.8,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.215
+        },
+        "luis": {
+          "x": 0.71,
+          "y": 0.035,
+          "head": [
+            0.62,
+            0.035,
+            0.8,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.15,
+              0.355,
+              0.41
+            ]
+          ],
+          "side": "left",
+          "cy": 0.208
+        }
+      },
+      "observed": "Ana (left) points to her own badge; Luis (right) listens."
+    },
+    "/lesson-assets/a1_scene_luis-badge_80bb288.webp": {
+      "sha256": "b6ba52bc537f55463ab0023064777172fc78313ac2d6849b18397dfd239f05ba",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.647,
+          "y": 0.04,
+          "head": [
+            0.555,
+            0.04,
+            0.74,
+            0.35
+          ],
+          "side": "left",
+          "cy": 0.117
+        }
+      },
+      "observed": "Luis alone, pointing to his own badge."
+    },
+    "/lesson-assets/a1_scene_name-dialogue-luis_8ac00a9.webp": {
+      "sha256": "465f620bc248c0b827488c26a469252a2de8c69f2a395dfca765c04591854edc",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.27,
+          "y": 0.15,
+          "head": [
+            0.19,
+            0.15,
+            0.35,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.635,
+              0.045,
+              0.81,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.215
+        },
+        "luis": {
+          "x": 0.723,
+          "y": 0.045,
+          "head": [
+            0.635,
+            0.045,
+            0.81,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.15,
+              0.35,
+              0.41
+            ]
+          ],
+          "side": "left",
+          "cy": 0.119
+        }
+      },
+      "observed": "Ana (left) asks with an open hand; Luis (right) points to his badge."
+    },
+    "/lesson-assets/a1_scene_i-ana_8c940c9.webp": {
+      "sha256": "683d7f985a9c3f7745d03c1ceded23716740a94519fd85be88a0b62cdeca491e",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.27,
+          "y": 0.14,
+          "head": [
+            0.19,
+            0.14,
+            0.35,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.63,
+              0.05,
+              0.79,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.203
+        },
+        "luis": {
+          "x": 0.71,
+          "y": 0.05,
+          "head": [
+            0.63,
+            0.05,
+            0.79,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.14,
+              0.35,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.125
+        }
+      },
+      "observed": "Ana (left) puts her hand on her chest; Luis (right) listens."
+    },
+    "/lesson-assets/a1_scene_you-luis_016338a.webp": {
+      "sha256": "05e3d4acb2c2784c77c5eeca240e3f830be4c175f1c37c888c98411265ba09ab",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.263,
+          "y": 0.135,
+          "head": [
+            0.185,
+            0.135,
+            0.34,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.595,
+              0.05,
+              0.76,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.196
+        },
+        "luis": {
+          "x": 0.677,
+          "y": 0.05,
+          "head": [
+            0.595,
+            0.05,
+            0.76,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.185,
+              0.135,
+              0.34,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.123
+        }
+      },
+      "observed": "Ana (left) points with an open hand to Luis (right), who writes."
+    },
+    "/lesson-assets/a1_scene_we-ana-luis_d8d7dd2.webp": {
+      "sha256": "e2cb7ca49da25664b10242d9f979f9e3fd2f9e8182f333b2585793b2ce67547b",
+      "people": 3,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.415,
+          "y": 0.14,
+          "head": [
+            0.34,
+            0.14,
+            0.49,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.625,
+              0.06,
+              0.76,
+              0.32
+            ],
+            [
+              0.005,
+              0.03,
+              0.13,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.2
+        },
+        "luis": {
+          "x": 0.693,
+          "y": 0.06,
+          "head": [
+            0.625,
+            0.06,
+            0.76,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.34,
+              0.14,
+              0.49,
+              0.38
+            ],
+            [
+              0.005,
+              0.03,
+              0.13,
+              0.5
+            ]
+          ],
+          "side": "right",
+          "cy": 0.125
+        }
+      },
+      "observed": "Ana (centre) shows herself and Luis (right) to a woman (left edge)."
+    },
+    "/lesson-assets/a1_scene_i-reading_941304e.webp": {
+      "sha256": "8802a1df890ee936c9d023d6aa06e93cbdf8fa915c0af0142d685b7289e46759",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.277,
+          "y": 0.14,
+          "head": [
+            0.2,
+            0.14,
+            0.355,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.63,
+              0.06,
+              0.79,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.2
+        },
+        "luis": {
+          "x": 0.71,
+          "y": 0.06,
+          "head": [
+            0.63,
+            0.06,
+            0.79,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.2,
+              0.14,
+              0.355,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.133
+        }
+      },
+      "observed": "Ana (left) holds an open book, hand on her chest; Luis (right) listens."
+    },
+    "/lesson-assets/a1_scene_you-writing_36b614d.webp": {
+      "sha256": "05e3d4acb2c2784c77c5eeca240e3f830be4c175f1c37c888c98411265ba09ab",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.267,
+          "y": 0.135,
+          "head": [
+            0.19,
+            0.135,
+            0.345,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.06,
+              0.76,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.196
+        },
+        "luis": {
+          "x": 0.68,
+          "y": 0.06,
+          "head": [
+            0.6,
+            0.06,
+            0.76,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.135,
+              0.345,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana (left) points with an open hand to Luis (right), who writes."
+    },
+    "/lesson-assets/a1_scene_we-talking_dcb733a.webp": {
+      "sha256": "5436945a5b6681a9bc3c4dcbd78eb34f9294263148a1519ea8ef6668c8e5b9d2",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.267,
+          "y": 0.135,
+          "head": [
+            0.19,
+            0.135,
+            0.345,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.605,
+              0.06,
+              0.77,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.196
+        },
+        "luis": {
+          "x": 0.688,
+          "y": 0.06,
+          "head": [
+            0.605,
+            0.06,
+            0.77,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.135,
+              0.345,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana (left) and Luis (right) talk with open hands."
+    },
+    "/lesson-assets/a1_u3_l33_v1_writing_question.webp": {
+      "sha256": "df960737b3bcd87cff490e4d5a4f61f6613e6a65c2801cec987cd55761637f0b",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.31,
+          "y": 0.01,
+          "head": [
+            0.23,
+            0.01,
+            0.39,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.245,
+              0.78,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "luis": {
+          "x": 0.71,
+          "y": 0.245,
+          "head": [
+            0.64,
+            0.245,
+            0.78,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.23,
+              0.01,
+              0.39,
+              0.28
+            ]
+          ],
+          "side": "right",
+          "cy": 0.245
+        }
+      },
+      "observed": "Ana (left, standing) asks Luis (right), who writes at a table."
+    },
+    "/lesson-assets/a1_u3_l33_v1_writing_answer.webp": {
+      "sha256": "37d81262a19e9bc4b0685c3c91e7e60901f84585ec6173a747af6c08c5295f5c",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.3,
+          "y": 0.01,
+          "head": [
+            0.21,
+            0.01,
+            0.39,
+            0.27
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.2,
+              0.85,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        },
+        "luis": {
+          "x": 0.755,
+          "y": 0.2,
+          "head": [
+            0.66,
+            0.2,
+            0.85,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.21,
+              0.01,
+              0.39,
+              0.27
+            ]
+          ],
+          "side": "left",
+          "cy": 0.2
+        }
+      },
+      "observed": "Luis (right) writes, hand on his chest; Ana (left) listens."
+    },
+    "/lesson-assets/a1_u3_l33_v1_reading_answer.webp": {
+      "sha256": "44cbd8ba9965309f52a3b771fc349cd0f8cfaeb93577ba7e332b8d49d8f19123",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.245,
+          "y": 0.28,
+          "head": [
+            0.17,
+            0.28,
+            0.32,
+            0.52
+          ],
+          "avoid": [
+            [
+              0.58,
+              0.01,
+              0.71,
+              0.25
+            ]
+          ],
+          "side": "right",
+          "cy": 0.34
+        },
+        "luis": {
+          "x": 0.645,
+          "y": 0.01,
+          "head": [
+            0.58,
+            0.01,
+            0.71,
+            0.25
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.28,
+              0.32,
+              0.52
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) reads on the sofa, hand on her chest; Luis (right) stands."
+    },
+    "/lesson-assets/a1_u3_l33_cooking_question_v1.webp": {
+      "sha256": "57cc42337694da112fe5645a8629f2e91da800d85ded42f87fac32dffa78de6c",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.275,
+          "y": 0.09,
+          "head": [
+            0.19,
+            0.09,
+            0.36,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.02,
+              0.76,
+              0.31
+            ]
+          ],
+          "side": "right",
+          "cy": 0.155
+        },
+        "luis": {
+          "x": 0.685,
+          "y": 0.02,
+          "head": [
+            0.61,
+            0.02,
+            0.76,
+            0.31
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.09,
+              0.36,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) asks with an open hand; Luis (right) cooks."
+    },
+    "/lesson-assets/a1_u3_l33_cooking_answer_v1.webp": {
+      "sha256": "52f5e5c1a3f0e89bf79070333cbf1775f7a7eb5dcb675c2deabd30348212b9b1",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.09,
+          "head": [
+            0.18,
+            0.09,
+            0.34,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.615,
+              0.02,
+              0.77,
+              0.28
+            ]
+          ],
+          "side": "right",
+          "cy": 0.155
+        },
+        "luis": {
+          "x": 0.693,
+          "y": 0.02,
+          "head": [
+            0.615,
+            0.02,
+            0.77,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.09,
+              0.34,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Luis (right) cooks, hand on his chest; Ana (left) listens."
+    },
+    "/lesson-assets/a1_photo_u3_yes_v1.webp": {
+      "sha256": "fbbb303062df56fc5028658782d013c4c0f646f351a93a220f3d471e6d4317e2",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.267,
+          "y": 0.135,
+          "head": [
+            0.19,
+            0.135,
+            0.345,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.63,
+              0.05,
+              0.79,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.199
+        },
+        "luis": {
+          "x": 0.71,
+          "y": 0.05,
+          "head": [
+            0.63,
+            0.05,
+            0.79,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.135,
+              0.345,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.125
+        }
+      },
+      "observed": "Ana (left) gives a thumbs up; Luis (right) listens."
+    },
+    "/lesson-assets/a1_photo_u3_no_v1.webp": {
+      "sha256": "b2f6c6448201416869541cd44b954cc8dbf51feda9895d6229fb2b406f17a86b",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.655,
+          "y": 0.035,
+          "head": [
+            0.57,
+            0.035,
+            0.74,
+            0.34
+          ],
+          "side": "left",
+          "cy": 0.111
+        }
+      },
+      "observed": "Luis alone, raising one finger to say no."
+    },
+    "/lesson-assets/a1_u3_l33_v1_reading_question.webp": {
+      "sha256": "c6107c7a63f2c64adc87d3cb7606f0263099dd3c4dd844796b5b12f034ac0918",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.245,
+          "y": 0.28,
+          "head": [
+            0.17,
+            0.28,
+            0.32,
+            0.51
+          ],
+          "avoid": [
+            [
+              0.56,
+              0.03,
+              0.685,
+              0.26
+            ]
+          ],
+          "side": "right",
+          "cy": 0.338
+        },
+        "luis": {
+          "x": 0.623,
+          "y": 0.03,
+          "head": [
+            0.56,
+            0.03,
+            0.685,
+            0.26
+          ],
+          "avoid": [
+            [
+              0.17,
+              0.28,
+              0.32,
+              0.51
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Luis (right) asks with an open hand; Ana (left) reads on the sofa."
+    },
+    "/lesson-assets/a1_scene_age-luis-asks-ana_132f348.webp": {
+      "sha256": "132f348df57f67d68510934a43da8bf96c0c3617d6ba650c026e52965dd33fef",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.263,
+          "y": 0.135,
+          "head": [
+            0.185,
+            0.135,
+            0.34,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.595,
+              0.07,
+              0.76,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.196
+        },
+        "luis": {
+          "x": 0.677,
+          "y": 0.07,
+          "head": [
+            0.595,
+            0.07,
+            0.76,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.185,
+              0.135,
+              0.34,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.135
+        }
+      },
+      "observed": "Luis (right) asks with open hands; Ana (left) holds a form with 20."
+    },
+    "/lesson-assets/a1_scene_age-ana-answers-20_a9aeaf1.webp": {
+      "sha256": "a9aeaf121f3b8b36b59fd346ec879e78879057324394a4fd8947dde82767c4e4",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.267,
+          "y": 0.14,
+          "head": [
+            0.19,
+            0.14,
+            0.345,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.605,
+              0.07,
+              0.76,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.203
+        },
+        "luis": {
+          "x": 0.682,
+          "y": 0.07,
+          "head": [
+            0.605,
+            0.07,
+            0.76,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.14,
+              0.345,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.135
+        }
+      },
+      "observed": "Ana (left) points to 20 on her form; Luis (right) listens."
+    },
+    "/lesson-assets/a1_scene_age-luis-answers-18_27d08d5.webp": {
+      "sha256": "27d08d5392f153d93300b17a8681be0155a6c620adadce968d4a0ce4c9c7051f",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.263,
+          "y": 0.135,
+          "head": [
+            0.185,
+            0.135,
+            0.34,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.595,
+              0.07,
+              0.77,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.196
+        },
+        "luis": {
+          "x": 0.682,
+          "y": 0.07,
+          "head": [
+            0.595,
+            0.07,
+            0.77,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.185,
+              0.135,
+              0.34,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.135
+        }
+      },
+      "observed": "Luis (right) points to 18 on his form; Ana (left) listens."
+    },
+    "/lesson-assets/a1_scene_ana_mexico.webp": {
+      "sha256": "beb00d22cc93892ae8a501b45f7e27ff49eade99e4eab88c19a4881c3a828529",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.267,
+          "y": 0.14,
+          "head": [
+            0.19,
+            0.14,
+            0.345,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.04,
+              0.775,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.14
+        },
+        "luis": {
+          "x": 0.693,
+          "y": 0.04,
+          "head": [
+            0.61,
+            0.04,
+            0.775,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.14,
+              0.345,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Luis (right) asks with an open hand; Ana (left) holds a Mexico card."
+    },
+    "/lesson-assets/a1_scene_luis-american_5a29f49.webp": {
+      "sha256": "1a10713f2978b757e58d516082edde0df804c9859e73fa577e26ca8879575d7f",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.635,
+          "y": 0.05,
+          "head": [
+            0.55,
+            0.05,
+            0.72,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.05,
+              0.1,
+              0.27,
+              0.5
+            ]
+          ],
+          "side": "right",
+          "cy": 0.123
+        }
+      },
+      "observed": "Luis (right) points to himself with a United States card; a woman listens."
+    },
+    "/lesson-assets/a1_scene_ana-mexican_1fca9cc.webp": {
+      "sha256": "15ccad33a07e7dba73a566a6122cedd9ac1d1a7528329684a7ea3a1fe842e293",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.345,
+          "y": 0.14,
+          "head": [
+            0.27,
+            0.14,
+            0.42,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.07,
+              0.91,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.14
+        }
+      },
+      "observed": "Ana (left) points to herself with a Mexico card; a woman (right) listens."
+    },
+    "/lesson-assets/a1_scene_origin-ana-asks-sofia_1c3c0bc.webp": {
+      "sha256": "1c3c0bc8e356a03acd3eb8adebf68d44ad13b2157b04a556628efaa2611d8ff3",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.225,
+          "y": 0.105,
+          "head": [
+            0.12,
+            0.105,
+            0.33,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.05,
+              0.88,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.105
+        },
+        "sofia": {
+          "x": 0.75,
+          "y": 0.05,
+          "head": [
+            0.62,
+            0.05,
+            0.88,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.105,
+              0.33,
+              0.47
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) asks Sofia (right), who holds a Canada card."
+    },
+    "/lesson-assets/a1_scene_origin-sofia_83856b9.webp": {
+      "sha256": "7a24d79a3e7004a89ea7b08ea8c3eb11a48403096dae71b54f1c13774104b98e",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "ana": {
+          "x": 0.215,
+          "y": 0.105,
+          "head": [
+            0.11,
+            0.105,
+            0.32,
+            0.47
+          ],
+          "avoid": [
+            [
+              0.625,
+              0.05,
+              0.88,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.105
+        },
+        "sofia": {
+          "x": 0.752,
+          "y": 0.05,
+          "head": [
+            0.625,
+            0.05,
+            0.88,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.11,
+              0.105,
+              0.32,
+              0.47
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Sofia (right) points to herself with a Canada card; Ana (left) listens."
+    },
+    "/lesson-assets/a1_scene_origin-ana-asks-diego_ac9e717.webp": {
+      "sha256": "ac9e717dc19658b736f976eace28d8d01d9e38f1d0d03d452bd588052564cb4d",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.228,
+          "y": 0.13,
+          "head": [
+            0.12,
+            0.13,
+            0.335,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.045,
+              0.84,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        },
+        "diego": {
+          "x": 0.745,
+          "y": 0.045,
+          "head": [
+            0.65,
+            0.045,
+            0.84,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.12,
+              0.13,
+              0.335,
+              0.48
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) asks Diego (right), who holds a Spain card."
+    },
+    "/lesson-assets/a1_scene_diego-spanish_5d1c02d.webp": {
+      "sha256": "fc7d61b3ceb1b68b822491f6b453c8b17a3d9a9e372e5c7e2f2ba6af6f833fc4",
+      "people": 2,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.398,
+          "y": 0.025,
+          "head": [
+            0.28,
+            0.025,
+            0.515,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.79,
+              0.015,
+              0.995,
+              0.68
+            ]
+          ],
+          "side": "left",
+          "cy": 0.134
+        }
+      },
+      "observed": "Diego (left) points to himself with a Spain card; a woman (right) listens."
+    },
+    "/lesson-assets/a1_scene_sofia-canadian_adf798e.webp": {
+      "sha256": "2daf8237485192503d10d64046efea7958bdca60e4af4e949b89c5cd62a39099",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.432,
+          "y": 0.055,
+          "head": [
+            0.29,
+            0.055,
+            0.575,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.74,
+              0.01,
+              0.995,
+              0.6
+            ]
+          ],
+          "side": "left",
+          "cy": 0.156
+        }
+      },
+      "observed": "Sofia (centre) points to herself with a Canada card; a woman (right) listens."
+    },
+    "/lesson-assets/a1_scene_job-dialogue-teacher_be7d927.webp": {
+      "sha256": "d811977b31ef6bc4bb328ee986727ec4143c3fc955ec02c8996b9668826c0915",
+      "people": 4,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.305,
+          "y": 0.14,
+          "head": [
+            0.23,
+            0.14,
+            0.38,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.14,
+              0.915,
+              0.37
+            ],
+            [
+              0.43,
+              0.12,
+              0.55,
+              0.32
+            ],
+            [
+              0.57,
+              0.2,
+              0.71,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.14
+        },
+        "luis": {
+          "x": 0.843,
+          "y": 0.14,
+          "head": [
+            0.77,
+            0.14,
+            0.915,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.23,
+              0.14,
+              0.38,
+              0.37
+            ],
+            [
+              0.43,
+              0.12,
+              0.55,
+              0.32
+            ],
+            [
+              0.57,
+              0.21,
+              0.7,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.085
+        }
+      },
+      "observed": "Luis (right) asks Ana (left) in a classroom with two more people."
+    },
+    "/lesson-assets/a1_scene_job-dialogue-driver_acd1aee.webp": {
+      "sha256": "6d283b8cac18601c4051e8be4732a482a7b60dca741984bc1c6e5bdeb39441f1",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.202,
+          "y": 0.16,
+          "head": [
+            0.11,
+            0.16,
+            0.295,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.565,
+              0.1,
+              0.7,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.16
+        },
+        "luis": {
+          "x": 0.632,
+          "y": 0.1,
+          "head": [
+            0.565,
+            0.1,
+            0.7,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.11,
+              0.16,
+              0.295,
+              0.42
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) asks Luis (right), who stands at the bus door."
+    },
+    "/lesson-assets/a1_scene_teacher-ana_0e983a0.webp": {
+      "sha256": "d1367727da0c8098582c8236fe3bcae47615b261c4b16209f3791cbf239829af",
+      "people": 5,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.5,
+          "y": 0.07,
+          "head": [
+            0.43,
+            0.07,
+            0.57,
+            0.29
+          ],
+          "avoid": [
+            [
+              0.02,
+              0.3,
+              0.16,
+              0.5
+            ],
+            [
+              0.13,
+              0.4,
+              0.34,
+              0.72
+            ],
+            [
+              0.64,
+              0.4,
+              0.79,
+              0.76
+            ],
+            [
+              0.87,
+              0.3,
+              0.995,
+              0.57
+            ]
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana teaches at the board in front of four students."
+    },
+    "/lesson-assets/a1_scene_driver-luis_111aa43.webp": {
+      "sha256": "411512373ff6d0b921583eb2ae49702f465263d125c09456f5dd2ad3562fd693",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.49,
+          "y": 0.1,
+          "head": [
+            0.41,
+            0.1,
+            0.57,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.04,
+              0.27,
+              0.12,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.134
+        }
+      },
+      "observed": "Luis drives the bus; one small passenger sits behind."
+    },
+    "/lesson-assets/a1_scene_my-book-ana_7f764c0.webp": {
+      "sha256": "768d91ac04821da4ac6e84386b2e54fc9365fc877f552ae3334ddde7ff2f3ba9",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.473,
+          "y": 0.055,
+          "head": [
+            0.39,
+            0.055,
+            0.555,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.73,
+              0.32,
+              0.915,
+              0.6
+            ]
+          ],
+          "side": "right",
+          "cy": 0.121
+        }
+      },
+      "observed": "Ana (centre) points to her own book; a man (right) faces her."
+    },
+    "/lesson-assets/a1_scene_your-phone-luis_e8f060b.webp": {
+      "sha256": "aec1cd1e7862ae74dfcf981d02552d64ec49a581a41b80ddfc87f65dfc19d3b2",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.275,
+          "y": 0.14,
+          "head": [
+            0.19,
+            0.14,
+            0.36,
+            0.39
+          ],
+          "avoid": [
+            [
+              0.615,
+              0.04,
+              0.775,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.14
+        },
+        "luis": {
+          "x": 0.695,
+          "y": 0.04,
+          "head": [
+            0.615,
+            0.04,
+            0.775,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.14,
+              0.36,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Ana (left) shows Luis's phone with an open hand; Luis (right) holds it."
+    },
+    "/lesson-assets/a1_scene_your-name-luis_c10ecc5.webp": {
+      "sha256": "6c66f6b7aa01071a770fed578e6c070c82777b72d4017c35f5ded97218e042ad",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.34,
+          "y": 0.135,
+          "head": [
+            0.26,
+            0.135,
+            0.42,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.605,
+              0.04,
+              0.765,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.135
+        },
+        "luis": {
+          "x": 0.685,
+          "y": 0.04,
+          "head": [
+            0.605,
+            0.04,
+            0.765,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.26,
+              0.135,
+              0.42,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Ana (left) points to Luis's badge (right)."
+    },
+    "/lesson-assets/a1_scene_my-name-ana_bbf315f.webp": {
+      "sha256": "e2b48410a47276ef942dafdc37e63d63219f5d18cfde975b4daf945fc57fb1ad",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.15,
+          "head": [
+            0.18,
+            0.15,
+            0.34,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.035,
+              0.8,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.215
+        },
+        "luis": {
+          "x": 0.71,
+          "y": 0.035,
+          "head": [
+            0.62,
+            0.035,
+            0.8,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.15,
+              0.34,
+              0.41
+            ]
+          ],
+          "side": "left",
+          "cy": 0.208
+        }
+      },
+      "observed": "Ana (left) points to her own badge; Luis (right) listens."
+    },
+    "/lesson-assets/a1_scene_his-name-luis_2989c80.webp": {
+      "sha256": "1c7ab6ceef2fa784242dd92ba0d74ec8d862b5fe07c617ad640f9595c8351906",
+      "people": 3,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.388,
+          "y": 0.05,
+          "head": [
+            0.25,
+            0.05,
+            0.525,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.775,
+              0.095,
+              0.9,
+              0.31
+            ],
+            [
+              0.02,
+              0.12,
+              0.215,
+              0.5
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "luis": {
+          "x": 0.838,
+          "y": 0.095,
+          "head": [
+            0.775,
+            0.095,
+            0.9,
+            0.31
+          ],
+          "avoid": [
+            [
+              0.25,
+              0.05,
+              0.525,
+              0.42
+            ],
+            [
+              0.02,
+              0.12,
+              0.215,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Sofia (centre) shows Luis (right) to a woman (left)."
+    },
+    "/lesson-assets/a1_scene_her-name-sofia_de2d290.webp": {
+      "sha256": "a5e4207d24ba630784a748820e555a7a24cf835a7bb266c6eae6f0091cf31843",
+      "people": 3,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.23,
+          "y": 0.12,
+          "head": [
+            0.145,
+            0.12,
+            0.33,
+            0.43
+          ],
+          "avoid": [
+            [
+              0.425,
+              0.13,
+              0.555,
+              0.36
+            ],
+            [
+              0.665,
+              0.02,
+              0.87,
+              0.34
+            ]
+          ],
+          "side": "left",
+          "cy": 0.2
+        },
+        "sofia": {
+          "x": 0.49,
+          "y": 0.13,
+          "head": [
+            0.425,
+            0.13,
+            0.555,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.145,
+              0.12,
+              0.33,
+              0.43
+            ],
+            [
+              0.665,
+              0.02,
+              0.87,
+              0.34
+            ]
+          ]
+        },
+        "luis": {
+          "x": 0.768,
+          "y": 0.02,
+          "head": [
+            0.665,
+            0.02,
+            0.87,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.145,
+              0.12,
+              0.33,
+              0.43
+            ],
+            [
+              0.425,
+              0.13,
+              0.555,
+              0.36
+            ]
+          ]
+        }
+      },
+      "observed": "Ana (left) shows Sofia (behind) to Luis (right)."
+    },
+    "/lesson-assets/a1_scene_his-bag-luis_752dda2.webp": {
+      "sha256": "8c34efca6eae9aa4ff8217d2ea0f207babffe0bf203eb1d0a2f2247b44a37dd8",
+      "people": 3,
+      "owner": null,
+      "anchors": {
+        "luis": {
+          "x": 0.59,
+          "y": 0.055,
+          "head": [
+            0.52,
+            0.055,
+            0.66,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.02,
+              0.2,
+              0.125,
+              0.38
+            ],
+            [
+              0.215,
+              0.23,
+              0.315,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Luis (centre) with his bag by the shuttle; nobody is talking to us."
+    },
+    "/lesson-assets/a1_scene_her-car-sofia_82b6a76.webp": {
+      "sha256": "ba9d63830366138c22e1c43130df38e16496994e107e0c24590d2e10d3c12f03",
+      "people": 2,
+      "owner": null,
+      "anchors": {
+        "sofia": {
+          "x": 0.415,
+          "y": 0.065,
+          "head": [
+            0.315,
+            0.065,
+            0.515,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.005,
+              0.01,
+              0.25,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Sofia (centre) by her red car with a woman (left); nobody is talking to us."
+    },
+    "/lesson-assets/a1_scene_we-have-books_190a845.webp": {
+      "sha256": "b440e358bda816db2bee33bd1db1a12701dd6c89cd6f89e204db3f43a24e1197",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.333,
+          "y": 0.135,
+          "head": [
+            0.26,
+            0.135,
+            0.405,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.635,
+              0.1,
+              0.79,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.135
+        },
+        "luis": {
+          "x": 0.713,
+          "y": 0.1,
+          "head": [
+            0.635,
+            0.1,
+            0.79,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.26,
+              0.135,
+              0.405,
+              0.37
+            ]
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana (left) and Luis (right), each with an English book."
+    },
+    "/lesson-assets/a1_photo_u3_mine_v1.webp": {
+      "sha256": "f30ba39f1ea097262e80d39bd76052f1c5ff4e784ed293e575a7ba0f9960ba79",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.13,
+          "head": [
+            0.18,
+            0.13,
+            0.34,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.03,
+              0.79,
+              0.3
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        },
+        "luis": {
+          "x": 0.705,
+          "y": 0.03,
+          "head": [
+            0.62,
+            0.03,
+            0.79,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.13,
+              0.34,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Luis (right) holds his phone, hand on his chest; Ana (left) listens."
+    },
+    "/lesson-assets/a1_photo_u3_yours_v1.webp": {
+      "sha256": "0582e6c4f09299e28d73dd96939110d14192e05d4bc8a8e01f1277bd5f9794a4",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.13,
+          "head": [
+            0.18,
+            0.13,
+            0.34,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.03,
+              0.78,
+              0.3
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        },
+        "luis": {
+          "x": 0.695,
+          "y": 0.03,
+          "head": [
+            0.61,
+            0.03,
+            0.78,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.13,
+              0.34,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) hands a blue book to Luis (right)."
+    },
+    "/lesson-assets/a1_ownership_our_car_v1.webp": {
+      "sha256": "bf5960f905facf6bac5d7e2364012d3473d164819e26d9896a201faf3a5e444c",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "An unnamed couple beside a blue car; neither is a cast member."
+    },
+    "/lesson-assets/a1_scene_he-has-car_b3fa0ff.webp": {
+      "sha256": "25a8addb02595b06e08dab3458ab42b0000cb3a081327d7a20c9adea72ce43f8",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.335,
+          "y": 0.03,
+          "head": [
+            0.26,
+            0.03,
+            0.41,
+            0.33
+          ],
+          "side": "right",
+          "cy": 0.105
+        }
+      },
+      "observed": "Luis alone beside his grey car with the key."
+    },
+    "/lesson-assets/a1_photo_u3_is_it_yours_v1.webp": {
+      "sha256": "b5676e85a214a08f1a22427a325ba9e859ab17395b4bf8185cf9dc6c26ab1b67",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.265,
+          "y": 0.13,
+          "head": [
+            0.18,
+            0.13,
+            0.35,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.03,
+              0.77,
+              0.3
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        },
+        "luis": {
+          "x": 0.69,
+          "y": 0.03,
+          "head": [
+            0.61,
+            0.03,
+            0.77,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.13,
+              0.35,
+              0.37
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) shows a phone to Luis (right)."
+    },
+    "/lesson-assets/a1_photo_u3_contact_ask_phone_v1.webp": {
+      "sha256": "9a5af4f632705eea990d039364aa3ceacab186bf2716c4b785e58c8db596e25a",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.37,
+          "y": 0.03,
+          "head": [
+            0.26,
+            0.03,
+            0.48,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.16,
+              0.85,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.128
+        },
+        "ana": {
+          "x": 0.73,
+          "y": 0.16,
+          "head": [
+            0.61,
+            0.16,
+            0.85,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.26,
+              0.03,
+              0.48,
+              0.42
+            ]
+          ]
+        }
+      },
+      "observed": "Luis (left) asks Ana (right) and holds his phone."
+    },
+    "/lesson-assets/a1_photo_u3_contact_ask_address_v1.webp": {
+      "sha256": "e79f2d3afa3c73ae1a88d718b6c1deb0d68fc36030579380d218b8c865926716",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.365,
+          "y": 0.02,
+          "head": [
+            0.25,
+            0.02,
+            0.48,
+            0.41
+          ],
+          "avoid": [
+            [
+              0.61,
+              0.17,
+              0.84,
+              0.5
+            ]
+          ],
+          "side": "left",
+          "cy": 0.117
+        },
+        "ana": {
+          "x": 0.725,
+          "y": 0.17,
+          "head": [
+            0.61,
+            0.17,
+            0.84,
+            0.5
+          ],
+          "avoid": [
+            [
+              0.25,
+              0.02,
+              0.48,
+              0.41
+            ]
+          ]
+        }
+      },
+      "observed": "Luis (left) asks Ana (right) and holds a paper to write on."
+    },
+    "/lesson-assets/a1_photo_u3_contact_phone_0142_v1.webp": {
+      "sha256": "c5740bfb4f9adc2d94124709da2b93467fd1f8aa217b3ad1cdc5f64e36d303dc",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.03,
+          "head": [
+            0.26,
+            0.03,
+            0.5,
+            0.43
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana alone, showing a phone with a number."
+    },
+    "/lesson-assets/a1_photo_u3_contact_phone_0116_v1.webp": {
+      "sha256": "6205f7df371c8c50363cc09214fc5155c09f2a3da51c0b84fd1a8f0924f0f8bc",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.03,
+          "head": [
+            0.26,
+            0.03,
+            0.5,
+            0.43
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana alone, showing a phone with a number."
+    },
+    "/lesson-assets/a1_photo_u3_contact_phone_0170_v1.webp": {
+      "sha256": "c59ffe022c9d8c3da130c1f9e39276fcb9b87e071bd17b8cb911e81c6100737f",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.03,
+          "head": [
+            0.26,
+            0.03,
+            0.5,
+            0.43
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana alone, showing a phone with a number."
+    },
+    "/lesson-assets/a1_photo_u3_contact_house_12_v1.webp": {
+      "sha256": "270af4d4f02e9de0a6092446b5f9f2cca87af15b5466334f4d36834182be29d5",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "House number 12 beside a park; no person."
+    },
+    "/lesson-assets/a1_photo_u3_contact_house_15_v1.webp": {
+      "sha256": "1902a7ea296816f47c2c1cc842064e32343a98f097cdd0a58ae8bf7e6cf0b7de",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "House number 15 beside a park; no person."
+    },
+    "/lesson-assets/a1_photo_u3_contact_house_20_v1.webp": {
+      "sha256": "5816b696010ebabc972a25ebfbd34195f40451cb5ec4c9f61229dd3e6270b2c7",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "House number 20 beside a park; no person."
+    },
+    "/lesson-assets/a1_u3_review_v1_ana_name.webp": {
+      "sha256": "04e8cd4f36e3c7e5f7024841717cbe3c057aa0d0a932bc53e2f3c1c7483f9c63",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.07,
+          "head": [
+            0.3,
+            0.07,
+            0.46,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.01,
+              0.89,
+              0.32
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) at a library desk, hand on her chest; a man (right) listens."
+    },
+    "/lesson-assets/a1_u3_review_v1_ana_age.webp": {
+      "sha256": "cb24fb0cfb3425ab376aa10af6b49c743216ee0b24a57f1d3ac427e7ad2584dd",
+      "people": 3,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.48,
+          "y": 0.02,
+          "head": [
+            0.38,
+            0.02,
+            0.58,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.05,
+              0.97,
+              0.36
+            ],
+            [
+              0.03,
+              0.09,
+              0.24,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.286
+        },
+        "luis": {
+          "x": 0.87,
+          "y": 0.05,
+          "head": [
+            0.77,
+            0.05,
+            0.97,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.38,
+              0.02,
+              0.58,
+              0.4
+            ],
+            [
+              0.03,
+              0.09,
+              0.24,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.267
+        }
+      },
+      "observed": "Ana (centre) at her birthday cake with a 20; Luis (right) and a friend clap."
+    },
+    "/lesson-assets/a1_u3_review_v1_ana_mexico.webp": {
+      "sha256": "5ba1c660180354caadb662c7768316c1f7529be71d042ee8df41abf1de84cbd4",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.3,
+          "y": 0.04,
+          "head": [
+            0.2,
+            0.04,
+            0.4,
+            0.33
+          ],
+          "side": "left",
+          "cy": 0.13
+        }
+      },
+      "observed": "Ana (left) points to herself in front of the Mexican flag."
+    },
+    "/lesson-assets/a1_u3_review_v1_ana_teacher.webp": {
+      "sha256": "6ad060a80fd7b5c20efb3503603187a74fb7b7014fb9307a5093c177cac2fbcd",
+      "people": 4,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.355,
+          "y": 0.07,
+          "head": [
+            0.29,
+            0.07,
+            0.42,
+            0.27
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.3,
+              0.16,
+              0.55
+            ],
+            [
+              0.53,
+              0.35,
+              0.69,
+              0.62
+            ],
+            [
+              0.86,
+              0.32,
+              0.99,
+              0.53
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Ana (left) teaches with an open book; three students face her."
+    },
+    "/lesson-assets/a1_u3_review_v1_luis_driver.webp": {
+      "sha256": "43b9d7ab47315be5fc1ad50b5ec5b8bd14be4dc63fcf66f48f67f67ccaca7ccc",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.675,
+          "y": 0.07,
+          "head": [
+            0.6,
+            0.07,
+            0.75,
+            0.34
+          ],
+          "side": "right",
+          "cy": 0.138
+        }
+      },
+      "observed": "Luis alone at the wheel of a van."
+    },
+    "/lesson-assets/a1_u3_review_v1_luis_age.webp": {
+      "sha256": "3c8309421937d0957543abb066acbf1e15d68661e881dc1deca46276b87d5c21",
+      "people": 3,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.515,
+          "y": 0.02,
+          "head": [
+            0.41,
+            0.02,
+            0.62,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.05,
+              0.17,
+              0.22,
+              0.43
+            ],
+            [
+              0.78,
+              0.1,
+              0.97,
+              0.39
+            ]
+          ],
+          "side": "left",
+          "cy": 0.135
+        }
+      },
+      "observed": "Luis (centre) at his birthday cake with an 18; two friends clap."
+    },
+    "/lesson-assets/a1_u3_review_v1_working.webp": {
+      "sha256": "dca66e110bae7a723901cbcd88cccb09aac7f4bbdd9869d501695c12a5f7b3c7",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.44,
+          "y": 0.02,
+          "head": [
+            0.3,
+            0.02,
+            0.58,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.01,
+              0.01,
+              0.14,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.128
+        }
+      },
+      "observed": "Sofia (centre) works on a laptop; a man (left) listens."
+    },
+    "/lesson-assets/a1_ana.webp": {
+      "sha256": "863f4d656efd628a26e9f6ad33d9c43de65ad2cfeaacd27ff177de9f8434bbc6",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.42,
+          "y": 0.05,
+          "head": [
+            0.34,
+            0.05,
+            0.5,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.78,
+              0.4,
+              0.97,
+              0.7
+            ]
+          ],
+          "side": "right",
+          "cy": 0.118
+        }
+      },
+      "observed": "Ana (left) with her badge in a classroom; a student seen from behind."
+    },
+    "/lesson-assets/a1_luis.webp": {
+      "sha256": "3e8cab7135c3f06e9f8fde506992787a422fc05331cef89be21516428800d89c",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.645,
+          "y": 0.09,
+          "head": [
+            0.57,
+            0.09,
+            0.72,
+            0.36
+          ],
+          "side": "left",
+          "cy": 0.198
+        }
+      },
+      "observed": "Luis alone, leaning on a car door by the shuttle."
+    },
+    "/lesson-assets/a1_u3_review_v2_sofia_yours.webp": {
+      "sha256": "c9d17c518ccb9726392c1c6ab41ba1458d5078e39d11e02daddf9a6f7e8e0e16",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.385,
+          "y": 0.05,
+          "head": [
+            0.29,
+            0.05,
+            0.48,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.25,
+              0.84,
+              0.5
+            ]
+          ],
+          "side": "right",
+          "cy": 0.118
+        }
+      },
+      "observed": "Sofia (left, standing) shows a phone to an unnamed young man."
+    },
+    "/lesson-assets/a1_scene_breakfast-morning_e501f0d.webp": {
+      "sha256": "3a528a586b056f0dea3cad8a1d1ca5effce502c1e990632486ff9daafaaee6cc",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.5,
+          "y": 0.05,
+          "head": [
+            0.39,
+            0.05,
+            0.61,
+            0.4
+          ],
+          "side": "left",
+          "cy": 0.138
+        }
+      },
+      "observed": "Ana alone at breakfast in her kitchen."
+    },
+    "/lesson-assets/a1_photo_u4_days_week_board_unmarked_v1.webp": {
+      "sha256": "21a475814ad1530bae01643f21baf8ebecf28e770b256abe50c4297d96f517fc",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall calendar; no person."
+    },
+    "/lesson-assets/a1_photo_time_07_reply_v2.webp": {
+      "sha256": "a31a9c863c8ca177b985687932b2288ca9214650dfb23e6559fdaf39b90260b3",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wrist watch at sunrise; no face."
+    },
+    "/lesson-assets/a1_photo_time_07_am_reply_v2.webp": {
+      "sha256": "04c9ca2cec31e3968fae9a2d825071739359e1809173af9d68c66c7561a90c70",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wrist watch at sunrise; no face."
+    },
+    "/lesson-assets/a1_photo_time_03_pm_reply_v2.webp": {
+      "sha256": "16afe4de3be1ae9ecd515cafb72bd41dc80db540bb23277945a8347acb03d19b",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wrist watch in the afternoon; no face."
+    },
+    "/lesson-assets/a1_photo_time_07_pm_reply_v2.webp": {
+      "sha256": "f2e099c5e8472180118ed1bf65f99dfb9e222c2e0aa209522dc2bfd0ed41edc1",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wrist watch in the evening; no face."
+    },
+    "/lesson-assets/a1_photo_time_09_pm_reply_v2.webp": {
+      "sha256": "6e87331ae8c2c88f7c98570f6570bae25d9b699b41dea5dc2e399989f640803d",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wrist watch at night; no face."
+    },
+    "/lesson-assets/a1_photo_time_03_am_reply_v2.webp": {
+      "sha256": "64843d3014df2ad43088a6e69b21ca42f8a3e7ec3f8a33fc7b3cc2adc8c782d7",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wrist watch at night; no face."
+    },
+    "/lesson-assets/a1_time_photo_clock_01_v4.webp": {
+      "sha256": "7c0c60c7acd0799613cee4736e78aad5e866d74078c9f56ff4d98d6754391120",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_02_v4.webp": {
+      "sha256": "3694c3666ed9ca41ec23c5f0930b6565eb43fb83548310f2e8e2a187a65c451f",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock; no person."
+    },
+    "/lesson-assets/a1_scene_afternoon_7a10f39.webp": {
+      "sha256": "15556d341aa3d1f094cc74667f75916741cb5804fc961363043016d024b45ce3",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A clock over a sunny park; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_04_v4.webp": {
+      "sha256": "51b6f8a5fcded3561487c20c04485ac76654e10fbf239a951984c8b2596dfb06",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock; no person."
+    },
+    "/lesson-assets/a1_time_photo_clock_05_v4.webp": {
+      "sha256": "0582a40fe5831251e86c9eaafe580bc4aa192802a6de7dd8d694b39619080101",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wall clock; no person."
+    },
+    "/lesson-assets/a1_scene_night_1be2a44.webp": {
+      "sha256": "2dfc065642b47489660069f5fccfdf6951c33f1b88c394ac9d5b085acdcfb8a2",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A clock under the moon; no person."
+    },
+    "/lesson-assets/a1_scene_morning_45a21e4.webp": {
+      "sha256": "7ae01da400643ae88ad7be93ac7ab9b9b39c57228a6a59f1e8b0bd555b76b523",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "An alarm clock at sunset; no person."
+    },
+    "/lesson-assets/a1_photo_time_09_am_reply_v2.webp": {
+      "sha256": "b984fca5039fec9a2d3a0e387aa615680c4eb96de17afa7e27717811ded59368",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A wrist watch in the morning; no face."
+    },
+    "/lesson-assets/a1_photo_u4_verbs_see_bus_v1.webp": {
+      "sha256": "c3782cabd9061c3f7867befe21ea5a5c2e73c48272a50a4d5adc9f0615f324fd",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.265,
+          "y": 0.15,
+          "head": [
+            0.18,
+            0.15,
+            0.35,
+            0.42
+          ],
+          "side": "left",
+          "cy": 0.2
+        }
+      },
+      "observed": "Ana alone, seen from behind, looking at the blue bus."
+    },
+    "/lesson-assets/a1_photo_u4_verbs_come_home_v1.webp": {
+      "sha256": "0dc7215b9d95b1a7bbef1e35f300b60f4d36d1b943ad628402737e38a1838a54",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.62,
+          "y": 0.09,
+          "head": [
+            0.55,
+            0.09,
+            0.69,
+            0.3
+          ],
+          "side": "left",
+          "cy": 0.142
+        }
+      },
+      "observed": "Ana alone, coming in through her front door."
+    },
+    "/lesson-assets/a1_photo_u4_verbs_find_book_v1.webp": {
+      "sha256": "67d6af10e20a4670c007f889f6e4075fb8b62186afbd575838ebe752c80277aa",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.42,
+          "y": 0.06,
+          "head": [
+            0.32,
+            0.06,
+            0.52,
+            0.4
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana alone, reaching for a red book under the sofa."
+    },
+    "/lesson-assets/a1_photo_u4_verbs_friends_come_v1.webp": {
+      "sha256": "eb9b9e009b4481ee0d67b75288276dc74dd7db2476ea30da4de07005a59dd557",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "An unnamed couple waves at the front door."
+    },
+    "/lesson-assets/family_children.webp": {
+      "sha256": "6d7e789dc7f57c3c0f13ae2fafcb89396229d87d7420df443ad7f808f00e11dd",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "A boy and a girl in a garden; neither is a cast member."
+    },
+    "/lesson-assets/a1_photo_u2_bigsmall_used_car_v1.webp": {
+      "sha256": "80bf1ce561ef0675b75e5e5c894440c34071784b006e30dce7f2f5a43e5de93c",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A used blue car in front of a garage; no person."
+    },
+    "/lesson-assets/family_parents_talking.webp": {
+      "sha256": "9030b541a472d1bf98d1d315beb166be3ae0eb825286d62cd37de4dbc2b8efe0",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "An unnamed couple talks at a kitchen table."
+    },
+    "/lesson-assets/a1_photo_u2_bigsmall_big_dog_v1.webp": {
+      "sha256": "12a588c078862dd0ba5f912890f1d9a1d8d268072edd04e0e584ca8f7505a454",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A big dog beside a chair; no person."
+    },
+    "/lesson-assets/a1_photo_u2_bigsmall_small_dog_v1.webp": {
+      "sha256": "3598cb70699f8eef52ce5eaba0ab8e799245d4c49f9af5d7239ffeae96315f56",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A small dog beside a chair; no person."
+    },
+    "/lesson-assets/family_children_playing.webp": {
+      "sha256": "cf696eccd2f63bfedd2f86964e417951deabef17daaf33bf2355f2d18d99522b",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "A boy and a girl build a tower of blocks."
+    },
+    "/lesson-assets/a1_photo_u4_birthday_month_07_v1.webp": {
+      "sha256": "6cf1f29a9518bcfd566164a4679d7aa6cd9920f7ccacfc7f84c81c4a56090438",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A year calendar with July circled; no person."
+    },
+    "/lesson-assets/a1_photo_u4_birthday_month_10_v1.webp": {
+      "sha256": "c98265ac7db1065e2c5126644343860b1c7031f63e7e3ee186819fc9037bbf90",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A year calendar with October circled; no person."
+    },
+    "/lesson-assets/a1_photo_u4_birthday_month_12_v1.webp": {
+      "sha256": "d66b3254cdf2d0afb88ca20240eb98504e8f7d560200f8f592c4a10bc2ee8ae1",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A year calendar with December circled; no person."
+    },
+    "/lesson-assets/a1_photo_u5_luis_how_many_v1.webp": {
+      "sha256": "36e153c3fa56ae997e07a5fe16dc241df3cfe192bbc57fe2371956afddf16749",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.395,
+          "y": 0.03,
+          "head": [
+            0.31,
+            0.03,
+            0.48,
+            0.36
+          ],
+          "side": "right",
+          "cy": 0.112
+        }
+      },
+      "observed": "Luis alone, pointing to a plate of apples."
+    },
+    "/lesson-assets/a1_photo_u5_three_apples_v1.webp": {
+      "sha256": "5860f7ea29e76dee0e21fa4af3278521677387466522747402bce3fe84adc1ab",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Three apples on a kitchen counter; no person."
+    },
+    "/lesson-assets/a1_photo_u5_two_oranges_v1.webp": {
+      "sha256": "85b9fc22e0a61d06f54171a02aee091ba0c23119852a5258e17f18c072ff0f57",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Two oranges on a kitchen counter; no person."
+    },
+    "/lesson-assets/a1_photo_u5_three_eggs_v1.webp": {
+      "sha256": "61f99db8cfb220c9d3f005c7a6aabb82852c0b0b373ce6ec421e04ad328d2599",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Three eggs on a plate; no person."
+    },
+    "/lesson-assets/a1_u5_revision_likes_coffee_statement_v1.webp": {
+      "sha256": "5779a3e04ce3afab5f83b1c20c1b02589c7bf05dac124c1469ba49886c47dac6",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.275,
+          "y": 0.1,
+          "head": [
+            0.18,
+            0.1,
+            0.37,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.05,
+              0.85,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.175
+        },
+        "luis": {
+          "x": 0.755,
+          "y": 0.05,
+          "head": [
+            0.66,
+            0.05,
+            0.85,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.1,
+              0.37,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.128
+        }
+      },
+      "observed": "Ana (left) with her coffee, hand on her chest; Luis (right) listens."
+    },
+    "/lesson-assets/a1_photo_u5_luis_me_too_v1.webp": {
+      "sha256": "d2b24331ea515b271978d4972965ddc802e7ef06e4638a0b49202027fbcb01fc",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.27,
+          "y": 0.1,
+          "head": [
+            0.18,
+            0.1,
+            0.36,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.05,
+              0.85,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.175
+        },
+        "luis": {
+          "x": 0.755,
+          "y": 0.05,
+          "head": [
+            0.66,
+            0.05,
+            0.85,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.1,
+              0.36,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.128
+        }
+      },
+      "observed": "Luis (right) points to himself with his coffee; Ana (left) smiles."
+    },
+    "/lesson-assets/a1_u5_revision_dislikes_milk_statement_v1.webp": {
+      "sha256": "0b09a855b5891f27b6de858fb8bcd635d979344dd761929afb0133b4f4ae4815",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.275,
+          "y": 0.1,
+          "head": [
+            0.18,
+            0.1,
+            0.37,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.05,
+              0.85,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.175
+        },
+        "luis": {
+          "x": 0.755,
+          "y": 0.05,
+          "head": [
+            0.66,
+            0.05,
+            0.85,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.1,
+              0.37,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.128
+        }
+      },
+      "observed": "Ana (left) pushes the milk away; Luis (right) listens."
+    },
+    "/lesson-assets/a1_u5_revision_dislikes_milk_reply_v1.webp": {
+      "sha256": "381f0c3e69955baf9452f021c747e58379d1c0a556e6b49e03db517c9c665840",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.275,
+          "y": 0.1,
+          "head": [
+            0.18,
+            0.1,
+            0.37,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.05,
+              0.85,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.175
+        },
+        "luis": {
+          "x": 0.755,
+          "y": 0.05,
+          "head": [
+            0.66,
+            0.05,
+            0.85,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.1,
+              0.37,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.128
+        }
+      },
+      "observed": "Luis (right) pushes the milk away, hand on his chest; Ana (left) listens."
+    },
+    "/lesson-assets/a1_photo_u5_morefood_ana_likes_soup_v1.webp": {
+      "sha256": "95d450aa3434eaccf85133331fd9997cf234b7c4047fac2f937dc3c6ac6a6951",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.5,
+          "y": 0.01,
+          "head": [
+            0.33,
+            0.01,
+            0.67,
+            0.45
+          ],
+          "side": "left",
+          "cy": 0.12
+        }
+      },
+      "observed": "Ana alone, eating soup at a table."
+    },
+    "/lesson-assets/a1_photo_u5_morefood_ana_eats_salad_v1.webp": {
+      "sha256": "7a01b44decc53b7919cced2d7fc39bccd6c9d1b897b9443a3171b703063a9a7e",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.405,
+          "y": 0.01,
+          "head": [
+            0.23,
+            0.01,
+            0.58,
+            0.46
+          ],
+          "side": "left",
+          "cy": 0.122
+        }
+      },
+      "observed": "Ana alone, eating salad at a table."
+    },
+    "/lesson-assets/a1_u5_review_v2_four_eggs.webp": {
+      "sha256": "9bf8197f0091303885dcd24d3c08f349a427a91f553a25745faa946de0db5560",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Four eggs on a blue tray; no person."
+    },
+    "/lesson-assets/a1_photo_u6_father_at_station_v1.webp": {
+      "sha256": "7548665c3465edc8a6594c08a80b26eb65bd1ffb695dffcd99746671473cff6d",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "The father at the train station; not a cast member."
+    },
+    "/lesson-assets/a1_photo_u6_grandfather_at_bank_v1.webp": {
+      "sha256": "d34260145013b7c251544b83f7b0a19194e54f943a8f003643eece1df4409cdd",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "The grandfather at a bank machine; not a cast member."
+    },
+    "/lesson-assets/a1_photo_u6_mother_at_pharmacy_v1.webp": {
+      "sha256": "a9413b880d700b6ab5da66323853fbde3878dfba0afc8fb1a733a6b1a4401785",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "The mother at a pharmacy counter; not a cast member."
+    },
+    "/lesson-assets/a1_photo_u6_story_mall_supermarket_v1.webp": {
+      "sha256": "6305fb79d69ea169dc919d91dc8f272d5a80b68acbeb27a776bc67647a0e2b83",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A supermarket beside a mall; no person near."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_walk_library_v1.webp": {
+      "sha256": "c4319a53af554e61064bf3e47b95c3fb443bd07f636edd6527ffaf06a6f47825",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.06,
+          "head": [
+            0.32,
+            0.06,
+            0.44,
+            0.26
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Ana alone, walking up to the library doors."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_plane_travel_v1.webp": {
+      "sha256": "9faad69309635d64272d03586cc9e67e2cdaecb351749e5ef8e49f76ed2541e3",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.415,
+          "y": 0.07,
+          "head": [
+            0.31,
+            0.07,
+            0.52,
+            0.42
+          ],
+          "side": "left",
+          "cy": 0.15
+        }
+      },
+      "observed": "Ana alone by an airplane window."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_at_library_v1.webp": {
+      "sha256": "37f3d75d213d26803d17130c3f9fa504ff1104d7e11989d7dad2fca574077803",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.39,
+          "y": 0.06,
+          "head": [
+            0.34,
+            0.06,
+            0.44,
+            0.26
+          ],
+          "side": "right",
+          "cy": 0.11
+        }
+      },
+      "observed": "Ana alone inside the library."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_going_mall_v1.webp": {
+      "sha256": "d6f25a57459636e5422e9033890f10891f9afbdc4b1f7ab79b89d22f58754d61",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.39,
+          "y": 0.1,
+          "head": [
+            0.34,
+            0.1,
+            0.44,
+            0.28
+          ],
+          "side": "left",
+          "cy": 0.145
+        }
+      },
+      "observed": "Ana alone, walking up to the mall doors."
+    },
+    "/lesson-assets/a1_photo_u6_story_father_going_bank_v1.webp": {
+      "sha256": "0da7f9f93fff89a5d0b82a2d14b13a8ee9e1273e6d4c13c34163d9fcac8ef575",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "The father gets out of a taxi; not a cast member."
+    },
+    "/lesson-assets/a1_photo_u6_story_mother_going_library_v1.webp": {
+      "sha256": "709f62175c75ff18b470a5e31ef445167dcc389767b27d699d81ceef1ec975bd",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "The mother walks to the library; not a cast member."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_bus_seat_v1.webp": {
+      "sha256": "2398b8f2be0e6573b2ce4ed326f7f3a7df0e1199d40402df0bc5a0c288235aa6",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.46,
+          "y": 0.06,
+          "head": [
+            0.36,
+            0.06,
+            0.56,
+            0.35
+          ],
+          "side": "right",
+          "cy": 0.133
+        }
+      },
+      "observed": "Ana alone in a bus seat by the window."
+    },
+    "/lesson-assets/a1_photo_u6_story_family_bus_seat_v1.webp": {
+      "sha256": "cae7aa91a14435accc2c5feff2e1853248a19eae313a9b8a9cf614ab410f576f",
+      "people": 5,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.48,
+          "y": 0.08,
+          "head": [
+            0.4,
+            0.08,
+            0.56,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.08,
+              0.32,
+              0.36
+            ],
+            [
+              0.33,
+              0.32,
+              0.45,
+              0.53
+            ],
+            [
+              0.63,
+              0.35,
+              0.77,
+              0.55
+            ],
+            [
+              0.72,
+              0.14,
+              0.9,
+              0.4
+            ]
+          ]
+        }
+      },
+      "observed": "Ana (behind) rides the bus with a family of four."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_luis_going_v1.webp": {
+      "sha256": "8551d33c8e8e4690ccb7a2222cf879fc9e4098f5e76a090f23f7b7da4b21bb6a",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "luis": {
+          "x": 0.285,
+          "y": 0.04,
+          "head": [
+            0.2,
+            0.04,
+            0.37,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.11,
+              0.8,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.11
+        },
+        "ana": {
+          "x": 0.7,
+          "y": 0.11,
+          "head": [
+            0.6,
+            0.11,
+            0.8,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.2,
+              0.04,
+              0.37,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.177
+        }
+      },
+      "observed": "Ana (right) and Luis (left) talk outside."
+    },
+    "/lesson-assets/a1_photo_u6_story_family_going_mall_v2.webp": {
+      "sha256": "265987f54ac8aedc32a70ed63b8bc05179f480ad2d8c294dfe97b1872eb870ed",
+      "people": 5,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.865,
+          "y": 0.19,
+          "head": [
+            0.8,
+            0.19,
+            0.93,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.21,
+              0.12,
+              0.29,
+              0.24
+            ],
+            [
+              0.36,
+              0.29,
+              0.45,
+              0.4
+            ],
+            [
+              0.49,
+              0.33,
+              0.58,
+              0.48
+            ],
+            [
+              0.62,
+              0.19,
+              0.75,
+              0.35
+            ]
+          ]
+        }
+      },
+      "observed": "Ana (right) and a family of four walk into the mall, from behind."
+    },
+    "/lesson-assets/a1_photo_u6_story_airport_taxi_v1.webp": {
+      "sha256": "6d2d5dcaf95c84f4999ed3acf942b17610e4d2b8f7ab4d90607ce7c20803d417",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.425,
+          "y": 0.32,
+          "head": [
+            0.33,
+            0.32,
+            0.52,
+            0.58
+          ],
+          "avoid": [
+            [
+              0.88,
+              0.32,
+              0.99,
+              0.62
+            ]
+          ],
+          "side": "right",
+          "cy": 0.424
+        }
+      },
+      "observed": "Ana in the back of a taxi; the driver is in front."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_going_post_office_v1.webp": {
+      "sha256": "b1e0722175ceac85f47f218b6a0ad8decb2784386b1c2e0419a1c4adcafb511e",
+      "people": 4,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.1,
+          "head": [
+            0.33,
+            0.1,
+            0.43,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.55,
+              0.25,
+              0.62,
+              0.35
+            ],
+            [
+              0.66,
+              0.22,
+              0.71,
+              0.31
+            ]
+          ],
+          "side": "left",
+          "cy": 0.145
+        }
+      },
+      "observed": "Ana (left) walks into the post office; staff and customers inside."
+    },
+    "/lesson-assets/a1_photo_u6_story_family_hotel_v2.webp": {
+      "sha256": "83d50851e5645106d40c8a5058890f26f9a44810c676d358c7f6482a0d127bde",
+      "people": 4,
+      "owner": null,
+      "anchors": {},
+      "observed": "A family of four in a hotel lobby; none is a cast member."
+    },
+    "/lesson-assets/a1_photo_u6_story_boat_v1.webp": {
+      "sha256": "3a867396ca35d93efb0433fdf99de06d9aed09ace49baf4b7d8d64435dde2ed1",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A boat at a pier; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_bus_off_v1.webp": {
+      "sha256": "21a7a1a00ecf93a3007bca2f23f7cacbd662e638af2978116398380bf7111cf5",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.445,
+          "y": 0.05,
+          "head": [
+            0.39,
+            0.05,
+            0.5,
+            0.27
+          ],
+          "side": "right",
+          "cy": 0.105
+        }
+      },
+      "observed": "Ana alone, getting off the bus."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_taxi_in_v1.webp": {
+      "sha256": "1c6c8db439c6d6a97cdb6296a885bb1a5801b1409a13f57559bb4c7208a89820",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.485,
+          "y": 0.04,
+          "head": [
+            0.43,
+            0.04,
+            0.54,
+            0.27
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.21,
+              0.66,
+              0.33
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana gets in the taxi; the driver is inside."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_taxi_out_v1.webp": {
+      "sha256": "ec2e7b0ba040aa5080b938288d254d4c07766d89663927177bdec790e610dcb5",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.46,
+          "y": 0.04,
+          "head": [
+            0.4,
+            0.04,
+            0.52,
+            0.26
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.21,
+              0.71,
+              0.32
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana gets out of the taxi; the driver is inside."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_juice_request_v1.webp": {
+      "sha256": "b8c56adc4009a62201625e526ff2580eec826292d438b2aa6ff0308149277e32",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.06,
+          "head": [
+            0.17,
+            0.06,
+            0.35,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.03,
+              0.88,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) orders juice from a barista (right)."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_juice_thanks_v1.webp": {
+      "sha256": "49b1354ab1a0a87fb78fdeb168c66d17a1348885ddd5519d007eaf035ec37147",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.06,
+          "head": [
+            0.17,
+            0.06,
+            0.35,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.03,
+              0.88,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) holds her juice; the barista (right) listens."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_walk_bus_stop_v1.webp": {
+      "sha256": "f327d4192a4c2073a617ac968e23003d97cee9f369d22f6939263aaadc1beef3",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.37,
+          "y": 0.29,
+          "head": [
+            0.33,
+            0.29,
+            0.41,
+            0.42
+          ],
+          "side": "left",
+          "cy": 0.323
+        }
+      },
+      "observed": "Ana alone, walking to the bus stop."
+    },
+    "/lesson-assets/a1_photo_u6_story_neighborhood_library_far_v1.webp": {
+      "sha256": "aa045ee2308eaab7dd83e5629544fdb09576f35930fe46399e84dd1cc8be316e",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A long street with the library far away; no person near."
+    },
+    "/lesson-assets/a1_photo_u6_story_sides_mall_pharmacy_v1.webp": {
+      "sha256": "71a00dc4121c781d1b3b03d95c91dc05d95f49c73651ca96dc614383f292749d",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A street with a mall and a pharmacy; only passers-by."
+    },
+    "/lesson-assets/a1_photo_u6_story_sides_bank_station_v1.webp": {
+      "sha256": "422a314b63dd2488294bb02ee2057bc755e4a19a5259cef4e2d7361e215a67fb",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A bank beside a train station; no person near."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_at_mall_v1.webp": {
+      "sha256": "5d270bf2d171e9f8e209765e9267f3dfa8dedb76e933c8e5bd26ed54c0fd931c",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.38,
+          "y": 0.11,
+          "head": [
+            0.33,
+            0.11,
+            0.43,
+            0.3
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Ana alone inside the mall; only passers-by behind her."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_going_station_v1.webp": {
+      "sha256": "12e2a685c5f10e6458c814c6743969661f0e242100366b10fd1eccc56808a3b0",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.555,
+          "y": 0.34,
+          "head": [
+            0.47,
+            0.34,
+            0.64,
+            0.6
+          ],
+          "avoid": [
+            [
+              0.78,
+              0.33,
+              0.93,
+              0.58
+            ]
+          ],
+          "side": "left",
+          "cy": 0.371
+        }
+      },
+      "observed": "Ana in the back of a taxi; the driver is in front."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_taxi_out_station_v3.webp": {
+      "sha256": "161844d349f8fec10edd295b46a15f170afe95d340d3f3cd3e9e7b24ef75e11a",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.485,
+          "y": 0.09,
+          "head": [
+            0.43,
+            0.09,
+            0.54,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.29,
+              0.75,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.138
+        }
+      },
+      "observed": "Ana gets out of the taxi; the driver is inside."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_at_station_v1.webp": {
+      "sha256": "1c2baee5209fc75d549dbc0f43f3e176c90903653ee376543bb48d36c08583bb",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.45,
+          "y": 0.08,
+          "head": [
+            0.4,
+            0.08,
+            0.5,
+            0.27
+          ],
+          "side": "left",
+          "cy": 0.128
+        }
+      },
+      "observed": "Ana alone at the train station; only passers-by behind her."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_going_museum_v1.webp": {
+      "sha256": "a762fc2af7fd46a251b404d090e78b4a30e6959bfac3f3889084011deacc877f",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.29,
+          "y": 0.23,
+          "head": [
+            0.25,
+            0.23,
+            0.33,
+            0.42
+          ],
+          "side": "left",
+          "cy": 0.278
+        }
+      },
+      "observed": "Ana alone, seen from behind, walking to the museum."
+    },
+    "/lesson-assets/a1_photo_u6_story_help_thanks_v1.webp": {
+      "sha256": "ebd35430105254621d80ac0a22fa3c73e48cd2956330b4f10818be3eb95902a3",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.275,
+          "y": 0.13,
+          "head": [
+            0.19,
+            0.13,
+            0.36,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.63,
+              0.03,
+              0.78,
+              0.28
+            ]
+          ],
+          "side": "right",
+          "cy": 0.16
+        },
+        "luis": {
+          "x": 0.705,
+          "y": 0.03,
+          "head": [
+            0.63,
+            0.03,
+            0.78,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.13,
+              0.36,
+              0.38
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) with her hand on her chest thanks Luis (right)."
+    },
+    "/lesson-assets/a1_photo_u6_story_bus_choice_v1.webp": {
+      "sha256": "d1b71111df03fb341cf956aa422b87f805320fa7b3162e73fc7093f2c282830f",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A blue bus and a red bus; no person near."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_museum_bus_off_v1.webp": {
+      "sha256": "c4b789254e5afb75a4ea87158cf24dab6d831a889279eb2fe3881980029ec862",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.385,
+          "y": 0.16,
+          "head": [
+            0.34,
+            0.16,
+            0.43,
+            0.3
+          ],
+          "side": "right",
+          "cy": 0.195
+        }
+      },
+      "observed": "Ana alone, getting off the bus at the museum."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_at_museum_v1.webp": {
+      "sha256": "ee4f21630b5efe9e9fb9c4c88f634c481a2995cd2c3a3919ddebe38aae874d00",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.295,
+          "y": 0.42,
+          "head": [
+            0.27,
+            0.42,
+            0.32,
+            0.53
+          ],
+          "side": "left",
+          "cy": 0.42
+        }
+      },
+      "observed": "Ana alone, looking up at a dinosaur in the museum."
+    },
+    "/lesson-assets/a1_photo_u6_story_ticket_request_v1.webp": {
+      "sha256": "693e48d5b20ec7acb763f9a87c36a3b749b6d2fce66b0c78882db3f555788b29",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.26,
+          "y": 0.05,
+          "head": [
+            0.18,
+            0.05,
+            0.34,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.76,
+              0.05,
+              0.93,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.158
+        }
+      },
+      "observed": "Ana (left) asks the ticket clerk (right)."
+    },
+    "/lesson-assets/a1_photo_u6_story_ticket_price_v1.webp": {
+      "sha256": "22bdbd479cac360b027d2311418facfae1f8bf86ceaba386caac11f61ddef93f",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.165,
+          "y": 0.01,
+          "head": [
+            0.05,
+            0.01,
+            0.28,
+            0.14
+          ],
+          "avoid": [
+            [
+              0.8,
+              0.01,
+              0.99,
+              0.15
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left, face cropped at the mouth) asks the clerk for the price."
+    },
+    "/lesson-assets/a1_photo_u6_story_ticket_thanks_v1.webp": {
+      "sha256": "42c43a16e5eaf52264a1bd1d1c59bd2d75dcb13631638164912f8248b46d2b5d",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.27,
+          "y": 0.05,
+          "head": [
+            0.19,
+            0.05,
+            0.35,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.05,
+              0.94,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.239
+        }
+      },
+      "observed": "Ana (left) holds her ticket; the clerk (right) listens."
+    },
+    "/lesson-assets/a1_photo_u6_story_train_schedule_v2.webp": {
+      "sha256": "2137d2e5732043abb7ed42071372a8a0c36e5ca0c65c8c93fefcb86b00fc9c32",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.225,
+          "y": 0.14,
+          "head": [
+            0.145,
+            0.14,
+            0.31,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.75,
+              0.08,
+              0.94,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.2
+        }
+      },
+      "observed": "Ana (left) points to the train times; the clerk (right) listens."
+    },
+    "/lesson-assets/a1_photo_u6_story_bus_schedule_v2.webp": {
+      "sha256": "aa78dc0f28564fc2c78407a606457c15a2ad4d46900c463ff98118e1a5f20049",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.225,
+          "y": 0.14,
+          "head": [
+            0.145,
+            0.14,
+            0.31,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.75,
+              0.08,
+              0.94,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.2
+        }
+      },
+      "observed": "Ana (left) points to the bus times; the clerk (right) listens."
+    },
+    "/lesson-assets/a1_photo_u6_story_train_leaves_nine_v2.webp": {
+      "sha256": "d2aeb7c6aab8122ea13803867499215e8a9cbb51e008c7db0cea47e4d9d9239c",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A train leaves a station under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_train_leaves_ten_v3.webp": {
+      "sha256": "f45fa2c7d93ff56cbf62d6573b0069b6a432f87f55cfa1bd725bb8e30773471a",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A train leaves a station under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_train_arrives_ten_v2.webp": {
+      "sha256": "505789460c3a2be3d45249292860c0c93dfc7fe5da4420e44248dd25400e5bff",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A train arrives at a station under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_train_arrives_nine_v2.webp": {
+      "sha256": "f446b59f40c967724bf52bf00e8eb3de39394eac4da417a4e198bb6684246c4c",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A train arrives at a station under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_train_on_v1.webp": {
+      "sha256": "89d9f6599a752c9f577c13a69798d58ff7bb8d661ba2865ace67a630964dca3e",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.49,
+          "y": 0.07,
+          "head": [
+            0.43,
+            0.07,
+            0.55,
+            0.26
+          ],
+          "side": "right",
+          "cy": 0.203
+        }
+      },
+      "observed": "Ana alone, getting on the train."
+    },
+    "/lesson-assets/a1_photo_u6_story_ana_train_off_v1.webp": {
+      "sha256": "933fa9fa19a55f5f9fe47079b045338a532d877c60c23fa308dc45e234eb4c61",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.485,
+          "y": 0.05,
+          "head": [
+            0.43,
+            0.05,
+            0.54,
+            0.24
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana alone, getting off the train."
+    },
+    "/lesson-assets/a1_photo_u6_story_bus_arrives_four_v1.webp": {
+      "sha256": "01a9fee481987f450286c7fa4162838968d76eab924aff689582c457ce82e7a6",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A bus arrives at a stop under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u6_story_bus_arrives_five_v1.webp": {
+      "sha256": "ea3d45d3080adaf0887d06fe3b37c85243c611999e8c8b8b2526e7393a9afa82",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A bus arrives at a stop under a clock; no person."
+    },
+    "/lesson-assets/a1_photo_u6_city_luis_drives_v1.webp": {
+      "sha256": "f548b6d0e8e6b9c43bd883de4d6c988318a6587ceac224a4ff02ba8713289003",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.24,
+          "y": 0.05,
+          "head": [
+            0.1,
+            0.05,
+            0.38,
+            0.47
+          ],
+          "side": "right",
+          "cy": 0.155
+        }
+      },
+      "observed": "Luis alone, driving a car, in profile."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_boat_on_v1.webp": {
+      "sha256": "fd2614c8a4812386f7566b152bae8952e78e974092391c46945363505ea1e79d",
+      "people": 5,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.78,
+          "y": 0.19,
+          "head": [
+            0.74,
+            0.19,
+            0.82,
+            0.33
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.14,
+              0.26,
+              0.28
+            ],
+            [
+              0.31,
+              0.31,
+              0.38,
+              0.42
+            ],
+            [
+              0.41,
+              0.34,
+              0.49,
+              0.46
+            ],
+            [
+              0.52,
+              0.2,
+              0.6,
+              0.36
+            ]
+          ]
+        }
+      },
+      "observed": "Ana (right) gets on the boat ahead of a family of four."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_help_second_question_v1.webp": {
+      "sha256": "393c8ee656bc87c30b24992c4beb3857d192c2e30b6926038b3cfc9d9d9e53d3",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.365,
+          "y": 0.1,
+          "head": [
+            0.32,
+            0.1,
+            0.41,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.57,
+              0.05,
+              0.66,
+              0.22
+            ]
+          ],
+          "side": "left",
+          "cy": 0.124
+        },
+        "luis": {
+          "x": 0.615,
+          "y": 0.05,
+          "head": [
+            0.57,
+            0.05,
+            0.66,
+            0.22
+          ],
+          "avoid": [
+            [
+              0.32,
+              0.1,
+              0.41,
+              0.3
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) asks Luis (right) for directions on a street."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_train_schedule_v1.webp": {
+      "sha256": "737908e8053a5d57c493158bbfe9bd56cd5446f612d979c57221b6101a5cf52e",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.23,
+          "y": 0.15,
+          "head": [
+            0.145,
+            0.15,
+            0.32,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.08,
+              0.87,
+              0.35
+            ]
+          ],
+          "side": "left",
+          "cy": 0.2
+        }
+      },
+      "observed": "Ana (left) points to the train times; the clerk (right) listens."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_boat_off_v1.webp": {
+      "sha256": "bbf3ce72cd7b78438b240eb14c07ef069a0d9c10a15cd93810c4ddebdfdef9f5",
+      "people": 5,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.185,
+          "y": 0.25,
+          "head": [
+            0.14,
+            0.25,
+            0.23,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.33,
+              0.36,
+              0.41,
+              0.48
+            ],
+            [
+              0.47,
+              0.33,
+              0.54,
+              0.44
+            ],
+            [
+              0.56,
+              0.2,
+              0.64,
+              0.37
+            ],
+            [
+              0.73,
+              0.14,
+              0.81,
+              0.28
+            ]
+          ]
+        }
+      },
+      "observed": "Ana (left) gets off the boat ahead of a family of four."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_taxi_out_v2.webp": {
+      "sha256": "1f15cee3ba96cfa22e98fdccec1453fbaacf5a93620c6021c6882c0aea15bcc6",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.53,
+          "y": 0.07,
+          "head": [
+            0.45,
+            0.07,
+            0.61,
+            0.28
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.29,
+              0.74,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.123
+        }
+      },
+      "observed": "Ana gets out of the taxi with a bag; the driver is inside."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_plane_on_v1.webp": {
+      "sha256": "62cb57229ad8cef07fcf7622bd8d3e7381d4efead85d89c272d26aeacd8c2432",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.525,
+          "y": 0.09,
+          "head": [
+            0.48,
+            0.09,
+            0.57,
+            0.28
+          ],
+          "side": "left",
+          "cy": 0.113
+        }
+      },
+      "observed": "Ana alone, going up the airplane stairs."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_family_supermarket_v2.webp": {
+      "sha256": "168658096fb726629b6e72dc2c96396f3fae618e7088b72f0337a85e08c4a74a",
+      "people": 5,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.425,
+          "y": 0.1,
+          "head": [
+            0.35,
+            0.1,
+            0.5,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.13,
+              0.07,
+              0.31,
+              0.38
+            ],
+            [
+              0.51,
+              0.3,
+              0.64,
+              0.48
+            ],
+            [
+              0.64,
+              0.3,
+              0.78,
+              0.55
+            ],
+            [
+              0.75,
+              0.02,
+              0.87,
+              0.23
+            ]
+          ],
+          "side": "right",
+          "cy": 0.134
+        }
+      },
+      "observed": "Ana (centre left) shops for fruit with a family of four."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_taxi_in_v1.webp": {
+      "sha256": "edcb451238bea0338d71257d68fc239b5665df8fa0edf749631792f758b74ed9",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.535,
+          "y": 0.09,
+          "head": [
+            0.45,
+            0.09,
+            0.62,
+            0.32
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.3,
+              0.72,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.147
+        }
+      },
+      "observed": "Ana gets in the taxi with a bag; the driver is inside."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_help_question_v1.webp": {
+      "sha256": "08098e84a52776738b9133a0e039cead69e3bc327d5d5aecd1b5a1cecb2b78e2",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.355,
+          "y": 0.04,
+          "head": [
+            0.29,
+            0.04,
+            0.42,
+            0.27
+          ],
+          "avoid": [
+            [
+              0.59,
+              0.05,
+              0.7,
+              0.22
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) asks an older woman (right) for help."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_bus_choice_v1.webp": {
+      "sha256": "ec942d21396314d5ea787f94719d5812809313dc6e5efb0365c636d12b2ae216",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.425,
+          "y": 0.38,
+          "head": [
+            0.38,
+            0.38,
+            0.47,
+            0.55
+          ],
+          "side": "right",
+          "cy": 0.43
+        }
+      },
+      "observed": "Ana alone, seen from behind, between a blue and a red bus."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_ticket_request_v1.webp": {
+      "sha256": "a4bfe3d461dbc8f130c7bd1126a979b945da94dc32ac3011254474c0abfb1838",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.255,
+          "y": 0.05,
+          "head": [
+            0.17,
+            0.05,
+            0.34,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.05,
+              0.95,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.123
+        }
+      },
+      "observed": "Ana (left) asks the clerk (right) for a ticket."
+    },
+    "/lesson-assets/a1_photo_u6_story_review_ticket_thanks_v1.webp": {
+      "sha256": "81cc44206bbe41a19be1b8e9ef756de636e2563039cb063527a25971863a31b8",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.255,
+          "y": 0.05,
+          "head": [
+            0.17,
+            0.05,
+            0.34,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.77,
+              0.05,
+              0.95,
+              0.32
+            ]
+          ],
+          "side": "right",
+          "cy": 0.123
+        }
+      },
+      "observed": "Ana (left) holds her ticket; the clerk (right) listens."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_head_v1.webp": {
+      "sha256": "7c3f552ab4b326e1a6950007c5bd3d8a2593abd2b7f9eb1d24a3f983f45ccce8",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.5,
+          "y": 0.03,
+          "head": [
+            0.34,
+            0.03,
+            0.66,
+            0.55
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "The woman who says the line points to her own head."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_legs_v1.webp": {
+      "sha256": "12e2d0bb079a693fbbb20561d80203f7ac9c3adc2d6b68621efba288d9bc9d81",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A person's legs; the head is out of the picture."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_feet_v1.webp": {
+      "sha256": "1c18ee9255115fa8c4998e7837292dd31f1bb92453fb13b0f0a1d1703f7d41ce",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A person's feet; the head is out of the picture."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_eyes_v1.webp": {
+      "sha256": "52fb5a946e0cd2d184c2c59898ea5992649e30dc4120a1b977dea0a26664961d",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.5,
+          "y": 0.03,
+          "head": [
+            0.34,
+            0.03,
+            0.66,
+            0.55
+          ],
+          "side": "left",
+          "cy": 0.16
+        }
+      },
+      "observed": "The woman who says the line points to her own eyes."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_ears_v1.webp": {
+      "sha256": "a7aa7b6a4fb8b1d707061eb5d2401752fd17a9dac263ada78dd19e7cce67897a",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.5,
+          "y": 0.03,
+          "head": [
+            0.34,
+            0.03,
+            0.66,
+            0.55
+          ],
+          "side": "left",
+          "cy": 0.16
+        }
+      },
+      "observed": "The woman who says the line points to her own ears."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_nose_v1.webp": {
+      "sha256": "95bafbdc830639ef594aff0101580483f9108ffe553976f20745e24582c6166f",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.5,
+          "y": 0.03,
+          "head": [
+            0.34,
+            0.03,
+            0.66,
+            0.55
+          ],
+          "side": "left",
+          "cy": 0.16
+        }
+      },
+      "observed": "The woman who says the line points to her own nose."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_mouth_v1.webp": {
+      "sha256": "841db8cc2a5760f4a57de0ffda1131125791dd91e5526f2b6ce26e3ea76a0a56",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.5,
+          "y": 0.03,
+          "head": [
+            0.34,
+            0.03,
+            0.66,
+            0.55
+          ],
+          "side": "left",
+          "cy": 0.16
+        }
+      },
+      "observed": "The woman who says the line points to her own mouth."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_arms_v1.webp": {
+      "sha256": "d5701ef137ad53f5921e06c761bdb1980e5a33aac8c42312ddd9d32064c9c474",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.495,
+          "y": 0.01,
+          "head": [
+            0.42,
+            0.01,
+            0.57,
+            0.32
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "The woman who says the line shows her two arms."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_hands_v2.webp": {
+      "sha256": "ce7142ea6585027df22f3815336a8ffd35394ca0c7e166c4e264b86e25efb3fc",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A person's two open hands; the head is out of the picture."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_fingers_v1.webp": {
+      "sha256": "c62a36033fb9e8df222a0f9f2ce1515c9d33ffab733b1d88b97339d40ec1fb86",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A person's ten fingers; the head is out of the picture."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sofia_toes_v1.webp": {
+      "sha256": "717377782f4cc55186b3e9f62283b8bc9109a3f820b8e0cc9f1beccb72c1b60f",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A person's toes; no head in the picture."
+    },
+    "/lesson-assets/a1_photo_u7_approved_feel_happy_question_v1.webp": {
+      "sha256": "b50f77e8bfc7d455f3f76a1496dfbf44d99e381dd3933afd67b90104ba1aea79",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.285,
+          "y": 0.1,
+          "head": [
+            0.19,
+            0.1,
+            0.38,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.66,
+              0.01,
+              0.87,
+              0.29
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "luis": {
+          "x": 0.765,
+          "y": 0.01,
+          "head": [
+            0.66,
+            0.01,
+            0.87,
+            0.29
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.1,
+              0.38,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) asks Luis (right) in a living room."
+    },
+    "/lesson-assets/a1_photo_u7_approved_feel_happy_reply_v1.webp": {
+      "sha256": "e91301f61430e06e95ae159149fa3eb00d08bd2926d530e9f0cc70659e49de67",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "ana": {
+          "x": 0.17,
+          "y": 0.01,
+          "head": [
+            0.02,
+            0.01,
+            0.32,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.53,
+              0.04,
+              0.74,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.12
+        },
+        "luis": {
+          "x": 0.635,
+          "y": 0.04,
+          "head": [
+            0.53,
+            0.04,
+            0.74,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.02,
+              0.01,
+              0.32,
+              0.45
+            ]
+          ],
+          "side": "right",
+          "cy": 0.12
+        }
+      },
+      "observed": "Luis (right) smiles and talks; Ana (left) listens from behind."
+    },
+    "/lesson-assets/a1_photo_u7_approved_feel_sad_question_v1.webp": {
+      "sha256": "d35a2b50ced79bc5085022786674cd5638abe1b2eae35c7d1f84240a5a60efdc",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.32,
+          "y": 0.05,
+          "head": [
+            0.2,
+            0.05,
+            0.44,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.1,
+              0.94,
+              0.52
+            ]
+          ],
+          "side": "right",
+          "cy": 0.15
+        },
+        "sofia": {
+          "x": 0.81,
+          "y": 0.1,
+          "head": [
+            0.68,
+            0.1,
+            0.94,
+            0.52
+          ],
+          "avoid": [
+            [
+              0.2,
+              0.05,
+              0.44,
+              0.45
+            ]
+          ],
+          "side": "left",
+          "cy": 0.15
+        }
+      },
+      "observed": "Ana (left) points and asks Sofia (right) in a garden."
+    },
+    "/lesson-assets/a1_photo_u7_girl_sad_v1.webp": {
+      "sha256": "e3a2651456cc9835251df0420c7e089c9184b5909ea9bc09bfe5598841f9557f",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A sad girl in a garden; not a cast member."
+    },
+    "/lesson-assets/a1_photo_u7_approved_feel_tired_question_v1.webp": {
+      "sha256": "0f1417ed730bdffb0c40d56edcc4ae13580c398908f052ab928038d203fb7df9",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.25,
+          "y": 0.05,
+          "head": [
+            0.16,
+            0.05,
+            0.34,
+            0.46
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.1,
+              0.98,
+              0.48
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "sofia": {
+          "x": 0.85,
+          "y": 0.1,
+          "head": [
+            0.72,
+            0.1,
+            0.98,
+            0.48
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.05,
+              0.34,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.146
+        }
+      },
+      "observed": "Ana (left) asks Sofia (right) in the evening."
+    },
+    "/lesson-assets/a1_photo_u7_approved_feel_hungry_question_v1.webp": {
+      "sha256": "1d3b225d15cff5d881df908aee18c830cc97ce01b4f550a76d8ab0b6cecacf6d",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.235,
+          "y": 0.05,
+          "head": [
+            0.14,
+            0.05,
+            0.33,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.6,
+              0.06,
+              0.86,
+              0.42
+            ]
+          ],
+          "side": "right",
+          "cy": 0.143
+        }
+      },
+      "observed": "Ana (left) asks an unnamed woman (right) in a kitchen."
+    },
+    "/lesson-assets/a1_photo_u7_approved_feel_thirsty_question_v1.webp": {
+      "sha256": "8476dbe0e6bc64222036e03e4b27cce91aad8b2e7fddef95d423aeb5025b7419",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.27,
+          "y": 0.09,
+          "head": [
+            0.18,
+            0.09,
+            0.36,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.7,
+              0.03,
+              0.93,
+              0.36
+            ]
+          ],
+          "side": "right",
+          "cy": 0.168
+        },
+        "luis": {
+          "x": 0.815,
+          "y": 0.03,
+          "head": [
+            0.7,
+            0.03,
+            0.93,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.09,
+              0.36,
+              0.4
+            ]
+          ],
+          "side": "left",
+          "cy": 0.112
+        }
+      },
+      "observed": "Ana (left) asks Luis (right) at a table."
+    },
+    "/lesson-assets/a1_photo_u7_approved_water_request_v1.webp": {
+      "sha256": "6202f1fd983066abc80de4823937785fb0b38a39e7b44a394a720f723edbeb72",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.295,
+          "y": 0.13,
+          "head": [
+            0.22,
+            0.13,
+            0.37,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.91,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis (left) holds an empty glass and asks a waitress (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_water_thanks_v1.webp": {
+      "sha256": "7079cf5dd8f7c2883be0d2ea0cc0d72ce74f4929bb258cbfef35970945871721",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.28,
+          "y": 0.13,
+          "head": [
+            0.19,
+            0.13,
+            0.37,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.91,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis (left) holds a glass of water; the waitress (right) listens."
+    },
+    "/lesson-assets/a1_tired.webp": {
+      "sha256": "c3098dd263fb7cd45a60f9348e2052c1f0fef22e1f62ba97233b704385ed313f",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "An unnamed tired woman yawns on a sofa."
+    },
+    "/lesson-assets/a1_hungry.webp": {
+      "sha256": "96668fa11be4f82cadcdff20a22c237bee349ba658152f04cb26ed9ea46a0a97",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "An unnamed hungry woman in front of an empty plate."
+    },
+    "/lesson-assets/a1_photo_u7_approved_water_handover_v1.webp": {
+      "sha256": "281391712510fd166fe20f7431db3671e2f85416d64cdc2353cd028a7b794181",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.285,
+          "y": 0.13,
+          "head": [
+            0.19,
+            0.13,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.91,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis (left) reaches for the water the waitress (right) brings."
+    },
+    "/lesson-assets/a1_photo_u7_approved_bread_handover_v1.webp": {
+      "sha256": "8f9167738c8ef61b55a483793a17a4b0a6be165d95e5c9680f25e07a8bc87d47",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.285,
+          "y": 0.13,
+          "head": [
+            0.19,
+            0.13,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.91,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis (left) reaches for the bread the waitress (right) brings."
+    },
+    "/lesson-assets/a1_photo_u7_approved_milk_handover_v1.webp": {
+      "sha256": "0277aff52e5afb5f06252c3111f0fd217be3dd095e561295ba9a2cdeb5ce31cc",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.285,
+          "y": 0.13,
+          "head": [
+            0.19,
+            0.13,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.91,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis (left) reaches for the milk the waitress (right) brings."
+    },
+    "/lesson-assets/a1_photo_u7_approved_bread_thanks_v1.webp": {
+      "sha256": "2480f4143ee721fb5162d23f5eb43b4a670a9ac2fec93a65458ca4c9b5ce9ce7",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.285,
+          "y": 0.13,
+          "head": [
+            0.19,
+            0.13,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.91,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis (left) holds a plate of bread; the waitress (right) listens."
+    },
+    "/lesson-assets/a1_photo_u7_approved_milk_thanks_v1.webp": {
+      "sha256": "266489d547bcc9c6d244d37cdb1cd3049cd2fc49fe1c2eb97fa69d51f943918f",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.285,
+          "y": 0.13,
+          "head": [
+            0.19,
+            0.13,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.72,
+              0.01,
+              0.91,
+              0.2
+            ]
+          ],
+          "side": "right",
+          "cy": 0.13
+        }
+      },
+      "observed": "Luis (left) holds a glass of milk; the waitress (right) listens."
+    },
+    "/lesson-assets/a1_photo_u7_red_shirt_v1.webp": {
+      "sha256": "8f300cbafcd18ea82e94dd2f7cf304e387a4c0a2939778447764380940392e7d",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A red shirt on a hanger; no person."
+    },
+    "/lesson-assets/a1_photo_u7_blue_pants_v1.webp": {
+      "sha256": "ac781649a5bf8fe338ec504d6eb9d4524209c50b73486106c9f317ff9410f4fe",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Blue pants on a wall; no person."
+    },
+    "/lesson-assets/a1_photo_u7_blue_dress_v1.webp": {
+      "sha256": "35de1cf576844dd721ebb9bd65a42f32b18d7747825ddb6efa02bb3535e930b8",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A blue dress on a hanger; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_green_skirt_v1.webp": {
+      "sha256": "babc079cf1ed0b8fc62e83e224ae8bac9b21343ef52f26519cbedc74494a2d02",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A green skirt on a hanger; no person."
+    },
+    "/lesson-assets/a1_photo_u7_black_jacket_v1.webp": {
+      "sha256": "d17901b44e7d251761fc7096f546a5fd199924b8dc7b209797963c07456a6388",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A black jacket on a hanger; no person."
+    },
+    "/lesson-assets/a1_photo_u7_white_socks_v1.webp": {
+      "sha256": "ed945b40c7f809c2d7427f0938bb9fe6bc2718e582549019f518962e879252b5",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A pair of white socks; no person."
+    },
+    "/lesson-assets/a1_photo_u7_black_shoes_v1.webp": {
+      "sha256": "ecd47f327d42f8640fa23df901d869f38c175f6189d09cae8dc00c5fb4e207bd",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A pair of black shoes; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_gloves_v1.webp": {
+      "sha256": "2922feb8a3d7d24bbfe76f9681c78a07cb80794ceeffc9ac780055b2892c33a2",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A pair of green gloves on a bench; no person."
+    },
+    "/lesson-assets/a1_umbrella.webp": {
+      "sha256": "dbfb1c7fad2e9c09367a7b65a14363a64a8756260f4ac9e2a550b7ab354ea0bc",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "An open black umbrella; no person."
+    },
+    "/lesson-assets/a1_boots.webp": {
+      "sha256": "f6baeb223b5f65e1cfa093263e99823c2491fecdf9325ea412ce42bc2b0c2579",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A pair of green boots; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_coat_v1.webp": {
+      "sha256": "09c083a76ffeef8465229a60b6a642d3e649c2d18dc02541ee2ad7e66a3c4dcc",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A black coat by the front door; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sweater_v1.webp": {
+      "sha256": "c97f11aef559062180216e6de32d0bf0120163d260e7557976c567420141e4e4",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A blue sweater on a bench; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_scarf_v1.webp": {
+      "sha256": "8c2e99c8aafe4144f3965deb8d66fa5b11f16c320f4d6fe87b1e8e046e52a02c",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "A red scarf on a bench; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_shorts_v1.webp": {
+      "sha256": "605a4ce524a5a0f1ef0b79380bdaa9728ce88ba45dcea1ed8f5b4ba91330a86d",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Blue shorts on a bench; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_gloves_scarf_v1.webp": {
+      "sha256": "a314f9729b1026fe446ff29288cf1425f1ed886ff048a1ec156c63e24285a6ad",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Gloves next to a red scarf; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_sweater_scarf_v1.webp": {
+      "sha256": "8e0607ab125f0361e7721fb2c79295ad3b0375fcb1f5f562703b8bd6b0f5a52e",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.34,
+          "y": 0.01,
+          "head": [
+            0.25,
+            0.01,
+            0.43,
+            0.3
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana alone with a red sweater and a red scarf."
+    },
+    "/lesson-assets/a1_photo_u7_approved_ride_bike_v1.webp": {
+      "sha256": "b8448041683505c348bb1a2c8b1082907eb1772407433371c391272a9a525580",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.37,
+          "y": 0.05,
+          "head": [
+            0.31,
+            0.05,
+            0.43,
+            0.23
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Sofia alone, riding a bike in the park."
+    },
+    "/lesson-assets/a1_photo_u7_approved_take_photos_v1.webp": {
+      "sha256": "ba38225ff1187e9b1f0059cf73aedc385ebec16acfca6d87a8695f3fc26f58e0",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.31,
+          "y": 0.02,
+          "head": [
+            0.15,
+            0.02,
+            0.47,
+            0.45
+          ],
+          "side": "left",
+          "cy": 0.14
+        }
+      },
+      "observed": "Ana alone, taking a photo of flowers."
+    },
+    "/lesson-assets/a1_photo_u7_approved_football_question_v1.webp": {
+      "sha256": "b638df9b89e3ed578835d022cc6ce89a93f9d6b504d6cd91f61de78b228ec242",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.27,
+          "y": 0.05,
+          "head": [
+            0.16,
+            0.05,
+            0.38,
+            0.38
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.04,
+              0.84,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.133
+        },
+        "ana": {
+          "x": 0.745,
+          "y": 0.04,
+          "head": [
+            0.65,
+            0.04,
+            0.84,
+            0.35
+          ],
+          "avoid": [
+            [
+              0.16,
+              0.05,
+              0.38,
+              0.38
+            ]
+          ],
+          "side": "left",
+          "cy": 0.117
+        }
+      },
+      "observed": "Sofia (left) holds a football and asks Ana (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_photos_question_v1.webp": {
+      "sha256": "b175bdc0f3e384ebb9ba7b5ade2035dfe15d0acf83131d05526c37b6a27cfb8b",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.28,
+          "y": 0.02,
+          "head": [
+            0.19,
+            0.02,
+            0.37,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.12,
+              0.84,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "ana": {
+          "x": 0.745,
+          "y": 0.12,
+          "head": [
+            0.65,
+            0.12,
+            0.84,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.02,
+              0.37,
+              0.3
+            ]
+          ],
+          "side": "left",
+          "cy": 0.19
+        }
+      },
+      "observed": "Luis (left) asks Ana (right), who holds a camera."
+    },
+    "/lesson-assets/a1_photo_u7_approved_photos_yes_v1.webp": {
+      "sha256": "444c601940591be60c5ad612a6cfb4388aaa3c60e1725394bcb7c9fd90a10582",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "luis": {
+          "x": 0.28,
+          "y": 0.02,
+          "head": [
+            0.19,
+            0.02,
+            0.37,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.12,
+              0.84,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "ana": {
+          "x": 0.745,
+          "y": 0.12,
+          "head": [
+            0.65,
+            0.12,
+            0.84,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.19,
+              0.02,
+              0.37,
+              0.3
+            ]
+          ],
+          "side": "left",
+          "cy": 0.19
+        }
+      },
+      "observed": "Ana (right) holds a camera and answers Luis (left)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_invite_read_sofia_v1.webp": {
+      "sha256": "c73835f507544da1ca75e79ddf551ef8788e7c21491b6c26e47f70d4e44acdc8",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "luis": {
+          "x": 0.275,
+          "y": 0.01,
+          "head": [
+            0.18,
+            0.01,
+            0.37,
+            0.3
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.07,
+              0.95,
+              0.4
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "sofia": {
+          "x": 0.82,
+          "y": 0.07,
+          "head": [
+            0.69,
+            0.07,
+            0.95,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.01,
+              0.37,
+              0.3
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Sofia (right) and Luis (left) read at a table."
+    },
+    "/lesson-assets/a1_photo_u7_approved_read_v1.webp": {
+      "sha256": "e0061e41d97f95e5cab6f029ec01eeecf5e8b755d3686ae623f0c3bb236ee0da",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.52,
+          "y": 0.01,
+          "head": [
+            0.41,
+            0.01,
+            0.63,
+            0.41
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Luis alone, reading in an armchair."
+    },
+    "/lesson-assets/a1_photo_u7_approved_invite_music_luis_v1.webp": {
+      "sha256": "2f006b7c1188801c1b0f5de9dd244df8fb1e9081458c933d4b5d23647df4e546",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "sofia": {
+          "x": 0.385,
+          "y": 0.09,
+          "head": [
+            0.28,
+            0.09,
+            0.49,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.65,
+              0.13,
+              0.84,
+              0.37
+            ]
+          ],
+          "side": "left",
+          "cy": 0.279
+        },
+        "luis": {
+          "x": 0.745,
+          "y": 0.13,
+          "head": [
+            0.65,
+            0.13,
+            0.84,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.28,
+              0.09,
+              0.49,
+              0.36
+            ]
+          ]
+        }
+      },
+      "observed": "Luis (right) answers Sofia (left) on a park bench."
+    },
+    "/lesson-assets/a1_photo_u7_approved_invite_dance_sofia_v1.webp": {
+      "sha256": "607f55e16c53a0f381cb0175fbb06866c16badb6aa2a82dd1e633f694a3b9642",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "luis": {
+          "x": 0.24,
+          "y": 0.01,
+          "head": [
+            0.18,
+            0.01,
+            0.3,
+            0.16
+          ],
+          "avoid": [
+            [
+              0.62,
+              0.07,
+              0.75,
+              0.25
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "sofia": {
+          "x": 0.685,
+          "y": 0.07,
+          "head": [
+            0.62,
+            0.07,
+            0.75,
+            0.25
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.01,
+              0.3,
+              0.16
+            ]
+          ],
+          "side": "left",
+          "cy": 0.115
+        }
+      },
+      "observed": "Sofia (right) holds out her hand to Luis (left) to dance."
+    },
+    "/lesson-assets/a1_photo_u7_approved_invite_dance_luis_v1.webp": {
+      "sha256": "acb0365d7237d612dd898096529e57ff43a8fc0a840d61ebc16d6bf61f31b9ba",
+      "people": 2,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.24,
+          "y": 0.01,
+          "head": [
+            0.18,
+            0.01,
+            0.3,
+            0.16
+          ],
+          "avoid": [
+            [
+              0.71,
+              0.06,
+              0.83,
+              0.26
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        },
+        "sofia": {
+          "x": 0.77,
+          "y": 0.06,
+          "head": [
+            0.71,
+            0.06,
+            0.83,
+            0.26
+          ],
+          "avoid": [
+            [
+              0.18,
+              0.01,
+              0.3,
+              0.16
+            ]
+          ],
+          "side": "left",
+          "cy": 0.11
+        }
+      },
+      "observed": "Luis (left) holds out his hand to Sofia (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_repair_street_guide_v1.webp": {
+      "sha256": "dfb2dc8d80a9063d4605b0b423911fe2552b43c30aedfa8d7f85ae0bde2ae5d1",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.285,
+          "y": 0.05,
+          "head": [
+            0.19,
+            0.05,
+            0.38,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.57,
+              0.09,
+              0.76,
+              0.34
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Ana (left) talks to a woman (right) who points down the street."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_body_face_v1.webp": {
+      "sha256": "13f0ebc2645c0c07002b6564cbb7eb9d7ed3a9fae5f212f377c86a70750ef02d",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.47,
+          "y": 0.01,
+          "head": [
+            0.29,
+            0.01,
+            0.65,
+            0.69
+          ],
+          "side": "right",
+          "cy": 0.18
+        }
+      },
+      "observed": "Diego alone, pointing to his own nose."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_body_upper_v1.webp": {
+      "sha256": "2d1db000b1cf228bcbd5dc9f51f6a26a4cacab60382b829e31b7de9933876887",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.47,
+          "y": 0.02,
+          "head": [
+            0.38,
+            0.02,
+            0.56,
+            0.31
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Diego alone, showing his two hands."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_body_lower_v1.webp": {
+      "sha256": "2c976af4d5d336aa02c07f8cca6f2e7fa715c110ac3a1a96ec81744f141af19a",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.435,
+          "y": 0.01,
+          "head": [
+            0.37,
+            0.01,
+            0.5,
+            0.24
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Diego alone, barefoot on a chair."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_weather_cold_cloudy_v1.webp": {
+      "sha256": "c36051aa25ed3de1a4be61f09938eb14edb8308805994fa190dcf95d98834e62",
+      "people": 2,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.49,
+          "y": 0.11,
+          "head": [
+            0.4,
+            0.11,
+            0.58,
+            0.4
+          ],
+          "avoid": [
+            [
+              0.06,
+              0.12,
+              0.23,
+              0.35
+            ]
+          ],
+          "side": "right",
+          "cy": 0.182
+        }
+      },
+      "observed": "Diego (right) points to the cloudy window; a man (left) looks."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_weather_question_v1.webp": {
+      "sha256": "222048dfe9991edf31c2730d600c78f0723cba63fe7dd8ffb084df05bc99dfad",
+      "people": 2,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.755,
+          "y": 0.09,
+          "head": [
+            0.65,
+            0.09,
+            0.86,
+            0.37
+          ],
+          "avoid": [
+            [
+              0.25,
+              0.08,
+              0.45,
+              0.36
+            ]
+          ],
+          "side": "left",
+          "cy": 0.16
+        }
+      },
+      "observed": "Diego (right) thinks; a man in grey (left) shows the cloudy window."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_pack_clothes_v1.webp": {
+      "sha256": "5b5eec902126f5c98aefe704ad9dca2dd167150fef692d2059390aadf43157d3",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Winter clothes laid out on a bed; no person."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_need_gloves_v1.webp": {
+      "sha256": "3cc88618e4f12e43fe298a6de2621543ee4cfd7cf6f01160d51417ec17322183",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.54,
+          "y": 0.02,
+          "head": [
+            0.42,
+            0.02,
+            0.66,
+            0.43
+          ],
+          "side": "right",
+          "cy": 0.122
+        }
+      },
+      "observed": "Diego alone, blowing on his cold hands."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_sofia_question_v1.webp": {
+      "sha256": "42971dd0c1e3dbad0308e7efaa3ccdeab777fe35083a426c32b1afeb2b9b31aa",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.22,
+          "y": 0.08,
+          "head": [
+            0.08,
+            0.08,
+            0.36,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.67,
+              0.06,
+              0.91,
+              0.44
+            ]
+          ],
+          "side": "right",
+          "cy": 0.339
+        }
+      },
+      "observed": "Sofia (left) asks a man in a yellow shirt (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_draw_v1.webp": {
+      "sha256": "e7e6f4fbdda749e110d7621dce680cd40f1963441c3b9febd9e46b2611b4a2be",
+      "people": 1,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.26,
+          "y": 0.01,
+          "head": [
+            0.03,
+            0.01,
+            0.49,
+            0.5
+          ],
+          "side": "right",
+          "cy": 0.28
+        }
+      },
+      "observed": "Sofia alone, drawing a house."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_music_offer_v1.webp": {
+      "sha256": "3178071c227b19d6e2741f2243675d349a3675c63203018a3f05e75b344b8324",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.23,
+          "y": 0.08,
+          "head": [
+            0.1,
+            0.08,
+            0.36,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.08,
+              0.92,
+              0.45
+            ]
+          ],
+          "side": "right",
+          "cy": 0.339
+        }
+      },
+      "observed": "Sofia (left) holds a speaker and asks a man (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_rain_umbrella_v1.webp": {
+      "sha256": "e0ad3ab31d7d29987ee4e96f723ec394251ac95bede4b86e763282ffd08a6314",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.37,
+          "y": 0.02,
+          "head": [
+            0.32,
+            0.02,
+            0.42,
+            0.18
+          ],
+          "side": "left",
+          "cy": 0.101
+        }
+      },
+      "observed": "Diego alone with an umbrella by the open door in the rain."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_hot_shorts_hat_v1.webp": {
+      "sha256": "b7d36b75c69bb8892e22c89604c68e229ab8983456bbb1a2de5bacf88d2e1d75",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.495,
+          "y": 0.02,
+          "head": [
+            0.43,
+            0.02,
+            0.56,
+            0.19
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Diego alone in the sun with a hat."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_weather_cold_windy_v1.webp": {
+      "sha256": "bc9a7d5a9eaa2be7bc01a820f442bfcd518998d4205efa66fd9918584d30f0c9",
+      "people": 1,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.395,
+          "y": 0.02,
+          "head": [
+            0.29,
+            0.02,
+            0.5,
+            0.37
+          ],
+          "side": "left",
+          "cy": 0.107
+        }
+      },
+      "observed": "Diego alone in the wind with a red scarf."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_bread_handover_v1.webp": {
+      "sha256": "a88a965fcfcb5298a88eacc37ddff1f7594e041d649c2a50713d3dc2873220ef",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.22,
+          "y": 0.01,
+          "head": [
+            0.09,
+            0.01,
+            0.35,
+            0.36
+          ],
+          "avoid": [
+            [
+              0.68,
+              0.06,
+              0.93,
+              0.45
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Sofia (left) hands a plate of bread to a man (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_read_v1.webp": {
+      "sha256": "b3a879392502908494a1a1fbc19c3df93f1329621aaa0045ba4f1889df00aead",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.215,
+          "y": 0.08,
+          "head": [
+            0.09,
+            0.08,
+            0.34,
+            0.44
+          ],
+          "avoid": [
+            [
+              0.67,
+              0.06,
+              0.91,
+              0.43
+            ]
+          ],
+          "side": "right",
+          "cy": 0.332
+        }
+      },
+      "observed": "Sofia (left) holds a blue book and talks to a man (right)."
+    },
+    "/lesson-assets/a1_photo_u7_approved_review_take_photos_v1.webp": {
+      "sha256": "bb4d5b2d83ff598ee4744012b90d43af221dc54a9841a18c6845ccc01dccd7a3",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.16,
+          "y": 0.07,
+          "head": [
+            0.04,
+            0.07,
+            0.28,
+            0.45
+          ],
+          "avoid": [
+            [
+              0.69,
+              0.07,
+              0.87,
+              0.33
+            ]
+          ],
+          "side": "right",
+          "cy": 0.085
+        }
+      },
+      "observed": "Sofia (left) takes a photo of a man (right)."
+    },
+    "/lesson-assets/a2-unit-1-f01-bc5cef7aa03a04ab.webp": {
+      "sha256": "bc5cef7aa03a04ab057fb586ec533c5fba46bf3fa747d9622f874d1d9e2d0c5f",
+      "people": 2,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.33,
+          "y": 0.13,
+          "head": [
+            0.21,
+            0.13,
+            0.45,
+            0.42
+          ],
+          "avoid": [
+            [
+              0.55,
+              0.14,
+              0.84,
+              0.46
+            ]
+          ],
+          "side": "left",
+          "cy": 0.203
+        }
+      },
+      "observed": "Ana (left) laughs at her sister (right) in funny glasses."
+    },
+    "/lesson-assets/a2-unit-1-f04-c1dfbb8f47f07155.webp": {
+      "sha256": "c1dfbb8f47f07155481d7c86c5ab69d437c6ca7e52363023f255e2c7151bdf61",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "An old man helps a little girl up; the speaker is not in the picture."
+    },
+    "/lesson-assets/a2-unit-1-f06-0c2fbb6ce325fbbd.webp": {
+      "sha256": "0c2fbb6ce325fbbd05fcacce23628c388a198c659c75843aaab91411ad57cd38",
+      "people": 3,
+      "owner": null,
+      "anchors": {},
+      "observed": "A serious teacher in front of two students; the speaker is not in the picture."
+    },
+    "/lesson-assets/a2-unit-1-f07-b4785d13ce968176.webp": {
+      "sha256": "b4785d13ce968176f898d65fdb3c39d7f85b13195e1d100c0af31ca93096b0e0",
+      "people": 2,
+      "owner": "diego",
+      "anchors": {
+        "diego": {
+          "x": 0.305,
+          "y": 0.02,
+          "head": [
+            0.24,
+            0.02,
+            0.37,
+            0.21
+          ],
+          "avoid": [
+            [
+              0.64,
+              0.32,
+              0.72,
+              0.47
+            ]
+          ],
+          "side": "right",
+          "cy": 0.101
+        }
+      },
+      "observed": "Diego (left) cleans; his lazy brother (right) yawns on the sofa."
+    },
+    "/lesson-assets/a2-unit-1-y03-fa30e0a7c55b7a73.webp": {
+      "sha256": "fa30e0a7c55b7a73efe2429d2ca2e5c3db8d8f1793e061ecde23931b97a37ff3",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.53,
+          "y": 0.1,
+          "head": [
+            0.41,
+            0.1,
+            0.65,
+            0.5
+          ],
+          "side": "left",
+          "cy": 0.2
+        }
+      },
+      "observed": "Ana alone, holding a card with 2006; only passers-by behind her."
+    },
+    "/lesson-assets/a2-unit-1-y04-f507fe18febd0945.webp": {
+      "sha256": "f507fe18febd094536b58e77ac7ee0f02abd54d518c75c7faf707483a6c8c495",
+      "people": 1,
+      "owner": "luis",
+      "anchors": {
+        "luis": {
+          "x": 0.51,
+          "y": 0.1,
+          "head": [
+            0.42,
+            0.1,
+            0.6,
+            0.46
+          ],
+          "side": "right",
+          "cy": 0.19
+        }
+      },
+      "observed": "Luis alone, holding a card with 2008; only passers-by behind him."
+    },
+    "/lesson-assets/a2-unit-1-m03-e214ce8261c92211.webp": {
+      "sha256": "e214ce8261c9221143d57b95e5067b6df6e33b4c664c281da0a3fde9b78e4273",
+      "people": 1,
+      "owner": "ana",
+      "anchors": {
+        "ana": {
+          "x": 0.61,
+          "y": 0.35,
+          "head": [
+            0.57,
+            0.35,
+            0.65,
+            0.47
+          ],
+          "side": "left",
+          "cy": 0.35
+        }
+      },
+      "observed": "Ana alone, carrying a box to her new house."
+    },
+    "/lesson-assets/a2-unit-1-m02-4cebd523ca935f9d.webp": {
+      "sha256": "4cebd523ca935f9d84b79ad294a87ee194504d37693d6a56f0a5930c4407183e",
+      "people": 0,
+      "owner": null,
+      "anchors": {},
+      "observed": "Hands hold an old photo; no speaker in the picture."
+    },
+    "/lesson-assets/a2-unit-1-c03-172188d5ec080fea.webp": {
+      "sha256": "172188d5ec080feaf9f439be41da797fbcd182605b2ac55d01f77cf82762a2c9",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.425,
+          "y": 0.16,
+          "head": [
+            0.36,
+            0.16,
+            0.49,
+            0.34
+          ],
+          "avoid": [
+            [
+              0.52,
+              0.12,
+              0.63,
+              0.27
+            ]
+          ],
+          "side": "left",
+          "cy": 0.205
+        }
+      },
+      "observed": "Sofia (left) walks on the beach with a young man (right)."
+    },
+    "/lesson-assets/a2-unit-1-c01-87a2e26a1a8ae67e.webp": {
+      "sha256": "87a2e26a1a8ae67e484dc114a92844c17ba65b135d6c374daeb34b1a9809acf8",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A little girl with a rabbit, long ago; not talking now."
+    },
+    "/lesson-assets/a2-unit-1-c02-f11b6ee249613d43.webp": {
+      "sha256": "f11b6ee249613d435abe4fa7dc0de46207e2a9e429d66c6ba9c91ba3b0f7cb2e",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A little girl at a school gate, long ago; not talking now."
+    },
+    "/lesson-assets/a2-unit-1-c04-5b1000c699fd87a4.webp": {
+      "sha256": "5b1000c699fd87a4b6348de43762985775f886dcd2b9c98fa8541312e01d4c86",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "A couple on their wedding day, long ago; the speaker is not in the picture."
+    },
+    "/lesson-assets/a2-unit-1-c06-7ac25e0ae2ffcb07.webp": {
+      "sha256": "7ac25e0ae2ffcb07268bd969fd8dc2d5e4bb321a6c949218fc2be007d97da155",
+      "people": 2,
+      "owner": "sofia",
+      "anchors": {
+        "sofia": {
+          "x": 0.385,
+          "y": 0.18,
+          "head": [
+            0.23,
+            0.18,
+            0.54,
+            0.53
+          ],
+          "avoid": [
+            [
+              0.54,
+              0.09,
+              0.72,
+              0.41
+            ]
+          ],
+          "side": "left",
+          "cy": 0.268
+        }
+      },
+      "observed": "Sofia (left) laughs with her boyfriend (right) on a bench."
+    },
+    "/lesson-assets/a2-unit-1-c07-3171e3e9aff9e80e.webp": {
+      "sha256": "3171e3e9aff9e80ed40e0350afb990fe27ee2c5d4cbb848ef5ee5e26e4f64d24",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "The parents at home; the speaker is not in the picture."
+    },
+    "/lesson-assets/a2-unit-1-c05-3e61e866b4d70dd2.webp": {
+      "sha256": "3e61e866b4d70dd2dc243468d82d858df919e58c3661861c39ab9ffd1bfdd9e9",
+      "people": 2,
+      "owner": null,
+      "anchors": {},
+      "observed": "The parents meet at school, long ago; the speaker is not in the picture."
+    },
+    "/lesson-assets/a2-unit-1-c08-4005122607cbbd64.webp": {
+      "sha256": "4005122607cbbd644715fb9b503d5e125cd399351faf9b3bf740ba7fea4c57c8",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A little boy with a ball, long ago; not talking now."
+    },
+    "/lesson-assets/a2-unit-1-c09-6e4f9b63422b439d.webp": {
+      "sha256": "6e4f9b63422b439d1cac8125dc08787ed4e58565b591baa428bd07ff8ed583a9",
+      "people": 1,
+      "owner": null,
+      "anchors": {},
+      "observed": "A shy little boy, long ago; not talking now."
     }
   }
 }

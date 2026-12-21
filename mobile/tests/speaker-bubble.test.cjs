@@ -22,7 +22,8 @@ const { BUBBLE_BARS, bubbleLayout, bubbleTail, cardHasCastLine, lineSpeaker, opt
 
 const courses = JSON.parse(read('mobile/src/generated/all-courses.json'));
 // Lessons whose photos have been reviewed for the bubble. A rebuilt lesson joins this list when its
-// photos are registered (docs/product/new-content-engine.md); A1 photos follow in a later sweep.
+// photos are registered (docs/product/new-content-engine.md). A1 and A2 are checked card by card below:
+// every photo shown with a cast member's line is registered.
 // The 1.13, 2.15, 3.16 and 7.15 missions keep their own markers and draw no bubble.
 const REGISTERED_LESSONS = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => `a1plus-unit-1-lesson-1-${n}`),
@@ -168,6 +169,41 @@ test('one-person photos in a picture choice mark their people only when a pictur
   // On its own card the same photo still marks Luis.
   const sofa = r7.options.map(option => option.image_url).find(url => url.includes('a1plus-unit-1-e03-'));
   assert.ok(speakerAnchor(sofa, 'luis'));
+});
+
+test('a picture choice marks every photo or none, in every course', () => {
+  let marked = 0;
+  for (const lesson of courses) for (const card of lesson.cards) {
+    const options = (card.options || []).filter(option => option.image_url);
+    if (options.length < 2) continue;
+    const bubbles = options.filter(option => speakerAnchor(option.image_url, optionSpeaker(card, option.image_url)));
+    assert.ok(bubbles.length === 0 || bubbles.length === options.length,
+      `${lesson.id} ${card.slide_id}: ${bubbles.length} of ${options.length} photos carry a bubble`);
+    if (bubbles.length) marked++;
+  }
+  assert.ok(marked > 200);
+  // A photo with nobody in it, or one that is not reviewed, leaves the talker's photo unmarked too.
+  const talker = Object.keys(registry.photos).find(url => registry.photos[url].owner === 'ana');
+  const empty = Object.keys(registry.photos).find(url => registry.photos[url].people === 0);
+  const choice = (...urls) => ({ stage: 'Recognize', answer_audio_speaker: 'ana', options: urls.map(image_url => ({ image_url })) });
+  assert.equal(optionSpeaker(choice(talker, talker), talker), 'ana');
+  assert.equal(optionSpeaker(choice(talker, empty), talker), null);
+  assert.equal(optionSpeaker(choice(talker, '/lesson-assets/unregistered.webp'), talker), null);
+});
+
+test('every photo shown with a cast member\'s line is registered', () => {
+  let checked = 0;
+  for (const lesson of courses) for (const card of lesson.cards) {
+    if (!cardHasCastLine(card)) continue;
+    // A turn's own photo belongs to whoever says that turn.
+    const urls = [card.prompt_image_url, ...(card.options || []).map(option => option.image_url),
+      ...['audio_turns', 'answer_audio_turns'].flatMap(key => (card[key] || []).filter(turn => CAST_SPEAKERS.includes(turn.speaker_role)).map(turn => turn.image_url))].filter(Boolean);
+    for (const url of urls) { checked++; assert.ok(registry.photos[url], `${lesson.id} ${card.slide_id}: ${url} has no reviewed speakers`); }
+  }
+  assert.ok(checked > 1000);
+  // A1 3.1: Ana says Hello and Luis answers in the same photo.
+  const hello = Object.keys(registry.photos).filter(url => registry.photos[url].observed.startsWith('Ana (left) waves to Luis'));
+  assert.ok(hello.length && hello.every(url => speakerAnchor(url, 'ana') && speakerAnchor(url, 'luis')));
 });
 
 test('A1+ 1.5 R10: the bubble shows that Luis, on the right, says This is my older brother.', () => {

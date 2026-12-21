@@ -81,25 +81,26 @@ function castSpeakers(card: SpeakerCard) {
 /**
  * On a picture choice each photo marks its own speaker, the cast member whose line it was made for.
  * Marking only the voice that plays would single out the answer (only Diego's photo would carry a
- * bubble for *I have one brother.*). A photo of one person marks that person only when someone who
- * talks on the card is pictured in one of its photos: when Ana asks *Where does Luis go?* over
- * photos of Luis alone, nobody in them is talking. On a four-picture card they mark nobody either
- * when a cell crops one of those people's heads away (Luis at the edge of his sofa), because one
- * photo without a bubble among three with one would stand out.
+ * bubble for *I have one brother.*). For the same reason a choice marks every photo or none: when
+ * one of them has no speaker (a dog on its own, beside a photo of Ana cooking), or a cell of a
+ * four-picture card crops a speaker's head away (Luis at the edge of his sofa), the photos that
+ * could be marked would stand out. Photos of one person are marked only when someone who talks on
+ * the card is pictured in one of the photos: when Ana asks *Where does Luis go?* over photos of
+ * Luis alone, nobody in them is talking.
  */
 export function optionSpeaker(card: SpeakerCard | null | undefined, imageUrl: string | null | undefined) {
   if (!imageUrl || !card || !cardHasCastLine(card)) return null;
   const photo = REGISTRY.photos[imageUrl];
   if (!photo?.owner) return null;
-  if (photo.people >= 2) return photo.owner;
+  const photos = (card.options ?? []).filter(option => option.image_url)
+    .map(option => REGISTRY.photos[option.image_url as string] as PhotoSpeakerRecord | undefined);
+  if (photos.some(option => !option?.owner)) return null;
   const speakers = castSpeakers(card);
-  const photos = (card.options ?? []).map(option => (option.image_url ? REGISTRY.photos[option.image_url] : undefined))
-    .filter((option): option is PhotoSpeakerRecord => Boolean(option?.owner));
-  if (!photos.some(option => speakers.includes(option.owner as string))) return null;
-  const grid = (card.options ?? []).filter(option => option.image_url).length === 4;
-  const cropped = grid && photos.some(option => {
-    const crown = option.people === 1 ? option.anchors[option.owner as string] : null;
-    return Boolean(crown && !(crown.x > GRID_CROP[0] && crown.x < GRID_CROP[1]));
+  if ([photo, ...photos].some(option => option?.people === 1)
+    && !photos.some(option => speakers.includes(option?.owner as string))) return null;
+  const cropped = photos.length === 4 && photos.some(option => {
+    const crown = option?.anchors[option.owner as string];
+    return !crown || !(crown.x > GRID_CROP[0] && crown.x < GRID_CROP[1]);
   });
   return cropped ? null : photo.owner;
 }
