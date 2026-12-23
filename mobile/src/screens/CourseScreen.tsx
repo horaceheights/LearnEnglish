@@ -10,6 +10,7 @@ import {
   Modal,
   Pressable,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -18,7 +19,7 @@ import {
 import Constants from 'expo-constants';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as Updates from 'expo-updates';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getLessonProgress, getLessons } from '../api';
 import { localResultProgress, mergeCourseProgress } from '../lessonResult';
@@ -44,7 +45,7 @@ import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCatalogsR
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
 import type { PracticeWeek } from '../practiceTime';
 import { colors, elevation, languageTheme, minTouchTarget, radii, spacing, typography } from '../theme';
-import { LanguageThemeProvider, ScenePhoto, languageScene, unitPlace } from '../ui';
+import { LanguageThemeProvider, ScenePhoto, heroPlacement, languageScene, unitPlace } from '../ui';
 import {
   canUseEasUpdates,
   releaseVersionLabel,
@@ -710,6 +711,12 @@ export function CourseScreen({
   // Per-language theme (2026-12-01): the accent, and upright the landmark behind the header.
   const theme = languageTheme(activeTarget);
   const scene = isLandscape ? null : languageScene(activeTarget);
+  // The photo reaches the top edge, behind the clock (user choice 2026-12-23). Its
+  // landmark stands between the centred logo and the options button.
+  const insets = useSafeAreaInsets();
+  const sceneHeight = insets.top + 260;
+  const landmarkX = (viewportWidth / 2 + styles.logo.width / 2 + viewportWidth - spacing.lg - minTouchTarget) / 2;
+  const [isScrolled, setIsScrolled] = useState(false);
   const accentText = { color: theme.accent };
   const unitGroups = useMemo(() => {
     const grouped = new Map<string, LessonSummary[]>();
@@ -928,42 +935,19 @@ export function CourseScreen({
   return (
     <UiLanguageContext.Provider value={lang}>
     <LanguageThemeProvider target={activeTarget}>
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.page}>
-        {scene ? <ScenePhoto clear={0.3} fade="bottom" source={scene.hero} style={styles.scene} /> : null}
-        {isPreviewBuild ? (
-          <View accessibilityRole="alert" style={styles.previewBanner}>
-            <MaterialIcons color={colors.action.ink} name="science" size={20} />
-            <View style={styles.previewBannerCopy}>
-              <Text style={styles.previewBannerTitle}>{ui(lang, 'VERSIÓN DE PRUEBA')}</Text>
-              <Text style={styles.previewBannerText}>{ui(lang, 'Estos cambios todavía no se han enviado a los testers.')}</Text>
-            </View>
-          </View>
+    <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.safeArea}>
+      <StatusBar barStyle="dark-content" />
+      <ScrollView
+        contentContainerStyle={[styles.page, { paddingTop: insets.top + spacing.lg }]}
+        onScroll={(event) => setIsScrolled(event.nativeEvent.contentOffset.y > spacing.sm)}
+        scrollEventThrottle={32}
+      >
+        {scene ? (
+          <ScenePhoto fade="bottom" haze placement={heroPlacement(activeTarget, { height: sceneHeight, width: viewportWidth }, landmarkX)}
+            source={scene.hero} style={[styles.scene, { height: sceneHeight }]} />
         ) : null}
-        <View style={[styles.topBar, onOpenQA ? styles.topBarWithQA : null]}>
-          <View style={[styles.brandBlock, onOpenQA ? styles.brandBlockWithQA : null]}>
-            <Pressable
-              accessibilityLabel={ui(lang, 'Ir a Inicio')}
-              accessibilityRole="button"
-              onPress={onHome}
-              style={({ pressed }) => [scene ? styles.veil : null, pressed ? styles.pressed : null]}
-            >
-              <Image
-                accessible={false}
-                accessibilityIgnoresInvertColors
-                resizeMode="cover"
-                source={require('../../assets/neoglot-logo-trimmed.png')}
-                style={styles.logo}
-              />
-            </Pressable>
-            <View style={[styles.greetingBlock, scene ? styles.veil : null]}>
-              <Text style={styles.routeLabel}>{ui(lang, 'TU RUTA DE {language}', {
-                language: languageName(activeTarget || targetLanguageForCourse(activeCourseId) || 'en', lang).toUpperCase(),
-              })}</Text>
-              <Text numberOfLines={1} style={styles.greeting}>{profile.displayName}</Text>
-            </View>
-          </View>
-          <View style={styles.headerActions}>
+        <View style={styles.topBar}>
+          <View style={styles.topBarSide}>
             {onOpenLanguageMenu && activeTarget ? (
               <Pressable
                 accessibilityHint={ui(lang, 'Sale de este idioma y abre el menú de idiomas')}
@@ -975,6 +959,22 @@ export function CourseScreen({
                 <Text style={styles.flagText}>{LANGUAGE_FLAGS[activeTarget]}</Text>
               </Pressable>
             ) : null}
+          </View>
+          <Pressable
+            accessibilityLabel={ui(lang, 'Ir a Inicio')}
+            accessibilityRole="button"
+            onPress={onHome}
+            style={({ pressed }) => (pressed ? styles.pressed : null)}
+          >
+            <Image
+              accessible={false}
+              accessibilityIgnoresInvertColors
+              resizeMode="cover"
+              source={require('../../assets/neoglot-logo-trimmed.png')}
+              style={styles.logo}
+            />
+          </Pressable>
+          <View style={[styles.topBarSide, styles.topBarEnd]}>
             {onOpenQA ? (
               <Pressable
                 accessibilityHint={ui(lang, 'Abre las herramientas internas de prueba')}
@@ -984,7 +984,6 @@ export function CourseScreen({
                 style={({ pressed }) => [styles.qaButton, pressed ? styles.pressed : null]}
               >
                 <MaterialIcons color={colors.ink.secondary} name="science" size={20} />
-                <Text style={styles.qaButtonLabel}>QA test</Text>
               </Pressable>
             ) : null}
             <Pressable
@@ -1002,6 +1001,18 @@ export function CourseScreen({
             </Pressable>
           </View>
         </View>
+        <Text accessibilityRole="header" numberOfLines={1} style={styles.greeting}>
+          {ui(lang, 'Hola, {name}', { name: profile.displayName })}
+        </Text>
+        {isPreviewBuild ? (
+          <View accessibilityRole="alert" style={styles.previewBanner}>
+            <MaterialIcons color={colors.action.ink} name="science" size={20} />
+            <View style={styles.previewBannerCopy}>
+              <Text style={styles.previewBannerTitle}>{ui(lang, 'VERSIÓN DE PRUEBA')}</Text>
+              <Text style={styles.previewBannerText}>{ui(lang, 'Estos cambios todavía no se han enviado a los testers.')}</Text>
+            </View>
+          </View>
+        ) : null}
 
         <Modal
           animationType="fade"
@@ -1231,6 +1242,8 @@ export function CourseScreen({
 
         <Text style={styles.aiNote}>{ui(lang, 'Las voces de práctica pueden ser generadas con IA.')}</Text>
       </ScrollView>
+      {/* Once the page scrolls, the clock keeps a plain strip of its own. */}
+      {isScrolled ? <View pointerEvents="none" style={[styles.clockStrip, { height: insets.top }]} /> : null}
     </SafeAreaView>
     </LanguageThemeProvider>
     </UiLanguageContext.Provider>
@@ -1241,8 +1254,8 @@ const styles = StyleSheet.create({
   safeArea: { backgroundColor: colors.surface.page, flex: 1 },
   page: { alignSelf: 'center', gap: spacing.md, maxWidth: 1080, padding: spacing.lg, paddingBottom: spacing.xxl, width: '100%' },
   // The language's landmark behind the header and the continue card.
-  scene: { height: 300, left: 0, position: 'absolute', right: 0, top: 0 },
-  veil: { backgroundColor: colors.surface.veil, borderRadius: radii.md, overflow: 'hidden', paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
+  scene: { left: 0, position: 'absolute', right: 0, top: 0 },
+  clockStrip: { backgroundColor: colors.surface.page, left: 0, position: 'absolute', right: 0, top: 0 },
   previewBanner: {
     alignItems: 'center',
     backgroundColor: colors.action[100],
@@ -1254,29 +1267,20 @@ const styles = StyleSheet.create({
   previewBannerCopy: { flex: 1, marginLeft: spacing.sm },
   previewBannerTitle: { ...typography.eyebrow, color: colors.action.ink },
   previewBannerText: { ...typography.caption, color: colors.action.ink, marginTop: 2 },
-  // No white bar: the logo and the actions sit on the page, the name on its own line.
-  topBar: { alignItems: 'flex-start', flexDirection: 'row', justifyContent: 'space-between' },
-  brandBlock: { alignItems: 'flex-start', flex: 1, gap: spacing.sm, minWidth: 0 },
-  topBarWithQA: { flexWrap: 'wrap', gap: spacing.md },
-  brandBlockWithQA: { flexBasis: 240 },
-  headerActions: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm, justifyContent: 'flex-end', marginLeft: 'auto', maxWidth: '100%' },
+  // Flag, centred logo without a backing, options; the greeting under the logo (user choice 2026-12-23).
+  topBar: { alignItems: 'center', flexDirection: 'row' },
+  topBarSide: { alignItems: 'center', flex: 1, flexDirection: 'row', gap: spacing.sm },
+  topBarEnd: { justifyContent: 'flex-end' },
   qaButton: {
     alignItems: 'center',
     backgroundColor: colors.tint.lilac,
-    borderRadius: radii.md,
-    flexDirection: 'row',
-    flexShrink: 1,
-    gap: 6,
-    minHeight: minTouchTarget,
-    minWidth: minTouchTarget,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    borderRadius: radii.pill,
+    height: minTouchTarget,
+    justifyContent: 'center',
+    width: minTouchTarget,
   },
-  qaButtonLabel: { ...typography.label, color: colors.ink.secondary, flexShrink: 1 },
   logo: { height: 50, width: 100 },
-  greetingBlock: { alignSelf: 'flex-start', maxWidth: '100%', minWidth: 0 },
-  greeting: { ...typography.title, color: colors.ink.primary },
-  routeLabel: { ...typography.eyebrow, color: colors.ink.secondary },
+  greeting: { ...typography.title, color: colors.ink.primary, marginTop: -spacing.xs, textAlign: 'center' },
   settingsButton: {
     alignItems: 'center',
     backgroundColor: colors.surface.card,

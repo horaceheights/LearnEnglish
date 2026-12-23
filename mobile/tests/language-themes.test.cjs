@@ -107,6 +107,33 @@ assert.match(course, /lessonStatusCompleted: \{ color: colors\.teal\[600\] \}/);
 const courseStyles = course.slice(course.indexOf('const styles = StyleSheet.create'));
 assert.deepEqual(courseStyles.match(/#[0-9a-fA-F]{3,8}\b|fontWeight\s*:|fontSize\s*:/g) || [], [], 'course home styles read tokens only');
 
+// Header (user choice 2026-12-23): flag, centred logo and options in one row on the
+// hazed photo, no white box behind the logo or the greeting.
+assert.match(course, /<View style=\{styles\.topBarSide\}>[\s\S]*?LANGUAGE_FLAGS\[activeTarget\][\s\S]*?neoglot-logo-trimmed[\s\S]*?styles\.topBarEnd[\s\S]*?'Opciones'[\s\S]*?'Hola, \{name\}'/);
+assert.doesNotMatch(course, /styles\.veil/, 'nothing in the course header sits on a white box');
+assert.match(course, /<ScenePhoto fade="bottom" haze placement=\{heroPlacement\(activeTarget/);
+assert.match(course, /<StatusBar barStyle="dark-content" \/>/, 'the clock stays readable on the light header');
+{
+  const ts = require('typescript');
+  const load = (file, names) => {
+    const js = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 } }).outputText;
+    const module = { exports: {} };
+    new Function('exports', 'require', js)(module.exports, (name) => (names[name] || {}));
+    return module.exports;
+  };
+  const { heroPlacement } = load('src/ui/languageScenes.ts', {});
+  for (const target of targets) {
+    for (const [width, height] of [[320, 284], [364, 300], [430, 319], [800, 284]]) {
+      const place = heroPlacement(target, { width, height }, width - 98);
+      assert.ok(place.left <= 0 && place.top <= 0 && place.left + place.width >= width - 0.01 && place.top + place.height >= height - 0.01,
+        `the ${target} photo fills a ${width} point header`);
+    }
+  }
+  const { hazeAt } = load('src/ui/ScenePhoto.tsx', { 'react-native': { StyleSheet: { create: (value) => value } }, '../theme': { colors: { surface: {} } } });
+  for (let share = 0; share <= 1; share += 0.05) assert.ok(hazeAt(share) >= 0.6, 'the haze keeps the header readable');
+  assert.equal(hazeAt(1), 1, 'the photo ends in the page colour');
+}
+
 // Lesson header and profile languages (2026-12-02): the header panel wears the
 // language; the section name keeps its stage colour.
 assert.match(read('App.tsx'), /<LanguageThemeProvider target=\{targetLanguageForLesson\(screen\.lessonId\)\}>[\s\S]*?<LessonScreen[\s\S]*?<\/LanguageThemeProvider>/);
