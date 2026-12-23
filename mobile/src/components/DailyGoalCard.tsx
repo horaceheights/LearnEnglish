@@ -15,9 +15,10 @@ const DAY_NAMES = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
 let celebratedDay = '';
 
 /**
- * Today's goal on the course home (user request, 2026-12-02): a ring that fills
- * with today's minutes, a line that cheers the learner on, this week's days as
- * marks to collect, and a gold card with the streak once the goal is met.
+ * Today's goal on the course home (user request, 2026-12-02; two compact rows
+ * since 2026-12-23): a small ring that fills with today's minutes beside the
+ * title and one short fact, then this week's days as marks to collect. The card
+ * turns gold, with the streak, once the goal is met.
  */
 export function DailyGoalCard({ week, lang }: { week: PracticeWeek; lang: UiLanguage }) {
   const theme = useLanguageTheme();
@@ -37,59 +38,49 @@ export function DailyGoalCard({ week, lang }: { week: PracticeWeek; lang: UiLang
     ]).start();
   }, [week.goalMet, reduceMotion, today, scale]);
 
+  const amount = ui(lang, '{done} de {goal} min', { done, goal: week.goalMinutes });
   const title = week.goalMet
-    ? ui(lang, '¡Meta de hoy cumplida!')
+    ? ui(lang, '¡Meta cumplida!')
     : progress >= 0.5 ? ui(lang, '¡Vas a la mitad!') : ui(lang, 'Meta de hoy');
   const line = week.goalMet
     ? week.streak >= 2
-      ? ui(lang, '{minutes} min hoy · {days} días seguidos', { minutes: week.todayMinutes, days: week.streak })
+      ? ui(lang, '{days} días seguidos', { days: week.streak })
       : ui(lang, '{minutes} min hoy', { minutes: week.todayMinutes })
     : progress >= 0.5
-      ? ui(lang, 'Faltan {minutes} min. ¡Tú puedes!', { minutes: remaining })
-      : week.streak >= 2
-        ? ui(lang, 'Llevas {days} días seguidos. ¡No la rompas!', { days: week.streak })
-        : ui(lang, '¡Arranca! Una lección corta y llegas.');
+      ? ui(lang, 'Faltan {minutes} min', { minutes: remaining })
+      : amount;
 
   return (
     <Animated.View accessibilityLabel={ui(lang, 'Meta diaria')}
       style={[styles.card, week.goalMet ? styles.cardMet : null, { transform: [{ scale }] }]}>
       <View style={styles.top}>
-        <View accessible accessibilityLabel={ui(lang, '{done} de {goal} min', { done, goal: week.goalMinutes })}>
+        <View accessible accessibilityLabel={amount}>
           <ProgressRing centre={week.goalMet ? colors.tint.gold : colors.surface.card}
-            color={week.goalMet ? colors.status.warning : theme.accent} progress={progress}
+            color={week.goalMet ? colors.status.warning : theme.accent} progress={progress} size={30} thickness={4}
             track={week.goalMet ? colors.status.warning : theme.tint}>
-            {week.goalMet ? (
-              <Ionicons color={colors.status.warning} name="trophy" size={26} />
-            ) : (
-              <>
-                <Ionicons color={colors.action[500]} name="flame" size={20} />
-                <AppText color={theme.ink} variant="caption">{done}/{week.goalMinutes}</AppText>
-              </>
-            )}
+            <Ionicons color={week.goalMet ? colors.status.warning : colors.action[500]}
+              name={week.goalMet ? 'trophy' : 'flame'} size={13} />
           </ProgressRing>
         </View>
-        <View style={styles.copy}>
-          <AppText accessibilityRole="header" variant="heading">{title}</AppText>
-          <AppText color={colors.ink.secondary} variant="label">{line}</AppText>
-        </View>
+        <AppText accessibilityRole="header" style={styles.title} variant="bodyStrong">{title}</AppText>
+        <AppText color={colors.ink.secondary} variant="caption">{line}</AppText>
       </View>
       <View accessible accessibilityLabel={ui(lang, 'Esta semana: {met} de {planned} días', { met: week.daysMet, planned: week.daysPlanned })}
         style={styles.week}>
         {week.days.map((day, index) => {
           const star = day.today && day.met;
           return (
-            <View key={day.day} style={styles.day}>
-              <View style={[
-                styles.mark,
-                day.met ? { backgroundColor: theme.accent } : null,
-                day.today && !day.met ? { backgroundColor: theme.tint, borderColor: theme.accent, borderWidth: 2 } : null,
-                star ? styles.markStar : null,
-              ]}>
-                {star ? <Ionicons color={colors.ink.inverse} name="star" size={15} />
-                  : day.met ? <Ionicons color={colors.ink.inverse} name="checkmark" size={16} />
-                    : day.today ? <Ionicons color={theme.accent} name="flame" size={15} /> : null}
-              </View>
-              <AppText color={day.today ? theme.ink : colors.ink.muted} variant="caption">{ui(lang, DAY_NAMES[index])}</AppText>
+            <View key={day.day} style={[
+              styles.mark,
+              day.met ? { backgroundColor: theme.accent } : null,
+              day.today && !day.met ? { backgroundColor: theme.tint, borderColor: theme.accent, borderWidth: 2 } : null,
+              star ? styles.markStar : null,
+            ]}>
+              {star ? <Ionicons color={colors.ink.inverse} name="star" size={13} />
+                : day.met ? <Ionicons color={colors.ink.inverse} name="checkmark" size={14} />
+                  : <AppText color={day.today ? theme.ink : colors.ink.secondary} maxFontSizeMultiplier={1.2} variant="caption">
+                    {ui(lang, DAY_NAMES[index]).charAt(0).toUpperCase()}
+                  </AppText>}
             </View>
           );
         })}
@@ -99,12 +90,11 @@ export function DailyGoalCard({ week, lang }: { week: PracticeWeek; lang: UiLang
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface.card, borderColor: 'transparent', borderRadius: radii.lg, borderWidth: 2, padding: spacing.lg, ...elevation.card },
+  card: { backgroundColor: colors.surface.card, borderColor: 'transparent', borderRadius: radii.lg, borderWidth: 2, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, ...elevation.card },
   cardMet: { backgroundColor: colors.tint.gold, borderColor: colors.status.warning },
-  top: { alignItems: 'center', flexDirection: 'row', gap: spacing.md },
-  copy: { flex: 1, gap: 2, minWidth: 0 },
-  week: { flexDirection: 'row', justifyContent: 'space-between', marginTop: spacing.md },
-  day: { alignItems: 'center', gap: 2 },
-  mark: { alignItems: 'center', backgroundColor: colors.surface.sunken, borderRadius: radii.pill, height: 30, justifyContent: 'center', width: 30 },
+  top: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
+  title: { flex: 1, minWidth: 0 },
+  week: { flexDirection: 'row', justifyContent: 'space-between', marginTop: spacing.sm },
+  mark: { alignItems: 'center', backgroundColor: colors.surface.sunken, borderRadius: radii.pill, height: 24, justifyContent: 'center', width: 24 },
   markStar: { backgroundColor: colors.status.warning },
 });

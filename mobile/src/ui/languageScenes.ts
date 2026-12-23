@@ -17,6 +17,33 @@ export const LANGUAGE_SCENES: Readonly<Record<ThemedLanguage, LanguageScene>> = 
   pt: { hero: require('../../assets/themes/hero-pt.webp'), people: require('../../assets/themes/people-pt.webp') },
 };
 
+// Where each landmark stands in its photo (share of the width), and how far the
+// photo is enlarged and moved up so the landmark shows above the continue card.
+const HERO_LANDMARKS: Readonly<Record<ThemedLanguage, { x: number; zoom: number; up: number }>> = {
+  en: { x: 0.68, zoom: 1, up: 0 },
+  es: { x: 0.625, zoom: 1, up: 0 },
+  de: { x: 0.49, zoom: 1, up: 0 },
+  fr: { x: 0.575, zoom: 1, up: 0 },
+  it: { x: 0.55, zoom: 1, up: 0 },
+  pt: { x: 0.66, zoom: 1.28, up: 0.28 },
+};
+const HERO_ASPECT = 900 / 508;
+
+/**
+ * Lays a hero photo in a header so its landmark is centred on `landmarkX`,
+ * as far as the photo reaches: it always fills the frame.
+ */
+export function heroPlacement(target: string | null | undefined, frame: { width: number; height: number }, landmarkX: number) {
+  const landmark = HERO_LANDMARKS[target as ThemedLanguage] ?? { x: 0.5, zoom: 1, up: 0 };
+  const height = Math.max(frame.height, frame.width / HERO_ASPECT) * landmark.zoom;
+  const width = height * HERO_ASPECT;
+  return {
+    height, width,
+    left: Math.min(0, Math.max(frame.width - width, landmarkX - landmark.x * width)),
+    top: Math.max(frame.height - height, -landmark.up * frame.height),
+  };
+}
+
 export type UnitPlace = { name: string; photo: ImageSourcePropType };
 
 // One place per unit, in unit order, for each course.

@@ -119,6 +119,10 @@ test('the app counts learner lessons, not QA, and the home shows the week', () =
   assert.match(card, /<ProgressRing /);
   assert.match(card, /week\.days\.map/);
   assert.match(card, /week\.streak >= 2/);
+  // Two compact rows (user choice 2026-12-23): a 30 point ring beside the title, day letters inside the marks.
+  assert.match(card, /size=\{30\}/);
+  assert.match(card, /height: 24, justifyContent: 'center', width: 24/);
+  assert.match(card, /ui\(lang, DAY_NAMES\[index\]\)\.charAt\(0\)\.toUpperCase\(\)/);
   assert.match(card, /if \(!week\.goalMet \|\| reduceMotion \|\| celebratedDay === today\) return;/, 'the bounce plays once a day and never with reduced motion');
   assert.doesNotMatch(read('src/ui/ProgressRing.tsx'), /react-native-svg|LinearGradient/, 'the ring needs no native module');
   assert.match(read('src/accountSync.ts'), /practiceDays\.importRemote\(scope, snapshot\.practice \|\| \[\]\)/);
