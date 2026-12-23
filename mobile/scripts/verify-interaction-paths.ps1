@@ -41,6 +41,9 @@ try {
   & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs tests/course-level-cards.test.cjs tests/content-download.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Per-course app language (English for English speakers) failed.' }
 
+  & node --test tests/practice-reminders.test.cjs tests/practice-reminders-native.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Practice reminder schedule, permission or layout checks failed.' }
+
   & node tests/lesson-progress.test.cjs (Join-Path $outputDirectory 'lessonProgress.js')
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de puntuación e intentos.' }
 
