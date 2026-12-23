@@ -109,13 +109,13 @@ const courseSource = fs.readFileSync(path.join(mobileRoot, 'src/screens/CourseSc
 const state = [];
 let stateIndex = 0;
 const native = Object.fromEntries(
-  ['ActivityIndicator', 'Image', 'Modal', 'Pressable', 'ScrollView', 'Text', 'View'].map(name => [name, name]),
+  ['ActivityIndicator', 'Image', 'Modal', 'Pressable', 'ScrollView', 'StatusBar', 'Text', 'View'].map(name => [name, name]),
 );
 // Design tokens read as empty values here: this harness checks navigation, not looks.
 const tokens = new Proxy(function () {}, { get: (_target, key) => (key === Symbol.toPrimitive ? () => 0 : tokens), apply: () => tokens });
 const modules = {
   '../theme': tokens,
-  '../ui': { LanguageThemeProvider: 'LanguageThemeProvider', ScenePhoto: 'ScenePhoto', languageScene: () => null, unitPlace: () => null },
+  '../ui': { LanguageThemeProvider: 'LanguageThemeProvider', ScenePhoto: 'ScenePhoto', heroPlacement: () => undefined, languageScene: () => null, unitPlace: () => null },
   react: {
     useCallback: callback => callback,
     useEffect: () => {},
@@ -133,7 +133,7 @@ const modules = {
     StyleSheet: { create: styles => styles, absoluteFill: {} },
     useWindowDimensions: () => ({ width: 360, height: 780, fontScale: 1 }),
   },
-  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
+  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView', useSafeAreaInsets: () => ({ bottom: 0, left: 0, right: 0, top: 24 }) },
   '@expo/vector-icons/MaterialIcons': { default: 'MaterialIcons' },
   'expo-constants': { default: { nativeAppVersion: '1.6.0' } },
   'expo-updates': { channel: 'preview', useUpdates: () => ({ isUpdatePending: false }) },
