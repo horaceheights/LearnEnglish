@@ -33,7 +33,11 @@ function Gate({ children }: Props) {
   const { startHostedAuth } = useHostedAuth();
   const [snapshot, setSnapshot] = useState<AccountSnapshot | null>(null);
   const [error, setError] = useState('');
+  // Opening Clerk's sign-in and loading the account overlap: Clerk activates the session
+  // before startHostedAuth returns. Each keeps its own state, so the end of one never
+  // presents the other, still running, as a failed load.
   const [busy, setBusy] = useState(false);
+  const [restoreFailed, setRestoreFailed] = useState(false);
   const launchHeld = useLaunchHold();
   const [legacyProfile, setLegacyProfile] = useState<LearnerProfile | null>(null);
   const [importing, setImporting] = useState(false);
@@ -46,7 +50,7 @@ function Gate({ children }: Props) {
   const lang = deviceHelpLanguage();
   const restore = useCallback(async () => {
     if (!isSignedIn || !userId) return;
-    setBusy(true); setError('');
+    setRestoreFailed(false); setError('');
     try {
       setAccessTokenProvider(() => tokenProvider.current());
       const next = await getAccountSnapshot();
@@ -66,19 +70,23 @@ function Gate({ children }: Props) {
     } catch (cause) {
       if (identity.current !== userId) return;
       // Cached data is accessible only for Clerk's restored identity, never by name.
-      const raw = await AsyncStorage.getItem(`spanglish-account-v1:${userId}`);
-      if (identity.current !== userId) return;
-      if (raw && !(cause as { status?: number }).status) {
-        const cached = JSON.parse(raw) as AccountSnapshot;
-        await acceptAccountSnapshot(cached);
+      try {
+        const raw = await AsyncStorage.getItem(`spanglish-account-v1:${userId}`);
         if (identity.current !== userId) return;
-        setSnapshot(cached);
-      }
+        if (raw && !(cause as { status?: number }).status) {
+          const cached = JSON.parse(raw) as AccountSnapshot;
+          await acceptAccountSnapshot(cached);
+          if (identity.current !== userId) return;
+          setSnapshot(cached);
+        }
+      } catch { /* Unusable saved data: the retry screen below still opens. */ }
+      if (identity.current !== userId) return;
       setError(cause instanceof Error ? cause.message : ui(lang, 'No pudimos cargar tu cuenta.'));
-    } finally { if (identity.current === userId) setBusy(false); }
+      setRestoreFailed(true);
+    }
   }, [isSignedIn, userId]);
   useEffect(() => {
-    setSnapshot(null); setLegacyProfile(null); setAccountSession(null);
+    setSnapshot(null); setLegacyProfile(null); setAccountSession(null); setRestoreFailed(false);
     setImportError(''); setImporting(false); importPending.current = null;
     if (!isSignedIn) { setAccessTokenProvider(null); return; }
     void restore();
@@ -131,7 +139,8 @@ function Gate({ children }: Props) {
     });
   };
   // The launch screen carries on here, so the cold start is one continuous scene (2026-12-05).
-  if (!isLoaded || (busy && !snapshot)) return <LaunchScreen label={ui(lang, 'Preparando tu cuenta…')} />;
+  // Signed in without an account yet means it is loading, until its load really fails.
+  if (!isLoaded || (!snapshot && (isSignedIn ? !restoreFailed : busy))) return <LaunchScreen label={ui(lang, 'Preparando tu cuenta…')} />;
   if (isSignedIn && snapshot) return <View style={styles.signedIn}>
     {error ? <Pressable accessibilityRole="button" onPress={() => void restore()} style={styles.notice}><AppText color={colors.status.error} variant="label">{ui(lang, '{error} Toca para reintentar.', { error })}</AppText></Pressable> : null}
     <LegacyProgressImportDialog lang={lang} visible={!!legacyProfile} previousName={legacyProfile?.displayName || ''}
