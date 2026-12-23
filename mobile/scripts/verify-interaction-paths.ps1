@@ -50,6 +50,9 @@ try {
   & node --test tests/native-auth-redirect.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Native authentication callbacks must return to the installed app after OTA updates.' }
 
+  & node --test tests/account-gate-restore.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Sign-in must load the account without a false failure screen.' }
+
   & node tests/account-sync.test.cjs (Join-Path $outputDirectory 'accountSyncStore.js')
   if ($LASTEXITCODE -ne 0) { throw 'Account isolation, offline synchronization, and conflict recovery tests failed.' }
 
