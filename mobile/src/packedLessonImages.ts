@@ -2,7 +2,7 @@ import { Asset } from 'expo-asset';
 import { Directory, File, FileMode, Paths } from 'expo-file-system';
 import type { ImageURISource } from 'react-native';
 
-import { storedPackUri } from './courseContent';
+import { keepBundledPack, keptBundledPackUri, pruneBundledPacks, storedPackUri } from './courseContent';
 import packIndex from './generated/bundled-image-packs.json';
 import { LESSON_IMAGE_PACKS } from './lessonImagePacks';
 
@@ -25,20 +25,31 @@ export function preparePackedLessonImages(): Promise<void> {
     const worker = async () => {
       while (next < keys.length) {
         const key = keys[next++];
+        const kept = keptBundledPackUri(key);
+        if (kept) {
+          localPacks.set(key, kept);
+          continue;
+        }
         const asset = await Asset.fromModule(LESSON_IMAGE_PACKS[key]).downloadAsync();
         if (!asset.localUri || !asset.localUri.startsWith('file://')) {
           throw new Error('No se pudieron preparar las imágenes.');
         }
         const file = new File(asset.localUri);
         if (!file.exists || file.size !== packs[key].size) {
+          // Expo remembers a finished copy even after its file is gone; copy again on retry.
+          asset.downloaded = false;
           throw new Error('No se pudieron preparar las imágenes.');
         }
-        localPacks.set(key, file.uri);
+        // Android unpacks embedded assets into the cache, which the system may empty
+        // while the app is open. Packs installed by an update are already permanent.
+        const unpackedToCache = asset.localUri.includes('/ExponentAsset-');
+        localPacks.set(key, (unpackedToCache && keepBundledPack(key, asset.localUri)) || asset.localUri);
       }
     };
     const outcomes = await Promise.allSettled(Array.from({ length: Math.min(4, keys.length) }, worker));
     const failed = outcomes.find(result => result.status === 'rejected');
     if (failed?.status === 'rejected') throw failed.reason;
+    pruneBundledPacks(keys);
   })().catch(error => {
     preparation = null;
     throw error;
