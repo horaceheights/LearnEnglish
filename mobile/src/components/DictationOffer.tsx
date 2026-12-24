@@ -73,6 +73,9 @@ export function DictationOffer({ onStart, onSkip, onDecline, active, width, heig
       <AppText align="center" color={colors.ink.secondary} variant="reading">
         {ui(lang, 'Si tienes libreta y lápiz a la mano, vamos a hacer un dictado.')}
       </AppText>
+      <AppText align="center" color={theme.ink} variant="label">
+        {ui(lang, 'Escribir te ayuda a recordar mucho mejor las palabras. ¡Te recomiendo hacerlo siempre que puedas!')}
+      </AppText>
       <View accessibilityRole="list" style={styles.steps}>
         {steps.map((step, index) => <Animated.View key={step.icon} style={[styles.step, {
           opacity: pops[index], transform: [{ scale: pops[index].interpolate({ inputRange: [0, 1], outputRange: [.6, 1] }) }],

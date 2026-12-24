@@ -152,12 +152,13 @@ test('the squirrel says the invitation aloud in every help language, and the scr
   const invite = read('src/dictation/dictationInvite.ts');
   const { UI_ENGLISH } = load('src/uiText.ts');
   for (const lang of ['es', 'en', 'de', 'fr']) {
-    const asset = `assets/dictation/invite-${lang}-v1.mp3`;
+    const asset = `assets/dictation/invite-${lang}-v2.mp3`;
     assert.ok(invite.includes(`${lang}: require('../../${asset}')`), lang);
     assert.ok(fs.statSync(path.join(mobile, asset)).size > 50_000, `${asset} is a real recording`);
   }
   const offer = read('src/components/DictationOffer.tsx');
   for (const line of ['¡Vamos al siguiente nivel!', 'Si tienes libreta y lápiz a la mano, vamos a hacer un dictado.',
+    'Escribir te ayuda a recordar mucho mejor las palabras. ¡Te recomiendo hacerlo siempre que puedas!',
     'Escucha', 'Escribe', 'Toma una foto', 'Yo califico']) {
     assert.ok(offer.includes(`ui(lang, '${line}')`), line);
     assert.ok(line in UI_ENGLISH, line);
@@ -216,6 +217,59 @@ test('after a round with mistakes the learner can repeat only the lines they mis
   assert.ok(session.includes("ui(lang, 'Repetir la que fallé')"));
   // A one-line round asks for a photo of "the line", never "las 1 frases".
   assert.ok(session.includes("items.length === 1 ? ui(lang, 'Ahora toma una foto de la frase.')"));
+});
+
+test('the guided camera frames only the new lines and lets the learner check them', () => {
+  // User request 2026-12-24: a guided photo that says to focus on the new text.
+  const guided = read('src/components/GuidedDictationCamera.tsx');
+  for (const line of ['Enfoca solo tu frase nueva.', 'Enfoca solo tus {count} frases nuevas.', 'Deja fuera lo que escribiste antes.', 'Sí, revisar', 'Otra foto']) {
+    assert.ok(guided.includes(`ui(lang, '${line}'`), line);
+  }
+  // The photo is cut to the frame, and only the checked cut-out is sent.
+  assert.match(guided, /await cropToFrame\(taken, shape, frame\)/);
+  assert.match(guided, /'Sí, revisar'\)\} onPress=\{\(\) => onPhoto\(photo\.base64\)\}/);
+  // A 4:3 preview shows exactly what the photo holds; other ratios crop the preview on Android.
+  assert.match(guided, /ratio="4:3"/);
+  assert.match(guided, /onMountError=\{onUnavailable\}/);
+  assert.match(guided, /setTimeout\(onUnavailable, START_MS\)/);
+  assert.match(guided, /if \(reduceMotion \|\| photo \|\| !active\)/);
+  const session = read('src/components/DictationSession.tsx');
+  assert.match(session, /if \(!guidedCameraAvailable\(\)\) \{ await phoneCamera\(\); return; \}/);
+  assert.match(session, /<GuidedDictationCamera [^>]*lineCount=\{items\.length\}/);
+  const plugin = require('../app.json').expo.plugins.find(entry => entry[0] === 'expo-camera');
+  assert.equal(plugin[1].barcodeScannerEnabled, false);
+});
+
+test('the cut-out matches the frame on screen, whichever way the photo is saved', () => {
+  const native = present => load('src/dictation/dictationCamera.ts', {
+    '@react-native-async-storage/async-storage': { __esModule: true, default: { getItem: async () => null, setItem: async () => undefined } },
+    expo: { requireOptionalNativeModule: name => (present.includes(name) ? {} : null) },
+    'react-native': { Platform: { OS: 'android', constants: { uiMode: 'normal' } } },
+  });
+  const older = native(['ExponentImagePicker', 'ExpoImageManipulator']);
+  assert.equal(older.dictationCameraAvailable(), true, 'an older build keeps the dictation');
+  assert.equal(older.guidedCameraAvailable(), false);
+  const camera = native(['ExponentImagePicker', 'ExpoImageManipulator', 'ExpoCamera']);
+  assert.equal(camera.guidedCameraAvailable(), true);
+
+  const frame = { width: .9, height: .5 };
+  assert.deepEqual(camera.frameCrop({ width: 3000, height: 4000 }, 3 / 4, frame), { originX: 60, originY: 880, width: 2880, height: 2240 });
+  // Saved a quarter turn from the screen: the same paper, with the sides swapped.
+  assert.deepEqual(camera.frameCrop({ width: 4000, height: 3000 }, 3 / 4, frame), { originX: 880, originY: 60, width: 2240, height: 2880 });
+  // Every round size, both ways round and other photo shapes stay inside the photo.
+  for (const landscape of [false, true]) {
+    let last = 0;
+    for (let count = 1; count <= 5; count++) {
+      const size = camera.dictationFrame(count, landscape);
+      assert.ok(size.height > last && size.height <= .9 && size.width <= .92);
+      last = size.height;
+      for (const photo of [{ width: 3000, height: 4000 }, { width: 4000, height: 3000 }, { width: 2160, height: 3840 }, { width: 3000, height: 3000 }]) {
+        const crop = camera.frameCrop(photo, landscape ? 4 / 3 : 3 / 4, size);
+        assert.ok(crop.originX >= 0 && crop.originY >= 0 && crop.width > 0 && crop.height > 0);
+        assert.ok(crop.originX + crop.width <= photo.width && crop.originY + crop.height <= photo.height);
+      }
+    }
+  }
 });
 
 test('the camera stays optional on Android so Play keeps devices without one', () => {

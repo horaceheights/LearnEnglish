@@ -8,6 +8,9 @@ import { Platform } from 'react-native';
 // dictation is simply not offered without them.
 const pickerInstalled = Boolean(requireOptionalNativeModule('ExponentImagePicker'));
 const manipulatorInstalled = Boolean(requireOptionalNativeModule('ExpoImageManipulator'));
+// expo-camera draws the guided camera inside the app (2026-12-24). Builds made before
+// it keep the phone's own camera app through expo-image-picker.
+const guidedInstalled = Boolean(requireOptionalNativeModule('ExpoCamera'));
 
 // The photo only has to show a line of handwriting: small enough for a quick upload.
 const LONGEST_SIDE = 1280;
@@ -66,4 +69,59 @@ export async function takeDictationPhoto(): Promise<DictationPhoto> {
   const small = await Manipulator.manipulateAsync(asset.uri, [{ resize }],
     { base64: true, compress: JPEG_QUALITY, format: Manipulator.SaveFormat.JPEG });
   return small.base64 ? { base64: small.base64 } : { cancelled: true };
+}
+
+export function guidedCameraAvailable() {
+  return Platform.OS !== 'web' && guidedInstalled && manipulatorInstalled;
+}
+
+/** Loaded only once a build is known to carry it; call it behind guidedCameraAvailable(). */
+export function guidedCamera() {
+  return require('expo-camera') as typeof import('expo-camera');
+}
+
+export async function allowGuidedCamera() {
+  return (await guidedCamera().Camera.requestCameraPermissionsAsync()).granted;
+}
+
+export type DictationFrame = { width: number; height: number };
+export type FramedPhoto = { base64: string; uri: string };
+
+/** The part of the preview the learner fills, taller the more lines they wrote. Always centred. */
+export function dictationFrame(lineCount: number, landscape: boolean): DictationFrame {
+  return landscape ? { width: .9, height: Math.min(.88, .3 + .12 * lineCount) }
+    : { width: .92, height: Math.min(.8, .22 + .115 * lineCount) };
+}
+
+// Letters that touch the frame are kept.
+const FRAME_MARGIN = .03;
+
+/**
+ * Where the on-screen frame falls in the photo. `shape` is the preview's width divided by
+ * its height. A phone held flat over paper may save the photo a quarter turn from the
+ * screen; the frame is centred, so swapping its sides still cuts the same paper.
+ */
+export function frameCrop(photo: { width: number; height: number }, shape: number, frame: DictationFrame) {
+  const turned = (photo.width > photo.height) !== (shape > 1);
+  const boxShape = turned ? 1 / shape : shape;
+  const wide = Math.min(1, (turned ? frame.height : frame.width) + FRAME_MARGIN * 2);
+  const tall = Math.min(1, (turned ? frame.width : frame.height) + FRAME_MARGIN * 2);
+  // The preview shows the middle of the photo when their shapes differ.
+  const seenWidth = Math.min(photo.width, photo.height * boxShape);
+  const seenHeight = Math.min(photo.height, photo.width / boxShape);
+  const width = Math.floor(seenWidth * wide);
+  const height = Math.floor(seenHeight * tall);
+  return { originX: Math.floor((photo.width - width) / 2), originY: Math.floor((photo.height - height) / 2), width, height };
+}
+
+/** Keeps only what was inside the frame, as a small JPEG. */
+export async function cropToFrame(photo: { uri: string; width: number; height: number }, shape: number,
+  frame: DictationFrame): Promise<FramedPhoto> {
+  const Manipulator = require('expo-image-manipulator') as typeof import('expo-image-manipulator');
+  const crop = frameCrop(photo, shape, frame);
+  const resize = crop.width > crop.height ? { width: Math.min(LONGEST_SIDE, crop.width) } : { height: Math.min(LONGEST_SIDE, crop.height) };
+  const small = await Manipulator.manipulateAsync(photo.uri, [{ crop }, { resize }],
+    { base64: true, compress: JPEG_QUALITY, format: Manipulator.SaveFormat.JPEG });
+  if (!small.base64) throw new Error('No photo');
+  return { base64: small.base64, uri: small.uri };
 }
