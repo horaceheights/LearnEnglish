@@ -33,7 +33,7 @@ let backupExcluded = false;
 /** Keeps downloads out of iCloud backup (phase 4 step 5): they can always be
  * downloaded again. Android needs nothing: the Auto Backup rules installed by
  * expo-secure-store back up shared preferences only, never app files. */
-function excludeStoreFromBackup() {
+export function excludeStoreFromBackup() {
   if (backupExcluded) return;
   try {
     backupExcluded = excludeFromBackup(new Directory(Paths.document, ROOT).uri) || !contentBackupExclusionAvailable;

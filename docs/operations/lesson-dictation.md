@@ -5,9 +5,9 @@ Optional step after every lesson (approved 2026-12-03). Product rules live in th
 
 ## Flow
 
-0. The offer plays the squirrel's invitation from `mobile/assets/dictation/invite-<help language>-v1.mp3` (ElevenLabs `eleven_v4`, seed 1101, `[cheerful and encouraging]`, each language's male co-teacher narrator; see `mobile/src/dictation/dictationInvite.ts`). To change the words, record all four languages again with a new `-vN` file name and update the matching `ui()` text.
+0. The offer plays the squirrel's invitation from `mobile/assets/dictation/invite-<help language>-v2.mp3` (ElevenLabs `eleven_v4`, seed 1101, `[cheerful and encouraging]`, each language's male co-teacher narrator; see `mobile/src/dictation/dictationInvite.ts`). To change the words, record all four languages again with a new `-vN` file name and update the matching `ui()` text.
 1. The app picks a round of five taught, recorded lines (`mobile/src/dictation/dictationItems.ts`) and plays them one at a time from the course audio (`Siguiente frase`).
-2. The learner writes each line on paper with its number and, after the fifth, taps `Listo, tomar foto`. The camera opens (`expo-image-picker`); the photo is resized to 1280 px on its longest side as JPEG quality 0.6 (`expo-image-manipulator`).
+2. The learner writes each line on paper with its number and, after the fifth, taps `Listo, tomar foto`. The guided camera opens inside the app (`mobile/src/components/GuidedDictationCamera.tsx`, `expo-camera`), cuts the photo to the frame (`frameCrop` in `mobile/src/dictation/dictationCamera.ts`) and shows the cut-out to check. Builds without `expo-camera` open the phone's camera app (`expo-image-picker`) and send the whole photo. Either way the photo is resized to 1280 px on its longest side as JPEG quality 0.6 (`expo-image-manipulator`).
 3. The app posts `{lesson_id, content_revision, lines: [{slide_id, asset_id}, …], image}` to `POST /api/account/dictation/grade-set` with the learner's Clerk token (`mobile/src/tutorApi.ts`).
 4. The server (`backend/app/lesson_dictation.py`) finds every expected line in canonical content, asks the model only to transcribe each handwritten line, pairs each expected line with the written line most like it (so a skipped, swapped or extra line never shifts the others) and compares the words itself. The result lists the lines in the order sent.
 5. The learner then chooses `Otras 5 frases` (a new round, lines not yet dictated first) or `Continuar` (the lesson's result screen).
@@ -38,4 +38,4 @@ The photo and the transcription are never stored. They only pass through OpenRou
 
 ## Release
 
-The camera modules and the camera permission need a native build. OTA updates to older builds hide the offer, because the modules are looked up optionally. Test on a new Preview build before any Production promotion.
+The camera modules and the camera permission need a native build. OTA updates to older builds hide the offer, because the modules are looked up optionally. The guided camera (`expo-camera`, 2026-12-24) needs a native build made after it; older builds keep the phone's camera app. Test on a new Preview build before any Production promotion.

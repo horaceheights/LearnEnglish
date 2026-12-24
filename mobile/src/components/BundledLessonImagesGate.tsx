@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { keepBundledSounds } from '../bundledSounds';
 import { captureDiagnosticError } from '../diagnostics';
 import { preparePackedLessonImages } from '../packedLessonImages';
 import { deviceHelpLanguage } from '../learnerLanguages';
@@ -12,6 +13,8 @@ export function BundledLessonImagesGate({ children }: { children: ReactNode }) {
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
+    // Never holds the app: a sound that cannot be kept plays as it did before.
+    void keepBundledSounds();
     void preparePackedLessonImages().then(() => {
       if (active) setStatus('ready');
     }).catch(error => {

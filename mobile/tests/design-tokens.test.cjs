@@ -20,6 +20,7 @@ const MIGRATED = [
   'src/components/DictationOffer.tsx',
   'src/components/DictationSession.tsx',
   'src/components/GreetingCycle.tsx',
+  'src/components/GuidedDictationCamera.tsx',
   'src/components/LaunchScreen.tsx',
   'src/components/CourseLevelCards.tsx',
   'src/components/CourseDownloadBanner.tsx',
@@ -96,6 +97,8 @@ const optional = {
   // The dictation camera (2026-12-03): builds without it never see the offer.
   'expo-image-picker': ['src/dictation/dictationCamera.ts', 'ExponentImagePicker'],
   'expo-image-manipulator': ['src/dictation/dictationCamera.ts', 'ExpoImageManipulator'],
+  // The guided camera (2026-12-24): builds without it use the phone's camera app.
+  'expo-camera': ['src/dictation/dictationCamera.ts', 'ExpoCamera'],
   // Practice reminders (2026-12-23): builds without it never see the offer.
   'expo-notifications': ['src/reminders/reminders.ts', 'ExpoNotificationScheduler'],
 };
