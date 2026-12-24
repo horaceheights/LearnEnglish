@@ -128,7 +128,7 @@ async function main() {
   );
   assert.match(
     lessonScreenSource,
-    /setIsComplete\(restoringReview \? false : Boolean\(storedResult \|\| savedRun\?\.completionPending\)\)/,
+    /setIsComplete\(restoringReview \|\| offerRetake \? false : Boolean\(storedResult \|\| savedRun\?\.completionPending\)\)/,
     'A pending offline completion must restore the completion screen, not card one.',
   );
   assert.match(

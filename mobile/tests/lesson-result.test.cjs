@@ -34,7 +34,7 @@ test('a completed lesson asks before a retake; unfinished runs and failed result
   assert.equal(model.shouldOfferRetake(passed,true,true),true,'the saved checkpoint of a finished run still asks');
   assert.equal(model.shouldOfferRetake(passed,false,false),true,'reaching it through Continuar asks too');
   assert.equal(model.shouldOfferRetake(null,false,true),true,'completed on another device or content revision');
-  assert.equal(model.shouldOfferRetake(null,true,true),false,'a retake left halfway resumes');
+  assert.equal(model.shouldOfferRetake(null,true,true),false,'a retake left halfway, or a finished run whose result is not saved yet, is restored');
   assert.equal(model.shouldOfferRetake(null,false,false),false,'a new lesson just starts');
   assert.equal(model.shouldOfferRetake(initial(),true,true),false,'below 80% the result offers retry and error review');
   assert.equal(model.shouldOfferRetake(initial({initialScore:9,missedCards:[],ungradedCards:[9]}),true,true),false,'pending activities stay on the result');
