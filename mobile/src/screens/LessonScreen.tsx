@@ -43,7 +43,8 @@ import {
 } from '../api';
 import { LessonCardView, textAnswerStackNeedsScroll } from '../components/LessonCardView';
 import { LessonResultScreen, LessonGoodbye } from '../components/LessonResultScreen';
-import { courseLessonName, newLessonRunId, nextCourseLesson, previousCourseLesson, recoverLessonCard, remainingReviewCards, type LessonResult } from '../lessonResult';
+import { LessonRetakePrompt } from '../components/LessonRetakePrompt';
+import { courseLessonName, newLessonRunId, nextCourseLesson, previousCourseLesson, recoverLessonCard, remainingReviewCards, shouldOfferRetake, type LessonResult } from '../lessonResult';
 import { lessonResults, syncLocalLessonResults } from '../localLessonResults';
 import canonicalCourse from '../generated/a1-course.json';
 import { courseLessonSequence } from '../previewLessons';
@@ -527,9 +528,11 @@ export function LessonScreen({
     },
     onFinish: stopMissionSound,
   });
-  const isCompletedSectionPicker = !missionExperience
-    && (completedLessonMode === 'prompt' || completedLessonMode === 'sections');
-  const showCompletedJourney = previouslyCompleted && !['standard', 'errors'].includes(completedLessonMode);
+  // Reopening a completed lesson asks before anything plays, missions included (2026-12-24).
+  const isRetakePrompt = completedLessonMode === 'prompt';
+  const isCompletedSectionPicker = isRetakePrompt
+    || (!missionExperience && completedLessonMode === 'sections');
+  const showCompletedJourney = !['standard', 'errors'].includes(completedLessonMode);
 
   const persistResult = useCallback(async (next: LessonResult) => {
     lessonResultRef.current = next;
@@ -601,12 +604,13 @@ export function LessonScreen({
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      confirmLessonExit('previous');
+      if (completedLessonMode === 'prompt') onExit();
+      else confirmLessonExit('previous');
       return true;
     });
 
     return () => subscription.remove();
-  }, [confirmLessonExit]);
+  }, [completedLessonMode, confirmLessonExit, onExit]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextState) => {
@@ -1037,7 +1041,9 @@ export function LessonScreen({
       setLessonResult(storedResult);
       setCelebrateResult(false);
       setReviewQueue(restoringReview ? pendingReview : []);
-      if (storedResult || savedRun) setCompletedLessonMode(restoringReview ? 'errors' : 'standard');
+      const offerRetake = !qaMode && !restoringReview
+        && shouldOfferRetake(storedResult, Boolean(savedRun), previouslyCompleted);
+      setCompletedLessonMode(restoringReview ? 'errors' : offerRetake ? 'prompt' : 'standard');
       const nextCardIndex = restoringReview ? (pendingReview.includes(savedRun!.cardIndex) ? savedRun!.cardIndex : pendingReview[0]) : savedRun?.cardIndex ?? Math.min(
           Math.max(initialCardIndex, 0),
           Math.max(nextLesson.cards.length - 1, 0),
@@ -1055,7 +1061,7 @@ export function LessonScreen({
       setCardIndex(nextCardIndex);
       setMissionKickoffComplete(nextCardIndex > 0 || Boolean(savedRun?.completionPending));
       setFurthestCardIndex(
-        savedRun?.furthestCardIndex ?? (previouslyCompleted ? nextLesson.cards.length - 1 : nextCardIndex),
+        offerRetake ? nextLesson.cards.length - 1 : savedRun?.furthestCardIndex ?? (previouslyCompleted ? nextLesson.cards.length - 1 : nextCardIndex),
       );
       setScore(savedRun?.score ?? 0);
       earnedCardsRef.current = new Set(savedRun?.earnedCards ?? []);
@@ -1066,7 +1072,7 @@ export function LessonScreen({
       setWrongCards(new Set(savedRun?.wrongCards ?? []));
       setCompletedCards(new Set(completedCardsRef.current));
       setSessionId(storedResult?.id || savedRun?.sessionId || newLessonRunId());
-      setIsComplete(restoringReview ? false : Boolean(storedResult || savedRun?.completionPending));
+      setIsComplete(restoringReview || offerRetake ? false : Boolean(storedResult || savedRun?.completionPending));
       setMissionCompletionAcknowledged(Boolean(storedResult));
       // A restored run resumes exactly where it stopped; only a genuine start of
       // the lesson opens with the briefing.
@@ -1201,6 +1207,7 @@ export function LessonScreen({
     lesson?.experience_type === 'mission'
     && cardIndex === 0
     && completedCards.size === 0
+    && !isRetakePrompt
     && !missionKickoffComplete,
   );
   const cardAudio = useLessonAudioReadiness(
@@ -1471,6 +1478,7 @@ export function LessonScreen({
       !isPronunciation
       || !cardAudio.ready
       || isComplete
+      || isCompletedSectionPicker
       || offlinePronunciationPromptedRef.current
     ) return;
 
@@ -1496,7 +1504,7 @@ export function LessonScreen({
       ],
       { cancelable: false },
     );
-  }, [cardAudio.ready, cardIndex, isComplete, isOffline, isPronunciation, onExit]);
+  }, [cardAudio.ready, cardIndex, isComplete, isCompletedSectionPicker, isOffline, isPronunciation, onExit]);
 
   useEffect(() => {
     newVocabularyEmphasis.stopAnimation();
@@ -1786,6 +1794,7 @@ export function LessonScreen({
       || !usesMissionGameSurface
       || isPageTurning
       || showMissionKickoff
+      || isRetakePrompt
       // A clue that starts under the act card is a clue nobody hears.
       || missionChapterBreakHoldsAudio
       || result !== null
@@ -1795,7 +1804,7 @@ export function LessonScreen({
     ) return undefined;
     const timer = setTimeout(() => playMissionCueAt(missionCuePosition.current.card === cardIndex ? missionCuePosition.current.index : 0), 180);
     return () => clearTimeout(timer);
-  }, [cardAudio.ready, cardIndex, currentCard?.mission_game, isAppActive, isPageTurning, missionChapterBreakHoldsAudio, missionExperience, playMissionCueAt, result, showMissionKickoff, usesMissionGameSurface, decisionHelpPaused]);
+  }, [cardAudio.ready, cardIndex, currentCard?.mission_game, isAppActive, isPageTurning, missionChapterBreakHoldsAudio, missionExperience, playMissionCueAt, result, showMissionKickoff, isRetakePrompt, usesMissionGameSurface, decisionHelpPaused]);
 
   const helpVisibleRef = useRef(showHelp);
   helpVisibleRef.current = showHelp || tutor.visible;
@@ -2939,6 +2948,11 @@ export function LessonScreen({
     void clearLessonResume();
   }, [audioPlayer, clearLessonResume, lesson, resetCardState]);
 
+  const showSavedResult = useCallback(() => {
+    setCompletedLessonMode('standard');
+    setIsComplete(true);
+  }, []);
+
   const startErrorReview = useCallback(() => {
     const saved = lessonResultRef.current;
     if (!saved) return;
@@ -3261,6 +3275,17 @@ export function LessonScreen({
         </View>
       </SafeAreaView>
     );
+  }
+
+  if (isRetakePrompt) {
+    return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
+      <LessonRetakePrompt lessonLabel={lessonLocationLabel(lesson)} mission={missionExperience}
+        width={viewportWidth} height={viewportHeight}
+        onRestart={startCompletedLessonFromBeginning}
+        onSections={missionExperience ? undefined : chooseCompletedLessonSections}
+        onResult={lessonResult ? showSavedResult : undefined}
+        onLessons={onExit} />
+    </SafeAreaView>;
   }
 
   if (showMissionKickoff) {
@@ -3911,7 +3936,7 @@ export function LessonScreen({
         {/* Lower right by default (2026-12-14). Wrong-answer feedback sits at the bottom and carries its
             own "Saber más" AI button, so the floating one steps aside until the learner retries. */}
         {tutorContext ? <FloatingTutorButton onPress={openTutor} topInset={usesMissionGameSurface ? tutorMissionInset : wideLandscapePrompt ? tutorPromptInset : 0}
-          visible={isAppActive && !showHelp && !isPageTurning && !(result === 'wrong' && !usesMissionGameSurface) && !isCompletedSectionPicker && !showMissionLandscapeMenu && !missionChapterBreak && !sectionBriefing && completedLessonMode !== 'prompt'} /> : null}
+          visible={isAppActive && !showHelp && !isPageTurning && !(result === 'wrong' && !usesMissionGameSurface) && !isCompletedSectionPicker && !showMissionLandscapeMenu && !missionChapterBreak && !sectionBriefing} /> : null}
       </View>
     </View>
   );
@@ -3981,43 +4006,6 @@ export function LessonScreen({
               <Text style={styles.completedPromptPrimaryText}>{missionExperience ? ui(lang, 'Volver al reto') : ui(lang, 'Volver a la lección')}</Text>
             </Pressable>
           </ScrollView>
-        </View>
-      </Modal>
-      <Modal
-        animationType="fade"
-        onRequestClose={missionExperience ? onExit : chooseCompletedLessonSections}
-        transparent
-        visible={completedLessonMode === 'prompt'}
-      >
-        <View style={styles.completedPromptBackdrop}>
-          <View accessibilityViewIsModal style={styles.completedPromptCard}>
-            <Text accessibilityRole="header" style={styles.completedPromptTitle}>
-              {missionExperience ? ui(lang, 'Misión completada') : ui(lang, 'Lección completada')}
-            </Text>
-            <Text style={styles.completedPromptText}>
-              {missionExperience
-                ? ui(lang, 'Ya restauraste este álbum. ¿Quieres repetir la misión completa?')
-                : ui(lang, 'Ya completaste esta lección. ¿Quieres comenzar desde el principio?')}
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              onPress={startCompletedLessonFromBeginning}
-              style={styles.completedPromptPrimary}
-            >
-              <Text style={styles.completedPromptPrimaryText}>
-                {missionExperience ? ui(lang, 'Repetir la misión') : ui(lang, 'Sí, empezar de nuevo')}
-              </Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              onPress={missionExperience ? onExit : chooseCompletedLessonSections}
-              style={styles.completedPromptSecondary}
-            >
-              <Text style={styles.completedPromptSecondaryText}>
-                {missionExperience ? ui(lang, 'Volver a las lecciones') : ui(lang, 'No, elegir una sección')}
-              </Text>
-            </Pressable>
-          </View>
         </View>
       </Modal>
     </SafeAreaView>
@@ -4100,7 +4088,6 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   completedPromptTitle: { color: '#24333a', fontSize: 25, fontWeight: '900', textAlign: 'center' },
-  completedPromptText: { color: '#526168', fontSize: 16, lineHeight: 23, marginTop: 10, textAlign: 'center' },
   completedPromptPrimary: { alignItems: 'center', backgroundColor: '#23856f', borderRadius: 15, marginTop: 22, minHeight: 54, justifyContent: 'center', paddingHorizontal: 18 },
   completedPromptPrimaryText: { color: '#fff', fontSize: 16, fontWeight: '900', textAlign: 'center' },
   completedPromptSecondary: { alignItems: 'center', borderColor: '#23856f', borderRadius: 15, borderWidth: 2, marginTop: 10, minHeight: 52, justifyContent: 'center', paddingHorizontal: 18 },
