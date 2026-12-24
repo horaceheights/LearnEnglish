@@ -152,7 +152,7 @@ try {
   & node tests/bundled-a1-images.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Falló la comprobación de imágenes A1 incluidas en Preview.' }
 
-  & node --test tests/packed-lesson-images.test.cjs
+  & node --test tests/packed-lesson-images.test.cjs tests/bundled-sounds.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Falló la verificación de imágenes offline empaquetadas.' }
 
   & node tests/lesson-media-semantics.test.cjs

@@ -3,18 +3,32 @@ import { fetch } from 'expo/fetch';
 
 import { courseAudioAssetUrl } from './config';
 import { downloadAudioBytes } from './audioDownload';
+import { excludeStoreFromBackup } from './courseContent';
 import { addDiagnosticBreadcrumb } from './diagnostics';
 import type { CourseAudioAsset, Lesson, LessonCard } from './types';
 
-const LESSON_AUDIO_CACHE_DIRECTORY = new Directory(Paths.cache, 'spanglish-course-audio-v2');
+// Permanent storage, not the system cache: a device short of space empties the cache
+// while a lesson is open, and every card then waited for its audio again (Galaxy Tab
+// S6 Lite, 2026-12-24). Nothing else cleans this folder, so pruneLessonAudio limits it.
+const LESSON_AUDIO_DIRECTORY = new Directory(Paths.document, 'spanglish-content-v1', 'course-audio');
+// Where versions before 2026-12-24 kept clips; one found here is moved, not downloaded again.
+const OLD_LESSON_AUDIO_DIRECTORY = new Directory(Paths.cache, 'spanglish-course-audio-v2');
+// A lesson is about 1.5 to 3 MB, so this keeps the last 20 or more.
+export const LESSON_AUDIO_LIMIT_BYTES = 60 * 1024 * 1024;
+const LESSON_AUDIO_PRUNED_BYTES = 45 * 1024 * 1024;
 const audioDownloadInFlight = new Map<string, Promise<string | null>>();
 
 function audioCacheFile(assetId: string) {
-  return new File(LESSON_AUDIO_CACHE_DIRECTORY, `${encodeURIComponent(assetId)}.mp3`);
+  return new File(LESSON_AUDIO_DIRECTORY, `${encodeURIComponent(assetId)}.mp3`);
 }
 
 function partialAudioCacheFile(assetId: string) {
-  return new File(LESSON_AUDIO_CACHE_DIRECTORY, `${encodeURIComponent(assetId)}.download`);
+  return new File(LESSON_AUDIO_DIRECTORY, `${encodeURIComponent(assetId)}.download`);
+}
+
+function prepareAudioDirectory() {
+  LESSON_AUDIO_DIRECTORY.create({ idempotent: true, intermediates: true });
+  excludeStoreFromBackup();
 }
 
 function existingAudioUri(assetId: string): string | null {
@@ -22,6 +36,12 @@ function existingAudioUri(assetId: string): string | null {
     const file = audioCacheFile(assetId);
     if (file.exists && file.size > 0) return file.uri;
     if (file.exists) file.delete();
+    const old = new File(OLD_LESSON_AUDIO_DIRECTORY, `${encodeURIComponent(assetId)}.mp3`);
+    if (old.exists && old.size > 0) {
+      prepareAudioDirectory();
+      old.moveSync(file, { overwrite: true });
+      return audioCacheFile(assetId).uri;
+    }
   } catch {
     // A cache lookup must never interrupt a lesson.
   }
@@ -56,7 +76,7 @@ export async function cacheCourseAudioAsset(asset: CourseAudioAsset): Promise<st
     const destination = audioCacheFile(asset.id);
     const partialDestination = partialAudioCacheFile(asset.id);
     try {
-      LESSON_AUDIO_CACHE_DIRECTORY.create({ idempotent: true, intermediates: true });
+      prepareAudioDirectory();
       const bytes = await downloadAudioBytes(courseAudioAssetUrl(asset.id), fetch);
       partialDestination.write(bytes);
       await partialDestination.move(destination, { overwrite: true });
@@ -79,6 +99,32 @@ export async function cacheCourseAudioAsset(asset: CourseAudioAsset): Promise<st
 
   audioDownloadInFlight.set(asset.id, download);
   return download;
+}
+
+/** Deletes the longest-stored clips once the folder passes its limit, never the open lesson's. */
+export async function pruneLessonAudio(openLessonAssetIds: string[]) {
+  try {
+    if (!LESSON_AUDIO_DIRECTORY.exists) return;
+    let total = LESSON_AUDIO_DIRECTORY.size ?? 0;
+    if (total <= LESSON_AUDIO_LIMIT_BYTES) return;
+    const inUse = new Set([...openLessonAssetIds, ...audioDownloadInFlight.keys()].map(encodeURIComponent));
+    const stored: { file: File; size: number; storedAt: number }[] = [];
+    let checked = 0;
+    for (const entry of LESSON_AUDIO_DIRECTORY.list()) {
+      // Let the lesson draw between batches: there can be thousands of clips.
+      if (++checked % 100 === 0) await new Promise<void>((resolve) => { setTimeout(resolve, 0); });
+      if (!(entry instanceof File) || inUse.has(entry.name.replace(/\.(mp3|download)$/, ''))) continue;
+      stored.push({ file: entry, size: entry.size, storedAt: entry.lastModified ?? 0 });
+    }
+    stored.sort((a, b) => a.storedAt - b.storedAt);
+    for (const { file, size } of stored) {
+      if (total <= LESSON_AUDIO_PRUNED_BYTES) break;
+      file.delete();
+      total -= size;
+    }
+  } catch (error) {
+    addDiagnosticBreadcrumb('lesson_audio_prune_failed', { reason: error instanceof Error ? error.message : 'unknown' });
+  }
 }
 
 export async function cacheLessonAudio(
@@ -105,5 +151,6 @@ export async function cacheLessonAudio(
 
   const workerCount = Math.min(Math.max(1, concurrency), assets.length);
   await Promise.all(Array.from({ length: workerCount }, worker));
+  await pruneLessonAudio(assets.map((asset) => asset.id));
   return { cached, failed, total: assets.length };
 }

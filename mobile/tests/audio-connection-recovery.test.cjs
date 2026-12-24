@@ -122,22 +122,33 @@ function readinessHarness() {
   const files = new Map();
   let requestCount = 0;
   let fetchResult = deferred();
-  class Directory { constructor() { this.uri = 'cache'; } create() {} }
+  const stamps = new Map();
+  class Directory {
+    constructor(...parts) { this.uri = parts.join('/'); }
+    get exists() { return true; }
+    get size() { return this.list().reduce((total, file) => total + file.size, 0); }
+    create() {}
+    list() { return [...files.keys()].filter(key => key.startsWith(`${this.uri}/`)).map(key => new File(this, key.slice(this.uri.length + 1))); }
+  }
   class File {
     constructor(directory, name) { this.uri = `${directory.uri}/${name}`; }
     get exists() { return files.has(this.uri); }
+    get name() { return this.uri.split('/').at(-1); }
     get size() { return files.get(this.uri)?.length ?? 0; }
+    get lastModified() { return stamps.get(this.uri) ?? 0; }
     write(bytes) { files.set(this.uri, bytes); }
     delete() { files.delete(this.uri); }
     async move(destination) { files.set(destination.uri, files.get(this.uri)); files.delete(this.uri); this.uri = destination.uri; }
+    moveSync(destination) { files.set(destination.uri, files.get(this.uri)); files.delete(this.uri); this.uri = destination.uri; }
   }
   const cache = loadSource('../src/lessonAudioCache.ts', {
-    'expo-file-system': { File, Directory, Paths: { cache: 'cache' } },
+    'expo-file-system': { File, Directory, Paths: { cache: 'cache', document: 'document' } },
     'expo/fetch': { fetch: async () => { requestCount++; return fetchResult.promise; } },
     './config': { courseAudioAssetUrl: id => `https://audio/${id}` },
     './audioDownload': { downloadAudioBytes: (url, fetcher) => download.downloadAudioBytes(url, fetcher, 10) },
+    './courseContent': { excludeStoreFromBackup() {} },
     './diagnostics': { addDiagnosticBreadcrumb() {} },
-  });
+  }, { setTimeout });
   const first = cache.cacheCourseAudioAsset({ id: 'clip' });
   const duplicate = cache.cacheCourseAudioAsset({ id: 'clip' });
   assert.equal(requestCount, 1);
@@ -150,6 +161,29 @@ function readinessHarness() {
   await cache.cacheCourseAudioAsset({ id: 'clip' });
   assert.equal(requestCount, 2, 'A cached clip needs no network.');
   assert.equal([...files.keys()].some(key => key.endsWith('.download')), false);
+
+  // Galaxy Tab S6 Lite, 2026-12-24: Android emptied the cache of a full tablet during a
+  // lesson, so every card showed "Cargando audio…" while its clips downloaded again.
+  for (const key of [...files.keys()]) if (key.startsWith('cache/')) files.delete(key);
+  assert.ok(cache.cachedCourseAudioAssetSource('clip'), 'Clips survive Android emptying the cache.');
+  files.set('cache/spanglish-course-audio-v2/older.mp3', Uint8Array.from([7]));
+  assert.match(cache.cachedCourseAudioAssetSource('older'), /^document\/.*older\.mp3$/, 'A clip of an older version moves over.');
+  assert.equal(files.has('cache/spanglish-course-audio-v2/older.mp3'), false);
+  assert.equal(requestCount, 2, 'Moving a clip needs no download.');
+
+  // Permanent storage is limited: the longest-stored clips go first, never the open lesson's.
+  const store = 'document/spanglish-content-v1/course-audio';
+  const sized = length => ({ length });
+  const mb = 1024 * 1024;
+  files.clear();
+  ['open', 'oldest', 'old', 'recent'].forEach((id, at) => {
+    files.set(`${store}/${id}.mp3`, sized(15 * mb)); stamps.set(`${store}/${id}.mp3`, at + 1);
+  });
+  await cache.pruneLessonAudio(['open']);
+  assert.equal(files.size, 4, 'Nothing is deleted at the limit.');
+  files.set(`${store}/newest.mp3`, sized(1)); stamps.set(`${store}/newest.mp3`, 9);
+  await cache.cacheLessonAudio({ cards: [{ audio_assets: [{ id: 'open' }] }] });
+  assert.deepEqual([...files.keys()].map(key => key.split('/').at(-1)), ['open.mp3', 'recent.mp3', 'newest.mp3']);
 
   let h = readinessHarness();
   h.cache.add('a');
