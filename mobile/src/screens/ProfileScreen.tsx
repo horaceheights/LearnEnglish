@@ -15,10 +15,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { deleteLearnerProfile, saveLearnerProfile } from '../api';
 import { BrandHeader } from '../components/BrandHeader';
+import { ReminderSettingsCard } from '../components/ReminderSettingsCard';
 import { ContentDownloadsPanel } from '../components/ContentDownloadsPanel';
 import { dictationCameraAvailable } from '../dictation/dictationCamera';
 import { dictationPreference } from '../dictation/dictationStore';
 import { ACCOUNT_DELETION_URL, PRIVACY_POLICY_URL } from '../config';
+import type { PracticeReminders } from '../hooks/usePracticeReminders';
 import { persistProfile, profileFromUser } from '../profile';
 import courseCatalogs from '../generated/course-catalogs.json';
 import {
@@ -41,6 +43,8 @@ type Props = {
   lang: UiLanguage;
   /** Saves the learner's languages, help languages and goals. */
   onSaveLanguages: (profile: LearnerProfile) => Promise<void>;
+  /** Practice reminders on this phone; null on a build without notifications. */
+  reminders: PracticeReminders | null;
   onCancel: () => void;
   onSaved: (profile: LearnerProfile) => void;
   onDeleted: () => void;
@@ -49,7 +53,7 @@ type Props = {
 const OFFERS = languageOffers(courseCatalogs as CourseIndexEntry[]);
 const DAY_CHOICES = [1, 2, 3, 4, 5, 6, 7];
 
-export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSaved, onDeleted }: Props) {
+export function ProfileScreen({ profile, lang, onSaveLanguages, reminders, onCancel, onSaved, onDeleted }: Props) {
   const [editingLanguage, setEditingLanguage] = useState<LearnerLanguage | null>(null);
   const [isSavingLanguage, setIsSavingLanguage] = useState(false);
   const [languageError, setLanguageError] = useState('');
@@ -247,6 +251,7 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
               {languagesSection}
               <ContentDownloadsPanel lang={lang} studied={learnerLanguages(profile).map(entry => entry.target)}
                 targets={learnerLanguages(profile).map(entry => entry.target)} />
+              {reminders ? <ReminderSettingsCard lang={lang} reminders={reminders} /> : null}
               {dictationCameraAvailable() && dictationOn !== null ? (
                 <Card style={styles.dictation}>
                   <View style={styles.dictationCopy}>
