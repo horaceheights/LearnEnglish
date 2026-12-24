@@ -1,0 +1,99 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
+
+import { practiceDays } from '../accountSync';
+import { progressScope } from '../accountSession';
+import type { LearnerLanguage } from '../learnerLanguages';
+import { lessonResults } from '../localLessonResults';
+import { localDay, practiceWeek } from '../practiceTime';
+import { defaultReminderSettings, type ReminderSettings } from '../reminders/reminderPlan';
+import {
+  askReminderPermission, cancelReminders, reminderPermission, reminderStore, remindersAvailable, scheduleReminders,
+} from '../reminders/reminders';
+import type { TargetLanguage } from '../uiText';
+
+export type PracticeReminders = {
+  /** What the profile shows; the learner's weekly goal as weekdays until they choose. */
+  settings: ReminderSettings;
+  /** Wanted here but refused in the phone's settings. */
+  blocked: boolean;
+  change: (settings: ReminderSettings) => void;
+};
+
+/**
+ * Keeps the phone's practice reminders in step with the learner (user decision
+ * 2026-12-23). The two weeks ahead are rebuilt whenever the home or the app
+ * returns, today's goal is met, or the language, goal or settings change.
+ */
+export function usePracticeReminders(userId: string | undefined, language: LearnerLanguage | null, atHome: boolean) {
+  const [settings, setSettings] = useState<ReminderSettings | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const [finishedLesson, setFinishedLesson] = useState(false);
+  // The goal may be met a moment before its minutes are stored.
+  const metGoal = useRef('');
+  const stopped = useRef(false);
+  const newest = useRef(0);
+  const { target, help, dailyMinutes, daysPerWeek } = language || {};
+
+  useEffect(() => {
+    if (!userId || !remindersAvailable()) return;
+    let current = true;
+    void reminderStore.load(userId).then(stored => {
+      if (current) { setSettings(stored); setLoaded(true); }
+    });
+    return () => { current = false; };
+  }, [userId]);
+
+  const refresh = useCallback(async () => {
+    if (!userId || !loaded || !language || stopped.current) return;
+    const run = ++newest.current;
+    const entries = await practiceDays.load(progressScope(userId)).catch(() => []);
+    const goalMet = metGoal.current === `${language.target}:${localDay()}` || practiceWeek(entries, language).goalMet;
+    const allowed = await reminderPermission();
+    if (stopped.current || run !== newest.current) return;
+    setBlocked(Boolean(settings?.on) && !allowed);
+    await scheduleReminders(settings, language, goalMet);
+    // The language object is rebuilt on every render; its values decide.
+  }, [userId, loaded, settings, target, help, dailyMinutes, daysPerWeek]);
+
+  useEffect(() => {
+    void refresh();
+    const subscription = AppState.addEventListener('change', state => { if (state === 'active') void refresh(); });
+    return () => subscription.remove();
+  }, [atHome, refresh]);
+
+  // Offered once, on the home, after the first finished lesson.
+  useEffect(() => {
+    if (!userId || !loaded || settings || !atHome) return;
+    let current = true;
+    void lessonResults.list(userId).then(results => { if (current) setFinishedLesson(results.length > 0); }).catch(() => undefined);
+    return () => { current = false; };
+  }, [atHome, loaded, settings, userId]);
+
+  const shown = settings || { ...defaultReminderSettings(daysPerWeek || 5), on: false };
+
+  const change = (next: ReminderSettings) => {
+    if (!userId || !help) return;
+    const turningOn = next.on && !shown.on;
+    void reminderStore.save(userId, next).catch(() => undefined);
+    // The phone's question comes before the new settings schedule anything.
+    if (turningOn) void askReminderPermission(help).then(() => setSettings(next));
+    else setSettings(next);
+  };
+
+  return {
+    offered: loaded && !settings && finishedLesson && atHome && Boolean(language),
+    reminders: loaded ? { settings: shown, blocked, change } satisfies PracticeReminders : null,
+    goalReached: (reached: TargetLanguage) => {
+      metGoal.current = `${reached}:${localDay()}`;
+      void refresh();
+    },
+    /** Signing out keeps the settings for the next sign-in; deleting the profile forgets them. */
+    stop: (forget = false) => {
+      stopped.current = true;
+      void cancelReminders();
+      if (forget && userId) void reminderStore.clear(userId).catch(() => undefined);
+    },
+  };
+}

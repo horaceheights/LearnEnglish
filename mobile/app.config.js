@@ -24,6 +24,8 @@ module.exports = ({ config }) => {
       ...(identifierSuffix ? { bundleIdentifier: `${config.ios.bundleIdentifier}${identifierSuffix}` } : {}),
     },
     plugins: [
+      // Reminders are local, so no push entitlement; must precede expo-notifications (2026-12-23).
+      './plugins/withLocalNotificationsOnly',
       ...(config.plugins || []),
       'expo-video',
       'expo-secure-store',
