@@ -15,12 +15,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getLesson, getLessons } from '../api';
-import { ContentDownloadsPanel } from '../components/ContentDownloadsPanel';
 import {
   captureDiagnosticError,
   isCrashReportingConfigured,
   setDiagnosticContext,
 } from '../diagnostics';
+import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES } from '../learnerLanguages';
 import { isMissionLesson, lessonNavigationGroups } from '../missionExperience';
 import { mergePreviewLessonSummaries, previewCatalogsReady, previewCourseCatalogs } from '../previewLessons';
 import type { Lesson, LessonSummary } from '../types';
@@ -46,7 +46,7 @@ type QaLocation = {
 };
 
 // Dropdown pickers (2026-12-20): one field per level, options in a bottom sheet.
-type MenuId = 'help' | 'course' | 'unit' | 'lesson' | 'group';
+type MenuId = 'help' | 'language' | 'course' | 'unit' | 'lesson' | 'group';
 
 type MenuOption = {
   key: string;
@@ -63,6 +63,8 @@ type VisibleCard = {
   index: number;
 };
 
+const nativeNames: Readonly<Record<string, string>> = LANGUAGE_NATIVE_NAMES;
+const flags: Readonly<Record<string, string>> = LANGUAGE_FLAGS;
 const QA_LOCATION_STORAGE_KEY = 'qa:last-location';
 const CARD_ROW_HEIGHT = 76;
 const CARD_ROW_GAP = 8;
@@ -204,8 +206,18 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
 
   const courses = useMemo(() => [...new Map(lessons.map(lesson => {
     const id = lesson.course_id || lesson.level;
-    return [id, { id, title: previewCourseCatalogs.find(course => course.id === id)?.title || lesson.level }];
+    const catalog = previewCourseCatalogs.find(course => course.id === id);
+    // Language + level pickers (2026-12-24): the level is the course title without its language.
+    const language = catalog?.targetLanguage || 'en';
+    const title = catalog?.title || lesson.level;
+    const level = title.replace(nativeNames[language] || '', '').trim() || title;
+    return [id, { id, language, level, title }];
   })).values()], [lessons]);
+  const selectedLanguage = courses.find(course => course.id === selectedCourseId)?.language || '';
+  const languages = [...new Set(courses.map(course => course.language))];
+  const languageLabel = (language: string) =>
+    `${flags[language] || ''} ${nativeNames[language] || language}`.trim();
+  const levelCourses = courses.filter(course => course.language === selectedLanguage);
   const courseLessons = useMemo(() => lessons.filter(lesson =>
     (lesson.course_id || lesson.level) === selectedCourseId), [lessons, selectedCourseId]);
   const unitGroups = useMemo(() => {
@@ -296,12 +308,26 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
         onPress: () => onHelpLanguageChange?.(choice.id),
       })),
     },
+    language: {
+      title: 'Idioma',
+      options: languages.map(language => ({
+        key: language,
+        label: `Idioma ${nativeNames[language] || language}`,
+        title: languageLabel(language),
+        detail: `${courses.filter(course => course.language === language).length} niveles`,
+        selected: selectedLanguage === language,
+        onPress: () => {
+          const first = courses.find(course => course.language === language);
+          if (first && language !== selectedLanguage) chooseCourse(first.id);
+        },
+      })),
+    },
     course: {
-      title: 'Curso',
-      options: courses.map(course => ({
+      title: 'Nivel',
+      options: levelCourses.map(course => ({
         key: course.id,
         label: `Curso ${course.title}`,
-        title: course.title,
+        title: course.level,
         selected: selectedCourseId === course.id,
         onPress: () => chooseCourse(course.id),
       })),
@@ -393,9 +419,6 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
         </View>
       ) : null}
 
-      {/* Multilingual phase 4 (2026-11-29): QA can fetch every course again from the CDN. */}
-      <ContentDownloadsPanel lang="es" qa studied={['en', 'es', 'de', 'fr']} targets={['en', 'es', 'de', 'fr']} />
-
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: toolsExpanded }}
@@ -415,7 +438,7 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
         <View style={styles.toolsPanel}>
           <Text style={styles.instructionsTitle}>Flujo recomendado</Text>
           <Text style={styles.instructionsText}>
-            Elige curso, unidad, lección, {groupSingular} y tarjeta. Dentro de la lección usa Anterior, Reiniciar,
+            Elige idioma, nivel, unidad, lección, {groupSingular} y tarjeta. Dentro de la lección usa Anterior, Reiniciar,
             Siguiente y Auto para probar cada transición; « y » cambian de lección.
           </Text>
           <View style={styles.reportingPanel}>
@@ -448,8 +471,11 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <View style={styles.navigatorPanel}>
+        {languages.length > 1
+          ? field('language', 'IDIOMA', `${languages.length} idiomas`, languageLabel(selectedLanguage))
+          : null}
         {courses.length > 1
-          ? field('course', 'CURSO', `${courses.length} cursos`, courses.find(course => course.id === selectedCourseId)?.title || '')
+          ? field('course', 'NIVEL', `${levelCourses.length} niveles`, courses.find(course => course.id === selectedCourseId)?.level || '')
           : null}
         {field('unit', '1 · UNIDAD', `${unitGroups.length} unidades`,
           selectedUnitLessons[0] ? `Unidad ${unitNumber(selectedUnitLessons[0])} · ${unitName(selectedUnitLessons[0])}` : '')}
