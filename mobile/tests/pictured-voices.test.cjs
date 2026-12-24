@@ -84,11 +84,13 @@ test('a course that teaches another language never falls back to an English narr
   assert.deepEqual(wrong, []);
 });
 
-test('a written answer to a Listen card repeats the words it plays', () => {
-  // Spanish, French and Italian 7.14 played "Estoy cansado." and marked "Estoy cansada." as right.
+test('the right answer repeats the words the card plays', () => {
+  // Spanish, French and Italian 7.14 played "Estoy cansado." and marked "Estoy cansada." as right;
+  // 3.15 asked for "Esta es nuestra casa." and answered "Esa es nuestra casa.".
   const wrong = [];
   for (const lesson of courses.filter(translated)) for (const card of lesson.cards) {
-    if (card.stage !== 'Listen' || card.mission_game) continue;
+    const sameLine = card.stage === 'Listen' || (card.stage === 'Recognize' && !card.answer_audio_text && !card.audio_turns?.length);
+    if (!sameLine || !card.audio_text || card.mission_game) continue;
     const answer = (card.options || []).find(option => option.id === card.correct_option_id)?.label;
     if (answer && !plain(card.audio_text).includes(plain(answer))) wrong.push(`${lesson.id} ${card.slide_id}: plays "${card.audio_text}", answer "${answer}"`);
   }

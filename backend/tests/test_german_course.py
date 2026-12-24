@@ -9,7 +9,6 @@ from backend.app.data import COURSE_LESSONS
 from backend.app.pronunciation_scoring import _speech_words
 
 ROOT = Path(__file__).resolve().parents[2]
-FIRST_PERSON = re.compile(r"\b(ich|mein|meine|meinen)\b", re.IGNORECASE)
 MASCULINE_ROLES = set("lehrer arzt koch fahrer bauer krankenpfleger kellner polizist künstler sänger arbeiter mechaniker "
                       "mexikaner amerikaner kanadier spanier".split())
 FEMININE_ROLES = {"ärztin", "köchin", "bäuerin"} | {role + "in" for role in MASCULINE_ROLES - {"arzt", "koch", "bauer"}}
@@ -31,46 +30,33 @@ class GermanCourseTests(unittest.TestCase):
         courses = json.loads((ROOT / "backend/courses.json").read_text(encoding="utf-8"))
         self.assertEqual([c["id"] for c in courses if "speechLocale" not in c], ["a1", "a1-plus", "a2"])
 
-    def test_german_narration_alternates_carola_and_the_male_co_teacher_with_german_feedback(self):
+    def test_german_is_read_by_carola_and_the_male_co_teacher_only(self):
         # User decisions 2026-11-18 (Carola) and 2026-11-19 (male co-teacher, alternating
         # within each section like the English teacher and co-teacher).
         self.assertTrue({"de-teacher", "de-co-teacher"} <= NARRATION_SPEAKER_ROLES)
         self.assertEqual(NARRATOR_VOICE_IDS[narrator_for_speaker("de-teacher")], "K75lPKuh15SyVhQC1LrE")
         self.assertEqual(NARRATOR_VOICE_IDS[narrator_for_speaker("de-co-teacher")], "TUKJhQmz3RPYBNAgC5A1")
+        # A strict odd/even alternation gave Ana's lines to the man (user report, 2026-12-24). A line now
+        # follows whoever says it in the photo, and narration follows its English twin;
+        # mobile/tests/pictured-voices.test.cjs checks both. Here: only German voices, both in use.
+        narrators = {"de-teacher", "de-co-teacher"}
         lessons = COURSE_LESSONS["de-a1"].values()
         self.assertTrue(lessons)
-        narrators = {"de-teacher", "de-co-teacher"}
+        used = []
         for lesson in lessons:
             self.assertEqual(lesson.level, "Deutsch A1")
             mission = getattr(lesson, "experience_type", None) == "mission"
-            position = {}
-            for index, card in enumerate(lesson.cards):
-                position[card.stage] = position.get(card.stage, 0) + 1
-                if mission:
-                    # Mission beats alternate by beat; every closing voice-gate question is Carola's.
-                    expected = "de-teacher" if card.stage == "Speak" or index % 2 == 0 else "de-co-teacher"
-                else:
-                    expected = "de-teacher" if position[card.stage] % 2 else "de-co-teacher"
+            for card in lesson.cards:
                 self.assertEqual(card.target_language, "de", (lesson.id, card.slide_id))
-                turns = [*(card.audio_turns or []), *(getattr(card, "answer_audio_turns", None) or [])]
-                if lesson.unit_id not in ("de-a1-unit-1", "de-a1-unit-2") and (
-                        turns or FIRST_PERSON.search(card.audio_text or card.answer_audio_text or "")):
-                    # German Unit 3 (2026-11-21): in a dialogue each speaker keeps a voice of their
-                    # gender, and a first-person line is read by the narrator of the speaker's gender.
-                    self.assertIn(card.audio_speaker, narrators | {None}, (lesson.id, card.slide_id))
-                    self.assertTrue({turn.speaker_role for turn in turns} <= narrators, (lesson.id, card.slide_id))
-                    for asset in card.audio_assets:
-                        if mission and "mission-intro" in asset.id:
-                            continue
-                        self.assertIn(asset.speaker_role, narrators, asset.id)
-                    continue
-                self.assertEqual(card.audio_speaker, expected, (lesson.id, card.slide_id))
+                self.assertIn(card.audio_speaker, narrators | {None}, (lesson.id, card.slide_id))
+                used.append(card.audio_speaker)
                 for asset in card.audio_assets:
-                    if mission and "mission-intro" in asset.id:
-                        # The English briefing is read by the English teacher for the English-speaking learner.
-                        self.assertIn(asset.speaker_role, {"teacher", expected}, asset.id)
-                        continue
-                    self.assertEqual(asset.speaker_role, expected, asset.id)
+                    # The English briefing is read by the English teacher for the English-speaking learner.
+                    briefing = {"teacher"} if mission and "mission-intro" in asset.id else set()
+                    # de-character is Carola as a second pictured woman (7.15).
+                    self.assertIn(asset.speaker_role, narrators | {"de-character"} | briefing, asset.id)
+        for narrator in narrators:
+            self.assertGreater(used.count(narrator) * 3, len(used), narrator)
 
     def test_unit_1_has_fourteen_lessons_ending_in_review_and_mission(self):
         # User approval "Approve, generate", 2026-11-19.
