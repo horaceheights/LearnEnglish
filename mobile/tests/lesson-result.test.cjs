@@ -29,6 +29,16 @@ test('79.9% is never presented as 80% and ungraded speech cannot grant a pass', 
   assert.equal(model.resultSummary(pending).pending,1);
   assert.equal(model.resultSummary(model.recoverLessonCard(pending,9)).percentage,100);
 });
+test('a completed lesson asks before a retake; unfinished runs and failed results do not', () => {
+  const passed = initial({initialScore:8,missedCards:[8,9]});
+  assert.equal(model.shouldOfferRetake(passed,true,true),true,'the saved checkpoint of a finished run still asks');
+  assert.equal(model.shouldOfferRetake(passed,false,false),true,'reaching it through Continuar asks too');
+  assert.equal(model.shouldOfferRetake(null,false,true),true,'completed on another device or content revision');
+  assert.equal(model.shouldOfferRetake(null,true,true),false,'a retake left halfway resumes');
+  assert.equal(model.shouldOfferRetake(null,false,false),false,'a new lesson just starts');
+  assert.equal(model.shouldOfferRetake(initial(),true,true),false,'below 80% the result offers retry and error review');
+  assert.equal(model.shouldOfferRetake(initial({initialScore:9,missedCards:[],ungradedCards:[9]}),true,true),false,'pending activities stay on the result');
+});
 test('restarting and reviewing never revoke a previously earned pass; next lesson crosses units', () => {
   const passed = model.recoverLessonCard(initial(),7);
   const restarted = initial({id:'run-2',initialScore:0,missedCards:Array.from({length:10},(_,i)=>i),completedAt:'2026-09-20T11:00:00.000Z'});

@@ -26,6 +26,7 @@ const MIGRATED = [
   'src/components/LegacyProgressImportDialog.tsx',
   'src/components/LessonPracticeEntry.tsx',
   'src/components/LessonResultScreen.tsx',
+  'src/components/LessonRetakePrompt.tsx',
   'src/components/LessonSectionBriefing.tsx',
   'src/components/LessonTutorSheet.tsx',
   'src/components/MissionCompletion.tsx',
