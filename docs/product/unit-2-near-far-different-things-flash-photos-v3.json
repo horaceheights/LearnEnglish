@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "pack": "unit-2-near-far-different-things-flash-photos",
+  "revision": 3,
+  "output_namespace": "unit-2-lesson-v13",
+  "authorization": "2026-12-20: the user sent a Preview screenshot of Lesson 2.10 (near books and far books under \"These are books.\" / \"Those are books.\") and asked for the fix: \"these and those, this should be one item type and those should be another item type not both books, or both phones etc. please use this same logic to scan around and see which other type mistakes are there and fix them\". Gemini 2.5 Flash is the standing image tool (2026-11-17). Revision 1 sent one request (e01), refused with HTTP 402 RESOURCE_EXHAUSTED because the image credit was empty: no image and no charge. Revision 2 repeats the unchanged prompts once the credit is restored. Revision 2 made 16 photos (US$0.622023); 14 were kept and two were rejected on inspection: e02 put the phone right beside the near book with the finger pointing past it, and e11 moved the pointing hand onto the far books. Revision 3 remakes those two with stricter placement, ceiling US$0.30. Revision 3 is frozen: a changed prompt is a new revision in a new file, and every rejected output is reported with its cost.",
+  "image_settings": {
+    "provider": "google-gemini",
+    "model": "gemini-2.5-flash-image",
+    "aspect_ratio": "3:2",
+    "image_size": "1K",
+    "runtime_size": "1536x1024",
+    "runtime_format": "webp",
+    "n": 1
+  },
+  "production": {
+    "price_per_image_usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+    "planned_images": 2,
+    "expected_cost_usd": "0.08",
+    "requested_ceiling_usd": "0.30",
+    "no_automatic_retries": true,
+    "order": "Two independent remakes."
+  },
+  "shared_prompts": {
+    "edit": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout."
+  },
+  "assets": [
+    {
+      "id": "e02b-that-phone",
+      "order": 1,
+      "lesson": "2.5/2.10",
+      "item": "That is a phone.",
+      "runtime_filename": "a1_photo_u2_that_phone_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_that_phone_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_that_book_v1.webp",
+        "sha256": "fdb1a5393469505b444203caaddcc8abc27f3b76e0e4beedf964dbf77d4f8e4d",
+        "observed_description": "First-person view of an oak dining table: the left hand holds a large green book, and the right index finger points away at a second small green book lying far away at the back of the table."
+      },
+      "prompt": "At the FAR END of the wooden table, in the top third of the photo, lies one small green book, and the right index finger points toward it from a distance. REMOVE that far green book completely and put ONE smartphone at that SAME far spot at the far end of the table, in the top third of the photo: a black phone with a blank dark screen in a bright orange protective case, lying flat, screen up, complete, sharp and in focus, between 8 and 10 percent of the photo width. The phone is far away: it is well beyond the fingertip, with a wide stretch of bare table between the fingertip and the phone, and the finger points at it from a distance without touching it. Nothing new appears in the lower two thirds of the photo: the table right beside the large near book stays bare wood. The large green book in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE book (the near one, held) and exactly ONE phone (the far one). No letters, words, numbers, logos or brand marks anywhere."
+    },
+    {
+      "id": "e11b-these-phones",
+      "order": 2,
+      "lesson": "2.10",
+      "item": "These are phones.",
+      "runtime_filename": "a1_photo_u2_these_phones_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_these_phones_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_these_phones_v1.webp",
+        "sha256": "caf79de33e16bb81192da4e08844043b1498d61169e50ca07af7aa06d7ae60e8",
+        "observed_description": "First-person view of a long oak table: two black phones lie side by side near the camera, the left hand rests beside them and the right index finger points at them, and two small black phones lie far away at the back."
+      },
+      "prompt": "At the FAR END of the long wooden table, in the top third of the photo, lie two small black phones side by side. REMOVE both far phones completely and put exactly TWO identical closed dark-green hardcover books with plain blank cloth covers at that SAME far spot at the far end of the table, in the top third of the photo, lying flat side by side with a small gap between them, complete, sharp and in focus, each between 7 and 9 percent of the photo width. The two books are far away: they lie well beyond and above the right hand, with a wide stretch of bare table between the right fingertip and the books. The right hand does not move and does not point at the books: its index finger keeps pointing DOWN at the two near phones in the foreground, exactly as in the attached photo. The two black phones in the foreground, the left hand beside them and the right hand do NOT change in any way. After the edit the photo shows exactly TWO phones (the near ones) and exactly TWO books (the far ones). No letters, words, numbers, logos or brand marks anywhere."
+    }
+  ]
+}

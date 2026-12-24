@@ -40,7 +40,7 @@ Recent delivery: standard lessons now open with a section briefing and show anot
 
 Recent delivery: the approved Lesson 1.1 Completa progression extends to 28 eligible final-section cards in Lessons 1.2–1.9. Earlier guided completion and out-of-range targets remain intact; installed-device review of the new long-word banks remains part of Preview testing. See `docs/qa/unit-1-completa-rollout.md`.
 
-Deferred after MVP (user decision, 2026-10-19): remove Liam's avatar/conversation review from the app so it does not delay the MVP. Both clients' unit-menu and lesson-result entries are disabled. Preserve the local shoulders-up HTML prototype and Unit 1 POC for a separately approved later phase; no further avatar, conversation or premium-tier expansion belongs to the current MVP. The existing card tutor and ordinary course practice remain unchanged. Historical POC evidence: `docs/qa/liam-unit-1-review.md`; deferral verification: `docs/qa/liam-mvp-deferral.md`. Update 2026-12-01: the user asked for a successor, "Neo", a live lip-synced avatar for premium conversation practice. Only a local comparison of two face providers is approved (`docs/operations/neo-avatar-demo.md`); it is an evaluation, not a learner feature, and the deferral stands for the app.
+Deferred after MVP (user decision, 2026-10-19): remove Liam's avatar/conversation review from the app so it does not delay the MVP. Both clients' unit-menu and lesson-result entries are disabled. Preserve the local shoulders-up HTML prototype and Unit 1 POC for a separately approved later phase; no further avatar, conversation or premium-tier expansion belongs to the current MVP. The existing card tutor and ordinary course practice remain unchanged. Historical POC evidence: `docs/qa/liam-unit-1-review.md`; deferral verification: `docs/qa/liam-mvp-deferral.md`. Update 2026-12-01: the user asked for a successor, "Neo", a live lip-synced avatar for premium conversation practice. Only a local comparison of two face providers is approved (`docs/operations/neo-avatar-demo.md`); it is an evaluation, not a learner feature, and the deferral stands for the app. Update 2026-12-03: the user chose Simli at two conversations a week and approved a QA-only Preview pilot for English A1 Unit 1 (`docs/operations/neo-pilot.md`); learners in Production still see nothing.
 
 ## Engine-first strategy
 
@@ -148,7 +148,8 @@ languages adapt the map afterwards.
 - [x] Course design: spine approved 2026-12-02; all seven unit maps approved 2026-12-03 (114 lessons)
 - [x] A2 pronunciation pass marks (kept at the A1 values) and the regular `-ed` / `-er` / `-est` rule, approved 2026-12-03
 - [ ] Decide the photo timeline for the future (needed before Unit 4)
-- [ ] Register the `a2` course and build Unit 1 (registered with 1.1–1.5; 1.6–1.10 added 2026-12-03; 1.11–1.16 next)
+- [x] Show time on Learn cards: photo timeline for days, memory bubble for years (user design 2026-12-03); Unit 1.1–1.10 retrofitted with no new photo or audio
+- [ ] Register the `a2` course and build Unit 1 (registered with 1.1–1.5; 1.6–1.10 added 2026-12-03; 1.11–1.14 added 2026-12-03; 1.15 review and 1.16 mission next)
 - [ ] Units 2–7
 - [ ] A2+ map, following A2 by lesson number
 
@@ -170,7 +171,8 @@ Ranked after the open A1/A1+ phone tests unless the user re-ranks.
 - [~] Phase 4: per-course content download from the R2 bucket (plan approved 2026-11-29: `docs/planning/multilingual-phase-4-plan.md`; Wi-Fi only, first unit bundled)
 - [~] Phase 5: fill pairs one at a time, starting with German for Spanish speakers, each with a native check (plan: `docs/planning/multilingual-phase-5-plan.md`; translation pipeline + German Units 1–7 Spanish draft 2026-11-30, awaiting native check)
 - [ ] Phase 6: French course `fr-a1`
-- [ ] Phase 7: one native build with per-language payments and practice reminders (rebrand to Neoglot done 2026-11-29; the phone shows the new app name from this build)
+- [~] Practice reminders, ahead of phase 7 (user decision 2026-12-23; plan: `docs/planning/practice-reminders-plan.md`; built for app version 1.10.0, awaiting merge, native build and phone test)
+- [ ] Phase 7: one native build with per-language payments (rebrand to Neoglot done 2026-11-29; the phone shows the new app name from this build)
 
 ---
 
@@ -288,6 +290,18 @@ application code.
 
 ---
 
+## Optional end-of-lesson dictation
+
+User decision 2026-12-03: after every lesson, an optional dictation on paper read by
+the camera. Rules: [guardrails](../product/project-guardrails.md#optional-end-of-lesson-dictation--approved-2026-12-03);
+operations: [`../operations/lesson-dictation.md`](../operations/lesson-dictation.md).
+
+- [x] Offer, three-line session, profile switch and server grading (OpenRouter `google/gemini-3.8-flash`; 2.5 Flash was retired)
+- [ ] New native Preview build with the camera, then the user's phone test (OTA alone never shows it)
+- [ ] Production only after that phone test
+
+---
+
 ## P3 — Learning intelligence and adaptive review
 
 - [ ] Track mastery per vocabulary item
@@ -314,7 +328,7 @@ application code.
 - [ ] Vocabulary and pronunciation mastery milestones
 - [ ] Personal-best celebrations
 - [ ] Progress maps
-- [ ] Optional reminders and weekly summaries
+- [~] Optional reminders and weekly summaries (practice reminders built 2026-12-23, see the multilingual plan above; weekly summaries not started)
 - [ ] Confetti and richer animation for meaningful milestones
 - [ ] Haptics synchronized with success/error feedback
 - [ ] Celebrate mastery of a previously difficult word
@@ -381,7 +395,7 @@ application code.
 - [ ] Responses matched to learner level and confidence
 - [ ] Safe recovery when the learner does not understand
 - [ ] Pronunciation coaching within conversations
-- [ ] Optional animated-avatar conversations (2026-12-01: "Neo", a live lip-synced face, is under local evaluation; see `docs/operations/neo-avatar-demo.md`)
+- [ ] Optional animated-avatar conversations (2026-12-01: "Neo", a live lip-synced face, is under local evaluation; see `docs/operations/neo-avatar-demo.md`; 2026-12-03: QA-only Preview pilot, `docs/operations/neo-pilot.md`) 2026-12-06: the pilot covers Unit 1 of every language course with the demo's photo call (ElevenLabs voice, own face, name greeting).
 
 ### P8 dependency
 

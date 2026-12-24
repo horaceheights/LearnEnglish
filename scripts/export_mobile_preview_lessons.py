@@ -120,6 +120,10 @@ def lesson_images(lesson: object) -> tuple[set[str], set[str]]:
         if timeline:
             # A Learn photo timeline shows all three of its days (2026-11-29).
             paths += [timeline.yesterday, timeline.today, timeline.tomorrow]
+        bubble = getattr(card, "memory_bubble", None)
+        if bubble:
+            # A memory bubble shows its scene and the person today (2026-12-03).
+            paths += [bubble.scene, bubble.person]
         names.update(name for name in map(_image_name, paths) if name)
         option_names.update(name for name in (_image_name(option.image_url) for option in card.options) if name)
     return names, option_names

@@ -24,11 +24,15 @@ module.exports = ({ config }) => {
       ...(identifierSuffix ? { bundleIdentifier: `${config.ios.bundleIdentifier}${identifierSuffix}` } : {}),
     },
     plugins: [
+      // Reminders are local, so no push entitlement; must precede expo-notifications (2026-12-23).
+      './plugins/withLocalNotificationsOnly',
       ...(config.plugins || []),
       'expo-video',
       'expo-secure-store',
       '@clerk/expo',
       '@sentry/react-native',
+      // The dictation camera is optional hardware, so Play keeps camera-less devices (2026-12-07).
+      './plugins/withOptionalCamera',
       [
         'expo-build-properties',
         {

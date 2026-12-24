@@ -54,7 +54,7 @@ export function MissionJourney({
           </Text>
         </View>
         <View style={styles.counter}>
-          <Text style={styles.counterLabel}>RETO</Text>
+          <Text style={styles.counterLabel}>{ui(lang, 'RETO')}</Text>
           <Text style={styles.counterValue}>{step}/{total}</Text>
         </View>
       </View>

@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
-const LISTENING_SQUIRREL = require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png');
+const LISTENING_SQUIRREL = require('../../assets/mascots/soft3d/listening-06.png');
 
 type Props = {
   message: string;
@@ -45,7 +45,7 @@ export function SentenceHelpOverlay({ message, mode, onDismiss, onSuppress }: Pr
           <View style={styles.buttonRow}>
             <Pressable accessibilityRole="button" onPress={onDismiss}
               style={({ pressed }) => [styles.button, pressed ? styles.buttonPressed : null]}>
-              <Text style={styles.buttonText}>Entiendo</Text>
+              <Text style={styles.buttonText}>{ui(lang, 'Entiendo')}</Text>
             </Pressable>
             {!isReminder ? <Pressable accessibilityRole="button" onPress={onSuppress}
               style={({ pressed }) => [styles.button, styles.secondaryButton, pressed ? styles.buttonPressed : null]}>

@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "ed95b41c-de17-4474-ba34-d138b9dd136c",
+  "asset_id": "e13-review-this-bag",
+  "pack_sha256": "bb64026b311453868a1c10a943fab9224d4ddaf9dc9753a5458e0c5e5247f267",
+  "started_at": "2026-12-20T23:08:07.871223+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout.\n\nAgainst the back wall, far away in the upper middle of the photo, stands a low wooden bench with a small rust-orange handbag on top of it and shoes underneath. REMOVE the bench, the handbag on it and the shoes completely, so that the plain wall and tiled floor show there, and put in the same place ONE blue painted wooden chair with a slatted backrest, standing on the tiled floor and facing the camera, complete with its seat and four legs, sharp and in focus, about 20 percent of the photo width, so that it is unmistakably a chair on a small screen. The plant and the basket may stay. The large rust-orange handbag in the foreground, the left hand on it and the right hand with its pointing finger do NOT change in any way. After the edit the photo shows exactly ONE handbag (the near one, held) and exactly ONE chair (the far one), and no bench. No letters, words, numbers, logos or brand marks anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_u2_review_v1_near_bag.webp",
+    "sha256": "a1b9828c0e917cdc2b05946d73bef9251073534f8eb123dfd142a073a8f24c9f"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "218oa4-GBsXRz7IPifDPkA4",
+  "usage": {
+    "promptTokenCount": 611,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1901,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 353
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038883",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 611,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 11.07,
+  "output": "output/imagegen/unit-2-lesson-v12/e13-review-this-bag.png",
+  "sha256": "c05dd4861d6dc1915130b5a0e184c4dc85fb7fa8bbd06a01b703483bf3a349be",
+  "byte_count": 1464445,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

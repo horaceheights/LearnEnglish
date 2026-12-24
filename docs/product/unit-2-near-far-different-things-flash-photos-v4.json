@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "pack": "unit-2-near-far-different-things-flash-photos",
+  "revision": 4,
+  "output_namespace": "unit-2-lesson-v14",
+  "authorization": "2026-12-20: the user sent a Preview screenshot of Lesson 2.10 (near books and far books under \"These are books.\" / \"Those are books.\") and asked for the fix: \"these and those, this should be one item type and those should be another item type not both books, or both phones etc. please use this same logic to scan around and see which other type mistakes are there and fix them\". Gemini 2.5 Flash is the standing image tool (2026-11-17). Revision 1 sent one request (e01), refused with HTTP 402 RESOURCE_EXHAUSTED because the image credit was empty: no image and no charge. Revision 2 repeats the unchanged prompts once the credit is restored. Revision 2 made 16 photos (US$0.622023); 14 were kept and two were rejected on inspection: e02 put the phone right beside the near book with the finger pointing past it, and e11 moved the pointing hand onto the far books. Revision 3 remakes those two with stricter placement. Revision 3 made both remakes (kept). Revision 4 adds the review photo for \"These are bags.\" (bags near and bags far), found while writing the automated check, ceiling US$0.24. Revision 4 is frozen: a changed prompt is a new revision in a new file, and every rejected output is reported with its cost.",
+  "image_settings": {
+    "provider": "google-gemini",
+    "model": "gemini-2.5-flash-image",
+    "aspect_ratio": "3:2",
+    "image_size": "1K",
+    "runtime_size": "1536x1024",
+    "runtime_format": "webp",
+    "n": 1
+  },
+  "production": {
+    "price_per_image_usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+    "planned_images": 1,
+    "expected_cost_usd": "0.04",
+    "requested_ceiling_usd": "0.24",
+    "no_automatic_retries": true,
+    "order": "One photo."
+  },
+  "shared_prompts": {
+    "edit": "Edit the attached photograph; do not make a new one. Change ONLY what is described below. Keep everything else exactly as it is in the attached photo: both forearms and hands, their exact pose and pointing direction, the sleeves, the near thing or things in the foreground, the surface, the room, the light, the colors, the camera angle and the framing. The new far thing must look photographed in this same scene: same perspective, same light, a natural soft shadow under it, natural real-world proportions. Full-bleed 3:2 landscape, the same framing as the attached photo; no frames, padding, captions or watermark. The result must look like one real photograph, NOT a collage or cutout."
+  },
+  "assets": [
+    {
+      "id": "e17-these-bags",
+      "order": 1,
+      "lesson": "2.9",
+      "item": "These are bags.",
+      "runtime_filename": "a1_photo_u2_these_bags_v2.webp",
+      "four_card": false,
+      "shared": [
+        "edit"
+      ],
+      "replaces": "a1_photo_u2_these_bags_v1.webp",
+      "problem": "Both things were the same kind (user report 2026-12-20: THIS/THESE must be one kind of thing and THAT/THOSE another), so the picture did not decide the sentence by itself.",
+      "reference_file": {
+        "path": "Lessons/Lesson1/images/a1_photo_u2_these_bags_v1.webp",
+        "sha256": "dd8611cc572e29644532788f2eafdd81d45bd35ee3738df8faab36fbe441bf24",
+        "observed_description": "First-person view of a long oak table: two grey backpacks lie side by side near the camera, the left hand on one and the right index finger pointing at the other, and two small grey backpacks lie far away at the back."
+      },
+      "prompt": "At the FAR END of the long wooden table, in the top quarter of the photo, lie two small grey backpacks side by side. REMOVE both far backpacks completely and put exactly TWO identical closed dark-green hardcover books with plain blank cloth covers at that SAME far spot at the far end of the table, in the top quarter of the photo, lying flat side by side with a small gap between them, complete, sharp and in focus, each between 7 and 9 percent of the photo width. The two books are far away, well beyond both hands, with a wide stretch of bare table between the hands and the books. The two large grey backpacks in the foreground, the left hand on one of them and the right hand pointing at the other do NOT change in any way. After the edit the photo shows exactly TWO backpacks (the near ones) and exactly TWO books (the far ones). No letters, words, numbers, logos or brand marks anywhere."
+    }
+  ]
+}

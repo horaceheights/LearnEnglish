@@ -30,6 +30,20 @@ assert.doesNotMatch(
   /<View style=\{styles\.lessonList\}>[\s\S]*?lessons\.map/,
   'Engine QA must not restore the old flattened lesson list.',
 );
+// Dropdown pickers (2026-12-20): each level is one field that opens a list, not a grid of squares.
+assert.doesNotMatch(
+  qaSource,
+  /lessonGrid|unitButton|stageButton|helpLanguageChip/,
+  'Engine QA must not restore the button grids; course, unit, lesson and stage are dropdowns.',
+);
+assert.match(
+  qaSource,
+  /<Modal[\s\S]*?onRequestClose=\{\(\) => setOpenMenu\(null\)\}[\s\S]*?activeMenu\?\.options[\s\S]*?setOpenMenu\(null\);\s*option\.onPress\(\);/,
+  'Choosing a dropdown option must close the list and apply the choice; Back must close the list.',
+);
+for (const menu of ['help', 'course', 'unit', 'lesson', 'group']) {
+  assert.match(qaSource, new RegExp(`field\\('${menu}',`), `Engine QA must offer the ${menu} dropdown.`);
+}
 assert.match(qaSource, /1 · UNIDAD/);
 assert.match(qaSource, /2 · LECCIÓN/);
 assert.match(qaSource, /4 · TARJETA/);
@@ -40,7 +54,7 @@ assert.match(
 );
 assert.match(
   qaSource,
-  /const groupSingular = missionExperience \? 'capítulo' : 'etapa';[\s\S]*?3 · \{groupSingular\.toUpperCase\(\)\}[\s\S]*?navigationGroups\.length\} \{groupPlural\}/,
+  /const groupSingular = missionExperience \? 'capítulo' : 'etapa';[\s\S]*?3 · \$\{groupSingular\.toUpperCase\(\)\}[\s\S]*?navigationGroups\.length\} \$\{groupPlural\}/,
   'Engine QA must label and count the third navigation level as chapters for missions and stages otherwise.',
 );
 assert.match(
@@ -95,13 +109,13 @@ const courseSource = fs.readFileSync(path.join(mobileRoot, 'src/screens/CourseSc
 const state = [];
 let stateIndex = 0;
 const native = Object.fromEntries(
-  ['ActivityIndicator', 'Image', 'Modal', 'Pressable', 'ScrollView', 'Text', 'View'].map(name => [name, name]),
+  ['ActivityIndicator', 'Image', 'Modal', 'Pressable', 'ScrollView', 'StatusBar', 'Text', 'View'].map(name => [name, name]),
 );
 // Design tokens read as empty values here: this harness checks navigation, not looks.
 const tokens = new Proxy(function () {}, { get: (_target, key) => (key === Symbol.toPrimitive ? () => 0 : tokens), apply: () => tokens });
 const modules = {
   '../theme': tokens,
-  '../ui': { LanguageThemeProvider: 'LanguageThemeProvider', ScenePhoto: 'ScenePhoto', languageScene: () => null, unitPlace: () => null },
+  '../ui': { LanguageThemeProvider: 'LanguageThemeProvider', ScenePhoto: 'ScenePhoto', heroPlacement: () => undefined, languageScene: () => null, unitPlace: () => null },
   react: {
     useCallback: callback => callback,
     useEffect: () => {},
@@ -119,7 +133,7 @@ const modules = {
     StyleSheet: { create: styles => styles, absoluteFill: {} },
     useWindowDimensions: () => ({ width: 360, height: 780, fontScale: 1 }),
   },
-  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
+  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView', useSafeAreaInsets: () => ({ bottom: 0, left: 0, right: 0, top: 24 }) },
   '@expo/vector-icons/MaterialIcons': { default: 'MaterialIcons' },
   'expo-constants': { default: { nativeAppVersion: '1.6.0' } },
   'expo-updates': { channel: 'preview', useUpdates: () => ({ isUpdatePending: false }) },

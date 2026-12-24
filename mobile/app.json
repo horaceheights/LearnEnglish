@@ -2,7 +2,7 @@
   "expo": {
     "name": "Neoglot",
     "slug": "spanglish",
-    "version": "1.8.0",
+    "version": "1.10.0",
     "scheme": "spanglish",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -11,8 +11,9 @@
       "bundleIdentifier": "com.gorre.spanglish",
       "supportsTablet": false,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "Neoglot usa el micrófono para escuchar y evaluar tu pronunciación.",
-        "ITSAppUsesNonExemptEncryption": false
+        "NSMicrophoneUsageDescription": "Neoglot usa el micrófono para escuchar y evaluar tu pronunciación y para conversar con Neo.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Neoglot usa la cámara solo cuando tú lo pides, para leer tu dictado escrito en papel."
       }
     },
     "android": {
@@ -26,7 +27,8 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -41,6 +43,29 @@
     "plugins": [
       "expo-audio",
       "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#16766f"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#fbf7ef",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Neoglot usa la cámara solo cuando tú lo pides, para leer tu dictado escrito en papel.",
+          "microphonePermission": "Neoglot usa el micrófono para escuchar y evaluar tu pronunciación y para conversar con Neo.",
+          "photosPermission": false
+        }
+      ],
       [
         "@sentry/react-native/expo",
         {

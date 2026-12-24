@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 
-from backend.app.card_audio_assets import asset_index
+from backend.app.card_audio_assets import V4_REPLACEMENT_REVISION_OFFSET, asset_index
 from backend.app.course_audio_registry import load_approved_take_registry, resolve_approved_take
 from backend.app.data import LESSONS
 from backend.app.schemas import CourseAudioAsset
@@ -31,7 +31,13 @@ class BrianToLiamRegistryMigrationTests(unittest.TestCase):
             migration.PINNED_ASSET_ID,
             CourseAudioAsset(**migration.PINNED_ASSET_CONTRACT),
         )
-        cls.valid_ana_asset = cls.current_index[VALID_ANA_ASSET_ID]
+        # The card plays a v4 recording under a new ID since 2026-12-21; the migration
+        # is history, so rebuild the contract it was approved for.
+        current = next(asset for key, asset in cls.current_index.items()
+                       if key.startswith(VALID_ANA_ASSET_ID.rsplit("-", 1)[0] + "-"))
+        cls.valid_ana_asset = current.model_copy(update={
+            "id": VALID_ANA_ASSET_ID, "revision": current.revision % V4_REPLACEMENT_REVISION_OFFSET,
+        })
         cls.real_registry_dir = migration.approved_audio_dir()
         cls.real_registry = load_approved_take_registry()
         cls.source_payload = migration.SOURCE_AUDIO.read_bytes()

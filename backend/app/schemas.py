@@ -84,6 +84,47 @@ class PhotoTimeline(BaseModel):
         return self
 
 
+class MemoryBubble(BaseModel):
+    """A person today remembering (or imagining) a scene from another time.
+
+    User design 2026-12-03 for sentences about long ago or far ahead: the
+    person is small in a lower corner and most of the card is a thought bubble
+    with the scene. A flashback's bubble is on the left with the person at the
+    lower right; a future scene's bubble is on the right with the person at the
+    lower left. The app draws it from two existing photos; ``labels`` says when,
+    in each help language ("hace 20 años").
+    """
+
+    scene: str = Field(min_length=1)
+    person: str = Field(min_length=1)
+    # Where the face is in the person photo (fractions of its width and height)
+    # and how far to zoom in, so the corner circle shows the face.
+    person_focus: tuple[float, float] = (0.5, 0.4)
+    person_zoom: float = Field(default=2.0, ge=1.0, le=5.0)
+    direction: Literal["past", "future"]
+    labels: dict[str, str] = Field(min_length=1)
+
+    @field_validator("person_focus")
+    @classmethod
+    def require_focus_inside_photo(cls, value: tuple[float, float]) -> tuple[float, float]:
+        if not all(0.0 <= part <= 1.0 for part in value):
+            raise ValueError("The face position is a fraction of the photo, from 0 to 1.")
+        return value
+
+    @field_validator("labels")
+    @classmethod
+    def require_help_language_labels(cls, value: dict[str, str]) -> dict[str, str]:
+        if set(value) - HELP_LANGUAGES or not all(text.strip() == text and text for text in value.values()):
+            raise ValueError("A memory bubble label is exact nonblank text in a help language.")
+        return value
+
+    @model_validator(mode="after")
+    def require_two_photos(self):
+        if self.scene == self.person:
+            raise ValueError("The remembered scene and the person today need different photos.")
+        return self
+
+
 class ChoiceOption(HelpTextModel):
     id: str
     image_url: str = ""
@@ -192,6 +233,7 @@ class LessonCard(HelpTextModel):
     clock_cues: list[TeachingClock] = Field(default_factory=list, max_length=4)
     reply_image_timing: Literal["after-prompt"] | None = None
     photo_timeline: PhotoTimeline | None = None
+    memory_bubble: MemoryBubble | None = None
     audio_revision: int = Field(default=1, ge=1)
     answer_audio_revision: int = Field(default=1, ge=1)
     audio_assets: list[CourseAudioAsset] = Field(default_factory=list)
@@ -211,6 +253,8 @@ class LessonCard(HelpTextModel):
             payload.pop("reply_image_timing", None)
         if self.photo_timeline is None:
             payload.pop("photo_timeline", None)
+        if self.memory_bubble is None:
+            payload.pop("memory_bubble", None)
         for name in ("clock_cues", "success_audio_turns"):
             if not getattr(self, name):
                 payload.pop(name, None)
@@ -260,6 +304,21 @@ class LessonCard(HelpTextModel):
             raise ValueError("The Learn photo must be the timeline's focused day.")
         if any(turn.image_url not in days for turn in self.audio_turns):
             raise ValueError("Each spoken turn of a photo timeline shows yesterday or today.")
+        return self
+
+    @model_validator(mode="after")
+    def require_learn_memory_bubble(self):
+        bubble = self.memory_bubble
+        if bubble is None:
+            return self
+        if self.stage != "Learn" or self.interaction_type != "teach" or len(self.options) != 1:
+            raise ValueError("A memory bubble belongs to a Learn card with one photo.")
+        if self.photo_timeline is not None:
+            raise ValueError("A Learn card shows a photo timeline or a memory bubble, not both.")
+        if self.options[0].image_url != bubble.scene:
+            raise ValueError("The Learn photo must be the scene in the memory bubble.")
+        if any(turn.image_url != bubble.scene for turn in self.audio_turns):
+            raise ValueError("Each spoken turn of a memory bubble shows its scene.")
         return self
 
     @model_validator(mode="after")

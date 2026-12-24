@@ -433,6 +433,35 @@ export function assessedPhraseProgress(
   };
 }
 
+/** How long a fully captured phrase must hold before the microphone closes. */
+export const CAPTURED_PHRASE_SETTLE_MS = 1200;
+
+/**
+ * True once every word of the phrase has been captured, whatever follows it.
+ * Azure finalizes (and scores) a segment only after a real silence, so nearby
+ * talking or noise can hold the last word unscored indefinitely. This closes
+ * the microphone only; it never colors a syllable or decides the grade.
+ */
+export function phraseWordsCaptured(
+  referenceText: string,
+  heardText: string,
+  confirmedKeys: Iterable<string> = [],
+): boolean {
+  const slots = referenceSyllables(referenceText);
+  if (!slots.length) return false;
+  if (alignExpectedPhrase(referenceText, heardText).completed) return true;
+  const captured = new Set([
+    ...confirmedKeys,
+    ...liveSyllableEvidence(referenceText, '', heardText).recognizedKeys,
+  ]);
+  return slots.every((slot) => captured.has(slot.key));
+}
+
+/** The settle time outlasts Azure's 700 ms segment silence, so in a quiet room the scored result still decides. */
+export function capturedPhraseSettled(capturedAt: number | null, now: number): boolean {
+  return capturedAt !== null && now - capturedAt >= CAPTURED_PHRASE_SETTLE_MS;
+}
+
 function assessment(value: Record<string, unknown> | undefined) {
   const nested = value?.PronunciationAssessment;
   return (nested && typeof nested === 'object' ? nested : value) as Record<string, unknown> | undefined;

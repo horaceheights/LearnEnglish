@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "2fe81dad-af5a-4ca3-978c-e66184275916",
+  "asset_id": "c09-luis-little-shy",
+  "pack_sha256": "fd746aca1ceaca4b6729286723800ea78c6d0ffeb74539db59789552e0d43ddd",
+  "started_at": "2026-12-04T00:49:00.719346+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThis photo is the scene inside a memory bubble: a moment from the past that a person today remembers. The time must be obvious from the people's ages and clothes alone, with no writing, frame, border, sepia edge or photo-of-a-photo.\n\nImage 1 shows Luis today, as a young man. Create a new photograph of Luis as a little boy of five: the same face shape, dark eyes, medium-brown skin and short black hair, clearly a child of five. At a family birthday party in a bright living room with balloons, he hides behind his mother's legs and holds her skirt with both hands, peeking out shyly at the other children, his cheeks pink. Only his mother's legs and a blue skirt show at the edge of the photo; her face is out of the frame. Two other children play with balloons far behind, out of focus. No writing anywhere.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-q01-135c3f8f772bcbe4.webp",
+    "sha256": "135c3f8f772bcbe472b8cec719eb02318a7d52ce1c7152a94c6952aeb78566c2"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "-g0Sa9GYEIKez7IP39up-Qk",
+  "usage": {
+    "promptTokenCount": 621,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1911,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 363
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038886",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 621,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.19,
+  "output": "output/imagegen/unit-1-lesson-v2611/c09-luis-little-shy.png",
+  "sha256": "4e60e2842bff476ed4f4d3c7260564a7c6f0c4b2e72b0dbb3dce553f3dc6b623",
+  "byte_count": 1263829,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

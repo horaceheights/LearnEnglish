@@ -247,8 +247,18 @@ class WeekdayRecognizeSequenceTests(unittest.TestCase):
         prompts = [asset for card in LESSONS["lesson-4-8-days-and-time"].cards if card.stage == "Recognize"
                    for asset in card.audio_assets if asset.purpose.startswith("prompt")]
         self.assertEqual(len(prompts), 13)
+        # Since 2026-12-21 every line is a v4 recording: still one shared take per voice and line,
+        # and the word takes that were already v4 keep their exact bytes.
+        shared = {}
         for asset in prompts:
-            self.assertEqual(registry["bindings"][asset.id]["take_id"], expected[(asset.speaker_role, asset.text)])
+            take_id = registry["bindings"][asset.id]["take_id"]
+            self.assertEqual("eleven_v4", registry["takes"][take_id]["provenance"]["model_id"])
+            shared.setdefault((asset.speaker_role, asset.text), set()).add(take_id)
+        self.assertEqual(set(expected), set(shared))
+        for key, take_ids in shared.items():
+            self.assertEqual(1, len(take_ids), key)
+            if registry["takes"][expected[key]]["provenance"].get("model_id") == "eleven_v4":
+                self.assertEqual({expected[key]}, take_ids, key)
 
 
 class WeekdayCalendarBoardTests(unittest.TestCase):

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "image_settings": {
+    "provider": "google-gemini",
+    "model": "gemini-2.5-flash-image",
+    "aspect_ratio": "3:2",
+    "image_size": "1K",
+    "runtime_size": "1536x1024",
+    "runtime_format": "webp",
+    "n": 1
+  },
+  "shared_prompts": {
+    "photo": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English, used as a 'listen and find' game scene: the learner hears a sentence and taps the matching subject. Natural everyday photographic detail, natural light and correct perspective; NOT an illustration, 3D render, cartoon, collage or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. Every subject named below must be instantly recognizable on a small phone screen. Do not imitate earlier course photos."
+  },
+  "pack": "unit-2-mission-near-far-different-things-flash-photos",
+  "revision": 1,
+  "output_namespace": "unit-2-mission-v17",
+  "authorization": "2026-12-20: the user asked that this/these and that/those show different kinds of things and that every other place with the same mistake be fixed (\"this should be one item type and those should be another item type not both books, or both phones etc. please use this same logic to scan around and see which other type mistakes are there and fix them\"). Mission 2.15 scene M05 shows books near and far and phones near and far, so it is remade. Gemini 2.5 Flash is the standing image tool. Ceiling US$0.24 for this revision. This revision is frozen: a changed prompt is a new revision in a new file, and every rejected output is reported with its cost.",
+  "production": {
+    "price_per_image_usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing (checked 2026-11-16: Gemini 2.5 Flash Image, about $0.039 per image)",
+    "planned_images": 1,
+    "expected_cost_usd": "0.04",
+    "requested_ceiling_usd": "0.24",
+    "no_automatic_retries": true,
+    "order": "Independent photos in any order. A rejected output is reported with its cost; a redo needs a changed prompt in a new revision file."
+  },
+  "assets": [
+    {
+      "id": "m05-near-far",
+      "order": 1,
+      "lesson": "2.15",
+      "item": "These are books. / This is a bag. / Those are phones. / That is a chair.",
+      "runtime_filename": "a1_u2_meeting_v6_these_those.webp",
+      "four_card": false,
+      "shared": [
+        "photo"
+      ],
+      "replaces": "a1_u2_meeting_v5_these_those.webp",
+      "prompt": "FIRST-PERSON VIEW AT A SMALL WOODEN TABLE IN A SUNNY PARK, seen from the learner's own eyes looking down and slightly forward; green grass around and beyond the table. The table is a plain small square wooden garden table with NO benches attached. There are exactly FOUR groups of things, each large, sharp and well apart from the others:\n(1) NEAR LEFT, on the table edge closest to the camera: exactly TWO identical closed red hardback books lying flat side by side. The learner's LEFT hand rests flat on top of them.\n(2) NEAR RIGHT, on the table edge closest to the camera: exactly ONE blue backpack standing upright. The learner's RIGHT hand holds its top handle.\n(3) FAR LEFT, lying flat on the far half of the table, well beyond the books: exactly TWO identical black smartphones side by side with blank dark screens. Together they are at least 16 percent of the photo width.\n(4) FAR RIGHT, standing on the grass just beyond the far edge of the table, well beyond the backpack: exactly ONE simple wooden chair facing the camera, complete with its backrest, seat and four legs, at least 16 percent of the photo width.\nThe two near groups fill the lower half of the photo and are touched by the hands; the two far groups sit in the upper half and nothing touches them. Clear empty wood or grass separates all four groups and there is free space above each group. Two forearms in plain grey sleeves enter from the bottom edge, each hand with five natural fingers; no other people. Exactly two books, one backpack, two phones and one chair in the whole photo; no other chair, bench, bag, book, phone, cup or object. This is ONE single continuous photograph: NOT a collage, grid or panels. No letters, words, numbers, logos or brand marks anywhere."
+    }
+  ]
+}

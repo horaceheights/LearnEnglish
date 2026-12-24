@@ -5,6 +5,8 @@ import { resultSummary, remainingReviewCards, type LessonResult } from '../lesso
 import { BrandBar } from './BrandHeader';
 import { LessonPracticeEntry } from './LessonPracticeEntry';
 import { practiceAfterLesson } from '../lessonPractice';
+import { NeoPracticeEntry } from './NeoPracticeEntry';
+import { neoAfterLesson } from '../neoPractice';
 import { colors, radii, spacing } from '../theme';
 import type { Lesson, LessonSummary } from '../types';
 import { AppText, Button, Card, Chip, LanguageThemeProvider, ScenePhoto, languageScene, useLanguageTheme, type ButtonVariant } from '../ui';
@@ -12,8 +14,8 @@ import { useMissionSoundEffects } from '../missionSoundEffects';
 import { ui } from '../uiText';
 import { targetLanguageForLesson, useUiLanguage } from '../uiLanguage';
 
-const HAPPY = require('../../assets/mascots/serious/squirrel-professor-celebrating-v1.png');
-const FRIENDLY = require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png');
+const HAPPY = require('../../assets/mascots/soft3d/celebrating.png');
+const FRIENDLY = require('../../assets/mascots/soft3d/listening-06.png');
 export const GOODBYE_MESSAGE = 'Te espero pronto para seguir practicando.';
 const CONFETTI = [colors.status.warning, colors.action[600], colors.status.success];
 
@@ -125,7 +127,8 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
           <Button disabled={actionsDisabled} label={ui(lang, 'Salir')} onPress={onExit} variant="ghost" />
         </View>
         {!summary.pending && lesson && practiceAfterLesson(lesson, catalog) ? <LessonPracticeEntry lesson={lesson} scope={result.userId + ":" + result.id} active={active} disabled={actionsDisabled || offline} onOpen={stopMissionSound} /> : null}
-        {saving ? <ActivityIndicator accessibilityLabel="Guardando progreso" color={colors.teal[600]} /> : null}
+        {!summary.pending && lesson && neoAfterLesson(lesson, catalog) ? <NeoPracticeEntry unitId={neoAfterLesson(lesson, catalog)} disabled={actionsDisabled || offline} onOpen={stopMissionSound} /> : null}
+        {saving ? <ActivityIndicator accessibilityLabel={ui(lang, 'Guardando progreso')} color={colors.teal[600]} /> : null}
         {offline && !saving && !error ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Tu progreso está guardado en este dispositivo. Se sincronizará cuando vuelva la conexión.')}</AppText> : null}
         {result.reviewAvailable === false && !summary.passed ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Este intento anterior no tiene el detalle de errores. Reintenta la lección para activar el repaso.')}</AppText> : null}
         {error ? <View style={styles.actions}><AppText accessibilityRole="alert" align="center" color={colors.status.error}>{error}</AppText>

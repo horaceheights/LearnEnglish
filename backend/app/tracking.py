@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import RowMapping
 
-from .data import ALL_LESSONS as LESSONS
+from .data import ALL_LESSONS as LESSONS, LESSON_COURSES
 
 
 DB_PATH = Path(__file__).resolve().parents[1] / "learnenglish.db"
@@ -977,6 +977,7 @@ def admin_summary() -> dict[str, Any]:
             "id": lesson.id,
             "number": lesson.sub_lesson_id,
             "title": lesson.sub_lesson_title,
+            "course": LESSON_COURSES.get(lesson.id, ""),
         }
         for lesson in LESSONS.values()
         if lesson.sub_lesson_id != "TEST"

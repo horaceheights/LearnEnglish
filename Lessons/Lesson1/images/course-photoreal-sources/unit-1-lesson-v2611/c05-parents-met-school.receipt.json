@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "a9130485-716f-42ec-add2-053a77b1bb70",
+  "asset_id": "c05-parents-met-school",
+  "pack_sha256": "fd746aca1ceaca4b6729286723800ea78c6d0ffeb74539db59789552e0d43ddd",
+  "started_at": "2026-12-04T00:48:19.220766+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nThis photo is the scene inside a memory bubble: a moment from the past that a person today remembers. The time must be obvious from the people's ages and clothes alone, with no writing, frame, border, sepia edge or photo-of-a-photo.\n\nImage 1 shows Ana's mother today, at about fifty. Create a new photograph from 1988, the day she met Ana's father at their secondary school in Mexico, when she was sixteen and he was eighteen. She has the same face, dark eyes and warm light-brown skin, very long dark hair in a ponytail, a white school blouse and a navy skirt, and holds two books against her chest. He is a slim teenage boy with medium-brown skin and short black hair, in a white school shirt and navy trousers, a backpack on one shoulder. In a sunny schoolyard with a pale-yellow school building, they stand face to face and shake hands, smiling shyly, clearly meeting for the first time. Other students far behind, out of focus. The colors look like a 1980s film photograph: warm and slightly faded, with fine grain. Seen from the knees up. No writing.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-f03-683648d631e9c111.webp",
+    "sha256": "683648d631e9c111f9e8a9b3ae1c4dbdad6b002ceffdccb1b775d6450017d56d"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "0A0Sa7qBOsP1z7IP4NCPkAY",
+  "usage": {
+    "promptTokenCount": 681,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1971,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 423
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038904",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 681,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.69,
+  "output": "output/imagegen/unit-1-lesson-v2611/c05-parents-met-school.png",
+  "sha256": "96b9c19027da559e547523d44049d0ce74dbdc6434bf656171b388ac33261a97",
+  "byte_count": 1633833,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

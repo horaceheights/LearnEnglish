@@ -66,12 +66,18 @@ export function lessonHarness(viewport, options = {}) {
       if (id === 'expo-audio') return { RecordingPresets: { HIGH_QUALITY: {} },
         createAudioPlayer: () => { stats.audioPlayers++; return {}; }, createAudioPlaylist: () => ({}), useAudioPlaylistStatus: () => ({}),
         useAudioPlayer: () => ({}), useAudioPlayerStatus: () => ({}), useAudioRecorder: () => ({}), useAudioRecorderState: () => ({}) };
+      // Neo entry: the server says Neo is unavailable here, so it renders nothing.
+      if (id.endsWith('/neoApi')) return { neoStatus: async () => null, neoLink: async () => '' };
       if (id.endsWith('/api') || id.endsWith('/tutorApi') || id.endsWith('/diagnostics') || id.endsWith('/lessonAudioCache') || id.includes('spanglish-speech/src')) return new Proxy({}, { get: () => () => false });
+      if (id === 'expo-updates') return { channel: null };
+      if (id === 'expo-web-browser') return { openBrowserAsync: async () => ({}) };
       if (id === 'expo-video') return { VideoView: 'View', useVideoPlayer: () => ({}) };
       if (id.endsWith('/useReducedMotion')) return { useReducedMotion: () => true };
       if (id.endsWith('/actionVideos')) return { lessonActionVideo: () => null };
       if (id.endsWith('/config')) return { lessonVideoUrl: x => x };
       if (id.endsWith('/OptionMediaImage')) return { OptionMediaImage: () => element('Image', { style: rn.StyleSheet.absoluteFill }) };
+      // The memory bubble (A2, 2026-12-03) crops its person photo itself; its packed-image source is native.
+      if (id.endsWith('/lessonImageSources')) return { lessonOptionImageSource: uri => ({ uri }) };
       if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
       throw Error(`Unmocked native dependency ${id}`);
     } }, { filename: file });
@@ -88,9 +94,9 @@ export function lessonHarness(viewport, options = {}) {
   }
   function render(factory, width, height, preserveState = false) {
     if (!preserveState) states.clear();
-    let records, yogaRoot, config;
+    let records, yogaRoot, config, clips;
     for (let pass = 0; pass < 8; pass++) {
-      dirty = false; updates = []; records = []; config = Yoga.Config.create(); config.setUseWebDefaults(false);
+      dirty = false; updates = []; records = []; clips = []; config = Yoga.Config.create(); config.setUseWebDefaults(false);
       function build(item, address) {
         if (item == null || typeof item === 'boolean') return [];
         if (Array.isArray(item)) return item.flatMap((x, i) => build(x, `${address}/${x?.key ?? i}`));
@@ -102,7 +108,7 @@ export function lessonHarness(viewport, options = {}) {
         if (item.type === 'Fragment') return build(item.props.children, address + '/fragment');
         const props = item.props || {}, node = Yoga.Node.create(config);
         const style = flat(typeof props.style === 'function' ? props.style({ pressed: false }) : props.style);
-        const record = { node, props, style, type: item.type, text: item.type === 'Text' ? textOf(props.children) : '' };
+        const record = { node, props, style, type: item.type, text: item.type === 'Text' ? textOf(props.children) : '', clip: clips.at(-1) };
         records.push(record);
         for (const [key, value] of Object.entries(style)) {
           if (value == null) continue;
@@ -143,7 +149,12 @@ export function lessonHarness(viewport, options = {}) {
           record.textHeight = measured.height; record.fontSize = size; record.textWidth = measured.width;
           return { width: Math.min(limit, measured.width), height: measured.height };
         });
-        else build(props.children, address + '/children').forEach((child, i) => node.insertChild(child, i));
+        else {
+          // overflow: 'hidden' clips descendants on the device (the memory bubble's cropped person photo).
+          if (style.overflow === 'hidden') clips.push(record);
+          build(props.children, address + '/children').forEach((child, i) => node.insertChild(child, i));
+          if (style.overflow === 'hidden') clips.pop();
+        }
         return [node];
       }
       yogaRoot = build(factory(), 'root')[0]; yogaRoot.setWidth(width); yogaRoot.setHeight(height);
@@ -153,6 +164,13 @@ export function lessonHarness(viewport, options = {}) {
         record.measure?.(box.width, Yoga.MEASURE_MODE_EXACTLY, box.height, Yoga.MEASURE_MODE_EXACTLY);
         let parent = record.node.getParent();
         while (parent) { record.box.left += parent.getComputedLeft(); record.box.top += parent.getComputedTop(); parent = parent.getParent(); }
+        if (record.clip && record.type === 'Image') {
+          const c = record.clip.box, b = record.box;
+          const left = Math.max(b.left, c.left), top = Math.max(b.top, c.top);
+          b.width = Math.max(0, Math.min(b.left + b.width, c.left + c.width) - left);
+          b.height = Math.max(0, Math.min(b.top + b.height, c.top + c.height) - top);
+          b.left = left; b.top = top;
+        }
         record.props.onLayout?.({ nativeEvent: { layout: box } });
       }
       yogaRoot.freeRecursive(); config.free();

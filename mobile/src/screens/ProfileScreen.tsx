@@ -7,6 +7,7 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  Switch,
   TextInput,
   View,
 } from 'react-native';
@@ -14,8 +15,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { deleteLearnerProfile, saveLearnerProfile } from '../api';
 import { BrandHeader } from '../components/BrandHeader';
+import { ReminderSettingsCard } from '../components/ReminderSettingsCard';
 import { ContentDownloadsPanel } from '../components/ContentDownloadsPanel';
+import { dictationCameraAvailable } from '../dictation/dictationCamera';
+import { dictationPreference } from '../dictation/dictationStore';
 import { ACCOUNT_DELETION_URL, PRIVACY_POLICY_URL } from '../config';
+import type { PracticeReminders } from '../hooks/usePracticeReminders';
 import { persistProfile, profileFromUser } from '../profile';
 import courseCatalogs from '../generated/course-catalogs.json';
 import {
@@ -38,6 +43,8 @@ type Props = {
   lang: UiLanguage;
   /** Saves the learner's languages, help languages and goals. */
   onSaveLanguages: (profile: LearnerProfile) => Promise<void>;
+  /** Practice reminders on this phone; null on a build without notifications. */
+  reminders: PracticeReminders | null;
   onCancel: () => void;
   onSaved: (profile: LearnerProfile) => void;
   onDeleted: () => void;
@@ -46,7 +53,7 @@ type Props = {
 const OFFERS = languageOffers(courseCatalogs as CourseIndexEntry[]);
 const DAY_CHOICES = [1, 2, 3, 4, 5, 6, 7];
 
-export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSaved, onDeleted }: Props) {
+export function ProfileScreen({ profile, lang, onSaveLanguages, reminders, onCancel, onSaved, onDeleted }: Props) {
   const [editingLanguage, setEditingLanguage] = useState<LearnerLanguage | null>(null);
   const [isSavingLanguage, setIsSavingLanguage] = useState(false);
   const [languageError, setLanguageError] = useState('');
@@ -55,6 +62,16 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState('');
+  const [dictationOn, setDictationOn] = useState<boolean | null>(null);
+  useEffect(() => {
+    let current = true;
+    void dictationPreference.declined(profile.userId || '').then(declined => { if (current) setDictationOn(!declined); });
+    return () => { current = false; };
+  }, [profile.userId]);
+  const toggleDictation = (on: boolean) => {
+    setDictationOn(on);
+    void dictationPreference.setDeclined(profile.userId || '', !on);
+  };
 
   const save = async () => {
     if (!name.trim() || isSaving) return;
@@ -196,6 +213,7 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
           <BrandHeader
             compact
             eyebrow={ui(lang, 'Tu cuenta')}
+            logoLabel={ui(lang, 'Ir a Inicio')}
             onLogoPress={onCancel}
             subtitle={isEditing ? ui(lang, 'Actualiza el nombre asociado con tu progreso.') : ui(lang, 'Consulta tu información de aprendizaje.')}
             title={isEditing ? ui(lang, 'Editar perfil') : ui(lang, 'Mi perfil')}
@@ -233,6 +251,17 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, onCancel, onSave
               {languagesSection}
               <ContentDownloadsPanel lang={lang} studied={learnerLanguages(profile).map(entry => entry.target)}
                 targets={learnerLanguages(profile).map(entry => entry.target)} />
+              {reminders ? <ReminderSettingsCard lang={lang} reminders={reminders} /> : null}
+              {dictationCameraAvailable() && dictationOn !== null ? (
+                <Card style={styles.dictation}>
+                  <View style={styles.dictationCopy}>
+                    <AppText variant="bodyStrong">{ui(lang, 'Dictado al final de la lección')}</AppText>
+                    <AppText color={colors.ink.secondary} variant="caption">{ui(lang, 'Con papel, lápiz y la cámara. No cambia tu puntuación.')}</AppText>
+                  </View>
+                  <Switch accessibilityLabel={ui(lang, 'Dictado al final de la lección')} onValueChange={toggleDictation}
+                    thumbColor={colors.surface.card} trackColor={{ false: colors.line.strong, true: colors.teal[600] }} value={dictationOn} />
+                </Card>
+              ) : null}
               <View style={styles.actions}>
                 <Button label={ui(lang, 'Editar perfil')} onPress={() => setIsEditing(true)} />
                 <Button label={ui(lang, 'Volver al curso')} onPress={onCancel} variant="outline" />
@@ -282,5 +311,7 @@ const styles = StyleSheet.create({
   editor: { gap: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   actions: { gap: spacing.sm, marginTop: spacing.sm },
+  dictation: { alignItems: 'center', flexDirection: 'row', gap: spacing.md },
+  dictationCopy: { flex: 1, gap: spacing.xs },
   legalLinks: { alignItems: 'center' },
 });

@@ -30,6 +30,7 @@ import {
   type CourseAudioVoice,
 } from '../config';
 import type { CourseAudioTurnPlayback } from '../courseAudioSources';
+import { turnSpeaker } from '../speakerBubble';
 import type { TeachingClock } from '../types';
 import {
   addDiagnosticBreadcrumb,
@@ -41,8 +42,10 @@ import { lessonAudioAssetSource, lessonAudioSourceById } from '../lessonAudioCac
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   assessedPhraseProgress,
+  capturedPhraseSettled,
   liveSyllableEvidence,
   paceIndependentAccuracy,
+  phraseWordsCaptured,
   referenceSyllables,
   speechTokens,
 } from '../pronunciationEngine';
@@ -215,23 +218,23 @@ const SPEECH_RECORDING_OPTIONS: RecordingOptions = {
 };
 
 const LISTENING_MASCOT_FRAMES = [
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-01.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-02.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-03.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-04.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-05.png'),
-  require('../../assets/mascots/serious/listening-frames-normalized/listening-06.png'),
+  require('../../assets/mascots/soft3d/listening-01.png'),
+  require('../../assets/mascots/soft3d/listening-02.png'),
+  require('../../assets/mascots/soft3d/listening-03.png'),
+  require('../../assets/mascots/soft3d/listening-04.png'),
+  require('../../assets/mascots/soft3d/listening-05.png'),
+  require('../../assets/mascots/soft3d/listening-06.png'),
 ] as const;
 
 const LISTENING_MASCOT_FRAME_MS = [180, 130, 120, 110, 110] as const;
 
 const GRADING_MASCOT_FRAMES = [
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-01.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-02.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-03.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-04.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-05.png'),
-  require('../../assets/mascots/serious/grading-frames-normalized/grading-06.png'),
+  require('../../assets/mascots/soft3d/grading-01.png'),
+  require('../../assets/mascots/soft3d/grading-02.png'),
+  require('../../assets/mascots/soft3d/grading-03.png'),
+  require('../../assets/mascots/soft3d/grading-04.png'),
+  require('../../assets/mascots/soft3d/grading-05.png'),
+  require('../../assets/mascots/soft3d/grading-06.png'),
 ] as const;
 
 const GRADING_MASCOT_FRAME_MS = [240, 160, 160, 190, 320, 650] as const;
@@ -365,6 +368,7 @@ export function PronunciationPractice({
   const liveProgressComplete = useRef(false);
   const liveMatchedCountRef = useRef(0);
   const liveRecognizedText = useRef('');
+  const phraseCapturedAt = useRef<number | null>(null);
   const scoredSyllableKeysRef = useRef(new Set<string>());
   const phraseCompleteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const successChimePlayed = useRef(false);
@@ -637,6 +641,7 @@ export function PronunciationPractice({
     liveProgressComplete.current = false;
     liveMatchedCountRef.current = 0;
     liveRecognizedText.current = '';
+    phraseCapturedAt.current = null;
     scoredSyllableKeysRef.current.clear();
     if (phraseCompleteTimer.current) clearTimeout(phraseCompleteTimer.current);
     phraseCompleteTimer.current = null;
@@ -1307,6 +1312,7 @@ export function PronunciationPractice({
         liveProgressComplete.current = false;
         liveMatchedCountRef.current = 0;
         liveRecognizedText.current = '';
+        phraseCapturedAt.current = null;
         if (phraseCompleteTimer.current) clearTimeout(phraseCompleteTimer.current);
         phraseCompleteTimer.current = null;
         setLiveLevel(0);
@@ -1399,6 +1405,13 @@ export function PronunciationPractice({
     const progressSubscription = addSpeechListener<SpeechProgressEvent>('onSpeechProgress', (event) => {
       if (!streamingCapture.current || !event.text) return;
       liveRecognizedText.current = event.text;
+      // Background talking keeps Azure's segment open, so the last word may
+      // never be scored. Time the complete phrase from when it was first heard.
+      if (!phraseWordsCaptured(phrase, event.text, scoredSyllableKeysRef.current)) {
+        phraseCapturedAt.current = null;
+      } else if (phraseCapturedAt.current === null) {
+        phraseCapturedAt.current = Date.now();
+      }
       if (!voiceEvidence().strong) return;
       const syllableEvidence = liveSyllableEvidence(phrase, '', event.text);
       const observedTokens = speechTokens(event.text);
@@ -1445,6 +1458,9 @@ export function PronunciationPractice({
         liveMatchedCountRef.current,
       );
       liveMatchedCountRef.current = progress.matchedCount;
+      // A scored segment that is still incomplete ("talk" for "talking") gives
+      // the learner a fresh window to finish the word.
+      if (!progress.completed) phraseCapturedAt.current = null;
       if (!voiceEvidence().strong) {
         liveProgressComplete.current = progress.completed;
         addDiagnosticBreadcrumb('pronunciation_result_waiting_for_voice', {
@@ -1529,6 +1545,13 @@ export function PronunciationPractice({
         if (elapsed >= NO_SPEECH_LISTEN_MS) {
           void finishNativeCapture('no-speech');
         }
+        return;
+      }
+      if (capturedPhraseSettled(phraseCapturedAt.current, now) && voiceEvidence().strong) {
+        addDiagnosticBreadcrumb('pronunciation_captured_phrase_settled', {
+          total_words: expectedTokens.length,
+        });
+        void finishNativeCapture();
         return;
       }
       const quietFor = lastVoiceAt.current ? now - lastVoiceAt.current : 0;
@@ -2088,8 +2111,8 @@ export function PronunciationPractice({
               imageUrl={activeModelTurnImageUrl || imageUrl || ''}
               clockCues={modelSequenceActive ? audioTurns?.[modelPlaylistStatus.currentIndex]?.turn.clock_cues : clockCues}
               speakerRole={modelSequenceActive
-                ? audioTurns?.[modelPlaylistStatus.currentIndex]?.turn.speaker_role
-                : audioTurns?.[0]?.turn.speaker_role ?? speakerRole}
+                ? turnSpeaker(audioTurns?.[modelPlaylistStatus.currentIndex]?.turn, [imageUrl])
+                : turnSpeaker(audioTurns?.[0]?.turn, [imageUrl]) ?? speakerRole}
               speaking={modelSequenceActive ? modelPlaylistStatus.playing : modelStatus.playing}
             />
             {videoName && !reduceMotion ? (
@@ -2106,7 +2129,7 @@ export function PronunciationPractice({
             {missionVoiceGate && passed ? (
               <View pointerEvents="none" style={styles.missionGuestConfirmed}>
                 <Ionicons color="#fff" name="checkmark-circle" size={24} />
-                <Text style={styles.missionGuestConfirmedText}>INVITADO RECIBIDO</Text>
+                <Text style={styles.missionGuestConfirmedText}>{ui(lang, 'INVITADO RECIBIDO')}</Text>
               </View>
             ) : null}
           </LessonMediaFrame>
@@ -2181,7 +2204,7 @@ export function PronunciationPractice({
         {!isLandscape && !missionVoiceGate ? listeningMascot : null}
         <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={[styles.message, { color: statusColor }]}>{message}</Text>
       </View>
-      {attempt > 0 && phase !== 'success' ? <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.attempt}>Intento {attempt + 1}</Text> : null}
+      {attempt > 0 && phase !== 'success' ? <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.attempt}>{ui(lang, 'Intento {number}', { number: attempt + 1 })}</Text> : null}
       {serviceUnavailable ? (
         <View style={styles.offlineActions}>
           <Pressable
@@ -2239,9 +2262,8 @@ export function PronunciationPractice({
             </View>
           </View>
           <View
-            accessibilityLabel={`Resultado: ${finalWordFeedback.map(({ good, token }) => {
-              return `${token}, ${good ? 'bien' : 'necesita mejorar'}`;
-            }).join('. ')}`}
+            accessibilityLabel={ui(lang, 'Resultado: {words}', { words: finalWordFeedback.map(({ good, token }) =>
+              good ? ui(lang, '{word}, bien', { word: token }) : ui(lang, '{word}, necesita mejorar', { word: token })).join('. ') })}
             style={styles.words}
           >
             {finalWordFeedback.map(({ good, token }, index) => {

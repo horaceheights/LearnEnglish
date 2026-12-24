@@ -15,7 +15,9 @@ import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
 import { LessonContentGate } from './src/components/LessonContentGate';
 import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
-import { PlayfulLoading } from './src/components/PlayfulLoading';
+import { ReminderOffer } from './src/components/ReminderOffer';
+import { LaunchScreen, useLaunchHold } from './src/components/LaunchScreen';
+import { rememberLaunchLanguage } from './src/launchSound';
 import {
   addDiagnosticBreadcrumb,
   captureDiagnosticError,
@@ -45,6 +47,7 @@ import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { UiLanguageContext, helpLanguageForLesson, targetLanguageForLesson, type UiLanguage } from './src/uiLanguage';
 import type { TargetLanguage } from './src/uiText';
 import { useConnectivity } from './src/hooks/useConnectivity';
+import { usePracticeReminders } from './src/hooks/usePracticeReminders';
 import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { useAppFonts } from './src/theme/fonts';
@@ -120,6 +123,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   const [profile, setProfile] = useState<LearnerProfile>(accountProfile);
   const [screen, setScreen] = useState<Screen>({ name: 'course' });
   const isRestoring = false;
+  const launchHeld = useLaunchHold();
   const isOffline = useConnectivity();
 
   useEffect(() => {
@@ -139,6 +143,10 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
   }, [accountProfile]);
   const [qaHelpLanguage, setQaHelpLanguage] = useState<UiLanguage | null>(null);
   const activeLanguage = activeLearnerLanguage(profile);
+  // The next cold start says its welcome in the language studied now.
+  useEffect(() => {
+    if (activeLanguage) rememberLaunchLanguage(activeLanguage.target);
+  }, [activeLanguage?.target]);
   // Multilingual phase 4 (2026-11-29): copy the studied languages' packs from the
   // app into the device store once, offline, before the bundle stops carrying them.
   const studiedKey = learnerLanguages(profile).map(entry => entry.target).join(',');
@@ -159,6 +167,9 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     return () => { cancelled = true; subscription.remove(); };
   }, [activeLanguage?.target, activeLanguage?.dailyMinutes, activeLanguage?.daysPerWeek, profile.userId, screen.name]);
 
+  // Practice reminders on this phone (user decision 2026-12-23).
+  const practiceReminders = usePracticeReminders(profile.userId, activeLanguage, screen.name === 'course' && !launchHeld);
+
   // Languages, help language and goal live in the account profile (2026-11-28).
   const saveLanguages = async (nextProfile: LearnerProfile) => {
     const saved = { ...profileFromUser(await saveLearnerProfile(nextProfile)), qaAccess: profile.qaAccess };
@@ -174,11 +185,10 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     }
   }, [screen]);
 
-  if (isRestoring) {
+  // A cold start that is ready early still shows the whole opening (2026-12-05).
+  if (isRestoring || launchHeld) {
     return (
-      <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando Neoglot…" />
-      </SafeAreaView>
+      <LaunchScreen />
     );
   }
 
@@ -241,7 +251,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       <UiLanguageContext.Provider value={lessonHelp}>
       <LanguageThemeProvider target={targetLanguageForLesson(screen.lessonId)}>
       <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
-        lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
+        lang={lessonHelp} onGoalReached={practiceReminders.goalReached} target={lessonTarget} userId={profile.userId}>
       <LessonContentGate key={`gate-${screen.lessonId}`} lang={lessonHelp} lessonId={screen.lessonId}
         onExit={() => setScreen(screen.qaMode ? { name: 'qa' } : { name: 'course' })}>
       <LessonScreen
@@ -274,11 +284,13 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       <ProfileScreen
         lang={activeLanguage.help}
         onSaveLanguages={saveLanguages}
+        reminders={practiceReminders.reminders}
         onCancel={() => setScreen({ name: 'course' })}
         onSaved={(nextProfile) => {
           setProfile(nextProfile);
         }}
         onDeleted={() => {
+          practiceReminders.stop(true);
           void clearLocalProfile();
           void signOut();
           setScreen({ name: 'course' });
@@ -312,6 +324,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       onOpenLanguageMenu={() => setScreen({ name: 'languages' })}
       onHome={() => setScreen({ name: 'course' })}
       onSignOut={() => {
+        practiceReminders.stop();
         void clearLocalProfile();
         void signOut();
         setScreen({ name: 'course' });
@@ -321,6 +334,12 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       onViewProfile={() => setScreen({ name: 'profile' })}
       profile={profile}
     />
+    {practiceReminders.offered && practiceReminders.reminders ? (
+      <LanguageThemeProvider target={activeLanguage.target}>
+        <ReminderOffer initial={practiceReminders.reminders.settings} lang={activeLanguage.help}
+          onChoose={practiceReminders.reminders.change} />
+      </LanguageThemeProvider>
+    ) : null}
     </ScreenTransition>
   );
 }
@@ -367,9 +386,7 @@ function StartupUpdateGate({ children }: { children: ReactNode }) {
 
   if (isCheckingForUpdate) {
     return (
-      <SafeAreaView style={styles.loading}>
-        <PlayfulLoading label="Preparando Neoglot…" />
-      </SafeAreaView>
+      <LaunchScreen />
     );
   }
 
@@ -393,9 +410,7 @@ export default function App() {
             </StartupUpdateGate>
           </AppErrorBoundary>
         ) : (
-          <SafeAreaView style={styles.loading}>
-            <PlayfulLoading label="Preparando Neoglot…" />
-          </SafeAreaView>
+          <LaunchScreen textReady={false} />
         )}
       </View>
     </SafeAreaProvider>
@@ -404,7 +419,6 @@ export default function App() {
 
 const styles = StyleSheet.create({
   appFrame: { backgroundColor: '#fbf7ef', flex: 1 },
-  loading: { alignItems: 'center', backgroundColor: '#fbf7ef', flex: 1, justifyContent: 'center' },
   crashPage: { backgroundColor: '#fbf7ef', flex: 1, justifyContent: 'center', padding: 24 },
   crashPanel: { backgroundColor: '#fff', borderColor: '#e7ded0', borderRadius: 22, borderWidth: 1, padding: 22 },
   crashTitle: { color: '#24333a', fontSize: 22, fontWeight: '900', textAlign: 'center' },

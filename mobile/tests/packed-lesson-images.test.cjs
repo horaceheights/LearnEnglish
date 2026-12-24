@@ -16,10 +16,11 @@ const digest = (bytes, algorithm = 'sha256') => crypto.createHash(algorithm).upd
 // Expo 57 File API (including moveSync changing its receiver's URI).
 const bundled = pack => index.groups[pack.group].bundled;
 
-function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = false, downloaded = true } = {}) {
+function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = false, downloaded = true, unpackToCache = false } = {}) {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'spanglish-image-pack-test-'));
   t.after(() => fs.rmSync(temporary, { recursive: true, force: true }));
-  const stats = { bytesRead: 0, openHandles: 0, writes: 0 };
+  const stats = { bytesRead: 0, openHandles: 0, writes: 0, unpacked: 0 };
+  const breadcrumbs = [];
   const controls = { assetUnavailable, badPack, writeFailure, downloaded };
   class File {
     constructor(...parts) {
@@ -38,6 +39,7 @@ function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = 
       }
       fs.writeFileSync(this.filename, bytes);
     }
+    get name() { return path.basename(this.filename); }
     delete() { fs.unlinkSync(this.filename); }
     moveSync(destination) {
       fs.renameSync(this.filename, destination.filename);
@@ -63,14 +65,23 @@ function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = 
   }
   class Directory extends File {
     create() { fs.mkdirSync(this.filename, { recursive: true }); }
+    list() { return fs.readdirSync(this.filename).map(name => new File(this.filename, name)); }
   }
   const dependencies = {
-    'expo-file-system': { File, Directory, FileMode: { ReadOnly: 'r' }, Paths: { cache: temporary } },
+    'expo-file-system': { File, Directory, FileMode: { ReadOnly: 'r' }, Paths: { cache: path.join(temporary, 'cache'), document: path.join(temporary, 'document') } },
     'expo-asset': {
       Asset: { fromModule: (filename) => ({
         async downloadAsync() {
           assert.ok(filename.startsWith(path.join(mobile, 'assets/lesson-image-packs')), 'only bundled packs may be requested');
           if (controls.assetUnavailable) throw new Error('asset unavailable');
+          if (unpackToCache) {
+            // Android: an asset embedded in the installed app is copied to the cache.
+            const cached = path.join(temporary, 'cache', `ExponentAsset-${path.basename(filename)}`);
+            fs.mkdirSync(path.dirname(cached), { recursive: true });
+            fs.copyFileSync(filename, cached);
+            stats.unpacked++;
+            return { localUri: pathToFileURL(cached).href };
+          }
           // This is an installed update asset, so no network access is needed.
           return { localUri: pathToFileURL(filename).href };
         },
@@ -82,6 +93,11 @@ function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = 
       Object.entries(index.packs).filter(([, pack]) => bundled(pack))
         .map(([key, pack]) => [key, path.join(mobile, 'assets/lesson-image-packs', pack.file)]),
     ) },
+    '../modules/neoglot-content-storage/src': { contentBackupExclusionAvailable: false, excludeFromBackup: () => false },
+    '@react-native-community/netinfo': {},
+    './contentPlan': {},
+    './diagnostics': { addDiagnosticBreadcrumb: name => breadcrumbs.push(name) },
+    './generated/content-index.json': { catalogs: {}, lessons: {} },
     './config': { absoluteMediaUrl: (url) => 'https://cdn.learnspanglish.app' + url },
     // Phase 4 device store: every downloadable pack is downloaded unless a test says otherwise.
     './courseContent': { storedPackUri: key => controls.downloaded && !bundled(index.packs[key])
@@ -101,9 +117,11 @@ function runtime(t, { assetUnavailable = false, badPack = false, writeFailure = 
     }, { filename: relative });
     return exports;
   }
+  const { keepBundledPack, keptBundledPackUri, pruneBundledPacks } = load('src/courseContent.ts');
+  Object.assign(dependencies['./courseContent'], { keepBundledPack, keptBundledPackUri, pruneBundledPacks });
   const service = load('src/packedLessonImages.ts');
   dependencies['./packedLessonImages'] = service;
-  return { service, sources: load('src/lessonImageSources.ts'), temporary, stats, controls };
+  return { service, sources: load('src/lessonImageSources.ts'), temporary, stats, controls, breadcrumbs };
 }
 
 test('every approved still round-trips through its actual pack and production resolver offline', async t => {
@@ -160,7 +178,7 @@ test('option variants retain 3:2 dimensions and cache loss/corruption repair off
   service.packedLessonImageSource(name);
   assert.equal(digest(fs.readFileSync(destination)), entry.sha256);
   assert.ok(!fs.readdirSync(path.dirname(destination)).some(name => name.endsWith('.partial')));
-  fs.rmSync(path.join(temporary, 'spanglish-packed-images-v1'), { recursive: true });
+  fs.rmSync(path.join(temporary, 'cache', 'spanglish-packed-images-v1'), { recursive: true });
   service.packedLessonImageSource(name);
   assert.equal(digest(fs.readFileSync(destination)), entry.sha256);
 });
@@ -175,12 +193,12 @@ test('failed preparation can retry; incomplete/corrupt writes never expose an im
   controls.badPack = true;
   assert.throws(() => service.packedLessonImageSource(name), /verificar/);
   assert.equal(stats.openHandles, 0);
-  assert.deepEqual(fs.readdirSync(path.join(temporary, 'spanglish-packed-images-v1')), []);
+  assert.deepEqual(fs.readdirSync(path.join(temporary, 'cache', 'spanglish-packed-images-v1')), []);
   controls.badPack = false;
   controls.writeFailure = true;
   assert.throws(() => service.packedLessonImageSource(name), /disk full/);
   assert.equal(stats.openHandles, 0);
-  assert.deepEqual(fs.readdirSync(path.join(temporary, 'spanglish-packed-images-v1')), []);
+  assert.deepEqual(fs.readdirSync(path.join(temporary, 'cache', 'spanglish-packed-images-v1')), []);
   controls.writeFailure = false;
   assert.ok(fs.existsSync(fileURLToPath(service.packedLessonImageSource(name).uri)));
 });
@@ -216,4 +234,44 @@ test('a still whose course pack is not downloaded is not ready, and never falls 
   assert.equal(service.packedLessonImageReady(remote), false);
   assert.throws(() => service.packedLessonImageSource(remote), /preparan/);
   assert.equal(service.packedLessonImageReady('not-a-packed-image.webp'), true);
+});
+
+// Tablet crash 2026-12-23: Android emptied the cache during a lesson and the next photo
+// failed with FileNotFoundException on ExponentAsset-*.bin.
+test('photos survive Android emptying the whole cache while a lesson is open', async t => {
+  const { service, temporary, stats, breadcrumbs } = runtime(t, { unpackToCache: true });
+  const core = Object.keys(index.images).filter(name => bundled(index.packs[index.images[name].pack]));
+  const packCount = Object.values(index.packs).filter(bundled).length;
+  const kept = path.join(temporary, 'document', 'spanglish-content-v1', 'bundled-packs');
+  fs.mkdirSync(kept, { recursive: true });
+  fs.writeFileSync(path.join(kept, 'pack-of-an-older-version.bin'), 'old');
+  await service.preparePackedLessonImages();
+  assert.equal(stats.unpacked, packCount);
+  assert.equal(fs.readdirSync(kept).length, packCount, 'every bundled pack is kept and older ones are pruned');
+  assert.deepEqual(fs.readdirSync(path.join(temporary, 'cache')), [], 'packs are moved, so they take no extra space');
+  service.packedLessonImageSource(core[0]);
+  fs.rmSync(path.join(temporary, 'cache'), { recursive: true });
+  for (const name of [core[0], core.at(-1)]) {
+    const bytes = fs.readFileSync(fileURLToPath(service.packedLessonImageSource(name).uri));
+    assert.equal(digest(bytes), index.images[name].sha256);
+  }
+  assert.deepEqual(breadcrumbs, []);
+});
+
+test('a kept pack is reused on the next launch, and one that cannot be kept still opens the app', async t => {
+  const first = runtime(t, { unpackToCache: true });
+  const [key, pack] = Object.entries(index.packs).find(([, entry]) => bundled(entry));
+  const store = path.join(first.temporary, 'document', 'spanglish-content-v1', 'bundled-packs');
+  fs.mkdirSync(store, { recursive: true });
+  fs.copyFileSync(path.join(mobile, 'assets/lesson-image-packs', pack.file), path.join(store, `${pack.sha256}.bin`));
+  await first.service.preparePackedLessonImages();
+  assert.equal(first.stats.unpacked, Object.values(index.packs).filter(bundled).length - 1, `${key} is not unpacked again`);
+
+  const blocked = runtime(t, { unpackToCache: true });
+  fs.mkdirSync(path.join(blocked.temporary, 'document'));
+  fs.writeFileSync(path.join(blocked.temporary, 'document', 'spanglish-content-v1'), 'not a folder');
+  await blocked.service.preparePackedLessonImages();
+  const name = Object.keys(index.images).find(image => bundled(index.packs[index.images[image].pack]));
+  assert.ok(fs.existsSync(fileURLToPath(blocked.service.packedLessonImageSource(name).uri)));
+  assert.ok(blocked.breadcrumbs.includes('bundled_pack_keep_failed'));
 });

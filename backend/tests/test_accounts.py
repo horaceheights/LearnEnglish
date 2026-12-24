@@ -185,6 +185,13 @@ class AccountIntegrationTests(unittest.TestCase):
         self.assertEqual(1, snapshot["results"][0]["initialScore"])
         self.assertEqual(403, self.client.put("/api/lesson-results/run-1", headers=self.headers("bob"), json=initial).status_code)
 
+    def test_only_the_operator_can_reset_a_learner(self):
+        legacy = tracking.create_or_update_user(tracking.UserCreate(display_name="Old learner"))
+        path = f'/api/users/{legacy["id"]}/activity'
+        with patch.object(main, "APP_API_KEY", "app"):
+            self.assertEqual(403, self.client.delete(path, headers={"X-App-Key": "app"}).status_code)
+            self.assertEqual(200, self.client.delete(path, headers={"X-Admin-Key": "operator"}).status_code)
+
     def test_reset_rejects_stale_queue_inside_write_transaction(self):
         user_id = self.alice["user"]["id"]
         self.assertEqual(200, self.client.delete(f"/api/users/{user_id}/activity", headers={"X-Admin-Key": "operator"}).status_code)

@@ -31,3 +31,14 @@ assert.ok(
 );
 
 console.log('Lesson context header checks passed.');
+
+// The unit number is the one after "unit-": a2-unit-1 showed UNIT 2, and every A1+ and other-language
+// unit showed UNIT 1, while the first digit of the course prefix was read (fixed 2026-12-04).
+for (const [file, source] of [['mobile', mobileScreenSource], ['web', webPlayerSource]]) {
+  const body = source.match(/function lessonLocationLabel\(lesson(?:: Lesson)?\)(?:: string)? \{[\s\S]*?\n\}/)[0];
+  assert.ok(body.includes('unit_id?.match(/unit-(\\d+)/)?.[1]'), `${file}: unit number must follow "unit-"`);
+  const unitOf = id => id.match(/unit-(\d+)/)?.[1];
+  for (const [id, number] of [['a2-unit-1', '1'], ['a1plus-unit-4', '4'], ['de-a1-unit-7', '7'], ['es-a1-plus-unit-2', '2'], ['unit-3', '3']]) {
+    assert.equal(unitOf(id), number, `${file}: ${id}`);
+  }
+}

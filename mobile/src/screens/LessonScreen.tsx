@@ -97,7 +97,12 @@ import {
   type SavedLessonRun,
 } from '../lessonResume';
 import { accountCheckpoints, loadAccountCheckpoint, scheduleAccountSync } from '../accountSync';
-import { progressScope } from '../accountSession';
+import { getAccountSession, progressScope } from '../accountSession';
+import { DictationOffer } from '../components/DictationOffer';
+import { DictationSession } from '../components/DictationSession';
+import { dictationCameraAvailable } from '../dictation/dictationCamera';
+import { pickDictationItems, type DictationItem } from '../dictation/dictationItems';
+import { dictationPreference } from '../dictation/dictationStore';
 import { lessonStageColorForCard } from '../lessonStageTheme';
 import { LANGUAGE_FLAGS } from '../learnerLanguages';
 import { useLanguageTheme } from '../ui/LanguageTheme';
@@ -133,7 +138,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { spanishTranslationFor } from '../sentenceTranslations';
 import { replyImageAfterPrompt } from '../lessonTurnImages';
 import { cardClockCues, visibleClockCues } from '../teachingClock';
-import { lineSpeaker } from '../speakerBubble';
+import { clipSpeaker, lineSpeaker } from '../speakerBubble';
 import { learnTranslationText, useLearnTranslationPreview } from '../hooks/useLearnTranslationPreview';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../optionTranslations';
@@ -144,7 +149,7 @@ import type { LearnerProfile, Lesson, LessonCard } from '../types';
 
 const SUCCESS_CHIME = require('../../assets/sfx/person-found-v2.mp3');
 const TRY_AGAIN_CUE = require('../../assets/sfx/try-again-v3.mp3');
-const HEADER_BRAND_LOGO = require('../../assets/neoglot-header-logo.png');
+const HEADER_BRAND_LOGO = require('../../assets/neoglot-logo-trimmed.png');
 const SUCCESS_CHIME_VOLUME = 0.4;
 const TRY_AGAIN_CUE_VOLUME = 0.35;
 void Promise.all([preload(SUCCESS_CHIME), preload(TRY_AGAIN_CUE)]).catch((preloadError) => {
@@ -198,7 +203,8 @@ function fillCompletionPrompt(prompt: string, labels: string[]): string {
 }
 
 function lessonLocationLabel(lesson: Lesson): string {
-  const unitNumber = lesson.unit_id?.match(/\d+/)?.[0]
+  // The number after "unit-": a course prefix such as a2-, a1plus- or de-a1- has digits of its own.
+  const unitNumber = lesson.unit_id?.match(/unit-(\d+)/)?.[1]
     || lesson.unit_title?.match(/Unit\s+(\d+)/i)?.[1]
     || '1';
   const lessonNumber = lesson.sub_lesson_id
@@ -258,9 +264,9 @@ function LessonBrandMark({
       <Image
         accessible={false}
         accessibilityIgnoresInvertColors
-        resizeMode="cover"
+        resizeMode="contain"
         source={HEADER_BRAND_LOGO}
-        style={styles.brandLogoImage}
+        style={[styles.brandLogoImage, centeredWidth ? styles.brandLogoCentered : null]}
       />
     </Pressable>
   );
@@ -417,19 +423,25 @@ export function LessonScreen({
   const [isForegroundActive, setIsAppActive] = useState(AppState.currentState === 'active');
   const [tutorMission, setTutorMission] = useState<TutorMissionFocus | null>(null);
   const missionCuePosition = useRef({ card: -1, index: 0 });
-  // The AI tutor explains English in Spanish, so courses taught in English leave it off.
-  const tutorContext = useMemo(() => lang === 'es' && lesson?.cards[cardIndex]
-    ? tutorCardContext(lesson, lesson.cards[cardIndex], result, selectedIds.length ? selectedIds : selectedId ? [selectedId] : [], tutorMission) : null,
+  // The AI tutor explains in the learner's help language in every course (user decision 2026-12-14).
+  const tutorContext = useMemo(() => lesson?.cards[cardIndex]
+    ? tutorCardContext(lesson, lesson.cards[cardIndex], result, selectedIds.length ? selectedIds : selectedId ? [selectedId] : [], tutorMission, lang) : null,
   [lang, lesson, cardIndex, result, selectedIds, selectedId, tutorMission]);
   const tutor = useLessonTutor(`${profile.userId || 'guest'}:${lessonId}`, tutorContext, askTutor);
   // Use the engine's existing interruption/replay lifecycle for the tutor too.
   const isAppActive = isForegroundActive && !tutor.visible;
   const [isComplete, setIsComplete] = useState(false);
+  const isCompleteRef = useRef(false);
+  isCompleteRef.current = isComplete;
   const [sectionBriefing, setSectionBriefing] = useState<SectionBriefing | null>(null);
   const sectionBriefingRef = useRef<SectionBriefing | null>(null);
   const openingBriefingShownRef = useRef(false);
   const automaticCountdown = useRef(new Animated.Value(0)).current;
   const [missionCompletionAcknowledged, setMissionCompletionAcknowledged] = useState(false);
+  // Optional dictation after the last card (approved 2026-12-03). The result is
+  // already saved when it is offered, so skipping or leaving never changes it.
+  const [dictation, setDictation] = useState<{ phase: 'offer' | 'session'; items: DictationItem[] } | null>(null);
+  const [dictationDeclined, setDictationDeclined] = useState(true);
   const [missionKickoffComplete, setMissionKickoffComplete] = useState(false);
   const [missionKickoffAudioReady, setMissionKickoffAudioReady] = useState(false);
   const [missionInteractionReady, setMissionInteractionReady] = useState(false);
@@ -611,6 +623,7 @@ export function LessonScreen({
   useEffect(() => {
     offlineCompletionNotifiedRef.current = false;
     offlinePronunciationPromptedRef.current = false;
+    setDictation(null);
     setOfflinePronunciationAccepted(false);
   }, [lessonId]);
 
@@ -844,7 +857,7 @@ export function LessonScreen({
       return;
     }
     playAudioSource(lessonAudioAssetSource(asset), mode, variant);
-    setActiveClipSpeaker(asset.speaker_role);
+    setActiveClipSpeaker(clipSpeaker(card, asset.speaker_role, text));
   }, [cardIndex, lesson, playAudioSource]);
 
   const playSuccessChime = useCallback(async () => {
@@ -2106,6 +2119,23 @@ export function LessonScreen({
     });
   }, [startPageTurn]);
 
+  useEffect(() => {
+    let current = true;
+    void dictationPreference.declined(profile.userId || '').then(declined => { if (current) setDictationDeclined(declined); });
+    return () => { current = false; };
+  }, [profile.userId]);
+
+  // Offered only when a full run reaches its last card: not after replaying a
+  // section, reviewing mistakes, signed out, or on a build without a camera.
+  // QA shows it even after `No me interesa` so it can always be tested (2026-12-04).
+  const offerDictation = useCallback(() => {
+    if (!lesson || (dictationDeclined && !qaMode) || completedLessonMode !== 'standard') return;
+    if (!getAccountSession() || !dictationCameraAvailable()) return;
+    const items = pickDictationItems(lesson);
+    // A repeated end-of-lesson advance never restarts a dictation already offered or running.
+    if (items.length) setDictation(current => current ?? { phase: 'offer', items });
+  }, [completedLessonMode, dictationDeclined, lesson, qaMode]);
+
   const advance = useCallback(() => {
     if (!lesson || !cardAudioReadyRef.current) return;
     if (helpVisibleRef.current) {
@@ -2196,6 +2226,7 @@ export function LessonScreen({
     if (cardIndex >= lesson.cards.length - 1) {
       setCelebrateResult(true);
       setIsComplete(true);
+      offerDictation();
       return;
     }
     // A section change shows a briefing instead of turning the page: the change
@@ -2220,6 +2251,7 @@ export function LessonScreen({
     }
     commitAdvance();
   }, [
+    offerDictation,
     cardIndex,
     commitAdvance,
     completedLessonMode,
@@ -2315,6 +2347,10 @@ export function LessonScreen({
 
     if (!appWasInterruptedRef.current) return;
     appWasInterruptedRef.current = false;
+    // A finished lesson has nothing to resume. The dictation camera backgrounds the
+    // app; replaying the last card's advance would finish the lesson again and
+    // reset the dictation to its offer, discarding the photo.
+    if (isCompleteRef.current) return;
     addDiagnosticBreadcrumb('lesson_foregrounded', {
       card_number: cardIndex + 1,
     });
@@ -2887,6 +2923,7 @@ export function LessonScreen({
     setSectionBriefing(null);
     setCompletedLessonMode('standard');
     setMissionCompletionAcknowledged(false);
+    setDictation(null);
     setSessionId(newLessonRunId());
     startedSessionRef.current = '';
     finishedSessionRef.current = false;
@@ -2921,6 +2958,7 @@ export function LessonScreen({
     setMissionChapterBreak(null);
     setMissionKickoffComplete(true);
     setMissionCompletionAcknowledged(true);
+    setDictation(null);
     setCompletedLessonMode('errors');
   }, [clearCardInteractionState]);
 
@@ -3039,11 +3077,13 @@ export function LessonScreen({
     if (nextIndex >= lesson.cards.length) {
       cardTransitioningRef.current = false;
       setIsComplete(true);
+      offerDictation();
       return;
     }
 
     startPageTurn(direction, () => setCardIndex(nextIndex));
   }, [
+    offerDictation,
     cardIndex,
     cardTranslateX,
     canSwipeForward,
@@ -3287,6 +3327,20 @@ export function LessonScreen({
       return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
         <MissionCompletion finalImageUrl={finale.imageUrl} finalPhrase={finale.phrase}
           onContinue={() => setMissionCompletionAcknowledged(true)} presentation={lesson.mission} />
+      </SafeAreaView>;
+    }
+    if (dictation?.phase === 'offer') {
+      return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
+        <DictationOffer active={isForegroundActive} width={viewportWidth} height={viewportHeight}
+          onStart={() => setDictation({ ...dictation, phase: 'session' })}
+          onSkip={() => setDictation(null)}
+          onDecline={() => { setDictation(null); setDictationDeclined(true); void dictationPreference.setDeclined(profile.userId || '', true); }} />
+      </SafeAreaView>;
+    }
+    if (dictation?.phase === 'session') {
+      return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
+        <DictationSession lesson={lesson} items={dictation.items} active={isForegroundActive}
+          width={viewportWidth} height={viewportHeight} onDone={() => setDictation(null)} />
       </SafeAreaView>;
     }
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
@@ -3854,8 +3908,10 @@ export function LessonScreen({
             />
           ) : null}
         </Animated.View>
+        {/* Lower right by default (2026-12-14). Wrong-answer feedback sits at the bottom and carries its
+            own "Saber más" AI button, so the floating one steps aside until the learner retries. */}
         {tutorContext ? <FloatingTutorButton onPress={openTutor} topInset={usesMissionGameSurface ? tutorMissionInset : wideLandscapePrompt ? tutorPromptInset : 0}
-          visible={isAppActive && !showHelp && !isPageTurning && !isCompletedSectionPicker && !showMissionLandscapeMenu && !missionChapterBreak && !sectionBriefing && completedLessonMode !== 'prompt'} /> : null}
+          visible={isAppActive && !showHelp && !isPageTurning && !(result === 'wrong' && !usesMissionGameSurface) && !isCompletedSectionPicker && !showMissionLandscapeMenu && !missionChapterBreak && !sectionBriefing && completedLessonMode !== 'prompt'} /> : null}
       </View>
     </View>
   );
@@ -4087,7 +4143,10 @@ const styles = StyleSheet.create({
   heroNavigation: { alignItems: 'center', flexDirection: 'row', gap: 7 },
   logoPill: { height: 50, overflow: 'hidden', width: 205 },
   logoPillCompact: { height: 40, width: 165 },
-  brandLogoImage: { height: '100%', width: '100%' },
+  // The logo is twice as wide as tall. It fills the box's height: next to the back
+  // button when the header is a row, in the middle of the box when it is centred.
+  brandLogoImage: { alignSelf: 'flex-start', aspectRatio: 2, height: '100%' },
+  brandLogoCentered: { alignSelf: 'center' },
   backButton: { alignItems: 'center', backgroundColor: '#fff', borderColor: '#dab277', borderRadius: 15, borderWidth: 1, height: 48, justifyContent: 'center', width: 48 },
   backButtonCompact: { borderRadius: 12, height: 40, width: 40 },
   backArrowIcon: { height: 20, position: 'relative', width: 26 },

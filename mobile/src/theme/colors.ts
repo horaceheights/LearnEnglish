@@ -48,6 +48,13 @@ export const colors = {
     // The daily goal card once today's goal is met (2026-12-02).
     gold: '#fff4dc',
   },
+  // The logo's own colours, for brand moments such as the launch screen (2026-12-05).
+  // They are never an accent, a status or an action colour.
+  brand: {
+    orange: '#f47521',
+    blue: '#2877c8',
+    wave: '#45c9cf',
+  },
   shadow: '#3c2d14',
   // Lesson stages keep their approved palette and its single home.
   stage: {

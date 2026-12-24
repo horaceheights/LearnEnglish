@@ -2,6 +2,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Clips moved to ElevenLabs v4 on 2026-12-21 carry their card revision plus 100.
+const V4_REPLACEMENT_REVISION_OFFSET = 100;
+
 const configPath = path.resolve(__dirname, '../src/config.ts');
 const lessonScreenPath = path.resolve(__dirname, '../src/screens/LessonScreen.tsx');
 const frontendLessonPlayerPath = path.resolve(__dirname, '../../frontend/components/LessonPlayer.js');
@@ -152,7 +155,7 @@ for (const filename of fs.readdirSync(generatedRoot)) {
           ? (card.answer_audio_revision ?? 1)
           : (card.audio_revision ?? 1);
       assert.equal(
-        asset.revision,
+        asset.revision % V4_REPLACEMENT_REVISION_OFFSET,
         expectedRevision,
         `${filename} ${card.slide_id} audio revision is not bound to its card purpose.`,
       );
@@ -343,7 +346,7 @@ const lessonThreeOneL1 = lessonThreeOneCards.get('L1');
 assert.equal(lessonThreeOneL1.audio_revision, 2, 'Lesson 3.1 L1 must reject the old prompt take via revision 2.');
 assert.equal(lessonThreeOneL1.answer_audio_revision, 2, 'Lesson 3.1 L1 must reject the old answer take via revision 2.');
 assert.ok(
-  lessonThreeOneL1.audio_assets.every((asset) => asset.revision === 2),
+  lessonThreeOneL1.audio_assets.every((asset) => asset.revision % V4_REPLACEMENT_REVISION_OFFSET === 2),
   'Every Lesson 3.1 L1 clip must be bound to revision 2.',
 );
 assert.ok(completionCardCount > 0, 'Generated lessons must exercise completion-audio guardrails.');

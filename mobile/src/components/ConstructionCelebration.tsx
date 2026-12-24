@@ -4,7 +4,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
-const MASCOT = require('../../assets/mascots/serious/squirrel-professor-celebrating-v1.png');
+const MASCOT = require('../../assets/mascots/soft3d/celebrating.png');
 
 // Presentation only: answer audio and advancement stay owned by the lesson.
 export function useConstructionCelebration(active: boolean) {

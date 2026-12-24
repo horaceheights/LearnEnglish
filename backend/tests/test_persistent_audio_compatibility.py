@@ -9,6 +9,7 @@ from fastapi import HTTPException
 import yaml
 
 from backend.app import main
+from backend.app.card_audio_assets import V4_REPLACEMENT_REVISION_OFFSET
 from backend.app.card_audio_assets import asset_index as canonical_asset_index
 from backend.app.data import ALL_LESSONS as LESSONS
 from scripts.course_contract import expected_complete_lesson_count
@@ -47,12 +48,13 @@ class PersistentAudioCompatibilityTests(unittest.TestCase):
         self.assertEqual(catalog["asset_count"], catalog["registry_asset_count"] + catalog["legacy_manifest_asset_count"])
         self.assertEqual(catalog["asset_count"], len(asset_index()))
 
-        hello = asset_index()[
-            "lesson-3-1-greetings-and-names-c001-prompt-ac3a343d313d0ea983c8"
-        ]
+        hello = next(
+            asset for asset in asset_index().values()
+            if asset.id.startswith("lesson-3-1-greetings-and-names-c001-prompt-")
+        )
         self.assertEqual("Hello.", hello.text)
         self.assertEqual("ana", hello.speaker_role)
-        self.assertEqual(2, hello.revision)
+        self.assertEqual(2, hello.revision % V4_REPLACEMENT_REVISION_OFFSET)
         self.assertEqual(
             "/lesson-assets/a1_scene_hello-ana-speaker_591cb45.webp",
             hello.image_ref,
@@ -88,7 +90,18 @@ class PersistentAudioCompatibilityTests(unittest.TestCase):
             for asset in indexed.values()
             if asset.id in registry["bindings"] and asset.speaker_role not in NEUTRAL_SPEAKER_ROLES
         )
-        legacy_asset = next(asset for asset in indexed.values() if asset.id not in registry["bindings"])
+        # No active clip uses the old static recordings since 2026-12-21; the seed
+        # path itself still serves the already-shipped app.
+        self.assertTrue(set(indexed) <= set(registry["bindings"]))
+        manifest = json.loads(LEGACY_MANIFEST_PATH.read_text(encoding="utf-8"))
+        text, mode, _, variant = next(
+            key.split("\n") for key, name in manifest.items()
+            if key.split("\n")[1:] == ["prompt", "en-US", "prompt"] and (LEGACY_AUDIO_DIR / name).is_file()
+        )
+        legacy_asset = registry_asset.model_copy(update={
+            "id": "legacy-static-seed-test-asset", "text": text, "mode": mode, "variant": variant,
+            "purpose": "prompt", "semantic_role": "teacher", "speaker_role": "teacher",
+        })
         sample = {asset.id: asset for asset in (registry_asset, legacy_asset)}
 
         with TemporaryDirectory() as directory, patch.dict(

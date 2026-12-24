@@ -14,12 +14,16 @@ assert.match(loaderSource, /useReducedMotion\(\)/, 'The loading animation must r
 assert.match(loaderSource, /accessibilityRole="progressbar"/, 'The loader must expose an accessible progress state.');
 
 for (const [name, source] of [
-  ['cold start', appSource],
   ['course', courseSource],
   ['lesson', lessonSource],
 ]) {
   assert.match(source, /<PlayfulLoading label=/, `${name} loading must use the shared playful loader.`);
 }
+// The cold start shows the launch screen instead (2026-12-05); tests/first-impression.test.cjs pins it.
+assert.match(appSource, /<LaunchScreen /, 'cold start loading must use the launch screen.');
+assert.doesNotMatch(appSource, /<PlayfulLoading/, 'the cold start no longer shows the mascot loader.');
+// The loader's word cards said "ENGLISH / HELLO!" to every learner; a loader names no language.
+assert.doesNotMatch(loaderSource, /ENGLISH|HELLO!/, 'the shared loader must not name one language.');
 
 assert.doesNotMatch(
   learnerLoadingSource,

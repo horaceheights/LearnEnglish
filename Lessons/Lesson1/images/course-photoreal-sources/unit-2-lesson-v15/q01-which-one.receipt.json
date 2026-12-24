@@ -1,0 +1,39 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": null,
+  "asset_id": "q01-which-one",
+  "pack_sha256": "861d20affd8a546be49604f53aaa1aaa92b05b8b8f322292c7ac8b1914daad43",
+  "started_at": "2026-12-20",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Edit this photograph. Keep the red backpack, the blue backpack, the wooden table, the room, the lighting and the camera angle exactly as they are. Remove the pointing arm and hand completely. Instead, show two open adult hands of the same person, wearing the same grey sleeves, entering from the bottom edge of the frame in a first-person view: the left hand in front of the red backpack and the right hand in front of the blue backpack. Both hands are fully open with palms facing up and fingers relaxed and spread, in the classic questioning gesture of someone who cannot decide between two things. No finger points at anything and neither hand touches a backpack. Each hand is large and clear, about one fifth of the image width, with all five fingers visible and anatomically correct. On the table exactly in the middle between the two hands, in front of where the two backpacks meet, stands one small plain white card showing a single large bold black question mark. The question mark is the only symbol in the image: no letters, no words, no other text, no logos. Photorealistic, natural daylight, sharp focus, landscape 3:2.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1_photo_u2_which_red_bag_v1.webp",
+    "sha256": "ddd5b49116258a2d77071927d57c148e0203ab6d5cb68ea31e78b736b3065079",
+    "sent_as": "image/webp"
+  },
+  "human_approval": "approved by the user 2026-12-20 (\"install these three as they are\")",
+  "provenance_note": "Written by hand after the fact. The image was generated as a sample by a scratch script before the pack was frozen, with this exact prompt and reference; the provider response id and usage block were not kept.",
+  "provider_response_id": null,
+  "usage": null,
+  "cost": {
+    "usd": "0.0387",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "List price per image; usage was not recorded. Before tax, not an invoice."
+  },
+  "output": "output/imagegen/unit-2-lesson-v15/q01-which-one.png",
+  "sha256": "e3e9652f822bea330f5d3b1641bcd0dcb18cfd829b7a59393e1237da6a2416e8",
+  "byte_count": 2283409,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

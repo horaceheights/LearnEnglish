@@ -107,6 +107,33 @@ assert.match(course, /lessonStatusCompleted: \{ color: colors\.teal\[600\] \}/);
 const courseStyles = course.slice(course.indexOf('const styles = StyleSheet.create'));
 assert.deepEqual(courseStyles.match(/#[0-9a-fA-F]{3,8}\b|fontWeight\s*:|fontSize\s*:/g) || [], [], 'course home styles read tokens only');
 
+// Header (user choice 2026-12-23): flag, centred logo and options in one row on the
+// hazed photo, no white box behind the logo or the greeting.
+assert.match(course, /<View style=\{styles\.topBarSide\}>[\s\S]*?LANGUAGE_FLAGS\[activeTarget\][\s\S]*?neoglot-logo-trimmed[\s\S]*?styles\.topBarEnd[\s\S]*?'Opciones'[\s\S]*?'Hola, \{name\}'/);
+assert.doesNotMatch(course, /styles\.veil/, 'nothing in the course header sits on a white box');
+assert.match(course, /<ScenePhoto fade="bottom" haze placement=\{heroPlacement\(activeTarget/);
+assert.match(course, /<StatusBar barStyle="dark-content" \/>/, 'the clock stays readable on the light header');
+{
+  const ts = require('typescript');
+  const load = (file, names) => {
+    const js = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 } }).outputText;
+    const module = { exports: {} };
+    new Function('exports', 'require', js)(module.exports, (name) => (names[name] || {}));
+    return module.exports;
+  };
+  const { heroPlacement } = load('src/ui/languageScenes.ts', {});
+  for (const target of targets) {
+    for (const [width, height] of [[320, 284], [364, 300], [430, 319], [800, 284]]) {
+      const place = heroPlacement(target, { width, height }, width - 98);
+      assert.ok(place.left <= 0 && place.top <= 0 && place.left + place.width >= width - 0.01 && place.top + place.height >= height - 0.01,
+        `the ${target} photo fills a ${width} point header`);
+    }
+  }
+  const { hazeAt } = load('src/ui/ScenePhoto.tsx', { 'react-native': { StyleSheet: { create: (value) => value } }, '../theme': { colors: { surface: {} } } });
+  for (let share = 0; share <= 1; share += 0.05) assert.ok(hazeAt(share) >= 0.6, 'the haze keeps the header readable');
+  assert.equal(hazeAt(1), 1, 'the photo ends in the page colour');
+}
+
 // Lesson header and profile languages (2026-12-02): the header panel wears the
 // language; the section name keeps its stage colour.
 assert.match(read('App.tsx'), /<LanguageThemeProvider target=\{targetLanguageForLesson\(screen\.lessonId\)\}>[\s\S]*?<LessonScreen[\s\S]*?<\/LanguageThemeProvider>/);
@@ -121,12 +148,13 @@ const profile = read('src/screens/ProfileScreen.tsx');
 assert.match(profile, /<LanguageThemeProvider key=\{entry\.target\} target=\{entry\.target\}>/);
 assert.match(profile, /<LanguageFlag flag=\{LANGUAGE_FLAGS\[entry\.target\]\} \/>/);
 
-// Logo size (2026-12-02): bar logos match the lesson header's visible logo.
-assert.match(read('src/components/BrandHeader.tsx'), /resizeMode="cover" source=\{BAR_LOGO\} style=\{styles\.barLogo\}/);
-assert.match(read('src/components/BrandHeader.tsx'), /barLogo: \{ height: 40, width: 160 \}/);
+// Logo size (2026-12-02): bar logos match the lesson header's visible logo. Since
+// 2026-12-05 that logo has its bubbles above the name: 50 high and twice as wide.
+assert.match(read('src/components/BrandHeader.tsx'), /resizeMode="cover" source=\{LOGO\} style=\{styles\.barLogo\}/);
+assert.match(read('src/components/BrandHeader.tsx'), /barLogo: \{ height: 50, width: 100 \}/);
 assert.match(course, /source=\{require\('\.\.\/\.\.\/assets\/neoglot-logo-trimmed\.png'\)\}/);
-assert.match(course, /  logo: \{ height: 40, width: 160 \},/);
-assert.match(read('src/screens/LessonScreen.tsx'), /logoPill: \{ height: 50, overflow: 'hidden', width: 205 \}/, 'the lesson logo keeps its size');
+assert.match(course, /  logo: \{ height: 50, width: 100 \},/);
+assert.match(read('src/screens/LessonScreen.tsx'), /logoPill: \{ height: 50, overflow: 'hidden', width: 205 \}/, 'the lesson logo keeps its 50-high box');
 
 const guardrails = fs.readFileSync(path.resolve(mobile, '..', 'docs/product/project-guardrails.md'), 'utf8');
 assert.match(guardrails, /## Language themes: accent and place photos — approved 2026-12-01/);

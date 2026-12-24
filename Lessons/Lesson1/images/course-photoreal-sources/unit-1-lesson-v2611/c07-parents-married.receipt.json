@@ -1,0 +1,62 @@
+{
+  "status": "image_saved",
+  "generation_requests_sent": 1,
+  "automatic_retries": 0,
+  "client_request_id": "9900c0a2-13b9-4117-a546-68be7d3aae4e",
+  "asset_id": "c07-parents-married",
+  "pack_sha256": "fd746aca1ceaca4b6729286723800ea78c6d0ffeb74539db59789552e0d43ddd",
+  "started_at": "2026-12-04T00:48:39.853152+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "request": {
+    "model": "gemini-2.5-flash-image",
+    "prompt": "Use case: photorealistic-natural. One real photograph for a Spanish-speaking adult beginner learning English. Natural everyday photographic detail, real material texture and correct perspective; NOT an illustration, 3D render, collage, split panel, cutout or app UI. Full-bleed 3:2 landscape; no frames, padding, blur bands, vignette, watermark or captions. No letters, words, numbers, logos or brand marks anywhere. A first-time learner must understand the picture instantly on a small phone screen. Every visible hand has five natural fingers. Nobody looks at the camera unless the prompt says so.\n\nKeep every person who matters and the thing that shows the meaning inside the central 60 percent of the photo width, so a centered 4:5 crop keeps them; only expendable background reaches the left and right edges.\n\nImage 1 shows Ana's father today, at about fifty-five. Keep his face, short dark hair going grey at the sides, skin tone and build exactly; he wears a light-blue button shirt. Create a new photograph of him with his wife, Ana's mother, at about fifty: warm light-brown skin, dark hair tied back, small gold earrings, a purple blouse. They stand close together in their bright living room at home, his arm around her shoulders, her hand on his chest, so both gold wedding rings show clearly. Both smile at the camera. Seen from the waist up. Nobody else in the photo. No writing.",
+    "image_config": {
+      "aspectRatio": "3:2"
+    }
+  },
+  "reference": {
+    "path": "Lessons/Lesson1/images/a1plus-unit-1-f04-63202dc029845919.webp",
+    "sha256": "63202dc029845919d85c434cc136a3dabbafeee7606f139249333ffad5492596"
+  },
+  "human_approval": "pending",
+  "provider_response_id": "5Q0Sa9noHLKVmtkPrufm8AE",
+  "usage": {
+    "promptTokenCount": 565,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1855,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 307
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 258
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "cost": {
+    "usd": "0.038870",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "basis": "Reported usage at list prices checked 2026-11-16; before tax, not an invoice.",
+    "input_tokens": 565,
+    "image_output_tokens": 1290,
+    "text_and_thinking_output_tokens": 0
+  },
+  "elapsed_seconds": 9.42,
+  "output": "output/imagegen/unit-1-lesson-v2611/c07-parents-married.png",
+  "sha256": "a7218b4cd562f146779563b2d4f468e75fcc90f740d3ae8f06aa91104c79b04c",
+  "byte_count": 1331826,
+  "pixel_size": [
+    1248,
+    832
+  ],
+  "returned_mime_type": "image/png"
+}

@@ -26,6 +26,9 @@ try {
   & node tests/help-lifecycle.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de duración de la ayuda.' }
 
+  & node tests/first-impression.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'First impression checks failed.' }
+
   & node tests/learn-translation-preview.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Learn translation preview timing failed.' }
 
@@ -38,6 +41,9 @@ try {
   & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs tests/course-level-cards.test.cjs tests/content-download.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Per-course app language (English for English speakers) failed.' }
 
+  & node --test tests/practice-reminders.test.cjs tests/practice-reminders-native.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Practice reminder schedule, permission or layout checks failed.' }
+
   & node tests/lesson-progress.test.cjs (Join-Path $outputDirectory 'lessonProgress.js')
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de puntuación e intentos.' }
 
@@ -46,6 +52,9 @@ try {
 
   & node --test tests/native-auth-redirect.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Native authentication callbacks must return to the installed app after OTA updates.' }
+
+  & node --test tests/account-gate-restore.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Sign-in must load the account without a false failure screen.' }
 
   & node tests/account-sync.test.cjs (Join-Path $outputDirectory 'accountSyncStore.js')
   if ($LASTEXITCODE -ne 0) { throw 'Account isolation, offline synchronization, and conflict recovery tests failed.' }
@@ -68,7 +77,10 @@ try {
   & node --test tests/sentence-construction.test.cjs tests/sentence-native-layout.test.mjs tests/construction-celebration.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Sentence construction regression failed.' }
 
-  & node --test tests/lesson-practice.test.cjs tests/lesson-tutor.test.cjs tests/lesson-tutor-native.test.mjs tests/lesson-tutor-voice.test.cjs tests/mission-tutor.test.cjs tests/tutor-transport.test.cjs
+  & node --test tests/dictation.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Optional end-of-lesson dictation failed.' }
+
+  & node --test tests/lesson-practice.test.cjs tests/neo-practice.test.cjs tests/lesson-tutor.test.cjs tests/lesson-tutor-native.test.mjs tests/lesson-tutor-voice.test.cjs tests/mission-tutor.test.cjs tests/tutor-transport.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Lesson tutor lifecycle or native layout failed.' }
 
   & node --test tests/manual-sentence-translation.test.cjs tests/web-legacy-completion-translation.test.cjs tests/reply-image-sequence.test.cjs
@@ -92,6 +104,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Authored clock evidence and listening boundaries failed.' }
   & node --test tests/photo-timeline.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Yesterday, today, tomorrow photo timeline rules failed.' }
+  & node --test tests/memory-bubble.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Memory bubble rules failed.' }
   & node --test tests/speaker-bubble.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Speaker bubble rules, crop geometry or reviewed photo speakers failed.' }
   & node --test tests/prohibit-sign.test.cjs
@@ -291,6 +305,9 @@ try {
 
   & node tests/pronunciation-lifecycle.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas del ciclo de pronunciación.' }
+
+  & node --test tests/pronunciation-background-noise.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'El ruido de fondo mantiene abierto el micrófono después de completar la frase.' }
 
   & node tests/pronunciation-audio-gate.test.cjs (Join-Path $outputDirectory 'pronunciationAudioGate.js')
   if ($LASTEXITCODE -ne 0) { throw 'Falló la precarga consecutiva de modelos de pronunciación.' }

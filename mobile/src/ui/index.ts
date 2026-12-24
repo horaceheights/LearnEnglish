@@ -6,7 +6,7 @@ export { Choice } from './Choice';
 export { GradientSurface } from './GradientSurface';
 export { tapHaptic } from './haptics';
 export { IconButton } from './IconButton';
-export { languageScene, unitPlace } from './languageScenes';
+export { heroPlacement, languageScene, unitPlace } from './languageScenes';
 export { LanguageThemeProvider, useLanguageTheme } from './LanguageTheme';
 export { ListRow } from './ListRow';
 export { ProgressBar } from './ProgressBar';

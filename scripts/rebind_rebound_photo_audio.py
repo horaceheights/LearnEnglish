@@ -18,14 +18,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "backend"))
 
-from backend.app.card_audio_assets import assets_for_card  # noqa: E402
+from backend.app.card_audio_assets import V4_REPLACEMENT_REVISION_OFFSET, assets_for_card  # noqa: E402
 from backend.app.course_audio_receipts import binding_note_for_provenance  # noqa: E402
 from backend.app.course_audio_registry import load_approved_take_registry, resolve_approved_take  # noqa: E402
 from backend.app.data import load_lesson_from_file  # noqa: E402
 from scripts.render_course_audio_assets import write_registry  # noqa: E402
 
 NOTE = "Reuse the exact reviewed take for the same pinned voice and spoken text."
-UNCHANGED = ("purpose", "text", "mode", "variant", "semantic_role", "speaker_role", "profile_id", "revision")
+UNCHANGED = ("purpose", "text", "mode", "variant", "semantic_role", "speaker_role", "profile_id")
 
 
 def lesson_at(ref: str, relative: str):
@@ -54,7 +54,11 @@ def main() -> int:
             if len(old_assets) != len(new_assets):
                 raise ValueError(f"{after.id} card {index + 1} changed its audio contracts.")
             for old, new in zip(old_assets, new_assets):
-                if any(getattr(old, name) != getattr(new, name) for name in UNCHANGED):
+                # A new photo gives a clip replaced in the 2026-12-21 v4 pass a plain
+                # revision again; its authored revision is still the same.
+                if any(getattr(old, name) != getattr(new, name) for name in UNCHANGED) or (
+                    old.revision % V4_REPLACEMENT_REVISION_OFFSET != new.revision % V4_REPLACEMENT_REVISION_OFFSET
+                ):
                     raise ValueError(f"{new.id} changed more than its image reference.")
                 if old.id == new.id:
                     continue

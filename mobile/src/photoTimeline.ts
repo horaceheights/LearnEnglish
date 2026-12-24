@@ -11,7 +11,10 @@ export type TimelineFocus = 'yesterday' | 'today';
 
 export const TIMELINE_DAYS: readonly TimelineDay[] = ['yesterday', 'today', 'tomorrow'];
 
-/** Day labels in the learner's own language, never the language being taught. */
+/**
+ * Day names in the learner's own language, for screen readers only: no writing is drawn on the
+ * photos, which serve every course and help language (user decision 2026-12-04).
+ */
 export const TIMELINE_LABELS: Record<'es' | 'en' | 'de' | 'fr', Record<TimelineDay, string>> = {
   es: { yesterday: 'ayer', today: 'hoy', tomorrow: 'mañana' },
   en: { yesterday: 'yesterday', today: 'today', tomorrow: 'tomorrow' },
@@ -27,12 +30,11 @@ export function timelineFocus(timeline: PhotoTimeline, playingTurnImageUrl?: str
 }
 
 export const TIMELINE_GAP = 8;
-export const TIMELINE_LABEL_HEIGHT = 18;
 
 /** Square sides that fill the frame's width: the focused photo is twice the side of the others. */
 export function timelineSquares(frameWidth: number, frameHeight: number) {
   const byWidth = (frameWidth - 2 * TIMELINE_GAP) / 2;
-  const byHeight = frameHeight - TIMELINE_LABEL_HEIGHT;
+  const byHeight = frameHeight;
   const big = Math.max(0, Math.floor(Math.min(byWidth, byHeight)));
   return { big, small: Math.floor(big / 2) };
 }

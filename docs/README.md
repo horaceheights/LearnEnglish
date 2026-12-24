@@ -25,10 +25,13 @@ Durable project knowledge is organized by purpose. Application and tool-specific
 
 - [Liam lesson-review POC](operations/lesson-practice.md): optional guided exchanges, providers and rollout limits.
 - [Liam review verification](qa/lesson-practice-poc.md): local evidence and device checks.
+- [Lesson dictation](operations/lesson-dictation.md): optional end-of-lesson dictation, photo reading through OpenRouter, limits and switches.
 - [Neo avatar demo](operations/neo-avatar-demo.md): local comparison of two live lip-synced faces for the Neo conversation avatar.
+- [Neo pilot](operations/neo-pilot.md): QA-only Preview pilot of Neo photo calls for Unit 1 of every language course; access, limits and Render settings.
 
 - [Web/backend deployment](operations/deploy.md): Vercel and backend deployment notes.
 - [Clerk account setup](operations/learner-accounts.md): identity keys, hosted environments, callbacks and deletion webhook.
+- [Admin spending tab](operations/admin-spending.md): where each cost comes from and the read-only billing keys it needs.
 - [Cloudflare course media](operations/cloudflare-course-media.md): default R2 publication, immutable audio validation and Render storage migration.
 - [Mobile release workflow](../mobile/RELEASE.md): Preview and Production controls for Expo updates and builds.
 - [Mobile Sentry setup](../mobile/SENTRY_SETUP.md): crash reporting and tracing configuration.

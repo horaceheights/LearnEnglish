@@ -4,18 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { deleteLearnerAction as deleteLearner, resetLearnerProgressAction as resetLearnerProgress } from "./actions";
-
-const buttonStyle = {
-  border: "1px solid #cdbf9f",
-  borderRadius: 10,
-  padding: "7px 10px",
-  background: "#fff",
-  color: "#29444d",
-  fontSize: 12,
-  fontWeight: 700,
-  cursor: "pointer",
-  whiteSpace: "nowrap",
-};
+import styles from "./admin.module.css";
 
 export default function LearnerActions({ learner }) {
   const router = useRouter();
@@ -47,12 +36,11 @@ export default function LearnerActions({ learner }) {
   }
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 142 }}>
+    <div className={styles.buttons} style={{ flexWrap: "nowrap" }}>
       <button
         type="button"
         disabled={Boolean(working)}
         onClick={() => runAction("reset")}
-        style={{ ...buttonStyle, opacity: working ? 0.55 : 1 }}
       >
         {working === "reset" ? "Resetting…" : "Reset"}
       </button>
@@ -60,11 +48,11 @@ export default function LearnerActions({ learner }) {
         type="button"
         disabled={Boolean(working)}
         onClick={() => runAction("delete")}
-        style={{ ...buttonStyle, borderColor: "#d8a79e", color: "#9b3f32", opacity: working ? 0.55 : 1 }}
+        className={styles.danger}
       >
         {working === "delete" ? "Deleting…" : "Delete"}
       </button>
-      {error && <span title={error} style={{ color: "#9b3f32", fontSize: 12 }}>Failed</span>}
+      {error && <span title={error} className={styles.formError}>Failed</span>}
     </div>
   );
 }
