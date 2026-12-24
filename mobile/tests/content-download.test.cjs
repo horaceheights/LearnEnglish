@@ -191,7 +191,8 @@ test('the app downloads studied languages on Wi-Fi, lessons wait for their packs
   assert.match(read('src/screens/CourseScreen.tsx'), /<CourseDownloadBanner lang=\{lang\} target=\{activeTarget\} \/>/);
   assert.match(read('src/packedLessonImages.ts'), /storedPackUri\(entry\.pack\) \?\? localPacks\.get\(entry\.pack\)/);
   assert.match(read('src/screens/ProfileScreen.tsx'), /<ContentDownloadsPanel lang=\{lang\}/);
-  assert.match(read('src/screens/EngineQAScreen.tsx'), /<ContentDownloadsPanel lang="es" qa/);
+  // 2026-12-24 user decision: the QA page has no downloads list; lessons still fetch their packs on open.
+  assert.doesNotMatch(read('src/screens/EngineQAScreen.tsx'), /ContentDownloadsPanel/);
   assert.match(read('src/courseContent.ts'), /source === 'network' && !canDownload\(await NetInfo\.fetch\(\)\)/);
   assert.ok(Object.values(index.packs).every(pack => /^[0-9a-f]{32}$/.test(pack.md5)));
 });
