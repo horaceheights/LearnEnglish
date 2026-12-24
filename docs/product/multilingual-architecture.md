@@ -55,8 +55,9 @@ changes.
   going. A lesson is never cut off.
 - Progress is shown per **week** (days met out of days planned), not as a
   streak that resets after one missed day.
-- Reminders on planned days are push notifications. They need a native build
-  and ship with payments (phase 7).
+- Reminders on chosen weekdays are scheduled by the phone itself and ship in
+  their own native build ahead of payments (user decision 2026-12-23; see
+  "Practice reminders" in the guardrails).
 - Implementation (phase 3): a lesson frame counts foreground time and stops
   60 s after the last tap. Totals per (target, local day) are kept on the device
   and in `practice_days`, synced through `PUT /api/account/practice`, and the
@@ -116,7 +117,7 @@ changes.
 | 4 | Per-course content download from R2 (its own plan and approval) | smaller app updates |
 | 5 | Fill pairs one at a time: first German with Spanish help, then German and French help for English. The first authored `_i18n` fields also go into `backend/app/schemas.py`; a translated mission briefing needs its own help-language mission-intro recording | new pairs |
 | 6 | French course `fr-a1` through the new-content engine | French |
-| 7 | One native build: payments and access per language, reminders; the rebrand to Neoglot, a name that names no language, was done early on 2026-11-29 | store release |
+| 7 | One native build: payments and access per language (reminders moved ahead of it on 2026-12-23); the rebrand to Neoglot, a name that names no language, was done early on 2026-11-29 | store release |
 
 Each phase ships as its own pull request into `main`, then goes to Preview for
 the user's phone test.
