@@ -2,7 +2,7 @@ import { useAudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { takeDictationPhoto } from '../dictation/dictationCamera';
+import { allowGuidedCamera, guidedCameraAvailable, takeDictationPhoto } from '../dictation/dictationCamera';
 import { DICTATION_ITEM_COUNT, pickDictationItems, type DictationItem } from '../dictation/dictationItems';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { lessonAudioAssetSource } from '../lessonAudioCache';
@@ -14,8 +14,9 @@ import { AppText, Button, Card, IconButton, useLanguageTheme } from '../ui';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 import { DictationMascot } from './DictationMascot';
+import { GuidedDictationCamera } from './GuidedDictationCamera';
 
-type Step = 'listen' | 'grading' | 'result' | 'unreadable' | 'failed' | 'denied' | 'noCamera';
+type Step = 'listen' | 'camera' | 'grading' | 'result' | 'unreadable' | 'failed' | 'denied' | 'noCamera';
 
 function Words({ words, tone }: { words: DictationWord[]; tone: 'written' | 'expected' }) {
   return <View style={styles.words}>
@@ -46,7 +47,8 @@ function LineResult({ number, line }: { number: number; line: DictationLineGrade
  * A round of five lines (user request 2026-12-05): each line plays and the learner
  * writes it down with its number; one photo of the page grades the whole round. Then
  * the learner repeats the lines they missed (user request 2026-12-07), picks another
- * five or goes on to the lesson's own result screen.
+ * five or goes on to the lesson's own result screen. The photo is taken in the guided
+ * camera (user request 2026-12-24); builds without it open the phone's camera app.
  */
 export function DictationSession({ lesson, items: firstRound, active, onDone, width, height }: {
   lesson: Lesson; items: DictationItem[]; active: boolean; onDone: () => void; width: number; height: number;
@@ -64,6 +66,8 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
   const request = useRef<AbortController | null>(null);
   // The camera backgrounds the app; coming back must not replay the line over the grading.
   const scanning = useRef(false);
+  // Where closing the guided camera returns to.
+  const beforeCamera = useRef<Step>('listen');
   const item = items[index];
   const isLast = index >= items.length - 1;
   const landscape = width > height;
@@ -82,15 +86,7 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
   useEffect(() => { if (!active) stopAudio(); }, [active, stopAudio]);
   useEffect(() => () => { request.current?.abort(); stopAudio(); }, [stopAudio]);
 
-  const scan = useCallback(async () => {
-    stopAudio();
-    let photo;
-    scanning.current = true;
-    try { photo = await takeDictationPhoto(); } catch { photo = { cancelled: true as const }; } finally { scanning.current = false; }
-    if ('denied' in photo) { setStep('denied'); return; }
-    // A device without a camera (2026-12-07) says so once and goes on; it is not offered again.
-    if ('noCamera' in photo) { setStep('noCamera'); return; }
-    if ('cancelled' in photo) return;
+  const grade = useCallback(async (image: string) => {
     setStep('grading');
     request.current?.abort();
     const controller = new AbortController();
@@ -98,7 +94,7 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
     const timer = setTimeout(() => controller.abort(), 60000);
     try {
       const graded = await gradeDictationSet({ lesson_id: lesson.id, content_revision: lesson.content_revision,
-        lines: items.map(line => ({ slide_id: line.slideId, asset_id: line.asset.id })), image: photo.base64 }, controller.signal);
+        lines: items.map(line => ({ slide_id: line.slideId, asset_id: line.asset.id })), image }, controller.signal);
       if (controller.signal.aborted) return;
       setLines(graded.lines);
       setStep(graded.legible ? 'result' : 'unreadable');
@@ -111,7 +107,32 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
     } finally {
       clearTimeout(timer);
     }
-  }, [items, lesson.content_revision, lesson.id, playMissionSound, stopAudio]);
+  }, [items, lesson.content_revision, lesson.id, playMissionSound]);
+
+  const phoneCamera = useCallback(async () => {
+    let photo;
+    scanning.current = true;
+    try { photo = await takeDictationPhoto(); } catch { photo = { cancelled: true as const }; } finally { scanning.current = false; }
+    if ('denied' in photo) { setStep('denied'); return; }
+    // A device without a camera (2026-12-07) says so once and goes on; it is not offered again.
+    if ('noCamera' in photo) { setStep('noCamera'); return; }
+    if ('cancelled' in photo) return;
+    await grade(photo.base64);
+  }, [grade]);
+
+  const scan = useCallback(async () => {
+    stopAudio();
+    if (!guidedCameraAvailable()) { await phoneCamera(); return; }
+    let allowed = false;
+    scanning.current = true;
+    try { allowed = await allowGuidedCamera(); } catch { /* Shown as a camera that is not allowed. */ } finally { scanning.current = false; }
+    if (!allowed) { setStep('denied'); return; }
+    if (step !== 'camera') beforeCamera.current = step;
+    setStep('camera');
+  }, [phoneCamera, step, stopAudio]);
+
+  const closeCamera = useCallback(() => setStep(beforeCamera.current), []);
+  const cameraUnavailable = useCallback(() => { closeCamera(); void phoneCamera(); }, [closeCamera, phoneCamera]);
 
   const nextLine = useCallback(() => { stopAudio(); setIndex(current => Math.min(current + 1, items.length - 1)); }, [items.length, stopAudio]);
 
@@ -142,6 +163,9 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
   const allRight = Boolean(lines?.length) && Boolean(lines?.every(line => line.correct));
   const pose = step === 'grading' ? 'grading' : step === 'result' && allRight ? 'cheer' : 'listening';
   const listening = step === 'listen';
+
+  if (step === 'camera') return <GuidedDictationCamera active={active} landscape={landscape} lineCount={items.length}
+    onClose={closeCamera} onPhoto={image => void grade(image)} onUnavailable={cameraUnavailable} />;
 
   return <View style={styles.page}>
     <View style={styles.header}>
