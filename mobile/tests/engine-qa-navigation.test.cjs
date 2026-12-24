@@ -41,7 +41,7 @@ assert.match(
   /<Modal[\s\S]*?onRequestClose=\{\(\) => setOpenMenu\(null\)\}[\s\S]*?activeMenu\?\.options[\s\S]*?setOpenMenu\(null\);\s*option\.onPress\(\);/,
   'Choosing a dropdown option must close the list and apply the choice; Back must close the list.',
 );
-for (const menu of ['help', 'course', 'unit', 'lesson', 'group']) {
+for (const menu of ['help', 'language', 'course', 'unit', 'lesson', 'group']) {
   assert.match(qaSource, new RegExp(`field\\('${menu}',`), `Engine QA must offer the ${menu} dropdown.`);
 }
 assert.match(qaSource, /1 · UNIDAD/);

@@ -66,6 +66,14 @@ export function resultSummary(result: LessonResult) {
   };
 }
 
+/**
+ * Opening a completed lesson asks whether to take it again. A run left halfway
+ * resumes instead, and a result below the pass mark keeps its own retry choices.
+ */
+export function shouldOfferRetake(result: LessonResult | null, hasSavedRun: boolean, previouslyCompleted: boolean): boolean {
+  return result ? resultSummary(result).passed : previouslyCompleted && !hasSavedRun;
+}
+
 export function recoverLessonCard(result: LessonResult, cardIndex: number): LessonResult {
   if (!remainingReviewCards(result).includes(cardIndex)) return result;
   return { ...result, recoveredCards: [...result.recoveredCards, cardIndex].sort((left, right) => left - right) };

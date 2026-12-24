@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import { element as e, lessonHarness } from './native-lesson-harness.mjs';
 
@@ -47,4 +48,43 @@ test('a storage failure disables leaving and presents a save retry',()=>{
   assert.ok(actions.slice(0,-1).every(r=>r.props.disabled));
   assert.equal(actions.at(-1).props.disabled,false);
   assert.ok(records.some(r=>r.text==='Guardar de nuevo'));
+});
+
+// Reopening a completed lesson asks first (user decision 2026-12-24).
+function renderRetake(width, height, extra = {}, uiLanguage) {
+  const h = lessonHarness({width,height,fontScale:1}, {uiLanguage, sourceTransform: (file, source) => file.endsWith('LessonRetakePrompt.tsx')
+    ? source.replaceAll('<ScrollView', '<View').replaceAll('</ScrollView>', '</View>')
+      .replace('style={styles.page} contentContainerStyle={styles.pageContent}', 'style={[styles.page, styles.pageContent]}')
+    : source});
+  const { LessonRetakePrompt } = h.load('components/LessonRetakePrompt.tsx');
+  return h.render(() => e(LessonRetakePrompt, {lessonLabel:'UNIT 1 | LESSON 1.10',mission:false,width,height,
+    onRestart:noop,onSections:noop,onResult:noop,onLessons:noop,...extra}), width, height);
+}
+const retakeActions = records => records.filter(r=>r.type==='Pressable').map(r=>r.props.accessibilityLabel).slice(1);
+for (const [width,height] of [[390,844],[320,640],[844,390],[1024,768]]) for (const uiLanguage of ['es','en','de','fr']) {
+  test(`retake prompt (${uiLanguage}) at ${width}x${height} has reachable actions and unclipped text`, () => {
+    const records=renderRetake(width,height,{},uiLanguage);
+    for (const r of records) {
+      assert.ok(r.box.left>=-1 && r.box.left+r.box.width<=width+1, `horizontal overflow: ${r.text || r.type}`);
+      if (r.type==='Text') assert.ok(r.textHeight<=r.box.height+1.5, `clipped ${r.text}`);
+      if (r.type==='Pressable') assert.ok(r.box.height>=48 && r.box.width>=48, `small action ${r.props.accessibilityLabel}`);
+    }
+    assert.equal(retakeActions(records).length,4);
+  });
+}
+test('the retake prompt offers only what the lesson has',()=>{
+  assert.deepEqual(retakeActions(renderRetake(390,844)),['Sí, empezar de nuevo','No, elegir una sección','Ver mi resultado','Volver a las lecciones']);
+  const mission=renderRetake(390,844,{mission:true,onSections:undefined,onResult:undefined});
+  assert.deepEqual(retakeActions(mission),['Repetir la misión','Volver a las lecciones']);
+  assert.ok(mission.some(r=>r.text==='Ya completaste esta misión. ¿Quieres repetirla?'));
+});
+test('the lesson screen asks before the kickoff and the score, and stays silent meanwhile',()=>{
+  const screen=fs.readFileSync(new URL('../src/screens/LessonScreen.tsx', import.meta.url),'utf8');
+  const prompt=screen.indexOf('if (isRetakePrompt) {');
+  assert.ok(prompt>0 && prompt<screen.indexOf('if (showMissionKickoff) {') && prompt<screen.indexOf('if (isComplete) {'));
+  assert.match(screen,/!qaMode && !restoringReview\s+&& shouldOfferRetake\(storedResult, Boolean\(savedRun\), previouslyCompleted\)/);
+  assert.match(screen,/setIsComplete\(restoringReview \|\| offerRetake \? false/);
+  assert.match(screen,/&& !isRetakePrompt\s+&& !missionKickoffComplete/);
+  assert.match(screen,/\|\| showMissionKickoff\s+\|\| isRetakePrompt/);
+  assert.match(screen,/const isCompletedSectionPicker = isRetakePrompt/);
 });
