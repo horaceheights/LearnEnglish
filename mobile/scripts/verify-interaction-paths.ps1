@@ -105,6 +105,9 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Memory bubble rules failed.' }
   & node --test tests/speaker-bubble.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Speaker bubble rules, crop geometry or reviewed photo speakers failed.' }
+
+  & node --test tests/pictured-voices.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'A pictured person is read by the wrong voice, or a translated line lost its bubble.' }
   & node --test tests/prohibit-sign.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Prohibit sign rules, reviewed sign placements or rule buzzer order failed.' }
   & node --test tests/mission-photo-edits.test.cjs
