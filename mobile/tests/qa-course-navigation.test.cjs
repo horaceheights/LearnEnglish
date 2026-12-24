@@ -37,6 +37,7 @@ const modules = {
   '../previewLessons': { mergePreviewLessonSummaries: value => value, previewCatalogsReady: async () => undefined, previewCourseCatalogs: catalogs },
   '../diagnostics': { isCrashReportingConfigured: () => false, setDiagnosticContext() {}, captureDiagnosticError: e => { throw e; } },
   '../missionExperience': mission,
+  '../learnerLanguages': { LANGUAGE_FLAGS: {}, LANGUAGE_NATIVE_NAMES: { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', it: 'Italiano', pt: 'Português' } },
 };
 const { EngineQAScreen } = load('src/screens/EngineQAScreen.tsx', modules);
 const render = () => { index = 0; const tree = EngineQAScreen({ onExit() {}, onOpenCard: (id, card) => { opened = [id, card]; } }); initial = false; return tree; };
@@ -54,13 +55,21 @@ const closed = () => assert.equal(walk(render(), n => n.type === 'Modal')[0].pro
   render(); effects.forEach(fn => fn()); await settle();
   let tree = render();
   assert.equal(label(tree, 'Curso A1'), undefined, 'Course options stay hidden until the dropdown opens.');
-  assert.equal(walk(tree, n => n.type === 'Pressable' && /^Elegir /.test(n.props?.accessibilityLabel || '')).length, 4,
-    'Course, unit, lesson and stage are four dropdowns (help language needs its handler).');
-  tree = open('curso');
+  assert.equal(walk(tree, n => n.type === 'Pressable' && /^Elegir /.test(n.props?.accessibilityLabel || '')).length, 5,
+    'Language, level, unit, lesson and stage are five dropdowns (help language needs its handler).');
+  // Language + level (2026-12-24): a level list holds only the chosen language's courses.
+  assert.equal(label(open('nivel'), 'Curso Deutsch A1 (beta)'), undefined, 'English levels must not list German.');
+  label(open('idioma'), 'Idioma Deutsch').props.onPress(); await settle(); closed();
+  assert.equal(label(render(), 'Elegir idioma').props.accessibilityValue.text, 'Deutsch');
+  assert.equal(label(render(), 'Elegir nivel').props.accessibilityValue.text, 'A1 (beta)');
+  assert.equal(label(open('nivel'), 'Curso Deutsch A1 (beta)').props.accessibilityState.selected, true);
+  label(open('idioma'), 'Idioma English').props.onPress(); await settle();
+  assert.equal(label(render(), 'Elegir nivel').props.accessibilityValue.text, 'A1');
+  tree = open('nivel');
   assert.ok(label(tree, 'Curso A1')); assert.ok(label(tree, 'Curso A1+'));
   label(tree, 'Curso A1+').props.onPress(); await settle(); closed();
-  assert.equal(label(render(), 'Elegir curso').props.accessibilityValue.text, 'A1+');
-  assert.equal(label(open('curso'), 'Curso A1+').props.accessibilityState.selected, true);
+  assert.equal(label(render(), 'Elegir nivel').props.accessibilityValue.text, 'A1+');
+  assert.equal(label(open('nivel'), 'Curso A1+').props.accessibilityState.selected, true);
   tree = open('lección');
   const lessonButtons = walk(tree, n => n.type === 'Pressable' && /^1\.\d+\./.test(n.props?.accessibilityLabel || ''));
   assert.equal(lessonButtons.length, 13, 'A1+ must expose all thirteen lessons without A1 unit-number collisions.');
@@ -71,21 +80,21 @@ const closed = () => assert.equal(walk(render(), n => n.type === 'Modal')[0].pro
     lessonList.props.renderItem({ item: lessonList.props.data[0] }).props.onPress();
     assert.equal(opened[0], catalogs.find(course => course.id === 'a1-plus').lessonIds[position]);
   }
-  label(open('curso'), 'Curso A1+').props.onPress(); await settle(); tree = render();
+  label(open('nivel'), 'Curso A1+').props.onPress(); await settle(); tree = render();
   const list = walk(tree, n => n.type === 'FlatList')[0];
   assert.ok(list.props.data.length);
   const item = list.props.data[0];
   list.props.renderItem({ item }).props.onPress();
   assert.equal(opened[0], 'a1plus-unit-1-lesson-1-1');
   assert.equal(JSON.parse(stored).lessonId, opened[0]);
-  label(open('curso'), 'Curso A1').props.onPress(); await settle();
-  assert.equal(label(open('curso'), 'Curso A1').props.accessibilityState.selected, true);
+  label(open('nivel'), 'Curso A1').props.onPress(); await settle();
+  assert.equal(label(open('nivel'), 'Curso A1').props.accessibilityState.selected, true);
   tree = open('unidad');
   assert.equal(walk(tree, n => n.type === 'Pressable' && /^Unidad /.test(n.props?.accessibilityLabel || '')).length, 7);
   // A saved A1+ location must restore both the course tab and the exact card.
   stored = JSON.stringify({ lessonId: 'a1plus-unit-1-lesson-1-1', cardIndex: 16 });
   state.length = 0; effects.length = 0; initial = true; render(); effects.forEach(fn => fn()); await settle();
-  assert.equal(label(open('curso'), 'Curso A1+').props.accessibilityState.selected, true); tree = render();
+  assert.equal(label(open('nivel'), 'Curso A1+').props.accessibilityState.selected, true); tree = render();
   const restored = walk(tree, n => n.type === 'FlatList')[0];
   const target = restored.props.data.find(row => row.index === 16);
   assert.ok(target, 'Restored QA must expose the reported listening card.');
