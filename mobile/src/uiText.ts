@@ -585,6 +585,22 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   "Mover a la izquierda": "Move left",
   "Mover a la derecha": "Move right",
   "Volver a la posición inicial": "Back to the starting position",
+  // Practice reminders (2026-12-23)
+  'Recordatorios de práctica': 'Practice reminders',
+  'Un aviso al día como máximo, solo si te falta cumplir tu meta.': 'One reminder a day at most, only if you still have your goal to meet.',
+  '¿Te recordamos practicar?': 'Shall we remind you to practice?',
+  'Un aviso los días que elijas. Si ya cumpliste tu meta, no te avisamos.': 'One reminder on the days you choose. If you’ve already met your goal, we won’t send it.',
+  'Sí, recuérdame': 'Yes, remind me',
+  'Días del recordatorio': 'Reminder days',
+  'Hora del recordatorio': 'Reminder time',
+  '30 minutos antes': '30 minutes earlier',
+  '30 minutos después': '30 minutes later',
+  'Las notificaciones de Neoglot están apagadas en tu teléfono.': 'Neoglot’s notifications are turned off on your phone.',
+  'Abrir ajustes del teléfono': 'Open phone settings',
+  'Tu meta de hoy: {minutes} minutos.': 'Today’s goal: {minutes} minutes.',
+  '¿Una lección corta? Tu curso te espera.': 'A short lesson? Your course is ready for you.',
+  'Buen momento para practicar un poco.': 'A good moment to practice a little.',
+  'Unos minutos hoy te hacen avanzar.': 'A few minutes today move you forward.',
 };
 
 // German and French screen text, keyed like the English table (first written
@@ -1119,6 +1135,22 @@ export const UI_GERMAN: Readonly<Record<string, string>> = {
   "Mover a la izquierda": "Nach links verschieben",
   "Mover a la derecha": "Nach rechts verschieben",
   "Volver a la posición inicial": "Zurück zur Ausgangsposition",
+  // Practice reminders (2026-12-23)
+  'Recordatorios de práctica': 'Übungserinnerungen',
+  'Un aviso al día como máximo, solo si te falta cumplir tu meta.': 'Höchstens eine Erinnerung am Tag, nur wenn dein Ziel noch offen ist.',
+  '¿Te recordamos practicar?': 'Sollen wir dich ans Üben erinnern?',
+  'Un aviso los días que elijas. Si ya cumpliste tu meta, no te avisamos.': 'Eine Erinnerung an den Tagen, die du wählst. Wenn du dein Ziel schon erreicht hast, bekommst du keine.',
+  'Sí, recuérdame': 'Ja, erinnere mich',
+  'Días del recordatorio': 'Erinnerungstage',
+  'Hora del recordatorio': 'Uhrzeit der Erinnerung',
+  '30 minutos antes': '30 Minuten früher',
+  '30 minutos después': '30 Minuten später',
+  'Las notificaciones de Neoglot están apagadas en tu teléfono.': 'Die Benachrichtigungen von Neoglot sind auf deinem Handy ausgeschaltet.',
+  'Abrir ajustes del teléfono': 'Handy-Einstellungen öffnen',
+  'Tu meta de hoy: {minutes} minutos.': 'Dein Ziel für heute: {minutes} Minuten.',
+  '¿Una lección corta? Tu curso te espera.': 'Eine kurze Lektion? Dein Kurs wartet auf dich.',
+  'Buen momento para practicar un poco.': 'Ein guter Moment, um ein bisschen zu üben.',
+  'Unos minutos hoy te hacen avanzar.': 'Ein paar Minuten heute bringen dich weiter.',
 };
 
 export const UI_FRENCH: Readonly<Record<string, string>> = {
@@ -1649,6 +1681,22 @@ export const UI_FRENCH: Readonly<Record<string, string>> = {
   "Mover a la izquierda": "Déplacer vers la gauche",
   "Mover a la derecha": "Déplacer vers la droite",
   "Volver a la posición inicial": "Revenir à la position de départ",
+  // Practice reminders (2026-12-23)
+  'Recordatorios de práctica': 'Rappels de pratique',
+  'Un aviso al día como máximo, solo si te falta cumplir tu meta.': 'Un rappel par jour au maximum, seulement si ton objectif n’est pas encore atteint.',
+  '¿Te recordamos practicar?': 'On te rappelle de pratiquer ?',
+  'Un aviso los días que elijas. Si ya cumpliste tu meta, no te avisamos.': 'Un rappel les jours que tu choisis. Si tu as déjà atteint ton objectif, pas de rappel.',
+  'Sí, recuérdame': 'Oui, rappelle-moi',
+  'Días del recordatorio': 'Jours du rappel',
+  'Hora del recordatorio': 'Heure du rappel',
+  '30 minutos antes': '30 minutes plus tôt',
+  '30 minutos después': '30 minutes plus tard',
+  'Las notificaciones de Neoglot están apagadas en tu teléfono.': 'Les notifications de Neoglot sont désactivées sur ton téléphone.',
+  'Abrir ajustes del teléfono': 'Ouvrir les réglages du téléphone',
+  'Tu meta de hoy: {minutes} minutos.': 'Ton objectif du jour : {minutes} minutes.',
+  '¿Una lección corta? Tu curso te espera.': 'Une petite leçon ? Ton cours t’attend.',
+  'Buen momento para practicar un poco.': 'C’est le bon moment pour pratiquer un peu.',
+  'Unos minutos hoy te hacen avanzar.': 'Quelques minutes aujourd’hui te font avancer.',
 };
 
 const UI_TABLES: Readonly<Record<Exclude<UiLanguage, 'es'>, Readonly<Record<string, string>>>> = {

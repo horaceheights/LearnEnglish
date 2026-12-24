@@ -15,6 +15,7 @@ import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
 import { LessonContentGate } from './src/components/LessonContentGate';
 import { LessonPracticeFrame } from './src/components/LessonPracticeFrame';
+import { ReminderOffer } from './src/components/ReminderOffer';
 import { LaunchScreen, useLaunchHold } from './src/components/LaunchScreen';
 import { rememberLaunchLanguage } from './src/launchSound';
 import {
@@ -46,6 +47,7 @@ import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { UiLanguageContext, helpLanguageForLesson, targetLanguageForLesson, type UiLanguage } from './src/uiLanguage';
 import type { TargetLanguage } from './src/uiText';
 import { useConnectivity } from './src/hooks/useConnectivity';
+import { usePracticeReminders } from './src/hooks/usePracticeReminders';
 import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { useAppFonts } from './src/theme/fonts';
@@ -165,6 +167,9 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     return () => { cancelled = true; subscription.remove(); };
   }, [activeLanguage?.target, activeLanguage?.dailyMinutes, activeLanguage?.daysPerWeek, profile.userId, screen.name]);
 
+  // Practice reminders on this phone (user decision 2026-12-23).
+  const practiceReminders = usePracticeReminders(profile.userId, activeLanguage, screen.name === 'course' && !launchHeld);
+
   // Languages, help language and goal live in the account profile (2026-11-28).
   const saveLanguages = async (nextProfile: LearnerProfile) => {
     const saved = { ...profileFromUser(await saveLearnerProfile(nextProfile)), qaAccess: profile.qaAccess };
@@ -246,7 +251,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       <UiLanguageContext.Provider value={lessonHelp}>
       <LanguageThemeProvider target={targetLanguageForLesson(screen.lessonId)}>
       <LessonPracticeFrame dailyMinutes={lessonTarget ? learnerLanguageFor(profile, lessonTarget)?.dailyMinutes : undefined}
-        lang={lessonHelp} target={lessonTarget} userId={profile.userId}>
+        lang={lessonHelp} onGoalReached={practiceReminders.goalReached} target={lessonTarget} userId={profile.userId}>
       <LessonContentGate key={`gate-${screen.lessonId}`} lang={lessonHelp} lessonId={screen.lessonId}
         onExit={() => setScreen(screen.qaMode ? { name: 'qa' } : { name: 'course' })}>
       <LessonScreen
@@ -279,11 +284,13 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       <ProfileScreen
         lang={activeLanguage.help}
         onSaveLanguages={saveLanguages}
+        reminders={practiceReminders.reminders}
         onCancel={() => setScreen({ name: 'course' })}
         onSaved={(nextProfile) => {
           setProfile(nextProfile);
         }}
         onDeleted={() => {
+          practiceReminders.stop(true);
           void clearLocalProfile();
           void signOut();
           setScreen({ name: 'course' });
@@ -317,6 +324,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       onOpenLanguageMenu={() => setScreen({ name: 'languages' })}
       onHome={() => setScreen({ name: 'course' })}
       onSignOut={() => {
+        practiceReminders.stop();
         void clearLocalProfile();
         void signOut();
         setScreen({ name: 'course' });
@@ -326,6 +334,12 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       onViewProfile={() => setScreen({ name: 'profile' })}
       profile={profile}
     />
+    {practiceReminders.offered && practiceReminders.reminders ? (
+      <LanguageThemeProvider target={activeLanguage.target}>
+        <ReminderOffer initial={practiceReminders.reminders.settings} lang={activeLanguage.help}
+          onChoose={practiceReminders.reminders.change} />
+      </LanguageThemeProvider>
+    ) : null}
     </ScreenTransition>
   );
 }
