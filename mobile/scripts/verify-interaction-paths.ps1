@@ -53,6 +53,9 @@ try {
   & node --test tests/native-auth-redirect.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Native authentication callbacks must return to the installed app after OTA updates.' }
 
+  & node --test tests/account-gate-restore.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Sign-in must load the account without a false failure screen.' }
+
   & node tests/account-sync.test.cjs (Join-Path $outputDirectory 'accountSyncStore.js')
   if ($LASTEXITCODE -ne 0) { throw 'Account isolation, offline synchronization, and conflict recovery tests failed.' }
 
@@ -302,6 +305,9 @@ try {
 
   & node tests/pronunciation-lifecycle.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas del ciclo de pronunciación.' }
+
+  & node --test tests/pronunciation-background-noise.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'El ruido de fondo mantiene abierto el micrófono después de completar la frase.' }
 
   & node tests/pronunciation-audio-gate.test.cjs (Join-Path $outputDirectory 'pronunciationAudioGate.js')
   if ($LASTEXITCODE -ne 0) { throw 'Falló la precarga consecutiva de modelos de pronunciación.' }

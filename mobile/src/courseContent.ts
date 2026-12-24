@@ -23,6 +23,9 @@ const STORES = {
   pack: new Directory(Paths.document, ROOT, 'packs'),
   catalog: new Directory(Paths.document, ROOT, 'catalogs'),
 };
+// The packs that ship inside the app, kept apart from downloads: they are not part
+// of a language's download size and are never deleted with a language.
+const BUNDLED_STORE = new Directory(Paths.document, ROOT, 'bundled-packs');
 const listeners = new Set<() => void>();
 const inFlight = new Map<string, Promise<void>>();
 let backupExcluded = false;
@@ -71,6 +74,52 @@ export function storedItemUri(item: ContentItem | null): string | null {
 /** A verified pack on the device, or null. */
 export function storedPackUri(key: string): string | null {
   return storedItemUri(packItem(key));
+}
+
+function bundledPackFile(item: ContentItem) {
+  return new File(BUNDLED_STORE, `${item.sha256}.bin`);
+}
+
+/** A bundled pack already kept in permanent storage, or null. */
+export function keptBundledPackUri(key: string): string | null {
+  const item = packItem(key);
+  if (!item) return null;
+  try {
+    const file = bundledPackFile(item);
+    return file.exists && file.size === item.size ? file.uri : null;
+  } catch { return null; }
+}
+
+/** Moves a bundled pack that Android unpacked into the cache to permanent storage.
+ * The system may empty the cache while a lesson is open (tablet crash, 2026-12-23).
+ * A move needs no extra space. Null when the pack could not be kept. */
+export function keepBundledPack(key: string, cachedUri: string): string | null {
+  const item = packItem(key);
+  if (!item) return null;
+  try {
+    const cached = new File(cachedUri);
+    if (cached.md5 !== item.md5) throw new Error('failed verification');
+    excludeStoreFromBackup();
+    BUNDLED_STORE.create({ idempotent: true, intermediates: true });
+    cached.moveSync(bundledPackFile(item), { overwrite: true });
+    return keptBundledPackUri(key);
+  } catch (error) {
+    addDiagnosticBreadcrumb('bundled_pack_keep_failed', { key, reason: error instanceof Error ? error.message : 'unknown' });
+    return null;
+  }
+}
+
+/** Deletes kept packs that this version of the app no longer ships. */
+export function pruneBundledPacks(keys: string[]) {
+  try {
+    if (!BUNDLED_STORE.exists) return;
+    const current = new Set(keys.map(key => `${packItem(key)?.sha256}.bin`));
+    for (const entry of BUNDLED_STORE.list()) {
+      if (!current.has(entry.name)) entry.delete();
+    }
+  } catch (error) {
+    addDiagnosticBreadcrumb('bundled_pack_prune_failed', { reason: error instanceof Error ? error.message : 'unknown' });
+  }
 }
 
 export function storedPackKeys(keys: string[]): string[] {

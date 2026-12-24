@@ -42,8 +42,10 @@ import { lessonAudioAssetSource, lessonAudioSourceById } from '../lessonAudioCac
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   assessedPhraseProgress,
+  capturedPhraseSettled,
   liveSyllableEvidence,
   paceIndependentAccuracy,
+  phraseWordsCaptured,
   referenceSyllables,
   speechTokens,
 } from '../pronunciationEngine';
@@ -366,6 +368,7 @@ export function PronunciationPractice({
   const liveProgressComplete = useRef(false);
   const liveMatchedCountRef = useRef(0);
   const liveRecognizedText = useRef('');
+  const phraseCapturedAt = useRef<number | null>(null);
   const scoredSyllableKeysRef = useRef(new Set<string>());
   const phraseCompleteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const successChimePlayed = useRef(false);
@@ -638,6 +641,7 @@ export function PronunciationPractice({
     liveProgressComplete.current = false;
     liveMatchedCountRef.current = 0;
     liveRecognizedText.current = '';
+    phraseCapturedAt.current = null;
     scoredSyllableKeysRef.current.clear();
     if (phraseCompleteTimer.current) clearTimeout(phraseCompleteTimer.current);
     phraseCompleteTimer.current = null;
@@ -1308,6 +1312,7 @@ export function PronunciationPractice({
         liveProgressComplete.current = false;
         liveMatchedCountRef.current = 0;
         liveRecognizedText.current = '';
+        phraseCapturedAt.current = null;
         if (phraseCompleteTimer.current) clearTimeout(phraseCompleteTimer.current);
         phraseCompleteTimer.current = null;
         setLiveLevel(0);
@@ -1400,6 +1405,13 @@ export function PronunciationPractice({
     const progressSubscription = addSpeechListener<SpeechProgressEvent>('onSpeechProgress', (event) => {
       if (!streamingCapture.current || !event.text) return;
       liveRecognizedText.current = event.text;
+      // Background talking keeps Azure's segment open, so the last word may
+      // never be scored. Time the complete phrase from when it was first heard.
+      if (!phraseWordsCaptured(phrase, event.text, scoredSyllableKeysRef.current)) {
+        phraseCapturedAt.current = null;
+      } else if (phraseCapturedAt.current === null) {
+        phraseCapturedAt.current = Date.now();
+      }
       if (!voiceEvidence().strong) return;
       const syllableEvidence = liveSyllableEvidence(phrase, '', event.text);
       const observedTokens = speechTokens(event.text);
@@ -1446,6 +1458,9 @@ export function PronunciationPractice({
         liveMatchedCountRef.current,
       );
       liveMatchedCountRef.current = progress.matchedCount;
+      // A scored segment that is still incomplete ("talk" for "talking") gives
+      // the learner a fresh window to finish the word.
+      if (!progress.completed) phraseCapturedAt.current = null;
       if (!voiceEvidence().strong) {
         liveProgressComplete.current = progress.completed;
         addDiagnosticBreadcrumb('pronunciation_result_waiting_for_voice', {
@@ -1530,6 +1545,13 @@ export function PronunciationPractice({
         if (elapsed >= NO_SPEECH_LISTEN_MS) {
           void finishNativeCapture('no-speech');
         }
+        return;
+      }
+      if (capturedPhraseSettled(phraseCapturedAt.current, now) && voiceEvidence().strong) {
+        addDiagnosticBreadcrumb('pronunciation_captured_phrase_settled', {
+          total_words: expectedTokens.length,
+        });
+        void finishNativeCapture();
         return;
       }
       const quietFor = lastVoiceAt.current ? now - lastVoiceAt.current : 0;
