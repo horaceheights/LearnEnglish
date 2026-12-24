@@ -30,6 +30,9 @@ const MIGRATED = [
   'src/components/LessonSectionBriefing.tsx',
   'src/components/LessonTutorSheet.tsx',
   'src/components/MissionCompletion.tsx',
+  'src/components/ReminderOffer.tsx',
+  'src/components/ReminderSchedule.tsx',
+  'src/components/ReminderSettingsCard.tsx',
   'src/components/WelcomeScreen.tsx',
   'src/screens/LanguageMenuScreen.tsx',
   'src/screens/OnboardingScreen.tsx',
@@ -96,6 +99,8 @@ const optional = {
   'expo-image-manipulator': ['src/dictation/dictationCamera.ts', 'ExpoImageManipulator'],
   // The guided camera (2026-12-24): builds without it use the phone's camera app.
   'expo-camera': ['src/dictation/dictationCamera.ts', 'ExpoCamera'],
+  // Practice reminders (2026-12-23): builds without it never see the offer.
+  'expo-notifications': ['src/reminders/reminders.ts', 'ExpoNotificationScheduler'],
 };
 function sources(directory) {
   return fs.readdirSync(path.join(mobile, directory), { withFileTypes: true }).flatMap((entry) => {
