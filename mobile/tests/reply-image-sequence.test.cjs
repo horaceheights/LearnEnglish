@@ -218,7 +218,7 @@ test('native late healthy completion can still reveal the response after the rec
   let fallback, image=null;
   const currentCard=cards[0];
   const context={currentCard,replyImageAfterPrompt:shared.replyImageAfterPrompt,
-    isAppActive:true,isCompletedSectionPicker:false,isPageTurning:false,sectionBriefing:null,
+    isAppActive:true,isCompletedSectionPicker:false,isPageTurning:false,missionChapterBreakHoldsAudio:false,sectionBriefing:null,
     isPronunciation:false,cardAudio:{ready:true},result:null,missionExperience:false,
     promptAudio:currentCard.audio_text,promptHasVisualBlank:false,completionPromptSource:null,promptTurnSequence:null,
     promptAutoplayAwaitingRef:{current:false},promptAutoplayWasPlayingRef:{current:false},
