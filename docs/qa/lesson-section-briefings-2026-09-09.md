@@ -7,6 +7,10 @@ window draining, and a placed Completa word visibly travels into its slot.
 
 Mobile only. Web is unchanged by explicit user decision.
 
+> Since 2026-12-25 the squirrel says these messages aloud and the two panels of
+> practiced words are gone; when a briefing appears did not change. See the squirrel
+> rule beside the briefing rule in `docs/product/project-guardrails.md`.
+
 ## What the learner sees
 
 - Entering a standard lesson shows `VAS A APRENDER` with the lesson's vocabulary,

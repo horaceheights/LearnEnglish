@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useMemo } from 'react';
-import type { ComponentProps } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { lessonStageShortLabel } from '../lessonInstructions';
 import { LESSON_STAGE_COLORS, lessonStageColorForSegment } from '../lessonStageTheme';
 import type { LessonCard } from '../types';
@@ -17,6 +18,8 @@ type Props = {
   lessonId: string;
   maxVisitedIndex?: number;
   onStagePress?: (startIndex: number) => void;
+  /** The section just finished: its check pops in. */
+  popCompletedIndex?: number | null;
 };
 
 type StageSegment = {
@@ -50,6 +53,26 @@ export function stageIcon(stage: string): StageIconName {
   return 'flag-outline';
 }
 
+function CompletedBadge({ children, compact, pop }: { children: ReactNode; compact: boolean; pop: boolean }) {
+  const reduceMotion = useReducedMotion();
+  const scale = useRef(new Animated.Value(pop ? 0 : 1)).current;
+  useEffect(() => {
+    if (!pop || reduceMotion) { scale.setValue(1); return undefined; }
+    scale.setValue(0);
+    const arrival = Animated.sequence([
+      Animated.delay(250),
+      Animated.spring(scale, { friction: 4, tension: 120, toValue: 1, useNativeDriver: true }),
+    ]);
+    arrival.start();
+    return () => arrival.stop();
+  }, [pop, reduceMotion, scale]);
+  return (
+    <Animated.View style={[styles.statusBadge, compact ? styles.statusBadgeCompact : null, { transform: [{ scale }] }]}>
+      {children}
+    </Animated.View>
+  );
+}
+
 export function StageJourney({
   allComplete = false,
   cards,
@@ -58,6 +81,7 @@ export function StageJourney({
   lessonId,
   maxVisitedIndex = currentIndex,
   onStagePress,
+  popCompletedIndex = null,
 }: Props) {
   const lang = useUiLanguage();
   const segments = useMemo<StageSegment[]>(() => {
@@ -128,9 +152,9 @@ export function StageJourney({
                 style={[styles.stageIcon, isActive ? styles.stageIconActive : null]}
               />
               {isComplete ? (
-                <View style={[styles.statusBadge, compact ? styles.statusBadgeCompact : null]}>
+                <CompletedBadge compact={compact} pop={index === popCompletedIndex}>
                   <Ionicons color="#176c52" name="checkmark" size={compact ? 11 : 14} />
-                </View>
+                </CompletedBadge>
               ) : null}
               {!isUnlocked ? (
                 <View style={[styles.lockBadge, compact ? styles.lockBadgeCompact : null]}>

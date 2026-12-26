@@ -14,6 +14,8 @@ tie and a full curled tail.
 | `grading-01.png` … `grading-06.png` | Loop: four writing frames, pencil up, green check. |
 | `celebrating.png` | Both fists up: lesson passed, a built sentence, a finished dictation. |
 | `waving.png` | The welcome screen. It is the third listening pose at full size. |
+| `speaking.png` | Holds a microphone: the message before the Speak section (2026-12-25). |
+| `building.png` | Holds two blank tiles: the message before the Use section (2026-12-25). |
 
 Frames are 512x512 and the two single pictures 768x768, all transparent PNG,
 feet on one spot so a sequence does not jump.

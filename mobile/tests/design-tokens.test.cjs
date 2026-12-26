@@ -34,6 +34,7 @@ const MIGRATED = [
   'src/components/ReminderOffer.tsx',
   'src/components/ReminderSchedule.tsx',
   'src/components/ReminderSettingsCard.tsx',
+  'src/components/SectionHost.tsx',
   'src/components/WelcomeScreen.tsx',
   'src/screens/LanguageMenuScreen.tsx',
   'src/screens/OnboardingScreen.tsx',

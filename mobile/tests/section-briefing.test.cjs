@@ -18,6 +18,7 @@ function loadSharedModule(relativeName) {
   const moduleExports = {};
   moduleCache.set(resolved, moduleExports);
   const localRequire = (specifier) => {
+    if (specifier.endsWith('.mp3')) return specifier;
     if (!specifier.startsWith('./')) {
       throw new Error(`Shared briefing logic must not import ${specifier}.`);
     }
@@ -30,6 +31,10 @@ function loadSharedModule(relativeName) {
 }
 
 const { lessonStageSegments, sectionBriefingForBoundary } = loadSharedModule('lessonSectionBriefing');
+const { hostWordAt, hostWords, sectionHostVoice } = loadSharedModule('sectionHost');
+const { GENERAL_SECTION_VOICES, LESSON_SECTION_VOICES } = loadSharedModule('sectionHostVoices');
+const { UI_ENGLISH, UI_GERMAN, UI_FRENCH } = loadSharedModule('uiText');
+const STAGES = ['Learn', 'Recognize', 'Listen', 'Speak', 'Use'];
 
 const generated = path.join(sourceRoot, 'generated');
 const lesson = JSON.parse(fs.readFileSync(path.join(generated, 'lesson-1-people-actions.json'), 'utf8'));
@@ -37,6 +42,7 @@ const mission = JSON.parse(fs.readFileSync(path.join(generated, 'lesson-10-famil
 
 const screen = fs.readFileSync(path.join(sourceRoot, 'screens/LessonScreen.tsx'), 'utf8');
 const briefingComponent = fs.readFileSync(path.join(sourceRoot, 'components/LessonSectionBriefing.tsx'), 'utf8');
+const host = fs.readFileSync(path.join(sourceRoot, 'components/SectionHost.tsx'), 'utf8');
 const briefingLogic = fs.readFileSync(path.join(sourceRoot, 'lessonSectionBriefing.ts'), 'utf8');
 
 test('lesson 1.1 keeps its authored 42 cards and five contiguous stages', () => {
@@ -77,49 +83,97 @@ test('each bridge names the finished section and prepares the next one', () => {
     const briefing = sectionBriefingForBoundary(lesson, fromIndex);
     assert.equal(briefing.kind, 'bridge');
     assert.equal(briefing.doneStage, expected[position].done);
-    assert.equal(briefing.doneLabel, expected[position].doneLabel);
     assert.equal(briefing.nextStage, expected[position].next);
     assert.equal(briefing.nextLabel, expected[position].nextLabel);
     assert.equal(briefing.nextCount, expected[position].count);
     assert.equal(briefing.nextCardIndex, fromIndex + 1);
-    assert.ok(briefing.doneSummary, 'Every bridge tells the learner what they just practised.');
-    assert.ok(briefing.nextIntro && briefing.nextMechanic, 'Every bridge explains the next task.');
+    assert.ok(briefing.nextHint, 'Every bridge says how the next section works.');
     assert.match(briefing.accentColor, /^#[0-9a-f]{6}$/i);
   });
 });
 
 test('the automatic Learn section and the microphone are announced before they start', () => {
-  const opening = sectionBriefingForBoundary(lesson, null);
-  assert.match(opening.nextMechanic, /autom[áa]tica/i, 'The opening must say the Learn section plays by itself.');
-  assert.ok(opening.doneChips.includes('boy'), 'The opening previews the lesson vocabulary.');
-
-  const speakBridge = sectionBriefingForBoundary(lesson, 27);
-  assert.match(speakBridge.nextMechanic, /micr[óo]fono/i, 'The Speak bridge must warn about the microphone.');
+  assert.equal(sectionBriefingForBoundary(lesson, null).nextHint, 'Esta sección avanza sola');
+  const microphone = { es: /micrófono/, en: /microphone/, de: /Mikrofon/, fr: /micro/ };
+  for (const [language, set] of Object.entries(GENERAL_SECTION_VOICES)) assert.match(set.Speak.text, microphone[language], language);
+  for (const [id, set] of Object.entries(LESSON_SECTION_VOICES)) assert.match(set.Speak.text, microphone.es, id);
 });
 
-test('finished sections summarise real lesson language', () => {
-  const afterLearn = sectionBriefingForBoundary(lesson, 9);
-  assert.ok(afterLearn.doneChips.length > 0);
-  afterLearn.doneChips.forEach((chip) => {
-    assert.ok(lesson.vocabulary.includes(chip), `${chip} must come from the authored vocabulary.`);
-  });
-
-  const afterSpeak = sectionBriefingForBoundary(lesson, 34);
-  assert.ok(afterSpeak.doneChips.length > 0);
-  afterSpeak.doneChips.forEach((chip) => {
-    assert.doesNotMatch(chip, /_/, 'A chip must never show a completion blank marker.');
-  });
-});
-
-test('consecutive briefings do not repeat the same phrases', () => {
-  // Sections practise the same story, so taking the first few labels made two
-  // briefings in a row look identical. Chips sample across the whole section.
-  const chipSets = [9, 19, 27, 34]
-    .map((fromIndex) => sectionBriefingForBoundary(lesson, fromIndex).doneChips.join('|'));
-  for (let index = 1; index < chipSets.length; index += 1) {
-    assert.notEqual(chipSets[index], chipSets[index - 1]);
+test('section hints exist in every help language', () => {
+  for (const [fromIndex] of [[null], [9], [19], [27], [34]]) {
+    const { nextHint } = sectionBriefingForBoundary(lesson, fromIndex);
+    for (const table of [UI_ENGLISH, UI_GERMAN, UI_FRENCH]) assert.ok(table[nextHint], nextHint);
   }
-  chipSets.forEach((set) => assert.ok(set.length > 0));
+});
+
+test('every section has a general message in each help language, and Unit 1 its own in Spanish', () => {
+  assert.deepEqual(Object.keys(GENERAL_SECTION_VOICES).sort(), ['de', 'en', 'es', 'fr']);
+  const unitOne = path.join(__dirname, '../../backend/lessons/unit_1');
+  const inUnitOne = fs.readdirSync(unitOne)
+    .map(name => fs.readFileSync(path.join(unitOne, name), 'utf8').match(/^\s*"?id"?:\s*"?(lesson-[\w-]+)/m)[1]);
+  assert.deepEqual(Object.keys(LESSON_SECTION_VOICES).sort(), inUnitOne.filter(id => id !== mission.id).sort(),
+    'The pilot covers every Unit 1 lesson with sections, and only those.');
+  assert.equal(sectionHostVoice(lesson.id, 'Learn', 'es'), LESSON_SECTION_VOICES[lesson.id].Learn);
+  assert.equal(sectionHostVoice(lesson.id, 'Learn', 'de'), GENERAL_SECTION_VOICES.de.Learn);
+  assert.equal(sectionHostVoice('any-other-lesson', 'Use', 'es'), GENERAL_SECTION_VOICES.es.Use);
+});
+
+test('each message is recorded, short, timed word by word and written the same as its source', () => {
+  const lines = JSON.parse(fs.readFileSync(path.join(__dirname, '../../scripts/section_host_lines.json'), 'utf8'));
+  const clips = new Set(fs.readdirSync(path.join(__dirname, '../assets/section-host')));
+  for (const [group, table] of [['general', GENERAL_SECTION_VOICES], ['lessons', LESSON_SECTION_VOICES]]) {
+    assert.deepEqual(Object.keys(table).sort(), Object.keys(lines[group]).sort());
+    for (const [key, set] of Object.entries(table)) {
+      assert.deepEqual(Object.keys(set), STAGES, key);
+      for (const stage of STAGES) {
+        const voice = set[stage];
+        const name = `${key} ${stage}`;
+        assert.equal(voice.text, lines[group][key][stage], `${name}: record the changed line again`);
+        assert.ok(clips.delete(path.basename(voice.audio)), `${name} has no recording`);
+        assert.equal(voice.starts.length, voice.text.split(' ').length, name);
+        assert.deepEqual([...voice.starts].sort((a, b) => a - b), [...voice.starts], name);
+        assert.ok(voice.end > voice.starts.at(-1) && voice.end <= 11.5, `${name} lasts ${voice.end} s`);
+      }
+      // The male narrator speaks before Recognize and Speak; only Jessica says words of the studied language.
+      if (group === 'lessons') for (const stage of ['Recognize', 'Speak']) assert.doesNotMatch(set[stage].text, /[{}]/, `${key} ${stage}`);
+      else for (const stage of STAGES) assert.doesNotMatch(set[stage].text, /[{}]/, `${key} ${stage}`);
+    }
+  }
+  assert.deepEqual([...clips], [], 'No recording is left unused.');
+});
+
+test('a personal message quotes only words the lesson has already shown by then', () => {
+  const plain = value => ` ${(String(value ?? '').toLowerCase().match(/[a-z']+/g) || []).join(' ')} `;
+  // Learn announces its own words; Listen looks back at Recognize; Use looks back at everything.
+  const shownIn = { Learn: ['Learn'], Listen: ['Learn', 'Recognize'], Use: STAGES };
+  for (const [id, set] of Object.entries(LESSON_SECTION_VOICES)) {
+    const { cards } = JSON.parse(fs.readFileSync(path.join(generated, `${id}.json`), 'utf8'));
+    for (const [stage, sections] of Object.entries(shownIn)) {
+      const shown = cards.filter(card => sections.includes(card.stage))
+        .flatMap(card => [card.prompt, card.audio_text, ...card.options.map(option => option.label)]).map(plain).join('|');
+      for (const [, quoted] of set[stage].text.matchAll(/\{([^}]*)\}/g)) {
+        assert.ok(shown.includes(plain(quoted)), `${id} ${stage}: "${quoted}"`);
+      }
+    }
+  }
+});
+
+test('words follow the voice and studied words are marked', () => {
+  const words = hostWords({ text: '¡Muy bien! Ya reconoces {he is a boy} y {she}. Ahora', starts: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], end: 11, audio: 0 });
+  assert.deepEqual(words.filter(word => word.studied).map(word => word.text), ['he', 'is', 'a', 'boy', 'she.']);
+  assert.deepEqual(words.map(word => word.sentence), [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2]);
+  assert.equal(hostWordAt(words, -0.1), -1);
+  assert.equal(hostWordAt(words, 2.5), 2);
+  assert.equal(hostWordAt(words, 99), 10);
+});
+
+test('the voice plays once on arrival and stops with the app', () => {
+  assert.match(host, /if \(arrived\.current\) return;\s+arrived\.current = true;/);
+  assert.match(host, /if \(!active\) \{\s+quiet\(\);[\s\S]*?return;\s+\}\s+if \(arrived/);
+  assert.match(screen, /<LessonSectionBriefing\s+active=\{isAppActive\}/);
+  assert.match(host, /if \(mine === request\.current\) player\.play\(\);/, 'A message never starts after Continuar.');
+  assert.match(host, /onPress=\{\(\) => \{ void speak\(\); \}\}/, 'The speaker repeats it.');
+  assert.match(host, /if \(reduceMotion \|\| !talking\) return;/);
 });
 
 test('missions and malformed lessons never produce a briefing', () => {
@@ -140,7 +194,9 @@ test('an unknown stage falls back instead of throwing', () => {
     ],
   };
   const briefing = sectionBriefingForBoundary(odd, 0);
-  assert.ok(briefing.nextIntro && briefing.nextMechanic && briefing.doneSummary);
+  assert.equal(briefing.nextHint, null);
+  assert.equal(briefing.nextLabel, 'Another');
+  assert.equal(sectionHostVoice(odd.id, 'Another', 'es'), null, 'No message is better than a wrong one.');
 });
 
 test('the briefing surface is reachable, readable and reduced-motion safe', () => {
@@ -150,10 +206,10 @@ test('the briefing surface is reachable, readable and reduced-motion safe', () =
   assert.match(briefingComponent, /minHeight: 54/);
   assert.match(briefingComponent, /ScrollView/, 'Enlarged text must stay reachable.');
   assert.match(briefingComponent, /<StageJourney/, 'The journey strip shows which section changed.');
-  // Support copy is visual only. Reading authored text to build chips is fine;
-  // playing or synthesising anything from this surface is not.
-  const playback = /playAudio|playAudioSource|playAudioSequence|createAudioPlayer|playMissionSound|expo-audio/i;
-  assert.doesNotMatch(briefingComponent, playback);
+  assert.match(briefingComponent, /onPress=\{onContinue\}/, 'Continuar never waits for the voice.');
+  assert.doesNotMatch(briefingComponent, /disabled/);
+  const playback = /playAudio|createAudioPlayer|playMissionSound|expo-audio/i;
+  assert.doesNotMatch(briefingComponent, playback, 'SectionHost owns the voice.');
   assert.doesNotMatch(briefingLogic, playback);
 });
 

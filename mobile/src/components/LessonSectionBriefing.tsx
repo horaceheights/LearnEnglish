@@ -1,19 +1,22 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { LESSON_STAGE_COLORS, lessonStageColorForSegment } from '../lessonStageTheme';
+import { LESSON_STAGE_COLORS } from '../lessonStageTheme';
 import type { SectionBriefing } from '../lessonSectionBriefing';
+import { sectionHostVoice, type SectionHostStage } from '../sectionHost';
 import { colors, elevation, radii, spacing } from '../theme';
 import type { LessonCard } from '../types';
-import { AppText, Card, Chip } from '../ui';
+import { AppText } from '../ui';
 import { usePressFeedback } from '../ui/usePressFeedback';
+import { SectionHost } from './SectionHost';
 import { StageJourney, stageIcon } from './StageJourney';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
 type Props = {
+  active: boolean;
   briefing: SectionBriefing;
   cards: LessonCard[];
   lessonId: string;
@@ -27,12 +30,16 @@ function foregroundFor(color: string) {
   return color === LESSON_STAGE_COLORS[4] ? colors.ink.primary : colors.ink.inverse;
 }
 
-export function LessonSectionBriefing({ briefing, cards, lessonId, onContinue }: Props) {
+export function LessonSectionBriefing({ active, briefing, cards, lessonId, onContinue }: Props) {
   const lang = useUiLanguage();
   const reduceMotion = useReducedMotion();
   const entrance = useRef(new Animated.Value(0)).current;
   const { onPressIn, onPressOut, pressStyle } = usePressFeedback();
-  const isOpening = briefing.kind === 'opening';
+  const { height, width } = useWindowDimensions();
+  const landscape = width > height;
+  // Portrait: whatever the message, the next section and Continuar leave free on this phone.
+  const mascot = landscape ? Math.min(height * .45, 220) : Math.max(140, Math.min(height - 540, width * .78, 360));
+  const voice = sectionHostVoice(lessonId, briefing.nextStage, lang);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -50,20 +57,20 @@ export function LessonSectionBriefing({ briefing, cards, lessonId, onContinue }:
     return () => animation.stop();
   }, [briefing.nextCardIndex, entrance, reduceMotion]);
 
-  const doneColor = briefing.doneSegmentIndex === null
-    ? LESSON_STAGE_COLORS[0]
-    : lessonStageColorForSegment(briefing.doneSegmentIndex);
   const nextColor = briefing.accentColor;
 
   return (
     <ScrollView contentContainerStyle={styles.page} style={styles.scroll}>
-      <StageJourney
-        cards={cards}
-        compact
-        currentIndex={briefing.nextCardIndex}
-        lessonId={lessonId}
-        maxVisitedIndex={briefing.nextCardIndex}
-      />
+      <View style={styles.journey}>
+        <StageJourney
+          cards={cards}
+          compact
+          currentIndex={briefing.nextCardIndex}
+          lessonId={lessonId}
+          maxVisitedIndex={briefing.nextCardIndex}
+          popCompletedIndex={briefing.doneSegmentIndex}
+        />
+      </View>
 
       <Animated.View
         style={[
@@ -76,54 +83,44 @@ export function LessonSectionBriefing({ briefing, cards, lessonId, onContinue }:
           },
         ]}
       >
-        <Card style={[styles.panel, { borderColor: doneColor }]}>
-          <AppText align="center" color={doneColor} variant="eyebrow">
-            {isOpening ? ui(lang, 'VAS A APRENDER') : ui(lang, 'LO QUE ACABAS DE PRACTICAR')}
-          </AppText>
-          {briefing.doneSummary ? (
-            <AppText align="center" variant="heading">{briefing.doneSummary}</AppText>
-          ) : null}
-          {briefing.doneChips.length > 0 ? (
-            <View
-              accessibilityLabel={isOpening ? ui(lang, 'Palabras de esta lección') : ui(lang, 'Lo que practicaste')}
-              style={styles.chipRow}
-            >
-              {briefing.doneChips.map((chip) => (
-                <View key={chip} style={[styles.chip, { borderColor: doneColor }]}>
-                  <AppText variant="bodyStrong">{chip}</AppText>
-                </View>
-              ))}
-            </View>
-          ) : null}
-        </Card>
+        {voice ? (
+          <SectionHost
+            active={active}
+            chime={briefing.kind === 'bridge'}
+            row={landscape}
+            size={mascot}
+            stage={briefing.nextStage as SectionHostStage}
+            voice={voice}
+          />
+        ) : null}
 
-        <Ionicons color={colors.line.strong} name="arrow-down-circle" size={26} />
-
-        <Card style={[styles.panel, { borderColor: nextColor }]}>
-          <AppText align="center" color={nextColor} variant="eyebrow">{ui(lang, 'AHORA')}</AppText>
-          <View style={styles.nextHeading}>
+        <View style={[styles.footer, landscape ? styles.footerRow : null]}>
+          <View style={styles.next}>
             <View style={[styles.stageBadge, { backgroundColor: nextColor }]}>
-              <Ionicons color={foregroundFor(nextColor)} name={stageIcon(briefing.nextStage)} size={22} />
+              <Ionicons color={foregroundFor(nextColor)} name={stageIcon(briefing.nextStage)} size={30} />
             </View>
-            <AppText accessibilityRole="header" style={styles.nextTitle} variant="title">{briefing.nextLabel}</AppText>
-            <Chip label={ui(lang, '{count} tarjetas', { count: briefing.nextCount })} style={styles.count} />
+            <View style={styles.nextText}>
+              <AppText accessibilityRole="header" variant="title">{briefing.nextLabel}</AppText>
+              <AppText color={colors.ink.secondary}>
+                {ui(lang, '{count} tarjetas', { count: briefing.nextCount })}
+                {briefing.nextHint ? ` · ${ui(lang, briefing.nextHint)}` : ''}
+              </AppText>
+            </View>
           </View>
-          <AppText align="center" color={colors.ink.secondary}>{briefing.nextIntro}</AppText>
-          <AppText align="center" color={nextColor} variant="heading">{briefing.nextMechanic}</AppText>
-        </Card>
 
-        <Animated.View style={[styles.action, pressStyle]}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={onContinue}
-            onPressIn={onPressIn}
-            onPressOut={onPressOut}
-            style={styles.button}
-          >
-            <AppText color={colors.ink.inverse} variant="button">{ui(lang, 'Continuar')}</AppText>
-            <Ionicons color={colors.ink.inverse} name="arrow-forward" size={22} />
-          </Pressable>
-        </Animated.View>
+          <Animated.View style={[landscape ? styles.actionRow : null, pressStyle]}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={onContinue}
+              onPressIn={onPressIn}
+              onPressOut={onPressOut}
+              style={styles.button}
+            >
+              <AppText color={colors.ink.inverse} variant="button">{ui(lang, 'Continuar')}</AppText>
+              <Ionicons color={colors.ink.inverse} name="arrow-forward" size={22} />
+            </Pressable>
+          </Animated.View>
+        </View>
       </Animated.View>
     </ScrollView>
   );
@@ -140,23 +137,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
   },
-  body: { alignItems: 'center', gap: spacing.sm, maxWidth: 720, width: '100%' },
-  // The ring keeps the section's own colour from the journey strip.
-  panel: { gap: spacing.sm, width: '100%' },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  chip: {
-    backgroundColor: colors.surface.card,
-    borderRadius: radii.pill,
-    borderWidth: 1.5,
-    justifyContent: 'center',
-    minHeight: 34,
-    paddingHorizontal: spacing.md,
-  },
-  nextHeading: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm, justifyContent: 'center' },
-  stageBadge: { alignItems: 'center', borderRadius: radii.pill, height: 40, justifyContent: 'center', width: 40 },
-  nextTitle: { flexShrink: 1 },
-  count: { alignSelf: 'center' },
-  action: { marginTop: spacing.sm },
+  journey: { height: 44, width: '100%' },
+  body: { alignItems: 'center', flexGrow: 1, gap: spacing.lg, justifyContent: 'center', maxWidth: 720, width: '100%' },
+  footer: { gap: spacing.lg, width: '100%' },
+  footerRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  next: { alignItems: 'center', alignSelf: 'center', flexDirection: 'row', flexShrink: 1, gap: spacing.md },
+  nextText: { flexShrink: 1 },
+  stageBadge: { alignItems: 'center', borderRadius: radii.pill, height: 56, justifyContent: 'center', width: 56 },
+  actionRow: { minWidth: 260 },
   button: {
     alignItems: 'center',
     backgroundColor: colors.action[600],

@@ -3325,6 +3325,7 @@ export function LessonScreen({
           </Text>
         </View>
         <LessonSectionBriefing
+          active={isAppActive}
           briefing={sectionBriefing}
           cards={lesson.cards}
           lessonId={lesson.id}
