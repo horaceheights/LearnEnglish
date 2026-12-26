@@ -34,3 +34,15 @@ Replies autoplay after manual opening, with a remembered top sound/mute control.
 With voice on, the newest reply and suggestions are revealed only on Android's loaded/nonbuffering playing status or the browser's `playing` event. The animated preparation state remains visible until then. Mute, explicit stop or failure reveals text; voice failure provides `Reintentar voz`. Previously revealed history stays visible. Account ownership uses an identity epoch, stable through normal 30-second snapshot refreshes and profile/token updates, invalidated by sign-out, a different account or progress generation. It is checked after token acquisition, response decoding and each streamed segment; never compare account snapshot object references.
 
 Provider contracts: [chat](https://openrouter.ai/docs/quickstart), [speech recognition](https://openrouter.ai/docs/guides/overview/multimodal/audio), [text-to-speech parameters and formats](https://openrouter.ai/docs/guides/overview/multimodal/tts), [Gemini voice and style controls](https://ai.google.dev/gemini-api/docs/speech-generation).
+
+## End-of-lesson coach
+
+`POST /api/account/coach/lesson` (`backend/app/lesson_coach.py`) serves English A1 Unit 1 with Spanish help. It receives the lesson, its revision, the missed slide IDs with the first wrong option IDs, and the ungraded slide IDs. The server turns them into the lesson's own words, so no learner text, name or account reaches a provider. OpenRouter writes the message with `data_collection: deny`; ElevenLabs `eleven_v4` speaks it in the squirrel's voice. A message that is too long, uses English outside the lesson, assumes the learner's gender or claims an improvement that did not happen is asked for once more, then dropped. The app plays a recorded closing after any error.
+
+| Variable | Default / purpose |
+| --- | --- |
+| `ELEVENLABS_API_KEY` | Required for the voice. Without it nothing is requested and the recorded closing plays |
+| `LESSON_COACH_ENABLED` | `true`; set `false` to turn the coach off |
+| `OPENROUTER_COACH_MODEL` | `openai/gpt-4.1` |
+
+One message costs about 200 ElevenLabs credits. Besides the tutor's own per-account limit, each account gets 15 messages a day and one server process at most 300; both counts restart with the process.

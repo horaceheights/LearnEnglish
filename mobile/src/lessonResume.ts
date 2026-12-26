@@ -13,6 +13,8 @@ export type SavedLessonRun = {
   ungradedCards?: number[];
   reviewQueue?: number[];
   resultId?: string;
+  /** The first wrong choice of each card, for the squirrel's reaction and the coach. */
+  firstPicks?: [number, string[]][];
 };
 
 type LessonResumeStorage = {
@@ -31,6 +33,12 @@ function validCardIndexes(indexes: unknown, cardCount: number) {
   return indexes.filter((index): index is number => (
     Number.isInteger(index) && index >= 0 && index < cardCount
   ));
+}
+
+function validFirstPicks(picks: unknown[], cardCount: number) {
+  return picks.filter((pick): pick is [number, string[]] => Array.isArray(pick) && pick.length === 2
+    && validCardIndexes([pick[0]], cardCount).length === 1
+    && Array.isArray(pick[1]) && pick[1].every((id) => typeof id === 'string'));
 }
 
 export function parseSavedLessonRun(
@@ -61,6 +69,7 @@ export function parseSavedLessonRun(
       ...(Array.isArray(saved.earnedCards) ? { earnedCards: validCardIndexes(saved.earnedCards, cardCount) } : {}),
       ...(Array.isArray(saved.ungradedCards) ? { ungradedCards: validCardIndexes(saved.ungradedCards, cardCount) } : {}),
       ...(Array.isArray(saved.reviewQueue) ? { reviewQueue: validCardIndexes(saved.reviewQueue, cardCount) } : {}),
+      ...(Array.isArray(saved.firstPicks) ? { firstPicks: validFirstPicks(saved.firstPicks, cardCount) } : {}),
       ...(typeof saved.resultId === 'string' ? { resultId: saved.resultId } : {}),
     };
   } catch {

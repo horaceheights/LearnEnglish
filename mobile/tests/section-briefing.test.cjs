@@ -32,7 +32,9 @@ function loadSharedModule(relativeName) {
 
 const { lessonStageSegments, sectionBriefingForBoundary } = loadSharedModule('lessonSectionBriefing');
 const { hostWordAt, hostWords, sectionHostVoice } = loadSharedModule('sectionHost');
-const { GENERAL_SECTION_VOICES, LESSON_SECTION_VOICES } = loadSharedModule('sectionHostVoices');
+const { ANSWER_REACTIONS, GENERAL_SECTION_VOICES, LESSON_CLOSINGS, LESSON_SECTION_VOICES } = loadSharedModule('sectionHostVoices');
+const { answerReaction, lessonClosing, mixUp } = loadSharedModule('answerReactions');
+const { coachRequest, hasLessonEnding, hasLiveCoach, validCoachReply } = loadSharedModule('lessonCoach');
 const { UI_ENGLISH, UI_GERMAN, UI_FRENCH } = loadSharedModule('uiText');
 const STAGES = ['Learn', 'Recognize', 'Listen', 'Speak', 'Use'];
 
@@ -96,7 +98,9 @@ test('the automatic Learn section and the microphone are announced before they s
   assert.equal(sectionBriefingForBoundary(lesson, null).nextHint, 'Esta sección avanza sola');
   const microphone = { es: /micrófono/, en: /microphone/, de: /Mikrofon/, fr: /micro/ };
   for (const [language, set] of Object.entries(GENERAL_SECTION_VOICES)) assert.match(set.Speak.text, microphone[language], language);
-  for (const [id, set] of Object.entries(LESSON_SECTION_VOICES)) assert.match(set.Speak.text, microphone.es, id);
+  // The first lessons teach how a lesson works; later ones only invite the voice (user decision 2026-12-26).
+  Object.entries(LESSON_SECTION_VOICES).forEach(([id, set], index) => assert.match(set.Speak.text,
+    index < 3 ? microphone.es : /voz|repite|dil[oa]|dice|decir|habla|pregunta/i, id));
 });
 
 test('section hints exist in every help language', () => {
@@ -139,6 +143,20 @@ test('each message is recorded, short, timed word by word and written the same a
       else for (const stage of STAGES) assert.doesNotMatch(set[stage].text, /[{}]/, `${key} ${stage}`);
     }
   }
+  const short = { ...ANSWER_REACTIONS, closings: LESSON_CLOSINGS };
+  for (const [group, kinds] of Object.entries(short)) {
+    const source = group === 'closings' ? lines.closings : lines.reactions[group];
+    assert.deepEqual(Object.keys(kinds).sort(), Object.keys(source).sort(), group);
+    for (const [kind, voices] of Object.entries(kinds)) voices.forEach((voice, index) => {
+      const name = `${group} ${kind} ${index + 1}`;
+      assert.equal(voice.text, source[kind][index], `${name}: record the changed line again`);
+      assert.ok(clips.delete(path.basename(voice.audio)), `${name} has no recording`);
+      assert.equal(voice.starts.length, voice.text.split(' ').length, name);
+      // A reaction leaves room for the message that follows it.
+      assert.ok(voice.end <= (kind === 'unit-1' ? 14 : 9), `${name} lasts ${voice.end} s`);
+      if (group === 'Speak') assert.doesNotMatch(voice.text, /[{}]/, `${name}: the male narrator says no studied words`);
+    });
+  }
   assert.deepEqual([...clips], [], 'No recording is left unused.');
 });
 
@@ -158,6 +176,105 @@ test('a personal message quotes only words the lesson has already shown by then'
   }
 });
 
+test('messages do not repeat an encouragement across the unit', () => {
+  const seen = new Map();
+  for (const [id, set] of Object.entries(LESSON_SECTION_VOICES)) for (const stage of STAGES) {
+    for (const sentence of set[stage].text.split(/(?<=[.!?])\s/).filter(item => item.split(' ').length > 1)) {
+      assert.ok(!seen.has(sentence), `"${sentence}" is in ${seen.get(sentence)} and ${id} ${stage}`);
+      seen.set(sentence, `${id} ${stage}`);
+    }
+  }
+});
+
+const run = (picks = {}, extra = {}) => {
+  const missed = new Set([...Object.keys(picks).map(Number), ...(extra.missed ?? [])]);
+  const ungraded = new Set(extra.ungraded ?? []);
+  return {
+    known: extra.known ?? true, ungraded, firstPicks: new Map(Object.entries(picks).map(([index, ids]) => [Number(index), ids])),
+    earned: new Set(lesson.cards.map((_, index) => index).filter(index => !missed.has(index) && !ungraded.has(index))),
+  };
+};
+const wrongPick = (index, want) => {
+  const card = lesson.cards[index];
+  const right = card.options.find(option => option.id === card.correct_option_id).label;
+  return card.options.filter(option => option.id !== card.correct_option_id).find(option => !want || mixUp(right, option.label) === want)?.id;
+};
+
+test('a mix-up is named by what the learner chose instead', () => {
+  assert.equal(mixUp('He is a boy.', 'She is a girl.'), 'boy-girl');
+  assert.equal(mixUp('He is eating.', 'She is eating.'), 'he-she');
+  assert.equal(mixUp('She is reading.', 'She is writing.'), 'reading');
+  assert.equal(mixUp('They are running.', 'He is running.'), 'number');
+  assert.equal(mixUp('He is not a boy.', 'He is a boy.'), 'not');
+  assert.equal(mixUp('children', 'child'), 'number');
+  assert.equal(mixUp('They are my grandparents.', 'They are my parents.'), 'parents-grandparents');
+  assert.equal(mixUp('The dog is a pet.', 'The cat is a pet.'), 'dog');
+  assert.equal(mixUp('He is a boy.', 'He is a boy.'), null);
+});
+
+test('every reaction kind the app can name exists for reading and for listening', () => {
+  assert.deepEqual(Object.keys(ANSWER_REACTIONS.Listen).sort(), Object.keys(ANSWER_REACTIONS.Speak).filter(kind => kind !== 'improved').sort());
+  const { cards } = lesson;
+  for (const card of cards) for (const option of card.options) {
+    const right = card.options.find(item => item.id === card.correct_option_id)?.label ?? '';
+    const kind = mixUp(right, option.label ?? '');
+    if (kind) assert.ok(ANSWER_REACTIONS.Listen[kind], kind);
+  }
+});
+
+test('the squirrel reacts to the answers of the section just finished', () => {
+  const after = (done, next, answers) => answerReaction(lesson, done, next, 'es', answers);
+  assert.ok(ANSWER_REACTIONS.Listen.perfect.includes(after('Recognize', 'Listen', run())));
+  assert.ok(ANSWER_REACTIONS.Speak.improved.includes(after('Listen', 'Speak', run({ 10: [wrongPick(10)] }))));
+  assert.ok(ANSWER_REACTIONS.Listen.many.includes(after('Recognize', 'Listen', run({}, { missed: [10, 11, 12, 13, 14] }))));
+  assert.ok(ANSWER_REACTIONS.Use.few.includes(after('Speak', 'Use', run({}, { missed: [29] }))));
+  const index = lesson.cards.findIndex((card, position) => card.stage === 'Recognize' && wrongPick(position, 'boy-girl'));
+  assert.ok(index > 0);
+  assert.ok(ANSWER_REACTIONS.Listen['boy-girl'].includes(after('Recognize', 'Listen', run({ [index]: [wrongPick(index, 'boy-girl')] }))));
+  // Nothing to say: Learn has no answers, speaking was skipped, an old run, another language or lesson.
+  assert.equal(after('Learn', 'Recognize', run()), null);
+  assert.equal(after('Speak', 'Use', run({}, { ungraded: [28, 29, 30, 31, 32, 33, 34] })), null);
+  assert.equal(after('Recognize', 'Listen', run({}, { known: false })), null);
+  assert.equal(answerReaction(lesson, 'Recognize', 'Listen', 'en', run()), null);
+  assert.equal(answerReaction({ ...lesson, id: 'other' }, 'Recognize', 'Listen', 'es', run()), null);
+});
+
+test('neighbouring lessons use different words for the same result', () => {
+  const praise = Object.keys(LESSON_SECTION_VOICES).map(id => answerReaction({ ...lesson, id }, 'Recognize', 'Listen', 'es', run()).text);
+  praise.slice(1).forEach((text, index) => assert.notEqual(text, praise[index]));
+});
+
+test('the live coach learns only which cards were missed', () => {
+  assert.ok(hasLiveCoach(lesson, 'es') && !hasLiveCoach(lesson, 'en') && !hasLiveCoach(mission, 'es') && hasLessonEnding(mission, 'es'));
+  const everyCard = new Set(lesson.cards.map((_, index) => index));
+  const pick = wrongPick(10);
+  assert.deepEqual(coachRequest(lesson, run({ 10: [pick] }, { missed: [29], ungraded: [30] }), everyCard), {
+    lesson_id: lesson.id, content_revision: lesson.content_revision, help_language: 'es',
+    missed: [{ slide_id: lesson.cards[10].slide_id, selected_option_ids: [pick] }, { slide_id: lesson.cards[29].slide_id, selected_option_ids: [] }],
+    ungraded: [lesson.cards[30].slide_id],
+  });
+  assert.equal(coachRequest(lesson, run({}, { known: false }), everyCard), null);
+  const reply = { text: '¡Muy bien! {he}', starts: [0, 1, 2], end: 3, audio: 'A'.repeat(2000) };
+  assert.equal(validCoachReply(reply), reply);
+  for (const bad of [null, {}, { ...reply, starts: [0] }, { ...reply, audio: '<html>' }, { ...reply, end: null }]) assert.equal(validCoachReply(bad), null);
+});
+
+test('a resumed run keeps what the learner chose first', () => {
+  const { parseSavedLessonRun } = loadSharedModule('lessonResume');
+  const saved = { cardCount: 42, cardIndex: 12, firstPicks: [[10, ['a']], [99, ['a']], [11, 'a'], [12, [3]], null] };
+  assert.deepEqual(parseSavedLessonRun(JSON.stringify(saved), 42).firstPicks, [[10, ['a']]]);
+  assert.equal(parseSavedLessonRun(JSON.stringify({ cardCount: 42, cardIndex: 12 }), 42).firstPicks, undefined);
+});
+
+test('a recorded closing always exists, and the unit ends with what comes next', () => {
+  assert.equal(lessonClosing(mission.id, true, false, true).text, LESSON_CLOSINGS['unit-1'][0].text);
+  assert.match(LESSON_CLOSINGS['unit-1'][0].text, /Unidad dos/);
+  assert.ok(LESSON_CLOSINGS.keep.includes(lessonClosing(mission.id, false, false, true)));
+  assert.ok(LESSON_CLOSINGS.perfect.includes(lessonClosing(lesson.id, true, true, false)));
+  const ending = fs.readFileSync(path.join(sourceRoot, 'components/LessonEnding.tsx'), 'utf8');
+  assert.match(ending, /if \(voice\) return;/, 'A late live message never interrupts the recorded one.');
+});
+
 test('words follow the voice and studied words are marked', () => {
   const words = hostWords({ text: '¡Muy bien! Ya reconoces {he is a boy} y {she}. Ahora', starts: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], end: 11, audio: 0 });
   assert.deepEqual(words.filter(word => word.studied).map(word => word.text), ['he', 'is', 'a', 'boy', 'she.']);
@@ -172,7 +289,9 @@ test('the voice plays once on arrival and stops with the app', () => {
   assert.match(host, /if \(!active\) \{\s+quiet\(\);[\s\S]*?return;\s+\}\s+if \(arrived/);
   assert.match(screen, /<LessonSectionBriefing\s+active=\{isAppActive\}/);
   assert.match(host, /if \(mine === request\.current\) player\.play\(\);/, 'A message never starts after Continuar.');
-  assert.match(host, /onPress=\{\(\) => \{ void speak\(\); \}\}/, 'The speaker repeats it.');
+  assert.match(host, /onPress=\{repeat\}/, 'The speaker repeats it.');
+  assert.match(host, /if \(didJustFinish\) nextPart\(\);/, 'The message follows the reaction by itself.');
+  assert.match(host, /setTimeout\(nextPart, /, 'A reaction that cannot play never hides the message.');
   assert.match(host, /if \(reduceMotion \|\| !talking\) return;/);
 });
 

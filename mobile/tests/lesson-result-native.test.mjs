@@ -42,6 +42,14 @@ test('without a known next lesson the pass keeps a plain Continuar',()=>{
   const labels=renderResult(390,844,9,{nextLessonName:''}).filter(r=>r.type==='Pressable').map(r=>r.props.accessibilityLabel);
   assert.ok(labels.includes('Continuar'));
 });
+test('a lesson the squirrel closes also offers its missed cards after a pass',()=>{
+  const recorded={text:'¡Lo lograste! Hoy sabes más inglés que ayer.',starts:[0,1,2,3,4,5,6,7],end:8,audio:1};
+  const review='Repasar solo los errores';
+  const actions=extra=>renderResult(390,844,extra.score,extra).filter(r=>r.type==='Pressable').map(r=>r.props.accessibilityLabel);
+  assert.ok(actions({score:9,ending:{live:null,recorded}}).includes(review));
+  assert.ok(!actions({score:10,ending:{live:null,recorded}}).includes(review));
+  assert.ok(!actions({score:9}).includes(review));
+});
 test('a storage failure disables leaving and presents a save retry',()=>{
   const records=renderResult(390,844,8,{error:'Sin espacio'});
   const actions=records.filter(r=>r.type==='Pressable');

@@ -44,7 +44,7 @@ import {
 import { LessonCardView, textAnswerStackNeedsScroll } from '../components/LessonCardView';
 import { LessonResultScreen, LessonGoodbye } from '../components/LessonResultScreen';
 import { LessonRetakePrompt } from '../components/LessonRetakePrompt';
-import { courseLessonName, newLessonRunId, nextCourseLesson, previousCourseLesson, recoverLessonCard, remainingReviewCards, shouldOfferRetake, type LessonResult } from '../lessonResult';
+import { courseLessonName, newLessonRunId, nextCourseLesson, previousCourseLesson, recoverLessonCard, remainingReviewCards, resultSummary, shouldOfferRetake, type LessonResult } from '../lessonResult';
 import { lessonResults, syncLocalLessonResults } from '../localLessonResults';
 import canonicalCourse from '../generated/a1-course.json';
 import { courseLessonSequence } from '../previewLessons';
@@ -109,6 +109,10 @@ import { LANGUAGE_FLAGS } from '../learnerLanguages';
 import { useLanguageTheme } from '../ui/LanguageTheme';
 import { sectionBriefingForBoundary, type SectionBriefing } from '../lessonSectionBriefing';
 import { LessonSectionBriefing } from '../components/LessonSectionBriefing';
+import { answerReaction, lessonClosing } from '../answerReactions';
+import { coachRequest, COACH_UNIT_END, hasLessonEnding, hasLiveCoach } from '../lessonCoach';
+import { useLessonCoach } from '../hooks/useLessonCoach';
+import type { SectionHostVoice } from '../sectionHost';
 import { MissionChapterBreak } from '../components/MissionChapterBreak';
 import { missionChapterBreakForAdvance, type MissionChapterBreak as MissionChapterBreakContent } from '../missionChapterBreak';
 import {
@@ -387,6 +391,11 @@ export function LessonScreen({
   const completedCardsRef = useRef<Set<number>>(new Set());
   const earnedCardsRef = useRef<Set<number>>(new Set());
   const ungradedCardsRef = useRef<Set<number>>(new Set());
+  const firstPicksRef = useRef<Map<number, string[]>>(new Map());
+  // False for a run saved before the app kept which answers were right.
+  const answersKnownRef = useRef(true);
+  const { message: coachMessage, prepare: prepareCoach, reset: resetCoach } = useLessonCoach();
+  const [sectionReaction, setSectionReaction] = useState<SectionHostVoice | null>(null);
   const lessonResultRef = useRef<LessonResult | null>(null);
   const [lessonResult, setLessonResult] = useState<LessonResult | null>(null);
   const [reviewQueue, setReviewQueue] = useState<number[]>([]);
@@ -1066,6 +1075,9 @@ export function LessonScreen({
       setScore(savedRun?.score ?? 0);
       earnedCardsRef.current = new Set(savedRun?.earnedCards ?? []);
       ungradedCardsRef.current = new Set(savedRun?.ungradedCards ?? []);
+      firstPicksRef.current = new Map(savedRun?.firstPicks ?? []);
+      answersKnownRef.current = (savedRun?.earnedCards?.length ?? 0) === (savedRun?.score ?? 0);
+      resetCoach();
       attemptedCardsRef.current = new Set(savedRun?.attemptedCards ?? []);
       completedCardsRef.current = new Set(savedRun?.completedCards ?? []);
       setAttemptedCards(new Set(attemptedCardsRef.current));
@@ -1104,6 +1116,7 @@ export function LessonScreen({
     const opening = sectionBriefingForBoundary(lesson, null, lang);
     if (!opening) return;
     openingBriefingShownRef.current = true;
+    setSectionReaction(null);
     setSectionBriefing(opening);
   }, [cardIndex, completedLessonMode, isComplete, isLoading, lesson, missionExperience, qaMode]);
 
@@ -1121,6 +1134,7 @@ export function LessonScreen({
       wrongCards: [...wrongCards],
       earnedCards: [...earnedCardsRef.current],
       ungradedCards: [...ungradedCardsRef.current],
+      firstPicks: [...firstPicksRef.current],
       ...(completedLessonMode === 'errors' ? { reviewQueue, resultId: lessonResult?.id } : {}),
       ...(lesson.content_revision === undefined ? {} : { contentRevision: lesson.content_revision }),
     };
@@ -2255,6 +2269,10 @@ export function LessonScreen({
       audioPlaylistRef.current.pause();
       setActiveAudioSequence(null);
       setActiveTurnImageUrl(null);
+      setSectionReaction(answerReaction(lesson, briefing.doneStage, briefing.nextStage, lang, {
+        known: answersKnownRef.current, earned: earnedCardsRef.current, ungraded: ungradedCardsRef.current,
+        firstPicks: firstPicksRef.current,
+      }));
       setSectionBriefing(briefing);
       return;
     }
@@ -2603,6 +2621,16 @@ export function LessonScreen({
     void persistResult(next);
   }, [isComplete, lesson, persistResult, profile.displayName, profile.userId, score, sessionId]);
 
+  // The live coach is prepared on the last card, so it is ready when the result opens.
+  useEffect(() => {
+    if (qaMode || !lesson || completedLessonMode !== 'standard' || cardIndex !== lesson.cards.length - 1
+      || completedCards.size < cardIndex || !hasLiveCoach(lesson, lang) || (isComplete && !celebrateResult)) return;
+    prepareCoach(isOffline || !getAccountSession() ? null : coachRequest(lesson, {
+      known: answersKnownRef.current, earned: earnedCardsRef.current, ungraded: ungradedCardsRef.current,
+      firstPicks: firstPicksRef.current,
+    }, completedCards));
+  }, [cardIndex, celebrateResult, completedCards, completedLessonMode, isComplete, isOffline, lang, lesson, prepareCoach, qaMode]);
+
   useEffect(() => {
     if (!qaMode && isAppActive && !isOffline && profile.userId) {
       void syncLocalLessonResults(profile.userId).catch(() => undefined);
@@ -2711,6 +2739,7 @@ export function LessonScreen({
     }
 
     if (!reviewingCompletedCard) {
+      if (firstTry && completedLessonMode === 'standard') firstPicksRef.current.set(cardIndex, nextSelectedIds.slice(0, 12));
       setWrongCards((current) => new Set(current).add(cardIndex));
     }
     setResult('wrong');
@@ -2938,6 +2967,9 @@ export function LessonScreen({
     finishedSessionRef.current = false;
     earnedCardsRef.current = new Set();
     ungradedCardsRef.current = new Set();
+    firstPicksRef.current = new Map();
+    answersKnownRef.current = true;
+    resetCoach();
     lessonResultRef.current = null;
     setLessonResult(null);
     setReviewQueue([]);
@@ -2946,7 +2978,7 @@ export function LessonScreen({
     setCelebrateResult(false);
     setResultError('');
     void clearLessonResume();
-  }, [audioPlayer, clearLessonResume, lesson, resetCardState]);
+  }, [audioPlayer, clearLessonResume, lesson, resetCardState, resetCoach]);
 
   const showSavedResult = useCallback(() => {
     setCompletedLessonMode('standard');
@@ -3329,6 +3361,7 @@ export function LessonScreen({
           briefing={sectionBriefing}
           cards={lesson.cards}
           lessonId={lesson.id}
+          reaction={sectionReaction}
           onContinue={() => {
             const kind = sectionBriefing.kind;
             setSectionBriefing(null);
@@ -3369,8 +3402,14 @@ export function LessonScreen({
           width={viewportWidth} height={viewportHeight} onDone={() => setDictation(null)} />
       </SafeAreaView>;
     }
+    const outcome = lessonResult ? resultSummary(lessonResult) : null;
+    // Only a lesson finished just now is closed out loud; a reopened result is quiet.
+    const ending = outcome && !outcome.pending && celebrateResult && !qaMode && hasLessonEnding(lesson, lang) ? {
+      live: completedLessonMode === 'standard' && hasLiveCoach(lesson, lang) ? coachMessage : null,
+      recorded: lessonClosing(lesson.id, outcome.passed, outcome.percentage === 100 && !outcome.afterReview, lesson.id === COACH_UNIT_END),
+    } : null;
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
-      {lessonResult ? <LessonResultScreen result={lessonResult} lesson={lesson} catalog={canonicalCourse as Lesson[]} lessonLabel={lessonLocationLabel(lesson)}
+      {lessonResult ? <LessonResultScreen result={lessonResult} ending={ending} lesson={lesson} catalog={canonicalCourse as Lesson[]} lessonLabel={lessonLocationLabel(lesson)}
         hasNext={Boolean(nextLessonId && onNext)} nextLessonName={followingLesson ? courseLessonName(followingLesson, lang) : ''} width={viewportWidth} height={viewportHeight}
         active={isAppActive} celebrate={celebrateResult} saving={resultSaving} error={resultError} offline={isOffline}
         onNext={() => void leaveResult(() => nextLessonId && onNext?.(nextLessonId))}

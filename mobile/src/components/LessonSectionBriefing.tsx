@@ -1,16 +1,16 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { LESSON_STAGE_COLORS } from '../lessonStageTheme';
 import type { SectionBriefing } from '../lessonSectionBriefing';
-import { sectionHostVoice, type SectionHostStage } from '../sectionHost';
+import { sectionHostVoice, type SectionHostStage, type SectionHostVoice } from '../sectionHost';
 import { colors, elevation, radii, spacing } from '../theme';
 import type { LessonCard } from '../types';
 import { AppText } from '../ui';
 import { usePressFeedback } from '../ui/usePressFeedback';
-import { SectionHost } from './SectionHost';
+import { SECTION_POSES, SectionHost, type HostPart } from './SectionHost';
 import { StageJourney, stageIcon } from './StageJourney';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
@@ -21,6 +21,8 @@ type Props = {
   cards: LessonCard[];
   lessonId: string;
   onContinue: () => void;
+  /** What the squirrel says about the answers just given, before the message. */
+  reaction?: SectionHostVoice | null;
 };
 
 const ENTRANCE_MS = 260;
@@ -30,7 +32,7 @@ function foregroundFor(color: string) {
   return color === LESSON_STAGE_COLORS[4] ? colors.ink.primary : colors.ink.inverse;
 }
 
-export function LessonSectionBriefing({ active, briefing, cards, lessonId, onContinue }: Props) {
+export function LessonSectionBriefing({ active, briefing, cards, lessonId, onContinue, reaction = null }: Props) {
   const lang = useUiLanguage();
   const reduceMotion = useReducedMotion();
   const entrance = useRef(new Animated.Value(0)).current;
@@ -40,6 +42,10 @@ export function LessonSectionBriefing({ active, briefing, cards, lessonId, onCon
   // Portrait: whatever the message, the next section and Continuar leave free on this phone.
   const mascot = landscape ? Math.min(height * .45, 220) : Math.max(140, Math.min(height - 540, width * .78, 360));
   const voice = sectionHostVoice(lessonId, briefing.nextStage, lang);
+  const parts = useMemo<HostPart[]>(() => voice ? [
+    ...(reaction ? [{ voice: reaction, poses: ['celebrating', 'pointing'] as const }] : []),
+    { voice, poses: SECTION_POSES[briefing.nextStage as SectionHostStage] },
+  ] : [], [briefing.nextStage, reaction, voice]);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -83,14 +89,13 @@ export function LessonSectionBriefing({ active, briefing, cards, lessonId, onCon
           },
         ]}
       >
-        {voice ? (
+        {parts.length ? (
           <SectionHost
             active={active}
             chime={briefing.kind === 'bridge'}
             row={landscape}
+            parts={parts}
             size={mascot}
-            stage={briefing.nextStage as SectionHostStage}
-            voice={voice}
           />
         ) : null}
 
