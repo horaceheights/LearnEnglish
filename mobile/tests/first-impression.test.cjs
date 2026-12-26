@@ -19,7 +19,8 @@ const sourceFiles = (directory) => fs.readdirSync(path.join(mobile, directory), 
   .flatMap((entry) => (entry.isDirectory() ? sourceFiles(`${directory}/${entry.name}`) : /\.tsx?$/.test(entry.name) ? [`${directory}/${entry.name}`] : []));
 
 // --- The squirrel: one soft 3D set, same frame meanings and sizes as before.
-const frames = ['listening', 'grading'].flatMap((name) => [1, 2, 3, 4, 5, 6].map((frame) => `assets/mascots/soft3d/${name}-0${frame}.png`));
+const frames = ['listening', 'grading'].flatMap((name) => [1, 2, 3, 4, 5, 6].map((frame) => `assets/mascots/soft3d/${name}-0${frame}.png`))
+  .concat(['assets/mascots/soft3d/speaking.png', 'assets/mascots/soft3d/building.png']);
 for (const file of frames) {
   assert.deepEqual(png(file), { width: 512, height: 512, colourType: 6 }, `${file} must be a 512x512 transparent frame`);
 }
@@ -39,6 +40,8 @@ for (const [file, picture] of [
   ['src/components/SentenceHelpOverlay.tsx', 'listening-06.png'],
   ['src/components/PlayfulLoading.tsx', 'listening-06.png'],
   ['src/components/WelcomeScreen.tsx', 'waving.png'],
+  ['src/components/SectionHost.tsx', 'speaking.png'],
+  ['src/components/SectionHost.tsx', 'building.png'],
 ]) {
   assert.ok(read(file).includes(`assets/mascots/soft3d/${picture}`), `${file} must show ${picture} from the soft 3D set`);
 }

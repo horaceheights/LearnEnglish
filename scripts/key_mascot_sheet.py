@@ -155,5 +155,7 @@ if __name__ == "__main__":
         f.save(root / f"listening-{i:02d}.png", optimize=True)
     for i, f in enumerate(place(grade, 512, 470, 8), 1):
         f.save(root / f"grading-{i:02d}.png", optimize=True)
+    for name in ("speaking", "building"):   # the section messages, 2026-12-25; not frames of a sequence
+        place([key(Image.open(root / f"source/{name}.png"))], 512, 470, 8)[0].save(root / f"{name}.png", optimize=True)
     place([cheer], 768, 716, 12)[0].save(root / "celebrating.png", optimize=True)
     place([listen[2]], 768, 716, 12)[0].save(root / "waving.png", optimize=True)   # the third listening pose waves
