@@ -150,6 +150,7 @@ import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../op
 import { ui } from '../uiText';
 import { targetLanguageForLesson, uiLanguageForLesson, useUiLanguage } from '../uiLanguage';
 import { localizeLesson } from '../helpLanguage';
+import { withLearnWordHints } from '../learnWordHints';
 import type { LearnerProfile, Lesson, LessonCard } from '../types';
 
 const SUCCESS_CHIME = require('../../assets/sfx/person-found-v2.mp3');
@@ -1034,7 +1035,8 @@ export function LessonScreen({
     try {
       // Help text follows the learner's help language (2026-11-28); a lesson read in
       // its course's default help language is unchanged.
-      const nextLesson = localizeLesson(await getLesson(lessonId), lang, uiLanguageForLesson(lessonId));
+      const nextLesson = withLearnWordHints(
+        localizeLesson(await getLesson(lessonId), lang, uiLanguageForLesson(lessonId)), targetLanguageForLesson(lessonId), lang);
       if (!qaMode && profile.userId) await loadAccountCheckpoint(profile.userId, lessonId, lessonResumeStorageKey);
       const savedRun = qaMode
         ? null
@@ -3627,6 +3629,7 @@ export function LessonScreen({
                   }]}
                 >
                   {learnTranslationText(currentCard, visibleSentenceTranslation, showSentenceTranslation)}
+                  {currentCard.word_hint ? `\n${currentCard.word_hint}` : null}
                 </Animated.Text>
               ) : null}
             </Pressable>

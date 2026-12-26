@@ -116,6 +116,8 @@ export type LessonCard = {
   prompt_image_url: string;
   spanish_translation?: string | null;
   learn_translation_preview_ms?: number | null;
+  /** Set on the device, never authored: a look-alike word note (learnWordHints.ts). */
+  word_hint?: string;
   pedagogy_note?: string | null;
   audio_speaker?: string | null;
   answer_audio_speaker?: string | null;
