@@ -117,6 +117,9 @@ SPEAKER_NARRATORS = {
     # The German course is read by a native German narrator, never the English cast.
     "de-teacher": "german-teacher",
     "de-co-teacher": "german-co-teacher",
+    # A pictured woman who talks with another woman (7.15). German has one woman's voice, so both
+    # are Carola, as Ana and the other English women share one voice (2026-12-24).
+    "de-character": "german-teacher",
     # The Spanish course is read by native Mexican Spanish narrators.
     "es-teacher": "spanish-teacher",
     "es-co-teacher": "spanish-co-teacher",
