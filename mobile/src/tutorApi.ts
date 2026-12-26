@@ -4,6 +4,7 @@ import { accountHeaders, captureAccountIdentity } from './accountSession';
 import { readTutorSpeech } from './tutorSpeechStream';
 import { tutorPhrase, type TutorContext, type TutorHelpLanguage, type TutorTransport } from './lessonTutor';
 import { tutorVoiceIntent } from './tutorPresentation';
+import type { CoachRequest } from './lessonCoach';
 
 const MESSAGES = {
   tutor: { signIn: 'Inicia sesión para hablar con el tutor.', offline: 'No pudimos conectar con el tutor. Revisa tu conexión e inténtalo otra vez.',
@@ -18,7 +19,7 @@ function tutorMessages(language: TutorHelpLanguage) {
     signInAgain: tutorPhrase(language, 'signInAgain'), failed: tutorPhrase(language, 'failed') };
 }
 
-async function request<T>(path: string, body: object, signal: AbortSignal | undefined, read: (response: Response, check: () => void) => Promise<T>, service: 'tutor' | 'practice' | 'dictation' = 'tutor') {
+async function request<T>(path: string, body: object, signal: AbortSignal | undefined, read: (response: Response, check: () => void) => Promise<T>, service: 'tutor' | 'practice' | 'dictation' | 'coach' = 'tutor') {
   const language = (body as { help_language?: TutorHelpLanguage }).help_language || 'es';
   const say = service === 'dictation' ? MESSAGES.dictation : language === 'es' ? MESSAGES.tutor : tutorMessages(language);
   const check = captureAccountIdentity();
@@ -70,3 +71,6 @@ export type DictationSetRequest = {
 /** One photo of a whole round; the server returns one result per line, in the order sent. */
 export const gradeDictationSet = (body: DictationSetRequest, signal?: AbortSignal): Promise<DictationSetGrade> =>
   request('grade-set', body, signal, response => response.json(), 'dictation');
+/** The live end-of-lesson message. Any failure plays the recorded closing instead. */
+export const askCoach = (body: CoachRequest, signal: AbortSignal): Promise<unknown> =>
+  request('lesson', body, signal, response => response.json(), 'coach');

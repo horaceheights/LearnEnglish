@@ -1,8 +1,9 @@
 """Record the squirrel's spoken messages between lesson sections.
 
 The words live in section_host_lines.json: one general message per section and
-help language, and personal ones for the lessons listed there ({...} marks words
-of the studied language). This script records what is missing with ElevenLabs,
+help language, personal ones for the lessons listed there, reactions to the
+learner's answers and closing lines for when the live coach cannot speak ({...}
+marks words of the studied language). This script records what is missing with ElevenLabs,
 checks every take by transcribing it, levels it, and writes the clips and
 mobile/src/sectionHostVoices.ts with the time each word starts.
 
@@ -44,11 +45,20 @@ MALE_STAGES = {"Recognize", "Speak"}
 
 
 def jobs():
+    """(group, key, language, stage, words, clip name) for every line to record."""
     lines = json.loads(LINES.read_text(encoding="utf-8"))
     for group, language_of in (("general", lambda key: key), ("lessons", lambda key: "es")):
         for key, stages in lines[group].items():
             for stage, marked in stages.items():
-                yield group, key, language_of(key), stage, marked
+                yield group, key, language_of(key), stage, marked, f"{key}-{stage.lower()}"
+    # A reaction plays before the message of the section that follows, in that section's voice.
+    for stage, kinds in lines["reactions"].items():
+        for kind, options in kinds.items():
+            for number, marked in enumerate(options, 1):
+                yield stage, kind, "es", stage, marked, f"react-{stage.lower()}-{kind}-{number}"
+    for kind, options in lines["closings"].items():
+        for number, marked in enumerate(options, 1):
+            yield "closings", kind, "es", "Use", marked, f"closing-{kind}-{number}"
 
 
 def spoken(marked):
@@ -94,9 +104,8 @@ def heard(mp3, headers):
 
 
 def take(job, folder, headers):
-    group, key, language, stage, marked = job
+    _group, _key, language, stage, marked, name = job
     text = spoken(marked)
-    name = f"{key}-{stage.lower()}"
     mp3_path, note_path = folder / f"{name}.mp3", folder / f"{name}.json"
     if mp3_path.exists() and note_path.exists():
         note = json.loads(note_path.read_text(encoding="utf-8"))
@@ -133,15 +142,20 @@ def table(entries):
         return "\n".join(" " * indent + row for row in rows)
 
     groups = {}
-    for (group, key, _language, stage, marked), name, note in entries:
+    for (group, key, _language, stage, marked, name), note in entries:
         starts = [round(word[1], 2) for word in note["words"]]
         end = round(note["words"][-1][2], 2)
+        label = f"{stage}: " if group in ("general", "lessons") else ""
         groups.setdefault(group, {}).setdefault(key, []).append(
-            f"{stage}: {{ text: {json.dumps(marked, ensure_ascii=False)}, starts: {json.dumps(starts)}, end: {end}, "
+            f"{label}{{ text: {json.dumps(marked, ensure_ascii=False)}, starts: {json.dumps(starts)}, end: {end}, "
             f"audio: require('../assets/section-host/{name}-v1.mp3') }},")
 
-    def group_text(group):
-        return "\n".join(f"  {json.dumps(key)}: {{\n{block(rows, 4)}\n  }}," for key, rows in groups[group].items())
+    def group_text(group, brackets="{}", indent=2):
+        pad = " " * indent
+        return "\n".join(f"{pad}{json.dumps(key)}: {brackets[0]}\n{block(rows, indent + 2)}\n{pad}{brackets[1]},"
+                         for key, rows in groups[group].items())
+
+    reactions = "\n".join(f"  {stage}: {{\n{group_text(stage, '[]', 4)}\n  }}," for stage in ("Listen", "Speak", "Use"))
 
     return f"""// Written by scripts/build_section_host_voice.py from scripts/section_host_lines.json. Do not edit by hand.
 import type {{ AudioSource }} from 'expo-audio';
@@ -161,6 +175,16 @@ export const GENERAL_SECTION_VOICES: Readonly<Record<UiLanguage, SectionHostSet>
 export const LESSON_SECTION_VOICES: Readonly<Record<string, SectionHostSet>> = {{
 {group_text("lessons")}
 }};
+
+/** What the squirrel says about the answers of the section just finished, by the section that follows it. */
+export const ANSWER_REACTIONS: Readonly<Record<'Listen' | 'Speak' | 'Use', Readonly<Record<string, readonly SectionHostVoice[]>>>> = {{
+{reactions}
+}};
+
+/** The end of a lesson when the live coach cannot speak, and the end of the unit. */
+export const LESSON_CLOSINGS: Readonly<Record<string, readonly SectionHostVoice[]>> = {{
+{group_text("closings", "[]")}
+}};
 """
 
 
@@ -168,7 +192,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--takes", type=Path, required=True)
     parser.add_argument("--env", type=Path, default=ROOT / "backend" / ".env")
-    parser.add_argument("--only", nargs="*", help="course language or lesson id")
+    parser.add_argument("--only", nargs="*", help="course language, lesson id or reaction")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     import imageio_ffmpeg
@@ -187,7 +211,7 @@ def main():
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(lambda row: level(ffmpeg, args.takes / f"{row[0]}.mp3", CLIPS / f"{row[0]}-v1.mp3"), results))
-    TABLE.write_text(table([(job, name, note) for job, (name, note, _) in zip(work, results)]), encoding="utf-8", newline="\n")
+    TABLE.write_text(table([(job, note) for job, (_, note, _) in zip(work, results)]), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
