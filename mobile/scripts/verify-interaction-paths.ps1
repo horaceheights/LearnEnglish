@@ -32,6 +32,9 @@ try {
   & node tests/learn-translation-preview.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Learn translation preview timing failed.' }
 
+  & node tests/learn-word-hints.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Learn look-alike word notes failed.' }
+
   & node --test tests/silent-recognize-prompt.test.cjs tests/silent-recognize-native.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Silent written recognition and answer replay checks failed.' }
 
