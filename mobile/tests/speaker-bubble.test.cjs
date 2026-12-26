@@ -214,6 +214,8 @@ test('a line read by a course teacher marks the pictured person who says it, onl
     for (const turn of [...(card.audio_turns || []), ...(card.answer_audio_turns || [])]) {
       for (const url of turn.image_url ? [turn.image_url] : photos) inCourses.add(`${url}|${turn.text}`);
     }
+    // The clips the app really plays: a one-word answer (*Sí.*) can be recorded from its option.
+    for (const clip of card.audio_assets || []) inCourses.add(`${clip.image_ref}|${clip.text}`);
   }
   let lines = 0;
   for (const [url, people] of Object.entries(talkers.photos)) for (const [role, said] of Object.entries(people)) {
