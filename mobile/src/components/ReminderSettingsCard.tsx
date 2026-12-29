@@ -1,14 +1,21 @@
 import { Linking, StyleSheet, Switch, View } from 'react-native';
 
 import type { PracticeReminders } from '../hooks/usePracticeReminders';
+import { reminderTimeLabel } from '../reminders/reminderPlan';
 import { colors, spacing } from '../theme';
 import { AppText, Button, Card } from '../ui';
 import { ui, type UiLanguage } from '../uiText';
-import { ReminderSchedule } from './ReminderSchedule';
+import { DAY_NAMES, ReminderSchedule } from './ReminderSchedule';
 
-/** The profile's practice reminder: a switch, and the days and time while it is on. */
+/** "hoy, 19:00" or "mié, 19:00". */
+function reminderMoment(lang: UiLanguage, moment: Date): string {
+  const day = moment.toDateString() === new Date().toDateString() ? ui(lang, 'hoy') : ui(lang, DAY_NAMES[(moment.getDay() + 6) % 7]);
+  return `${day}, ${reminderTimeLabel({ hour: moment.getHours(), minute: moment.getMinutes() })}`;
+}
+
+/** The profile's practice reminder: a switch, and the days, the time and the next one while it is on. */
 export function ReminderSettingsCard({ lang, reminders }: { lang: UiLanguage; reminders: PracticeReminders }) {
-  const { settings, blocked, change } = reminders;
+  const { settings, blocked, next, goalMet, change } = reminders;
   const title = ui(lang, 'Recordatorios de práctica');
   return (
     <Card style={styles.card}>
@@ -21,6 +28,12 @@ export function ReminderSettingsCard({ lang, reminders }: { lang: UiLanguage; re
           thumbColor={colors.surface.card} trackColor={{ false: colors.line.strong, true: colors.teal[600] }} value={settings.on} />
       </View>
       {settings.on ? <ReminderSchedule lang={lang} onChange={change} settings={settings} /> : null}
+      {settings.on && !blocked && next !== undefined ? (
+        <AppText accessibilityLiveRegion="polite" align="center" color={colors.ink.secondary} variant="caption">
+          {goalMet ? `${ui(lang, 'Ya cumpliste tu meta de hoy.')} ` : ''}
+          {next ? ui(lang, 'Próximo aviso: {when}', { when: reminderMoment(lang, next) }) : ui(lang, 'No hay ningún aviso programado.')}
+        </AppText>
+      ) : null}
       {settings.on && blocked ? (
         <View>
           <AppText accessibilityRole="alert" color={colors.status.error} variant="label">

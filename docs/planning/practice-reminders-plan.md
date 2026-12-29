@@ -1,6 +1,6 @@
 # Practice reminders
 
-Status: approved and built 2026-12-23; the pull request waits for the user's word to merge. The user decided to plan reminders ahead of payments, so they leave phase 7 of the multilingual plan and get their own build.
+Status: approved and built 2026-12-23, merged 2026-12-24; the Android Preview build 1.10.0 is in the phone test. The user decided to plan reminders ahead of payments, so they leave phase 7 of the multilingual plan and get their own build.
 
 ## Goal
 
@@ -15,6 +15,7 @@ A learner who asks for it gets one friendly reminder on the days they chose, at 
 - **At most one a day,** for the language being studied now, even if the learner studies several.
 - **Skipped when today's goal is met** on this phone.
 - **Stops by itself** after two weeks without opening the app. Opening it starts the reminders again.
+- **Like a standard phone notification** (user decision 2026-12-29): it pops up with sound, also while the app or a lesson is open. The profile shows the next one planned.
 - **Tapping it** opens the app: the course home after a cold start, or the screen the learner left.
 - **Tone:** friendly, with no guilt and no streak threats (project guardrails rule out streak pressure). Short texts that rotate, in the learner's help language: Spanish, English, German and French.
 
@@ -31,6 +32,7 @@ Example: "🇺🇸 English — Tu meta de hoy: 10 minutos."
 
 ## Known limits
 
+- The phone's battery saving, for example Samsung's sleeping apps, can delay or block reminders. The learner can set Neoglot's battery use to "Unrestricted".
 - Android may deliver a reminder some minutes late. Exact timing needs a special alarm permission that is not worth asking for here.
 - Practice on another phone does not cancel this phone's reminder until the app opens here and syncs.
 - After travelling to another time zone, the hour is corrected the next time the app opens.

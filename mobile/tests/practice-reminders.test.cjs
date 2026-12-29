@@ -10,10 +10,10 @@ const ts = require('typescript');
 
 const mobileRoot = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(mobileRoot, relative), 'utf8');
-function load(relative, modules = {}) {
+function load(relative, modules = {}, Clock = Date) {
   const output = ts.transpileModule(read(relative), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true } }).outputText;
   const exports = {};
-  vm.runInNewContext(output, { exports, Date, require: name => {
+  vm.runInNewContext(output, { exports, Date: Clock, require: name => {
     if (name in modules) return modules[name];
     throw new Error(`${relative} needs ${name}`);
   } });
@@ -53,6 +53,17 @@ test('today is skipped once its goal is met or its hour has passed', () => {
   assert.equal(stamp(plan.plannedReminders(weekdays, wednesday, true)[0]), '12/24 19:00');
   assert.equal(stamp(plan.plannedReminders(weekdays, new Date(2026, 11, 23, 19, 0), false)[0]), '12/24 19:00');
   assert.equal(plan.plannedReminders({ ...weekdays, on: false }, wednesday, false).length, 0);
+});
+
+test('a reminder that is up to an hour late is still today\'s', () => {
+  const late = (hour, minute, settings = weekdays, met = false) => plan.lateReminder(settings, new Date(2026, 11, 23, hour, minute), met);
+  assert.equal(stamp(late(19, 5)), '12/23 19:00');
+  assert.equal(stamp(late(20, 0)), '12/23 19:00');
+  assert.equal(late(18, 59), null);
+  assert.equal(late(20, 1), null);
+  assert.equal(late(19, 5, weekdays, true), null, 'goal met');
+  assert.equal(late(19, 5, { ...weekdays, days: [3] }), null, 'not a chosen day');
+  assert.equal(late(19, 5, { ...weekdays, on: false }), null);
 });
 
 test('a clock change keeps the chosen hour', () => {
@@ -105,22 +116,26 @@ test('messages rotate in every help language and never press about a streak', ()
 });
 
 /** The real wrapper on a stand-in for the phone. */
-function phone({ os = 'android', installed = true, granted = true } = {}) {
-  const calls = { channels: [], asked: 0, waiting: [], log: [] };
+function phone({ os = 'android', installed = true, granted = true, Clock = Date } = {}) {
+  const calls = { channels: [], deleted: [], asked: 0, waiting: [], log: [], handler: null };
   const Notifications = {
-    AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DATE: 'date' },
-    setNotificationChannelAsync: async (id, channel) => { calls.channels.push(id); calls.log.push('channel'); calls.name = channel.name; },
+    AndroidImportance: { DEFAULT: 3, HIGH: 4 }, SchedulableTriggerInputTypes: { DATE: 'date' },
+    setNotificationChannelAsync: async (id, channel) => { calls.channels.push(id); calls.log.push('channel'); calls.name = channel.name; calls.importance = channel.importance; },
+    deleteNotificationChannelAsync: async id => { calls.deleted.push(id); },
+    setNotificationHandler: handler => { calls.handler = handler; },
     getPermissionsAsync: async () => ({ granted }),
     requestPermissionsAsync: async () => { calls.asked += 1; calls.log.push('ask'); return { granted }; },
     cancelAllScheduledNotificationsAsync: async () => { calls.waiting = []; },
-    scheduleNotificationAsync: async request => { await null; calls.waiting.push(request); },
+    getAllScheduledNotificationsAsync: async () => [...calls.waiting],
+    cancelScheduledNotificationAsync: async id => { calls.waiting = calls.waiting.filter(request => request.identifier !== id); },
+    scheduleNotificationAsync: async request => { await null; calls.waiting = [...calls.waiting.filter(item => item.identifier !== request.identifier), request]; },
   };
   const api = load('src/reminders/reminders.ts', {
     '@react-native-async-storage/async-storage': { __esModule: true, default: {} },
     expo: { requireOptionalNativeModule: name => { assert.equal(name, 'ExpoNotificationScheduler'); return installed ? {} : null; } },
     'react-native': { Platform: { OS: os } }, '../uiText': uiText, './reminderPlan': plan, './reminderStore': store,
     ...(installed ? { 'expo-notifications': Notifications } : {}),
-  });
+  }, Clock);
   return { api, calls };
 }
 const german = { target: 'de', help: 'en', dailyMinutes: 10, daysPerWeek: 5, startedAt: '' };
@@ -133,6 +148,7 @@ test('a build without the module offers nothing and never fails', async () => {
   assert.equal(await api.reminderPermission(), false);
   await api.scheduleReminders(daily, german, false);
   await api.cancelReminders();
+  assert.equal(await api.nextReminder(), null);
 });
 
 test('Android gets its channel before the permission question', async () => {
@@ -140,9 +156,40 @@ test('Android gets its channel before the permission question', async () => {
   assert.equal(await api.askReminderPermission('en'), true);
   assert.deepEqual(calls.log, ['channel', 'ask']);
   assert.equal(calls.name, 'Practice reminders');
+  // Only a high-importance channel pops up, and an old quiet one can never be raised.
+  assert.equal(calls.importance, 4);
+  assert.deepEqual([calls.channels, calls.deleted], [['practice-reminders-popup'], ['practice-reminders']]);
   const ios = phone({ os: 'ios' });
   await ios.api.askReminderPermission('en');
   assert.deepEqual(ios.calls.log, ['ask']);
+});
+
+test('a reminder shows with sound while the app is open, like any other notification', async () => {
+  const { calls } = phone();
+  assert.deepEqual(plain(await calls.handler.handleNotification({})),
+    { shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false });
+});
+
+test('opening the app keeps a reminder that is only late, and names the next one', async () => {
+  let now = new Date(2026, 11, 23, 18, 0).getTime();
+  class Clock extends Date {
+    constructor(...args) { super(...(args.length ? args : [now])); }
+    static now() { return now; }
+  }
+  const { api, calls } = phone({ Clock });
+  const days = () => calls.waiting.map(request => stamp(request.trigger.date)).sort();
+  await api.scheduleReminders(weekdays, german, false);
+  assert.equal(stamp(await api.nextReminder()), '12/23 19:00');
+  now = new Date(2026, 11, 23, 19, 5).getTime();
+  await api.scheduleReminders(weekdays, german, false);
+  assert.equal(days().filter(day => day === '12/23 19:00').length, 1);
+  assert.equal(stamp(await api.nextReminder()), '12/24 19:00');
+  // A new time, a met goal or a long wait drops it.
+  await api.scheduleReminders(weekdays, german, true);
+  assert.ok(!days().includes('12/23 19:00'));
+  // One that was already delivered is not brought back.
+  await api.scheduleReminders(weekdays, german, false);
+  assert.ok(!days().includes('12/23 19:00'));
 });
 
 test('a new schedule replaces the old one, and a quick series leaves only the last', async () => {
@@ -150,7 +197,7 @@ test('a new schedule replaces the old one, and a quick series leaves only the la
   await api.scheduleReminders(daily, german, false);
   const first = calls.waiting.length;
   assert.ok(first >= 13);
-  assert.equal(calls.waiting[0].trigger.channelId, 'practice-reminders');
+  assert.equal(calls.waiting[0].trigger.channelId, 'practice-reminders-popup');
   void api.scheduleReminders(daily, german, false);
   void api.scheduleReminders({ ...daily, days: [0] }, german, false);
   await api.scheduleReminders({ ...daily, days: [5, 6] }, { ...german, target: 'fr' }, false);
