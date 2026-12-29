@@ -67,6 +67,7 @@ export function lessonHarness(viewport, options = {}) {
         createAudioPlayer: () => { stats.audioPlayers++; return {}; }, createAudioPlaylist: () => ({}), useAudioPlaylistStatus: () => ({}),
         useAudioPlayer: () => ({}), useAudioPlayerStatus: () => ({}), useAudioRecorder: () => ({}), useAudioRecorderState: () => ({}) };
       // Neo entry: the server says Neo is unavailable here, so it renders nothing.
+      if (id.endsWith('/localLessonResults')) return { lessonResults: { list: async () => [] } };
       if (id.endsWith('/neoApi')) return { neoStatus: async () => null, neoLink: async () => '' };
       if (id.endsWith('/api') || id.endsWith('/tutorApi') || id.endsWith('/diagnostics') || id.endsWith('/lessonAudioCache') || id.includes('spanglish-speech/src')) return new Proxy({}, { get: () => () => false });
       if (id === 'expo-updates') return { channel: null };

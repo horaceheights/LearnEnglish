@@ -3420,7 +3420,7 @@ export function LessonScreen({
       recorded: lessonClosing(lesson.id, outcome.passed, outcome.percentage === 100 && !outcome.afterReview, lesson.id === COACH_UNIT_END),
     } : null;
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
-      {lessonResult ? <LessonResultScreen result={lessonResult} ending={ending} lesson={lesson} catalog={canonicalCourse as Lesson[]} lessonLabel={lessonLocationLabel(lesson)}
+      {lessonResult ? <LessonResultScreen result={lessonResult} ending={ending} lesson={lesson} catalog={canonicalCourse as Lesson[]} sequence={courseLessonSequence} qaMode={qaMode} lessonLabel={lessonLocationLabel(lesson)}
         hasNext={Boolean(nextLessonId && onNext)} nextLessonName={followingLesson ? courseLessonName(followingLesson, lang) : ''} width={viewportWidth} height={viewportHeight}
         active={isAppActive} celebrate={celebrateResult} saving={resultSaving} error={resultError} offline={isOffline}
         onNext={() => void leaveResult(() => nextLessonId && onNext?.(nextLessonId))}
