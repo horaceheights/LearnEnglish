@@ -1,14 +1,15 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useCallback, useEffect, useState } from 'react';
-import { AppState, StyleSheet } from 'react-native';
+import { AppState, StyleSheet, View } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { getLessonProgress } from '../api';
 import { localResultProgress, mergeCourseProgress } from '../lessonResult';
 import { lessonResults } from '../localLessonResults';
 import { neoLink, neoStatus } from '../neoApi';
 import { neoMicrophoneAllowed, neoWebViewInstalled } from '../neoWebView';
-import { NEO_COPY, neoCanStart, neoCountLine, neoText, neoUnitNumber, neoUnitProgress, neoVisible, type NeoStatus } from '../neoPractice';
-import { colors, spacing } from '../theme';
-import { AppText, Button, Card, Chip } from '../ui';
+import { NEO_COPY, neoCanStart, neoCountLine, neoLockedLine, neoText, neoUnitNumber, neoUnitProgress, neoVisible, type NeoStatus } from '../neoPractice';
+import { colors, radii, spacing } from '../theme';
+import { AppText, Button, Card, Chip, ProgressBar } from '../ui';
 import { spanishOrEnglish } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
@@ -16,7 +17,8 @@ type UnitProgress = ReturnType<typeof neoUnitProgress>;
 type Props = { unitId: string; disabled: boolean; unitProgress: UnitProgress; onOpen?: () => void };
 /**
  * Neo entry: every channel and every account (user, 2026-12-07), whenever the server says Neo is available.
- * Until the unit is finished the card stays visible but locked (user, 2026-12-29).
+ * Until the unit is finished the card stays visible but locked, and a gold panel above the
+ * button says why and how much is left (user, 2026-12-29).
  */
 export function NeoPracticeEntry({ unitId, disabled, unitProgress, onOpen }: Props) {
   const help = useUiLanguage();
@@ -36,7 +38,8 @@ export function NeoPracticeEntry({ unitId, disabled, unitProgress, onOpen }: Pro
   }, [refresh]);
   if (!neoVisible(status)) return null;
   const values = { n: neoUnitNumber(unitId) };
-  const locked = unitProgress.finished ? '' : neoText(copy.locked, { done: unitProgress.done, total: unitProgress.total });
+  const locked = unitProgress.finished ? '' : neoText(copy.locked, values);
+  const lockedLine = locked && neoLockedLine(unitProgress, copy);
   const open = async () => {
     setOpening(true); setError(false);
     try {
@@ -53,8 +56,17 @@ export function NeoPracticeEntry({ unitId, disabled, unitProgress, onOpen }: Pro
     <Chip label={copy.chip} tone="success" />
     <AppText accessibilityRole="header" variant="title">{neoText(copy.title, values)}</AppText>
     <AppText color={colors.ink.secondary}>{copy.body}</AppText>
-    <Button accessibilityHint={locked || undefined} disabled={disabled || opening || Boolean(locked) || !neoCanStart(status)} icon={locked ? 'lock-closed' : 'call'} label={opening ? copy.opening : copy.button} onPress={() => { void open(); }} variant="tonal" />
-    <AppText color={colors.ink.muted} variant="caption">{locked || [neoCountLine(status, copy), copy.note].filter(Boolean).join(' ')}</AppText>
+    {locked ? <View style={styles.locked}>
+      <View style={styles.lockedTop}>
+        <Ionicons color={colors.action.ink} name="lock-closed" size={20} />
+        <AppText color={colors.action.ink} style={styles.lockedTitle} variant="heading">{locked}</AppText>
+      </View>
+      <ProgressBar accessibilityLabel={lockedLine} color={colors.status.warning} height={10} style={styles.lockedTrack}
+        value={unitProgress.done / Math.max(1, unitProgress.total)} />
+      <AppText variant="bodyStrong">{lockedLine}</AppText>
+    </View> : null}
+    <Button accessibilityHint={locked ? `${locked}. ${lockedLine}` : undefined} disabled={disabled || opening || Boolean(locked) || !neoCanStart(status)} icon={locked ? 'lock-closed' : 'call'} label={opening ? copy.opening : copy.button} onPress={() => { void open(); }} variant="tonal" />
+    {locked ? null : <AppText color={colors.ink.muted} variant="caption">{[neoCountLine(status, copy), copy.note].filter(Boolean).join(' ')}</AppText>}
     {Screen ? <Screen url={page} title={neoText(copy.title, values)} onClose={close} /> : null}
     {error ? <AppText color={colors.ink.secondary} variant="caption">{copy.error}</AppText> : null}
   </Card>;
@@ -78,4 +90,10 @@ export function NeoAfterUnit({ userId, lessonId, lessonIds, unlocked, ...entry }
   const shown = unlocked ? { done: lessonIds.length, total: lessonIds.length, finished: true } : unitProgress;
   return shown?.finished ? <NeoPracticeEntry {...entry} unitProgress={shown} /> : null;
 }
-const styles = StyleSheet.create({ card: { gap: spacing.sm, marginVertical: spacing.md, width: '100%' } });
+const styles = StyleSheet.create({
+  card: { gap: spacing.sm, marginVertical: spacing.md, width: '100%' },
+  locked: { backgroundColor: colors.tint.gold, borderColor: colors.status.warning, borderRadius: radii.md, borderWidth: 2, gap: spacing.sm, padding: spacing.md },
+  lockedTop: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
+  lockedTitle: { flex: 1, minWidth: 0 },
+  lockedTrack: { backgroundColor: colors.surface.card },
+});
