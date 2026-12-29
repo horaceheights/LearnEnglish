@@ -131,7 +131,7 @@ test('both clients preserve the written task while using answer assets only afte
   const cardView = fs.readFileSync(path.join(root, 'src/components/LessonCardView.tsx'), 'utf8');
   const web = fs.readFileSync(path.join(root, '../frontend/components/LessonPlayer.js'), 'utf8');
   assert.match(screen, /const visiblePromptText = writtenRecognize \? currentCard\?\.prompt \|\| '' : visiblePromptAudio \|\| currentCard\?\.prompt \|\| ''/);
-  assert.match(screen, /disabled=\{useCompactHeaderInstruction \|\| !visiblePromptText\.trim\(\)\}/,
+  assert.match(screen, /disabled=\{sentenceWordsTappable \|\| useCompactHeaderInstruction \|\| !visiblePromptText\.trim\(\)\}/,
     'A written prompt remains available for translation even without upfront speech.');
   assert.match(screen, /recognizeAnswerReplayText\(currentCard, result === 'correct'\)/);
   assert.match(screen, /!silentWrittenRecognize \|\| phraseReplayAvailable \? <Pressable/,
