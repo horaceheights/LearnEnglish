@@ -58,6 +58,25 @@ test('a storage failure disables leaving and presents a save retry',()=>{
   assert.ok(records.some(r=>r.text==='Guardar de nuevo'));
 });
 
+// Neo waits for the end of the unit (user decision 2026-12-29).
+for (const [width,height] of [[320,640],[844,390]]) for (const uiLanguage of ['es','en']) {
+  test(`Neo's card (${uiLanguage}) at ${width}x${height} is locked until the unit is finished`,()=>{
+    const h=lessonHarness({width,height,fontScale:1},{uiLanguage,sourceTransform:(file,source)=>file.endsWith('NeoPracticeEntry.tsx')
+      ? source.replace('useState<NeoStatus | null>(null)','useState<NeoStatus | null>({available:true,remaining:1,limit:0,reply_limit:6})') : source});
+    const {NeoPracticeEntry}=h.load('components/NeoPracticeEntry.tsx');
+    const card=unitProgress=>h.render(()=>e(NeoPracticeEntry,{unitId:'unit-1',disabled:false,unitProgress}),width,height);
+    const action=records=>records.find(r=>r.type==='Pressable');
+    const locked=card({done:12,total:13,finished:false}), open=card({done:13,total:13,finished:true});
+    assert.equal(action(locked).props.disabled,true);
+    assert.equal(action(open).props.disabled,false);
+    const message=/12 (de|of) 13/;
+    assert.ok(locked.some(r=>message.test(r.text)));
+    assert.ok(!open.some(r=>message.test(r.text)));
+    assert.match(action(locked).props.accessibilityHint,message);
+    for (const r of [...locked,...open]) if (r.type==='Text') assert.ok(r.textHeight<=r.box.height+1.5,`clipped ${r.text}`);
+  });
+}
+
 // Reopening a completed lesson asks first (user decision 2026-12-24).
 function renderRetake(width, height, extra = {}, uiLanguage) {
   const h = lessonHarness({width,height,fontScale:1}, {uiLanguage, sourceTransform: (file, source) => file.endsWith('LessonRetakePrompt.tsx')

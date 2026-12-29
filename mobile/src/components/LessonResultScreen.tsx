@@ -5,8 +5,8 @@ import { resultSummary, remainingReviewCards, type LessonResult } from '../lesso
 import { BrandBar } from './BrandHeader';
 import { LessonPracticeEntry } from './LessonPracticeEntry';
 import { practiceAfterLesson } from '../lessonPractice';
-import { NeoPracticeEntry } from './NeoPracticeEntry';
-import { neoAfterLesson } from '../neoPractice';
+import { NeoAfterUnit } from './NeoPracticeEntry';
+import { neoAfterLesson, neoUnitLessons } from '../neoPractice';
 import type { CoachMessage } from '../hooks/useLessonCoach';
 import type { SectionHostVoice } from '../sectionHost';
 import { LessonEnding } from './LessonEnding';
@@ -51,12 +51,14 @@ function ResultMascot({ happy, moving, size, onPhoto = false }: { happy: boolean
 }
 
 export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonName = '', onNext, onLessons, onRestart, onReview, onExit,
-  width, height, active, celebrate, saving, error, onRetrySave, offline = false, lesson, catalog = [], ending = null }: {
+  width, height, active, celebrate, saving, error, onRetrySave, offline = false, lesson, catalog = [], sequence = [], qaMode = false, ending = null }: {
   result: LessonResult; lessonLabel: string; hasNext: boolean; nextLessonName?: string; onNext: () => void; onLessons: () => void;
   onRestart: () => void; onReview: () => void; onExit: () => void; width: number; height: number;
   active: boolean; celebrate: boolean; saving: boolean; error: string;
   onRetrySave: () => void;
   offline?: boolean; lesson?: Lesson; catalog?: LessonSummary[];
+  /** Every course's lessons in order, so the end of a unit is known in every language. */
+  sequence?: Parameters<typeof neoAfterLesson>[1]; qaMode?: boolean;
   /** The squirrel's spoken closing, where the lesson has one. */
   ending?: { live: CoachMessage | null; recorded: SectionHostVoice } | null;
 }) {
@@ -137,7 +139,9 @@ export function LessonResultScreen({ result, lessonLabel, hasNext, nextLessonNam
           <Button disabled={actionsDisabled} label={ui(lang, 'Salir')} onPress={onExit} variant="ghost" />
         </View>
         {!summary.pending && lesson && practiceAfterLesson(lesson, catalog) ? <LessonPracticeEntry lesson={lesson} scope={result.userId + ":" + result.id} active={active} disabled={actionsDisabled || offline} onOpen={openPractice} /> : null}
-        {!summary.pending && lesson && neoAfterLesson(lesson, catalog) ? <NeoPracticeEntry unitId={neoAfterLesson(lesson, catalog)} disabled={actionsDisabled || offline} onOpen={openPractice} /> : null}
+        {summary.passed && lesson && neoAfterLesson(lesson, sequence) ? <NeoAfterUnit unitId={neoAfterLesson(lesson, sequence)}
+          userId={result.userId} lessonId={lesson.id} lessonIds={neoUnitLessons(lesson, sequence)} unlocked={qaMode}
+          disabled={actionsDisabled || offline} onOpen={openPractice} /> : null}
         {saving ? <ActivityIndicator accessibilityLabel={ui(lang, 'Guardando progreso')} color={colors.teal[600]} /> : null}
         {offline && !saving && !error ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Tu progreso está guardado en este dispositivo. Se sincronizará cuando vuelva la conexión.')}</AppText> : null}
         {result.reviewAvailable === false && !summary.passed ? <AppText align="center" color={colors.ink.secondary} variant="label">{ui(lang, 'Este intento anterior no tiene el detalle de errores. Reintenta la lección para activar el repaso.')}</AppText> : null}

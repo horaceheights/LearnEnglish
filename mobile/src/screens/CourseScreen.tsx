@@ -29,7 +29,7 @@ import { PlayfulLoading } from '../components/PlayfulLoading';
 import { LessonPracticeEntry } from '../components/LessonPracticeEntry';
 import { practiceAvailable } from '../lessonPractice';
 import { NeoPracticeEntry } from '../components/NeoPracticeEntry';
-import { neoUnit } from '../neoPractice';
+import { neoUnit, neoUnitProgress } from '../neoPractice';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { setDiagnosticContext } from '../diagnostics';
 import { lessonImageSource } from '../lessonImageSources';
@@ -1185,7 +1185,8 @@ export function CourseScreen({
                 lesson={selectedUnit.lessons[0]} scope={profile.userId + ':' + selectedUnit.id}
                 active={practiceActive} disabled={isOffline || !profile.userId} /> : null}
               {neoUnit(selectedUnit.lessons[0]) ? <NeoPracticeEntry key={'neo:' + selectedUnit.id}
-                unitId={neoUnit(selectedUnit.lessons[0])} disabled={isOffline || !profile.userId} /> : null}
+                unitId={neoUnit(selectedUnit.lessons[0])} disabled={isOffline || !profile.userId}
+                unitProgress={neoUnitProgress(selectedUnit.lessons.map(lesson => lesson.id), progressByLesson)} /> : null}
               <View style={[styles.lessonList, useTwoColumns ? styles.lessonGrid : null]}>
                 {selectedUnit.lessons.map(renderLessonRow)}
               </View>

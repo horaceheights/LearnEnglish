@@ -17,10 +17,31 @@ test('Neo pilot is offered for Unit 1 of every language course, after the unit\'
  assert.deepEqual([...units].sort(),[...pilot].sort());
  const unit=catalog.filter(lesson=>lesson.unit_id==='unit-1');
  assert.ok(unit.length>1);
- assert.deepEqual(catalog.filter(lesson=>neo.neoAfterLesson(lesson,catalog)).map(lesson=>lesson.id).sort(),
+ // The sequence the app ships names each unit's lessons in every language, not only English.
+ const sequence=require('../src/generated/course-lesson-sequence.json');
+ for(const id of pilot){
+  const lessons=catalog.filter(lesson=>lesson.unit_id===id);
+  assert.deepEqual(neo.neoUnitLessons(lessons[0],sequence),lessons.map(lesson=>lesson.id),id);
+ }
+ assert.deepEqual(catalog.filter(lesson=>neo.neoAfterLesson(lesson,sequence)).map(lesson=>lesson.id).sort(),
   pilot.map(id=>catalog.filter(lesson=>lesson.unit_id===id).at(-1).id).sort());
  assert.equal(neo.neoUnit(),'');
  assert.equal(neo.neoUnit({id:'x',unit_id:'a1plus-unit-1'}),'');
+});
+test('Neo opens only when every lesson of the unit is passed',()=>{
+ const unit=['a','b','c'];
+ const progress=(...ids)=>Object.fromEntries(ids.map(id=>[id,{passed:true}]));
+ assert.deepEqual({...neo.neoUnitProgress(unit,{})},{done:0,total:3,finished:false});
+ assert.deepEqual({...neo.neoUnitProgress(unit,{...progress('a','c'),b:{passed:false}})},{done:2,total:3,finished:false});
+ assert.deepEqual({...neo.neoUnitProgress(unit,progress('a','b','c'))},{done:3,total:3,finished:true});
+ assert.equal(neo.neoUnitProgress([],{}).finished,false);
+ assert.equal(neo.neoText(neo.NEO_COPY.en.locked,{done:2,total:3}),'Finish every lesson in this unit to call Neo. You have done 2 of 3.');
+ const entry=read('src/components/NeoPracticeEntry.tsx');
+ // Locked, the card stays in its place on the unit screen and says what is missing.
+ assert.match(entry,/disabled=\{disabled \|\| opening \|\| Boolean\(locked\) \|\| !neoCanStart\(status\)\}/);
+ assert.match(entry,/shown\?\.finished \? <NeoPracticeEntry/);
+ assert.match(read('src/screens/CourseScreen.tsx'),/unitProgress=\{neoUnitProgress\(selectedUnit\.lessons\.map\(lesson => lesson\.id\), progressByLesson\)\}/);
+ assert.match(read('src/screens/LessonScreen.tsx'),/<LessonResultScreen [^\n]*sequence=\{courseLessonSequence\} qaMode=\{qaMode\}/);
 });
 test('the entry needs the server\'s yes and stays closed with no conversations left',()=>{
  assert.equal(neo.neoVisible(null),false);
@@ -48,7 +69,7 @@ test('the entry shows on every channel when the server allows it; Neo opens insi
  // Production too (user, 2026-12-07): the server alone decides, never the update channel.
  assert.doesNotMatch(entry,/Updates\.channel|expo-updates/);
  assert.match(entry,/if \(!neoVisible\(status\)\) return null/);
- assert.match(entry,/icon="call"/); // a phone on the call button
+ assert.match(entry,/icon=\{locked \? 'lock-closed' : 'call'\}/); // a phone on the call button, a lock until the unit is finished
  assert.match(entry,/if \(neoWebViewInstalled\(\) && await neoMicrophoneAllowed\(\)\) setPage\(url\);\s+else await WebBrowser\.openBrowserAsync\(url\)/);
  // The web view is a native module: never imported at load, so an update cannot crash an older build.
  const screen=read('src/components/NeoPracticeScreen.tsx'), native=read('src/neoWebView.ts');
@@ -77,5 +98,5 @@ test('the entry shows on every channel when the server allows it; Neo opens insi
  assert.equal(same('https://other.test/','https://api.example'),false);
  assert.match(read('app.json'),/para conversar con Neo/);
  assert.match(read('src/screens/CourseScreen.tsx'),/neoUnit\(selectedUnit\.lessons\[0\]\) \? <NeoPracticeEntry/);
- assert.match(read('src/components/LessonResultScreen.tsx'),/neoAfterLesson\(lesson, catalog\) \? <NeoPracticeEntry/);
+ assert.match(read('src/components/LessonResultScreen.tsx'),/summary\.passed && lesson && neoAfterLesson\(lesson, sequence\) \? <NeoAfterUnit/);
 });
