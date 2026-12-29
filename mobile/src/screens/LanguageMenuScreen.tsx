@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useBackAction } from '../backNavigation';
 import { BrandBar } from '../components/BrandHeader';
 import { LANGUAGE_FLAGS, LANGUAGE_NATIVE_NAMES, type LearnerLanguage } from '../learnerLanguages';
 import { colors, radii, spacing } from '../theme';
@@ -18,13 +19,19 @@ type Props = {
   lang: UiLanguage;
   onChoose: (target: TargetLanguage) => void;
   onAddLanguage: () => void;
+  /** Returns to the language just left, unchanged. */
+  onBack: () => void;
 };
 
-export function LanguageMenuScreen({ languages, current, lang, onChoose, onAddLanguage }: Props) {
+export function LanguageMenuScreen({ languages, current, lang, onChoose, onAddLanguage, onBack }: Props) {
+  useBackAction(onBack);
   return (
     <SafeAreaView style={styles.safeArea}>
+      {/* Outside the list, so the way back stays in view while it scrolls. */}
+      <View style={styles.top}>
+        <BrandBar backLabel={ui(lang, 'Atrás')} note={ui(lang, 'Tus idiomas')} onBack={onBack} />
+      </View>
       <ScrollView contentContainerStyle={styles.page}>
-        <BrandBar note={ui(lang, 'Tus idiomas')} />
         <AppText accessibilityRole="header" variant="title">{ui(lang, '¿Qué idioma quieres estudiar ahora?')}</AppText>
         <View style={styles.choices}>
           {languages.map(language => (
@@ -50,6 +57,7 @@ export function LanguageMenuScreen({ languages, current, lang, onChoose, onAddLa
 
 const styles = StyleSheet.create({
   safeArea: { backgroundColor: colors.surface.page, flex: 1 },
+  top: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
   page: { gap: spacing.xl, padding: spacing.xl, paddingBottom: spacing.xxl },
   choices: { gap: spacing.md },
   flagTile: {

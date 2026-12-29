@@ -28,7 +28,8 @@ const modules = {
   },
   'react/jsx-runtime': require('react/jsx-runtime'),
   'react-native': { ...Object.fromEntries(['ActivityIndicator','FlatList','Modal','Pressable','ScrollView','Text','View'].map(n => [n,n])),
-    StyleSheet: { create: s => s }, BackHandler: { addEventListener: () => ({ remove() {} }) } },
+    StyleSheet: { create: s => s }, },
+  '../backNavigation': { useBackAction() {} },
   'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
   '@react-native-async-storage/async-storage': { __esModule: true, default: {
     getItem: async () => stored, setItem: async (_key, value) => { stored = value; },

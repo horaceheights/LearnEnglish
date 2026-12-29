@@ -1,3 +1,4 @@
+import { useBackAction } from '../backNavigation';
 import { vocabularyParts } from '../lessonVocabulary';
 import { awaitingConstructionRetry } from '../constructionTeaching';
 import { SentenceConstruction } from '../components/SentenceConstruction';
@@ -611,16 +612,6 @@ export function LessonScreen({
       void ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.DEFAULT);
     };
   }, []);
-
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (completedLessonMode === 'prompt') onExit();
-      else confirmLessonExit('previous');
-      return true;
-    });
-
-    return () => subscription.remove();
-  }, [completedLessonMode, confirmLessonExit, onExit]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextState) => {
@@ -3026,6 +3017,19 @@ export function LessonScreen({
     destination();
   }, [lessonResumePersistence, missionCuePlayer, persistResult, stopMissionSound]);
 
+  // What back means on each of this screen's surfaces, for the phone's own back and
+  // the header arrow alike. Only a lesson in progress asks before leaving.
+  const leaveOrStepBack = () => {
+    if (isLoading || error || !lesson || !currentCard || isRetakePrompt || completedLessonMode === 'review-complete') onExit();
+    else if (completedLessonMode === 'sections') setCompletedLessonMode('prompt');
+    else if (showGoodbye) setShowGoodbye(false);
+    else if (isComplete) {
+      if (missionExperience && !missionCompletionAcknowledged) setMissionCompletionAcknowledged(true);
+      else if (!resultSaving) void leaveResult(onExit);
+    } else confirmLessonExit('previous');
+  };
+  useBackAction(leaveOrStepBack);
+
   const finishGoodbye = useCallback(() => {
     onHome();
     if (Platform.OS === 'android') BackHandler.exitApp();
@@ -3291,6 +3295,11 @@ export function LessonScreen({
   if (isLoading) {
     return (
       <SafeAreaView style={styles.safeArea}>
+        <View style={styles.briefingTopRow}>
+          <Pressable accessibilityLabel={ui(lang, 'Volver a lecciones')} accessibilityRole="button" onPress={onExit} style={styles.briefingExit}>
+            <Ionicons color="#244c45" name="arrow-back" size={22} />
+          </Pressable>
+        </View>
         <View style={styles.center}>
           <PlayfulLoading label={ui(lang, 'Preparando tu lección…')} />
         </View>
@@ -3700,7 +3709,7 @@ export function LessonScreen({
                 <Pressable
                   accessibilityLabel={ui(lang, 'Volver a lecciones')}
                   accessibilityRole="button"
-                  onPress={() => confirmLessonExit('previous')}
+                  onPress={leaveOrStepBack}
                   style={[styles.backButton, { borderColor: languageTheme.accent }]}
                 >
                   <BackArrowIcon />
@@ -3716,7 +3725,7 @@ export function LessonScreen({
                 <Pressable
                   accessibilityLabel={ui(lang, 'Volver a lecciones')}
                   accessibilityRole="button"
-                  onPress={() => confirmLessonExit('previous')}
+                  onPress={leaveOrStepBack}
                   style={[styles.backButton, useCompactPhoneLayout ? styles.backButtonCompact : null, { borderColor: languageTheme.accent }]}
                 >
                   <BackArrowIcon />
@@ -3838,7 +3847,7 @@ export function LessonScreen({
         location={lessonLocation} stage={lessonStageLabel(lesson.id, currentCard.stage, lang)}
         color={activeStageColor || '#279487'} progress={`${cardIndex + 1} / ${lesson.cards.length}`}
         flag={languageFlag} theme={languageTheme}
-        onBack={() => confirmLessonExit('previous')} onHome={() => confirmLessonExit('home')}
+        onBack={leaveOrStepBack} onHome={() => confirmLessonExit('home')}
         onMenu={() => setShowMissionLandscapeMenu(true)}
         imageUrl={isSentenceCard ? activeTurnImageUrl || currentCard.prompt_image_url : null} clockCues={isSentenceCard ? visualClockCues : undefined}
         speakerRole={isSentenceCard ? visualSpeakerRole : null} speaking={isSentenceCard && visualSpeakerTalking}>
@@ -3888,7 +3897,7 @@ export function LessonScreen({
                   title={lesson.mission?.title ?? lesson.title}
                   step={cardIndex + 1}
                   total={lesson.cards.length}
-                  onBack={() => confirmLessonExit('previous')}
+                  onBack={leaveOrStepBack}
                   onHome={() => confirmLessonExit('home')}
                   onMenu={() => setShowMissionLandscapeMenu(true)}
                 />
@@ -3945,7 +3954,7 @@ export function LessonScreen({
                 title={lesson.mission?.title ?? lesson.title}
                 step={cardIndex + 1}
                 total={lesson.cards.length}
-                onBack={() => confirmLessonExit('previous')}
+                onBack={leaveOrStepBack}
                 onHome={() => confirmLessonExit('home')}
                 onMenu={() => setShowMissionLandscapeMenu(true)}
               />

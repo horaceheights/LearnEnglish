@@ -3,6 +3,7 @@ import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { type ComponentProps, useCallback, useEffect, useRef } from 'react';
 import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 
+import { useBackAction } from '../backNavigation';
 import { DICTATION_INVITE_AUDIO } from '../dictation/dictationInvite';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { colors, radii, spacing } from '../theme';
@@ -59,6 +60,7 @@ export function DictationOffer({ onStart, onSkip, onDecline, active, width, heig
   }, [pops, reduceMotion]);
 
   const leave = (action: () => void) => () => { quiet(); action(); };
+  useBackAction(leave(onSkip));
   const talking = status.playing && active;
 
   return <ScrollView contentContainerStyle={[styles.page, landscape ? styles.row : null]} style={styles.scroll}>

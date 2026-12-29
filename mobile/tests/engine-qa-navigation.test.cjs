@@ -129,10 +129,11 @@ const modules = {
   'react/jsx-runtime': require('react/jsx-runtime'),
   'react-native': {
     ...native,
-    AppState: { currentState: 'active' },
+    AppState: { currentState: 'active' }, Platform: { OS: 'android' },
     StyleSheet: { create: styles => styles, absoluteFill: {} },
     useWindowDimensions: () => ({ width: 360, height: 780, fontScale: 1 }),
   },
+  '../backNavigation': { useBackAction() {} },
   'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView', useSafeAreaInsets: () => ({ bottom: 0, left: 0, right: 0, top: 24 }) },
   '@expo/vector-icons/MaterialIcons': { default: 'MaterialIcons' },
   'expo-constants': { default: { nativeAppVersion: '1.6.0' } },

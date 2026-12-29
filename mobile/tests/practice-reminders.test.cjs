@@ -179,7 +179,7 @@ test('the app offers once at home, reschedules when it should, and stops on sign
   assert.match(hook, /if \(turningOn\) void askReminderPermission\(help\)\.then/);
   const app = read('App.tsx');
   assert.match(app, /onDeleted=\{\(\) => \{\s*practiceReminders\.stop\(true\);/);
-  assert.match(app, /onSignOut=\{\(\) => \{\s*practiceReminders\.stop\(\);/);
+  assert.match(app, /const leaveAccount = \(\) => \{\s*practiceReminders\.stop\(\);[^]*?onSignOut=\{leaveAccount\}/);
   assert.match(app, /onGoalReached=\{practiceReminders\.goalReached\}/);
   assert.match(app, /practiceReminders\.offered && practiceReminders\.reminders \? \([\s\S]*?<ReminderOffer/);
   assert.match(read('src/screens/ProfileScreen.tsx'), /reminders \? <ReminderSettingsCard lang=\{lang\} reminders=\{reminders\} \/> : null/);

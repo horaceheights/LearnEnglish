@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useBackAction } from '../backNavigation';
 import { BrandBar } from '../components/BrandHeader';
 import courseCatalogs from '../generated/course-catalogs.json';
 import {
@@ -33,6 +34,8 @@ type Props = {
   mode: 'first' | 'add';
   profile: LearnerProfile;
   onCancel?: () => void;
+  /** First language only: the way out for someone signed in to the wrong account. */
+  onSignOut?: () => void;
   onDone: (language: LearnerLanguage) => Promise<void>;
 };
 
@@ -50,7 +53,7 @@ function StepMarks({ label, steps, current }: { label: string; steps: readonly s
   );
 }
 
-export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onDone }: Props) {
+export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onSignOut, onDone }: Props) {
   const studied = useMemo(() => new Set(learnerLanguages(profile).map(entry => entry.target)), [profile]);
   const [target, setTarget] = useState<TargetLanguage | null>(null);
   const [help, setHelp] = useState<UiLanguage | null>(null);
@@ -96,6 +99,8 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
     if (stepIndex > 0) setStep(steps[stepIndex - 1]);
     else onCancel?.();
   };
+  const canGoBack = stepIndex > 0 || Boolean(onCancel);
+  useBackAction(canGoBack ? back : null);
 
   const choice = (key: string, label: string, selected: boolean, onPress: () => void,
     options?: { note?: string; disabled?: boolean; flag?: string; layout?: 'row' | 'chip' }) => (
@@ -119,7 +124,7 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
       <ScrollView contentContainerStyle={styles.page}>
         {scene ? <ScenePhoto clear={0.3} fade="bottom" source={scene.hero} style={styles.scene} /> : null}
         <View style={styles.top}>
-          <BrandBar note={stepLabel} onPhoto={Boolean(scene)} />
+          <BrandBar backLabel={ui(lang, 'Atrás')} disabled={isSaving} note={stepLabel} onBack={canGoBack ? back : undefined} onPhoto={Boolean(scene)} />
           <StepMarks current={stepIndex} label={stepLabel} steps={steps} />
         </View>
         {step === 'target' ? (
@@ -173,8 +178,10 @@ export function OnboardingScreen({ initialLanguage, mode, profile, onCancel, onD
             label={stepIndex === steps.length - 1 ? ui(lang, 'Empezar') : ui(lang, 'Continuar')}
             loading={isSaving}
             onPress={() => void next()} />
-          {stepIndex > 0 || onCancel ? (
+          {canGoBack ? (
             <Button label={stepIndex > 0 ? ui(lang, 'Atrás') : ui(lang, 'Cancelar')} onPress={back} variant="ghost" />
+          ) : onSignOut ? (
+            <Button label={ui(lang, 'Cerrar sesión')} onPress={onSignOut} variant="ghost" />
           ) : null}
         </View>
       </ScrollView>

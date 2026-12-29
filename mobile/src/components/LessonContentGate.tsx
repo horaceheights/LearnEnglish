@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useBackAction } from '../backNavigation';
 import { ContentDownloadError, ensureCoursePacks, missingLessonPacks, subscribeCourseContent } from '../courseContent';
 import { ui, type UiLanguage } from '../uiText';
 import { PlayfulLoading } from './PlayfulLoading';
@@ -16,6 +17,7 @@ export function LessonContentGate({ lessonId, lang, onExit, children }: {
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const waiting = missing.length > 0;
+  useBackAction(waiting ? onExit : null);
 
   useEffect(() => subscribeCourseContent(() => setMissing(missingLessonPacks(lessonId))), [lessonId]);
   useEffect(() => {
@@ -45,15 +47,16 @@ export function LessonContentGate({ lessonId, lang, onExit, children }: {
           <Pressable accessibilityRole="button" onPress={() => setAttempt(value => value + 1)} style={styles.retry}>
             <Text style={styles.retryText}>{ui(lang, 'Reintentar')}</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={onExit} style={styles.back}>
-            <Text style={styles.backText}>{ui(lang, 'Atrás')}</Text>
-          </Pressable>
         </>
       ) : (
         <PlayfulLoading label={progress && progress.total > 1
           ? ui(lang, 'Descargando las fotos de esta lección… {done} de {total}', progress)
           : ui(lang, 'Descargando las fotos de esta lección…')} />
       )}
+      {/* Leaving never needs the download to finish or fail first. */}
+      <Pressable accessibilityRole="button" onPress={onExit} style={styles.back}>
+        <Text style={styles.backText}>{error ? ui(lang, 'Atrás') : ui(lang, 'Cancelar')}</Text>
+      </Pressable>
     </View>
   );
 }

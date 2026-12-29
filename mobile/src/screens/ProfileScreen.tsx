@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
-  BackHandler,
   KeyboardAvoidingView,
   Linking,
   Platform,
@@ -13,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useBackAction } from '../backNavigation';
 import { deleteLearnerProfile, saveLearnerProfile } from '../api';
 import { BrandHeader } from '../components/BrandHeader';
 import { ReminderSettingsCard } from '../components/ReminderSettingsCard';
@@ -34,7 +34,7 @@ import {
 } from '../learnerLanguages';
 import { colors, radii, spacing, typography } from '../theme';
 import type { LearnerProfile } from '../types';
-import { AppText, Button, Card, Choice, LanguageThemeProvider, useLanguageTheme } from '../ui';
+import { AppText, Button, Card, Choice, IconButton, LanguageThemeProvider, useLanguageTheme } from '../ui';
 import { ui, type UiLanguage } from '../uiText';
 
 type Props = {
@@ -96,18 +96,14 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, reminders, onCan
     setIsEditing(false);
   }, [profile.displayName]);
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (isSaving || isDeleting) return true;
-      if (isEditing) {
-        cancelEditing();
-      } else {
-        onCancel();
-      }
-      return true;
-    });
-    return () => subscription.remove();
-  }, [cancelEditing, isDeleting, isEditing, isSaving, onCancel]);
+  // Back closes what is being edited first, then the profile.
+  const back = () => {
+    if (isSaving || isDeleting || isSavingLanguage) return;
+    if (isEditing) cancelEditing();
+    else if (editingLanguage) setEditingLanguage(null);
+    else onCancel();
+  };
+  useBackAction(back);
 
   const confirmDelete = () => {
     if (!profile.userId || isDeleting) return;
@@ -209,6 +205,10 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, reminders, onCan
   return (
     <SafeAreaView style={styles.safeArea}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.page}>
+        {/* Outside the scroll, so the way back stays in view on this long page. */}
+        <View style={styles.topBar}>
+          <IconButton accessibilityLabel={ui(lang, 'Atrás')} icon="arrow-back" onPress={back} />
+        </View>
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
           <BrandHeader
             compact
@@ -294,6 +294,7 @@ function LanguageFlag({ flag }: { flag: string }) {
 const styles = StyleSheet.create({
   safeArea: { backgroundColor: colors.surface.page, flex: 1 },
   page: { flex: 1 },
+  topBar: { alignSelf: 'center', flexDirection: 'row', maxWidth: 720, paddingHorizontal: spacing.lg, paddingTop: spacing.sm, width: '100%' },
   scrollContent: { alignSelf: 'center', gap: spacing.lg, maxWidth: 720, padding: spacing.lg, paddingBottom: spacing.xxl, width: '100%' },
   identity: { alignItems: 'center', flexDirection: 'row', gap: spacing.md },
   avatar: { alignItems: 'center', backgroundColor: colors.teal[600], borderRadius: radii.pill, height: 56, justifyContent: 'center', width: 56 },
