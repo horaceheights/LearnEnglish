@@ -239,7 +239,7 @@ function applyMode() {
 async function start() {
   $('start').disabled = true;
   if (!ticket) return fail(L('Abre a Neo desde la app.', 'Open Neo from the app.'));
-  $('call').classList.add('ringing'); $('startCtl').hidden = true; $('sub').textContent = L('Llamando…', 'Calling…'); say('');
+  $('call').classList.add('ringing'); $('startCtl').hidden = true; $('hangCtl').hidden = !inApp; $('sub').textContent = L('Llamando…', 'Calling…'); say('');
   ring();
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
@@ -354,7 +354,8 @@ function end() { if (ticket) navigator.sendBeacon('/neo/practice/end', new Blob(
 function fail(message) { finished = true; release(); end(); $('title').textContent = L('Neo no pudo contestar', 'Neo could not answer'); $('sub').textContent = L('Llamada no conectada', 'Call not connected'); say(message, true); if (tones) hangUpSound(); }
 
 $('start').onclick = start;
-$('finish').onclick = () => finish();
+// Hanging up while it still rings goes straight back; there was no call to sum up.
+$('finish').onclick = () => { if (inApp && !live) { finished = true; release(); end(); leave(); } else finish(); };
 $('hold').onclick = () => { state.holdMode = !state.holdMode; applyMode(); };
 $('mute').onclick = () => { state.muted = !state.muted; applyMode(); };
 $('cc').onclick = () => { const on = $('subs').hidden; $('subs').hidden = !on; $('cc').classList.toggle('on', on); $('cc').setAttribute('aria-pressed', String(on)); };
