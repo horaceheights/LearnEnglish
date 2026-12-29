@@ -33,11 +33,18 @@ test('the profile card shows the schedule only while on, and the way to the phon
   const viewport = { width: 360, height: 640, fontScale: 1.3 };
   const h = lessonHarness(viewport);
   const { ReminderSettingsCard } = h.load('components/ReminderSettingsCard.tsx');
-  const draw = (on, blocked) => h.render(() => e(ReminderSettingsCard, { lang: 'es', reminders: { settings: { ...settings, on }, blocked, change: () => {} } }), 328, 640);
+  const draw = (on, blocked, next, goalMet = false) => h.render(() => e(ReminderSettingsCard, { lang: 'es', reminders: { settings: { ...settings, on }, blocked, next, goalMet, change: () => {} } }), 328, 640);
   const has = (records, text) => records.some(r => r.text === text);
   assert.equal(draw(false, false).filter(r => r.props.accessibilityRole === 'checkbox').length, 0);
   const on = draw(true, false);
   assert.equal(on.filter(r => r.props.accessibilityRole === 'checkbox').length, 7);
   assert.equal(has(on, 'Abrir ajustes del teléfono'), false);
   assert.equal(has(draw(true, true), 'Abrir ajustes del teléfono'), true);
+  // The next reminder that waits on the phone, or why there is none today.
+  const says = (records, text) => records.some(r => typeof r.text === 'string' && r.text.includes(text));
+  const wednesday = new Date(2030, 0, 2, 19, 0);
+  assert.ok(says(draw(true, false, wednesday), 'Próximo aviso: mié, '));
+  assert.ok(says(draw(true, false, wednesday, true), 'Ya cumpliste tu meta de hoy.'));
+  assert.ok(says(draw(true, false, null), 'No hay ningún aviso programado.'));
+  for (const quiet of [draw(false, false, null), draw(true, true, null), draw(true, false, undefined)]) assert.ok(!says(quiet, 'aviso programado'));
 });

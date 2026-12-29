@@ -8,7 +8,7 @@ import { lessonResults } from '../localLessonResults';
 import { localDay, practiceWeek } from '../practiceTime';
 import { defaultReminderSettings, type ReminderSettings } from '../reminders/reminderPlan';
 import {
-  askReminderPermission, cancelReminders, reminderPermission, reminderStore, remindersAvailable, scheduleReminders,
+  askReminderPermission, cancelReminders, nextReminder, reminderPermission, reminderStore, remindersAvailable, scheduleReminders,
 } from '../reminders/reminders';
 import type { TargetLanguage } from '../uiText';
 
@@ -17,6 +17,10 @@ export type PracticeReminders = {
   settings: ReminderSettings;
   /** Wanted here but refused in the phone's settings. */
   blocked: boolean;
+  /** What waits on the phone: null when nothing does, undefined until it is known. */
+  next: Date | null | undefined;
+  /** Today's goal is done, which is why today has no reminder. */
+  goalMet: boolean;
   change: (settings: ReminderSettings) => void;
 };
 
@@ -29,6 +33,7 @@ export function usePracticeReminders(userId: string | undefined, language: Learn
   const [settings, setSettings] = useState<ReminderSettings | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const [waiting, setWaiting] = useState<{ next: Date | null | undefined; goalMet: boolean }>({ next: undefined, goalMet: false });
   const [finishedLesson, setFinishedLesson] = useState(false);
   // The goal may be met a moment before its minutes are stored.
   const metGoal = useRef('');
@@ -54,6 +59,8 @@ export function usePracticeReminders(userId: string | undefined, language: Learn
     if (stopped.current || run !== newest.current) return;
     setBlocked(Boolean(settings?.on) && !allowed);
     await scheduleReminders(settings, language, goalMet);
+    const next = settings?.on ? await nextReminder() : undefined;
+    if (!stopped.current && run === newest.current) setWaiting({ next, goalMet });
     // The language object is rebuilt on every render; its values decide.
   }, [userId, loaded, settings, target, help, dailyMinutes, daysPerWeek]);
 
@@ -84,7 +91,7 @@ export function usePracticeReminders(userId: string | undefined, language: Learn
 
   return {
     offered: loaded && !settings && finishedLesson && atHome && Boolean(language),
-    reminders: loaded ? { settings: shown, blocked, change } satisfies PracticeReminders : null,
+    reminders: loaded ? { settings: shown, blocked, ...waiting, change } satisfies PracticeReminders : null,
     goalReached: (reached: TargetLanguage) => {
       metGoal.current = `${reached}:${localDay()}`;
       void refresh();
