@@ -41,7 +41,7 @@ test('the bubble follows the part being said and never tells the choices apart',
 
 test('every bubble has room inside its own cropped photo', () => {
   // Pair heights from a small phone with three choices to a tablet.
-  for (const height of [84, 100, 130, 170, 260]) for (const card of pairCards) for (const option of card.options) {
+  for (const height of [70, 84, 100, 130, 170, 260]) for (const card of pairCards) for (const option of card.options) {
     photoPair(option).forEach((image, part) => {
       const width = height * 1.5;
       const anchor = speakerAnchor(image, optionSpeaker(card, option.image_url));
@@ -50,6 +50,7 @@ test('every bubble has room inside its own cropped photo', () => {
       const where = `${card.slide_id} ${image} at ${height}`;
       assert.ok(bubble, `${where}: no bubble`);
       assert.ok(bubble.left >= left * width && bubble.left + bubble.size <= right * width, `${where}: cut off`);
+      assert.notEqual(bubble.side, 'below', `${where}: hides the thing the line is about`);
       const [headLeft, headTop, headRight, headBottom] = anchor.head;
       assert.ok(bubble.left + bubble.size <= headLeft * width || bubble.left >= headRight * width
         || bubble.top + bubble.height <= headTop * height || bubble.top >= headBottom * height, `${where}: covers the head`);
