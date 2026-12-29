@@ -348,6 +348,9 @@ try {
   & node tests/design-tokens.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Design-system tokens and optional native modules failed.' }
 
+  & node --test tests/back-navigation.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Going back (screen arrows, Android back, iPhone swipe) failed.' }
+
   & node tests/language-themes.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Language themes (accents and place photos) failed.' }
 

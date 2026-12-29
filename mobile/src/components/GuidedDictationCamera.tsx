@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, BackHandler, Easing, Image, type LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Animated, Easing, Image, type LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
 
+import { useBackAction } from '../backNavigation';
 import { cropToFrame, dictationFrame, guidedCamera, type FramedPhoto } from '../dictation/dictationCamera';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { colors, radii, spacing } from '../theme';
@@ -83,14 +84,8 @@ export function GuidedDictationCamera({ lineCount, active, landscape, onPhoto, o
 
   const retake = useCallback(() => { setPhoto(null); setReady(false); setRetry(false); }, []);
 
-  // Android's back button leaves the check first, then the camera, never the lesson.
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (photo) retake(); else onClose();
-      return true;
-    });
-    return () => subscription.remove();
-  }, [onClose, photo, retake]);
+  // Back leaves the check first, then the camera, never the lesson.
+  useBackAction(photo ? retake : onClose);
 
   const shoot = useCallback(async () => {
     if (!camera.current || !ready || busy) return;

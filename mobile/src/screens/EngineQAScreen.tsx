@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  BackHandler,
   FlatList,
   Modal,
   Pressable,
@@ -14,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useBackAction } from '../backNavigation';
 import { getLesson, getLessons } from '../api';
 import {
   captureDiagnosticError,
@@ -195,14 +195,7 @@ export function EngineQAScreen({ onExit, onOpenCard, helpLanguage = null, onHelp
     };
   }, [chooseLesson]);
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      onExit();
-      return true;
-    });
-
-    return () => subscription.remove();
-  }, [onExit]);
+  useBackAction(onExit);
 
   const courses = useMemo(() => [...new Map(lessons.map(lesson => {
     const id = lesson.course_id || lesson.level;

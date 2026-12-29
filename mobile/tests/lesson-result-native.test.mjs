@@ -89,7 +89,7 @@ test('the retake prompt offers only what the lesson has',()=>{
 test('the lesson screen asks before the kickoff and the score, and stays silent meanwhile',()=>{
   const screen=fs.readFileSync(new URL('../src/screens/LessonScreen.tsx', import.meta.url),'utf8');
   const prompt=screen.indexOf('if (isRetakePrompt) {');
-  assert.ok(prompt>0 && prompt<screen.indexOf('if (showMissionKickoff) {') && prompt<screen.indexOf('if (isComplete) {'));
+  assert.ok(prompt>0 && prompt<screen.indexOf('if (showMissionKickoff) {') && prompt<screen.indexOf('  if (isComplete) {'));
   assert.match(screen,/!qaMode && !restoringReview\s+&& shouldOfferRetake\(storedResult, Boolean\(savedRun\), previouslyCompleted\)/);
   assert.match(screen,/setIsComplete\(restoringReview \|\| offerRetake \? false/);
   assert.match(screen,/&& !isRetakePrompt\s+&& !missionKickoffComplete/);

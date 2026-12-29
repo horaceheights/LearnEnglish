@@ -55,7 +55,7 @@ export function lessonHarness(viewport, options = {}) {
       if (id === 'react/jsx-runtime') return { jsx: element, jsxs: element, Fragment: 'Fragment' };
       if (id === 'react-native') return rn;
       if (id === '@react-native-async-storage/async-storage') return { default: { getItem: async () => null, setItem: async () => {} } };
-      if (id === 'react-native-safe-area-context') return { useSafeAreaInsets: () => options.insets || { top: 0, bottom: 0, left: 0, right: 0 } };
+      if (id === 'react-native-safe-area-context') return { SafeAreaView: 'View', useSafeAreaInsets: () => options.insets || { top: 0, bottom: 0, left: 0, right: 0 } };
       // Design-system modules (2026-11-30): optional native modules read as absent, as on an older build.
       if (id === 'expo') return { requireOptionalNativeModule: () => null };
       if (id === 'expo-haptics') return { impactAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } };
