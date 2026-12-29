@@ -10,6 +10,7 @@ import {
 import * as Updates from 'expo-updates';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+import { BackNavigation } from './src/backNavigation';
 import { ConnectivityBanner } from './src/components/ConnectivityBanner';
 import { AccountGate } from './src/components/AccountGate';
 import { BundledLessonImagesGate } from './src/components/BundledLessonImagesGate';
@@ -178,6 +179,13 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
     void synchronizeAccount().catch(() => undefined);
   };
 
+  const leaveAccount = () => {
+    practiceReminders.stop();
+    void clearLocalProfile();
+    void signOut();
+    setScreen({ name: 'course' });
+  };
+
   useEffect(() => {
     addDiagnosticBreadcrumb('screen_changed', { screen: screen.name });
     if (screen.name !== 'lesson') {
@@ -203,6 +211,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         initialLanguage={activeLanguage?.help || deviceHelpLanguage()}
         mode={adding ? 'add' : 'first'}
         onCancel={adding ? () => setScreen({ name: 'languages' }) : undefined}
+        onSignOut={adding ? undefined : leaveAccount}
         onDone={async (language) => {
           await saveLanguages(withLearnerLanguage(profile, language));
           setScreen({ name: 'course' });
@@ -222,6 +231,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         current={activeLanguage.target}
         lang={activeLanguage.help}
         languages={learnerLanguages(profile)}
+        onBack={() => setScreen({ name: 'course' })}
         onAddLanguage={() => setScreen({ name: 'add-language' })}
         onChoose={(target) => {
           setScreen({ name: 'course' });
@@ -323,12 +333,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
       practiceWeek={week}
       onOpenLanguageMenu={() => setScreen({ name: 'languages' })}
       onHome={() => setScreen({ name: 'course' })}
-      onSignOut={() => {
-        practiceReminders.stop();
-        void clearLocalProfile();
-        void signOut();
-        setScreen({ name: 'course' });
-      }}
+      onSignOut={leaveAccount}
       onOpenLesson={(lessonId, previouslyCompleted) => setScreen({ lessonId, name: 'lesson', previouslyCompleted })}
       onOpenQA={hasQaAccess ? () => setScreen({ name: 'qa' }) : undefined}
       onViewProfile={() => setScreen({ name: 'profile' })}
@@ -399,7 +404,7 @@ export default function App() {
   const fontsReady = useAppFonts();
   return (
     <SafeAreaProvider>
-      <View style={styles.appFrame}>
+      <BackNavigation style={styles.appFrame}>
         <ConnectivityBanner />
         {fontsReady ? (
           <AppErrorBoundary>
@@ -412,7 +417,7 @@ export default function App() {
         ) : (
           <LaunchScreen textReady={false} />
         )}
-      </View>
+      </BackNavigation>
     </SafeAreaProvider>
   );
 }

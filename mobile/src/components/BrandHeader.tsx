@@ -1,7 +1,7 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, minTouchTarget, radii, spacing } from '../theme';
-import { AppText } from '../ui';
+import { AppText, IconButton } from '../ui';
 
 type Props = {
   eyebrow?: string;
@@ -43,8 +43,11 @@ export function BrandHeader({ eyebrow, title, subtitle, compact = false, promine
 }
 
 /** The slim top bar of a step screen: the logo on the left, a short note on the right. */
-export function BrandBar({ note, onLogoPress, logoLabel, disabled = false, onPhoto = false }: {
+export function BrandBar({ note, onBack, backLabel = 'Atrás', onLogoPress, logoLabel, disabled = false, onPhoto = false }: {
   note?: string;
+  /** Shows a back arrow before the logo; `backLabel` is its spoken name. */
+  onBack?: () => void;
+  backLabel?: string;
   /** Makes the logo a button; `logoLabel` is its spoken name. */
   onLogoPress?: () => void;
   logoLabel?: string;
@@ -56,11 +59,14 @@ export function BrandBar({ note, onLogoPress, logoLabel, disabled = false, onPho
   const logo = onPhoto ? <View style={styles.veil}>{image}</View> : image;
   return (
     <View style={styles.bar}>
+      <View style={styles.barStart}>
+      {onBack ? <IconButton accessibilityLabel={backLabel} disabled={disabled} icon="arrow-back" onPress={onBack} /> : null}
       {onLogoPress ? (
         <Pressable accessibilityLabel={logoLabel} accessibilityRole="button" disabled={disabled} onPress={onLogoPress} style={styles.barButton}>
           {logo}
         </Pressable>
       ) : logo}
+      </View>
       {note ? <AppText color={colors.ink.secondary} style={[styles.barNote, onPhoto ? styles.veil : null]} variant="label">{note}</AppText> : null}
     </View>
   );
@@ -73,6 +79,7 @@ const styles = StyleSheet.create({
   logoProminent: { height: 92, marginBottom: spacing.sm, width: 184 },
   eyebrow: { textTransform: 'uppercase' },
   bar: { alignItems: 'center', flexDirection: 'row', gap: spacing.md, justifyContent: 'space-between' },
+  barStart: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
   barButton: { justifyContent: 'center', minHeight: minTouchTarget },
   barNote: { flexShrink: 1, textAlign: 'right' },
   barLogo: { height: 50, width: 100 },

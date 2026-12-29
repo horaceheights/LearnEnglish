@@ -2,6 +2,7 @@ import { useAudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { useBackAction } from '../backNavigation';
 import { allowGuidedCamera, guidedCameraAvailable, takeDictationPhoto } from '../dictation/dictationCamera';
 import { DICTATION_ITEM_COUNT, pickDictationItems, type DictationItem } from '../dictation/dictationItems';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -159,6 +160,8 @@ export function DictationSession({ lesson, items: firstRound, active, onDone, wi
 
   // No dictation score (2026-12-04): leaving goes to the lesson's own result screen.
   const finish = useCallback(() => { stopAudio(); onDone(); }, [onDone, stopAudio]);
+
+  useBackAction(finish);
 
   const allRight = Boolean(lines?.length) && Boolean(lines?.every(line => line.correct));
   const pose = step === 'grading' ? 'grading' : step === 'result' && allRight ? 'cheer' : 'listening';

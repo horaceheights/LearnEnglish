@@ -8,6 +8,7 @@ import {
   BackHandler,
   Image,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StatusBar,
@@ -21,6 +22,7 @@ import * as ScreenOrientation from 'expo-screen-orientation';
 import * as Updates from 'expo-updates';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useBackAction } from '../backNavigation';
 import { getLessonProgress, getLessons } from '../api';
 import { localResultProgress, mergeCourseProgress } from '../lessonResult';
 import { lessonResults, syncLocalLessonResults } from '../localLessonResults';
@@ -812,21 +814,9 @@ export function CourseScreen({
     );
   }, [lang]);
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (isAccountMenuOpen) {
-        setIsAccountMenuOpen(false);
-        return true;
-      }
-      if (selectedUnitId) {
-        setSelectedUnitId(null);
-        return true;
-      }
-      confirmExit();
-      return true;
-    });
-    return () => subscription.remove();
-  }, [confirmExit, isAccountMenuOpen, selectedUnitId]);
+  // The open account menu closes itself. An iPhone app cannot close itself, so
+  // there the unit list is where back ends.
+  useBackAction(selectedUnitId ? () => setSelectedUnitId(null) : Platform.OS === 'android' ? confirmExit : null);
 
   const checkForUpdates = async () => {
     if (updateStatus !== 'idle') return;
