@@ -19,7 +19,7 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from backend.app.card_audio_assets import VISUAL_PLACEHOLDER_PATTERN, asset_index  # noqa: E402
+from backend.app.card_audio_assets import REJECTED_TAKE_IDS, VISUAL_PLACEHOLDER_PATTERN, asset_index  # noqa: E402
 from backend.app.course_audio import (  # noqa: E402
     COMPLETION_PLACEHOLDER_PATTERN,
     COMPLETION_ENDING_ARTICLE_MARKUP,
@@ -305,6 +305,8 @@ def matching_take_id(registry: dict[str, Any], job: RenderJob) -> str | None:
     contract = job.completion_contract_metadata
     for take_id, take in registry["takes"].items():
         if take.get("text") != job.text or not in_use(registry, take_id):
+            continue
+        if take_id in REJECTED_TAKE_IDS:  # It was heard as a different word.
             continue
         provenance = take.get("provenance") or {}
         if provenance.get("generation_delivery") != job.delivery:
