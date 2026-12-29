@@ -35,8 +35,13 @@ test('Neo opens only when every lesson of the unit is passed',()=>{
  assert.deepEqual({...neo.neoUnitProgress(unit,{...progress('a','c'),b:{passed:false}})},{done:2,total:3,finished:false});
  assert.deepEqual({...neo.neoUnitProgress(unit,progress('a','b','c'))},{done:3,total:3,finished:true});
  assert.equal(neo.neoUnitProgress([],{}).finished,false);
- assert.equal(neo.neoText(neo.NEO_COPY.en.locked,{done:2,total:3}),'Finish every lesson in this unit to call Neo. You have done 2 of 3.');
+ assert.equal(neo.neoText(neo.NEO_COPY.es.locked,{n:1}),'Termina la Unidad 1 para llamar a Neo');
+ assert.equal(neo.neoLockedLine({done:0,total:13},neo.NEO_COPY.es),'Son 13 lecciones. ¡Empieza con la primera!');
+ assert.equal(neo.neoLockedLine({done:2,total:13},neo.NEO_COPY.es),'Llevas 2 de 13 lecciones. ¡Te faltan 11!');
+ assert.equal(neo.neoLockedLine({done:12,total:13},neo.NEO_COPY.en),'You have done 12 of 13 lessons. Just 1 to go!');
  const entry=read('src/components/NeoPracticeEntry.tsx');
+ // The reason stands out in its own panel with a progress bar, above the closed button (user, 2026-12-29).
+ assert.match(entry,/locked \? <View style=\{styles\.locked\}>[\s\S]*<ProgressBar[\s\S]*<\/View> : null\}\s*<Button/);
  // Locked, the card stays in its place on the unit screen and says what is missing.
  assert.match(entry,/disabled=\{disabled \|\| opening \|\| Boolean\(locked\) \|\| !neoCanStart\(status\)\}/);
  assert.match(entry,/shown\?\.finished \? <NeoPracticeEntry/);
