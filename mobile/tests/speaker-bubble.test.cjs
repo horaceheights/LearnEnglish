@@ -317,7 +317,7 @@ test('a bubble on a four-picture grid card never points outside the centred 4:5 
 
 test('both clients draw the bubble from the shared rules, never as an image', () => {
   const option = read('mobile/src/components/OptionMediaImage.tsx');
-  assert.match(option, /<SpeakerBubble anchor=\{speakerAnchor\(imageUrl, speakerRole\)\} speaking=\{speaking\} \/>/);
+  assert.match(option, /<SpeakerBubble anchor=\{speakerAnchor\(imageUrl, speakerRole\)\} speaking=\{speaking\} visible=\{visible\} \/>/);
   const bubble = read('mobile/src/components/SpeakerBubble.tsx');
   assert.doesNotMatch(bubble, /import \{[^}]*\bImage\b[^}]*\} from 'react-native'/, 'teaching-photo-slot counts one Image per photo');
   assert.doesNotMatch(bubble, /<Image\b/);

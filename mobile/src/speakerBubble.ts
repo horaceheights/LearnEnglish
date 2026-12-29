@@ -185,9 +185,11 @@ const BODY_ASPECT = 0.79;
  * crown, and it shrinks before it would touch another person's head. When people stand too close
  * for any of these (Ana between her sisters), it sits under the speaker's chin with its tail up.
  * Returns null when the crown is cropped away (the centred 4:5 grid cell keeps only the middle 53%
- * of the photo's width) or when no place is free.
+ * of the photo's width) or when no place is free. `visible` is the part of the frame's width that
+ * shows when the frame itself is cropped (a photo pair); the bubble stays inside it.
  */
-export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidth: number, frameHeight: number): BubbleLayout | null {
+export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidth: number, frameHeight: number,
+  visible: readonly [number, number] = [0, 1]): BubbleLayout | null {
   if (!anchor || !(frameWidth > 0) || !(frameHeight > 0)) return null;
   const photoHeight = Math.max(frameWidth / PHOTO_ASPECT, frameHeight);
   const photoWidth = photoHeight * PHOTO_ASPECT;
@@ -196,7 +198,9 @@ export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidt
   const x = offsetX + anchor.x * photoWidth;
   const y = offsetY + anchor.y * photoHeight;
   // A crown at the very top of the photo may sit a rounding error outside the frame.
-  if (x < 0 || x > frameWidth || y < -1 || y > frameHeight) return null;
+  const minX = visible[0] * frameWidth;
+  const maxX = visible[1] * frameWidth;
+  if (x < minX || x > maxX || y < -1 || y > frameHeight) return null;
   const inFrame = (box: HeadBox) => [offsetX + box[0] * photoWidth, offsetY + box[1] * photoHeight,
     offsetX + box[2] * photoWidth, offsetY + box[3] * photoHeight];
   // A photo registered before heads were measured gets a typical head under its crown.
@@ -214,11 +218,11 @@ export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidt
     const height = Math.round(size * BODY_ASPECT);
     const pointer = Math.round(size * 0.2);
     const vertical = side === 'above' || side === 'below';
-    const left = vertical ? clamp((side === 'above' ? x : (headLeft + headRight) / 2) - size / 2, EDGE, Math.max(EDGE, frameWidth - size - EDGE))
+    const left = vertical ? clamp((side === 'above' ? x : (headLeft + headRight) / 2) - size / 2, minX + EDGE, Math.max(minX + EDGE, maxX - size - EDGE))
       : side === 'right' ? headRight + gap + pointer : headLeft - gap - pointer - size;
     const top = side === 'above' ? headTop - gap - pointer - height : side === 'below' ? headBottom + gap + pointer
       : clamp(centre - height / 2, EDGE, Math.max(EDGE, frameHeight - height - pointer - EDGE));
-    if (left < EDGE || left + size > frameWidth - EDGE || top < EDGE || top + height > frameHeight - EDGE) return null;
+    if (left < minX + EDGE || left + size > maxX - EDGE || top < EDGE || top + height > frameHeight - EDGE) return null;
     // The tail of a bubble beside the head hangs under its body, so it is kept off other heads too.
     const bottom = top + height + (vertical ? 0 : pointer);
     if (others.some(box => left < box[2] && left + size > box[0] && top < box[3] && bottom > box[1])) return null;

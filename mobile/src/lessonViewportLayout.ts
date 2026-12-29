@@ -9,11 +9,15 @@ export const isPhoneLandscape = (width: number, height: number) => width > heigh
 // without changing their aspect ratio (user direction, 2026-09-25).
 export const IMAGE_CHOICE_INSET = 4;
 
-export function imageChoiceLayout(width: number, height: number, count: number, portrait: boolean) {
-  const aspect = portrait && count === 4 ? 4 / 5 : 3 / 2;
+// Two photo windows of 48% and 77% of a 3:2 photo, side by side, and the thin gap between them.
+export const PHOTO_PAIR_ASPECT = 1.9;
+
+export function imageChoiceLayout(width: number, height: number, count: number, portrait: boolean, photoPairs = false) {
+  // A photo pair (photoPair.ts) is wider than one photo: upright, pairs stack or sit two to a row, whichever is bigger.
+  const aspect = photoPairs ? PHOTO_PAIR_ASPECT : portrait && count === 4 ? 4 / 5 : 3 / 2;
   const gap = 10;
   const chrome = 2 * (4 + IMAGE_CHOICE_INSET); // shared 4dp border + the choice inset on each side
-  const candidates = portrait ? [count === 2 ? 1 : Math.min(2, count)]
+  const candidates = photoPairs && portrait && count > 1 ? [1, 2] : portrait ? [count === 2 ? 1 : Math.min(2, count)]
     : count === 4 ? [2, 4] : [Math.max(1, count)];
   const layouts = candidates.map(columns => {
     const rows = Math.ceil(count / columns);
