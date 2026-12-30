@@ -44,6 +44,9 @@ try {
   & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs tests/course-level-cards.test.cjs tests/content-download.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Per-course app language (English for English speakers) failed.' }
 
+  & node --test tests/welcome-video.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Neo welcome video: recordings, picture cues, order or layout failed.' }
+
   & node --test tests/practice-reminders.test.cjs tests/practice-reminders-native.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Practice reminder schedule, permission or layout checks failed.' }
 

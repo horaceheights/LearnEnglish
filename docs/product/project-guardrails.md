@@ -1505,6 +1505,19 @@ Existing automated guardrails cover lesson order, vocabulary contracts, the five
 - Mission tutoring follows the authored index of the current clue even when playback order is shuffled. A wrong scene tap may reveal only that clue and the submitted target, never the remaining clues or a whole-card answer. Keep `Saber más` available after brief wrong-tap feedback clears. Pause in-card feedback/advance timers while the tutor is open, preserve solved targets, and resume the same clue without remounting the mission scene.
 
 
+## Welcome video: Neo explains the app — approved 2026-12-30
+
+The user asked for an onboarding video that welcomes the learner and says what to expect: the method, each section of a lesson, tips. They chose Neo talking over voice with text, reviewed two mocks and approved the build.
+
+- **When it plays.** Once, right after the last onboarding question of a learner's first language, before the course home. Never when a language is added, and never by itself for a learner who already finished onboarding. The profile card `Cómo funciona Neoglot` plays it again at any time. `Saltar` and the phone's back leave it at once.
+- **What it says.** Nine short parts, about two minutes: who Neo is (an AI, said in the first line), the method, the five sections, the dictation, mistakes and `Saber más`, the AI tutor, three tips, the learner's own plan, and the video call after Unit 1. Three things are the user's own requests and must stay: the tutor's instructions (where the button is, how to ask, what to ask for, that it never changes the score); the dictation as optional but a real help to keep words in mind; and that Recognize is answered sometimes with a picture and sometimes with text, to get used to the spelling.
+- **Two recordings.** Mexican Spanish and American English (user decision 2026-12-30), each by a native voice: Enrique Mondragón and Liam, ElevenLabs v4, on Neo's own Simli face. German and French are not recorded: a learner with that help language does not see the video or its profile card. Never play one language's recording to a learner of another.
+- **AI is said the way the language says it.** Spanish shows `IA` and says "i a"; English shows and says `AI`. The voice is sent `i a`, because written `IA` it sometimes comes out in English.
+- **The learner's choices stay on screen, never in the voice.** The studied language, minutes and days are drawn by the app, so one recording serves everyone.
+- **On the screen.** Every word appears as Neo says it, so the video works with the sound off, and pictures arrive on the word that names them (`{name}` marks in `scripts/welcome_video_script.json`). The video view is one and stays mounted, so Neo never restarts when his size changes. If the video cannot play, each part shows all its words and pictures and the arrows still work. The app ships both files, 3 MB each.
+- **To change a line:** edit `scripts/welcome_video_script.json`, record that part again (paid) and join the parts with `scripts/build_welcome_video.py`; give the file a new version number.
+- Automated guards: `mobile/tests/welcome-video.test.mjs`, `mobile/tests/design-tokens.test.cjs`.
+
 ## Practice reminders — approved 2026-12-23
 
 The user decided to ship practice reminders ahead of payments, in their own native build (app version 1.10.0). Plan: [`practice-reminders-plan.md`](../planning/practice-reminders-plan.md).
