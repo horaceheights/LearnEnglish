@@ -1,7 +1,7 @@
 import { TutorButton } from './TutorButton';
 import { NEW_VOCABULARY_COLOR, constructionVocabulary } from '../lessonVocabulary';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { LessonCard, TeachingClock } from '../types';
 import {
@@ -10,6 +10,8 @@ import {
   type TileBounds, type TileFlightPath,
 } from '../sentenceConstruction';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { wordTapParts } from '../wordTaps';
+import { SentenceTranslateIcon, tappableWords, useWordTaps } from './WordTaps';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { LessonMediaFrame } from './LessonMediaFrame';
 import { OptionMediaImage } from './OptionMediaImage';
@@ -53,6 +55,9 @@ type WordProps = {
   onDrop: (x: number, y: number) => void;
   onCancel: () => void;
   onTranslate?: () => void;
+  /** The finished sentence: this tile says its word instead of moving. */
+  onWord?: (event: GestureResponderEvent) => void;
+  tapped?: boolean;
 };
 
 function WordTile(props: WordProps) {
@@ -76,9 +81,9 @@ function WordTile(props: WordProps) {
   const { id, label, slot, suffix, disabled, width, height, textSize, active, hidden, correct } = props;
   return <View {...pan.panHandlers} onLayout={(event) => props.onWidth(id, event.nativeEvent.layout.width)}
     style={[styles.wordTile, { minWidth: width }]}>
-    <Pressable ref={(view) => { tile.current = view; props.register(view); }} disabled={disabled && !props.onTranslate}
+    <Pressable ref={(view) => { tile.current = view; props.register(view); }} disabled={disabled && !props.onTranslate && !props.onWord}
       accessibilityRole={id || props.onTranslate ? 'button' : 'text'}
-      accessibilityLabel={props.onTranslate ? ui(lang, '{text}. Mostrar traducción', { text: label }) : slot === undefined ? ui(lang, 'Ficha {text}', { text: label }) : ui(lang, 'Espacio {number}: {text}', { number: slot + 1, text: label || ui(lang, 'vacío') })}
+      accessibilityLabel={props.onWord ? ui(lang, 'Escuchar {text}', { text: label }) : props.onTranslate ? ui(lang, '{text}. Mostrar traducción', { text: label }) : slot === undefined ? ui(lang, 'Ficha {text}', { text: label }) : ui(lang, 'Espacio {number}: {text}', { number: slot + 1, text: label || ui(lang, 'vacío') })}
       accessibilityHint={props.onTranslate ? ui(lang, 'Toca para ver la traducción completa.') : disabled ? undefined : slot === undefined ? ui(lang, 'Toca para colocar, o arrastra a un espacio.') : ui(lang, 'Toca para devolver, o arrastra para mover esta palabra.')}
       accessibilityActions={id && !disabled ? [
         ...Array.from({ length: props.count }, (_, index) => ({ name: `place-${index}`, label: ui(lang, 'Mover al espacio {number}', { number: index + 1 }) })),
@@ -94,8 +99,8 @@ function WordTile(props: WordProps) {
         sourceBounds.current = undefined;
         tile.current?.measureInWindow((x, y, w, h) => { sourceBounds.current = { x, y, width: w, height: h }; });
       }}
-      onPress={() => { if (props.onTranslate) props.onTranslate(); else if (id && !dragged.current) props.onPress(id, slot, sourceBounds.current); }}
-      style={[slot === undefined ? styles.tile : styles.slot, props.maxFontSizeMultiplier ? styles.tilePhoneLandscape : null, { minHeight: height }, active ? styles.target : null, correct ? styles.correct : null]}>
+      onPress={event => { if (props.onWord) props.onWord(event); else if (props.onTranslate) props.onTranslate(); else if (id && !dragged.current) props.onPress(id, slot, sourceBounds.current); }}
+      style={[slot === undefined ? styles.tile : styles.slot, props.maxFontSizeMultiplier ? styles.tilePhoneLandscape : null, { minHeight: height }, active ? styles.target : null, correct ? styles.correct : null, props.tapped ? styles.tappedWord : null]}>
       <Text numberOfLines={1} maxFontSizeMultiplier={props.maxFontSizeMultiplier} style={[styles.word, { fontSize: textSize }, hidden ? styles.arriving : null, props.vocabularyIds.has(id) ? { color: NEW_VOCABULARY_COLOR } : null]}>{label || '___'}{suffix}</Text>
     </Pressable>
   </View>;
@@ -108,6 +113,7 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
   const reduceMotion = useReducedMotion();
   const celebrationLift = useConstructionCelebration(result === 'correct');
   const translation = useManualSentenceTranslation(`${card.slide_id}:${card.spanish_translation}`);
+  const wordTaps = useWordTaps();
   const [wordWidths, setWordWidths] = useState<Record<string, number>>({});
   const [feedbackHeight, setFeedbackHeight] = useState(24);
   const [size, setSize] = useState({ width: viewport.width - 12, height: viewport.height - 240 });
@@ -130,6 +136,15 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
   const parts = sentenceParts(card);
   const { optionIds: vocabularyIds, scaffoldIndexes } = constructionVocabulary(parts, card, vocabulary);
   const landscape = isPhoneLandscape(viewport.width, viewport.height);
+  // The whole correct sentence decides each word's Spanish; only words already on screen can be tapped.
+  const partTexts = parts.map(part => 'text' in part ? part.text
+    : `${card.options.find(option => option.id === card.correct_option_ids?.[part.slot])?.label || ''}${part.suffix || ''}`);
+  const tapParts = wordTaps ? wordTapParts(partTexts.join(' '), card.spanish_translation || '') : [];
+  const tapPartsAt = (index: number) => {
+    const start = partTexts.slice(0, index).reduce((length, text) => length + text.length + 1, 0);
+    return tapParts.filter(part => part.start >= start && part.start < start + partTexts[index].length);
+  };
+  const openTranslation = () => { wordTaps?.clear(); translation.open(); };
   const layout = landscape
     ? { ...sentenceLayout(size.width, size.height, Math.min(1.3, viewport.fontScale), slots.length, feedbackHeight),
         textSize: 16, tileWidth: 48, tileHeight: 48, scrollBank: false, imageHeight: 0 }
@@ -218,6 +233,14 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
   };
   const common = { vocabularyIds, disabled: locked, width: layout.tileWidth, height: layout.tileHeight, textSize: layout.textSize, count: slots.length, maxFontSizeMultiplier: landscape ? 1.3 : undefined,
     onWidth: measureWord, onPress: press, onPlace: place, onStart: start, onMove: move, onDrop: drop, onCancel: cancel };
+  /** Once the sentence is right its tiles are words to hear, like the words around them. */
+  const slotWord = (index: number) => {
+    const word = wordTaps && result === 'correct' ? tapPartsAt(index).find(part => part.word) : undefined;
+    if (!wordTaps || !word?.word) return {};
+    const key = `sentence:${word.start}`;
+    return { tapped: wordTaps.activeKey === key, onWord: (event: GestureResponderEvent) => wordTaps.tap({
+      key, word: word.word!, spanish: word.spanish ?? '', event, lift: layout.tileHeight / 2 }) };
+  };
   const compact = !landscape && layout.scrollBank;
   const CardContainer = compact ? ScrollView : View;
   const SlotsContainer = landscape ? View : ScrollView;
@@ -235,6 +258,7 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
         <Text maxFontSizeMultiplier={1.3} style={styles.controlText}>{result === 'wrong' ? ui(lang, 'Reintentar') : ui(lang, 'Deshacer')}</Text>
       </Pressable> : null}
       {result === 'wrong' && onTutor ? <TutorButton more onPress={onTutor} /> : null}
+      {wordTaps ? <SentenceTranslateIcon onPress={openTranslation} /> : null}
       {replayControl}
       </View> : null}
       <SlotsContainer ref={view => { slotPane.current = view; }}
@@ -247,13 +271,18 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
           },
         } : {})}>
         <View style={styles.slots}>
-        {parts.map((part, index) => 'text' in part ? <Text key={`text-${index}`} accessibilityRole="button" accessibilityLabel={ui(lang, '{text}. Mostrar traducción', { text: part.text })} onPress={translation.open} maxFontSizeMultiplier={landscape ? 1.3 : undefined} style={[styles.scaffold, { fontSize: layout.textSize }, scaffoldIndexes.has(index) ? { color: NEW_VOCABULARY_COLOR } : null]}>{part.text}</Text> :
+        {parts.map((part, index) => 'text' in part ? wordTaps ? <Text key={`text-${index}`} maxFontSizeMultiplier={landscape ? 1.3 : undefined}
+          style={[styles.scaffold, { fontSize: layout.textSize }]}>
+          {tappableWords({ api: wordTaps, parts: tapPartsAt(index), surface: 'sentence', lift: layout.textSize * 0.8,
+            wordStyle: () => scaffoldIndexes.has(index) ? { color: NEW_VOCABULARY_COLOR } : null })}</Text> : <Text key={`text-${index}`} accessibilityRole="button" accessibilityLabel={ui(lang, '{text}. Mostrar traducción', { text: part.text })} onPress={translation.open} maxFontSizeMultiplier={landscape ? 1.3 : undefined} style={[styles.scaffold, { fontSize: layout.textSize }, scaffoldIndexes.has(index) ? { color: NEW_VOCABULARY_COLOR } : null]}>{part.text}</Text> :
           <WordTile key={`slot-${part.slot}`} {...common} slot={part.slot} suffix={part.suffix}
             id={slots[part.slot] || ''} label={card.options.find(option => option.id === slots[part.slot])?.label || ''}
             register={view => { slotsRef.current[part.slot] = view; }} active={hover === part.slot}
             hidden={moving?.id === slots[part.slot] || flight?.slot === part.slot} correct={result === 'correct'}
-            onTranslate={result !== null || !slots[part.slot] ? translation.open : undefined} />)}
+            onTranslate={result !== null || !slots[part.slot] ? openTranslation : undefined}
+            {...slotWord(index)} />)}
         </View>
+        {wordTaps && !landscape && !translation.visible ? <SentenceTranslateIcon onPress={openTranslation} style={styles.translateIcon} /> : null}
         {translation.visible ? <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={landscape ? 1.3 : undefined} style={styles.inlineTranslation}>{card.spanish_translation}</Text> : null}
       </SlotsContainer>
       {!landscape ? replayControl : null}
@@ -324,6 +353,8 @@ const styles = StyleSheet.create({
   lifted: { position: 'absolute', left: 0, top: 0, zIndex: 40, backgroundColor: '#f3effc', borderWidth: 2, borderColor: '#6947ad', borderRadius: 15, minHeight: 48, padding: 8, justifyContent: 'center' },
   target: { backgroundColor: '#e3f3ef', borderColor: '#278c73' },
   correct: { backgroundColor: '#dbf3db', borderColor: '#279487' },
+  tappedWord: { backgroundColor: '#fff2cf' },
+  translateIcon: { marginTop: 4 },
   replay: { position: 'absolute', right: 0, top: '35%', width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   replayAbove: { top: 8 },
   cardContent: { gap: 6, padding: 10 },

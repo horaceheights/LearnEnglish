@@ -1,5 +1,7 @@
 import { TutorButton } from './TutorButton';
 import { vocabularyText } from './VocabularyText';
+import { tappableWords, useWordTaps } from './WordTaps';
+import { wordTapParts } from '../wordTaps';
 import { Animated, Easing, PanResponder, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useVideoPlayer, VideoView, type VideoSource } from 'expo-video';
@@ -157,6 +159,8 @@ export function LessonCardView({
   const lang = useUiLanguage();
   const { height: viewportHeight, width: viewportWidth, fontScale } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
+  // Before the correct answer a tap on a choice is the answer itself; afterwards its words can be heard.
+  const wordTaps = useWordTaps();
   const isPronunciation = card.stage === 'Pronunciation Practice' || card.stage === 'Speak';
   const teachingImageUrl = teachingOptionImageUrl(card, playingTurnImageUrl);
   const learnSign = useMemo(() => learnProhibitSign(card), [card]);
@@ -651,6 +655,7 @@ export function LessonCardView({
             onPassed={onPronunciationPassed}
             onUnavailable={onPronunciationUnavailable}
             phrase={card.audio_text || card.prompt}
+            translation={card.spanish_translation || ''}
             presentation={isMissionVoiceGate ? 'mission-voice-gate' : 'standard'}
             missionSuccessLabel={missionVoiceGate?.successLabel}
             headerReplayRequestId={pronunciationReplayRequestId}
@@ -822,7 +827,10 @@ export function LessonCardView({
                         ]}
                         textBreakStrategy="simple"
                       >
-                        {vocabularyText(option.label || '', vocabulary, revealCorrect || revealWrong)}
+                        {wordTaps && result === 'correct'
+                          ? tappableWords({ api: wordTaps, parts: wordTapParts(option.label, option.spanish_translation || ''), surface: `option-${option.id}`,
+                              lift: textOptionFontSize * 0.8, vocabulary: revealCorrect ? [] : vocabulary })
+                          : vocabularyText(option.label || '', vocabulary, revealCorrect || revealWrong)}
                       </Text>
                       {optionTranslationText(option, optionTranslationsVisible) ? (
                         // The tile grew by this band, so the English keeps its own space.

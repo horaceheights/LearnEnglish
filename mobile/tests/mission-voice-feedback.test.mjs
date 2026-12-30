@@ -35,8 +35,8 @@ test('the shared engine plays the microphone cue and the success chime for missi
 test('the mission panel receives the lesson signal, mascot and celebration instead of static copy', () => {
   assert.match(pronunciation, /const signal = \(\s*<View style=\{styles\.signalRow\}>/);
   assert.match(pronunciation, /<View style=\{styles\.signalStack\}>\s*\{signal\}\s*<\/View>/, 'lessons keep the same signal');
-  for (const prop of [/signal=\{signal\}/, /mascot=\{missionMascot\}/, /celebrate=\{Boolean\(result && passed\)\}/,
-    /successScale=\{successAnimation\}/, /answer=\{phase === 'model' \? null : missionAnswerSegments\(/]) {
+  for (const prop of [/signal=\{signal\}/, /mascot=\{missionMascot\}/, /celebrate=\{Boolean\(result && passed\) && !repeatNext\.length\}/,
+    /successScale=\{successAnimation\}/, /: phase === 'model' \? null : missionAnswerSegments\(/]) {
     assert.match(pronunciation, prop);
   }
   assert.match(pronunciation, /LISTENING_MASCOT_FRAMES\[listeningFrame\] : GRADING_MASCOT_FRAMES\[gradingFrame\]/);

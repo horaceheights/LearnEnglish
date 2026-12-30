@@ -31,7 +31,7 @@ function session(phrase) {
     'VOICE_PEAK_ABOVE_THRESHOLD_DB', 'NO_SPEECH_LISTEN_MS'];
   const streamingCapture = ref(true);
   const context = {
-    ...engine, ...Object.fromEntries(names.map(name => [name, constant(name)])),
+    ...engine, listenMs: constant('NO_SPEECH_LISTEN_MS'), ...Object.fromEntries(names.map(name => [name, constant(name)])),
     Date: { now: () => now }, nativeStreamingAvailable: true, phase: 'listening', phrase,
     expectedTokens: engine.speechTokens(phrase), expectedSyllables: engine.referenceSyllables(phrase),
     streamingCapture, streamingStartedAt: ref(now), noiseFloorDb: ref(-60), lastVoiceAt: ref(0),
