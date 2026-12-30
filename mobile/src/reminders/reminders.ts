@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requireOptionalNativeModule } from 'expo';
+import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import type { LearnerLanguage } from '../learnerLanguages';
@@ -12,6 +13,7 @@ import { createReminderStore } from './reminderStore';
 // up optionally and reminders are simply not offered without it.
 const installed = Platform.OS !== 'web' && Boolean(requireOptionalNativeModule('ExpoNotificationScheduler'));
 const notifications = () => require('expo-notifications') as typeof import('expo-notifications');
+// The server names this channel in every message (backend/app/reminders.py).
 // Android fixes a channel's importance when it is created, so the pop-up needed a new one.
 const CHANNEL = 'practice-reminders-popup';
 const QUIET_CHANNEL = 'practice-reminders';
@@ -53,6 +55,17 @@ export async function askReminderPermission(lang: UiLanguage): Promise<boolean> 
     })).granted;
   } catch { return false; }
 }
+
+/** This phone's address for reminders from the server, or null when it cannot have one now. */
+export async function pushToken(): Promise<string | null> {
+  if (!installed) return null;
+  try {
+    return (await notifications().getExpoPushTokenAsync({ projectId: Constants.expoConfig?.extra?.eas?.projectId })).data;
+  } catch { return null; }
+}
+
+/** Android drops a server message whose channel does not exist yet. */
+export const prepareReminderChannel = (lang: UiLanguage) => installed ? prepareChannel(lang).catch(() => undefined) : Promise.resolve();
 
 // The moment is part of the name, so what waits on the phone can be read back.
 const reminderId = (target: string, moment: Date) => `${CHANNEL}:${target}:${moment.getTime()}`;
@@ -97,7 +110,7 @@ export function scheduleReminders(settings: ReminderSettings | null, language: L
   return queue;
 }
 
-/** The next reminder that really waits on the phone, or null. */
+/** The next of the phone's own alarms, or null. */
 export async function nextReminder(): Promise<Date | null> {
   if (!installed) return null;
   try {
@@ -107,5 +120,5 @@ export async function nextReminder(): Promise<Date | null> {
   } catch { return null; }
 }
 
-/** Signing out or deleting the profile leaves nothing waiting on the phone. */
+/** Leaves nothing waiting on the phone: signed out, profile deleted, or the server reminds instead. */
 export const cancelReminders = () => scheduleReminders(null, null, false);

@@ -1,6 +1,6 @@
 # Practice reminders sent from the server
 
-Status: approved by the user on 2026-12-30, with the three decisions at the end. Step 1 (server, sending switched off) is built; settings are in `docs/operations/server-reminders.md`.
+Status: approved by the user on 2026-12-30, with the three decisions at the end. Step 1 (server, sending switched off) and the app part of step 2 (version 1.11.0) are built; the Android build and the first message to a phone come next. Settings are in `docs/operations/server-reminders.md`.
 
 ## Why
 
@@ -40,9 +40,9 @@ Expo's service is recommended over talking to Google and Apple directly: it is f
 ### App (version 1.11.0)
 
 - Registers the phone when reminders are on, and again whenever the app opens, so the time zone, language and settings stay current.
-- **Never two reminders:** the phone's own alarms are used only if the phone could not register. Once the server confirms the registration, they are cleared, and they stay off until the server confirms a removal.
+- **Never two reminders:** the phone's own alarms are used only if the phone could not register. Once the server confirms the registration, they are cleared, and they stay off until the server says that it does not send to this phone. One rare gap remains: if the very first registration reaches the server but its answer is lost, both may remind until the app next connects.
 - Turning reminders off, signing out or deleting the profile removes the phone from the server. If the phone is offline, it retries on the next connection.
-- The profile line "Próximo aviso" shows the next reminder the server has planned.
+- The profile line "Próximo aviso" shows the next reminder the server has planned, or the app's own calculation without a connection.
 - `withLocalNotificationsOnly.js` is removed, so iPhone builds can receive server messages.
 - Phones still on 1.10.0 keep today's reminders until they get the new build.
 
