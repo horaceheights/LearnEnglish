@@ -55,7 +55,7 @@ export function completionRetryHelp(language: UiLanguage = 'es') {
 const pick = (language: UiLanguage, spanish: string, english: string) => (language !== 'es' ? english : spanish);
 const ENGLISH_NOUNS: Record<string, string> = { pregunta: 'question', palabra: 'word', frase: 'sentence', imagen: 'picture' };
 
-export type PromptInteractionMode = 'gestures' | 'translation-on-tap' | 'visual-instruction' | 'replay-on-tap';
+export type PromptInteractionMode = 'gestures' | 'translation-on-tap' | 'words-on-tap' | 'visual-instruction' | 'replay-on-tap';
 
 function hasOnlyTextOptions(card: LessonCard) {
   return card.options.length > 0 && card.options.every((option) => !option.image_url);
@@ -118,6 +118,9 @@ function cardHelpInstruction(card: LessonCard, promptInteractionMode: PromptInte
   }
 
   if (card.options.length === 1) {
+    if (promptInteractionMode === 'words-on-tap') {
+      return pick(language, 'Escucha y aprende. Toca una palabra para oírla o el icono para traducir.', 'Listen and learn. Tap a word to hear it or the icon to translate.');
+    }
     if (promptInteractionMode === 'translation-on-tap') {
       return pick(language, 'Escucha y aprende. Toca la frase para ver la traducción.', 'Listen and learn. Tap the sentence to see the translation.');
     }

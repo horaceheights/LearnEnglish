@@ -89,6 +89,9 @@ try {
   & node --test tests/manual-sentence-translation.test.cjs tests/web-legacy-completion-translation.test.cjs tests/reply-image-sequence.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Sentence translation and pre-choice reply sequencing failed.' }
 
+  & node --test tests/word-taps.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Word taps, sentence icon or missed-word practice failed.' }
+
   & node --test tests/section-briefing.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de las pantallas de transición entre secciones.' }
 

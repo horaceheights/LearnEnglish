@@ -92,7 +92,7 @@ function harness(overrides = {}) {
   const globals = {
     isAppActive: true, isOffline: false,
     AppState: { currentState: 'active' }, cardAudioReadyRef: { current: true },
-    pageTurnBusy: { current: false }, stopMissionSound() {},
+    pageTurnBusy: { current: false }, stopMissionSound() {}, stopTappedWordRef: { current() {} },
     lessonAudioAssetSource: asset => `file:///cache/${asset.id}.mp3`,
     isRemoteAudioSource: source => source.startsWith('https:'),
     audioPlaybackRequestRef: refs, audioPlayerActiveRef: { current: true },

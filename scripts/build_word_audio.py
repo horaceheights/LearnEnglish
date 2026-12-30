@@ -1,0 +1,144 @@
+"""Record the single words a learner hears by tapping them in a lesson.
+
+One voice says every word (user decision 2026-12-29): Matilda, cheerful and crisp, like a
+teacher repeating a word in class. `word_audio.json` lists the words; this script records
+the missing ones with ElevenLabs, checks that each take is heard saying its word, levels
+the volume, and writes the clips, `mobile/src/wordAudio.ts`, `mobile/src/wordMeanings.ts` and the check record.
+
+    python scripts/build_word_audio.py --takes <folder> [--env backend/.env]
+
+Takes stay in --takes (outside the repository) and are never recorded twice. A word under
+`approved_takes` was approved by ear: its take must already be there and is never re-recorded.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_section_host_voice import API, MODEL, level  # noqa: E402
+from check_one_word_audio import PASSING_SCORE, azure, plain, scribe  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = ROOT / "scripts" / "word_audio.json"
+CLIPS = ROOT / "mobile" / "assets" / "word-audio"
+TABLE = ROOT / "mobile" / "src" / "wordAudio.ts"
+MEANINGS = ROOT / "mobile" / "src" / "wordMeanings.ts"
+CHECKS = ROOT / "docs" / "qa" / "word-audio-checks.json"
+SEEDS = (1101, 1102, 1103, 1104)
+# Spelled another way by the listener, said exactly the same.
+SAME_SOUND = {"an": {"anne", "ann"}, "are": {"r"}, "son": {"sun"}}
+
+
+def record(client, key, plan, word, seed):
+    text = plan["spelling"].get(word) or f"{word.capitalize()}."
+    reply = client.post(
+        f"{API}/text-to-speech/{plan['voice']}", params={"output_format": "mp3_44100_128"}, headers={"xi-api-key": key},
+        json={"text": f"{plan['style']} {text}", "model_id": MODEL, "seed": seed, "language_code": "en",
+              "voice_settings": {"stability": plan["stability"], "similarity_boost": 0.8}})
+    reply.raise_for_status()
+    return reply.content, int(reply.headers.get("character-cost") or 0)
+
+
+def check(client, env, word, payload):
+    heard = [scribe(client, env["ELEVENLABS_API_KEY"], payload, "en")]
+    text, score = azure(client, env["AZURE_SPEECH_KEY"], env["AZURE_SPEECH_REGION"], payload, "en", word)
+    return {"heard": [*heard, text], "score": score}
+
+
+def passes(word, result):
+    accepted = {word} | SAME_SOUND.get(word, set())
+    matches = [plain(text) in accepted for text in result["heard"]]
+    return all(matches) or any(matches) and (result["score"] or 0) >= PASSING_SCORE
+
+
+def take(client, env, plan, folder, word):
+    """Return (path, check, credits). The first take that passes wins; otherwise the best score stays."""
+    note = folder / f"{word}.json"
+    existing = next((path for path in (folder / f"{word}.mp3", folder / f"{word}.wav") if path.exists()), None)
+    if existing and note.exists():
+        return existing, json.loads(note.read_text(encoding="utf-8")), 0
+    if word in plan["approved_takes"] and not existing:
+        raise SystemExit(f"The approved take of {word!r} is missing from {folder}.")
+    credits = 0
+    if existing:
+        result = {"seed": None, **check(client, env, word, existing.read_bytes())}
+    else:
+        best = None
+        for seed in SEEDS:
+            payload, cost = record(client, env["ELEVENLABS_API_KEY"], plan, word, seed)
+            credits += cost
+            result = {"seed": seed, **check(client, env, word, payload)}
+            if best is None or passes(word, result) or (result["score"] or 0) > (best[1]["score"] or 0):
+                best = (payload, result)
+            if passes(word, result):
+                break
+        existing, result = folder / f"{word}.mp3", best[1]
+        existing.write_bytes(best[0])
+    note.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+    return existing, result, credits
+
+
+def table(words):
+    rows = "\n".join(f"  {json.dumps(word)}: require('../assets/word-audio/en-{word}-v1.mp3')," for word in words)
+    return f"""// Written by scripts/build_word_audio.py from scripts/word_audio.json. Do not edit by hand.
+import type {{ AudioSource }} from 'expo-audio';
+
+/** One recording per English word, always the same voice (user decision 2026-12-29). */
+export const WORD_AUDIO: Readonly<Record<string, AudioSource>> = {{
+{rows}
+}};
+"""
+
+
+def meanings(plan):
+    rows = "\n".join(f"  {json.dumps(word)}: {json.dumps(spanish, ensure_ascii=False)}," for word, spanish in plan["words"].items())
+    lessons = "\n".join(f"  {json.dumps(lesson)}," for lesson in plan["lessons"])
+    return f"""// Written by scripts/build_word_audio.py from scripts/word_audio.json. Do not edit by hand.
+
+/** Every Spanish form a word takes; wordTaps.ts picks the one the card's own translation uses. */
+export const WORD_SPANISH: Readonly<Record<string, readonly string[]>> = {{
+{rows}
+}};
+
+/** Lessons whose words can be tapped: English A1 Unit 1 pilot (user decision 2026-12-29). */
+export const WORD_TAP_LESSONS: ReadonlySet<string> = new Set([
+{lessons}
+]);
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--takes", type=Path, required=True)
+    parser.add_argument("--env", type=Path, default=ROOT / "backend" / ".env")
+    args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+    import httpx
+    import imageio_ffmpeg
+
+    env = dict(re.findall(r"^([A-Z_]+)=[\"']?(.*?)[\"']?\s*$", args.env.read_text(encoding="utf-8"), re.M))
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    words = list(plan["words"])
+    args.takes.mkdir(parents=True, exist_ok=True)
+    with httpx.Client(timeout=60) as client, ThreadPoolExecutor(4) as pool:  # the plan allows five requests at once
+        results = list(pool.map(lambda word: take(client, env, plan, args.takes, word), words))
+    CLIPS.mkdir(parents=True, exist_ok=True)
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(lambda pair: level(ffmpeg, pair[1][0], CLIPS / f"en-{pair[0]}-v1.mp3"), zip(words, results)))
+    TABLE.write_text(table(words), encoding="utf-8", newline="\n")
+    MEANINGS.write_text(meanings(plan), encoding="utf-8", newline="\n")
+    CHECKS.write_text(json.dumps({word: result for word, (_, result, _) in zip(words, results)},
+                                 ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    for word, (_, result, _) in zip(words, results):
+        approved = " (approved by ear)" if word in plan["approved_takes"] else ""
+        print(f"{'ok   ' if passes(word, result) else 'CHECK'} {word}: heard {result['heard']}, score {result['score']}, take {result['seed']}{approved}")
+    print(f"{sum(credits for *_, credits in results)} credits used now")
+
+
+if __name__ == "__main__":
+    main()

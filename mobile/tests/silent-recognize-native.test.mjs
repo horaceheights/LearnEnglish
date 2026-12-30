@@ -26,7 +26,7 @@ export function Header({ currentCard, result, viewport, styles, showSentenceTran
   const isPortrait = height >= width;
   const isMissionGameCard = false, isSentenceCard = false, isCompletedSectionPicker = false;
   const lesson = { id: 'fixture' };
-  const lang = 'es';
+  const lang = 'es', sentenceWordsTappable = false, SentenceTranslateIcon = () => null;
   const useCompactRecognizeInstruction = usesCompactRecognizeInstruction(currentCard.stage, currentCard.prompt);
   const useCompactHeaderInstruction = useCompactRecognizeInstruction;
   const useCompactListenInstruction = false, useCompactSpeakInstruction = false;
