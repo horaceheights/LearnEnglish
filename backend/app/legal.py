@@ -21,10 +21,10 @@ def _support_contact(lang: str = "es") -> str:
 def _page(title: str, body: str, lang: str = "es", path: str = "") -> str:
     if lang == "en":
         switch = f'<a href="{path}">Español</a>'
-        updated = "Last updated: 8 December 2026"
+        updated = "Last updated: 30 December 2026"
     else:
         switch = f'<a href="{path}?lang=en">English</a>'
-        updated = "Última actualización: 8 de diciembre de 2026"
+        updated = "Última actualización: 30 de diciembre de 2026"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -67,6 +67,7 @@ def _privacy_policy_en() -> str:
   <li><strong>Learning activity:</strong> lessons visited, answers, attempts, results, progress and activity dates.</li>
   <li><strong>Pronunciation:</strong> voice recordings you choose to send to receive an assessment.</li>
   <li><strong>Optional feedback:</strong> answers to lesson surveys and the text you confirm after dictating a comment.</li>
+  <li><strong>Practice reminders, only if you turn them on:</strong> your phone's notification identifier, the days and time you choose, your time zone, the languages of the course and when you last opened the app.</li>
   <li><strong>Technical data:</strong> app version, device type, operating system, technical identifiers, crashes, performance and diagnostics.</li>
 </ul>
 
@@ -82,6 +83,9 @@ def _privacy_policy_en() -> str:
 <h2>Providers</h2>
 <p>The AI Tutor is optional. When you open it or send a question, we share the card's context and the necessary conversation with OpenRouter and the model provider to prepare the explanation. When you use its microphone, we send the recording to be transcribed; you can edit the text before sending it as a question. If you ask to hear an explanation, we send that text to the voice provider. We do not send your name, email or account identifier to the tutor, and we do not save these conversations or recordings in the progress database. They are kept temporarily on the device during the activity; providers may keep records under their own policies. Avoid including personal information in your questions.</p>
 <p>We use providers that process information on Neoglot's behalf, including Clerk for accounts and sign-in, Render for infrastructure and database, Microsoft Azure Speech for pronunciation, ElevenLabs and Simli for the conversation with Neo, Sentry for diagnostics and performance, and Expo/EAS to build and distribute the app and its updates. Each provider may keep technical data under its own policies and security obligations.</p>
+
+<h2>Practice reminders</h2>
+<p>Reminders are optional. To deliver them, we send your phone's notification identifier and the reminder text to Expo, which passes them to Google (Android) or Apple (iPhone). The text names the language you study and may mention your daily goal; it does not include your name, email or progress. We remove this data when you turn reminders off, sign out or delete your profile, and after 60 days without opening the app. If your phone has no connection at that moment, we remove it when it reconnects.</p>
 
 <h2>Optional review with Liam</h2>
 <p>When you start the review, we share the lesson content and the necessary exchange with OpenRouter and the model provider. The recordings you send to be transcribed and the replies that are turned into speech are processed through OpenRouter and its model providers. You can review the transcription before sending it. The feedback is based on the text; it does not grade your pronunciation or change your progress. Neoglot does not save these exchanges or recordings in its progress database; providers may keep records under their own policies. Avoid including personal data.</p>
@@ -130,6 +134,7 @@ def privacy_policy_html(lang: str | None = None) -> str:
   <li><strong>Actividad de aprendizaje:</strong> lecciones visitadas, respuestas, intentos, resultados, progreso y fechas de actividad.</li>
   <li><strong>Pronunciación:</strong> grabaciones de voz que decides enviar para recibir una evaluación.</li>
   <li><strong>Comentarios opcionales:</strong> respuestas a encuestas de la lección y el texto que confirmas después de dictar un comentario.</li>
+  <li><strong>Recordatorios de práctica, solo si los activas:</strong> el identificador de notificaciones de tu teléfono, los días y la hora que eliges, tu zona horaria, los idiomas del curso y cuándo abriste la aplicación por última vez.</li>
   <li><strong>Datos técnicos:</strong> versión de la aplicación, tipo de dispositivo, sistema operativo, identificadores técnicos, fallos, rendimiento y diagnóstico.</li>
 </ul>
 
@@ -145,6 +150,9 @@ def privacy_policy_html(lang: str | None = None) -> str:
 <h2>Proveedores</h2>
 <p>El Tutor IA es opcional. Al abrirlo o enviar una pregunta, compartimos el contexto de la tarjeta y la conversación necesaria con OpenRouter y el proveedor del modelo para preparar la explicación. Al usar su micrófono, enviamos la grabación para transcribirla; puedes editar el texto antes de enviarlo como pregunta. Si pides escuchar una explicación, enviamos ese texto al proveedor de voz. No enviamos tu nombre, correo o identificador de cuenta al tutor, ni guardamos estas conversaciones o grabaciones en la base de datos de progreso. Se mantienen temporalmente en el dispositivo durante la actividad; los proveedores pueden conservar registros según sus políticas. Evita incluir información personal en tus preguntas.</p>
 <p>Utilizamos proveedores que procesan información por cuenta de Neoglot, incluidos Clerk para cuentas y acceso, Render para infraestructura y base de datos, Microsoft Azure Speech para pronunciación, ElevenLabs y Simli para la conversación con Neo, Sentry para diagnóstico y rendimiento, y Expo/EAS para crear y distribuir la aplicación y sus actualizaciones. Cada proveedor puede conservar datos técnicos conforme a sus propias políticas y obligaciones de seguridad.</p>
+
+<h2>Recordatorios de práctica</h2>
+<p>Los recordatorios son opcionales. Para entregarlos, enviamos el identificador de notificaciones de tu teléfono y el texto del recordatorio a Expo, que los pasa a Google (Android) o a Apple (iPhone). El texto nombra el idioma que estudias y puede mencionar tu meta diaria; no incluye tu nombre, correo ni progreso. Eliminamos estos datos cuando desactivas los recordatorios, cierras sesión o eliminas tu perfil, y después de 60 días sin abrir la aplicación. Si tu teléfono no tiene conexión en ese momento, los eliminamos cuando se vuelva a conectar.</p>
 
 <h2>Repaso opcional con Liam</h2>
 <p>Al iniciar el repaso, compartimos el contenido de la lección y el intercambio necesario con OpenRouter y el proveedor del modelo. Las grabaciones que envías para transcribir y las respuestas que se convierten en voz se procesan a través de OpenRouter y sus proveedores de modelos. Puedes revisar la transcripción antes de enviarla. El feedback se basa en el texto, no califica tu pronunciación ni cambia tu progreso. Neoglot no guarda estos intercambios ni grabaciones en su base de datos de progreso; los proveedores pueden conservar registros conforme a sus políticas. Evita incluir datos personales.</p>
@@ -198,6 +206,7 @@ def _account_deletion_en() -> str:
   <li>The progress, visits and results of the lessons.</li>
   <li>The attempts and answers recorded for that profile.</li>
   <li>The survey answers and comments associated with the profile.</li>
+  <li>The practice reminder settings and notification identifiers.</li>
 </ul>
 
 <h2>Information that is not part of the profile</h2>
@@ -237,6 +246,7 @@ def account_deletion_html(lang: str | None = None) -> str:
   <li>El progreso, las visitas y resultados de las lecciones.</li>
   <li>Los intentos y respuestas registrados para ese perfil.</li>
   <li>Las respuestas y comentarios de encuestas asociados al perfil.</li>
+  <li>La configuración de los recordatorios de práctica y los identificadores de notificaciones.</li>
 </ul>
 
 <h2>Información que no forma parte del perfil</h2>

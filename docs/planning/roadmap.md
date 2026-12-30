@@ -171,7 +171,8 @@ Ranked after the open A1/A1+ phone tests unless the user re-ranks.
 - [~] Phase 4: per-course content download from the R2 bucket (plan approved 2026-11-29: `docs/planning/multilingual-phase-4-plan.md`; Wi-Fi only, first unit bundled)
 - [~] Phase 5: fill pairs one at a time, starting with German for Spanish speakers, each with a native check (plan: `docs/planning/multilingual-phase-5-plan.md`; translation pipeline + German Units 1–7 Spanish draft 2026-11-30, awaiting native check)
 - [ ] Phase 6: French course `fr-a1`
-- [~] Practice reminders, ahead of phase 7 (user decision 2026-12-23; plan: `docs/planning/practice-reminders-plan.md`; built for app version 1.10.0, awaiting merge, native build and phone test)
+- [~] Practice reminders, ahead of phase 7 (user decision 2026-12-23; plan: `docs/planning/practice-reminders-plan.md`; built for app version 1.10.0, in Preview; the phone test showed late delivery)
+- [~] Practice reminders sent from the server, so they arrive with the app closed (approved 2026-12-30; plan: `docs/planning/server-reminders-plan.md`; server part built with sending off, app 1.11.0 next)
 - [ ] Phase 7: one native build with per-language payments (rebrand to Neoglot done 2026-11-29; the phone shows the new app name from this build)
 
 ---

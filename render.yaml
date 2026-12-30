@@ -33,6 +33,9 @@ services:
         value: https://learn-english-orcin.vercel.app,https://learn-english-horaio-gutierrezs-projects.vercel.app,https://learn-english-git-main-horaio-gutierrezs-projects.vercel.app
       - key: DATABASE_URL
         sync: false
+      # Empty sends no reminders; see docs/operations/server-reminders.md.
+      - key: REMINDER_PUSH_ACCOUNTS
+        sync: false
       - key: SENTRY_DSN
         sync: false
       - key: SENTRY_TRACES_SAMPLE_RATE
