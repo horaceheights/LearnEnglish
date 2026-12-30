@@ -36,6 +36,7 @@ import { colors, radii, spacing, typography } from '../theme';
 import type { LearnerProfile } from '../types';
 import { AppText, Button, Card, Choice, IconButton, LanguageThemeProvider, useLanguageTheme } from '../ui';
 import { ui, type UiLanguage } from '../uiText';
+import { WELCOME_COPY, welcomeLanguage } from '../welcomeVideo';
 
 type Props = {
   profile: LearnerProfile;
@@ -45,6 +46,8 @@ type Props = {
   onSaveLanguages: (profile: LearnerProfile) => Promise<void>;
   /** Practice reminders on this phone; null on a build without notifications. */
   reminders: PracticeReminders | null;
+  /** Plays Neo's welcome video again; absent for a help language without a recording. */
+  onWatchWelcome?: () => void;
   onCancel: () => void;
   onSaved: (profile: LearnerProfile) => void;
   onDeleted: () => void;
@@ -53,7 +56,8 @@ type Props = {
 const OFFERS = languageOffers(courseCatalogs as CourseIndexEntry[]);
 const DAY_CHOICES = [1, 2, 3, 4, 5, 6, 7];
 
-export function ProfileScreen({ profile, lang, onSaveLanguages, reminders, onCancel, onSaved, onDeleted }: Props) {
+export function ProfileScreen({ profile, lang, onSaveLanguages, reminders, onWatchWelcome, onCancel, onSaved, onDeleted }: Props) {
+  const welcome = welcomeLanguage(lang);
   const [editingLanguage, setEditingLanguage] = useState<LearnerLanguage | null>(null);
   const [isSavingLanguage, setIsSavingLanguage] = useState(false);
   const [languageError, setLanguageError] = useState('');
@@ -260,6 +264,15 @@ export function ProfileScreen({ profile, lang, onSaveLanguages, reminders, onCan
                   </View>
                   <Switch accessibilityLabel={ui(lang, 'Dictado al final de la lección')} onValueChange={toggleDictation}
                     thumbColor={colors.surface.card} trackColor={{ false: colors.line.strong, true: colors.teal[600] }} value={dictationOn} />
+                </Card>
+              ) : null}
+              {onWatchWelcome && welcome ? (
+                <Card style={styles.dictation}>
+                  <View style={styles.dictationCopy}>
+                    <AppText variant="bodyStrong">{WELCOME_COPY[welcome].card[0]}</AppText>
+                    <AppText color={colors.ink.secondary} variant="caption">{WELCOME_COPY[welcome].card[1]}</AppText>
+                  </View>
+                  <Button label={WELCOME_COPY[welcome].watch} onPress={onWatchWelcome} variant="tonal" />
                 </Card>
               ) : null}
               <View style={styles.actions}>

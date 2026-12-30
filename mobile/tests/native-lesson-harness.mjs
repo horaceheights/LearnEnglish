@@ -61,7 +61,7 @@ export function lessonHarness(viewport, options = {}) {
       if (id === 'expo-haptics') return { impactAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } };
       if (id === 'expo-linear-gradient') return { LinearGradient: 'View' };
       if (id === '@expo/vector-icons/Ionicons') return { default: p => element('View', { style: { width: p.size, height: p.size } }) };
-      if (/\.(wav|mp3|webp|png)$/.test(id)) return id;
+      if (/\.(wav|mp3|mp4|webp|png)$/.test(id)) return id;
       if (id === 'expo-file-system') return { File: class {} };
       if (id === 'expo-audio') return { RecordingPresets: { HIGH_QUALITY: {} },
         createAudioPlayer: () => { stats.audioPlayers++; return {}; }, createAudioPlaylist: () => ({}), useAudioPlaylistStatus: () => ({}),
