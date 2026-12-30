@@ -54,6 +54,11 @@ import { LessonMediaFrame } from './LessonMediaFrame';
 import { OptionMediaImage } from './OptionMediaImage';
 import { MissionVoicePresentation, type MissionVoiceStage } from './MissionVoicePresentation';
 import { missionAnswerSegments } from '../missionVoiceAnswer';
+import { alignedWordScores, WORD_GOOD_SCORE, wordsToRepeat } from '../missedWords';
+import { WORD_AUDIO } from '../wordAudio';
+import { wordTapParts, type WordTapPart } from '../wordTaps';
+import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
+import { SentenceTranslateIcon, tappableWords, useWordTaps, type WordTap } from './WordTaps';
 import {
   addSpeechListener,
   nativeStreamingAvailable,
@@ -73,6 +78,8 @@ type Props = {
   audioTurns?: CourseAudioTurnPlayback[] | null;
   audioVoice: CourseAudioVoice;
   phrase: string;
+  /** The sentence in the help language, shown by the icon below it. */
+  translation?: string;
   imageHeight: number;
   compactLandscape?: boolean;
   imageLabel?: string;
@@ -96,6 +103,8 @@ type Props = {
   onUnavailable: () => void;
 };
 
+/** The missed words of one sentence, practiced alone one after another (user decision 2026-12-29). */
+type WordFocus = { sentence: string; indexes: number[]; at: number; missed: boolean };
 type Phase = 'model' | 'ready' | 'listening' | 'checking' | 'retry' | 'success' | 'permission';
 const MAX_AUTOMATIC_ATTEMPTS = 2;
 const GRADING_REVIEW_MS = 3000;
@@ -109,6 +118,9 @@ const NATIVE_CAPTURE_STOP_TIMEOUT_MESSAGE = 'Native pronunciation capture did no
 const SUCCESS_ADVANCE_WATCHDOG_MS = 8000;
 // media-contract-ignore-end: pronunciation-success-watchdog
 const NO_SPEECH_LISTEN_MS = 3000;
+// A single word needs a moment longer: the learner first finds it in the sentence.
+const WORD_LISTEN_MS = 5000;
+const MICROPHONE_CLOSE_LIMIT_MS = 1500;
 const IOS_SPEECH_END_SILENCE_MS = 1200;
 const MAX_NO_SPEECH_ROUNDS = 3;
 const NO_SPEECH_REPLAY_DELAY_MS = 900;
@@ -258,8 +270,9 @@ export function PronunciationPractice({
   audioProvider,
   audioTurns = null,
   audioVoice,
-  phrase,
-  imageHeight,
+  phrase: sentence,
+  translation = '',
+  imageHeight: cardImageHeight,
   compactLandscape = false,
   imageLabel,
   imageUrl,
@@ -281,8 +294,22 @@ export function PronunciationPractice({
   onUnavailable,
 }: Props) {
   const lang = useUiLanguage();
+  const wordTaps = useWordTaps();
+  const wordsCanRepeat = Boolean(wordTaps);
+  const stopTappedWord = wordTaps?.stopSound;
+  const sentenceTranslation = useManualSentenceTranslation(sentence);
+  const [focusState, setFocusState] = useState<WordFocus | null>(null);
+  const focus = focusState?.sentence === sentence ? focusState : null;
+  // Everything below plays, records and grades `phrase`: the whole sentence, or only the missed word.
+  const phrase = focus ? speechTokens(sentence)[focus.indexes[focus.at]] : sentence;
+  const listenMs = focus ? WORD_LISTEN_MS : NO_SPEECH_LISTEN_MS;
   const { height: viewportHeight, width: viewportWidth } = useWindowDimensions();
   const missionVoiceGate = presentation === 'mission-voice-gate';
+  // The translate icon, or the big word and its speaker, take their row from the 3:2 photo: this page does not
+  // scroll, so the card may not grow.
+  const imageHeight = wordTaps && !missionVoiceGate && !compactLandscape
+    ? Math.max(68, Math.min(cardImageHeight, (viewportWidth - 40) / 1.5) - (focus ? 64 : 42))
+    : cardImageHeight;
   const reduceMotion = useReducedMotion();
   const practiceVideoPlayer = useVideoPlayer(
     videoName ? { uri: lessonVideoUrl(videoName), useCaching: true } : null,
@@ -401,18 +428,23 @@ export function PronunciationPractice({
     [recognizedSyllableKeys],
   );
   const finalWordFeedback = useMemo(() => {
-    const wordScores = result?.text_score?.word_score_list ?? [];
+    const wordScores = alignedWordScores(phrase, result);
+    const unscored = !result?.text_score?.word_score_list?.length;
     return expectedTokens.map((token, index) => {
       const wordResult = wordScores[index];
       const errorType = wordResult?.error_type?.toLowerCase();
       const good = errorType === 'omission'
         ? false
         : typeof wordResult?.quality_score === 'number'
-          ? wordResult.quality_score >= 65
-          : wordScores.length === 0 && passed;
+          ? wordResult.quality_score >= WORD_GOOD_SCORE
+          : unscored && passed;
       return { good, token };
     });
-  }, [expectedTokens, passed, result]);
+  }, [expectedTokens, passed, phrase, result]);
+  const repeatNext = useMemo(
+    () => (result && !focus && wordsCanRepeat ? wordsToRepeat(sentence, result, passed) : []),
+    [focus, passed, result, sentence, wordsCanRepeat],
+  );
   const listeningMascotWidth = 94;
   const listeningMascotHeight = 104;
   const isLandscape = viewportWidth > viewportHeight;
@@ -630,10 +662,11 @@ export function PronunciationPractice({
     gradedAdvanceHandled.current = false;
     successChimePlayed.current = false;
     setContinueAfterCoaching(false);
+    stopTappedWord?.();
     setNoSpeechFailure(false);
     setServiceUnavailable(false);
     setPhase('model');
-    setMessage(missionVoiceGate ? ui(lang, 'Escucha la pregunta.') : attemptRef.current ? ui(lang, 'Escucha otra vez…') : ui(lang, 'Escucha la frase.'));
+    setMessage(focus ? ui(lang, 'Escucha la palabra…') : missionVoiceGate ? ui(lang, 'Escucha la pregunta.') : attemptRef.current ? ui(lang, 'Escucha otra vez…') : ui(lang, 'Escucha la frase.'));
     heardSpeech.current = false;
     silenceStartedAt.current = null;
     captureFinishing.current = false;
@@ -659,10 +692,10 @@ export function PronunciationPractice({
         playsInSilentMode: true,
       });
       if (!isCurrentRun(runId)) return;
-      if (missionVoiceGate && audioTurns?.length !== 1) {
+      if (!focus && missionVoiceGate && audioTurns?.length !== 1) {
         throw new Error('Mission recall requires exactly one question turn; never fall back to the grading answer.');
       }
-      if (audioTurns?.length) {
+      if (!focus && audioTurns?.length) {
         const nextPlaylist = createAudioPlaylist({
           loop: 'none',
           sources: audioTurns.map(({ asset }) => lessonAudioAssetSource(asset)),
@@ -700,11 +733,11 @@ export function PronunciationPractice({
       setModelSequenceActive(false);
       setActiveModelTurnImageUrl(null);
       const modelAssetId = courseAudioAssetIdFromVoice(audioVoice);
-      if (audioProvider !== 'persistent-asset' || !modelAssetId) {
+      if (!focus && (audioProvider !== 'persistent-asset' || !modelAssetId)) {
         throw new Error('Pronunciation audio requires an exact immutable persistent asset.');
       }
       const nextPlayer = createAudioPlayer(
-        lessonAudioSourceById(modelAssetId),
+        focus ? WORD_AUDIO[phrase] : lessonAudioSourceById(modelAssetId!),
         { keepAudioSessionActive: true },
       );
       if (!isCurrentRun(runId)) {
@@ -739,8 +772,11 @@ export function PronunciationPractice({
       });
       showUnavailableState(ui(lang, 'No pudimos reproducir la frase. Revisa tu conexión e inténtalo otra vez.'));
     }
-  }, [audioProvider, audioTurns, audioVoice, discardNativeRecording, isAppActive, isCurrentRun, isOffline, missionVoiceGate, offlinePracticeEnabled, pauseForInterruption, phrase, resetVoiceEvidence, showUnavailableState]);
+  }, [audioProvider, audioTurns, audioVoice, discardNativeRecording, focus, isAppActive, isCurrentRun, isOffline, missionVoiceGate, offlinePracticeEnabled, pauseForInterruption, phrase, resetVoiceEvidence, showUnavailableState, stopTappedWord]);
   const playModelEvent = useEffectEvent(playModel);
+  useEffect(() => {
+    if (focusState) void playModelEvent(runIdRef.current);
+  }, [focusState]);
   const headerReplayAvailable = autoplayReady && isAppActive
     && (!isOffline || offlinePracticeEnabled)
     && phase !== 'ready'
@@ -858,15 +894,38 @@ export function PronunciationPractice({
     feedbackMessage: string,
     recordingUri: string,
     runId: number,
+    gradedResult: PronunciationResult,
   ) => {
     if (!isCurrentRun(runId)) return;
     const reviewStartedAt = Date.now();
     attemptPlaybackProgress.current = { position: 0, progressedAt: reviewStartedAt };
     let shouldAdvance = accepted;
-    const passedOnFirstTry = accepted && attemptRef.current === 0;
+    let cardAccepted = accepted;
+    let nextFocus: WordFocus | null = null;
+    const passedOnFirstTry = accepted && !focus && attemptRef.current === 0;
+    const repeat = focus || !wordsCanRepeat ? [] : wordsToRepeat(phrase, gradedResult, accepted);
     setReviewingRecording(true);
 
-    if (accepted) {
+    if (focus) {
+      // One try per word: right or wrong, the lesson goes on.
+      const missed = focus.missed || !accepted;
+      const more = focus.at + 1 < focus.indexes.length;
+      if (more) nextFocus = { ...focus, at: focus.at + 1, missed };
+      shouldAdvance = !more;
+      cardAccepted = !missed;
+      if (!more && missed) setContinueAfterCoaching(true);
+      // Only the last word finishes the card; until then no success timer may run.
+      setPhase(more ? 'retry' : 'success');
+      setMessage(accepted ? ui(lang, '¡Muy bien!') : ui(lang, 'Seguimos practicando.'));
+    } else if (repeat.length) {
+      attemptRef.current += 1;
+      setAttempt(attemptRef.current);
+      shouldAdvance = false;
+      nextFocus = { sentence, indexes: repeat, at: 0, missed: false };
+      setPhase('retry');
+      setMessage(repeat.length === 1 ? ui(lang, 'Vamos a repetir solo esa palabra.') : ui(lang, 'Vamos a repetir solo esas palabras.'));
+      addDiagnosticBreadcrumb('pronunciation_word_repeat', { accepted, words: repeat.length });
+    } else if (accepted) {
       setPhase('success');
       setMessage(feedbackMessage);
     } else {
@@ -892,13 +951,16 @@ export function PronunciationPractice({
 
     setReviewingRecording(false);
     if (gradedAdvanceHandled.current) return;
-    if (shouldAdvance) {
+    if (nextFocus) {
+      noSpeechRound.current = 0;
+      setFocusState(nextFocus);
+    } else if (shouldAdvance) {
       gradedAdvanceHandled.current = true;
-      onPassed(passedOnFirstTry, accepted);
+      onPassed(passedOnFirstTry, cardAccepted);
     } else {
       await playModel(runId);
     }
-  }, [isCurrentRun, onPassed, playAttemptRecording, playModel]);
+  }, [focus, isCurrentRun, lang, onPassed, phrase, playAttemptRecording, playModel, sentence, wordsCanRepeat]);
 
   const handleNoSpeech = useCallback((runId = runIdRef.current) => {
     if (!isCurrentRun(runId)) return;
@@ -907,12 +969,24 @@ export function PronunciationPractice({
     setPhase('retry');
     setMessage(ui(lang, 'No puedo escucharte.'));
     if (noSpeechRound.current >= MAX_NO_SPEECH_ROUNDS) {
+      if (focus) {
+        // A very short word such as "a" may never be heard; it must not stop the lesson.
+        noSpeechRound.current = 0;
+        if (focus.at + 1 < focus.indexes.length) {
+          setFocusState({ ...focus, at: focus.at + 1, missed: true });
+          return;
+        }
+        setContinueAfterCoaching(true);
+        setPhase('success');
+        setMessage(ui(lang, 'Seguimos practicando.'));
+        return;
+      }
       setNoSpeechFailure(true);
       return;
     }
     setNoSpeechFailure(false);
     retryTimer.current = setTimeout(() => playModel(runId), NO_SPEECH_REPLAY_DELAY_MS);
-  }, [isCurrentRun, playModel]);
+  }, [focus, isCurrentRun, lang, playModel]);
 
   const evaluateResult = useCallback((nextResult: PronunciationResult) => {
     const nextInterpreted = nextResult.feature_flags?.pedagogicalScoring === false
@@ -1044,6 +1118,7 @@ export function PronunciationPractice({
         nextResult.feedback?.messages[spanishOrEnglish(lang)] ?? (accepted ? ui(lang, 'Muy bien.') : ui(lang, 'Inténtalo otra vez.')),
         recordingUri,
         runId,
+        nextResult,
       );
     } catch (scoreError) {
       if (!isCurrentRun(runId)) return;
@@ -1200,6 +1275,7 @@ export function PronunciationPractice({
         nextResult.feedback?.messages[spanishOrEnglish(lang)] ?? (accepted ? ui(lang, 'Muy bien.') : ui(lang, 'Inténtalo otra vez.')),
         recordingUri,
         runId,
+        nextResult,
       );
     } catch (scoreError) {
       if (!isCurrentRun(runId)) return;
@@ -1318,7 +1394,7 @@ export function PronunciationPractice({
         setLiveLevel(0);
         setRecognizedSyllableKeys([]);
         setPhase('listening');
-        setMessage(ui(lang, 'Ahora tú…'));
+        setMessage(focus ? ui(lang, 'Ahora solo esta palabra') : ui(lang, 'Ahora tú…'));
         await startNativeSpeech({
           locale: speechLocaleForLevel(level) ?? streamingToken.locale,
           referenceText: phrase,
@@ -1328,7 +1404,7 @@ export function PronunciationPractice({
       } else {
         recorder.record();
         setPhase('listening');
-        setMessage(ui(lang, 'Ahora tú…'));
+        setMessage(focus ? ui(lang, 'Ahora solo esta palabra') : ui(lang, 'Ahora tú…'));
       }
       setDiagnosticOperation('pronunciation_recording');
       addDiagnosticBreadcrumb('pronunciation_recording_started', {
@@ -1348,7 +1424,7 @@ export function PronunciationPractice({
         scheduleRetry(ui(lang, 'No pudimos abrir el micrófono.'), runId);
       }
     }
-  }, [discardNativeRecording, isAppActive, isCurrentRun, isOffline, modelPlayer, offlinePracticeEnabled, pauseForInterruption, phrase, playReadyCueAndWait, recorder, resetVoiceEvidence, scheduleRetry, showUnavailableState]);
+  }, [discardNativeRecording, focus, isAppActive, isCurrentRun, isOffline, modelPlayer, offlinePracticeEnabled, pauseForInterruption, phrase, playReadyCueAndWait, recorder, resetVoiceEvidence, scheduleRetry, showUnavailableState]);
 
   useEffect(() => {
     if (!nativeStreamingAvailable) return undefined;
@@ -1542,7 +1618,7 @@ export function PronunciationPractice({
       const now = Date.now();
       const elapsed = now - streamingStartedAt.current;
       if (!heardSpeech.current) {
-        if (elapsed >= NO_SPEECH_LISTEN_MS) {
+        if (elapsed >= listenMs) {
           void finishNativeCapture('no-speech');
         }
         return;
@@ -1563,7 +1639,7 @@ export function PronunciationPractice({
       }
     }, 100);
     return () => clearInterval(timer);
-  }, [expectedTokens.length, finishNativeCapture, phase, voiceEvidence]);
+  }, [expectedTokens.length, finishNativeCapture, listenMs, phase, voiceEvidence]);
 
   useEffect(() => {
     if (!statusIsAnimated) {
@@ -1789,7 +1865,7 @@ export function PronunciationPractice({
       if (streamingCapture.current) void discardNativeRecording();
       streamingCapture.current = false;
     };
-  }, [autoplayReady, discardNativeRecording, phrase]);
+  }, [autoplayReady, discardNativeRecording, sentence]);
 
   useEffect(() => {
     if (!modelSequenceActive || !audioTurns?.length) return;
@@ -1862,13 +1938,14 @@ export function PronunciationPractice({
       }
     }
     if (!heardSpeech.current) {
-      if (elapsed >= NO_SPEECH_LISTEN_MS) void finishCapture(false);
+      if (elapsed >= listenMs) void finishCapture(false);
       return;
     }
     const maximumMs = Math.min(Math.max(phrase.length * 260, 8000), 15_000);
     if (elapsed >= maximumMs) void finishCapture(true);
   }, [
     finishCapture,
+    listenMs,
     phase,
     phrase.length,
     recordActiveVoiceSample,
@@ -1942,6 +2019,58 @@ export function PronunciationPractice({
     }, GRADING_REVIEW_MS);
     return () => clearTimeout(timer);
   }, [continueAfterCoaching, onPassed, passed, phase, reviewingRecording]);
+
+  const startListeningEvent = useEffectEvent(startListening);
+  // Hearing a word again never uses a try: the microphone closes, the word plays, and the step starts over.
+  const interruptStep = () => {
+    runIdRef.current += 1;
+    [retryTimer, modelLoadTimer, phraseCompleteTimer].forEach((timer) => {
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = null;
+    });
+    const closing = streamingCapture.current ? discardNativeRecording() : discardLocalRecording();
+    streamingCapture.current = false;
+    captureFinishing.current = false;
+    modelWasPlaying.current = false;
+    stopTransientPlayback();
+    setLiveLevel(0);
+    setRecognizedSyllableKeys([]);
+    setPhase('model');
+    setMessage(ui(lang, 'Escucha la palabra…'));
+    return {
+      runId: runIdRef.current,
+      closed: withTimeout(closing, MICROPHONE_CLOSE_LIMIT_MS, 'The microphone is still closing.').catch(() => undefined),
+    };
+  };
+  const wordsLocked = phase === 'checking' || phase === 'success' || phase === 'permission' || reviewingRecording;
+  const hearWord = (_part: WordTapPart, tap: WordTap) => {
+    if (!wordTaps || wordsLocked || !isAppActive) return;
+    if (!autoplayReady || serviceUnavailable || noSpeechFailure) {
+      wordTaps.tap({ ...tap, onEnd: () => undefined });
+      return;
+    }
+    const wasListening = phase === 'listening' || phase === 'ready';
+    const { closed, runId } = interruptStep();
+    wordTaps.tap({ ...tap, ready: closed, onEnd: () => {
+      if (!isCurrentRun(runId)) return;
+      if (wasListening) void startListeningEvent();
+      else void playModelEvent(runId);
+    } });
+  };
+  const replayFocusWord = () => {
+    if (wordsLocked || !isAppActive) return;
+    noSpeechRound.current = 0;
+    wordTaps?.clear();
+    const { closed, runId } = interruptStep();
+    void closed.then(() => playModelEvent(runId));
+  };
+  const sentenceWords = useMemo(() => (wordsCanRepeat ? wordTapParts(sentence, translation) : []), [sentence, translation, wordsCanRepeat]);
+  const focusStart = focus ? sentenceWords.filter((part) => /\p{L}/u.test(part.text))[focus.indexes[focus.at]]?.start : undefined;
+  const sentenceDone = Boolean(focus && result && passed && phase === 'success' && !focus.missed && focus.at + 1 >= focus.indexes.length);
+  const phraseWords = wordTaps ? tappableWords({
+    api: wordTaps, parts: sentenceWords, surface: 'speak', lift: 16, vocabulary: focus || result ? [] : vocabulary, onWord: hearWord,
+    wordStyle: (part) => !focus ? null : sentenceDone ? styles.focusDone : part.start === focusStart ? styles.focusWord : styles.focusRest,
+  }) : vocabularyText(phrase, vocabulary, Boolean(result));
 
   const statusColor = serviceUnavailable
     ? '#9a5b12'
@@ -2043,27 +2172,32 @@ export function PronunciationPractice({
     return <MissionVoicePresentation
       successLabel={missionSuccessLabel}
       stage={missionStage}
-      imageUrl={phase === 'model' ? (audioTurns?.[0]?.turn.image_url || imageUrl || '') : imageUrl || ''}
-      clockCues={phase === 'model' ? audioTurns?.[0]?.turn.clock_cues : clockCues}
-      answer={phase === 'model' ? null : missionAnswerSegments(
+      imageUrl={phase === 'model' && !focus ? (audioTurns?.[0]?.turn.image_url || imageUrl || '') : imageUrl || ''}
+      clockCues={phase === 'model' && !focus ? audioTurns?.[0]?.turn.clock_cues : clockCues}
+      focusWord={focus ? phrase : null}
+      answer={focus ? sentenceWords.map((part) => ({ text: part.text,
+        state: sentenceDone ? 'good' as const : part.start === focusStart ? 'weak' as const : 'plain' as const }))
+        : phase === 'model' ? null : missionAnswerSegments(
         phrase,
         expectedSyllables,
         recognizedSyllableKeys,
         result ? finalWordFeedback : null,
         phase === 'listening' || phase === 'checking',
       )}
-      message={phase === 'model' ? ui(lang, 'Escucha la pregunta.')
+      message={focus ? message
+        : repeatNext.length ? (repeatNext.length === 1 ? ui(lang, 'Casi. Te faltó una palabra.') : ui(lang, 'Casi. Te faltaron dos palabras.'))
+        : phase === 'model' ? ui(lang, 'Escucha la pregunta.')
         : phase === 'ready' ? ui(lang, 'Prepárate…')
         : phase === 'listening' ? ui(lang, 'Lee la frase en voz alta.')
         : result && passed ? result.feedback?.messages[spanishOrEnglish(lang)] ?? ui(lang, '¡Muy bien!')
         : message}
-      attemptLabel={attempt > 0 && phase !== 'success' ? ui(lang, 'Intento {number}', { number: attempt + 1 }) : null}
+      attemptLabel={attempt > 0 && !focus && !repeatNext.length && phase !== 'success' ? ui(lang, 'Intento {number}', { number: attempt + 1 }) : null}
       signal={signal}
       mascot={missionMascot}
-      celebrate={Boolean(result && passed)}
+      celebrate={Boolean(result && passed) && !repeatNext.length}
       successScale={successAnimation}
       reduceMotion={reduceMotion}
-      replayDisabled={phase === 'checking' || phase === 'listening' || phase === 'ready' || reviewingRecording}
+      replayDisabled={focus ? wordsLocked && phase !== 'permission' : phase === 'checking' || phase === 'listening' || phase === 'ready' || reviewingRecording}
       permissionNeeded={phase === 'permission'}
       unavailable={serviceUnavailable}
       offline={isOffline}
@@ -2075,7 +2209,8 @@ export function PronunciationPractice({
         // Like the lesson Retry: a learner-requested attempt restores the
         // automatic no-speech rounds instead of failing again at once.
         noSpeechRound.current = 0;
-        void playModel();
+        if (focus && !serviceUnavailable) replayFocusWord();
+        else void playModel();
       }}
       onContinue={onUnavailable}
     />;
@@ -2138,7 +2273,26 @@ export function PronunciationPractice({
         </View>
       ) : null}
       <View style={[styles.practiceControls, compactLandscape ? styles.practiceControlsPhoneLandscape : null]}>
-      {!(compactLandscape && result) ? (<Pressable
+      {focus ? (
+        <View style={styles.focus}>
+          <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.phrase}>{phraseWords}</Text>
+          <View style={[styles.focusBox, result ? (passed ? styles.focusBoxPassed : styles.focusBoxPractice) : null]}>
+            <Text adjustsFontSizeToFit maxFontSizeMultiplier={1.3} numberOfLines={1} style={styles.focusBig}>{phrase}</Text>
+            <Pressable
+              accessibilityLabel={ui(lang, 'Escuchar {text}', { text: phrase })}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: wordsLocked }}
+              disabled={wordsLocked}
+              onPress={replayFocusWord}
+              style={({ pressed }) => [styles.focusSpeaker, wordsLocked ? styles.focusSpeakerOff : null, pressed ? styles.retryNoSpeechPressed : null]}
+            >
+              <Ionicons color="#fff" name="volume-high" size={26} />
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
+      {!focus && !(compactLandscape && result) ? (<Pressable
+        accessible={!wordTaps}
         accessibilityHint={ui(lang, 'Reproduce nuevamente el ejemplo en inglés')}
         accessibilityLabel={ui(lang, 'Repetir audio')}
         accessibilityRole="button"
@@ -2169,7 +2323,7 @@ export function PronunciationPractice({
         ) : null}
         {phase === 'listening' ? (
           <View style={styles.liveAssessment}>
-            <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={[styles.phrase, compactLandscape && phrase.length > 90 ? styles.longPhrasePhoneLandscape : null]}>{vocabularyText(phrase, vocabulary, Boolean(result))}</Text>
+            <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={[styles.phrase, compactLandscape && phrase.length > 90 ? styles.longPhrasePhoneLandscape : null]}>{phraseWords}</Text>
             <View
               accessibilityLabel={expectedSyllables.map((syllable) => (
                 `${syllable.label}, ${recognizedSyllableKeySet.has(syllable.key) ? 'reconocida' : 'pendiente'}`
@@ -2194,8 +2348,15 @@ export function PronunciationPractice({
               })}
             </View>
           </View>
-        ) : <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={[styles.phrase, compactLandscape && phrase.length > 90 ? styles.longPhrasePhoneLandscape : null]}>{vocabularyText(phrase, vocabulary, Boolean(result))}</Text>}
+        ) : <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={[styles.phrase, compactLandscape && phrase.length > 90 ? styles.longPhrasePhoneLandscape : null]}>{phraseWords}</Text>}
       </Pressable>) : null}
+      {wordTaps && !focus && !result && translation ? (
+        <View style={styles.translationSlot}>
+          {sentenceTranslation.visible
+            ? <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.3} style={styles.translation}>{translation}</Text>
+            : <SentenceTranslateIcon onPress={() => { wordTaps.clear(); sentenceTranslation.open(); }} />}
+        </View>
+      ) : null}
       <View style={[styles.statusRow, missionVoiceGate ? styles.statusRowMission : null]}>
         {!isLandscape && !missionVoiceGate ? gradingMascot : null}
         <View style={styles.signalStack}>
@@ -2204,7 +2365,7 @@ export function PronunciationPractice({
         {!isLandscape && !missionVoiceGate ? listeningMascot : null}
         <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={[styles.message, { color: statusColor }]}>{message}</Text>
       </View>
-      {attempt > 0 && phase !== 'success' ? <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.attempt}>{ui(lang, 'Intento {number}', { number: attempt + 1 })}</Text> : null}
+      {attempt > 0 && !focus && !repeatNext.length && phase !== 'success' ? <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.attempt}>{ui(lang, 'Intento {number}', { number: attempt + 1 })}</Text> : null}
       {serviceUnavailable ? (
         <View style={styles.offlineActions}>
           <Pressable
@@ -2244,9 +2405,9 @@ export function PronunciationPractice({
           <Text maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined} style={styles.retryNoSpeechText}>{ui(lang, 'Reintentar')}</Text>
         </Pressable>
       ) : null}
-      {result ? (
+      {result && !focus ? (
         <>
-          <View style={[styles.scorePanel, passed ? styles.passedPanel : styles.practicePanel]}>
+          <View style={[styles.scorePanel, passed && !repeatNext.length ? styles.passedPanel : styles.practicePanel]}>
             <View style={styles.scoreDetails}>
               <Animated.Text
                 maxFontSizeMultiplier={compactLandscape ? 1.3 : undefined}
@@ -2255,9 +2416,11 @@ export function PronunciationPractice({
                   passed ? { transform: [{ scale: successAnimation }] } : null,
                 ]}
               >
+                {repeatNext.length ? (repeatNext.length === 1 ? ui(lang, 'Casi. Te faltó una palabra.') : ui(lang, 'Casi. Te faltaron dos palabras.')) : <>
                 {passed ? '✨ ' : ''}
                 {result.feedback?.messages[spanishOrEnglish(lang)] ?? (passed ? ui(lang, '¡Muy bien!') : ui(lang, 'Escucha e inténtalo de nuevo.'))}
                 {passed ? ' ✨' : ''}
+                </>}
               </Animated.Text>
             </View>
           </View>
@@ -2356,6 +2519,18 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
   missionGuestConfirmedText: { color: '#fff', fontSize: 10, fontWeight: '900', letterSpacing: 0.7 },
+  translationSlot: { alignItems: 'center', justifyContent: 'center', minHeight: 32 },
+  translation: { color: '#58656b', fontSize: 14, fontWeight: '700', textAlign: 'center' },
+  focus: { alignItems: 'center', gap: 6 },
+  focusRest: { color: '#64747b' },
+  focusWord: { backgroundColor: '#fff2cf', color: '#8a5b10' },
+  focusDone: { color: '#17623f' },
+  focusBox: { alignItems: 'center', backgroundColor: '#fffdf8', borderColor: '#c88b35', borderRadius: 16, borderWidth: 2, flexDirection: 'row', gap: 14, maxWidth: '100%', paddingHorizontal: 16, paddingVertical: 6 },
+  focusBoxPassed: { backgroundColor: '#dff4e7', borderColor: '#2f8f62' },
+  focusBoxPractice: { backgroundColor: '#fff2cf' },
+  focusBig: { color: '#24333a', flexShrink: 1, fontSize: 30, fontWeight: '900' },
+  focusSpeaker: { alignItems: 'center', backgroundColor: '#2f8f62', borderRadius: 26, height: 52, justifyContent: 'center', width: 52 },
+  focusSpeakerOff: { opacity: 0.45 },
   liveAssessment: { alignItems: 'center', gap: 3 },
   syllableSlots: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, justifyContent: 'center' },
   syllableSlotsPhoneLandscape: { gap: 3 },

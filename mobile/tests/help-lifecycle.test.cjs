@@ -126,7 +126,7 @@ function harness(saved = null, delayedRead = null) {
   }
   assert.match(screen, /!sectionBriefing.*!missionChapterBreak/);
   assert.match(screen, /!courseAudioPlaybackStatus.playing && !missionCuePlayerStatus.playing/);
-  assert.match(screen, /if \(helpVisibleRef.current\) \{\s*helpAdvancePendingRef.current = helpCardKey;/);
+  assert.match(screen, /if \(helpVisibleRef.current \|\| wordTaps.holdingRef.current\) \{\s*helpAdvancePendingRef.current = helpCardKey;/);
   assert.match(screen, /const handlePromptPress = useCallback\([\s\S]*openSentenceTranslation\(\)/);
   for (const file of ['../src/components/SentenceHelpOverlay.tsx', '../../frontend/components/LessonHelpPopup.js']) {
     const popup = fs.readFileSync(path.resolve(__dirname, file), 'utf8');
