@@ -174,6 +174,8 @@ export function speakerAnchor(imageUrl: string | null | undefined, role: string 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const EDGE = 2;
 const MIN_SIZE = 16;
+/** In a narrow photo pair the bubble shrinks further, because under the chin it hid the bag (2026-12-29). */
+const PAIR_MIN_SIZE = 12;
 /** Below this the sound bars get hard to read, so another place is tried before shrinking further. */
 const CLEAR_SIZE = 24;
 const BODY_ASPECT = 0.79;
@@ -185,9 +187,12 @@ const BODY_ASPECT = 0.79;
  * crown, and it shrinks before it would touch another person's head. When people stand too close
  * for any of these (Ana between her sisters), it sits under the speaker's chin with its tail up.
  * Returns null when the crown is cropped away (the centred 4:5 grid cell keeps only the middle 53%
- * of the photo's width) or when no place is free.
+ * of the photo's width) or when no place is free. `visible` is the part of the frame's width that
+ * shows when the frame itself is cropped (a photo pair); the bubble stays inside it and never
+ * goes under the chin, where it would hide the thing the line is about.
  */
-export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidth: number, frameHeight: number): BubbleLayout | null {
+export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidth: number, frameHeight: number,
+  visible: readonly [number, number] = [0, 1]): BubbleLayout | null {
   if (!anchor || !(frameWidth > 0) || !(frameHeight > 0)) return null;
   const photoHeight = Math.max(frameWidth / PHOTO_ASPECT, frameHeight);
   const photoWidth = photoHeight * PHOTO_ASPECT;
@@ -196,7 +201,10 @@ export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidt
   const x = offsetX + anchor.x * photoWidth;
   const y = offsetY + anchor.y * photoHeight;
   // A crown at the very top of the photo may sit a rounding error outside the frame.
-  if (x < 0 || x > frameWidth || y < -1 || y > frameHeight) return null;
+  const cropped = visible[0] > 0 || visible[1] < 1;
+  const minX = visible[0] * frameWidth;
+  const maxX = visible[1] * frameWidth;
+  if (x < minX || x > maxX || y < -1 || y > frameHeight) return null;
   const inFrame = (box: HeadBox) => [offsetX + box[0] * photoWidth, offsetY + box[1] * photoHeight,
     offsetX + box[2] * photoWidth, offsetY + box[3] * photoHeight];
   // A photo registered before heads were measured gets a typical head under its crown.
@@ -214,11 +222,11 @@ export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidt
     const height = Math.round(size * BODY_ASPECT);
     const pointer = Math.round(size * 0.2);
     const vertical = side === 'above' || side === 'below';
-    const left = vertical ? clamp((side === 'above' ? x : (headLeft + headRight) / 2) - size / 2, EDGE, Math.max(EDGE, frameWidth - size - EDGE))
+    const left = vertical ? clamp((side === 'above' ? x : (headLeft + headRight) / 2) - size / 2, minX + EDGE, Math.max(minX + EDGE, maxX - size - EDGE))
       : side === 'right' ? headRight + gap + pointer : headLeft - gap - pointer - size;
     const top = side === 'above' ? headTop - gap - pointer - height : side === 'below' ? headBottom + gap + pointer
       : clamp(centre - height / 2, EDGE, Math.max(EDGE, frameHeight - height - pointer - EDGE));
-    if (left < EDGE || left + size > frameWidth - EDGE || top < EDGE || top + height > frameHeight - EDGE) return null;
+    if (left < minX + EDGE || left + size > maxX - EDGE || top < EDGE || top + height > frameHeight - EDGE) return null;
     // The tail of a bubble beside the head hangs under its body, so it is kept off other heads too.
     const bottom = top + height + (vertical ? 0 : pointer);
     if (others.some(box => left < box[2] && left + size > box[0] && top < box[3] && bottom > box[1])) return null;
@@ -226,7 +234,7 @@ export function bubbleLayout(anchor: SpeakerAnchor | null | undefined, frameWidt
   };
 
   for (const [sides, from, to] of [[[...reviewed, ...beside], fullSize, CLEAR_SIZE], [['above'], fullSize, CLEAR_SIZE],
-    [[...beside, 'above'], CLEAR_SIZE, MIN_SIZE], [['below'], fullSize, MIN_SIZE]] as Array<[Array<BubbleLayout['side']>, number, number]>) {
+    [[...beside, 'above'], CLEAR_SIZE, cropped ? PAIR_MIN_SIZE : MIN_SIZE], [cropped ? [] : ['below'], fullSize, MIN_SIZE]] as Array<[Array<BubbleLayout['side']>, number, number]>) {
     for (const side of sides) for (let size = from; size >= to; size -= 2) {
       const layout = place(side, size);
       if (layout) return layout;

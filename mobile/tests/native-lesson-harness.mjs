@@ -125,6 +125,7 @@ export function lessonHarness(viewport, options = {}) {
             if (edge !== undefined) node['set' + kind[0].toUpperCase() + kind.slice(1)](edge, value);
           }
           if (['top', 'bottom', 'left', 'right'].includes(key) && typeof value === 'number') node.setPosition(Yoga['EDGE_' + key.toUpperCase()], value);
+          if (['top', 'bottom', 'left', 'right'].includes(key) && String(value).endsWith('%')) node.setPositionPercent(Yoga['EDGE_' + key.toUpperCase()], parseFloat(value));
           if (['gap', 'columnGap', 'rowGap'].includes(key)) node.setGap(Yoga[key === 'gap' ? 'GUTTER_ALL' : key === 'rowGap' ? 'GUTTER_ROW' : 'GUTTER_COLUMN'], value);
         }
         if (item.type === 'Text') node.setMeasureFunc(record.measure = (w, wm, h, hm) => {

@@ -21,6 +21,7 @@ export function OptionMediaImage({
   speakerRole,
   speaking = false,
   prohibitSign = null,
+  visible,
 }: {
   accessibilityLabel?: string;
   imageUrl: string;
@@ -33,6 +34,8 @@ export function OptionMediaImage({
   speaking?: boolean;
   /** The prohibit sign over the forbidden action, and the blink that rings with its buzzer. */
   prohibitSign?: { anchor: ProhibitAnchor; blinkKey: number } | null;
+  /** The part of the photo's width that shows, when its frame is cropped (a photo pair). */
+  visible?: readonly [number, number];
 }) {
   const source = sourceOverride ?? lessonOptionImageSource(imageUrl);
   const resolvedSource = Image.resolveAssetSource(source);
@@ -58,7 +61,7 @@ export function OptionMediaImage({
       style={[styles.fill, poster ? styles.poster : null]}
     /><TeachingClocks cues={clockCues} />
     {sourceIsThreeByTwo && prohibitSign ? <ProhibitSign anchor={prohibitSign.anchor} blinkKey={prohibitSign.blinkKey} /> : null}
-    {sourceIsThreeByTwo ? <SpeakerBubble anchor={speakerAnchor(imageUrl, speakerRole)} speaking={speaking} /> : null}</>
+    {sourceIsThreeByTwo ? <SpeakerBubble anchor={speakerAnchor(imageUrl, speakerRole)} speaking={speaking} visible={visible} /> : null}</>
   );
 }
 

@@ -13,8 +13,11 @@ import json
 import unittest
 from pathlib import Path
 
+from backend.app.schemas import LessonCard
+
 ROOT = Path(__file__).resolve().parents[2]
 LESSON = ROOT / "backend/lessons/a1_plus/unit_2/a1plus-unit-2-lesson-2-5.yaml"
+SPANISH = ROOT / "backend/lessons/es_a1_plus/unit_2/2.5_this_one_but_that_one.yaml"
 
 
 def cards() -> list[dict]:
@@ -69,6 +72,39 @@ class ThisThatPointingTests(unittest.TestCase):
                     self.assertIn(picture, that_photos, "a that one line shows the speaker pointing at the far thing")
                 elif " this one " in f" {line.lower()} ":
                     self.assertIn(picture, this_photos, "a this one line shows the speaker touching the near thing")
+
+    def test_picture_choices_show_both_photos(self):
+        """2026-12-29: each picture choice is a pair, THIS photo and then THAT photo of the same scene."""
+        scenes = {turns[1]["image_url"]: turns[0]["image_url"] for _, turns in switches()}
+        for lesson in (LESSON, SPANISH):
+            choices = [card for card in json.loads(lesson.read_text(encoding="utf-8"))["cards"]
+                       if len([option for option in card["options"] if option.get("image_url")]) > 1]
+            self.assertEqual(len(choices), 9)
+            for card in choices:
+                with self.subTest(lesson=lesson.name, card=card["slide_id"]):
+                    LessonCard.model_validate(card)
+                    for option in card["options"]:
+                        self.assertEqual(option["lead_image_url"], scenes[option["image_url"]])
+
+    def test_a_photo_pair_never_singles_out_the_answer(self):
+        card = next(card for card in cards() if card["slide_id"] == "R5")
+        self.assertIn("lead_image_url", LessonCard.model_validate(card).model_dump()["options"][0])
+        broken = {
+            "one choice without its pair": lambda c: c["options"][0].pop("lead_image_url"),
+            "the same photo twice": lambda c: c["options"][0].update(lead_image_url=c["options"][0]["image_url"]),
+            "one voice turn": lambda c: c["audio_turns"].pop(),
+            "turns in the wrong order": lambda c: c["audio_turns"].reverse(),
+            "a stage without choices": lambda c: c.update(stage="Speak"),
+        }
+        for name, change in broken.items():
+            copy = json.loads(json.dumps(card))
+            change(copy)
+            with self.subTest(name), self.assertRaises(ValueError):
+                LessonCard.model_validate(copy)
+        plain = json.loads(json.dumps(card))
+        for option in plain["options"]:
+            option.pop("lead_image_url")
+        self.assertNotIn("lead_image_url", LessonCard.model_validate(plain).model_dump()["options"][0])
 
     def test_no_four_picture_card(self):
         photos = {turn["image_url"] for _, turns in switches() for turn in turns}

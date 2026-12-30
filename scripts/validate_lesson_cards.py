@@ -3285,6 +3285,7 @@ def validate_registered_courses(warnings: list[str]) -> list[str]:
                 for card in lesson.cards:
                     urls.add(card.prompt_image_url)
                     urls.update(option.image_url for option in card.options)
+                    urls.update(getattr(option, "lead_image_url", None) for option in card.options)
                     urls.update(turn.image_url for turn in [*card.audio_turns, *card.answer_audio_turns, *card.success_audio_turns])
                     timeline = getattr(card, "photo_timeline", None)
                     if timeline:
