@@ -80,6 +80,13 @@ export function lateReminder(settings: ReminderSettings, now: Date, goalMetToday
   return late >= 0 && late <= REMINDER_LATE_MINUTES * 60000 ? moment : null;
 }
 
+/** The next reminder to show while the server sends them; its answer may be missing or a moment behind. */
+export function serverNext(settings: ReminderSettings, answered: Date | null, now: Date, goalMetToday: boolean): Date | null {
+  const ahead = answered && answered.getTime() > now.getTime();
+  const doneToday = goalMetToday && answered?.toDateString() === now.toDateString();
+  return ahead && !doneToday ? answered : plannedReminders(settings, now, goalMetToday)[0] || null;
+}
+
 /** Friendly and short, never about a lost streak (guardrails). The text turns with the calendar day. */
 export function reminderMessage(lang: UiLanguage, target: TargetLanguage, minutes: number, moment: Date): { title: string; body: string } {
   const bodies = [

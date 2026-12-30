@@ -30,6 +30,7 @@ Durable project knowledge is organized by purpose. Application and tool-specific
 - [Neo pilot](operations/neo-pilot.md): QA-only Preview pilot of Neo photo calls for Unit 1 of every language course; access, limits and Render settings.
 
 - [Web/backend deployment](operations/deploy.md): Vercel and backend deployment notes.
+- [Server practice reminders](operations/server-reminders.md): who receives them, the off switch and delivery problems.
 - [Clerk account setup](operations/learner-accounts.md): identity keys, hosted environments, callbacks and deletion webhook.
 - [Admin spending tab](operations/admin-spending.md): where each cost comes from and the read-only billing keys it needs.
 - [Cloudflare course media](operations/cloudflare-course-media.md): default R2 publication, immutable audio validation and Render storage migration.

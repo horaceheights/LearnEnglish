@@ -49,6 +49,7 @@ import { UiLanguageContext, helpLanguageForLesson, targetLanguageForLesson, type
 import type { TargetLanguage } from './src/uiText';
 import { useConnectivity } from './src/hooks/useConnectivity';
 import { usePracticeReminders } from './src/hooks/usePracticeReminders';
+import { serverReminders } from './src/reminders/phoneRegistration';
 import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { WelcomeVideoScreen } from './src/screens/WelcomeVideoScreen';
@@ -425,6 +426,12 @@ export default function App() {
   // Design-system typeface (2026-11-30): screens render once its faces are
   // registered, so no text flashes in the system font. A failed load still opens the app.
   const fontsReady = useAppFonts();
+  // A phone that signed out offline still has to stop its server reminders (2026-12-30).
+  useEffect(() => {
+    void serverReminders.retryRemoval();
+    const subscription = AppState.addEventListener('change', state => { if (state === 'active') void serverReminders.retryRemoval(); });
+    return () => subscription.remove();
+  }, []);
   return (
     <SafeAreaProvider>
       <BackNavigation style={styles.appFrame}>

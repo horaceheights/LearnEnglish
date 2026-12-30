@@ -1,6 +1,6 @@
 # Practice reminders
 
-Status: approved and built 2026-12-23, merged 2026-12-24; the Android Preview build 1.10.0 is in the phone test. The user decided to plan reminders ahead of payments, so they leave phase 7 of the multilingual plan and get their own build.
+Status: approved and built 2026-12-23, merged 2026-12-24. In the 2026-12-30 phone test the reminder only appeared once the app was opened, so the user approved sending reminders from the server: [server-reminders-plan.md](server-reminders-plan.md). This plan describes the app until version 1.11.0. The user decided to plan reminders ahead of payments, so they leave phase 7 of the multilingual plan and get their own build.
 
 ## Goal
 
