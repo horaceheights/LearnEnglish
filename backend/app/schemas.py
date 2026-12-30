@@ -134,6 +134,10 @@ class ChoiceOption(HelpTextModel):
     # Traducir button (user decision 2026-11-18). Omitted where unset so
     # existing serialized choices keep their exact contracts.
     spanish_translation: str | None = None
+    # A two-part line (*This one is blue, but that one is red.*) shows a picture
+    # choice as a photo pair: this photo first, then ``image_url`` (user request
+    # 2026-12-29). Omitted where unset, so other choices keep their contracts.
+    lead_image_url: str | None = Field(default=None, min_length=1)
 
     @model_serializer(mode="wrap")
     def omit_unset_clock_cues(self, handler):
@@ -142,6 +146,8 @@ class ChoiceOption(HelpTextModel):
             payload.pop("clock_cues", None)
         if not self.spanish_translation:
             payload.pop("spanish_translation", None)
+        if self.lead_image_url is None:
+            payload.pop("lead_image_url", None)
         return payload
 
 
@@ -304,6 +310,21 @@ class LessonCard(HelpTextModel):
             raise ValueError("The Learn photo must be the timeline's focused day.")
         if any(turn.image_url not in days for turn in self.audio_turns):
             raise ValueError("Each spoken turn of a photo timeline shows yesterday or today.")
+        return self
+
+    @model_validator(mode="after")
+    def require_photo_pair_choices(self):
+        leads = [option.lead_image_url for option in self.options]
+        if not any(leads):
+            return self
+        if self.stage not in {"Recognize", "Listen"} or len(self.options) not in {2, 3}:
+            raise ValueError("Photo pairs belong to a Recognize or Listen card with two or three picture choices.")
+        if not all(leads) or any(option.image_url in {"", option.lead_image_url} for option in self.options):
+            # One pair beside single photos would stand out as the answer.
+            raise ValueError("Every choice on a photo-pair card needs its own two different photos.")
+        answer = next((option for option in self.options if option.id == self.correct_option_id), None)
+        if answer is None or [turn.image_url for turn in self.audio_turns] != [answer.lead_image_url, answer.image_url]:
+            raise ValueError("A photo-pair line plays as two turns: the answer's first photo, then its second.")
         return self
 
     @model_validator(mode="after")
