@@ -304,6 +304,32 @@ ACCEPT_RULE = (
 )
 
 
+# The app's call page sends TIME_UP as a turn of its own shortly before the time limit (user, 2026-12-29: "it should
+# say, Hey our time is up for this call. give friendly feedback and say need to go, good bye"). Added after the
+# rewrite like ACCEPT_RULE. The words are given in the learner's help language.
+TIME_UP = "[TIME IS UP]"
+TIME_WORDS = {
+    "es": ("¡Oye, se nos acabó el tiempo de esta llamada!", "¡Me tengo que ir!"),
+    "en": ("Hey, our time is up for this call!", "I need to go now."),
+}
+TIME_RULE = (
+    "- WHEN THE TIME IS UP. The message {signal} comes from the app, not from the learner. When you get it, the call ends now, "
+    "even if photos are left or a question is still open: this comes before every rule above. Do not answer or repeat an open "
+    "question, ask nothing, do not change the photo and do not say \"almost\". In ONE turn of at most 50 words, in {help}: "
+    "first say \"{time}\"; then give warm, friendly feedback: one or two things the learner really said well in this call, "
+    "named in {target}, and one small thing to practise next; then say \"{go}\"; and end with your very last word, \"{goodbye}\" "
+    "If the learner has said almost nothing yet, thank them for calling instead of inventing something they said. "
+    "Never mention the message itself, and never say the time is up without having received it."
+)
+
+
+def time_rule(course: str) -> str:
+    config = COURSES[course]
+    time_words, go = TIME_WORDS[config["help"][1]]
+    return TIME_RULE.format(signal=TIME_UP, help=config["help"][0], target=config["target"][0], time=time_words, go=go,
+                            goodbye=config["goodbye"])
+
+
 def agent_body(course: str) -> dict:
     """The ElevenLabs demo agent for another course: same settings, its own rules, opening line and language.
 
@@ -323,6 +349,7 @@ def agent_body(course: str) -> dict:
         prompt = re.sub(r"Use ONLY these classroom phrases, exactly: .*?(?= Their )",
                         lambda _: "Use ONLY these classroom phrases, exactly: " + phrases + ".", prompt)
     prompt += "\n" + ACCEPT_RULE.replace("{target}", config["target"][0])
+    prompt += "\n" + time_rule(course)
     agent = body["conversation_config"]["agent"]
     body["name"] = agent_name(course)
     agent["prompt"]["prompt"] = prompt

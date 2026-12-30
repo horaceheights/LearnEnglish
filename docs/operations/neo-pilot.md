@@ -8,7 +8,8 @@ Neo is a live talking face a learner can practise with after a unit's lessons. T
 - The same card on the result screen when the unit's last lesson finishes the unit, in every language course. If an earlier lesson is still missing, the result screen shows no card. Engine QA shows it after the last lesson without that check, so testers can reach Neo.
 - The app applies this rule from the learner's saved progress; the server does not check it.
 - The button opens Neo **inside the app** (user decision 2026-12-04) as a **video call** (user request 2026-12-04): a dark contact screen with a green call button, then Neo's face filling the screen with his name and call time on top, subtitles, and round controls for microphone, hold-to-talk, subtitles and a red hang-up. The app asks for the microphone. Hanging up or Android's back button returns to the lesson list. On a build made before the web view was added, it opens in the phone's browser tab instead.
-- Neo greets the learner by first name, shows six photos from the unit's own lessons one at a time (a small card over the call; tap to enlarge) and asks who is in each and what they are doing. He stays inside what Unit 1 taught, and closes with one strength and one next step after the last photo. A call takes about 2:30 to 4:00; five minutes is the hard stop.
+- Neo greets the learner by first name, shows six photos from the unit's own lessons one at a time (a small card over the call; tap to enlarge) and asks who is in each and what they are doing. He stays inside what Unit 1 taught, and closes with one strength and one next step after the last photo. A call takes about 2:30 to 6:30; eight minutes is the hard stop (user decision 2026-12-29; at five, slower calls were cut at photo 5 of 6).
+- **When the time is up** (user, 2026-12-29) Neo ends the call himself, in the learner's help language: "Hey, our time is up for this call!", friendly feedback on what the learner said, "I need to go now." and goodbye. At 7:00 the page waits for Neo to finish his turn (at most 20 seconds more for an answer he is waiting for), sends his agent the turn `[TIME IS UP]`, closes the microphone, and hangs up when he has finished. The rule is `TIME_RULE` in `scripts/neo_demo/courses.py`.
 - Neo speaks the course's language and explains in the learner's help language: Spanish for the English course, English for the Spanish course, and Spanish or English for German, French, Portuguese and Italian (English when the learner's help language is neither). The call page's own words follow the same language.
 - His opening tells the learner they may ask questions in their help language at any time and need not hurry.
 - A wrong word is corrected by naming the exact mistake ("Dijiste He en vez de They") and giving the right sentence once. A true answer that people really say is accepted as said, even when the lesson words it another way ("Ils sont les parents" for "Ce sont les parents"); Neo may add the lesson's wording as one more way.
@@ -46,9 +47,9 @@ All of these must hold: `NEO_PILOT_ENABLED=true`; every key below is set; the le
 
 ## Cost limits
 
-- Simli about $0.01/min plus ElevenLabs Agents $0.08/min: about $0.09/min, so a 5-minute conversation costs at most about $0.45. The agents now think with `gemini-3.8-flash` and speak with `eleven_v4_turbo`; check the real per-minute cost on the ElevenLabs dashboard after a few calls.
+- Simli about $0.01/min plus ElevenLabs Agents $0.08/min: about $0.09/min, so an 8-minute conversation costs at most about $0.72. The agents now think with `gemini-3.8-flash` and speak with `eleven_v4_turbo`; check the real per-minute cost on the ElevenLabs dashboard after a few calls.
 - Per account: no weekly limit for now; 20 tickets per day as a safety bound.
-- Per conversation: 300 s on the server-issued Simli token and on each agent.
+- Per conversation: 480 s on the server-issued Simli token and on each agent.
 - Each agent: signed links required, 3 conversations at once, 60 per day.
 - Simli bills connected time with a one-minute minimum. Its Hobby plan ($10/month) includes 1,000 minutes and one custom face a month.
 
