@@ -135,7 +135,7 @@ if (english) {
   $('muteLabel').textContent = 'Microphone'; $('ccLabel').textContent = 'Subtitles'; $('holdLabel').textContent = 'Hold'; $('startLabel').textContent = 'Call'; $('hangLabel').textContent = 'Hang up'; $('back').textContent = 'Back to the app';
   for (const [id, label] of [['start', 'Call Neo'], ['mute', 'Mute the microphone'], ['hold', 'Talk only while I hold the button'], ['cc', 'Subtitles'], ['finish', 'Hang up']]) $(id).setAttribute('aria-label', label);
 }
-const state = { count: 0, maxSeconds: 300, playUntil: 0, lastNeo: '', muted: false, holdMode: false, began: 0,
+const state = { count: 0, maxSeconds: 480, wrapSeconds: 420, timeUpText: '', timeUp: false, neoTurns: 0, turnsAtWrap: -1, playUntil: 0, lastNeo: '', muted: false, holdMode: false, began: 0,
   deck: [], photo: 0, cue: '', goodbye: '', cued: false, turnStart: 0, pendingCue: null, photoTimer: 0 };
 // Inside the app the page asks the app to close its screen; in a browser tab it can only say so.
 const inApp = Boolean(window.ReactNativeWebView);
@@ -214,7 +214,7 @@ const duration = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(s
 function showState() {
   if (!live) return;
   const speaking = performance.now() < state.playUntil + 300;
-  $('state').textContent = speaking ? L('Neo está hablando', 'Neo is talking') : state.muted ? L('Micrófono en silencio', 'Microphone muted')
+  $('state').textContent = state.timeUp ? L('Se acabó el tiempo: Neo se despide', 'Time is up: Neo is saying goodbye') : speaking ? L('Neo está hablando', 'Neo is talking') : state.muted ? L('Micrófono en silencio', 'Microphone muted')
     : state.holdMode ? (talking ? L('Te escucho…', 'Listening…') : L('Mantén el botón para hablar', 'Hold the button to talk')) : L('Neo te escucha', 'Neo is listening');
 }
 
@@ -246,7 +246,7 @@ async function start() {
   } catch { return fail(L('Neo necesita el micrófono. Permítelo y vuelve a abrir a Neo desde la app.', 'Neo needs the microphone. Allow it and open Neo from the app again.')); }
   try {
     const session = await post('/neo/practice/start', { ticket, help: english ? 'en' : 'es' });
-    state.maxSeconds = session.max_seconds;
+    state.maxSeconds = session.max_seconds; state.wrapSeconds = session.wrap_seconds; state.timeUpText = session.time_up;
     state.deck = session.photos || []; state.cue = plain(session.photo_cue || ''); state.goodbye = plain(session.goodbye || '');
     const { SimliClient, LogLevel } = await import(SIMLI);
     // The face starts first so Neo's greeting is not lost.
@@ -269,11 +269,25 @@ async function start() {
   clock = setInterval(() => {
     const now = performance.now(), elapsed = (now - state.began) / 1000;
     $('clock').textContent = duration(elapsed); showState();
-    // Neo closes the call himself after the last photo. Nothing is sent to him while he talks: a note sent
-    // mid-answer made him stall and repeat himself in the demo.
+    // Neo closes the call himself after the last photo. Nothing is sent to him while he talks or thinks: a note
+    // sent mid-answer made him stall and repeat himself in the demo.
+    if (elapsed >= state.wrapSeconds) wrapUp(now, elapsed);
     // Neo has given the closing advice and finished saying it.
     if (elapsed >= state.maxSeconds || (closing && now > state.playUntil + 2500)) finish();
   }, 250);
+}
+
+// Time is nearly over: Neo gets the signal as a turn of its own and answers it with feedback and a goodbye.
+// The best moment is just after he finishes a turn, before the microphone opens again. If he was already
+// waiting for an answer, the learner gets twenty seconds to give it.
+function wrapUp(now, elapsed) {
+  if (state.timeUp || closing || !state.timeUpText || socket?.readyState !== WebSocket.OPEN) return;
+  if (state.turnsAtWrap < 0) state.turnsAtWrap = now < state.playUntil ? state.neoTurns - 1 : state.neoTurns;
+  const finishedTurn = state.neoTurns > state.turnsAtWrap && now > state.playUntil + 600;
+  const waited = elapsed >= state.wrapSeconds + 20 && now > state.playUntil + 600;
+  if (!finishedTurn && !waited) return;
+  state.timeUp = true; state.turnStart = 0; hold(false);
+  socket.send(JSON.stringify({ type: 'user_message', text: state.timeUpText }));
 }
 
 function handle(message) {
@@ -281,7 +295,7 @@ function handle(message) {
     const bytes = fromBase64(message.audio_event.audio_base_64);
     // 16 kHz, 16-bit mono: track when Neo's voice ends, to mute the echo and to know when he has finished.
     state.playUntil = Math.max(state.playUntil, performance.now()) + bytes.length / 32;
-    if (!state.turnStart) { state.turnStart = performance.now(); if (state.pendingCue) { movePhoto(state.pendingCue); state.pendingCue = null; } }
+    if (!state.turnStart) { state.neoTurns += 1; state.turnStart = performance.now(); if (state.pendingCue) { movePhoto(state.pendingCue); state.pendingCue = null; } }
     simli?.sendAudioData(bytes); return;
   }
   if (message.type === 'ping') { socket.send(JSON.stringify({ type: 'pong', event_id: message.ping_event.event_id })); return; }
@@ -291,10 +305,12 @@ function handle(message) {
     capture();
   }
   // The learner's turn: the next thing Neo says is a new turn, with its own photo cue.
-  if (message.type === 'user_transcript') { state.count += 1; state.turnStart = 0; state.cued = false; line('you', message.user_transcription_event?.user_transcript); }
+  if (message.type === 'user_transcript' && !state.timeUp) { state.count += 1; state.turnStart = 0; state.cued = false; line('you', message.user_transcription_event?.user_transcript); }
   if (message.type === 'agent_response') {
     state.lastNeo = message.agent_response_event?.agent_response || ''; line('neo', state.lastNeo); cue(state.lastNeo);
-    // Only Neo's goodbye ends the call: after the last photo's closing advice, or when the learner asks to stop.
+    // After the time-up signal the next thing he says is the goodbye, whatever its words.
+    if (state.timeUp) closing = true;
+    // Else only Neo's goodbye ends the call: after the last photo's closing advice, or when the learner asks to stop.
     if (state.count >= 2 && state.goodbye && plain(state.lastNeo).includes(state.goodbye)) closing = true;
   }
   if (message.type === 'interruption') { state.playUntil = performance.now(); state.turnStart = 0; state.cued = false; simli?.ClearBuffer(); }
@@ -315,7 +331,8 @@ async function capture() {
     const now = performance.now();
     // Silence is sent while Neo speaks, so a phone speaker never makes Neo answer himself, and
     // while the hold button is up; the agent still hears the turn end.
-    const open = !state.muted && (state.holdMode ? (talking || now < openUntil) : now > state.playUntil + 700); // the face plays a little behind the audio it is sent
+    // Closed too once Neo is saying goodbye, so nothing cuts it off.
+    const open = !state.muted && !state.timeUp && (state.holdMode ? (talking || now < openUntil) : now > state.playUntil + 700); // the face plays a little behind the audio it is sent
     let offset = 0;
     if (open) for (const chunk of pending) for (const sample of chunk) pcm[offset++] = Math.max(-1, Math.min(1, sample)) * 0x7fff;
     pending = [];
