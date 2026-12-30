@@ -1516,6 +1516,8 @@ The user asked for an onboarding video that welcomes the learner and says what t
 - **AI is said the way the language says it.** Spanish shows `IA` and says "i a"; English shows and says `AI`. The voice is sent `i a`, because written `IA` it sometimes comes out in English.
 - **The learner's choices stay on screen, never in the voice.** The studied language, minutes and days are drawn by the app, so one recording serves everyone.
 - **On the screen.** Every word appears as Neo says it, so the video works with the sound off, and pictures arrive on the word that names them (`{name}` marks in `scripts/welcome_video_script.json`). The video view is one and stays mounted, so Neo never restarts when his size changes. If the video cannot play, each part shows all its words and pictures and the arrows still work. The app ships both files, 3 MB each.
+- **The dictation example is handwritten** (user request, 2026-12-30): the two lines on the paper use Caveat, the approved mock's handwriting, loaded only by this screen. Everything else keeps the app's typeface.
+- **Photos show whole** (user report, 2026-12-30: only the left side showed on the phone). A frame around the photo carries its 3:2 shape and the picture fills the frame. Never put `aspectRatio` on an `Image` whose height is not set: the file's own height wins on a phone, though not in a browser, and the picture grows wider than its card.
 - **To change a line:** edit `scripts/welcome_video_script.json`, record that part again (paid) and join the parts with `scripts/build_welcome_video.py`; give the file a new version number.
 - Automated guards: `mobile/tests/welcome-video.test.mjs`, `mobile/tests/design-tokens.test.cjs`.
 

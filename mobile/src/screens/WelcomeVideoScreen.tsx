@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { setAudioModeAsync } from 'expo-audio';
+import { useFonts } from 'expo-font';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useBackAction } from '../backNavigation';
@@ -10,7 +11,7 @@ import { stageIcon } from '../components/StageJourney';
 import { captureDiagnosticError } from '../diagnostics';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import type { LearnerLanguage } from '../learnerLanguages';
-import { colors, elevation, minTouchTarget, radii, spacing } from '../theme';
+import { colors, elevation, fontFamily, minTouchTarget, radii, spacing } from '../theme';
 import { AppText, Button, IconButton, LanguageThemeProvider, languageScene } from '../ui';
 import {
   captionAt, chapterAt, WELCOME_COPY, WELCOME_EXAMPLE, welcomeChapters,
@@ -24,6 +25,8 @@ const VIDEOS = {
   en: require('../../assets/welcome/neo-welcome-en-v1.mp4'),
   es: require('../../assets/welcome/neo-welcome-es-v1.mp4'),
 };
+// The dictation's example is handwritten, as on the learner's own paper (user request 2026-12-30).
+const HANDWRITING = { [fontFamily.handwriting]: require('../../assets/welcome/Caveat_700Bold.ttf') };
 const NEO = require('../../assets/welcome/neo.webp');
 const BOY = require('../../assets/welcome/boy.webp');
 const GIRL = require('../../assets/welcome/girl.webp');
@@ -46,6 +49,8 @@ export function WelcomeVideoScreen({ language, learner, replay, onDone }: Props)
   const copy = WELCOME_COPY[language];
   const chapters = welcomeChapters(language);
   const { height, width } = useWindowDimensions();
+  // Ready long before the dictation; if it cannot load, the phone's own font shows.
+  useFonts(HANDWRITING);
   const row = width > height;
   const reduceMotion = useReducedMotion();
   const [seconds, setSeconds] = useState(0);
@@ -189,6 +194,19 @@ export function WelcomeVideoScreen({ language, learner, replay, onDone }: Props)
 
 type PicturesProps = { chapter: WelcomeChapter; copy: WelcomeCopy; language: WelcomeLanguage; learner: LearnerLanguage; now: number };
 
+/**
+ * A whole 3:2 photo. The frame carries the shape, never the picture: on a phone an
+ * Image also has its file's own height, which wins over a width beside an aspectRatio,
+ * so the photo grew wider than its card and only its left side showed (2026-12-30).
+ */
+function Photo({ label, source, style }: { label: string; source: number; style?: StyleProp<ViewStyle> }) {
+  return (
+    <View style={[styles.photo, style]}>
+      <Image accessibilityLabel={label} resizeMode="cover" source={source} style={styles.fill} />
+    </View>
+  );
+}
+
 /** What stands beside Neo: each piece arrives when he names it. */
 function ChapterPictures({ chapter, copy, language, learner, now }: PicturesProps) {
   const example = WELCOME_EXAMPLE[learner.target];
@@ -203,7 +221,7 @@ function ChapterPictures({ chapter, copy, language, learner, now }: PicturesProp
       <>
         <Shown when={said('photo')}>
           <View style={styles.photoCard}>
-            <Image accessibilityLabel={copy.boy} resizeMode="cover" source={BOY} style={styles.photo} />
+            <Photo label={copy.boy} source={BOY} />
             <View style={[styles.photoText, said('voice') ? null : styles.waiting]}>
               <Badge icon="volume-high" />
               <View style={styles.flex}>
@@ -239,14 +257,14 @@ function ChapterPictures({ chapter, copy, language, learner, now }: PicturesProp
             <View style={styles.examples}>
               <View style={[styles.example, during('image', 'text') ? styles.exampleNow : styles.waiting]}>
                 <AppText align="center" variant="bodyStrong">{example.girl}</AppText>
-                <View style={styles.pair}>
-                  <Image accessibilityLabel={copy.boy} resizeMode="cover" source={BOY} style={styles.choicePhoto} />
-                  <Image accessibilityLabel={copy.girl} resizeMode="cover" source={GIRL}
+                <View style={styles.choices}>
+                  <Photo label={copy.boy} source={BOY} style={styles.choicePhoto} />
+                  <Photo label={copy.girl} source={GIRL}
                     style={[styles.choicePhoto, during('image', 'text') ? styles.chosenPhoto : null]} />
                 </View>
               </View>
               <View style={[styles.example, during('text', 'listen') ? styles.exampleNow : styles.waiting]}>
-                <Image accessibilityLabel={copy.girl} resizeMode="cover" source={GIRL} style={styles.questionPhoto} />
+                <Photo label={copy.girl} source={GIRL} style={styles.questionPhoto} />
                 <View style={styles.choiceText}><AppText align="center" variant="label">{example.boy}</AppText></View>
                 <View style={[styles.choiceText, said('text') ? styles.chosenText : null]}>
                   <AppText align="center" color={said('text') ? colors.ink.inverse : colors.ink.primary} variant="label">{example.girl}</AppText>
@@ -273,7 +291,7 @@ function ChapterPictures({ chapter, copy, language, learner, now }: PicturesProp
             </View>
             {[[example.boy, 'write'], [example.girl, 'second']].map(([text, cue], position) => (
               <View key={cue} style={styles.paperLine}>
-                <AppText color={colors.stage.learn} style={[styles.flex, said(cue) ? null : styles.hidden]} variant="title">{`${position + 1}. ${text}`}</AppText>
+                <AppText color={colors.stage.learn} style={[styles.flex, said(cue) ? null : styles.hidden]} variant="handwriting">{`${position + 1}. ${text}`}</AppText>
                 {said('check') ? <Ionicons color={colors.status.success} name="checkmark-circle" size={26} /> : null}
               </View>
             ))}
@@ -299,7 +317,7 @@ function ChapterPictures({ chapter, copy, language, learner, now }: PicturesProp
     const right = said('again');
     return (
       <>
-        <Image accessibilityLabel={copy.girl} resizeMode="cover" source={GIRL} style={styles.quizPhoto} />
+        <Photo label={copy.girl} source={GIRL} style={styles.quizPhoto} />
         <View style={styles.pair}>
           <View style={[styles.answer, !right && said('wrong') ? styles.answerWrong : null]}>
             <AppText align="center" color={right ? colors.ink.primary : colors.status.error} variant="bodyStrong">{example.boy}</AppText>
@@ -345,7 +363,7 @@ function ChapterPictures({ chapter, copy, language, learner, now }: PicturesProp
       </View>
     ) : (
       <View style={styles.photoCard}>
-        <Image accessibilityLabel={copy.girl} resizeMode="cover" source={GIRL} style={styles.photo} />
+        <Photo label={copy.girl} source={GIRL} />
         <View style={styles.photoText}>
           <View style={styles.flex}>
             <AppText variant="title">{example.girl}</AppText>
@@ -461,16 +479,17 @@ const styles = StyleSheet.create({
   row: { alignItems: 'center', borderRadius: radii.md, borderWidth: 3, flexDirection: 'row', gap: spacing.md, padding: spacing.md, ...elevation.card },
   ring: { borderColor: colors.brand.orange, borderWidth: 3 },
   photoCard: { backgroundColor: colors.surface.card, borderRadius: radii.lg, overflow: 'hidden', ...elevation.card },
-  photo: { aspectRatio: 1.7, width: '100%' },
+  photo: { aspectRatio: 3 / 2, overflow: 'hidden' },
   photoText: { alignItems: 'center', flexDirection: 'row', gap: spacing.md, padding: spacing.md },
   section: { backgroundColor: colors.surface.card, borderRadius: radii.md, gap: spacing.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, ...elevation.card },
   examples: { flexDirection: 'row', gap: spacing.sm },
   example: { backgroundColor: colors.surface.card, borderColor: colors.surface.card, borderRadius: radii.sm, borderWidth: 3, flex: 1, gap: spacing.xs, justifyContent: 'space-between', padding: spacing.xs },
   exampleNow: { borderColor: colors.action[100] },
   pair: { flexDirection: 'row', gap: spacing.sm },
-  choicePhoto: { borderColor: colors.surface.card, borderRadius: radii.sm, borderWidth: 3, flex: 1, height: 66 },
+  choices: { alignItems: 'center', gap: spacing.xs },
+  choicePhoto: { borderColor: colors.surface.card, borderRadius: radii.sm, borderWidth: 3, width: '76%' },
   chosenPhoto: { borderColor: colors.status.success },
-  questionPhoto: { borderRadius: radii.sm, height: 44, width: '100%' },
+  questionPhoto: { borderRadius: radii.sm },
   choiceText: { backgroundColor: colors.surface.sunken, borderRadius: spacing.sm, paddingVertical: 3 },
   chosenText: { backgroundColor: colors.status.success },
   paper: { backgroundColor: colors.surface.card, borderRadius: radii.lg, padding: spacing.lg, ...elevation.card },
@@ -480,7 +499,7 @@ const styles = StyleSheet.create({
   steps: { flexDirection: 'row', gap: spacing.sm },
   step: { alignItems: 'center', backgroundColor: colors.surface.card, borderRadius: radii.md, flex: 1, gap: spacing.xs, padding: spacing.sm, paddingVertical: spacing.md },
   stepNow: { backgroundColor: colors.teal[600] },
-  quizPhoto: { aspectRatio: 2, borderRadius: radii.lg, width: '100%' },
+  quizPhoto: { borderRadius: radii.lg },
   answer: { backgroundColor: colors.surface.card, borderColor: colors.surface.card, borderRadius: radii.md, borderWidth: 3, flex: 1, justifyContent: 'center', minHeight: 54, padding: spacing.sm },
   answerWrong: { backgroundColor: colors.status.errorTint, borderColor: colors.status.error },
   answerRight: { backgroundColor: colors.tint.mint, borderColor: colors.status.success },
