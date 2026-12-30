@@ -72,6 +72,44 @@ test('it plays once after the first language, again from the profile, and never 
   assert.doesNotMatch(read('src/welcomeVideo.ts').match(/WELCOME_COPY[^]*/)[0], /Liam/);
 });
 
+test('every photo shows whole, never only its left side', () => {
+  for (const viewport of [{ width: 390, height: 844, fontScale: 1 }, { width: 320, height: 568, fontScale: 1.3 }, { width: 780, height: 360, fontScale: 1 }]) {
+    for (const [id, cue, expected] of [['method', 'photo', 1], ['sections', 'image', 3], ['mistakes', null, 1], ['tutor', null, 1]]) {
+      const chapter = times.es.find(item => item.id === id);
+      const at = (cue ? chapter.cues[cue] : chapter.start) + 0.1;
+      const h = lessonHarness(viewport, { uiLanguage: 'es', sourceTransform: (file, source) => file.endsWith('WelcomeVideoScreen.tsx')
+        ? source.replace('useState(0)', `useState(${at})`) : source });
+      const { WelcomeVideoScreen } = h.load('screens/WelcomeVideoScreen.tsx');
+      const records = h.render(() => e(WelcomeVideoScreen, { language: 'es', replay: false, onDone: () => {},
+        learner: { target: 'en', help: 'es', dailyMinutes: 10, daysPerWeek: 5, startedAt: '' } }), viewport.width, viewport.height);
+      const photos = records.filter(record => record.type === 'Image' && /(boy|girl)\.webp$/.test(record.props.source));
+      assert.equal(photos.length, expected, `${id} photos`);
+      for (const { box, style } of photos) {
+        assert.ok(style.width === '100%' && style.height === '100%', `${id}: the photo fills its frame, not its file's size`);
+        assert.ok(Math.abs(box.width / box.height - 1.5) < 0.16, `${id} at ${viewport.width}: ${box.width}x${box.height} is not the whole 3:2 photo`);
+        assert.ok(box.width >= 40 && box.left >= 0 && box.left + box.width <= viewport.width, `${id} at ${viewport.width}: the photo is on screen`);
+      }
+    }
+  }
+});
+
+test('the dictation example is handwritten', () => {
+  const chapter = times.es.find(item => item.id === 'dictation');
+  const h = lessonHarness({ width: 320, height: 568, fontScale: 1.3 }, { uiLanguage: 'es', sourceTransform: (file, source) => file.endsWith('WelcomeVideoScreen.tsx')
+    ? source.replace('useState(0)', `useState(${middle(chapter)})`) : source });
+  const { WelcomeVideoScreen } = h.load('screens/WelcomeVideoScreen.tsx');
+  for (const target of ['en', 'de', 'it']) {
+    const records = h.render(() => e(WelcomeVideoScreen, { language: 'es', replay: false, onDone: () => {},
+      learner: { target, help: 'es', dailyMinutes: 10, daysPerWeek: 5, startedAt: '' } }), 320, 568);
+    const lines = records.filter(record => record.type === 'Text' && /^[12]\. /.test(record.text));
+    const { boy, girl } = h.load('welcomeVideo.ts').WELCOME_EXAMPLE[target];
+    assert.deepEqual(lines.map(line => line.text), [`1. ${boy}`, `2. ${girl}`]);
+    for (const line of lines) assert.equal(line.style.fontFamily, 'Caveat_700Bold');
+  }
+  assert.match(screen, /useFonts\(HANDWRITING\)/);
+  assert.ok(fs.statSync(path.join(mobile, 'assets/welcome/Caveat_700Bold.ttf')).size > 100_000);
+});
+
 const middle = chapter => (Object.values(chapter.cues).at(-1) ?? chapter.start) + 0.2;
 for (const viewport of [{ width: 390, height: 844, fontScale: 1 }, { width: 320, height: 568, fontScale: 1 }, { width: 360, height: 740, fontScale: 1.3 },
   { width: 780, height: 360, fontScale: 1 }, { width: 820, height: 1180, fontScale: 1 }]) {

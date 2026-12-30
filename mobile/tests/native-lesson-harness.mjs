@@ -61,7 +61,8 @@ export function lessonHarness(viewport, options = {}) {
       if (id === 'expo-haptics') return { impactAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } };
       if (id === 'expo-linear-gradient') return { LinearGradient: 'View' };
       if (id === '@expo/vector-icons/Ionicons') return { default: p => element('View', { style: { width: p.size, height: p.size } }) };
-      if (/\.(wav|mp3|mp4|webp|png)$/.test(id)) return id;
+      if (/\.(wav|mp3|mp4|webp|png|ttf)$/.test(id)) return id;
+      if (id === 'expo-font') return { useFonts: () => [true, null] };
       if (id === 'expo-file-system') return { File: class {} };
       if (id === 'expo-audio') return { RecordingPresets: { HIGH_QUALITY: {} },
         createAudioPlayer: () => { stats.audioPlayers++; return {}; }, createAudioPlaylist: () => ({}), useAudioPlaylistStatus: () => ({}),
@@ -108,7 +109,9 @@ export function lessonHarness(viewport, options = {}) {
         }
         if (item.type === 'Fragment') return build(item.props.children, address + '/fragment');
         const props = item.props || {}, node = Yoga.Node.create(config);
-        const style = flat(typeof props.style === 'function' ? props.style({ pressed: false }) : props.style);
+        // React Native gives a bundled picture its file's own size unless its style replaces it.
+        const file = item.type === 'Image' && /assets\/welcome\/(boy|girl)\.webp$/.test(props.source) ? { width: 720, height: 480 } : {};
+        const style = { ...file, ...flat(typeof props.style === 'function' ? props.style({ pressed: false }) : props.style) };
         const record = { node, props, style, type: item.type, text: item.type === 'Text' ? textOf(props.children) : '', clip: clips.at(-1) };
         records.push(record);
         for (const [key, value] of Object.entries(style)) {
