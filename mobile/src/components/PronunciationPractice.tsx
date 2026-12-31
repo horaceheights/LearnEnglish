@@ -55,7 +55,7 @@ import { OptionMediaImage } from './OptionMediaImage';
 import { MissionVoicePresentation, type MissionVoiceStage } from './MissionVoicePresentation';
 import { missionAnswerSegments } from '../missionVoiceAnswer';
 import { alignedWordScores, WORD_GOOD_SCORE, wordsToRepeat } from '../missedWords';
-import { WORD_AUDIO } from '../wordAudio';
+import { wordAudioSource } from '../wordAudio';
 import { wordTapParts, type WordTapPart } from '../wordTaps';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { SentenceTranslateIcon, tappableWords, useWordTaps, type WordTap } from './WordTaps';
@@ -736,8 +736,10 @@ export function PronunciationPractice({
       if (!focus && (audioProvider !== 'persistent-asset' || !modelAssetId)) {
         throw new Error('Pronunciation audio requires an exact immutable persistent asset.');
       }
+      const source = focus ? await wordAudioSource(phrase) : lessonAudioSourceById(modelAssetId!);
+      if (!isCurrentRun(runId)) return;
       const nextPlayer = createAudioPlayer(
-        focus ? WORD_AUDIO[phrase] : lessonAudioSourceById(modelAssetId!),
+        source,
         { keepAudioSessionActive: true },
       );
       if (!isCurrentRun(runId)) {

@@ -3,7 +3,7 @@
 One voice says every word (user decision 2026-12-29): Matilda, cheerful and crisp, like a
 teacher repeating a word in class. `word_audio.json` lists the words; this script records
 the missing ones with ElevenLabs, checks that each take is heard saying its word, levels
-the volume, and writes the clips, `mobile/src/wordAudio.ts`, `mobile/src/wordMeanings.ts` and the check record.
+the volume, and writes the clips, their pack index, `mobile/src/wordMeanings.ts` and the check record.
 
     python scripts/build_word_audio.py --takes <folder> [--env backend/.env]
 
@@ -11,6 +11,7 @@ Takes stay in --takes (outside the repository) and are never recorded twice. A w
 `approved_takes` was approved by ear: its take must already be there and is never re-recorded.
 """
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -25,9 +26,11 @@ from check_one_word_audio import PASSING_SCORE, azure, plain, scribe  # noqa: E4
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "scripts" / "word_audio.json"
 CLIPS = ROOT / "mobile" / "assets" / "word-audio"
-TABLE = ROOT / "mobile" / "src" / "wordAudio.ts"
+INDEX = ROOT / "mobile" / "src" / "generated" / "word-audio-packs.json"
+TABLE = ROOT / "mobile" / "src" / "wordAudioPacks.ts"
 MEANINGS = ROOT / "mobile" / "src" / "wordMeanings.ts"
 CHECKS = ROOT / "docs" / "qa" / "word-audio-checks.json"
+PACKS = 8  # one update may hold 1,000 files, so the app gets packs instead of one file per word
 SEEDS = (1101, 1102, 1103, 1104)
 
 
@@ -86,16 +89,23 @@ def take(client, env, plan, folder, word):
     return existing, result, credits
 
 
-def table(words):
-    rows = "\n".join(f"  {json.dumps(word)}: require('../assets/word-audio/en-{slug(word)}-v1.mp3')," for word in words)
-    return f"""// Written by scripts/build_word_audio.py from scripts/word_audio.json. Do not edit by hand.
-import type {{ AudioSource }} from 'expo-audio';
-
-/** One recording per English word, always the same voice (user decision 2026-12-29). */
-export const WORD_AUDIO: Readonly<Record<string, AudioSource>> = {{
+def write_packs(words):
+    """Pin every clip's place in its pack. Metro joins the clips into the packs when it builds the app."""
+    md5 = lambda payload: hashlib.md5(payload).hexdigest()
+    members, clips = {str(key): b"" for key in range(PACKS)}, {}
+    for word in sorted(words):
+        file = f"en-{slug(word)}-v1.mp3"
+        payload, key = (CLIPS / file).read_bytes(), str(int(md5(file.encode()), 16) % PACKS)
+        clips[word] = {"file": file, "pack": key, "offset": len(members[key]), "size": len(payload), "md5": md5(payload)}
+        members[key] += payload
+    packs = {key: {"size": len(payload), "md5": md5(payload)} for key, payload in members.items()}
+    INDEX.write_text(json.dumps({"packs": packs, "words": clips}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    rows = "\n".join(f"  '{key}': require('../assets/word-audio-packs/word-audio-{key}.bin')," for key in packs)
+    TABLE.write_text(f"""// Written by scripts/build_word_audio.py. Metro makes the packs from assets/word-audio.
+export const WORD_AUDIO_PACKS: Readonly<Record<string, number>> = {{
 {rows}
 }};
-"""
+""", encoding="utf-8", newline="\n")
 
 
 def meanings(plan):
@@ -134,7 +144,7 @@ def main():
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(lambda pair: level(ffmpeg, pair[1][0], CLIPS / f"en-{slug(pair[0])}-v1.mp3"), zip(words, results)))
-    TABLE.write_text(table(words), encoding="utf-8", newline="\n")
+    write_packs(words)
     MEANINGS.write_text(meanings(plan), encoding="utf-8", newline="\n")
     CHECKS.write_text(json.dumps({word: result for word, (_, result, _) in zip(words, results)},
                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

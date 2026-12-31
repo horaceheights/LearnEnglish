@@ -15,7 +15,7 @@ const screen = { width: 390, height: 844, fontScale: 1 };
 const plain = lessonHarness(screen);
 const { wordTapParts, lessonHasWordTaps } = plain.load('wordTaps.ts');
 const { WORD_SPANISH, WORD_TAP_LESSONS } = plain.load('wordMeanings.ts');
-const { WORD_AUDIO } = plain.load('wordAudio.ts');
+const WORD_AUDIO = JSON.parse(fs.readFileSync(new URL('../src/generated/word-audio-packs.json', import.meta.url), 'utf8')).words;
 const { wordsToRepeat, alignedWordScores } = plain.load('missedWords.ts');
 const { speechTokens } = plain.load('pronunciationEngine.ts');
 const tapLessons = lessons.filter(lesson => WORD_TAP_LESSONS.has(lesson.id));
@@ -49,8 +49,8 @@ test('every word of the English courses has its own recording and a Spanish mean
     for (const token of [...speechTokens(text), ...tapped]) if (!WORD_AUDIO[token] || !WORD_SPANISH[token]) missing.add(`${at} ${card.stage}: ${token} (${text})`);
   }
   assert.deepEqual([...missing], []);
-  for (const [word, file] of Object.entries(WORD_AUDIO)) {
-    assert.ok(fs.statSync(new URL(file.replace(/^\.\.\//, '../'), import.meta.url)).size > 2000, `${word} clip`);
+  for (const [word, { file, size }] of Object.entries(WORD_AUDIO)) {
+    assert.ok(size > 2000 && fs.statSync(new URL(`../assets/word-audio/${file}`, import.meta.url)).size === size, `${word} clip`);
   }
   assert.deepEqual(Object.keys(WORD_AUDIO).sort(), Object.keys(WORD_SPANISH).sort());
 });
@@ -119,7 +119,7 @@ function controller() {
       : id === 'expo-audio' ? { setAudioModeAsync: async () => {}, createAudioPlayer: source => {
         const player = { source, play: () => log.push(`play ${source}`), pause() {}, release: () => log.push(`stop ${source}`), addListener: (_, fn) => { player.end = () => fn({ didJustFinish: true }); } };
         players.push(player); return player; } }
-      : id.endsWith('/wordAudio') ? { WORD_AUDIO: { the: 'the', boy: 'boy' } }
+      : id.endsWith('/wordAudio') ? { hasWordAudio: word => ['the', 'boy'].includes(word), wordAudioSource: async word => word }
       : id === 'react-native' ? { StyleSheet: { create: x => x } } : {} });
   const render = () => { at = 0; refAt = 0; return api.useWordTapController(true, 'card', () => log.push('lesson pauses'), () => log.push('lesson resumes')); };
   const tap = (word, extra) => render().api.tap({ key: word, word, spanish: word, lift: 0, event: { nativeEvent: { pageX: 50, pageY: 90 } }, ...extra });
