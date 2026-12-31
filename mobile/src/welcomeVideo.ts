@@ -38,7 +38,7 @@ export function chapterAt(chapters: readonly WelcomeChapter[], seconds: number) 
 }
 
 /** The line on screen at `seconds`: it stays until the next one begins. */
-export function captionAt(chapter: WelcomeChapter, seconds: number) {
+export function captionAt(chapter: Pick<WelcomeChapter, 'captions'>, seconds: number) {
   let current = 0;
   while (current + 1 < chapter.captions.length && chapter.captions[current + 1][0][1] <= seconds) current += 1;
   return current;

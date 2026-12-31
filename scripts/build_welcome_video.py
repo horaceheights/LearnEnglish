@@ -1,14 +1,15 @@
-"""Builds Neo's welcome video (docs/product/project-guardrails.md, "Welcome video").
+"""Builds Neo's videos: the welcome and the dictation invitation (docs/product/project-guardrails.md).
 
     python scripts/build_welcome_video.py record   --work DIR --env FILE es:tutor en:tutor
     python scripts/build_welcome_video.py assemble --work DIR es en
+    python scripts/build_welcome_video.py assemble --video dictation --work DIR es en
 
 `record` is paid: it speaks each named chapter with ElevenLabs, transcribes it back,
 and renders Neo's face with Simli. A chapter that already has its files is kept.
 `assemble` is free: it joins the nine chapters of a language into one small video and
 writes the word times and picture cues the app reads.
 
-A {name} in welcome_video_script.json marks the word where the app shows something.
+A {name} in the script file marks the word where the app shows something.
 """
 from __future__ import annotations
 
@@ -22,15 +23,15 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = json.loads((ROOT / "scripts/welcome_video_script.json").read_text(encoding="utf-8"))
-ASSETS = ROOT / "mobile/assets/welcome"
-TIMES = ROOT / "mobile/src/generated/welcome-video.json"
-VERSION = "v1"
+# Each video: its script, the app's file, the word times and the size it is shown at.
+VIDEOS = {
+    "welcome": ("welcome_video_script.json", "welcome/neo-welcome-{}-v1.mp4", "welcome-video.json", 576),
+    "dictation": ("dictation_invite_script.json", "dictation/neo-invite-{}-v1.mp4", "dictation-invite.json", 432),
+}
 # User decision 2026-12-30: Mexican Spanish and American English, each by a native voice.
 VOICES = {"es": "iDEmt5MnqUotdwCIVplo", "en": "TX3LPaxmHKxFdv7VOQHJ"}  # Enrique Mondragón, Liam
 FACE = "839a3ee0-bb47-4ed7-b578-08962abd1c9b"  # Neo's own face
 FPS = 25
-SIZE = 576
 TAIL = 0.45  # quiet after the last word of a chapter
 CAPTION = 72  # longest caption, in letters
 
@@ -66,17 +67,21 @@ def timed_words(alignment: dict, language: str, text: str) -> list[list]:
     return joined
 
 
-def record(work: Path, env_file: Path, names: list[str]) -> None:
+def script(video: str) -> dict:
+    return json.loads((ROOT / "scripts" / VIDEOS[video][0]).read_text(encoding="utf-8"))
+
+
+def record(video: str, work: Path, env_file: Path, names: list[str]) -> None:
     import requests
 
     env = dict(line.split("=", 1) for line in env_file.read_text(encoding="utf-8").splitlines() if "=" in line and not line.lstrip().startswith("#"))
     voice_key, face_key = (env[name].strip().strip("\"'") for name in ("ELEVENLABS_API_KEY", "SIMLI_API_KEY"))
     for name in names:
         language, chapter = name.split(":")
-        text = plain(SCRIPT[language][chapter])
+        text = plain(script(video)[language][chapter])
         base = work / language / chapter
         base.parent.mkdir(parents=True, exist_ok=True)
-        audio, video = base.with_suffix(".mp3"), base.with_suffix(".raw.mp4")
+        audio, clip_file = base.with_suffix(".mp3"), base.with_suffix(".raw.mp4")
         if not audio.exists():
             reply = requests.post(
                 f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[language]}/with-timestamps?output_format=mp3_44100_128",
@@ -92,14 +97,14 @@ def record(work: Path, env_file: Path, names: list[str]) -> None:
             audio.write_bytes(data)
             base.with_suffix(".json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
             print(name, "heard:", heard.json()["text"])
-        if not video.exists():
+        if not clip_file.exists():
             reply = requests.post("https://api.simli.ai/static/audio", headers={"x-simli-api-key": face_key}, timeout=600,
                                   json={"faceId": FACE, "audioFormat": "mp3", "audioSampleRate": 44100, "audioBase64": base64.b64encode(audio.read_bytes()).decode()})
             reply.raise_for_status()
             for _ in range(40):
                 clip = requests.get(reply.json()["mp4_url"], timeout=300)
                 if clip.ok and len(clip.content) > 50_000:
-                    video.write_bytes(clip.content)
+                    clip_file.write_bytes(clip.content)
                     break
                 time.sleep(5)
             else:
@@ -135,15 +140,16 @@ def captions(words: list[list]) -> list[list[list]]:
     return result
 
 
-def assemble(work: Path, languages: list[str]) -> None:
+def assemble(video: str, work: Path, languages: list[str]) -> None:
     import imageio_ffmpeg
 
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
-    times = json.loads(TIMES.read_text(encoding="utf-8")) if TIMES.exists() else {}
-    ASSETS.mkdir(parents=True, exist_ok=True)
+    _, asset, times_name, size = VIDEOS[video]
+    times_file = ROOT / "mobile/src/generated" / times_name
+    times = json.loads(times_file.read_text(encoding="utf-8")) if times_file.exists() else {}
     for language in languages:
         offset, chapters, inputs, filters = 0.0, [], [], []
-        for index, (chapter, marked) in enumerate(SCRIPT[language].items()):
+        for index, (chapter, marked) in enumerate(script(video)[language].items()):
             base = work / language / chapter
             words = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
             if [word[0] for word in words] != plain(marked).split():
@@ -154,31 +160,32 @@ def assemble(work: Path, languages: list[str]) -> None:
             chapters.append({"id": chapter, "start": round(offset, 2), "end": round(offset + length, 2), "cues": cues,
                              "captions": [[[word[0], at(word[1])] for word in line] for line in captions(words)]})
             inputs += ["-i", str(base.with_suffix(".raw.mp4"))]
-            filters.append(f"[{index}:v]fps={FPS},scale={SIZE}:{SIZE}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=3,trim=0:{length},setpts=PTS-STARTPTS[v{index}];"
+            filters.append(f"[{index}:v]fps={FPS},scale={size}:{size}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=3,trim=0:{length},setpts=PTS-STARTPTS[v{index}];"
                            f"[{index}:a]aresample=44100,aformat=channel_layouts=mono,apad=pad_dur=3,atrim=0:{length},asetpts=PTS-STARTPTS[a{index}]")
             offset += length
         count = len(chapters)
         graph = ";".join(filters) + ";" + "".join(f"[v{i}][a{i}]" for i in range(count)) + f"concat=n={count}:v=1:a=1[v][j];[j]loudnorm=I=-16:TP=-1.5:LRA=11[a]"
-        output = ASSETS / f"neo-welcome-{language}-{VERSION}.mp4"
+        output = ROOT / "mobile/assets" / asset.format(language)
         subprocess.run([ffmpeg, "-y", "-v", "error", *inputs, "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
                         "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p", "-profile:v", "main", "-g", str(FPS * 3),
                         "-force_key_frames", ",".join(str(chapter["start"]) for chapter in chapters),
                         "-c:a", "aac", "-b:a", "64k", "-ar", "44100", "-movflags", "+faststart", str(output)], check=True)
         times[language] = chapters
         print(language, f"{offset:.1f} s", f"{output.stat().st_size / 1e6:.2f} MB")
-    TIMES.write_text(json.dumps(times, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    times_file.write_text(json.dumps(times, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["record", "assemble"])
+    parser.add_argument("--video", choices=list(VIDEOS), default="welcome")
     parser.add_argument("--work", type=Path, required=True, help="folder with <language>/<chapter>.mp3, .json and .raw.mp4")
     parser.add_argument("--env", type=Path, help="file with ELEVENLABS_API_KEY and SIMLI_API_KEY (record only)")
     parser.add_argument("names", nargs="+", help="record: language:chapter; assemble: language")
     options = parser.parse_args()
     if options.step == "assemble":
-        assemble(options.work, options.names)
+        assemble(options.video, options.work, options.names)
     elif options.env:
-        record(options.work, options.env, options.names)
+        record(options.video, options.work, options.env, options.names)
     else:
         parser.error("record needs --env")

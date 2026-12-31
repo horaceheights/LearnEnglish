@@ -147,27 +147,41 @@ test('the offer follows only a full run and never touches the saved lesson resul
   }
 });
 
-test('the squirrel says the invitation aloud in every help language, and the screen shows the same words', () => {
-  // User request 2026-12-04: a spoken explanation before the three buttons.
+test('the invitation is spoken in every help language: Neo on video in Spanish and English, the squirrel elsewhere', () => {
+  // User requests 2026-12-04 (spoken) and 2026-12-31 (Neo, and the steps shown rather than listed).
   const invite = read('src/dictation/dictationInvite.ts');
   const { UI_ENGLISH } = load('src/uiText.ts');
-  for (const lang of ['es', 'en', 'de', 'fr']) {
+  const script = JSON.parse(read('../scripts/dictation_invite_script.json'));
+  const times = JSON.parse(read('src/generated/dictation-invite.json'));
+  for (const lang of ['es', 'en']) {
+    const asset = `assets/dictation/neo-invite-${lang}-v1.mp4`;
+    assert.ok(invite.includes(`video: require('../../${asset}')`), lang);
+    const { size } = fs.statSync(path.join(mobile, asset));
+    assert.ok(size > 300_000 && size < 2_000_000, `${asset} is ${size} bytes`);
+    const [{ captions, cues, end }] = times[lang];
+    assert.equal(captions.flat().map(([word]) => word).join(' '), script[lang].invite.replace(/\{\w+\}/g, ''), `${lang} shows what was recorded`);
+    const order = ['paper', 'write', 'second', 'camera', 'shoot', 'check', 'easy', 'remember'].map(cue => cues[cue]);
+    assert.ok(order.every((at, index) => at > (order[index - 1] ?? 0) && at < end), `${lang} cues in order`);
+  }
+  // The learner must not think they take a photo elsewhere and upload it.
+  assert.match(script.es.invite, /la cámara se abre aquí mismo[^]*No tienes que guardar ni subir nada/);
+  assert.match(script.en.invite, /the camera opens right here[^]*nothing to save or upload/);
+  for (const lang of ['de', 'fr']) {
     const asset = `assets/dictation/invite-${lang}-v2.mp3`;
-    assert.ok(invite.includes(`${lang}: require('../../${asset}')`), lang);
+    assert.ok(invite.includes(`${lang}: { audio: require('../../${asset}')`), lang);
     assert.ok(fs.statSync(path.join(mobile, asset)).size > 50_000, `${asset} is a real recording`);
   }
   const offer = read('src/components/DictationOffer.tsx');
   for (const line of ['¡Vamos al siguiente nivel!', 'Si tienes libreta y lápiz a la mano, vamos a hacer un dictado.',
     'Escribir te ayuda a recordar mucho mejor las palabras. ¡Te recomiendo hacerlo siempre que puedas!',
-    'Escucha', 'Escribe', 'Toma una foto', 'Yo califico']) {
+    'Escucha y escribe', 'Una foto aquí mismo', 'Yo la reviso', 'La cámara se abre aquí. No tienes que guardar ni subir nada.']) {
     assert.ok(offer.includes(`ui(lang, '${line}')`), line);
     assert.ok(line in UI_ENGLISH, line);
   }
-  assert.match(offer, /useAudioPlayer\(DICTATION_INVITE_AUDIO\[lang\]\)/);
-  // Leaving the app silences it, and every button stops it before moving on.
-  assert.match(offer, /if \(!active\) \{ quiet\(\); return; \}/);
+  // Leaving the app silences both speakers, and every button stops them before moving on.
+  assert.equal((offer.match(/if \(!active\) \{ quiet\(\); return; \}/g) || []).length, 2);
   for (const action of ['onStart', 'onSkip', 'onDecline']) assert.ok(offer.includes(`onPress={leave(${action})}`), action);
-  assert.match(read('src/screens/LessonScreen.tsx'), /<DictationOffer active=\{isForegroundActive\}/);
+  assert.match(read('src/screens/LessonScreen.tsx'), /<DictationOffer active=\{isForegroundActive\} target=\{lessonTargetLanguage \?\? 'en'\}/);
 });
 
 test('the camera button reads in full and the panel stays on screen in landscape', () => {
