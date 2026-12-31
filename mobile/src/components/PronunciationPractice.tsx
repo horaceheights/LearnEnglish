@@ -2065,7 +2065,8 @@ export function PronunciationPractice({
     void closed.then(() => playModelEvent(runId));
   };
   const sentenceWords = useMemo(() => (wordsCanRepeat ? wordTapParts(sentence, translation) : []), [sentence, translation, wordsCanRepeat]);
-  const focusStart = focus ? sentenceWords.filter((part) => /\p{L}/u.test(part.text))[focus.indexes[focus.at]]?.start : undefined;
+  // One part can hold two spoken words, such as `T-shirt`.
+  const focusStart = focus ? sentenceWords.flatMap((part) => speechTokens(part.text).map(() => part.start))[focus.indexes[focus.at]] : undefined;
   const sentenceDone = Boolean(focus && result && passed && phase === 'success' && !focus.missed && focus.at + 1 >= focus.indexes.length);
   const phraseWords = wordTaps ? tappableWords({
     api: wordTaps, parts: sentenceWords, surface: 'speak', lift: 16, vocabulary: focus || result ? [] : vocabulary, onWord: hearWord,

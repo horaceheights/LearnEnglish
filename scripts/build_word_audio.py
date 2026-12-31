@@ -29,8 +29,11 @@ TABLE = ROOT / "mobile" / "src" / "wordAudio.ts"
 MEANINGS = ROOT / "mobile" / "src" / "wordMeanings.ts"
 CHECKS = ROOT / "docs" / "qa" / "word-audio-checks.json"
 SEEDS = (1101, 1102, 1103, 1104)
-# Spelled another way by the listener, said exactly the same.
-SAME_SOUND = {"an": {"anne", "ann"}, "are": {"r"}, "son": {"sun"}}
+
+
+def slug(word):
+    """The file name of a word: `o'clock` is `o-clock` and `a.m.` is `a-m`."""
+    return re.sub(r"[^a-z0-9]+", "-", word).strip("-")
 
 
 def record(client, key, plan, word, seed):
@@ -49,16 +52,17 @@ def check(client, env, word, payload):
     return {"heard": [*heard, text], "score": score}
 
 
-def passes(word, result):
-    accepted = {word} | SAME_SOUND.get(word, set())
+def passes(plan, word, result):
+    # `same_sound` holds what a listener may write for the same sound: "too" for `two`, "8" for `eight`.
+    accepted = {plain(word), *plan["same_sound"].get(word, [])}
     matches = [plain(text) in accepted for text in result["heard"]]
     return all(matches) or any(matches) and (result["score"] or 0) >= PASSING_SCORE
 
 
 def take(client, env, plan, folder, word):
     """Return (path, check, credits). The first take that passes wins; otherwise the best score stays."""
-    note = folder / f"{word}.json"
-    existing = next((path for path in (folder / f"{word}.mp3", folder / f"{word}.wav") if path.exists()), None)
+    note = folder / f"{slug(word)}.json"
+    existing = next((path for path in (folder / f"{slug(word)}.mp3", folder / f"{slug(word)}.wav") if path.exists()), None)
     if existing and note.exists():
         return existing, json.loads(note.read_text(encoding="utf-8")), 0
     if word in plan["approved_takes"] and not existing:
@@ -72,18 +76,18 @@ def take(client, env, plan, folder, word):
             payload, cost = record(client, env["ELEVENLABS_API_KEY"], plan, word, seed)
             credits += cost
             result = {"seed": seed, **check(client, env, word, payload)}
-            if best is None or passes(word, result) or (result["score"] or 0) > (best[1]["score"] or 0):
+            if best is None or passes(plan, word, result) or (result["score"] or 0) > (best[1]["score"] or 0):
                 best = (payload, result)
-            if passes(word, result):
+            if passes(plan, word, result):
                 break
-        existing, result = folder / f"{word}.mp3", best[1]
+        existing, result = folder / f"{slug(word)}.mp3", best[1]
         existing.write_bytes(best[0])
     note.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
     return existing, result, credits
 
 
 def table(words):
-    rows = "\n".join(f"  {json.dumps(word)}: require('../assets/word-audio/en-{word}-v1.mp3')," for word in words)
+    rows = "\n".join(f"  {json.dumps(word)}: require('../assets/word-audio/en-{slug(word)}-v1.mp3')," for word in words)
     return f"""// Written by scripts/build_word_audio.py from scripts/word_audio.json. Do not edit by hand.
 import type {{ AudioSource }} from 'expo-audio';
 
@@ -104,7 +108,7 @@ export const WORD_SPANISH: Readonly<Record<string, readonly string[]>> = {{
 {rows}
 }};
 
-/** Lessons whose words can be tapped: English A1 Unit 1 pilot (user decision 2026-12-29). */
+/** Lessons whose words can be tapped: the English courses (user decisions 2026-12-29 and 2026-12-31). */
 export const WORD_TAP_LESSONS: ReadonlySet<string> = new Set([
 {lessons}
 ]);
@@ -129,14 +133,14 @@ def main():
     CLIPS.mkdir(parents=True, exist_ok=True)
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(lambda pair: level(ffmpeg, pair[1][0], CLIPS / f"en-{pair[0]}-v1.mp3"), zip(words, results)))
+        list(pool.map(lambda pair: level(ffmpeg, pair[1][0], CLIPS / f"en-{slug(pair[0])}-v1.mp3"), zip(words, results)))
     TABLE.write_text(table(words), encoding="utf-8", newline="\n")
     MEANINGS.write_text(meanings(plan), encoding="utf-8", newline="\n")
     CHECKS.write_text(json.dumps({word: result for word, (_, result, _) in zip(words, results)},
                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     for word, (_, result, _) in zip(words, results):
         approved = " (approved by ear)" if word in plan["approved_takes"] else ""
-        print(f"{'ok   ' if passes(word, result) else 'CHECK'} {word}: heard {result['heard']}, score {result['score']}, take {result['seed']}{approved}")
+        print(f"{'ok   ' if passes(plan, word, result) else 'CHECK'} {word}: heard {result['heard']}, score {result['score']}, take {result['seed']}{approved}")
     print(f"{sum(credits for *_, credits in results)} credits used now")
 
 
