@@ -3271,7 +3271,7 @@ export function LessonScreen({
     const tapParts = wordTaps.api ? wordTapParts(localizedPrompt, currentCard.spanish_translation || visibleSentenceTranslation) : [];
     return vocabularyParts(localizedPrompt, useCompactHeaderInstruction ? [] : lesson.vocabulary).map(({ text: part, highlighted, start }, index) => {
       const normalizedPart = part.toLowerCase();
-      const tap = wordTapProps(wordTaps.api, tapParts.find((word) => word.start === start), 'prompt', promptFontSize * 0.8);
+      const tap = wordTapProps(wordTaps.api, tapParts.find((word) => start >= word.start && start < word.start + word.text.length), 'prompt', promptFontSize * 0.8);
       const isNotConceptFocus = lesson.id === 'lesson-7-is-are-not' && normalizedPart === 'not';
       if (highlighted && currentCard.stage !== 'Learn') {
         return <Text key={`${part}-${index}`} {...tap} style={[styles.newVocabulary, isNotConceptFocus ? { fontSize: promptFontSize * 1.22 } : null, tap?.style]}>{part}</Text>;

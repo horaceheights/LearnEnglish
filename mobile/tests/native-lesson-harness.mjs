@@ -68,6 +68,8 @@ export function lessonHarness(viewport, options = {}) {
         createAudioPlayer: () => { stats.audioPlayers++; return {}; }, createAudioPlaylist: () => ({}), useAudioPlaylistStatus: () => ({}),
         useAudioPlayer: () => ({}), useAudioPlayerStatus: () => ({}), useAudioRecorder: () => ({}), useAudioRecorderState: () => ({}) };
       // Neo entry: the server says Neo is unavailable here, so it renders nothing.
+      // The recorded words come out of native packs; word-audio-packs.test.cjs covers them.
+      if (id.endsWith('/wordAudio')) return { hasWordAudio: () => true, wordAudioSource: async word => ({ uri: word }) };
       if (id.endsWith('/localLessonResults')) return { lessonResults: { list: async () => [] } };
       if (id.endsWith('/neoApi')) return { neoStatus: async () => null, neoLink: async () => '' };
       if (id.endsWith('/api') || id.endsWith('/tutorApi') || id.endsWith('/diagnostics') || id.endsWith('/lessonAudioCache') || id.includes('spanglish-speech/src')) return new Proxy({}, { get: () => () => false });
