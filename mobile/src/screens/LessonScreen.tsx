@@ -104,6 +104,7 @@ import { DictationOffer } from '../components/DictationOffer';
 import { DictationSession } from '../components/DictationSession';
 import { dictationCameraAvailable } from '../dictation/dictationCamera';
 import { pickDictationItems, type DictationItem } from '../dictation/dictationItems';
+import { FULL_INVITATIONS } from '../dictation/dictationPreference';
 import { dictationPreference } from '../dictation/dictationStore';
 import { lessonStageColorForCard } from '../lessonStageTheme';
 import { LANGUAGE_FLAGS } from '../learnerLanguages';
@@ -456,8 +457,9 @@ export function LessonScreen({
   const [missionCompletionAcknowledged, setMissionCompletionAcknowledged] = useState(false);
   // Optional dictation after the last card (approved 2026-12-03). The result is
   // already saved when it is offered, so skipping or leaving never changes it.
-  const [dictation, setDictation] = useState<{ phase: 'offer' | 'session'; items: DictationItem[] } | null>(null);
+  const [dictation, setDictation] = useState<{ phase: 'offer' | 'session'; items: DictationItem[]; brief: boolean } | null>(null);
   const [dictationDeclined, setDictationDeclined] = useState(true);
+  const dictationShown = useRef(0);
   const [missionKickoffComplete, setMissionKickoffComplete] = useState(false);
   const [missionKickoffAudioReady, setMissionKickoffAudioReady] = useState(false);
   const [missionInteractionReady, setMissionInteractionReady] = useState(false);
@@ -2180,6 +2182,7 @@ export function LessonScreen({
   useEffect(() => {
     let current = true;
     void dictationPreference.declined(profile.userId || '').then(declined => { if (current) setDictationDeclined(declined); });
+    void dictationPreference.shown(profile.userId || '').then(count => { if (current) dictationShown.current = count; });
     return () => { current = false; };
   }, [profile.userId]);
 
@@ -2191,8 +2194,16 @@ export function LessonScreen({
     if (!getAccountSession() || !dictationCameraAvailable()) return;
     const items = pickDictationItems(lesson);
     // A repeated end-of-lesson advance never restarts a dictation already offered or running.
-    if (items.length) setDictation(current => current ?? { phase: 'offer', items });
+    const brief = dictationShown.current >= FULL_INVITATIONS;
+    if (items.length) setDictation(current => current ?? { phase: 'offer', items, brief });
   }, [completedLessonMode, dictationDeclined, lesson, qaMode]);
+
+  const dictationOffered = dictation?.phase === 'offer';
+  useEffect(() => {
+    if (!dictationOffered) return;
+    dictationShown.current += 1;
+    void dictationPreference.setShown(profile.userId || '', dictationShown.current);
+  }, [dictationOffered, profile.userId]);
 
   const advance = useCallback(() => {
     if (!lesson || !cardAudioReadyRef.current) return;
@@ -3450,10 +3461,10 @@ export function LessonScreen({
     }
     if (dictation?.phase === 'offer') {
       return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
-        <DictationOffer active={isForegroundActive} target={lessonTargetLanguage ?? 'en'} width={viewportWidth} height={viewportHeight}
+        <DictationOffer active={isForegroundActive} brief={dictation.brief} target={lessonTargetLanguage ?? 'en'} width={viewportWidth} height={viewportHeight}
           onStart={() => setDictation({ ...dictation, phase: 'session' })}
           onSkip={() => setDictation(null)}
-          onDecline={() => { setDictation(null); setDictationDeclined(true); void dictationPreference.setDeclined(profile.userId || '', true); }} />
+          onDecline={declined => { setDictationDeclined(declined); void dictationPreference.setDeclined(profile.userId || '', declined); }} />
       </SafeAreaView>;
     }
     if (dictation?.phase === 'session') {

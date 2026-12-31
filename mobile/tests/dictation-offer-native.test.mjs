@@ -5,16 +5,36 @@ import test from 'node:test';
 import { element as e, lessonHarness } from './native-lesson-harness.mjs';
 
 const noop = () => {};
-function offer(viewport, uiLanguage, { seconds = 0, target = 'en' } = {}) {
+function offer(viewport, uiLanguage, { seconds = 0, target = 'en', brief = false, declined = false } = {}) {
   const h = lessonHarness(viewport, { uiLanguage, sourceTransform: (file, source) => file.endsWith('DictationOffer.tsx')
-    ? source.replace('useState(0)', `useState(${seconds})`) : source });
+    ? source.replace('useState(0)', `useState(${seconds})`).replace('[declined, setDeclined] = useState(false)', `[declined, setDeclined] = useState(${declined})`) : source });
   const { DictationOffer } = h.load('components/DictationOffer.tsx');
-  const records = h.render(() => e(DictationOffer, { active: true, target, width: viewport.width, height: viewport.height,
+  const records = h.render(() => e(DictationOffer, { active: true, brief, target, width: viewport.width, height: viewport.height,
     onStart: noop, onSkip: noop, onDecline: noop }), viewport.width, viewport.height);
   return { h, records, cues: h.load('dictation/dictationInvite.ts').NEO_INVITES[uiLanguage]?.cues };
 }
 const phone = { width: 390, height: 844, fontScale: 1 };
 const lines = records => records.filter(record => record.type === 'Text' && /^[12]\. (A|Un|Ein)/.test(record.text) && record.style.fontFamily === 'Caveat_700Bold');
+
+test('the short invitation only asks, and can still show how it works', () => {
+  for (const language of ['es', 'en', 'de', 'fr']) {
+    const { h, records } = offer(phone, language, { brief: true });
+    const { ui } = h.load('uiText.ts');
+    const shown = text => records.some(record => record.text === ui(language, text, { count: 5 }));
+    assert.ok(shown('¿Cómo funciona?') && shown('Muy recomendado') && shown('{count} frases, una foto y listo.'), language);
+    assert.ok(!shown('Una foto aquí mismo') && !records.some(record => /^[123]\. (Escucha|Listen|Hör|Écoute)/.test(record.text)), language);
+  }
+});
+
+test('after "No me interesa" both answers are in sight', () => {
+  for (const viewport of [phone, { width: 320, height: 568, fontScale: 1.3 }, { width: 780, height: 360, fontScale: 1 }]) {
+    const { h, records } = offer(viewport, 'es', { declined: true });
+    for (const label of ['Entendido', 'Mejor sí, sigue ofreciéndolo']) {
+      const button = records.find(record => record.props.accessibilityLabel === h.load('uiText.ts').ui('es', label) && record.props.onPress);
+      assert.ok(button.box.top >= 0 && button.box.top + button.box.height <= viewport.height + 1, label);
+    }
+  }
+});
 
 test('the example is handwritten in the studied language and follows what Neo says', () => {
   const { cues } = offer(phone, 'es');

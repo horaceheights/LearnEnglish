@@ -19,7 +19,10 @@ export function invitePhase(cues: InviteCues, seconds: number): InvitePhase {
   return seconds >= cues.check ? 'checked' : seconds >= cues.camera ? 'camera' : 'write';
 }
 
-type NeoInvite = Pick<WelcomeChapter, 'captions' | 'end'> & { cues: InviteCues };
+type NeoInvite = Pick<WelcomeChapter, 'captions' | 'end'> & {
+  /** `paper`: the second sentence begins; the short invitation stops before it. */
+  cues: InviteCues & { paper: number };
+};
 const TIMES = times as unknown as Record<WelcomeLanguage, [NeoInvite]>;
 
 /**

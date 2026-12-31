@@ -126,7 +126,7 @@ test('the offer follows only a full run and never touches the saved lesson resul
   // QA shows it too, even after `No me interesa`, so testers can always reach it (2026-12-04).
   assert.doesNotMatch(gate, /lesson \|\| qaMode/);
   // A repeated end-of-lesson advance never restarts a dictation already offered or running.
-  assert.ok(gate.includes("setDictation(current => current ?? { phase: 'offer', items })"));
+  assert.ok(gate.includes("setDictation(current => current ?? { phase: 'offer', items, brief })"));
   // The camera backgrounds the app: coming back must not replay the last card's advance,
   // which finished the lesson again, reset the offer and dropped the photo (2026-12-04 phone test).
   const resume = screen.slice(screen.indexOf('if (!appWasInterruptedRef.current) return;'));
@@ -160,13 +160,14 @@ test('the invitation is spoken in every help language: Neo on video in Spanish a
     assert.ok(size > 100_000 && size < 1_000_000, `${asset} is ${size} bytes`);
     const [{ captions, cues, end }] = times[lang];
     assert.equal(captions.flat().map(([word]) => word).join(' '), script[lang].invite.replace(/\{\w+\}/g, ''), `${lang} shows what was recorded`);
-    assert.ok(end <= 13, `${lang} is short (user, 2026-12-31: 20 seconds could be too long), not ${end} s`);
-    const order = ['paper', 'write', 'second', 'camera', 'shoot', 'check', 'easy', 'remember'].map(cue => cues[cue]);
+    assert.ok(end < 20, `${lang} stays under 20 seconds (user, 2026-12-31), not ${end} s`);
+    assert.ok(cues.paper <= 2.5 && captions[0].at(-1)[1] < cues.paper - 0.25, `${lang}: the short invitation is the whole first sentence, about two seconds`);
+    const order = ['paper', 'write', 'second', 'camera', 'shoot', 'check', 'remember'].map(cue => cues[cue]);
     assert.ok(order.every((at, index) => at > (order[index - 1] ?? 0) && at < end), `${lang} cues in order`);
   }
   // The learner must not think they take a photo elsewhere and upload it.
-  assert.match(script.es.invite, /La cámara se abre aquí mismo[^]*Sin subir nada/);
-  assert.match(script.en.invite, /The camera opens right here[^]*Nothing to upload/);
+  assert.match(script.es.invite, /^¡Vamos al siguiente nivel![^]*la cámara se abre aquí mismo[^]*¡Te recomiendo hacerlo siempre que puedas!$/);
+  assert.match(script.en.invite, /^Let's go to the next level![^]*the camera opens right here[^]*I recommend doing it as much as you can!$/);
   for (const lang of ['de', 'fr']) {
     const asset = `assets/dictation/invite-${lang}-v2.mp3`;
     assert.ok(invite.includes(`${lang}: { audio: require('../../${asset}')`), lang);
@@ -174,15 +175,37 @@ test('the invitation is spoken in every help language: Neo on video in Spanish a
   }
   const offer = read('src/components/DictationOffer.tsx');
   for (const line of ['¡Vamos al siguiente nivel!', 'Si tienes libreta y lápiz a la mano, vamos a hacer un dictado.',
-    'Escribir te ayuda a recordar mucho mejor las palabras. ¡Te recomiendo hacerlo siempre que puedas!',
+    'Muy recomendado', 'Escribir te ayuda a recordar mucho mejor. ¡Hazlo siempre que puedas!', '¿Cómo funciona?',
     'Escucha y escribe', 'Una foto aquí mismo', 'Yo la reviso', 'La cámara se abre aquí. No tienes que guardar ni subir nada.']) {
     assert.ok(offer.includes(`ui(lang, '${line}')`), line);
     assert.ok(line in UI_ENGLISH, line);
   }
   // Leaving the app silences both speakers, and every button stops them before moving on.
   assert.equal((offer.match(/if \(!active\) \{ quiet\(\); return; \}/g) || []).length, 2);
-  for (const action of ['onStart', 'onSkip', 'onDecline']) assert.ok(offer.includes(`onPress={leave(${action})}`), action);
-  assert.match(read('src/screens/LessonScreen.tsx'), /<DictationOffer active=\{isForegroundActive\} target=\{lessonTargetLanguage \?\? 'en'\}/);
+  for (const action of ['onStart', 'onSkip', '() => onDecline(true)']) assert.ok(offer.includes(`onPress={leave(${action})}`), action);
+  assert.match(read('src/screens/LessonScreen.tsx'), /<DictationOffer active=\{isForegroundActive\} brief=\{dictation\.brief\} target=\{lessonTargetLanguage \?\? 'en'\}/);
+});
+
+test('the first three invitations explain, later ones only ask, and declining says where to turn it back on', async () => {
+  // User decisions 2026-12-31.
+  const store = new Map();
+  const { createDictationPreference, FULL_INVITATIONS } = load('src/dictation/dictationPreference.ts');
+  const preference = createDictationPreference({ getItem: async k => store.get(k) ?? null, setItem: async (k, v) => { store.set(k, v); }, removeItem: async k => { store.delete(k); } });
+  assert.equal(FULL_INVITATIONS, 3);
+  assert.equal(await preference.shown('a'), 0);
+  await preference.setShown('a', 3);
+  assert.equal(await preference.shown('a'), 3);
+  assert.equal(await preference.shown('b'), 0);
+  await preference.setDeclined('a', true);
+  await preference.setDeclined('a', false);
+  assert.equal(await preference.shown('a'), 3, 'the opt-out and the count are separate');
+  const screen = read('src/screens/LessonScreen.tsx');
+  assert.match(screen, /const brief = dictationShown\.current >= FULL_INVITATIONS;/);
+  const offer = read('src/components/DictationOffer.tsx');
+  assert.match(offer, /if \(declined\) return <Declined onClose=\{props\.onSkip\} onUndo=\{\(\) => decline\(false\)\} \/>/);
+  for (const line of ['¿Cambias de opinión? Actívalo otra vez cuando quieras en tu perfil.', 'Dictado al final de la lección', 'Mejor sí, sigue ofreciéndolo']) assert.ok(offer.includes(`ui(lang, '${line}')`), line);
+  // The name on that screen is the profile switch's own.
+  assert.ok(read('src/screens/ProfileScreen.tsx').includes("ui(lang, 'Dictado al final de la lección')"));
 });
 
 test('the camera button reads in full and the panel stays on screen in landscape', () => {

@@ -28,6 +28,9 @@ VIDEOS = {
     "welcome": ("welcome_video_script.json", "welcome/neo-welcome-{}-v1.mp4", "welcome-video.json", 576),
     "dictation": ("dictation_invite_script.json", "dictation/neo-invite-{}-v1.mp4", "dictation-invite.json", 432),
 }
+# How the voice is told to speak, and its stability (lower is livelier). The dictation is a
+# challenge Neo is excited about (user request 2026-12-31).
+DELIVERY = {"welcome": ("[warm, friendly, smiling] ", 0.5), "dictation": ("[excited, energetic, enthusiastic] ", 0.3)}
 # User decision 2026-12-30: Mexican Spanish and American English, each by a native voice.
 VOICES = {"es": "iDEmt5MnqUotdwCIVplo", "en": "TX3LPaxmHKxFdv7VOQHJ"}  # Enrique Mondragón, Liam
 FACE = "839a3ee0-bb47-4ed7-b578-08962abd1c9b"  # Neo's own face
@@ -86,8 +89,8 @@ def record(video: str, work: Path, env_file: Path, names: list[str]) -> None:
             reply = requests.post(
                 f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[language]}/with-timestamps?output_format=mp3_44100_128",
                 headers={"xi-api-key": voice_key}, timeout=120,
-                json={"text": "[warm, friendly, smiling] " + spoken(language, text), "model_id": "eleven_v4", "language_code": language,
-                      "seed": 1101, "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}})
+                json={"text": DELIVERY[video][0] + spoken(language, text), "model_id": "eleven_v4", "language_code": language,
+                      "seed": 1101, "voice_settings": {"stability": DELIVERY[video][1], "similarity_boost": 0.8}})
             reply.raise_for_status()
             words = timed_words(reply.json()["alignment"], language, text)
             data = base64.b64decode(reply.json()["audio_base64"])

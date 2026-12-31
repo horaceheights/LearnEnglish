@@ -10,9 +10,10 @@ import { captureDiagnosticError } from '../diagnostics';
 import {
   invitePhase, NEO_INVITES, SQUIRREL_INVITES, type InviteCues, type InvitePhase, type SquirrelInviteLanguage,
 } from '../dictation/dictationInvite';
+import { DICTATION_ITEM_COUNT } from '../dictation/dictationItems';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { colors, elevation, fontFamily, radii, spacing } from '../theme';
-import { AppText, Button, Chip, IconButton, useLanguageTheme } from '../ui';
+import { AppText, Button, Card, IconButton, useLanguageTheme } from '../ui';
 import { ui, type TargetLanguage } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 import { captionAt, WELCOME_COPY, WELCOME_EXAMPLE, type WelcomeLanguage } from '../welcomeVideo';
@@ -20,15 +21,20 @@ import { DictationMascot } from './DictationMascot';
 
 type Icon = ComponentProps<typeof Ionicons>['name'];
 type Props = {
-  onStart: () => void; onSkip: () => void; onDecline: () => void; active: boolean; width: number; height: number;
+  onStart: () => void; onSkip: () => void; onDecline: (declined: boolean) => void; active: boolean; width: number; height: number;
   /** The studied language: its words are the ones on the example paper. */
   target: TargetLanguage;
+  /** After the first invitations the offer only asks (user decision 2026-12-31). */
+  brief: boolean;
 };
+type GuideProps = Props & { onHow: () => void };
 type Control = { icon: Icon; label: string; onPress: () => void };
 
 const HANDWRITING = { [fontFamily.handwriting]: require('../../assets/welcome/Caveat_700Bold.ttf') };
 const NEO = require('../../assets/welcome/neo.webp');
 const TICK_SECONDS = 0.1;
+/** The short invitation stops this long before the second sentence. */
+const BREATH_SECONDS = 0.25;
 
 /**
  * Asked once, right after the last card. The lesson score is already saved.
@@ -38,11 +44,44 @@ const TICK_SECONDS = 0.1;
  */
 export function DictationOffer(props: Props) {
   const lang = useUiLanguage();
-  return lang === 'es' || lang === 'en' ? <NeoOffer {...props} lang={lang} /> : <SquirrelOffer {...props} lang={lang} />;
+  const [brief, setBrief] = useState(props.brief);
+  const [declined, setDeclined] = useState(false);
+  const decline = (value: boolean) => { setDeclined(value); props.onDecline(value); };
+  if (declined) return <Declined onClose={props.onSkip} onUndo={() => decline(false)} />;
+  const guide = { ...props, brief, onDecline: decline, onHow: () => setBrief(false) };
+  return lang === 'es' || lang === 'en' ? <NeoOffer {...guide} lang={lang} /> : <SquirrelOffer {...guide} lang={lang} />;
 }
 
-function NeoOffer({ lang, ...props }: Props & { lang: WelcomeLanguage }) {
-  const { active } = props;
+/** `No me interesa` says where to turn the dictation back on, and can be taken back here (user request 2026-12-31). */
+function Declined({ onClose, onUndo }: { onClose: () => void; onUndo: () => void }) {
+  const lang = useUiLanguage();
+  useBackAction(onClose);
+  return <View style={styles.page}>
+    <ScrollView contentContainerStyle={[styles.column, styles.narrow]} style={styles.flex}>
+      <AppText accessibilityRole="header" align="center" variant="title">{ui(lang, 'Ya no te ofreceré el dictado')}</AppText>
+      <AppText align="center" color={colors.ink.secondary} variant="reading">
+        {ui(lang, '¿Cambias de opinión? Actívalo otra vez cuando quieras en tu perfil.')}
+      </AppText>
+      <AppText align="center" color={colors.teal[600]} variant="bodyStrong">
+        {`${ui(lang, 'Perfil')} › ${ui(lang, 'Dictado al final de la lección')}`}
+      </AppText>
+      <Card style={styles.setting}>
+        <View style={styles.flex}>
+          <AppText variant="bodyStrong">{ui(lang, 'Dictado al final de la lección')}</AppText>
+          <AppText color={colors.ink.secondary} variant="label">{ui(lang, 'Con papel, lápiz y la cámara. No cambia tu puntuación.')}</AppText>
+        </View>
+        <View accessible={false} style={styles.switch}><View style={styles.knob} /></View>
+      </Card>
+    </ScrollView>
+    <View style={[styles.footer, styles.narrow, styles.actions]}>
+      <Button label={ui(lang, 'Entendido')} onPress={onClose} />
+      <Button label={ui(lang, 'Mejor sí, sigue ofreciéndolo')} onPress={onUndo} variant="outline" />
+    </View>
+  </View>;
+}
+
+function NeoOffer({ lang, ...props }: GuideProps & { lang: WelcomeLanguage }) {
+  const { active, brief, onHow } = props;
   const invite = NEO_INVITES[lang];
   const copy = WELCOME_COPY[lang];
   const [seconds, setSeconds] = useState(0);
@@ -80,14 +119,17 @@ function NeoOffer({ lang, ...props }: Props & { lang: WelcomeLanguage }) {
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const again = () => { setEnded(false); setSeconds(0); player.currentTime = 0; play(); };
+  // The short invitation is the video's first sentence.
+  const hush = brief && playing && seconds >= invite.cues.paper - BREATH_SECONDS;
+  useEffect(() => { if (hush) { quiet(); setEnded(true); } }, [hush, quiet]);
   // Without a video, or once it is over, every word and picture is there.
   const now = over ? Infinity : seconds;
-  const line = failed ? invite.captions.flat() : invite.captions[captionAt(invite, now)];
+  const line = brief ? invite.captions[0] : failed ? invite.captions.flat() : invite.captions[captionAt(invite, now)];
   const control: Control | null = failed ? null
     : playing ? { icon: 'pause', label: copy.pause, onPress: quiet }
       : over ? { icon: 'refresh', label: copy.replay, onPress: again } : { icon: 'play', label: copy.play, onPress: play };
 
-  return <OfferPage {...props} control={control} cues={invite.cues} now={now} quiet={quiet}
+  return <OfferPage {...props} control={control} cues={invite.cues} now={brief ? Infinity : now} onHow={() => { onHow(); again(); }} quiet={quiet}
     caption={<>
       <AppText color={colors.ink.muted} variant="label">{copy.neo}</AppText>
       <AppText color={colors.ink.muted} variant="heading">
@@ -102,8 +144,8 @@ function NeoOffer({ lang, ...props }: Props & { lang: WelcomeLanguage }) {
     </View>} />;
 }
 
-function SquirrelOffer({ lang, ...props }: Props & { lang: SquirrelInviteLanguage }) {
-  const { active } = props;
+function SquirrelOffer({ lang, ...props }: GuideProps & { lang: SquirrelInviteLanguage }) {
+  const { active, brief } = props;
   const invite = SQUIRREL_INVITES[lang];
   const player = useAudioPlayer(invite.audio, { updateInterval: TICK_SECONDS * 1000 });
   const status = useAudioPlayerStatus(player);
@@ -114,23 +156,24 @@ function SquirrelOffer({ lang, ...props }: Props & { lang: SquirrelInviteLanguag
   const quiet = useCallback(() => { try { player.pause(); } catch { /* Released on unmount. */ } }, [player]);
 
   // Speaks once on arrival; leaving the app stops it, and the speaker button repeats it.
+  // The short invitation has no recording here, so it is silent.
   useEffect(() => {
     if (!active) { quiet(); return; }
-    if (spoken.current) return;
+    if (brief || spoken.current) return;
     spoken.current = true;
     speak();
-  }, [active, quiet, speak]);
+  }, [active, brief, quiet, speak]);
 
   const talking = status.playing && active;
   return <OfferPage {...props} cues={invite.cues} quiet={quiet}
     // Stopped halfway or finished, the page shows the whole dictation.
     now={talking ? status.currentTime : Infinity}
-    control={{ icon: talking ? 'volume-high' : 'volume-medium-outline', label: ui(lang, 'Escuchar otra vez'), onPress: speak }}
-    caption={<AppText variant="heading">{ui(lang, 'Si tienes libreta y lápiz a la mano, vamos a hacer un dictado.')}</AppText>}
+    control={brief ? null : { icon: talking ? 'volume-high' : 'volume-medium-outline', label: ui(lang, 'Escuchar otra vez'), onPress: speak }}
+    caption={<AppText variant="heading">{brief ? ui(lang, '¡Vamos al siguiente nivel!') : ui(lang, 'Si tienes libreta y lápiz a la mano, vamos a hacer un dictado.')}</AppText>}
     face={size => <DictationMascot pose={talking ? 'talking' : 'happy'} size={size - spacing.xl} />} />;
 }
 
-function OfferPage({ onStart, onSkip, onDecline, width, height, target, face, caption, control, cues, now, quiet }: Omit<Props, 'active'> & {
+function OfferPage({ onStart, onSkip, onDecline, onHow, brief, width, height, target, face, caption, control, cues, now, quiet }: Omit<GuideProps, 'active'> & {
   face: (size: number) => ReactNode; caption: ReactNode; control: Control | null; cues: InviteCues; now: number; quiet: () => void;
 }) {
   const lang = useUiLanguage();
@@ -158,14 +201,23 @@ function OfferPage({ onStart, onSkip, onDecline, width, height, target, face, ca
     <Button icon="create-outline" label={ui(lang, '¡Sí, vamos!')} onPress={leave(onStart)} />
     <View style={styles.no}>
       <Button label={ui(lang, 'Ahora no')} onPress={leave(onSkip)} style={styles.half} variant="outline" />
-      <Button label={ui(lang, 'No me interesa')} onPress={leave(onDecline)} style={styles.half} variant="ghost" />
+      <Button label={ui(lang, 'No me interesa')} onPress={leave(() => onDecline(true))} style={styles.half} variant="ghost" />
     </View>
   </View>;
-  const explanation = <>
-    <View style={styles.title}>
-      <Chip label={ui(lang, 'Reto extra')} style={styles.chip} tone="notice" />
-      <AppText accessibilityRole="header" align="center" variant="title">{ui(lang, '¡Vamos al siguiente nivel!')}</AppText>
+  const recommended = <View style={styles.recommended}>
+    <Ionicons color={colors.action[600]} name="trophy" size={26} />
+    <View style={styles.flex}>
+      <AppText variant="heading">{ui(lang, 'Muy recomendado')}</AppText>
+      <AppText color={colors.ink.secondary} variant="label">{ui(lang, 'Escribir te ayuda a recordar mucho mejor. ¡Hazlo siempre que puedas!')}</AppText>
     </View>
+  </View>;
+  const explanation = brief ? <>
+    <DictationScene cues={cues} now={now} phase={phase} target={target} />
+    <AppText align="center" color={colors.ink.secondary} variant="reading">{ui(lang, '{count} frases, una foto y listo.', { count: DICTATION_ITEM_COUNT })}</AppText>
+    {recommended}
+    <Button label={ui(lang, '¿Cómo funciona?')} onPress={onHow} variant="ghost" />
+  </> : <>
+    <AppText accessibilityRole="header" align="center" variant="title">{ui(lang, '¡Vamos al siguiente nivel!')}</AppText>
     <DictationScene cues={cues} now={now} phase={phase} target={target} />
     <View accessibilityRole="list" style={styles.steps}>
       {steps.map((step, index) => {
@@ -180,9 +232,7 @@ function OfferPage({ onStart, onSkip, onDecline, width, height, target, face, ca
       <Ionicons color={colors.status.success} name="happy-outline" size={24} />
       <AppText style={styles.flex} variant="bodyStrong">{ui(lang, 'La cámara se abre aquí. No tienes que guardar ni subir nada.')}</AppText>
     </View>
-    <AppText align="center" color={colors.ink.secondary} variant="label">
-      {ui(lang, 'Escribir te ayuda a recordar mucho mejor las palabras. ¡Te recomiendo hacerlo siempre que puedas!')}
-    </AppText>
+    {recommended}
   </>;
 
   // The buttons never scroll away: on every phone the way in and the way out stay in sight.
@@ -252,9 +302,11 @@ const styles = StyleSheet.create({
   neo: { backgroundColor: colors.surface.sunken, borderRadius: radii.lg, overflow: 'hidden' },
   control: { bottom: -spacing.sm, position: 'absolute', right: -spacing.sm },
   // Room for the longest line, so nothing below moves while Neo talks.
-  caption: { backgroundColor: colors.surface.card, borderRadius: radii.md, flex: 1, gap: spacing.xs, justifyContent: 'center', minHeight: 132, minWidth: 0, padding: spacing.md, ...elevation.card },
-  chip: { alignSelf: 'center' },
-  title: { alignItems: 'center', gap: spacing.xs },
+  caption: { backgroundColor: colors.surface.card, borderRadius: radii.md, flex: 1, gap: spacing.xs, justifyContent: 'center', minHeight: 140, minWidth: 0, padding: spacing.md, ...elevation.card },
+  recommended: { alignItems: 'center', backgroundColor: colors.tint.gold, borderColor: colors.stage.use, borderRadius: radii.md, borderWidth: 2, flexDirection: 'row', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+  setting: { alignItems: 'center', flexDirection: 'row', gap: spacing.md },
+  switch: { backgroundColor: colors.line.strong, borderRadius: radii.pill, height: 28, justifyContent: 'center', padding: 3, width: 48 },
+  knob: { backgroundColor: colors.surface.card, borderRadius: radii.pill, height: 22, width: 22 },
   scene: { alignItems: 'center', borderRadius: radii.lg, flexDirection: 'row', gap: spacing.md, overflow: 'hidden', padding: spacing.md },
   viewfinder: { flex: 1, minWidth: 0, padding: spacing.sm },
   paper: { backgroundColor: colors.surface.card, borderRadius: spacing.xs, paddingBottom: spacing.md, paddingHorizontal: spacing.md },
