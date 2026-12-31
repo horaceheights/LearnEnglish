@@ -20,6 +20,6 @@ test('each card names the level, a short name, progress and units', () => {
     assert.ok(cards.includes(text), text);
   }
   const tag = title => title.match(/[ABC][12]\+?/)?.[0] ?? title;
-  assert.ok(cards.includes(String.raw`title.match(/[ABC][12]\+?/)`));
+  assert.ok(read('src/lessonLocation.ts').includes(String.raw`title.match(/[ABC][12]\+?/)`));
   assert.deepEqual(['A1', 'A1+', 'Español A1 (beta)', 'Español A1+ (beta)'].map(tag), ['A1', 'A1+', 'A1', 'A1+']);
 });
