@@ -29,7 +29,7 @@ export function lessonHarness(viewport, options = {}) {
     useEffect: () => {}, useLayoutEffect: () => {}, Fragment: 'Fragment',
     // Course app language (2026-11-19): contexts render their default unless a test picks a language.
     createContext: value => ({ value, Provider: props => element('Fragment', { children: props.children }) }),
-    useContext: context => options.uiLanguage ?? context.value };
+    useContext: context => typeof context.value === 'string' ? options.uiLanguage ?? context.value : context.value };
   class Value { setValue() {} interpolate() { return 0; } getTranslateTransform() { return []; } }
   const rn = { AppState: { currentState: 'active' }, Platform: { OS: 'android' }, KeyboardAvoidingView: 'View', ActivityIndicator: 'View', Switch: 'Switch', TextInput: 'TextInput', Modal: props => props.visible ? element('Fragment', { children: props.children }) : null, View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', Image: 'Image',
     useWindowDimensions: () => viewport, StyleSheet: { create: x => x, absoluteFill: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 } },
@@ -61,12 +61,14 @@ export function lessonHarness(viewport, options = {}) {
       if (id === 'expo-haptics') return { impactAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } };
       if (id === 'expo-linear-gradient') return { LinearGradient: 'View' };
       if (id === '@expo/vector-icons/Ionicons') return { default: p => element('View', { style: { width: p.size, height: p.size } }) };
-      if (/\.(wav|mp3|webp|png)$/.test(id)) return id;
+      if (/\.(wav|mp3|mp4|webp|png|ttf)$/.test(id)) return id;
+      if (id === 'expo-font') return { useFonts: () => [true, null] };
       if (id === 'expo-file-system') return { File: class {} };
       if (id === 'expo-audio') return { RecordingPresets: { HIGH_QUALITY: {} },
         createAudioPlayer: () => { stats.audioPlayers++; return {}; }, createAudioPlaylist: () => ({}), useAudioPlaylistStatus: () => ({}),
         useAudioPlayer: () => ({}), useAudioPlayerStatus: () => ({}), useAudioRecorder: () => ({}), useAudioRecorderState: () => ({}) };
       // Neo entry: the server says Neo is unavailable here, so it renders nothing.
+      if (id.endsWith('/localLessonResults')) return { lessonResults: { list: async () => [] } };
       if (id.endsWith('/neoApi')) return { neoStatus: async () => null, neoLink: async () => '' };
       if (id.endsWith('/api') || id.endsWith('/tutorApi') || id.endsWith('/diagnostics') || id.endsWith('/lessonAudioCache') || id.includes('spanglish-speech/src')) return new Proxy({}, { get: () => () => false });
       if (id === 'expo-updates') return { channel: null };
@@ -107,7 +109,9 @@ export function lessonHarness(viewport, options = {}) {
         }
         if (item.type === 'Fragment') return build(item.props.children, address + '/fragment');
         const props = item.props || {}, node = Yoga.Node.create(config);
-        const style = flat(typeof props.style === 'function' ? props.style({ pressed: false }) : props.style);
+        // React Native gives a bundled picture its file's own size unless its style replaces it.
+        const file = item.type === 'Image' && /assets\/welcome\/(boy|girl)\.webp$/.test(props.source) ? { width: 720, height: 480 } : {};
+        const style = { ...file, ...flat(typeof props.style === 'function' ? props.style({ pressed: false }) : props.style) };
         const record = { node, props, style, type: item.type, text: item.type === 'Text' ? textOf(props.children) : '', clip: clips.at(-1) };
         records.push(record);
         for (const [key, value] of Object.entries(style)) {
@@ -124,6 +128,7 @@ export function lessonHarness(viewport, options = {}) {
             if (edge !== undefined) node['set' + kind[0].toUpperCase() + kind.slice(1)](edge, value);
           }
           if (['top', 'bottom', 'left', 'right'].includes(key) && typeof value === 'number') node.setPosition(Yoga['EDGE_' + key.toUpperCase()], value);
+          if (['top', 'bottom', 'left', 'right'].includes(key) && String(value).endsWith('%')) node.setPositionPercent(Yoga['EDGE_' + key.toUpperCase()], parseFloat(value));
           if (['gap', 'columnGap', 'rowGap'].includes(key)) node.setGap(Yoga[key === 'gap' ? 'GUTTER_ALL' : key === 'rowGap' ? 'GUTTER_ROW' : 'GUTTER_COLUMN'], value);
         }
         if (item.type === 'Text') node.setMeasureFunc(record.measure = (w, wm, h, hm) => {

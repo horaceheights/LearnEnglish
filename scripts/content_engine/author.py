@@ -208,6 +208,11 @@ def _choice(slide: str, stage: str, item: dict, pool: list[dict], count: int, *,
     spec = {"recipe": "choice", "slide_id": slide, "stage": stage,
             "options": [_option(each, image=image, suffix=slide.lower(), captions=captions) for each in options],
             "answer": options.index(item)}
+    if image:
+        # A two-part line shows its picture choice as both photos (user request 2026-12-29).
+        for option, each in zip(spec["options"], options):
+            if each.get("photo_pair"):
+                option["lead_image_url"] = each["turns"][0]["image"]
     if stage in ("Recognize", "Listen") and not image:
         # Written choices carry their authored Spanish for the on-demand
         # Traducir button (user decisions 2026-11-18).
@@ -444,6 +449,11 @@ def propose_lesson(brief: dict, standards: dict, rejected_pairs=frozenset()) -> 
                 raise BriefError(f"Each turn of {item['text']!r} needs its text, speaker and image.")
         if item.get("turns") and " ".join(turn["text"] for turn in item["turns"]) != item["text"]:
             raise BriefError(f"The turns of {item['text']!r} must say exactly its text.")
+        if item.get("photo_pair") and (
+                len(item.get("turns") or []) != 2 or item["turns"][0]["image"] == item["image"]
+                or item["turns"][1]["image"] != item["image"] or item.get("four_card") is not False):
+            raise BriefError(f"The photo pair of {item['text']!r} needs two turns, the first photo and then "
+                             "its own `image`, and `four_card: false`.")
         if item.get("listening_turns"):
             turns = item["listening_turns"]
             if (not all(all(turn.get(field) for field in ("text", "speaker", "image")) for turn in turns)

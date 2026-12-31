@@ -44,6 +44,9 @@ try {
   & node --test tests/course-ui-language.test.cjs tests/help-language.test.cjs tests/learner-languages.test.cjs tests/practice-time.test.cjs tests/course-level-cards.test.cjs tests/content-download.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Per-course app language (English for English speakers) failed.' }
 
+  & node --test tests/welcome-video.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Neo welcome video: recordings, picture cues, order or layout failed.' }
+
   & node --test tests/practice-reminders.test.cjs tests/practice-reminders-native.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Practice reminder schedule, permission or layout checks failed.' }
 
@@ -89,6 +92,9 @@ try {
   & node --test tests/manual-sentence-translation.test.cjs tests/web-legacy-completion-translation.test.cjs tests/reply-image-sequence.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Sentence translation and pre-choice reply sequencing failed.' }
 
+  & node --test tests/word-taps.test.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Word taps, sentence icon or missed-word practice failed.' }
+
   & node --test tests/section-briefing.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de las pantallas de transición entre secciones.' }
 
@@ -107,6 +113,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Authored clock evidence and listening boundaries failed.' }
   & node --test tests/photo-timeline.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Yesterday, today, tomorrow photo timeline rules failed.' }
+  & node --test tests/photo-pair.test.cjs
+  if ($LASTEXITCODE -ne 0) { throw 'Two-part photo pair rules failed.' }
   & node --test tests/memory-bubble.test.cjs
   if ($LASTEXITCODE -ne 0) { throw 'Memory bubble rules failed.' }
   & node --test tests/speaker-bubble.test.cjs

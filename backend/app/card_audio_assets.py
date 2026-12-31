@@ -55,6 +55,15 @@ RETIRED_PRE_V4_ASSET_IDS = frozenset(
     json.loads(V4_REPLACEMENTS_PATH.read_text(encoding="utf-8"))["retired_asset_ids"]
 )
 
+# One-word clips that said a different word, retired on 2026-12-29 the same way.
+WRONG_WORD_REPLACEMENTS = json.loads(
+    Path(__file__).with_name("course_audio_wrong_word_replacements.json").read_text(encoding="utf-8")
+)["clips"]
+RETIRED_WRONG_WORD_ASSET_IDS = frozenset(
+    asset_id for clip in WRONG_WORD_REPLACEMENTS for asset_id in clip["retired_asset_ids"]
+)
+REJECTED_TAKE_IDS = frozenset(clip["rejected_take_id"] for clip in WRONG_WORD_REPLACEMENTS)
+
 
 def storage_dir() -> Path:
     configured = os.getenv("COURSE_AUDIO_STORAGE_DIR", "").strip()
@@ -138,7 +147,7 @@ def _asset(
     ).hexdigest()[:20]
     safe_lesson_id = re.sub(r"[^a-z0-9-]+", "-", lesson_id.lower()).strip("-")
     asset_id = f"{safe_lesson_id}-c{card_index + 1:03d}-{purpose}-{digest}"
-    if asset_id in RETIRED_PRE_V4_ASSET_IDS:
+    if asset_id in RETIRED_PRE_V4_ASSET_IDS or asset_id in RETIRED_WRONG_WORD_ASSET_IDS:
         return _asset(
             lesson_id, card_index, card, purpose=purpose, text=text, mode=mode, variant=variant,
             semantic_role=semantic_role, speaker_role=speaker_role,

@@ -17,6 +17,8 @@ export type ReminderSettings = {
 /** Reminders stop by themselves after this many days without opening the app. */
 export const REMINDER_WINDOW_DAYS = 14;
 export const REMINDER_STEP_MINUTES = 30;
+/** Android may deliver this late; until then opening the app keeps a reminder that has not arrived. */
+export const REMINDER_LATE_MINUTES = 60;
 const DEFAULT_HOUR = 19;
 
 // Spread over the week; five days are Monday to Friday.
@@ -68,6 +70,21 @@ export function plannedReminders(settings: ReminderSettings, now: Date, goalMetT
     if (settings.days.includes((moment.getDay() + 6) % 7) && moment.getTime() > now.getTime()) moments.push(moment);
   }
   return moments;
+}
+
+/** Today's reminder when its hour has just passed: the phone may still be about to deliver it. */
+export function lateReminder(settings: ReminderSettings, now: Date, goalMetToday: boolean): Date | null {
+  if (!settings.on || goalMetToday || !settings.days.includes((now.getDay() + 6) % 7)) return null;
+  const moment = new Date(now.getFullYear(), now.getMonth(), now.getDate(), settings.hour, settings.minute);
+  const late = now.getTime() - moment.getTime();
+  return late >= 0 && late <= REMINDER_LATE_MINUTES * 60000 ? moment : null;
+}
+
+/** The next reminder to show while the server sends them; its answer may be missing or a moment behind. */
+export function serverNext(settings: ReminderSettings, answered: Date | null, now: Date, goalMetToday: boolean): Date | null {
+  const ahead = answered && answered.getTime() > now.getTime();
+  const doneToday = goalMetToday && answered?.toDateString() === now.toDateString();
+  return ahead && !doneToday ? answered : plannedReminders(settings, now, goalMetToday)[0] || null;
 }
 
 /** Friendly and short, never about a lost streak (guardrails). The text turns with the calendar day. */

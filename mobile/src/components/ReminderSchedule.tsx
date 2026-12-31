@@ -8,7 +8,7 @@ import { AppText, IconButton, useLanguageTheme } from '../ui';
 import { ui, type UiLanguage } from '../uiText';
 
 // Monday first, like the goal card and ReminderSettings.days.
-const DAY_NAMES = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+export const DAY_NAMES = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
 
 /** The weekdays and the one time of the practice reminder, in the offer and the profile. */
 export function ReminderSchedule({ lang, settings, onChange }: {

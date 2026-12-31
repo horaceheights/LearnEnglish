@@ -73,8 +73,9 @@ class NeoPracticeTests(unittest.TestCase):
         self.assertEqual(200, result.status_code, result.text)
         body = result.json()
         self.assertEqual(PASSES, {key: body[key] for key in PASSES})
-        self.assertEqual((6, 300), (body["reply_limit"], body["max_seconds"]))
-        self.assertNotIn("wrap_up_note", body)  # nothing is sent to Neo mid-call; he closes after the last photo
+        self.assertEqual((6, 480), (body["reply_limit"], body["max_seconds"]))
+        # User, 2026-12-29: a call that runs long ends with Neo's own goodbye, with a minute left to say it.
+        self.assertEqual((420, "[TIME IS UP]"), (body["wrap_seconds"], body["time_up"]))
         self.assertIn("People", body["dynamic_variables"]["unit_title"])
         self.assertIn("He is a boy.", body["dynamic_variables"]["unit_content"])
         # The photos on screen, in the order Neo is told, and his own words for moving on and for ending.
@@ -156,6 +157,10 @@ class NeoPracticeTests(unittest.TestCase):
         # Nothing is sent to Neo while he talks: a mid-call note made him stall and repeat himself.
         self.assertNotIn("contextual_update", page.text)
         self.assertNotIn("state.limit", page.text)
+        # The time-up signal waits until he has finished his turn, is never shown, and his goodbye cannot be cut off.
+        for part in ("now > state.playUntil + 600", "type: 'user_message', text: state.timeUpText", "if (state.timeUp) closing = true;",
+                     "message.type === 'user_transcript' && !state.timeUp", "!state.muted && !state.timeUp && ("):
+            self.assertIn(part, page.text)
 
     def test_every_language_course_has_its_call_in_the_learners_help_language(self):
         courses = neo.catalog()["courses"]
@@ -180,6 +185,10 @@ class NeoPracticeTests(unittest.TestCase):
             for rule in ("You are an AI", "{{unit_content}}", "ACCEPT WHAT A NATIVE SPEAKER WOULD UNDERSTAND AS RIGHT", "WHEN THE CALL ENDS",
                          course["cue"], "Never comment on pronunciation"):
                 self.assertIn(rule, prompt, (key, rule))
+            # The goodbye when the time is up, in the learner's help language (user's words, 2026-12-29).
+            time_up = {"es": ("se nos acabó el tiempo", "¡Me tengo que ir!"), "en": ("our time is up for this call", "I need to go now.")}
+            for words in (neo.TIME_UP, *time_up[course["help"]], course["goodbye"]):
+                self.assertIn(words, prompt.split("- WHEN THE TIME IS UP.")[1], (key, words))
             for mark in ("<es>", "</es>", "{cue}", "{goodbye}"):
                 self.assertNotIn(mark, prompt + course["first_message"], (key, mark))
             self.assertGreaterEqual(len(course["lessons"]), 6, key)

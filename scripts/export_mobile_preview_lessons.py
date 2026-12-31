@@ -112,6 +112,8 @@ def lesson_images(lesson: object) -> tuple[set[str], set[str]]:
             card.prompt_image_url,
             completion_scene.image_url if completion_scene else "",
             *(option.image_url for option in card.options),
+            # A two-part line shows each picture choice as a photo pair (2026-12-29).
+            *(getattr(option, "lead_image_url", None) or "" for option in card.options),
             *(turn.image_url for turn in card.audio_turns),
             *(turn.image_url for turn in card.answer_audio_turns),
             *(turn.image_url for turn in card.success_audio_turns),

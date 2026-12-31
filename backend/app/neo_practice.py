@@ -29,7 +29,9 @@ pages = APIRouter(prefix="/neo", include_in_schema=False)
 
 WEEKLY_SESSIONS = 0          # 0 = no weekly limit (user, 2026-12-04, "for now" while testing); 2 was approved 2026-12-03 for paying learners
 REPLY_LIMIT = 6              # no longer ends a call (user, 2026-12-04: calls were cut at about 1:30); kept for apps that read it
-MAX_SECONDS = 300            # hard stop at both providers. A call ends by itself after its last photo, at about 2:30 to 4:00
+MAX_SECONDS = 480            # hard stop at both providers (user, 2026-12-29: at 300 a slower call was cut at photo 5 of 6)
+WRAP_SECONDS = 420           # from here Neo says the time is up, gives feedback and says goodbye, once he has finished his turn
+TIME_UP = "[TIME IS UP]"     # what the page sends Neo then; his rules (courses.TIME_RULE in the demo) say what to do
 PHOTO_COUNT = 6              # photos in one call, one from each of several lessons
 TICKET_SECONDS = 120         # a ticket must be redeemed soon after the app issues it
 DAILY_TICKETS = 20           # bounds retries; tickets are free until redeemed
@@ -244,6 +246,7 @@ async def start(payload: Ticket):
     course = catalog()["courses"][key]
     # The page shows the photos and listens for Neo's own words: his cue moves to the next photo, his goodbye ends the call.
     return {**passes, "dynamic_variables": variables, "reply_limit": REPLY_LIMIT, "max_seconds": MAX_SECONDS,
+            "wrap_seconds": WRAP_SECONDS, "time_up": TIME_UP,
             "photos": [photo["url"] for photo in deck], "photo_cue": course["cue"], "goodbye": course["goodbye"],
             "help": course["help"], "target": course["target"]}
 

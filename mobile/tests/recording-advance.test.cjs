@@ -63,6 +63,8 @@ async function scenario(stallAt) {
     setReviewingRecording: () => {}, setAttempt: () => {}, setContinueAfterCoaching: () => {},
     onPassed: () => { passes++; passedAt = now; }, playModel: async () => {},
     passed: true, continueAfterCoaching: false,
+    // Ordinary sentence cards: no missed-word practice.
+    focus: null, wordsCanRepeat: false, phrase: 'fixture', sentence: 'fixture', lang: 'es', ui: (_, text) => text, setFocusState: () => {},
   };
   for (const name of ['RECORDING_REVEAL_MS', 'RECORDING_LOAD_TIMEOUT_MS', 'GRADING_REVIEW_MS', 'SUCCESS_ADVANCE_WATCHDOG_MS', 'MAX_AUTOMATIC_ATTEMPTS']) {
     env[name] = Number(source.match(new RegExp(`const ${name} = ([0-9_]+);`))[1].replaceAll('_', ''));

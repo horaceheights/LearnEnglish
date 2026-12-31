@@ -17,6 +17,9 @@ module.exports = ({ config }) => {
     ...(variantScheme ? { scheme: variantScheme } : {}),
     android: {
       ...config.android,
+      // Google delivers the server's reminders (2026-12-30). The file has no app for the
+      // development build, which would then fail to compile. It holds no secret.
+      ...(isDevelopment ? {} : { googleServicesFile: './google-services.json' }),
       ...(identifierSuffix ? { package: `${config.android.package}${identifierSuffix}` } : {}),
     },
     ios: {
@@ -24,8 +27,6 @@ module.exports = ({ config }) => {
       ...(identifierSuffix ? { bundleIdentifier: `${config.ios.bundleIdentifier}${identifierSuffix}` } : {}),
     },
     plugins: [
-      // Reminders are local, so no push entitlement; must precede expo-notifications (2026-12-23).
-      './plugins/withLocalNotificationsOnly',
       ...(config.plugins || []),
       'expo-video',
       'expo-secure-store',

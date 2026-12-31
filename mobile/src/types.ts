@@ -11,6 +11,8 @@ export type ChoiceOption = {
   clock_cues?: TeachingClock[];
   /** Authored Spanish for a written Recognize choice, shown only by the Traducir button. */
   spanish_translation?: string;
+  /** The first photo of a two-part line's pair; `image_url` is the second (photoPair.ts). */
+  lead_image_url?: string;
 };
 
 export type CourseAudioAsset = {

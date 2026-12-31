@@ -26,7 +26,12 @@ function barScale(voice: Animated.Value, phase: number) {
  * drawn from Views, never an Image, and sits above the photo without catching touches. While that
  * person's voice plays the bubble stays still and its bars rise and fall; otherwise they rest.
  */
-export function SpeakerBubble({ anchor, speaking = false }: { anchor: SpeakerAnchor | null; speaking?: boolean }) {
+export function SpeakerBubble({ anchor, speaking = false, visible }: {
+  anchor: SpeakerAnchor | null;
+  speaking?: boolean;
+  /** The part of the photo's width that shows, when its frame is cropped (a photo pair). */
+  visible?: readonly [number, number];
+}) {
   const lang = useUiLanguage();
   const reduceMotion = useReducedMotion();
   const [frame, setFrame] = useState({ width: 0, height: 0 });
@@ -46,7 +51,7 @@ export function SpeakerBubble({ anchor, speaking = false }: { anchor: SpeakerAnc
   }, [voice, moving]);
 
   if (!anchor) return null;
-  const layout = bubbleLayout(anchor, frame.width, frame.height);
+  const layout = bubbleLayout(anchor, frame.width, frame.height, visible);
   const size = layout?.size ?? 0;
   const height = layout?.height ?? 0;
   const edge = Math.max(1.5, size * 0.055);

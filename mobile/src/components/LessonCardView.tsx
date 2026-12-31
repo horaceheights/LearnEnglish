@@ -1,5 +1,7 @@
 import { TutorButton } from './TutorButton';
 import { vocabularyText } from './VocabularyText';
+import { tappableWords, useWordTaps } from './WordTaps';
+import { wordTapParts } from '../wordTaps';
 import { Animated, Easing, PanResponder, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useVideoPlayer, VideoView, type VideoSource } from 'expo-video';
@@ -14,11 +16,12 @@ import { optionTranslationLineCount, optionTranslationText } from '../optionTran
 import { lessonMistakeHint } from '../lessonMistakeHints';
 import { isWrittenRecognize } from '../lessonPromptPresentation';
 import { awaitingConstructionRetry } from '../constructionTeaching';
-import { IMAGE_CHOICE_INSET, imageChoiceLayout, isPhoneLandscape } from '../lessonViewportLayout';
+import { IMAGE_CHOICE_INSET, imageChoiceLayout, isPhoneLandscape, PHOTO_PAIR_ASPECT } from '../lessonViewportLayout';
 import { promptChoiceRowHeight } from '../promptChoiceLayout';
 import type { ChoiceOption, LessonCard, TeachingClock } from '../types';
 import { visibleClockCues } from '../teachingClock';
 import { teachingOptionImageUrl, visibleTurnImageUrl } from '../lessonTurnImages';
+import { photoPair, playingPart } from '../photoPair';
 import { timelineFocus } from '../photoTimeline';
 import { learnProhibitSign } from '../prohibitSign';
 import { optionSpeaker } from '../speakerBubble';
@@ -29,6 +32,7 @@ import {
 } from './LessonMediaFrame';
 import { OptionMediaImage } from './OptionMediaImage';
 import { MemoryBubble } from './MemoryBubble';
+import { PhotoPair } from './PhotoPair';
 import { PhotoTimeline } from './PhotoTimeline';
 import { PronunciationPractice } from './PronunciationPractice';
 import type { ReactNode } from 'react';
@@ -157,6 +161,8 @@ export function LessonCardView({
   const lang = useUiLanguage();
   const { height: viewportHeight, width: viewportWidth, fontScale } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
+  // Before the correct answer a tap on a choice is the answer itself; afterwards its words can be heard.
+  const wordTaps = useWordTaps();
   const isPronunciation = card.stage === 'Pronunciation Practice' || card.stage === 'Speak';
   const teachingImageUrl = teachingOptionImageUrl(card, playingTurnImageUrl);
   const learnSign = useMemo(() => learnProhibitSign(card), [card]);
@@ -208,6 +214,8 @@ export function LessonCardView({
   const useFourImagePortraitGrid = usePortraitImageGrid && card.options.length === 4;
   const usePortraitImageStack = !isLandscape && !hasTextOnlyOptions && card.options.length === 2;
   const useSingleImageLayout = !hasTextOnlyOptions && card.options.length === 1;
+  // A two-part line shows every picture choice as a pair of photos (photoPair.ts).
+  const usePhotoPairs = card.options.length > 1 && card.options.every((option) => photoPair(option));
   const useThreeByTwoOptionMedia = card.options.some((option) => Boolean(option.image_url));
   // These two Lesson 1.7 comparisons intentionally teach the contrast with
   // still choices. Other action-backed choices keep their normal video behavior.
@@ -428,7 +436,7 @@ export function LessonCardView({
   const boundedImageChoices = !hasTextOnlyOptions && !isPronunciation && !isMissionTile
     && (!isLandscape || phoneLandscape) && card.options.length > 0
     ? imageChoiceLayout(innerCardWidth, Math.max(0, availableCardHeight - cardVerticalChrome - feedbackReservedHeight - 2),
-        card.options.length, !isLandscape)
+        card.options.length, !isLandscape, usePhotoPairs)
     : null;
   // A two-card portrait stack may scale uniformly when height is limited.
   // Never apply this width constraint to a four-card grid: it must stay 2x2.
@@ -651,6 +659,7 @@ export function LessonCardView({
             onPassed={onPronunciationPassed}
             onUnavailable={onPronunciationUnavailable}
             phrase={card.audio_text || card.prompt}
+            translation={card.spanish_translation || ''}
             presentation={isMissionVoiceGate ? 'mission-voice-gate' : 'standard'}
             missionSuccessLabel={missionVoiceGate?.successLabel}
             headerReplayRequestId={pronunciationReplayRequestId}
@@ -772,6 +781,7 @@ export function LessonCardView({
                           useFourImagePortraitGrid
                             ? styles.optionImageFourByFiveFrame
                             : styles.optionImageThreeByTwoFrame,
+                          usePhotoPairs ? { aspectRatio: PHOTO_PAIR_ASPECT } : null,
                           showHelp && !boundedImageChoices ? styles.optionImageThreeByTwoHelp : null,
                         ]}
                         >
@@ -784,6 +794,12 @@ export function LessonCardView({
                             />
                           ) : card.memory_bubble && card.stage === 'Learn' && card.options.length === 1 ? (
                             <MemoryBubble bubble={card.memory_bubble} onLoad={onTeachingImageReady} />
+                          ) : usePhotoPairs ? (
+                            <PhotoPair
+                              images={photoPair(option)!}
+                              speakerRole={optionSpeaker(card, option.image_url)}
+                              speakingPart={speaking ? playingPart(card, playingTurnImageUrl) : null}
+                            />
                           ) : <OptionMediaImage
                             imageUrl={teachingImageUrl || option.image_url}
                             clockCues={visibleClockCues(card, card.options.length === 1 ? clockCues : option.clock_cues, result === 'correct')}
@@ -822,7 +838,10 @@ export function LessonCardView({
                         ]}
                         textBreakStrategy="simple"
                       >
-                        {vocabularyText(option.label || '', vocabulary, revealCorrect || revealWrong)}
+                        {wordTaps && result === 'correct'
+                          ? tappableWords({ api: wordTaps, parts: wordTapParts(option.label, option.spanish_translation || ''), surface: `option-${option.id}`,
+                              lift: textOptionFontSize * 0.8, vocabulary: revealCorrect ? [] : vocabulary })
+                          : vocabularyText(option.label || '', vocabulary, revealCorrect || revealWrong)}
                       </Text>
                       {optionTranslationText(option, optionTranslationsVisible) ? (
                         // The tile grew by this band, so the English keeps its own space.

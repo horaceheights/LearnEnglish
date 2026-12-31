@@ -49,8 +49,10 @@ import { UiLanguageContext, helpLanguageForLesson, targetLanguageForLesson, type
 import type { TargetLanguage } from './src/uiText';
 import { useConnectivity } from './src/hooks/useConnectivity';
 import { usePracticeReminders } from './src/hooks/usePracticeReminders';
+import { serverReminders } from './src/reminders/phoneRegistration';
 import { syncLocalLessonResults } from './src/localLessonResults';
 import { ProfileScreen } from './src/screens/ProfileScreen';
+import { WelcomeVideoScreen } from './src/screens/WelcomeVideoScreen';
 import { useAppFonts } from './src/theme/fonts';
 import type { LearnerProfile } from './src/types';
 import { ScreenTransition } from './src/ui/ScreenTransition';
@@ -60,6 +62,7 @@ import {
   consumeCompletedUpdateMessage,
   saveUpdateReceiptBeforeReload,
 } from './src/updates';
+import { welcomeLanguage } from './src/welcomeVideo';
 
 type Screen =
   | { name: 'course' }
@@ -67,7 +70,8 @@ type Screen =
   | { name: 'profile' }
   | { name: 'qa' }
   | { name: 'add-language' }
-  | { name: 'languages' };
+  | { name: 'languages' }
+  | { name: 'welcome'; replay: boolean };
 
 
 class AppErrorBoundary extends Component<
@@ -213,8 +217,12 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         onCancel={adding ? () => setScreen({ name: 'languages' }) : undefined}
         onSignOut={adding ? undefined : leaveAccount}
         onDone={async (language) => {
+          // Neo's welcome plays once, after the first language (user decision 2026-12-30).
+          // Set before saving: the home would flash between the last question and Neo.
+          const welcome = !adding && welcomeLanguage(language.help);
+          if (welcome) setScreen({ name: 'welcome', replay: false });
           await saveLanguages(withLearnerLanguage(profile, language));
-          setScreen({ name: 'course' });
+          if (!welcome) setScreen({ name: 'course' });
         }}
         profile={profile}
       />
@@ -240,6 +248,21 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
           setProfile(switched);
           void saveLanguages(switched).catch(() => undefined);
         }}
+      />
+      </ScreenTransition>
+    );
+  }
+
+  const welcome = welcomeLanguage(activeLanguage.help);
+  if (screen.name === 'welcome' && welcome) {
+    const { replay } = screen;
+    return (
+      <ScreenTransition key="welcome">
+      <WelcomeVideoScreen
+        language={welcome}
+        learner={activeLanguage}
+        onDone={() => setScreen(replay ? { name: 'profile' } : { name: 'course' })}
+        replay={replay}
       />
       </ScreenTransition>
     );
@@ -295,6 +318,7 @@ function AppContent({ accountProfile, signOut }: { accountProfile: LearnerProfil
         lang={activeLanguage.help}
         onSaveLanguages={saveLanguages}
         reminders={practiceReminders.reminders}
+        onWatchWelcome={welcome ? () => setScreen({ name: 'welcome', replay: true }) : undefined}
         onCancel={() => setScreen({ name: 'course' })}
         onSaved={(nextProfile) => {
           setProfile(nextProfile);
@@ -402,6 +426,12 @@ export default function App() {
   // Design-system typeface (2026-11-30): screens render once its faces are
   // registered, so no text flashes in the system font. A failed load still opens the app.
   const fontsReady = useAppFonts();
+  // A phone that signed out offline still has to stop its server reminders (2026-12-30).
+  useEffect(() => {
+    void serverReminders.retryRemoval();
+    const subscription = AppState.addEventListener('change', state => { if (state === 'active') void serverReminders.retryRemoval(); });
+    return () => subscription.remove();
+  }, []);
   return (
     <SafeAreaProvider>
       <BackNavigation style={styles.appFrame}>

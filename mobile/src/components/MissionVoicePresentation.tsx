@@ -64,6 +64,7 @@ export function MissionVoicePresentation({
   reduceMotion, replayDisabled, permissionNeeded, unavailable, offline, onReplay, onContinue,
   successLabel = 'ENTRADA ACTIVADA',
   clockCues,
+  focusWord = null,
 }: {
   imageUrl: string; stage: MissionVoiceStage; answer: MissionAnswerSegment[] | null; message: string;
   attemptLabel?: string | null; signal: ReactNode; mascot: ReactNode | null; celebrate: boolean;
@@ -71,6 +72,8 @@ export function MissionVoicePresentation({
   unavailable: boolean; offline: boolean; onReplay: () => void; onContinue: () => void;
   successLabel?: string;
   clockCues?: TeachingClock[];
+  /** The one missed word being repeated alone. */
+  focusWord?: string | null;
 }) {
   const lang = useUiLanguage();
   const [slot, setSlot] = useState({ width: 0, height: 0 });
@@ -94,9 +97,10 @@ export function MissionVoicePresentation({
     return () => pop.stop();
   }, [micPop, reduceMotion, stage]);
 
-  const label = ui(lang, accepted ? successLabel : STAGE_LABELS[stage]);
+  const label = ui(lang, accepted ? successLabel : focusWord && stage === 'asking' ? 'ESCUCHA LA PALABRA' : STAGE_LABELS[stage]);
   // Denied microphone access turns the replay control into the way back to recording.
-  const replayText = unavailable ? ui(lang, 'Reintentar') : permissionNeeded ? ui(lang, 'Activar micrófono') : ui(lang, 'Repetir pregunta');
+  const replayText = unavailable ? ui(lang, 'Reintentar') : permissionNeeded ? ui(lang, 'Activar micrófono')
+    : focusWord ? ui(lang, 'Repetir palabra') : ui(lang, 'Repetir pregunta');
   const badgeScale = stage === 'ready' ? micPop : accepted ? successScale : 1;
   // The level bars belong to the live microphone, so they appear only while it
   // opens, listens and grades; the settled states keep the full width for copy.
@@ -143,6 +147,7 @@ export function MissionVoicePresentation({
             <Text key={`${index}-${segment.text}`} style={segmentStyle(segment.state)}>{segment.text}</Text>
           ))}
         </Text> : null}
+        {focusWord && !unavailable ? <Text adjustsFontSizeToFit maxFontSizeMultiplier={1.3} numberOfLines={1} style={styles.focusWord}>{focusWord}</Text> : null}
         {!accepted ? <View style={styles.actions}>
           <Pressable accessibilityRole="button"
             accessibilityLabel={replayText === ui(lang, 'Repetir pregunta') ? ui(lang, 'Repetir la pregunta') : replayText}
@@ -166,6 +171,7 @@ function segmentStyle(state: MissionAnswerSegment['state']) {
 }
 
 const styles = StyleSheet.create({
+  focusWord: { color: '#24333a', fontSize: 28, fontWeight: '900', textAlign: 'center' },
   surface: { flex: 1, minWidth: 0, minHeight: 0, gap: 6 },
   sceneSlot: { flex: 1, minHeight: 0, minWidth: 0, alignItems: 'center', justifyContent: 'center' },
   scene: { borderRadius: 18, overflow: 'hidden', borderColor: '#edc976', borderWidth: 2 },

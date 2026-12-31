@@ -148,6 +148,8 @@ import { clipSpeaker, lineSpeaker } from '../speakerBubble';
 import { learnTranslationText, useLearnTranslationPreview } from '../hooks/useLearnTranslationPreview';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../optionTranslations';
+import { lessonHasWordTaps, wordTapParts } from '../wordTaps';
+import { SentenceTranslateIcon, WordBubble, WordTapContext, useWordTapController, wordTapProps } from '../components/WordTaps';
 import { ui } from '../uiText';
 import { targetLanguageForLesson, uiLanguageForLesson, useUiLanguage } from '../uiLanguage';
 import { localizeLesson } from '../helpLanguage';
@@ -378,6 +380,8 @@ export function LessonScreen({
   const missionIntroAwaitingRef = useRef(false);
   const missionIntroWasPlayingRef = useRef(false);
   const audioPlaybackRequestRef = useRef(0);
+  const stopTappedWordRef = useRef(() => {});
+  const resumeAfterWordRef = useRef<(() => void) | null>(null);
   const audioPlaybackStartedRequestRef = useRef<number | null>(null);
   const audioPlayerActiveRef = useRef(true);
   const cardAudioReadyRef = useRef(true);
@@ -771,6 +775,7 @@ export function LessonScreen({
       audioPlaylistRef.current = playlist;
       setActiveAudioSequence(sequence);
       setActiveTurnImageUrl(sequence[0].turn.image_url);
+      stopTappedWordRef.current();
       addDiagnosticBreadcrumb('audio_sequence_started', {
         mode,
         turn_count: sequence.length,
@@ -829,6 +834,7 @@ export function LessonScreen({
           audioPlaybackRequestRef.current !== requestId
         ) return;
         const player = audioPlayerRef.current;
+        stopTappedWordRef.current();
         player.pause();
         player.replace(source);
         audioPlaybackStartedRequestRef.current = requestId;
@@ -1351,6 +1357,7 @@ export function LessonScreen({
     || useCompactSpeakInstruction;
   const promptInteractionMode = useCompactHeaderInstruction
     ? 'visual-instruction' as const
+    : lessonHasWordTaps(lessonId, lang) ? 'words-on-tap' as const
     : 'translation-on-tap' as const;
   const correctAnswerAudio = currentCard
     ? correctSelectionAudioText(currentCard, selectedId)
@@ -1813,11 +1820,45 @@ export function LessonScreen({
     return () => clearTimeout(timer);
   }, [cardAudio.ready, cardIndex, currentCard?.mission_game, isAppActive, isPageTurning, missionChapterBreakHoldsAudio, missionExperience, playMissionCueAt, result, showMissionKickoff, isRetakePrompt, usesMissionGameSurface, decisionHelpPaused]);
 
+  // Tap a word to hear it alone with its Spanish above it (user decision 2026-12-29). The card's own voice
+  // stops for the word and then says its line again, so every flow that waits for that voice still ends.
+  const hideSentenceTranslation = useCallback(() => {
+    if (translationHideTimerRef.current) clearTimeout(translationHideTimerRef.current);
+    translationHideTimerRef.current = null;
+    translationOpacity.stopAnimation();
+    setShowSentenceTranslation(false);
+  }, [translationOpacity]);
+  const pauseForTappedWord = () => {
+    help.interact();
+    hideSentenceTranslation();
+    if (courseAudioPlaybackStatus.playing) {
+      const requestId = audioPlaybackRequestRef.current;
+      const sequence = Boolean(activeAudioSequence);
+      resumeAfterWordRef.current = () => {
+        if (audioPlaybackRequestRef.current !== requestId || !audioPlayerActiveRef.current) return;
+        if (sequence) audioPlaylistRef.current.play();
+        else void audioPlayerRef.current.seekTo(0).then(() => {
+          if (audioPlaybackRequestRef.current === requestId && audioPlayerActiveRef.current) audioPlayerRef.current.play();
+        }).catch(() => undefined);
+      };
+    }
+    audioPlayerRef.current.pause();
+    audioPlaylistRef.current.pause();
+  };
+  const resumeAfterTappedWord = () => {
+    const resume = resumeAfterWordRef.current;
+    resumeAfterWordRef.current = null;
+    if (!helpVisibleRef.current) resume?.();
+  };
+  const wordTaps = useWordTapController(lessonHasWordTaps(lessonId, lang), `${lessonId}:${cardIndex}:${cardRunId}:${isAppActive}`,
+    pauseForTappedWord, resumeAfterTappedWord);
+  stopTappedWordRef.current = () => { resumeAfterWordRef.current = null; wordTaps.stopSound(); };
   const helpVisibleRef = useRef(showHelp);
   helpVisibleRef.current = showHelp || tutor.visible;
   const openTutor = () => {
     if (!tutorContext || pageTurnBusy.current) return;
     help.dismiss();
+    stopTappedWordRef.current(); wordTaps.clear();
     audioPlaybackRequestRef.current += 1;
     audioPlayerRef.current.pause(); audioPlaylistRef.current.pause(); stopMissionSound();
     tutor.open();
@@ -1837,6 +1878,7 @@ export function LessonScreen({
 
   const openSentenceTranslation = useCallback(() => {
     if (translationHideTimerRef.current) clearTimeout(translationHideTimerRef.current);
+    wordTaps.clear();
     translationOpacity.stopAnimation();
     translationOpacity.setValue(0);
     setShowSentenceTranslation(true);
@@ -1855,7 +1897,7 @@ export function LessonScreen({
         if (finished) setShowSentenceTranslation(false);
       });
     }, 2760);
-  }, [translationOpacity]);
+  }, [translationOpacity, wordTaps.clear]);
 
   const handlePromptPress = useCallback(() => {
     if (useCompactHeaderInstruction || !visiblePromptText.trim()) return;
@@ -2154,7 +2196,8 @@ export function LessonScreen({
 
   const advance = useCallback(() => {
     if (!lesson || !cardAudioReadyRef.current) return;
-    if (helpVisibleRef.current) {
+    // A tapped word keeps its card on screen until its Spanish has been read.
+    if (helpVisibleRef.current || wordTaps.holdingRef.current) {
       helpAdvancePendingRef.current = helpCardKey;
       return;
     }
@@ -2286,11 +2329,11 @@ export function LessonScreen({
   ]);
 
   useEffect(() => {
-    if (showHelp || tutor.visible || !helpAdvancePendingRef.current) return;
+    if (showHelp || tutor.visible || wordTaps.holding || !helpAdvancePendingRef.current) return;
     const pending = helpAdvancePendingRef.current;
     helpAdvancePendingRef.current = null;
     if (pending === helpCardKey) advance();
-  }, [advance, helpCardKey, showHelp, tutor.visible]);
+  }, [advance, helpCardKey, showHelp, tutor.visible, wordTaps.holding]);
 
   const completeAutomaticSingleCard = useCallback((awardScore = true) => {
     if (!cardAudioReadyRef.current) return;
@@ -3098,7 +3141,7 @@ export function LessonScreen({
   }, [cardTranslateX, reduceMotion]);
 
   const navigateManualCard = useCallback((direction: -1 | 1) => {
-    if (completedLessonMode === 'errors') { if (direction === 1 && canSwipeForward) advance(); return; }
+    if (completedLessonMode === 'errors') { if (direction === 1 && canSwipeForward) { wordTaps.clear(); advance(); } return; }
     if (!manualCardNavigation || !lesson || cardTransitioningRef.current || pageTurnBusy.current) return;
     if (direction > 0 && !canSwipeForward) {
       settleCard();
@@ -3223,17 +3266,21 @@ export function LessonScreen({
       ? listeningChoiceInstruction(currentCard.options, lang)
       : lessonHeaderPromptText(lesson.id, currentCard.stage, displayedPrompt, currentCard.options, lang);
     if (useCompactHeaderInstruction) return localizedPrompt;
-    return vocabularyParts(localizedPrompt, useCompactHeaderInstruction ? [] : lesson.vocabulary).map(({ text: part, highlighted }, index) => {
+    const tapParts = wordTaps.api ? wordTapParts(localizedPrompt, currentCard.spanish_translation || visibleSentenceTranslation) : [];
+    return vocabularyParts(localizedPrompt, useCompactHeaderInstruction ? [] : lesson.vocabulary).map(({ text: part, highlighted, start }, index) => {
       const normalizedPart = part.toLowerCase();
+      const tap = wordTapProps(wordTaps.api, tapParts.find((word) => word.start === start), 'prompt', promptFontSize * 0.8);
       const isNotConceptFocus = lesson.id === 'lesson-7-is-are-not' && normalizedPart === 'not';
       if (highlighted && currentCard.stage !== 'Learn') {
-        return <Text key={`${part}-${index}`} style={[styles.newVocabulary, isNotConceptFocus ? { fontSize: promptFontSize * 1.22 } : null]}>{part}</Text>;
+        return <Text key={`${part}-${index}`} {...tap} style={[styles.newVocabulary, isNotConceptFocus ? { fontSize: promptFontSize * 1.22 } : null, tap?.style]}>{part}</Text>;
       }
       if (highlighted) {
         return (
           <Animated.Text
             key={`${cardIndex}-${part}-${index}`}
+            {...tap}
             style={[
+              tap?.style,
               styles.newVocabulary,
               isNotConceptFocus
                 ? {
@@ -3271,7 +3318,9 @@ export function LessonScreen({
         return (
           <Text
             key={`${part}-${index}`}
+            {...tap}
             style={[
+              tap?.style,
               styles.newVocabulary,
               styles.conceptFocus,
               {
@@ -3285,7 +3334,7 @@ export function LessonScreen({
         );
       }
       return (
-        <Text key={`${part}-${index}`} style={focus.has(normalizedPart) ? styles.highlight : undefined}>
+        <Text key={`${part}-${index}`} {...tap} style={[focus.has(normalizedPart) ? styles.highlight : undefined, tap?.style]}>
           {part}
         </Text>
       );
@@ -3420,7 +3469,7 @@ export function LessonScreen({
       recorded: lessonClosing(lesson.id, outcome.passed, outcome.percentage === 100 && !outcome.afterReview, lesson.id === COACH_UNIT_END),
     } : null;
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
-      {lessonResult ? <LessonResultScreen result={lessonResult} ending={ending} lesson={lesson} catalog={canonicalCourse as Lesson[]} lessonLabel={lessonLocationLabel(lesson)}
+      {lessonResult ? <LessonResultScreen result={lessonResult} ending={ending} lesson={lesson} catalog={canonicalCourse as Lesson[]} sequence={courseLessonSequence} qaMode={qaMode} lessonLabel={lessonLocationLabel(lesson)}
         hasNext={Boolean(nextLessonId && onNext)} nextLessonName={followingLesson ? courseLessonName(followingLesson, lang) : ''} width={viewportWidth} height={viewportHeight}
         active={isAppActive} celebrate={celebrateResult} saving={resultSaving} error={resultError} offline={isOffline}
         onNext={() => void leaveResult(() => nextLessonId && onNext?.(nextLessonId))}
@@ -3547,6 +3596,7 @@ export function LessonScreen({
         ) : null;
   const wideLandscapePrompt = usesLessonPhoneLandscape && !useCompactHeaderInstruction && !isSentenceCard
     && landscapePromptIsWide(visiblePromptText, lessonBodyWidth || viewportWidth - 56);
+  const sentenceWordsTappable = Boolean(wordTaps.api) && !useCompactHeaderInstruction && Boolean(visiblePromptText.trim());
   const lessonPromptHeader = (
 !isMissionGameCard && !isSentenceCard ? <View pointerEvents={isCompletedSectionPicker ? 'none' : 'auto'} style={[
           styles.contentHeader,
@@ -3567,6 +3617,7 @@ export function LessonScreen({
           ]}>
             <Pressable
               ref={promptTapTargetRef}
+              accessible={!sentenceWordsTappable}
               accessibilityLabel={useCompactRecognizeInstruction
                   ? ui(lang, 'Instrucción: {text}', { text: lessonHeaderPromptText(lesson.id, currentCard.stage, currentCard.prompt, currentCard.options, lang) })
                   : useCompactListenInstruction
@@ -3585,7 +3636,7 @@ export function LessonScreen({
                     ? ui(lang, 'Toca una vez para ver la traducción de la parte visible.')
                     : ui(lang, 'Toca una vez para ver la traducción en español.')}
               accessibilityRole={useCompactHeaderInstruction ? 'text' : 'button'}
-              disabled={useCompactHeaderInstruction || !visiblePromptText.trim()}
+              disabled={sentenceWordsTappable || useCompactHeaderInstruction || !visiblePromptText.trim()}
               onAccessibilityAction={({ nativeEvent }) => {
                 if (nativeEvent.actionName === 'translate') {
                   help.interact();
@@ -3624,6 +3675,7 @@ export function LessonScreen({
                   ? currentCard.mission_game?.instruction_es || pronunciationInstruction(lang)
                   : renderPrompt()}
               </Text>
+              <View style={sentenceWordsTappable ? styles.translationSlot : null}>
               {showSentenceTranslation || learnTranslation.enabled ? (
                 <Animated.Text
                   accessibilityLiveRegion="polite"
@@ -3641,6 +3693,9 @@ export function LessonScreen({
                   {currentCard.word_hint ? `\n${currentCard.word_hint}` : null}
                 </Animated.Text>
               ) : null}
+              {sentenceWordsTappable && !showSentenceTranslation && !learnTranslation.visible && !showOptionTranslateButton
+                ? <View pointerEvents="box-none" style={styles.translationIcon}><SentenceTranslateIcon onPress={handlePromptPress} /></View> : null}
+              </View>
             </Pressable>
             {showOptionTranslateButton ? <Pressable
               accessibilityHint={ui(lang, 'Muestra las opciones en español por unos segundos.')}
@@ -3993,6 +4048,7 @@ export function LessonScreen({
     </View>
   );
   return (
+    <WordTapContext.Provider value={wordTaps.api}>
     <SafeAreaView style={styles.safeArea} onTouchStart={help.touchStart} onTouchEnd={help.touchEnd} onTouchCancel={help.touchEnd}>
       {tutorContext ? <LessonTutorSheet tutor={tutor} context={tutorContext} active={isForegroundActive}
         title={`${ui(lang, 'Lección')} ${lesson.sub_lesson_id} · ${lessonStageLabel(lesson.id, currentCard.stage, lang)}`}
@@ -4060,7 +4116,9 @@ export function LessonScreen({
           </ScrollView>
         </View>
       </Modal>
+      {wordTaps.api ? <WordBubble bubble={wordTaps.bubble} /> : null}
     </SafeAreaView>
+    </WordTapContext.Provider>
   );
 }
 
@@ -4276,6 +4334,8 @@ const styles = StyleSheet.create({
   optionTranslateButtonActive: { backgroundColor: '#d6efe8', borderColor: '#23856f' },
   optionTranslateLabel: { color: '#176b5d', fontSize: 13, fontWeight: '800' },
   replayButtonPressed: { opacity: 0.82, transform: [{ scale: 0.95 }] },
+  translationSlot: { justifyContent: 'center', marginTop: 2, minHeight: 34 },
+  translationIcon: { alignItems: 'center', bottom: 0, justifyContent: 'center', left: 0, position: 'absolute', right: 0, top: 0 },
   inlineTranslation: {
     color: '#58656b',
     fontSize: 13,

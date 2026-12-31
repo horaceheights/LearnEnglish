@@ -5,7 +5,7 @@
     "lesson": "2.5",
     "title": "This and That"
   },
-  "note": "A1+ Unit 2 Lesson 2.5, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Revised the same day after the user's Preview test (\"the person is just looking at this one but person does not point at the other bag or item for that one\"): each scene now has a THIS photo and a THAT photo from the same camera behind the speaker (Ana's red and blue bags, Luis's white and black bikes, Diego's green and black chairs; the bag and bike scenes also with the colors swapped). In THIS the speaker looks down at the near thing and touches it; in THAT the speaker faces the far thing, only the back of the head shows, and the arm points down at it (user choices: \"maybe they need to be two image transitions?\", \"turn him more\", \"dont show his eyes\", \"lower his hand\"). A but sentence plays as two turns by the same speaker, THIS photo then THAT photo, so the picture switches on but; its own picture (picture cards, Use) is the THAT photo, which shows both things. The cups became bikes because a far cup is too small on a phone. The pointing line spans the 3:2 frame, so no 2.5 photo goes into a four-picture card. Only the person in the photo says this and that. Use builds the two halves and, because the whole but sentence is 9 words and Use takes at most 8, the short form with 2.4's isn't (This one is red, but that one isn't.).",
+  "note": "A1+ Unit 2 Lesson 2.5, built on 2026-11-19 under the A1+ lesson standards approved 2026-10-27 and the user's 2026-11-09 rule that every A1+ lesson follows up the A1 lesson with the same number. The user approved the A1+ Unit 2 plan on 2026-11-19 (A1+ 2.Y follows A1 2.Y, one grammar step each) and chose \"Straight to Preview\": no per-lesson gates, Gemini 2.5 Flash photos and ElevenLabs audio pre-approved, reviewed in Preview. Revised the same day after the user's Preview test (\"the person is just looking at this one but person does not point at the other bag or item for that one\"): each scene now has a THIS photo and a THAT photo from the same camera behind the speaker (Ana's red and blue bags, Luis's white and black bikes, Diego's green and black chairs; the bag and bike scenes also with the colors swapped). In THIS the speaker looks down at the near thing and touches it; in THAT the speaker faces the far thing, only the back of the head shows, and the arm points down at it (user choices: \"maybe they need to be two image transitions?\", \"turn him more\", \"dont show his eyes\", \"lower his hand\"). A but sentence plays as two turns by the same speaker, THIS photo then THAT photo, so the picture switches on but; its own picture (picture cards, Use) is the THAT photo, which shows both things. The cups became bikes because a far cup is too small on a phone. The pointing line spans the 3:2 frame, so no 2.5 photo goes into a four-picture card. Only the person in the photo says this and that. Use builds the two halves and, because the whole but sentence is 9 words and Use takes at most 8, the short form with 2.4's isn't (This one is red, but that one isn't.). Revised on 2026-12-29 at the user's request (\"lets do a two image bundle ... each will have its own bubble and play when its the time\"): a picture card shows each choice as both photos side by side (`photo_pair`), THIS on the left and THAT on the right, and each photo's bubble moves only while its own half plays.",
   "target": "backend/lessons/a1_plus/unit_2/a1plus-unit-2-lesson-2-5.yaml",
   "captions": false,
   "narrators": [
@@ -138,7 +138,8 @@
           "speaker": "ana",
           "image": "/lesson-assets/a1plus-unit-2-n04-e3ff5a2c75ecd73b.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "u-d01",
@@ -183,7 +184,8 @@
           "speaker": "ana",
           "image": "/lesson-assets/a1plus-unit-2-n04-e3ff5a2c75ecd73b.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "t-d01",
@@ -249,7 +251,8 @@
           "speaker": "ana",
           "image": "/lesson-assets/a1plus-unit-2-s04-81f39d4a73d6e004.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "u-d02",
@@ -294,7 +297,8 @@
           "speaker": "ana",
           "image": "/lesson-assets/a1plus-unit-2-s04-81f39d4a73d6e004.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "t-d02",
@@ -360,7 +364,8 @@
           "speaker": "luis",
           "image": "/lesson-assets/a1plus-unit-2-l02-9128802379c2ff09.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "u-d03",
@@ -405,7 +410,8 @@
           "speaker": "luis",
           "image": "/lesson-assets/a1plus-unit-2-l02-9128802379c2ff09.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "t-d03",
@@ -471,7 +477,8 @@
           "speaker": "luis",
           "image": "/lesson-assets/a1plus-unit-2-s02-17f9b375e93c5dd2.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "u-d04",
@@ -516,7 +523,8 @@
           "speaker": "luis",
           "image": "/lesson-assets/a1plus-unit-2-s02-17f9b375e93c5dd2.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "t-d04",
@@ -582,7 +590,8 @@
           "speaker": "diego",
           "image": "/lesson-assets/a1plus-unit-2-n05-4a0ff0ea183eca1a.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "u-d05",
@@ -627,7 +636,8 @@
           "speaker": "diego",
           "image": "/lesson-assets/a1plus-unit-2-n05-4a0ff0ea183eca1a.webp"
         }
-      ]
+      ],
+      "photo_pair": true
     },
     {
       "id": "t-d05",

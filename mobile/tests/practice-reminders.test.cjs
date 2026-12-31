@@ -10,10 +10,10 @@ const ts = require('typescript');
 
 const mobileRoot = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(mobileRoot, relative), 'utf8');
-function load(relative, modules = {}) {
+function load(relative, modules = {}, Clock = Date) {
   const output = ts.transpileModule(read(relative), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true } }).outputText;
   const exports = {};
-  vm.runInNewContext(output, { exports, Date, require: name => {
+  vm.runInNewContext(output, { exports, Date: Clock, require: name => {
     if (name in modules) return modules[name];
     throw new Error(`${relative} needs ${name}`);
   } });
@@ -53,6 +53,17 @@ test('today is skipped once its goal is met or its hour has passed', () => {
   assert.equal(stamp(plan.plannedReminders(weekdays, wednesday, true)[0]), '12/24 19:00');
   assert.equal(stamp(plan.plannedReminders(weekdays, new Date(2026, 11, 23, 19, 0), false)[0]), '12/24 19:00');
   assert.equal(plan.plannedReminders({ ...weekdays, on: false }, wednesday, false).length, 0);
+});
+
+test('a reminder that is up to an hour late is still today\'s', () => {
+  const late = (hour, minute, settings = weekdays, met = false) => plan.lateReminder(settings, new Date(2026, 11, 23, hour, minute), met);
+  assert.equal(stamp(late(19, 5)), '12/23 19:00');
+  assert.equal(stamp(late(20, 0)), '12/23 19:00');
+  assert.equal(late(18, 59), null);
+  assert.equal(late(20, 1), null);
+  assert.equal(late(19, 5, weekdays, true), null, 'goal met');
+  assert.equal(late(19, 5, { ...weekdays, days: [3] }), null, 'not a chosen day');
+  assert.equal(late(19, 5, { ...weekdays, on: false }), null);
 });
 
 test('a clock change keeps the chosen hour', () => {
@@ -105,22 +116,28 @@ test('messages rotate in every help language and never press about a streak', ()
 });
 
 /** The real wrapper on a stand-in for the phone. */
-function phone({ os = 'android', installed = true, granted = true } = {}) {
-  const calls = { channels: [], asked: 0, waiting: [], log: [] };
+function phone({ os = 'android', installed = true, granted = true, Clock = Date } = {}) {
+  const calls = { channels: [], deleted: [], asked: 0, waiting: [], log: [], handler: null };
   const Notifications = {
-    AndroidImportance: { DEFAULT: 3 }, SchedulableTriggerInputTypes: { DATE: 'date' },
-    setNotificationChannelAsync: async (id, channel) => { calls.channels.push(id); calls.log.push('channel'); calls.name = channel.name; },
+    AndroidImportance: { DEFAULT: 3, HIGH: 4 }, SchedulableTriggerInputTypes: { DATE: 'date' },
+    setNotificationChannelAsync: async (id, channel) => { calls.channels.push(id); calls.log.push('channel'); calls.name = channel.name; calls.importance = channel.importance; },
+    deleteNotificationChannelAsync: async id => { calls.deleted.push(id); },
+    setNotificationHandler: handler => { calls.handler = handler; },
     getPermissionsAsync: async () => ({ granted }),
     requestPermissionsAsync: async () => { calls.asked += 1; calls.log.push('ask'); return { granted }; },
     cancelAllScheduledNotificationsAsync: async () => { calls.waiting = []; },
-    scheduleNotificationAsync: async request => { await null; calls.waiting.push(request); },
+    getAllScheduledNotificationsAsync: async () => [...calls.waiting],
+    cancelScheduledNotificationAsync: async id => { calls.waiting = calls.waiting.filter(request => request.identifier !== id); },
+    getExpoPushTokenAsync: async ({ projectId }) => { calls.project = projectId; return { data: 'ExponentPushToken[phone]' }; },
+    scheduleNotificationAsync: async request => { await null; calls.waiting = [...calls.waiting.filter(item => item.identifier !== request.identifier), request]; },
   };
   const api = load('src/reminders/reminders.ts', {
     '@react-native-async-storage/async-storage': { __esModule: true, default: {} },
     expo: { requireOptionalNativeModule: name => { assert.equal(name, 'ExpoNotificationScheduler'); return installed ? {} : null; } },
+    'expo-constants': { __esModule: true, default: { expoConfig: { extra: { eas: { projectId: 'neoglot' } } } } },
     'react-native': { Platform: { OS: os } }, '../uiText': uiText, './reminderPlan': plan, './reminderStore': store,
     ...(installed ? { 'expo-notifications': Notifications } : {}),
-  });
+  }, Clock);
   return { api, calls };
 }
 const german = { target: 'de', help: 'en', dailyMinutes: 10, daysPerWeek: 5, startedAt: '' };
@@ -133,6 +150,9 @@ test('a build without the module offers nothing and never fails', async () => {
   assert.equal(await api.reminderPermission(), false);
   await api.scheduleReminders(daily, german, false);
   await api.cancelReminders();
+  assert.equal(await api.nextReminder(), null);
+  assert.equal(await api.pushToken(), null);
+  await api.prepareReminderChannel('es');
 });
 
 test('Android gets its channel before the permission question', async () => {
@@ -140,9 +160,40 @@ test('Android gets its channel before the permission question', async () => {
   assert.equal(await api.askReminderPermission('en'), true);
   assert.deepEqual(calls.log, ['channel', 'ask']);
   assert.equal(calls.name, 'Practice reminders');
+  // Only a high-importance channel pops up, and an old quiet one can never be raised.
+  assert.equal(calls.importance, 4);
+  assert.deepEqual([calls.channels, calls.deleted], [['practice-reminders-popup'], ['practice-reminders']]);
   const ios = phone({ os: 'ios' });
   await ios.api.askReminderPermission('en');
   assert.deepEqual(ios.calls.log, ['ask']);
+});
+
+test('a reminder shows with sound while the app is open, like any other notification', async () => {
+  const { calls } = phone();
+  assert.deepEqual(plain(await calls.handler.handleNotification({})),
+    { shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false });
+});
+
+test('opening the app keeps a reminder that is only late, and names the next one', async () => {
+  let now = new Date(2026, 11, 23, 18, 0).getTime();
+  class Clock extends Date {
+    constructor(...args) { super(...(args.length ? args : [now])); }
+    static now() { return now; }
+  }
+  const { api, calls } = phone({ Clock });
+  const days = () => calls.waiting.map(request => stamp(request.trigger.date)).sort();
+  await api.scheduleReminders(weekdays, german, false);
+  assert.equal(stamp(await api.nextReminder()), '12/23 19:00');
+  now = new Date(2026, 11, 23, 19, 5).getTime();
+  await api.scheduleReminders(weekdays, german, false);
+  assert.equal(days().filter(day => day === '12/23 19:00').length, 1);
+  assert.equal(stamp(await api.nextReminder()), '12/24 19:00');
+  // A new time, a met goal or a long wait drops it.
+  await api.scheduleReminders(weekdays, german, true);
+  assert.ok(!days().includes('12/23 19:00'));
+  // One that was already delivered is not brought back.
+  await api.scheduleReminders(weekdays, german, false);
+  assert.ok(!days().includes('12/23 19:00'));
 });
 
 test('a new schedule replaces the old one, and a quick series leaves only the last', async () => {
@@ -150,7 +201,7 @@ test('a new schedule replaces the old one, and a quick series leaves only the la
   await api.scheduleReminders(daily, german, false);
   const first = calls.waiting.length;
   assert.ok(first >= 13);
-  assert.equal(calls.waiting[0].trigger.channelId, 'practice-reminders');
+  assert.equal(calls.waiting[0].trigger.channelId, 'practice-reminders-popup');
   void api.scheduleReminders(daily, german, false);
   void api.scheduleReminders({ ...daily, days: [0] }, german, false);
   await api.scheduleReminders({ ...daily, days: [5, 6] }, { ...german, target: 'fr' }, false);
@@ -185,25 +236,185 @@ test('the app offers once at home, reschedules when it should, and stops on sign
   assert.match(read('src/screens/ProfileScreen.tsx'), /reminders \? <ReminderSettingsCard lang=\{lang\} reminders=\{reminders\} \/> : null/);
 });
 
-test('the native build carries local notifications only', async () => {
-  const app = JSON.parse(read('app.json')).expo;
-  const [, options] = app.plugins.find(plugin => Array.isArray(plugin) && plugin[0] === 'expo-notifications');
-  // The real plugins, run as the iOS build runs them: Apple's push entitlement is
-  // added by expo-notifications and must be gone at the end.
-  const { withPlugins } = require('expo/config-plugins');
-  const entitlements = async plugins => {
-    const config = withPlugins({ name: 'Neoglot', slug: 'spanglish', ios: {}, _internal: { projectRoot: mobileRoot } }, plugins);
-    return (await config.mods.ios.entitlements({ ...config, modRequest: { projectRoot: mobileRoot, platform: 'ios' }, modResults: {} })).modResults;
+/** The phone's place on the server, with a stand-in for storage and network. */
+function registration({ token = 'ExponentPushToken[phone]' } = {}) {
+  const saved = new Map();
+  const calls = { registered: [], removed: [], answer: { sending: true, next: 1000 }, offline: false, token };
+  const { createServerReminders } = load('src/reminders/serverReminders.ts');
+  const make = () => createServerReminders(
+    { getItem: async key => saved.get(key) ?? null, setItem: async (key, value) => { saved.set(key, value); }, removeItem: async key => { saved.delete(key); } },
+    {
+      register: async request => { await null; if (calls.offline) throw new Error('offline'); calls.registered.push(request); return calls.answer; },
+      remove: async value => { await null; if (calls.offline) throw new Error('offline'); calls.removed.push(value); },
+    }, async () => calls.token);
+  return { make, calls, saved };
+}
+const schedule = { platform: 'android', timezone: 'America/Mexico_City', days: [0], hour: 19, minute: 0, target: 'en', help: 'es' };
+
+test('the server says who reminds, and losing the connection does not change it', async () => {
+  const { make, calls } = registration();
+  const phoneNow = make();
+  calls.offline = true;
+  assert.equal((await phoneNow.register(schedule)).active, false, 'never registered: the phone reminds');
+  calls.offline = false;
+  const first = await phoneNow.register(schedule);
+  assert.equal(first.active, true);
+  assert.equal(first.next.getTime(), 1000000);
+  assert.deepEqual(plain(calls.registered[0]), { ...schedule, token: 'ExponentPushToken[phone]' });
+  calls.offline = true;
+  calls.token = null;
+  // Another start of the app, without internet: the server still reminds.
+  assert.deepEqual(plain(await make().register(schedule)), { active: true, next: null });
+  assert.equal(await make().active(), true);
+  calls.offline = false;
+  calls.answer = { sending: false, next: null };
+  assert.equal((await make().register(schedule)).active, false, 'switched off on the server: the phone reminds again');
+  assert.equal(calls.registered.at(-1).token, 'ExponentPushToken[phone]', 'the known token is used when a new one is not available');
+  assert.equal((await registration({ token: null }).make().register(schedule)).active, false);
+});
+
+test('turning off or signing out removes the phone, later if there is no internet', async () => {
+  const { make, calls, saved } = registration();
+  const phoneNow = make();
+  await phoneNow.remove();
+  assert.equal(calls.removed.length, 0, 'nothing to remove');
+  // Signing out while the registration is still on its way.
+  void phoneNow.register(schedule);
+  await phoneNow.remove();
+  assert.deepEqual([calls.registered.length, calls.removed.length, saved.size], [1, 1, 0]);
+
+  await phoneNow.register(schedule);
+  calls.offline = true;
+  await phoneNow.remove();
+  await make().retryRemoval();
+  assert.equal(calls.removed.length, 1);
+  calls.offline = false;
+  await make().retryRemoval();
+  assert.deepEqual([calls.removed.length, saved.size], [2, 0]);
+
+  // Wanted again before the removal got through.
+  await phoneNow.register(schedule);
+  calls.offline = true;
+  await phoneNow.remove();
+  await phoneNow.register(schedule);
+  calls.offline = false;
+  await make().retryRemoval();
+  assert.equal(calls.removed.length, 2);
+  assert.equal(await make().active(), true);
+});
+
+test('the profile shows the next reminder even when the server answer is missing or behind', () => {
+  const next = (answered, met = false, now = wednesday) => stamp(plan.serverNext(weekdays, answered, now, met));
+  const today = new Date(2026, 11, 23, 19, 0);
+  assert.equal(next(today), '12/23 19:00');
+  assert.equal(next(null), '12/23 19:00');
+  assert.equal(next(today, true), '12/24 19:00', 'goal met a moment before the server knew');
+  assert.equal(next(today, false, new Date(2026, 11, 23, 19, 5)), '12/24 19:00');
+  assert.equal(next(new Date(2026, 11, 24, 19, 0), true), '12/24 19:00');
+});
+
+/** The real hook, run by hand, with the phone and the server as lists of what happened. */
+function hookRun({ settings = weekdays, allowed = true, active = false, answer }) {
+  const log = [];
+  const states = [];
+  let index = 0;
+  const effects = [];
+  const react = {
+    useState: initial => { const at = index++; if (!(at in states)) states[at] = initial; return [states[at], value => { states[at] = value; }]; },
+    useRef: initial => { const at = index++; states[at] ||= { current: initial }; return states[at]; },
+    useCallback: work => work, useEffect: work => { effects.push(work); },
   };
-  const configured = require('../app.config.js')({ config: app }).plugins;
-  const own = path.join(mobileRoot, 'plugins/withLocalNotificationsOnly.js');
-  assert.ok(configured.indexOf('./plugins/withLocalNotificationsOnly')
-    < configured.findIndex(plugin => Array.isArray(plugin) && plugin[0] === 'expo-notifications'));
+  const { usePracticeReminders } = load('src/hooks/usePracticeReminders.ts', {
+    react, 'react-native': { AppState: { addEventListener: () => ({ remove() {} }) }, Platform: { OS: 'android' } },
+    '../accountSync': { practiceDays: { load: async () => [] } }, '../accountSession': { progressScope: id => id },
+    '../localLessonResults': { lessonResults: { list: async () => [] } },
+    '../practiceTime': { localDay: () => '2026-12-23', practiceWeek: () => ({ goalMet: false }) },
+    '../reminders/reminderPlan': plan,
+    '../reminders/phoneRegistration': { serverReminders: {
+      active: async () => active, remove: async () => { log.push('server off'); },
+      register: async request => { log.push('ask server'); hookRun.request = request; return answer; },
+    } },
+    '../reminders/reminders': {
+      remindersAvailable: () => true, reminderStore: { load: async () => settings }, reminderPermission: async () => allowed,
+      nextReminder: async () => null, prepareReminderChannel: async () => { log.push('channel'); },
+      scheduleReminders: async wanted => { log.push(wanted?.on ? 'alarms on' : 'alarms off'); }, cancelReminders: async () => { log.push('alarms off'); },
+    },
+  });
+  const settle = async () => { for (let turn = 0; turn < 60; turn += 1) await null; };
+  const draw = () => { index = 0; effects.length = 0; return usePracticeReminders('ana', german, true); };
+  return { log, draw, async open() { draw(); effects[0](); await settle(); draw(); effects[1](); await settle(); return draw(); }, settle };
+}
+
+test('the phone and the server never both remind', async () => {
+  const on = { active: true, next: null };
+  const off = { active: false, next: null };
+  // First registration: alarms cover the wait, then make room.
+  let run = hookRun({ answer: on });
+  const shown = await run.open();
+  assert.deepEqual(run.log, ['alarms on', 'channel', 'ask server', 'alarms off']);
+  assert.ok(shown.reminders.next instanceof Date || typeof shown.reminders.next?.getTime === 'function');
+  assert.deepEqual(Object.keys(hookRun.request).sort(), ['days', 'help', 'hour', 'minute', 'platform', 'target', 'timezone']);
+  // Already registered: no alarm is set, not even for a moment.
+  run = hookRun({ active: true, answer: on });
+  await run.open();
+  assert.deepEqual(run.log, ['channel', 'ask server', 'alarms off']);
+  // Switched off on the server, or never reached.
+  for (const active of [true, false]) {
+    run = hookRun({ active, answer: off });
+    await run.open();
+    assert.equal(run.log.at(-1), 'alarms on');
+  }
+  // Turned off, or refused in the phone's settings.
+  for (const options of [{ settings: { ...weekdays, on: false } }, { allowed: false }]) {
+    run = hookRun({ ...options, active: true, answer: on });
+    await run.open();
+    assert.equal(run.log[0], 'server off');
+    assert.ok(!run.log.includes('ask server'));
+  }
+  // Signing out.
+  run = hookRun({ active: true, answer: on });
+  await run.open();
+  run.log.length = 0;
+  run.draw().stop();
+  assert.deepEqual(run.log, ['alarms off', 'server off']);
+});
+
+test('a signed-out phone keeps trying to stop, and the message channel exists first', () => {
+  const app = read('App.tsx');
+  assert.match(app, /export default function App\(\) \{[\s\S]*?serverReminders\.retryRemoval\(\)[\s\S]*?state === 'active'\) void serverReminders\.retryRemoval\(\)/);
+  const api = read('src/api.ts');
+  assert.match(api, /'\/api\/account\/reminder', \{ method: 'PUT'/);
+  assert.match(api, /'\/api\/reminders\/remove', \{ method: 'POST'/);
+});
+
+test('the native build can receive messages from the server', async () => {
+  const app = JSON.parse(read('app.json')).expo;
+  const [vendorName, options] = app.plugins.find(plugin => Array.isArray(plugin) && plugin[0] === 'expo-notifications');
+  assert.equal(vendorName, 'expo-notifications');
+  // The real plugin, run as the iOS build runs it: Apple's push entitlement must be there.
+  const { withPlugins } = require('expo/config-plugins');
   const { default: vendor } = require('expo-notifications/app.plugin.js');
-  assert.ok((await entitlements([[vendor, {}]]))['aps-environment'], 'without our plugin the entitlement is there');
-  assert.equal((await entitlements([require(own), [vendor, {}]]))['aps-environment'], undefined);
+  const config = withPlugins({ name: 'Neoglot', slug: 'spanglish', ios: {}, _internal: { projectRoot: mobileRoot } }, [[vendor, options]]);
+  const { modResults } = await config.mods.ios.entitlements({ ...config, modRequest: { projectRoot: mobileRoot, platform: 'ios' }, modResults: {} });
+  assert.ok(modResults['aps-environment']);
+  assert.ok(!JSON.stringify(require('../app.config.js')({ config: app }).plugins).includes('withLocalNotificationsOnly'));
   assert.ok(fs.existsSync(path.join(mobileRoot, options.icon)));
-  // A phone must have the module before an update can use it, so the version moved past 1.9.0.
-  assert.notEqual(app.version, '1.9.0');
+
+  // Google's file must know each Android app that uses it, or the build fails.
+  const google = JSON.parse(read('google-services.json'));
+  const known = google.client.map(client => client.client_info.android_client_info.package_name);
+  assert.ok(!/private_key|service_account/.test(read('google-services.json')), 'the secret key never belongs here');
+  const before = process.env.APP_VARIANT;
+  try {
+    for (const [variant, expected] of [['production', './google-services.json'], ['preview', './google-services.json'], ['development', undefined]]) {
+      process.env.APP_VARIANT = variant;
+      const { android } = require('../app.config.js')({ config: app });
+      assert.equal(android.googleServicesFile, expected, variant);
+      if (expected) assert.ok(known.includes(android.package), android.package);
+    }
+  } finally { if (before === undefined) delete process.env.APP_VARIANT; else process.env.APP_VARIANT = before; }
+
+  // A build must carry Google's file before an update can use it, so the version moved past 1.10.0.
+  assert.ok(!['1.9.0', '1.10.0'].includes(app.version));
   assert.ok(!app.android.permissions.some(permission => /EXACT_ALARM/.test(permission)));
 });

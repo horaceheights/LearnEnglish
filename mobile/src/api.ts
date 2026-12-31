@@ -151,6 +151,15 @@ export function syncPracticeDay(day: import('./practiceTime').PracticeDay): Prom
   return jsonRequest('/api/account/practice', { method: 'PUT', body: JSON.stringify(day) });
 }
 
+export function registerReminderPhone(phone: import('./reminders/serverReminders').ServerReminderRequest & { token: string }) {
+  return jsonRequest<import('./reminders/serverReminders').ServerReminderAnswer>('/api/account/reminder', { method: 'PUT', body: JSON.stringify(phone) });
+}
+
+/** Works signed out too: the phone's token is enough. */
+export function removeReminderPhone(token: string) {
+  return jsonRequest<{ removed: boolean }>('/api/reminders/remove', { method: 'POST', body: JSON.stringify({ token }) });
+}
+
 export function startLessonSession(userId: string, lessonId: string, totalCards: number, id?: string) {
   return jsonRequest<{ id: string }>('/api/sessions', {
     method: 'POST',

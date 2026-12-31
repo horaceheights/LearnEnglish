@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, Response, RedirectResponse
 
 from .api_auth import api_request_is_authorized
-from . import accounts, account_routes, clerk_webhooks, lesson_coach, lesson_tutor, lesson_practice, neo_practice, lesson_dictation, spending
+from . import accounts, account_routes, clerk_webhooks, lesson_coach, lesson_tutor, lesson_practice, neo_practice, lesson_dictation, reminders, spending
 from .diagnostics import initialize_diagnostics
 from .deploy_source import deployed_identity
 from .course_audio import audio_debug, ready_cue_wav
@@ -63,6 +63,7 @@ init_db()
 accounts.init_account_db()
 spending.init_spending_db()
 app.include_router(account_routes.router)
+app.include_router(reminders.router)
 app.include_router(lesson_tutor.router)
 app.include_router(lesson_coach.router)
 app.include_router(lesson_practice.router)
@@ -101,8 +102,15 @@ def prepare_persistent_course_audio() -> None:
     ).start()
 
 
+@app.on_event("startup")
+def start_practice_reminders() -> None:
+    # Does nothing until REMINDER_PUSH_ACCOUNTS is set.
+    reminders.sender.start()
+
+
 @app.on_event("shutdown")
 async def shutdown_clients():
+    reminders.sender.stop()
     await close_pronunciation_clients()
 
 

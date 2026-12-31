@@ -39,6 +39,13 @@ def init_account_db():
         db.execute(text("""CREATE TABLE IF NOT EXISTS practice_days (
             user_id TEXT NOT NULL, target TEXT NOT NULL, day TEXT NOT NULL,
             seconds INTEGER NOT NULL, PRIMARY KEY (user_id, target, day))"""))
+        # Phones that want practice reminders (2026-12-30, reminders.py). Times are epoch
+        # seconds; every reminder up to handled_until was sent, skipped or never wanted.
+        db.execute(text("""CREATE TABLE IF NOT EXISTS reminder_devices (
+            token TEXT PRIMARY KEY, user_id TEXT NOT NULL, platform TEXT NOT NULL,
+            timezone TEXT NOT NULL, days TEXT NOT NULL, minute_of_day INTEGER NOT NULL,
+            target TEXT NOT NULL, help TEXT NOT NULL,
+            opened_at BIGINT NOT NULL, handled_until BIGINT NOT NULL)"""))
 
 
 def account_for_user(user_id):

@@ -617,6 +617,22 @@ export const UI_ENGLISH: Readonly<Record<string, string>> = {
   '¿Una lección corta? Tu curso te espera.': 'A short lesson? Your course is ready for you.',
   'Buen momento para practicar un poco.': 'A good moment to practice a little.',
   'Unos minutos hoy te hacen avanzar.': 'A few minutes today move you forward.',
+  'hoy': 'today',
+  'Próximo aviso: {when}': 'Next reminder: {when}',
+  'Ya cumpliste tu meta de hoy.': 'You’ve met today’s goal.',
+  'No hay ningún aviso programado.': 'No reminder is scheduled.',
+  // Word taps and missed-word practice (2026-12-29)
+  'Traducir la frase': 'Translate the sentence',
+  'Escuchar {text}': 'Hear {text}',
+  'Escucha la palabra…': 'Listen to the word…',
+  'Ahora solo esta palabra': 'Now just this word',
+  'Vamos a repetir solo esa palabra.': 'Let’s repeat just that word.',
+  'Vamos a repetir solo esas palabras.': 'Let’s repeat just those words.',
+  'Casi. Te faltó una palabra.': 'Almost. You missed one word.',
+  'Casi. Te faltaron dos palabras.': 'Almost. You missed two words.',
+  'Seguimos practicando.': 'We’ll keep practicing.',
+  'Repetir palabra': 'Replay word',
+  'ESCUCHA LA PALABRA': 'LISTEN TO THE WORD',
 };
 
 // German and French screen text, keyed like the English table (first written
@@ -1183,6 +1199,22 @@ export const UI_GERMAN: Readonly<Record<string, string>> = {
   '¿Una lección corta? Tu curso te espera.': 'Eine kurze Lektion? Dein Kurs wartet auf dich.',
   'Buen momento para practicar un poco.': 'Ein guter Moment, um ein bisschen zu üben.',
   'Unos minutos hoy te hacen avanzar.': 'Ein paar Minuten heute bringen dich weiter.',
+  'hoy': 'heute',
+  'Próximo aviso: {when}': 'Nächste Erinnerung: {when}',
+  'Ya cumpliste tu meta de hoy.': 'Dein Ziel für heute ist geschafft.',
+  'No hay ningún aviso programado.': 'Es ist keine Erinnerung geplant.',
+  // Word taps and missed-word practice (2026-12-29)
+  'Traducir la frase': 'Satz übersetzen',
+  'Escuchar {text}': '{text} anhören',
+  'Escucha la palabra…': 'Hör dir das Wort an…',
+  'Ahora solo esta palabra': 'Jetzt nur dieses Wort',
+  'Vamos a repetir solo esa palabra.': 'Wir wiederholen nur dieses Wort.',
+  'Vamos a repetir solo esas palabras.': 'Wir wiederholen nur diese Wörter.',
+  'Casi. Te faltó una palabra.': 'Fast. Ein Wort hat gefehlt.',
+  'Casi. Te faltaron dos palabras.': 'Fast. Zwei Wörter haben gefehlt.',
+  'Seguimos practicando.': 'Wir üben weiter.',
+  'Repetir palabra': 'Wort noch mal abspielen',
+  'ESCUCHA LA PALABRA': 'HÖR DIR DAS WORT AN',
 };
 
 export const UI_FRENCH: Readonly<Record<string, string>> = {
@@ -1745,6 +1777,22 @@ export const UI_FRENCH: Readonly<Record<string, string>> = {
   '¿Una lección corta? Tu curso te espera.': 'Une petite leçon ? Ton cours t’attend.',
   'Buen momento para practicar un poco.': 'C’est le bon moment pour pratiquer un peu.',
   'Unos minutos hoy te hacen avanzar.': 'Quelques minutes aujourd’hui te font avancer.',
+  'hoy': 'aujourd’hui',
+  'Próximo aviso: {when}': 'Prochain rappel : {when}',
+  'Ya cumpliste tu meta de hoy.': 'Tu as atteint ton objectif du jour.',
+  'No hay ningún aviso programado.': 'Aucun rappel n’est prévu.',
+  // Word taps and missed-word practice (2026-12-29)
+  'Traducir la frase': 'Traduire la phrase',
+  'Escuchar {text}': 'Écouter {text}',
+  'Escucha la palabra…': 'Écoute le mot…',
+  'Ahora solo esta palabra': 'Maintenant, juste ce mot',
+  'Vamos a repetir solo esa palabra.': 'On répète juste ce mot.',
+  'Vamos a repetir solo esas palabras.': 'On répète juste ces mots.',
+  'Casi. Te faltó una palabra.': 'Presque. Il manquait un mot.',
+  'Casi. Te faltaron dos palabras.': 'Presque. Il manquait deux mots.',
+  'Seguimos practicando.': 'On continue à s’entraîner.',
+  'Repetir palabra': 'Rejouer le mot',
+  'ESCUCHA LA PALABRA': 'ÉCOUTE LE MOT',
 };
 
 const UI_TABLES: Readonly<Record<Exclude<UiLanguage, 'es'>, Readonly<Record<string, string>>>> = {

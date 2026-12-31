@@ -171,7 +171,7 @@ test('every native prompt and microphone waits for the turn; only actual changes
   const pronunciation = fs.readFileSync(path.resolve(__dirname, '../src/components/PronunciationPractice.tsx'), 'utf8');
   assert.match(cardView, /autoplayReady=\{pronunciationAutoplayReady\}/);
   assert.match(pronunciation, /if \(!autoplayReady\) return undefined;\s+const runId[\s\S]*?playModelEvent\(runId\)/);
-  assert.match(pronunciation, /\[autoplayReady, discardNativeRecording, phrase\]/);
+  assert.match(pronunciation, /\[autoplayReady, discardNativeRecording, sentence\]/);
   assert.match(screen, /startPageTurn\(1, \(\) => \{\s+setCardIndex/);
   assert.match(screen, /startPageTurn\(direction, \(\) => setCardIndex/);
   assert.match(screen, /startPageTurn\(startIndex > cardIndex \? 1 : -1, navigate\)/);
@@ -180,7 +180,7 @@ test('every native prompt and microphone waits for the turn; only actual changes
 
 test('two consecutive Speak cards start only when the page settles, without an interruption', () => {
   const source = fs.readFileSync(path.resolve(__dirname, '../src/components/PronunciationPractice.tsx'), 'utf8');
-  const body = source.match(/useEffect\(\(\) => \{(\s+if \(!autoplayReady\) return undefined;[\s\S]*?)\n  \}, \[autoplayReady, discardNativeRecording, phrase\]\);/)[1];
+  const body = source.match(/useEffect\(\(\) => \{(\s+if \(!autoplayReady\) return undefined;[\s\S]*?)\n  \}, \[autoplayReady, discardNativeRecording, sentence\]\);/)[1];
   const plays = [];
   for (const phrase of ['He is a boy.', 'She is a girl.']) {
     const refs = { runIdRef: { current: 0 }, attemptRef: { current: 0 }, noSpeechRound: { current: 0 }, retryTimer: { current: null }, modelLoadTimer: { current: null }, phraseCompleteTimer: { current: null }, streamingCapture: { current: false } };

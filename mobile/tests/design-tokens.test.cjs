@@ -39,6 +39,7 @@ const MIGRATED = [
   'src/screens/LanguageMenuScreen.tsx',
   'src/screens/OnboardingScreen.tsx',
   'src/screens/ProfileScreen.tsx',
+  'src/screens/WelcomeVideoScreen.tsx',
 ];
 
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
@@ -73,8 +74,8 @@ assert.match(read('App.tsx'), /const fontsReady = useAppFonts\(\);/);
 
 // Every screen arrives through the one transition, which reduced motion skips.
 const app = read('App.tsx');
-const screens = app.match(/<(OnboardingScreen|LanguageMenuScreen|LessonScreen|ProfileScreen|EngineQAScreen|CourseScreen)\r?\n/g) || [];
-assert.equal(screens.length, 6, 'App.tsx renders six screens');
+const screens = app.match(/<(OnboardingScreen|LanguageMenuScreen|LessonScreen|ProfileScreen|EngineQAScreen|CourseScreen|WelcomeVideoScreen)\r?\n/g) || [];
+assert.equal(screens.length, 7, 'App.tsx renders seven screens');
 assert.equal((app.match(/<ScreenTransition key=/g) || []).length, screens.length, 'each screen in App.tsx sits in a keyed ScreenTransition');
 const transition = read('src/ui/ScreenTransition.tsx');
 assert.match(transition, /duration: motion\.screen/);
