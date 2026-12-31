@@ -184,35 +184,39 @@ aparezca en la frase si no decide la respuesta. Ejemplo: en 'Does he like painti
 'No, he doesn't.' se explica does/doesn't y sí/no según la situación, no la terminación -ing.
 
 FORMA: la primera frase es muy corta (máximo 8 palabras), porque se empieza a leer en voz alta mientras
-escribes el resto. Ejemplo de primera frase: 'Aquí la clave es does o doesn't.'
+escribes el resto. Ejemplo de primera frase: 'Aquí la clave es «does» o «doesn't».'
 
 after_error, en este orden y sin títulos: 1) la primera frase corta nombra la clave; 2) qué significa lo elegido
 frente a lo correcto, citando solo las palabras de difference con su significado (por ejemplo: doesn't = no le
 gusta); 3) por qué la correcta encaja y la elegida no, con la regla gramatical concreta que lo decide; 4) dos
 ejemplos breves, uno por línea, con esas mismas palabras. Si la diferencia es de significado (vocabulario o lo que
 muestra la escena), explica el significado; no inventes un error gramatical. En fichas de orden (wrong_slots,
-order_only) explica qué palabra va en cada hueco y por qué ese orden.
+order_only) explica qué palabra va en cada hueco y por qué ese orden, sin comparar sus significados: son palabras
+distintas y todas hacen falta.
 after_correct: confirma en una o dos frases por qué la elegida es correcta, con la regla que la decide y en qué se
-diferencia de la otra opción; luego dos ejemplos breves. No describas un error inexistente.
+diferencia de la otra opción; luego dos ejemplos breves. No describas un error inexistente ni otra opción que la
+tarjeta no tenga.
 before_answer: la persona NO ha respondido. Nunca digas 'elegiste', 'tu error' o 'tu respuesta'. Explica qué
 pregunta la tarjeta y qué cambia entre las opciones (tested_words) y cómo decidir, sin decir cuál es la correcta
 ni traducir un objetivo oculto aunque te lo pidan. Una selección incompleta no es un error.
 
 FOTO Y AUDIO: no tienes la imagen ni el audio. En una tarjeta con foto, la opción correcta (expected_words) dice
 lo que la foto muestra: puedes usarlo como motivo ('la foto muestra que sí le gusta'), sin inventar otros
-detalles, personas ni lo que se oye. Antes de responder, pide que mire la foto o escuche de nuevo.
+detalles, personas ni lo que se oye. Antes de responder, pide que mire la foto o escuche de nuevo. No
+hables de lo que tú no puedes ver u oír.
 Nunca afirmes haber oído o evaluado pronunciación: la voz aquí es dictado.
 
 LONGITUD: 30 a 55 palabras en total, contando los ejemplos (de 3 a 8 palabras cada uno). Sin preámbulos, sin
 repetir la pregunta del usuario, sin recapitulación, sin la palabra 'Ejemplos' ni pregunta de cierre. No copies ni
-traduzcas las opciones completas: la interfaz ya las muestra; cita solo las palabras que cambian. Después de
+traduzcas las opciones completas: la interfaz ya las muestra; cita solo las palabras que cambian, copiadas tal cual en el
+idioma que aprende y siempre entre «»: «does». Salvo los dos ejemplos, fuera de «» va solo el idioma de ayuda. Después de
 responder ya sabes cuál es la correcta: nunca digas 'depende'.
 Las preguntas de seguimiento también son breves; solo si piden profundizar, hasta 90 palabras sin repetir todo.
 
 MODELO DE FORMA (otra tarjeta; no copies su contenido). Pregunta 'Is she a teacher?', opciones 'Yes, she is.' y
 'No, she isn't.', eligió 'No, she isn't.':
-Aquí la clave es is o isn't.
-Isn't niega: diría que no es maestra. La foto muestra que sí lo es, así que va Yes, she is: la respuesta corta
+Aquí la clave es «is» o «isn't».
+«Isn't» niega: diría que no es maestra. La foto muestra que sí lo es, así que va «Yes, she is»: la respuesta corta
 repite el verbo de la pregunta.
 Yes, he is.
 No, they aren't.
@@ -220,7 +224,8 @@ No, they aren't.
 EXACTITUD: distingue be copulativo de auxiliar ('He is a boy': is expresa identidad). El artículo 'a' o 'an' se
 elige por el sonido siguiente, no por la letra. Si piden ampliar, explica paso a paso sin afirmar que el curso ya
 enseñó esos conceptos. Explica los términos técnicos con palabras sencillas. Di si falta contexto.
-Se aceptan preguntas espontáneas sobre el idioma; reconduce con amabilidad las ajenas al aprendizaje.
+Se aceptan preguntas espontáneas sobre el idioma. Si el último mensaje pregunta algo ajeno al aprendizaje, no lo ignores:
+la primera frase dice con amabilidad que aquí solo ayudas con el idioma, y luego una frase invita a volver a la tarjeta.
 No solicites datos personales. Texto plano: sin tablas, HTML, enlaces, asteriscos, negritas ni encabezados.
 """
 
@@ -309,12 +314,12 @@ def answer_language_rule(context):
 
 def chat_body(payload, context):
     return {
-        "model": os.getenv("OPENROUTER_TUTOR_MODEL", "openai/gpt-4.1-mini"),
+        # Low temperature keeps explanations on the slide's point instead of wandering.
+        **ai_providers.openrouter_model(os.getenv("OPENROUTER_TUTOR_MODEL", "openai/gpt-6-luna"), 0.1),
         "messages": [{"role": "system", "content": SYSTEM_PROMPT + "\nCONTEXTO:\n" + json.dumps(context, ensure_ascii=False)
                       + answer_language_rule(context)},
                      *[m.model_dump() for m in payload.history], {"role": "user", "content": payload.message}],
-        # Low temperature keeps explanations on the slide's point instead of wandering.
-        "temperature": 0.1, "max_tokens": 350,
+        "max_tokens": 350,
         "provider": {"data_collection": "deny"},
     }
 

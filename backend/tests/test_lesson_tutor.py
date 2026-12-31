@@ -302,7 +302,9 @@ class LessonTutorTests(unittest.TestCase):
                                              'authored_teaching_note'})
             self.assertNotIn('Story beat', json.dumps(context))
         sent = tutor.chat_body(tutor.ChatRequest(**body, message='¿Por qué?'), wrong)
-        self.assertEqual(0.1, sent['temperature'])
+        self.assertEqual({'effort': 'none'}, sent['reasoning'], 'the learner must not wait for the model to think')
+        # GPT-6 Luna translated the quoted words into the help language until they were marked (2026-12-31).
+        self.assertIn('siempre entre «»', tutor.SYSTEM_PROMPT)
         self.assertIn('tested_words', tutor.SYSTEM_PROMPT)
         self.assertIn('no la terminación -ing', tutor.SYSTEM_PROMPT)
 
