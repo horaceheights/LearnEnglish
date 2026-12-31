@@ -151,7 +151,7 @@ import { clipSpeaker, lineSpeaker } from '../speakerBubble';
 import { learnTranslationText, useLearnTranslationPreview } from '../hooks/useLearnTranslationPreview';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../optionTranslations';
-import { lessonHasWordTaps, wordTapParts } from '../wordTaps';
+import { lessonWordLanguages } from '../wordTaps';
 import { SentenceTranslateIcon, WordBubble, WordTapContext, useWordTapController, wordTapProps } from '../components/WordTaps';
 import { ui } from '../uiText';
 import { targetLanguageForLesson, uiLanguageForLesson, useUiLanguage } from '../uiLanguage';
@@ -1350,7 +1350,7 @@ export function LessonScreen({
     || useCompactSpeakInstruction;
   const promptInteractionMode = useCompactHeaderInstruction
     ? 'visual-instruction' as const
-    : lessonHasWordTaps(lessonId, lang) ? 'words-on-tap' as const
+    : lessonWordLanguages(lessonId, lang) ? 'words-on-tap' as const
     : 'translation-on-tap' as const;
   const correctAnswerAudio = currentCard
     ? correctSelectionAudioText(currentCard, selectedId)
@@ -1843,7 +1843,7 @@ export function LessonScreen({
     resumeAfterWordRef.current = null;
     if (!helpVisibleRef.current) resume?.();
   };
-  const wordTaps = useWordTapController(lessonHasWordTaps(lessonId, lang), `${lessonId}:${cardIndex}:${cardRunId}:${isAppActive}`,
+  const wordTaps = useWordTapController(lessonWordLanguages(lessonId, lang), `${lessonId}:${cardIndex}:${cardRunId}:${isAppActive}`,
     pauseForTappedWord, resumeAfterTappedWord);
   stopTappedWordRef.current = () => { resumeAfterWordRef.current = null; wordTaps.stopSound(); };
   const helpVisibleRef = useRef(showHelp);
@@ -3268,7 +3268,7 @@ export function LessonScreen({
       ? listeningChoiceInstruction(currentCard.options, lang)
       : lessonHeaderPromptText(lesson.id, currentCard.stage, displayedPrompt, currentCard.options, lang);
     if (useCompactHeaderInstruction) return localizedPrompt;
-    const tapParts = wordTaps.api ? wordTapParts(localizedPrompt, currentCard.spanish_translation || visibleSentenceTranslation) : [];
+    const tapParts = wordTaps.api ? wordTaps.api.parts(localizedPrompt, currentCard.spanish_translation || visibleSentenceTranslation) : [];
     return vocabularyParts(localizedPrompt, useCompactHeaderInstruction ? [] : lesson.vocabulary).map(({ text: part, highlighted, start }, index) => {
       const normalizedPart = part.toLowerCase();
       const tap = wordTapProps(wordTaps.api, tapParts.find((word) => start >= word.start && start < word.start + word.text.length), 'prompt', promptFontSize * 0.8);

@@ -116,11 +116,13 @@ def collect() -> list[tuple[Path, str]]:
 
 PACK_INDEX_PATH = ROOT / "mobile" / "src" / "generated" / "bundled-image-packs.json"
 PACK_ROOT = ROOT / "mobile" / "assets" / "lesson-image-packs"
+WORD_INDEX_PATH = ROOT / "mobile" / "src" / "generated" / "word-audio-packs.json"
+WORD_PACK_ROOT = ROOT / "mobile" / "assets" / "word-audio-packs"
 CONTENT_INDEX_PATH = ROOT / "mobile" / "src" / "generated" / "content-index.json"
 
 
 def collect_content_packs() -> list[tuple[Path, str]]:
-    """Downloadable image packs (multilingual phase 4, 2026-11-29), keyed by their
+    """Downloadable image and word packs (multilingual phase 4, 2026-11-29), keyed by their
     SHA-256 so a key never changes meaning and create-only uploads are always safe.
     The bundled core group is not uploaded."""
     index = json.loads(PACK_INDEX_PATH.read_text(encoding="utf-8"))
@@ -131,6 +133,14 @@ def collect_content_packs() -> list[tuple[Path, str]]:
         path = PACK_ROOT / pack["file"]
         if not path.is_file() or path.stat().st_size != pack["size"] or sha256_of(path) != pack["sha256"]:
             sys.exit(f"{path.relative_to(ROOT)} is missing or stale; run node mobile/scripts/prepare-lesson-image-packs.cjs")
+        items.append((path, content_pack_key(pack["sha256"])))
+    # The recorded words of each language after its Unit 1 (2026-12-31).
+    for key, pack in json.loads(WORD_INDEX_PATH.read_text(encoding="utf-8"))["packs"].items():
+        if pack["bundled"]:
+            continue
+        path = WORD_PACK_ROOT / f"word-audio-{key}.bin"
+        if not path.is_file() or path.stat().st_size != pack["size"] or sha256_of(path) != pack["sha256"]:
+            sys.exit(f"{path.relative_to(ROOT)} is missing or stale; run node mobile/scripts/prepare-word-audio-packs.cjs --downloads")
         items.append((path, content_pack_key(pack["sha256"])))
     # Preview's per-course lesson catalogs (phase 4, PR 4), stored as Git's LF bytes.
     content = json.loads(CONTENT_INDEX_PATH.read_text(encoding="utf-8"))
