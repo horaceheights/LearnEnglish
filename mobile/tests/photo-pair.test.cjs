@@ -16,7 +16,7 @@ function load(file) {
   }).outputText)(exports, id => load(path.resolve(path.dirname(file), id.endsWith('.json') ? id : `${id}.ts`)));
   return exports;
 }
-const { PAIR_WINDOWS, photoPair, playingPart } = load(path.join(src, 'photoPair.ts'));
+const { PAIR_WINDOWS, photoPair } = load(path.join(src, 'photoPair.ts'));
 const { bubbleLayout, optionSpeaker, speakerAnchor } = load(path.join(src, 'speakerBubble.ts'));
 const { imageChoiceLayout, PHOTO_PAIR_ASPECT } = load(path.join(src, 'lessonViewportLayout.ts'));
 const lessons = ['a1plus-unit-2-lesson-2-5', 'es-a1-plus-unit-2-lesson-2-5']
@@ -28,15 +28,15 @@ test('both 2.5 lessons show their nine picture choices as pairs', () => {
   for (const card of pairCards) assert.ok(card.options.every(option => photoPair(option)), card.slide_id);
 });
 
-test('the bubble follows the part being said and never tells the choices apart', () => {
+test('all bubbles move together and never tell the choices apart', () => {
   for (const card of pairCards) {
-    assert.deepEqual(card.audio_turns.map(turn => playingPart(card, turn.image_url)), [0, 1], card.slide_id);
-    assert.equal(playingPart(card, null), null);
     for (const option of card.options) assert.ok(optionSpeaker(card, option.image_url), `${card.slide_id}: every choice has a bubble`);
   }
   const view = fs.readFileSync(path.join(src, 'components/LessonCardView.tsx'), 'utf8');
-  // The playing part comes from the card, not from the option, so all choices move together.
-  assert.match(view, /speakingPart=\{speaking \? playingPart\(card, playingTurnImageUrl\) : null\}/);
+  const pair = fs.readFileSync(path.join(src, 'components/PhotoPair.tsx'), 'utf8');
+  // Movement never depends on the choice or on the part being said (user decision, 2026-12-31).
+  assert.match(view, /<PhotoPair\s+images=\{photoPair\(option\)!\}\s+speakerRole=\{optionSpeaker\(card, option\.image_url\)\}\s+speaking=\{speaking\}/);
+  assert.match(pair, /speaking=\{speaking\}/);
 });
 
 test('every bubble has room inside its own cropped photo', () => {

@@ -3,11 +3,11 @@ import { StyleSheet, View } from 'react-native';
 import { PAIR_WINDOWS } from '../photoPair';
 import { OptionMediaImage } from './OptionMediaImage';
 
-/** Both photos of a two-part line, each with its own bubble; only the part being said moves. */
-export function PhotoPair({ images, speakerRole, speakingPart }: {
+/** Both photos of a two-part line, each with its own bubble; both bubbles move while the line plays. */
+export function PhotoPair({ images, speakerRole, speaking }: {
   images: [string, string];
   speakerRole?: string | null;
-  speakingPart: number | null;
+  speaking: boolean;
 }) {
   return (
     <View style={styles.row}>
@@ -21,7 +21,7 @@ export function PhotoPair({ images, speakerRole, speakingPart }: {
               <OptionMediaImage
                 imageUrl={imageUrl}
                 speakerRole={speakerRole}
-                speaking={speakingPart === part}
+                speaking={speaking}
                 visible={PAIR_WINDOWS[part]}
               />
             </View>
