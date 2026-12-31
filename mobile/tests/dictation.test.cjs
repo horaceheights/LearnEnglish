@@ -157,15 +157,16 @@ test('the invitation is spoken in every help language: Neo on video in Spanish a
     const asset = `assets/dictation/neo-invite-${lang}-v1.mp4`;
     assert.ok(invite.includes(`video: require('../../${asset}')`), lang);
     const { size } = fs.statSync(path.join(mobile, asset));
-    assert.ok(size > 300_000 && size < 2_000_000, `${asset} is ${size} bytes`);
+    assert.ok(size > 100_000 && size < 1_000_000, `${asset} is ${size} bytes`);
     const [{ captions, cues, end }] = times[lang];
     assert.equal(captions.flat().map(([word]) => word).join(' '), script[lang].invite.replace(/\{\w+\}/g, ''), `${lang} shows what was recorded`);
+    assert.ok(end <= 13, `${lang} is short (user, 2026-12-31: 20 seconds could be too long), not ${end} s`);
     const order = ['paper', 'write', 'second', 'camera', 'shoot', 'check', 'easy', 'remember'].map(cue => cues[cue]);
     assert.ok(order.every((at, index) => at > (order[index - 1] ?? 0) && at < end), `${lang} cues in order`);
   }
   // The learner must not think they take a photo elsewhere and upload it.
-  assert.match(script.es.invite, /la cámara se abre aquí mismo[^]*No tienes que guardar ni subir nada/);
-  assert.match(script.en.invite, /the camera opens right here[^]*nothing to save or upload/);
+  assert.match(script.es.invite, /La cámara se abre aquí mismo[^]*Sin subir nada/);
+  assert.match(script.en.invite, /The camera opens right here[^]*Nothing to upload/);
   for (const lang of ['de', 'fr']) {
     const asset = `assets/dictation/invite-${lang}-v2.mp3`;
     assert.ok(invite.includes(`${lang}: { audio: require('../../${asset}')`), lang);
