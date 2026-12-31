@@ -1,4 +1,6 @@
 import { useBackAction } from '../backNavigation';
+import { LevelBadge } from '../components/LevelBadge';
+import { lessonLocationLabel, levelLessonLabel, levelTag } from '../lessonLocation';
 import { vocabularyParts } from '../lessonVocabulary';
 import { awaitingConstructionRetry } from '../constructionTeaching';
 import { SentenceConstruction } from '../components/SentenceConstruction';
@@ -210,18 +212,6 @@ function optionLabelsForIds(card: LessonCard, optionIds: string[]): string[] {
 function fillCompletionPrompt(prompt: string, labels: string[]): string {
   let labelIndex = 0;
   return prompt.replace(/_{2,}/g, (blank) => labels[labelIndex++] || blank);
-}
-
-function lessonLocationLabel(lesson: Lesson): string {
-  // The number after "unit-": a course prefix such as a2-, a1plus- or de-a1- has digits of its own.
-  const unitNumber = lesson.unit_id?.match(/unit-(\d+)/)?.[1]
-    || lesson.unit_title?.match(/Unit\s+(\d+)/i)?.[1]
-    || '1';
-  const lessonNumber = lesson.sub_lesson_id
-    || lesson.title.match(/^(\d+(?:\.\d+)?)/)?.[1]
-    || lesson.id.match(/lesson-(\d+)/)?.[1]
-    || '1';
-  return `UNIT ${unitNumber} | LESSON ${lessonNumber}`;
 }
 
 type Props = {
@@ -1292,6 +1282,7 @@ export function LessonScreen({
       ? promptTurnSequence
       : null;
   const lessonLocation = lesson ? lessonLocationLabel(lesson) : '';
+  const missionLocation = lesson ? levelLessonLabel(lesson) : '';
   const activeStageColor = lessonStageColorForCard(lesson?.cards ?? [], cardIndex);
   const isTheyTranslationCard = lesson?.id === 'lesson-3-two-people'
     && currentCard?.stage === 'Recognize'
@@ -3382,7 +3373,7 @@ export function LessonScreen({
 
   if (isRetakePrompt) {
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
-      <LessonRetakePrompt lessonLabel={lessonLocationLabel(lesson)} mission={missionExperience}
+      <LessonRetakePrompt lessonLabel={levelLessonLabel(lesson)} mission={missionExperience}
         width={viewportWidth} height={viewportHeight}
         onRestart={startCompletedLessonFromBeginning}
         onSections={missionExperience ? undefined : chooseCompletedLessonSections}
@@ -3480,7 +3471,7 @@ export function LessonScreen({
       recorded: lessonClosing(lesson.id, outcome.passed, outcome.percentage === 100 && !outcome.afterReview, lesson.id === COACH_UNIT_END),
     } : null;
     return <SafeAreaView style={styles.safeArea}><StatusBar hidden />
-      {lessonResult ? <LessonResultScreen result={lessonResult} ending={ending} lesson={lesson} catalog={canonicalCourse as Lesson[]} sequence={courseLessonSequence} qaMode={qaMode} lessonLabel={lessonLocationLabel(lesson)}
+      {lessonResult ? <LessonResultScreen result={lessonResult} ending={ending} lesson={lesson} catalog={canonicalCourse as Lesson[]} sequence={courseLessonSequence} qaMode={qaMode} lessonLabel={levelLessonLabel(lesson)}
         hasNext={Boolean(nextLessonId && onNext)} nextLessonName={followingLesson ? courseLessonName(followingLesson, lang) : ''} width={viewportWidth} height={viewportHeight}
         active={isAppActive} celebrate={celebrateResult} saving={resultSaving} error={resultError} offline={isOffline}
         onNext={() => void leaveResult(() => nextLessonId && onNext?.(nextLessonId))}
@@ -3808,7 +3799,7 @@ export function LessonScreen({
                   <MissionJourney
                     chapters={missionChapters}
                     compact={useCompactPhoneLayout}
-                    location={lessonLocation}
+                    location={missionLocation}
                     presentation={lesson.mission}
                     step={cardIndex + 1}
                     total={lesson.cards.length}
@@ -3851,7 +3842,7 @@ export function LessonScreen({
                 <MissionJourney
                   chapters={missionChapters}
                   compact
-                  location={lessonLocation}
+                  location={missionLocation}
                   presentation={lesson.mission}
                   step={cardIndex + 1}
                   total={lesson.cards.length}
@@ -3870,10 +3861,13 @@ export function LessonScreen({
             </View>
           ) : null}
           {!missionExperience ? <View style={styles.lessonContext}>
-            <Text numberOfLines={1} style={styles.lessonLocation}>
-              {languageFlag ? <Text accessible={false}>{languageFlag}{'  '}</Text> : null}
-              <Text style={{ color: languageTheme.ink }}>{lessonLocation}</Text>
-            </Text>
+            <View accessible accessibilityLabel={levelLessonLabel(lesson)} style={styles.lessonLocationRow}>
+              {languageFlag ? <Text style={styles.lessonLocation}>{languageFlag}</Text> : null}
+              <LevelBadge level={levelTag(lesson.level)} />
+              <Text numberOfLines={1} style={[styles.lessonLocation, styles.lessonLocationText]}>
+                <Text style={{ color: languageTheme.ink }}>{lessonLocation}</Text>
+              </Text>
+            </View>
             <Text accessibilityRole="header" style={[
               styles.stage,
               activeStageColor ? { color: activeStageColor } : null,
@@ -3910,7 +3904,7 @@ export function LessonScreen({
     <View onLayout={event => setLessonBodyWidth(event.nativeEvent.layout.width)} style={[styles.lessonBody, needsTextAnswerScrolling ? styles.lessonBodyGrowing : null,
       usesLessonPhoneLandscape ? styles.lessonBodyLandscape : null]}>
       {usesLessonPhoneLandscape ? <LessonLandscapeRail
-        location={lessonLocation} stage={lessonStageLabel(lesson.id, currentCard.stage, lang)}
+        level={levelTag(lesson.level)} location={lessonLocation} stage={lessonStageLabel(lesson.id, currentCard.stage, lang)}
         color={activeStageColor || '#279487'} progress={`${cardIndex + 1} / ${lesson.cards.length}`}
         flag={languageFlag} theme={languageTheme}
         onBack={leaveOrStepBack} onHome={() => confirmLessonExit('home')}
@@ -3959,7 +3953,7 @@ export function LessonScreen({
               interactionReady={missionInteractionReady && (!isMissionDecision || cardAudio.ready)}
               landscapeHeader={usesMissionPhoneLandscape ? (
                 <MissionLandscapeHeader
-                  location={lessonLocation}
+                  location={missionLocation}
                   title={lesson.mission?.title ?? lesson.title}
                   step={cardIndex + 1}
                   total={lesson.cards.length}
@@ -4016,7 +4010,7 @@ export function LessonScreen({
             missionVoiceGate={missionVoiceGateProgress}
             missionLandscapeHeader={usesMissionPhoneLandscape ? (
               <MissionLandscapeHeader
-                location={lessonLocation}
+                location={missionLocation}
                 title={lesson.mission?.title ?? lesson.title}
                 step={cardIndex + 1}
                 total={lesson.cards.length}
@@ -4287,6 +4281,8 @@ const styles = StyleSheet.create({
   contentHeaderCompactInstruction: { paddingBottom: 6, paddingTop: 6 },
   contentHeaderPhraseBox: { justifyContent: 'center', minHeight: 76, overflow: 'visible' },
   contentHeaderPhraseBoxCompact: { minHeight: 58, paddingBottom: 4, paddingTop: 4 },
+  lessonLocationRow: { alignItems: 'center', flexDirection: 'row', gap: 8, justifyContent: 'center', maxWidth: '100%' },
+  lessonLocationText: { flexShrink: 1 },
   lessonLocation: { color: '#8b765d', fontSize: 16, fontWeight: '900', letterSpacing: 0.8, lineHeight: 20, textAlign: 'center' },
   stage: { color: '#4d5559', fontSize: 20, fontWeight: '900', letterSpacing: 1.1, lineHeight: 24, textAlign: 'center' },
   promptRow: { justifyContent: 'center', minHeight: 38, position: 'relative' },
