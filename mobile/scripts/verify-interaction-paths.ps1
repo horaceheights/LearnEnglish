@@ -83,7 +83,7 @@ try {
   & node --test tests/sentence-construction.test.cjs tests/sentence-native-layout.test.mjs tests/construction-celebration.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Sentence construction regression failed.' }
 
-  & node --test tests/dictation.test.cjs
+  & node --test tests/dictation.test.cjs tests/dictation-offer-native.test.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Optional end-of-lesson dictation failed.' }
 
   & node --test tests/lesson-practice.test.cjs tests/neo-practice.test.cjs tests/lesson-tutor.test.cjs tests/lesson-tutor-native.test.mjs tests/lesson-tutor-voice.test.cjs tests/mission-tutor.test.cjs tests/tutor-transport.test.cjs
