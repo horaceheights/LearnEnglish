@@ -20,7 +20,8 @@ from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
-from . import accounts
+from . import accounts, ai_providers, ai_usage
+from .ai_providers import CONNECT_FAILED, UNAVAILABLE, provider_status
 from .data import ALL_LESSONS as LESSONS, LESSON_COURSES
 from .help_translations import translate as translate_help, translation_table
 from .tutor_context import build_tutor_context
@@ -58,7 +59,9 @@ Switch to native {SPEECH_ACCENTS.get(language, language)} pronunciation for ever
 Keep one vocal identity when switching languages. Calm conversational pace, with short pauses around the examples.
 Read the text exactly, without translating, adding words or reading these instructions."""
 _hits: dict[str, deque] = defaultdict(deque)
+_restored: set[str] = set()
 _lock = threading.Lock()
+_restore_lock = threading.Lock()
 logger = logging.getLogger("lesson_tutor")
 # Speech started while a reply was still being written, keyed by (user, exact reply text).
 # One uvicorn process serves the tutor; a miss simply synthesizes again (and charges as before).
@@ -105,7 +108,25 @@ async def tutor_identity(request: Request):
     identity = getattr(request.state, "identity", None)
     if identity is None:
         raise HTTPException(401, "Inicia sesión para hablar con el tutor.")
-    return await run_in_threadpool(accounts.ensure_account, identity)
+    return await run_in_threadpool(known_account, identity)
+
+
+def known_account(identity):
+    account = accounts.ensure_account(identity)
+    restore_usage(account["user_id"])
+    return account
+
+
+def restore_usage(user_id):
+    """After a restart, count what this learner already used in the last day."""
+    with _restore_lock:
+        if user_id in _restored:
+            return
+        used = ai_usage.recent("tutor", time.time() - 86400, user_id)
+        if used:
+            with _lock:
+                _hits[user_id].extendleft(at for _, at in reversed(used))
+        _restored.add(user_id)
 
 
 async def tutor_account(account=Depends(tutor_identity)):
@@ -114,7 +135,7 @@ async def tutor_account(account=Depends(tutor_identity)):
 
 
 def charge_tutor(account, amount=1):
-    now = time.monotonic()
+    now = time.time()
     # Shared across chat, transcription and speech; bounded memory, no transcripts.
     with _lock:
         for key in list(_hits):
@@ -126,6 +147,7 @@ def charge_tutor(account, amount=1):
         if len(hits) + amount > 180 or sum(t > now - 60 for t in hits) + amount > 20:
             raise HTTPException(429, "El tutor necesita una pausa. Inténtalo más tarde.")
         hits.extend([now] * amount)
+    ai_usage.record("tutor", account["user_id"], now, amount)
 
 
 def resolve_context(payload: CardContext):
@@ -203,22 +225,11 @@ No solicites datos personales. Texto plano: sin tablas, HTML, enlaces, asterisco
 """
 
 
-UNAVAILABLE = "El tutor no está disponible ahora. Puedes continuar con la ayuda de la lección."
-CONNECT_FAILED = "No pudimos conectar con el tutor. Inténtalo otra vez."
-
-
 def provider_key():
     key = os.getenv("OPENROUTER_API_KEY", "").strip()
     if not key or os.getenv("LESSON_TUTOR_ENABLED", "true").lower() != "true":
         raise HTTPException(503, UNAVAILABLE)
     return key
-
-
-def provider_status(code):
-    if code == 429:
-        raise HTTPException(429, "El tutor está ocupado. Espera un momento e inténtalo otra vez.")
-    if code != 200:
-        raise HTTPException(503, CONNECT_FAILED)
 
 
 async def provider_request(path: str, body: dict, *, audio: bool = False):
@@ -247,12 +258,19 @@ async def provider_request(path: str, body: dict, *, audio: bool = False):
 
 async def provider_stream_text(body: dict, on_text):
     """Streamed chat completion; on_text receives the reply written so far."""
-    key = provider_key()
+    # Azure streams the same chunks as OpenRouter; only the address, key and model setting differ.
+    azure = ai_providers.route("tutor") == "azure"
+    if azure:
+        ai_providers.require_enabled()
+        url, headers, body = ai_providers.azure_chat_request("tutor", body)
+    else:
+        url = f"{OPENROUTER_URL}/chat/completions"
+        headers = {"Authorization": f"Bearer {provider_key()}", "X-OpenRouter-Title": "Neoglot Tutor"}
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(40, connect=10)) as client:
-            async with client.stream("POST", f"{OPENROUTER_URL}/chat/completions", json={**body, "stream": True},
-                    headers={"Authorization": f"Bearer {key}", "X-OpenRouter-Title": "Neoglot Tutor"}) as response:
-                provider_status(response.status_code)
+            async with client.stream("POST", url, json={**body, "stream": True}, headers=headers) as response:
+                (ai_providers.check_status("tutor", response.status_code) if azure
+                 else provider_status(response.status_code))
                 text = ""
                 async for line in response.aiter_lines():
                     if not line.startswith("data:"):
@@ -310,7 +328,7 @@ async def chat(payload: ChatRequest, account=Depends(tutor_account)):
         if speech:
             raw = await provider_stream_text(chat_body(payload, context), speech.observe)
         else:
-            data = await provider_request("chat/completions", chat_body(payload, context))
+            data = await ai_providers.chat("tutor", chat_body(payload, context), provider_request)
             raw = data["choices"][0]["message"]["content"]
         reply = clean_reply(raw)
         if not reply or len(reply) > 2500:
@@ -407,11 +425,14 @@ async def transcribe(payload: TranscriptionRequest, account=Depends(tutor_accoun
             raise ValueError("Audio too large")
     except ValueError:
         raise HTTPException(422, "Graba una pregunta más corta e inténtalo otra vez.") from None
-    data = await provider_request("audio/transcriptions", {
-        "model": os.getenv("OPENROUTER_TUTOR_STT_MODEL", "openai/whisper-large-v3-turbo"),
-        "input_audio": {"data": payload.audio, "format": payload.format},
-        "provider": {"data_collection": "deny"},
-    })
+    if ai_providers.route("transcription") == "azure":
+        data = await ai_providers.azure_transcription(audio, payload.format)
+    else:
+        data = await provider_request("audio/transcriptions", {
+            "model": os.getenv("OPENROUTER_TUTOR_STT_MODEL", "openai/whisper-large-v3-turbo"),
+            "input_audio": {"data": payload.audio, "format": payload.format},
+            "provider": {"data_collection": "deny"},
+        })
     transcript = data.get("text", "")
     if not isinstance(transcript, str) or not transcript.strip():
         raise HTTPException(422, "No escuchamos tu pregunta. Graba otra vez o escríbela.")
@@ -473,30 +494,7 @@ async def google_speech(text, model, voice, instructions, key):
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     url = f"{GOOGLE_API_URL}/models/{model.removeprefix('google/')}:streamGenerateContent"
-    try:
-        pcm = bytearray()
-        async with httpx.AsyncClient(timeout=httpx.Timeout(40, connect=10)) as client:
-            async with client.stream("POST", url, params={"alt": "sse"}, json=body,
-                                     headers={"x-goog-api-key": key}) as response:
-                provider_status(response.status_code)
-                async for line in response.aiter_lines():
-                    if not line.startswith("data:"):
-                        continue
-                    for candidate in json.loads(line[5:]).get("candidates") or []:
-                        for part in (candidate.get("content") or {}).get("parts") or []:
-                            data = (part.get("inlineData") or {}).get("data")
-                            if data:
-                                pcm += base64.b64decode(data, validate=True)
-                                if len(pcm) > 24_000 * 2 * 180:
-                                    raise ValueError("Speech too long")
-        if not pcm:
-            raise ValueError("No audio")
-        return bytes(pcm)
-    except HTTPException:
-        raise
-    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
-        # Provider bodies can echo text or credentials; never surface them. No retry or fallback.
-        raise HTTPException(503, CONNECT_FAILED) from None
+    return await ai_providers.google_audio(url, {"x-goog-api-key": key}, body)
 
 
 async def synthesize_speech(text, model, encoder, *, voice=None, instructions=None):
@@ -504,8 +502,12 @@ async def synthesize_speech(text, model, encoder, *, voice=None, instructions=No
     started = time.monotonic()
     voice = voice or os.getenv("OPENROUTER_TUTOR_VOICE", TUTOR_TTS_VOICE)
     instructions = instructions or TUTOR_SPEECH_INSTRUCTIONS
-    key = google_speech_key() if pcm else ""
-    if key:
+    # Google Cloud has only Google's voices; any other configured voice stays on OpenRouter.
+    cloud = pcm and ai_providers.route("speech") == "google"
+    key = google_speech_key() if pcm and not cloud else ""
+    if cloud:
+        data = await ai_providers.google_cloud_speech(text, model, voice, instructions)
+    elif key:
         data = await google_speech(text, model, voice, instructions, key)
     else:
         data = await provider_request("audio/speech", {
@@ -513,7 +515,8 @@ async def synthesize_speech(text, model, encoder, *, voice=None, instructions=No
             "input": text, "response_format": "pcm" if pcm else "mp3",
             "provider": {"data_collection": "deny"},
         }, audio=True)
-    logger.info("tutor tts ms=%d direct=%s chars=%d", (time.monotonic() - started) * 1000, bool(key), len(text))
+    logger.info("tutor tts ms=%d route=%s chars=%d", (time.monotonic() - started) * 1000,
+                "google-cloud" if cloud else "ai-studio" if key else "openrouter", len(text))
     if pcm:
         data = await run_in_threadpool(pcm_to_mp3, data, encoder)
     return data

@@ -397,6 +397,7 @@ def delete_user_and_activity(user_id: str) -> bool:
         db.execute(text("DELETE FROM learner_checkpoints WHERE user_id=:id"), {"id": user_id})
         db.execute(text("DELETE FROM practice_days WHERE user_id=:id"), {"id": user_id})
         db.execute(text("DELETE FROM reminder_devices WHERE user_id=:id"), {"id": user_id})
+        db.execute(text("DELETE FROM ai_usage WHERE user_id=:id"), {"id": user_id})
         existing = db.execute(
             text("SELECT id FROM users WHERE id = :user_id"),
             {"user_id": user_id},
