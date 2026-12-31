@@ -47,6 +47,7 @@ import { getPreviewLessonMetadata, mergePreviewLessonSummaries, previewCatalogsR
 import type { LearnerProfile, LessonProgress, LessonSummary } from '../types';
 import type { PracticeWeek } from '../practiceTime';
 import { colors, elevation, languageTheme, minTouchTarget, radii, spacing, typography } from '../theme';
+import { levelLessonLabel, levelUnitLabel } from '../lessonLocation';
 import { LanguageThemeProvider, ScenePhoto, heroPlacement, languageScene, unitPlace } from '../ui';
 import {
   canUseEasUpdates,
@@ -619,15 +620,19 @@ type Props = {
   practiceWeek?: PracticeWeek | null;
 };
 
-function lessonName(lesson: LessonSummary, lang?: UiLanguage | null): string {
+/** The name alone, for places where the level, unit and lesson stand right above it. */
+function lessonTitle(lesson: LessonSummary, lang?: UiLanguage | null): string {
   const previewLesson = getPreviewLessonMetadata(lesson.id);
-  const number = previewLesson?.sub_lesson_id || lesson.sub_lesson_id || '';
-  const title = helpField(previewLesson, 'sub_lesson_title', lang)
+  return helpField(previewLesson, 'sub_lesson_title', lang)
     || helpField(lesson, 'sub_lesson_title', lang)
     || helpField(previewLesson, 'title', lang)
     || helpField(lesson, 'title', lang)
     || lesson.title;
-  return `${number} ${title}`.trim();
+}
+
+function lessonName(lesson: LessonSummary, lang?: UiLanguage | null): string {
+  const number = getPreviewLessonMetadata(lesson.id)?.sub_lesson_id || lesson.sub_lesson_id || '';
+  return `${number} ${lessonTitle(lesson, lang)}`.trim();
 }
 
 function unitName(lesson?: LessonSummary, lang?: UiLanguage | null): string {
@@ -898,6 +903,8 @@ export function CourseScreen({
           <Image resizeMode="cover" source={thumbnailSource(visual.image)} style={styles.image} />
         </View>
           <View style={styles.lessonCopy}>
+          <Text style={[styles.lessonLocation, accentText]}>{levelLessonLabel(lesson)}</Text>
+          <Text numberOfLines={2} style={styles.lessonTitle}>{lessonTitle(lesson, lang)}</Text>
           <View style={styles.lessonMeta}>
             <Text style={[
               styles.lessonStatus,
@@ -908,7 +915,6 @@ export function CourseScreen({
                   : null,
             ]}>{status}</Text>
           </View>
-          <Text numberOfLines={2} style={styles.lessonTitle}>{lessonName(lesson, lang)}</Text>
           <Text numberOfLines={1} style={progress ? styles.lessonScore : styles.lessonDescription}>{scoreLabel || visual.description}</Text>
         </View>
         {isLocked ? (
@@ -1135,7 +1141,8 @@ export function CourseScreen({
             </View>
             <View style={styles.continueCopy}>
               <Text style={styles.continueEyebrow}>{recentLessonId ? ui(lang, 'CONTINUAR APRENDIENDO') : ui(lang, 'EMPIEZA AQUÍ')}</Text>
-              <Text numberOfLines={2} style={styles.continueTitle}>{lessonName(currentLesson, lang)}</Text>
+              <Text style={styles.continueLocation}>{levelLessonLabel(currentLesson)}</Text>
+              <Text numberOfLines={2} style={styles.continueTitle}>{lessonTitle(currentLesson, lang)}</Text>
               <Text numberOfLines={1} style={styles.continueDescription}>{currentVisual.description}</Text>
             </View>
             <View style={styles.continueButton}>
@@ -1163,8 +1170,7 @@ export function CourseScreen({
                 <View style={styles.unitNumber}><Text style={styles.unitNumberText}>{unitNumber(selectedUnit.lessons[0])}</Text></View>
                 <View style={styles.unitCopy}>
                   <View style={styles.unitMeta}>
-                    <Text style={styles.unitEyebrow}>UNIT {unitNumber(selectedUnit.lessons[0])}</Text>
-                    <Text style={styles.unitLevel}>{selectedUnit.lessons[0].level}</Text>
+                    <Text style={styles.unitEyebrow}>{levelUnitLabel(selectedUnit.lessons[0])}</Text>
                   </View>
                   <Text numberOfLines={2} style={styles.unitTitle}>{unitName(selectedUnit.lessons[0], lang)}</Text>
                   <Text style={styles.unitDescription}>{UNIT_VISUALS[selectedUnit.id]?.description}</Text>
@@ -1216,7 +1222,7 @@ export function CourseScreen({
                         <Image resizeMode="cover" source={thumbnailSource(visual.image)} style={styles.image} />
                       </View>
                       <View style={styles.unitCardCopy}>
-                        <Text style={[styles.unitCardEyebrow, accentText]}>UNIT {unitNumber(firstLesson)}</Text>
+                        <Text style={[styles.unitCardEyebrow, accentText]}>{levelUnitLabel(firstLesson)}</Text>
                         <Text numberOfLines={2} style={styles.unitCardTitle}>{unitName(firstLesson, lang)}</Text>
                         <Text numberOfLines={2} style={styles.unitCardDescription}>{visual.description}</Text>
                         <Text style={[styles.unitCardProgress, accentText]}>{ui(lang, '{completed}/{total} completadas', { completed, total: unit.lessons.length })}</Text>
@@ -1311,6 +1317,7 @@ const styles = StyleSheet.create({
   continueImagePanel: { borderRadius: 16, height: 88, overflow: 'hidden', width: 94 },
   continueCopy: { flex: 1, marginHorizontal: spacing.md, minWidth: 0 },
   continueEyebrow: { ...typography.eyebrow, color: colors.ink.inverse, opacity: 0.86 },
+  continueLocation: { ...typography.eyebrow, color: colors.ink.inverse, opacity: 0.86 },
   continueTitle: { ...typography.title, color: colors.ink.inverse, marginTop: 2 },
   continueDescription: { ...typography.caption, color: colors.ink.inverse, marginTop: 2, opacity: 0.9 },
   continueButton: { alignItems: 'center', backgroundColor: colors.action[600], borderRadius: radii.pill, height: 54, justifyContent: 'center', width: 54 },
@@ -1348,7 +1355,6 @@ const styles = StyleSheet.create({
   unitCopy: { flex: 1, marginHorizontal: spacing.md, minWidth: 0 },
   unitMeta: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
   unitEyebrow: { ...typography.eyebrow, color: colors.action.ink },
-  unitLevel: { ...typography.eyebrow, backgroundColor: colors.surface.veil, borderRadius: 6, color: colors.action.ink, overflow: 'hidden', paddingHorizontal: 6, paddingVertical: 2 },
   unitTitle: { ...typography.heading, color: colors.ink.primary, marginTop: 2 },
   unitDescription: { ...typography.caption, color: colors.ink.secondary, marginTop: 2 },
   lessonCount: { ...typography.caption, color: colors.action.ink },
@@ -1373,6 +1379,7 @@ const styles = StyleSheet.create({
   lessonStepTextCurrent: { color: colors.ink.inverse },
   thumbnail: { borderRadius: 13, height: 62, marginLeft: spacing.sm, overflow: 'hidden', width: 68 },
   lessonCopy: { flex: 1, marginHorizontal: spacing.sm, minWidth: 0 },
+  lessonLocation: { ...typography.eyebrow },
   lessonMeta: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
   lessonStatus: { ...typography.eyebrow, color: colors.ink.muted, textTransform: 'uppercase' },
   lessonStatusCurrent: { color: colors.action[600] },
