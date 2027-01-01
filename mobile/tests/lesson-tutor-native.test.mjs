@@ -23,6 +23,30 @@ for (const viewport of [{width:390,height:844,fontScale:1},{width:360,height:640
   });
 }
 
+for (const viewport of [{width:390,height:844,fontScale:1},{width:360,height:640,fontScale:1.6}]) {
+  test(`tutor offers the usual follow-ups, then the reply's grammar terms at ${JSON.stringify(viewport)}`, () => {
+    // Effects are inert here, so start muted: a muted reply and its follow-ups show at once.
+    const h = lessonHarness(viewport, {insets:{top:24,bottom:24,left:0,right:0}, sourceTransform:(file,source)=>file.endsWith('useTutorVoicePreference.ts')
+      ? source.replace('setReady] = useState(false)','setReady] = useState(true)').replace('setValue] = useState(true)','setValue] = useState(false)') : source});
+    const {LessonTutorSheet} = h.load('components/LessonTutorSheet.tsx');
+    const sent=[];
+    const records=h.render(()=>e(LessonTutorSheet,{context:{lesson_id:'lesson-1-people-actions',slide_id:'R1',content_revision:3,selected_option_ids:[],help_language:'en'},
+      title:'Lesson 3.7',answer:'',active:true,
+      tutor:{visible:true,messages:[{role:'assistant',content:'Here the article follows a preposition.'}],busy:false,error:'',close:noop,retry:noop,send:async text=>{sent.push(text);return true;}}}),viewport.width,viewport.height);
+    const chips=records.filter(r=>r.props.hitSlop?.top);
+    assert.equal(chips.length,5);
+    for(const chip of chips) {
+      const {top,bottom}=chip.props.hitSlop;
+      assert.ok(chip.box.height+top+bottom>=48,'Each follow-up keeps a 48-point tap height');
+      assert.ok(chip.box.left>=0&&chip.box.left+chip.box.width<=viewport.width+1,'No horizontal clipping');
+      for(const other of chips) if(other!==chip&&other.box.top>chip.box.top)
+        assert.ok(other.box.top-top>=chip.box.top+chip.box.height+bottom-0.5,'Tap areas of two rows never overlap');
+    }
+    for(const chip of chips) chip.props.onPress();
+    assert.deepEqual(sent,['Explain the grammar in more depth','Give me another example','Explain it more simply','What is an article?','What is a preposition?']);
+  });
+}
+
 for(const viewport of [{width:390,height:844,fontScale:1},{width:360,height:640,fontScale:1.6},{width:740,height:360,fontScale:1}]) {
  test('Liam practice fits ' + JSON.stringify(viewport),()=>{
   const h=lessonHarness(viewport,{insets:{top:24,bottom:24,left:0,right:0}});

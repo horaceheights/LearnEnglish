@@ -1,12 +1,12 @@
 // Neo conversation pilot (user decision 2026-12-03): a live talking face for
 // practice after a unit's lessons. The server decides who may use it and how
-// often; this module only names the units that show the entry and its words.
+// often; this module only finds the unit, its lessons and the words of the entry.
 // No imports, so the vm-based tests can load it.
-// Unit 1 of every language course (user go-ahead 2026-12-06); the server holds the same list.
-export const NEO_PILOT_UNITS: readonly string[] = ['unit-1', 'es-a1-unit-1', 'de-a1-unit-1', 'fr-a1-unit-1', 'pt-a1-unit-1', 'it-a1-unit-1'];
+// Every unit of every course (user, 2026-12-31; Unit 1 only before). The server names the units Neo
+// has a call for, and the entry stays hidden for any other.
 export type NeoStatus = { available: boolean; remaining: number; limit: number; reply_limit: number };
 type UnitLesson = { id: string; unit_id?: string };
-export const neoUnit = (lesson?: UnitLesson) => lesson?.unit_id && NEO_PILOT_UNITS.includes(lesson.unit_id) ? lesson.unit_id : '';
+export const neoUnit = (lesson?: UnitLesson) => lesson?.unit_id || '';
 type SequenceLesson = { id: string; course_id: string; sub_lesson_id?: string | null };
 /** The lessons of this lesson's unit, in order, from the sequence that holds every language course. */
 export function neoUnitLessons(lesson: { id: string }, sequence: readonly SequenceLesson[]): string[] {
@@ -24,7 +24,8 @@ export function neoUnitProgress(lessonIds: readonly string[], progress: Readonly
   const done = lessonIds.filter(id => progress[id]?.passed).length;
   return { done, total: lessonIds.length, finished: lessonIds.length > 0 && done === lessonIds.length };
 }
-export const neoUnitNumber = (unitId: string) => unitId.match(/\d+/)?.[0] || '';
+/** "a1plus-unit-2" is Unit 2: the course id has numbers of its own. */
+export const neoUnitNumber = (unitId: string) => unitId.match(/unit-(\d+)$/)?.[1] || '';
 export const NEO_COPY = {
   es: { chip: 'PRUEBA · NEO', title: 'Practica la Unidad {n} con Neo', button: 'Llamar a Neo', opening: 'Llamando…',
     body: 'Neo es una IA. Te muestra fotos de la unidad y conversa contigo unos minutos sobre lo que aprendiste. No cambia tu progreso.',

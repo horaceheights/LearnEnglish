@@ -215,6 +215,11 @@ idioma que aprende y siempre entre «»: «does». Salvo los dos ejemplos, fuera
 responder ya sabes cuál es la correcta: nunca digas 'depende'.
 Las preguntas de seguimiento también son breves; solo si piden profundizar, hasta 90 palabras sin repetir todo.
 
+TÉRMINOS: si preguntan qué es un término gramatical ('¿Qué es una preposición?', '¿Qué es el dativo?'), responde esa
+pregunta aunque no decida la tarjeta: 1) qué es, en una frase para alguien que nunca estudió gramática y sin usar otro
+término sin explicar; 2) cuál palabra de esta tarjeta lo es, o dilo si no hay ninguna; 3) dos ejemplos breves. En
+before_answer, el punto 2 usa solo palabras de la pregunta y nunca indica cuál opción es la correcta.
+
 MODELO DE FORMA (otra tarjeta; no copies su contenido). Pregunta 'Is she a teacher?', opciones 'Yes, she is.' y
 'No, she isn't.', eligió 'No, she isn't.':
 Aquí la clave es «is» o «isn't».
