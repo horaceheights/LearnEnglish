@@ -1,10 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View, type GestureResponderEvent, type StyleProp, type TextStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
+import { createAudioPlayer, setAudioModeAsync, type AudioSource } from 'expo-audio';
 
-import { WORD_AUDIO } from '../wordAudio';
-import type { WordTapPart } from '../wordTaps';
+import { hasWordAudio, wordAudioReady, wordAudioSource } from '../wordAudio';
+import { wordTapParts, type WordLanguages, type WordTapPart } from '../wordTaps';
 import { NEW_VOCABULARY_COLOR, vocabularyParts } from '../lessonVocabulary';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { captureDiagnosticError } from '../diagnostics';
@@ -19,27 +19,35 @@ const WORD_GRACE_MS = 1200;
 const WORD_CLIP_LIMIT_MS = 2500;
 const EDGE = 6;
 
-type Bubble = { key: string; spanish: string; x: number; y: number };
+type Bubble = { key: string; meaning: string; x: number; y: number };
 export type WordTap = {
   /** The one word shown as tapped: its surface plus its position in the sentence. */
-  key: string; word: string; spanish: string;
+  key: string; word: string; meaning: string;
   /** Where the finger landed, and how far above it the word ends. */
   event: GestureResponderEvent; lift: number;
-  /** The sound waits for this, such as the microphone closing; the Spanish does not. */
+  /** The sound waits for this, such as the microphone closing; the meaning does not. */
   ready?: Promise<unknown>;
   onEnd?: () => void;
 };
-export type WordTapApi = { activeKey: string | null; tap: (tap: WordTap) => void; clear: () => void; stopSound: () => void };
+export type WordTapApi = {
+  activeKey: string | null; tap: (tap: WordTap) => void; clear: () => void; stopSound: () => void;
+  /** The words of a sentence in this lesson's language, each with its meaning in the learner's. */
+  parts: (sentence: string, translation: string) => WordTapPart[];
+  /** Whether a word's recording is on the device, and the recording itself. */
+  canSay: (word: string) => boolean; audio: (word: string) => Promise<AudioSource>;
+};
 
 /** Present only in lessons whose words can be tapped; everywhere else sentences keep their own gestures. */
 export const WordTapContext = createContext<WordTapApi | null>(null);
 export const useWordTaps = () => useContext(WordTapContext);
 
 /**
- * Says one word and shows its Spanish above it. `onStart` lets the lesson silence its own audio first, and
+ * Says one word and shows its meaning above it. `onStart` lets the lesson silence its own audio first, and
  * `onEnd` lets it pick up again; `holding` stays true while the learner is reading or may tap another word.
  */
-export function useWordTapController(enabled: boolean, cardKey: string, onStart: () => void, onEnd: () => void) {
+export function useWordTapController(languages: WordLanguages | null, cardKey: string, onStart: () => void, onEnd: () => void) {
+  const target = languages?.target;
+  const help = languages?.help;
   const [bubble, setBubble] = useState<Bubble | null>(null);
   const [holding, setHolding] = useState(false);
   const holdingRef = useRef(false);
@@ -73,15 +81,14 @@ export function useWordTapController(enabled: boolean, cardKey: string, onStart:
     hold(false);
   }, [hold]);
 
-  const tap = useCallback(({ key, word, spanish, event, lift, ready, onEnd: afterWord }: WordTap) => {
-    const source = Object.prototype.hasOwnProperty.call(WORD_AUDIO, word) ? WORD_AUDIO[word] : null;
-    if (!source) return;
+  const tap = useCallback(({ key, word, meaning, event, lift, ready, onEnd: afterWord }: WordTap) => {
+    if (!target || !hasWordAudio(target, word)) return;
     stopSound();
     const current = run.current;
     timers.current.forEach(clearTimeout);
     callbacks.current.onStart();
     hold(true);
-    setBubble({ key, spanish, x: event.nativeEvent.pageX, y: event.nativeEvent.pageY - lift });
+    setBubble({ key, meaning, x: event.nativeEvent.pageX, y: event.nativeEvent.pageY - lift });
     timers.current = [
       setTimeout(() => setBubble(null), WORD_BUBBLE_MS),
       setTimeout(() => hold(false), WORD_BUBBLE_MS + WORD_GRACE_MS),
@@ -92,7 +99,9 @@ export function useWordTapController(enabled: boolean, cardKey: string, onStart:
       if (afterWord) afterWord();
       else callbacks.current.onEnd();
     };
-    void Promise.resolve(ready).then(() => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true })).then(() => {
+    // Until the language has downloaded, a later word shows its meaning without a sound.
+    if (!wordAudioReady(target, word)) { void Promise.resolve(ready).then(finish); return; }
+    void Promise.resolve(ready).then(() => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true })).then(() => wordAudioSource(target, word)).then((source) => {
       if (run.current !== current) return;
       const next = createAudioPlayer(source, { keepAudioSessionActive: true });
       player.current = next;
@@ -103,15 +112,20 @@ export function useWordTapController(enabled: boolean, cardKey: string, onStart:
       captureDiagnosticError(error, 'word_tap_playback', { word }, 'warning');
       finish();
     });
-  }, [hold, stopSound]);
+  }, [hold, stopSound, target]);
 
   useEffect(() => () => { stopSound(); clear(); }, [cardKey, clear, stopSound]);
   const activeKey = bubble?.key ?? null;
-  const api = useMemo<WordTapApi | null>(() => enabled ? { activeKey, tap, clear, stopSound } : null, [activeKey, clear, enabled, stopSound, tap]);
+  const words = useMemo(() => target && help ? {
+    parts: (sentence: string, translation: string) => wordTapParts(sentence, translation, { target, help }),
+    canSay: (word: string) => wordAudioReady(target, word),
+    audio: (word: string) => wordAudioSource(target, word),
+  } : null, [help, target]);
+  const api = useMemo<WordTapApi | null>(() => words ? { ...words, activeKey, tap, clear, stopSound } : null, [activeKey, clear, stopSound, tap, words]);
   return { api, bubble, clear, holding, holdingRef, stopSound };
 }
 
-/** The Spanish of the tapped word, just above it. It never catches a touch. */
+/** The meaning of the tapped word, just above it. It never catches a touch. */
 export function WordBubble({ bubble }: { bubble: Bubble | null }) {
   const reduceMotion = useReducedMotion();
   const layer = useRef<View | null>(null);
@@ -138,7 +152,7 @@ export function WordBubble({ bubble }: { bubble: Bubble | null }) {
         onLayout={({ nativeEvent: { layout } }) => setSize({ key: id, width: layout.width, height: layout.height })}
         style={[styles.bubble, { left: measured ? left : 0, top: measured ? top : 0, opacity: measured ? appear : 0,
           transform: [{ scale: appear.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) }] }]}>
-        <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.4} style={styles.bubbleText}>{bubble.spanish}</Text>
+        <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.4} style={styles.bubbleText}>{bubble.meaning}</Text>
         <View style={[styles.arrow, { left: Math.max(10, Math.min(x - left - 7, size.width - 24)) }]} />
       </Animated.View> : null}
     </View>
@@ -154,7 +168,7 @@ export function wordTapProps(api: WordTapApi | null, part: WordTapPart | undefin
     accessibilityRole: 'button' as const,
     suppressHighlighting: true,
     onPress: (event: GestureResponderEvent) => {
-      const tap = { key, word: part.word!, spanish: part.spanish ?? '', event, lift };
+      const tap = { key, word: part.word!, meaning: part.meaning ?? '', event, lift };
       if (onWord) onWord(part, tap);
       else api.tap(tap);
     },
@@ -168,16 +182,17 @@ export function tappableWords({ api, parts, surface, lift, vocabulary = [], word
   wordStyle?: (part: WordTapPart) => StyleProp<TextStyle>; onWord?: (part: WordTapPart, tap: WordTap) => void;
 }): ReactNode {
   const first = parts[0]?.start ?? 0;
-  const colored = new Set(vocabularyParts(parts.map((part) => part.text).join(''), vocabulary)
-    .filter((part) => part.highlighted).map((part) => part.start + first));
+  // New vocabulary can sit inside a tapped word, such as `eau` in `l'eau`.
+  const newWords = vocabularyParts(parts.map((part) => part.text).join(''), vocabulary)
+    .filter((part) => part.highlighted).map((part) => part.start + first);
   return parts.map((part) => {
     const tap = wordTapProps(api, part, surface, lift, onWord);
     return <Text key={part.start} {...tap}
-      style={[colored.has(part.start) ? styles.vocabulary : null, wordStyle?.(part), tap?.style]}>{part.text}</Text>;
+      style={[newWords.some((at) => at >= part.start && at < part.start + part.text.length) ? styles.vocabulary : null, wordStyle?.(part), tap?.style]}>{part.text}</Text>;
   });
 }
 
-/** The icon below a sentence; its Spanish takes the icon's place, so nothing else on the card moves. */
+/** The icon below a sentence; its translation takes the icon's place, so nothing else on the card moves. */
 export function SentenceTranslateIcon({ onPress, style }: { onPress: () => void; style?: StyleProp<TextStyle> }) {
   const lang = useUiLanguage();
   return <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Traducir la frase')} hitSlop={{ top: 6, bottom: 6, left: 14, right: 14 }}

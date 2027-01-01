@@ -1,5 +1,5 @@
-// User decisions 2026-12-29: in English A1 Unit 1 a tapped word is heard alone with its Spanish above it, the
-// whole sentence is translated by the icon below it, and one or two missed words are repeated by themselves.
+// User decisions 2026-12-29 and 2026-12-31: in every lesson of every course a tapped word is heard alone with its meaning above it,
+// the whole sentence is translated by the icon below it, and one or two missed words are repeated by themselves.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -9,61 +9,96 @@ import { element as e, lessonHarness } from './native-lesson-harness.mjs';
 
 const ts = createRequire(import.meta.url)('typescript');
 const read = file => fs.readFileSync(new URL(file, import.meta.url), 'utf8');
-const lessons = JSON.parse(read('../src/generated/a1-course.json')).lessons ?? JSON.parse(read('../src/generated/a1-course.json'));
+const course = name => { const data = JSON.parse(read(`../src/generated/${name}-course.json`)); return data.lessons ?? data; };
+const catalogs = JSON.parse(read('../src/generated/course-catalogs.json'));
 const screen = { width: 390, height: 844, fontScale: 1 };
 const plain = lessonHarness(screen);
-const { wordTapParts, lessonHasWordTaps } = plain.load('wordTaps.ts');
-const { WORD_SPANISH, WORD_TAP_LESSONS } = plain.load('wordMeanings.ts');
-const { WORD_AUDIO } = plain.load('wordAudio.ts');
+const { wordTapParts, lessonWordLanguages, partOfSpokenWord } = plain.load('wordTaps.ts');
+const { WORD_MEANINGS } = plain.load('wordMeanings.ts');
+const { localizeLesson } = plain.load('helpLanguage.ts');
+const { uiLanguageForLesson } = plain.load('uiLanguage.ts');
+const { words: WORD_AUDIO, packs: WORD_PACKS } = JSON.parse(read('../src/generated/word-audio-packs.json'));
 const { wordsToRepeat, alignedWordScores } = plain.load('missedWords.ts');
 const { speechTokens } = plain.load('pronunciationEngine.ts');
-const unit1 = lessons.filter(lesson => WORD_TAP_LESSONS.has(lesson.id));
-const spanishWords = text => text.toLocaleLowerCase('es').match(/\p{L}+/gu) ?? [];
+const tapLessons = ['a1', 'a1-plus', 'a2'].flatMap(course);
+const unit1 = tapLessons.slice(0, 13);
+const wordsIn = text => text.toLowerCase().match(/\p{L}+/gu) ?? [];
+// German with Spanish help is ready but not offered yet, so its words are checked too.
+const pairs = catalogs.flatMap(({ id, targetLanguage, helpLanguages }) => [...helpLanguages, ...(id === 'de-a1' ? ['es'] : [])]
+  .map(help => ({ id, target: targetLanguage, help, lessons: course(id) })));
 
-/** Every sentence whose words can be tapped, with the translation shown beside it. */
-function sentences() {
+/** Every sentence of a course whose words can be tapped, with the translation shown beside it. */
+function sentences({ target, help, lessons }) {
   const found = [];
-  for (const lesson of unit1) for (const card of lesson.cards) {
-    const at = `${lesson.id}/${card.slide_id}`;
-    for (const text of [card.prompt, card.audio_text, card.answer_audio_text]) if (text) found.push([at, text, card.spanish_translation || '', card]);
-    for (const option of card.options ?? []) if (option.label) found.push([at, option.label, option.spanish_translation || '', card]);
+  for (const authored of lessons) {
+    const lesson = localizeLesson(authored, help, uiLanguageForLesson(authored.id));
+    for (const card of lesson.cards) {
+      const at = `${help} ${lesson.id}/${card.slide_id} ${card.stage}`;
+      for (const text of [card.prompt, card.audio_text, card.answer_audio_text]) if (text) found.push([at, text, card.spanish_translation || '']);
+      for (const option of card.options ?? []) if (option.label) found.push([at, option.label, option.spanish_translation || '']);
+    }
   }
-  return found;
+  // Control cues, never shown as sentences.
+  return found.filter(([, text]) => !/^Elige|^Escucha y|^Listen and choose/.test(text) && !(target === 'en' && /[áéíóúñ¡¿]/i.test(text)));
 }
 
-test('all thirteen Unit 1 lessons have word taps, and only with Spanish help', () => {
-  assert.equal(unit1.length, 13);
-  assert.ok(unit1.every(lesson => lessonHasWordTaps(lesson.id, 'es') && !lessonHasWordTaps(lesson.id, 'de')));
-  assert.equal(lessons.filter(lesson => lessonHasWordTaps(lesson.id, 'es')).length, 13);
+test('every lesson of every course has word taps in each of its help languages', () => {
+  assert.equal(new Set(pairs.map(pair => pair.id)).size, catalogs.length);
+  for (const { id, target, help, lessons } of pairs) for (const lesson of lessons) {
+    assert.deepEqual({ ...lessonWordLanguages(lesson.id, help) }, { target, help }, `${id} ${lesson.id}`);
+  }
+  assert.equal(lessonWordLanguages('lesson-1', 'de'), null, 'a help language without meanings keeps the sentence tap');
 });
 
-test('every word of Unit 1 has its own recording and a Spanish meaning', () => {
-  const missing = new Set();
-  for (const [at, text, , card] of sentences()) {
-    if (/[áéíóúñ¡¿]/i.test(text)) continue; // Spanish instructions are not lesson sentences.
-    if (/^Elige|^Escucha|^Listen and choose/.test(text)) continue; // control cues, never shown as sentences
-    for (const token of speechTokens(text)) if (!WORD_AUDIO[token] || !WORD_SPANISH[token]) missing.add(`${at} ${card.stage}: ${token} (${text})`);
+for (const pair of pairs) test(`${pair.id} with ${pair.help} help: every word has its own recording and a meaning`, () => {
+  const missing = new Set(), { target, help } = pair;
+  const meanings = WORD_MEANINGS[target][help];
+  for (const [at, text] of sentences(pair)) {
+    const parts = wordTapParts(text, '', pair);
+    for (const part of parts) if (/\p{L}/u.test(part.text) && !(part.word && WORD_AUDIO[target][part.word])) missing.add(`${at}: ${part.text} (${text})`);
+    for (const [index, token] of speechTokens(text).entries()) if (!partOfSpokenWord(parts, index)?.word) missing.add(`${at}: ${token} (${text})`);
   }
-  assert.deepEqual([...missing], []);
-  for (const [word, file] of Object.entries(WORD_AUDIO)) {
-    assert.ok(fs.statSync(new URL(file.replace(/^\.\.\//, '../'), import.meta.url)).size > 2000, `${word} clip`);
-  }
-  assert.deepEqual(Object.keys(WORD_AUDIO).sort(), Object.keys(WORD_SPANISH).sort());
+  assert.deepEqual([...missing].slice(0, 40), [], 'add the lesson\'s new words to scripts/word_audio*.json');
+  assert.deepEqual(Object.keys(WORD_AUDIO[target]).sort(), Object.keys(meanings).sort());
+  for (const [word, forms] of Object.entries(meanings)) assert.ok(forms.length && forms.every(form => form.trim()), word);
 });
 
-test('a tapped word shows the Spanish its own sentence uses', () => {
-  const shown = (text, translation) => wordTapParts(text, translation).filter(part => part.word).map(part => part.spanish);
+test('the words of every Unit 1 play without a download', () => {
+  for (const { id, target, help, lessons } of pairs) {
+    if (target !== 'en' && !id.endsWith('-a1')) continue;
+    for (const [at, text] of sentences({ target, help, lessons: lessons.filter(lesson => lesson.unit_id === lessons[0].unit_id) })) {
+      for (const { word } of wordTapParts(text, '', { target, help })) if (word) assert.ok(WORD_PACKS[WORD_AUDIO[target][word].pack].bundled, `${at}: ${word}`);
+    }
+  }
+});
+
+test('a tapped word shows the meaning its own sentence uses', () => {
+  const english = { target: 'en', help: 'es' };
+  const shown = (text, translation, languages = english) => wordTapParts(text, translation, languages).filter(part => part.word).map(part => part.meaning);
   assert.deepEqual([...shown('They are friends.', 'Ellas son amigas.')], ['ellas', 'son', 'amigas']);
   assert.deepEqual([...shown('They are friends.', 'Ellos son amigos.')], ['ellos', 'son', 'amigos']);
   assert.equal(shown('They', 'Ellos / Ellas')[0], 'Ellos / Ellas');
-  for (const [at, text, translation] of sentences()) {
-    const parts = wordTapParts(text, translation);
+  // A meaning can be several words, and names keep their capital.
+  assert.deepEqual([...shown('Ana runs once a week.', 'Ana corre una vez por semana.')], ['Ana', 'corre', 'una vez', 'una', 'semana']);
+  assert.deepEqual([...shown('Turn left at the traffic light.', 'Da vuelta a la izquierda en el semáforo.')].slice(-2), ['semáforo', 'semáforo']);
+  // `a.m.` and `T-shirt` are one word, never the article `a` or a letter.
+  const pieces = (text, translation) => wordTapParts(text, translation, english).filter(part => part.word).map(part => [part.text, part.word, part.meaning]);
+  assert.deepEqual(pieces('It is three a.m.', 'Son las 3 de la mañana.').at(-1), ['a.m.', 'a.m.', 'de la mañana']);
+  assert.deepEqual(pieces('A blue T-shirt', 'Una camiseta azul').at(-1), ['T-shirt', 't-shirt', 'camiseta']);
+  // Words joined by a hyphen or an apostrophe are one word, and the meaning follows each help language.
+  assert.deepEqual([...shown('Où est ma grand-mère ?', 'Where is my grandmother?', { target: 'fr', help: 'en' })], ['where', 'is', 'my', 'grandmother']);
+  assert.deepEqual([...shown('Sie sind Freundinnen.', 'They are friends.', { target: 'de', help: 'en' })], ['they', 'are', 'friends']);
+  assert.deepEqual(['en', 'es', 'de', 'fr'].map(help => shown('gato', '', { target: 'pt', help })[0].toLowerCase()), ['cat', 'gato', 'katze', 'chat']);
+  const spoken = wordTapParts("Bon après-midi !", '', { target: 'fr', help: 'en' });
+  assert.equal(partOfSpokenWord(spoken, 1), partOfSpokenWord(spoken, 2), 'graded as two words, practiced as one');
+  for (const pair of pairs) for (const [at, text, translation] of sentences(pair)) {
+    const parts = wordTapParts(text, translation, pair);
     assert.equal(parts.map(part => part.text).join(''), text, `${at} keeps the sentence exactly`);
     // When the translation holds one of a word's meanings, that is the one the learner sees.
-    const words = spanishWords(translation);
+    const words = ` ${wordsIn(translation).join(' ')} `;
     for (const part of parts) if (part.word && !translation.includes('/')) {
-      const possible = WORD_SPANISH[part.word].filter(form => words.includes(form));
-      if (possible.length) assert.ok(possible.includes(part.spanish), `${at}: ${part.word} → ${part.spanish} in "${translation}"`);
+      const possible = WORD_MEANINGS[pair.target][pair.help][part.word].filter(form => words.includes(` ${wordsIn(form).join(' ')} `));
+      if (possible.length) assert.ok(possible.includes(part.meaning), `${at}: ${part.word} → ${part.meaning} in "${translation}"`);
     }
   }
 });
@@ -108,10 +143,10 @@ function controller() {
       : id === 'expo-audio' ? { setAudioModeAsync: async () => {}, createAudioPlayer: source => {
         const player = { source, play: () => log.push(`play ${source}`), pause() {}, release: () => log.push(`stop ${source}`), addListener: (_, fn) => { player.end = () => fn({ didJustFinish: true }); } };
         players.push(player); return player; } }
-      : id.endsWith('/wordAudio') ? { WORD_AUDIO: { the: 'the', boy: 'boy' } }
+      : id.endsWith('/wordAudio') ? { hasWordAudio: (_, word) => ['the', 'boy', 'later'].includes(word), wordAudioReady: (_, word) => word !== 'later', wordAudioSource: async (language, word) => word }
       : id === 'react-native' ? { StyleSheet: { create: x => x } } : {} });
-  const render = () => { at = 0; refAt = 0; return api.useWordTapController(true, 'card', () => log.push('lesson pauses'), () => log.push('lesson resumes')); };
-  const tap = (word, extra) => render().api.tap({ key: word, word, spanish: word, lift: 0, event: { nativeEvent: { pageX: 50, pageY: 90 } }, ...extra });
+  const render = () => { at = 0; refAt = 0; return api.useWordTapController({ target: 'en', help: 'es' }, 'card', () => log.push('lesson pauses'), () => log.push('lesson resumes')); };
+  const tap = (word, extra) => render().api.tap({ key: word, word, meaning: word, lift: 0, event: { nativeEvent: { pageX: 50, pageY: 90 } }, ...extra });
   const settle = () => new Promise(resolve => setImmediate(resolve));
   const pass = ms => { now += ms; for (const timer of [...timers]) if (timer.fn && timer.at <= now) { const { fn } = timer; timer.fn = null; fn(); } };
   return { render, tap, settle, pass, players, log };
@@ -121,8 +156,8 @@ test('tapping a word pauses the lesson voice, plays the word, holds the card, th
   const c = controller();
   c.tap('boy'); await c.settle();
   assert.deepEqual(c.log, ['lesson pauses', 'play boy']);
-  assert.equal(c.render().bubble.spanish, 'boy');
-  assert.ok(c.render().holdingRef.current, 'the card may not move on while the Spanish is up');
+  assert.equal(c.render().bubble.meaning, 'boy');
+  assert.ok(c.render().holdingRef.current, 'the card may not move on while the meaning is up');
   c.players[0].end();
   assert.deepEqual(c.log.slice(2), ['stop boy', 'lesson resumes']);
   c.pass(3000); assert.equal(c.render().bubble, null); assert.ok(c.render().holding);
@@ -139,6 +174,13 @@ test('a second word replaces the first, and a silent clip cannot freeze the card
   c.tap('missing'); assert.equal(c.players.length, 2, 'a word without a recording does nothing');
 });
 
+test('before its language is downloaded a later word shows its meaning and the lesson goes on', async () => {
+  const c = controller();
+  c.tap('later'); await c.settle();
+  assert.equal(c.render().bubble.meaning, 'later'); assert.equal(c.players.length, 0);
+  assert.deepEqual(c.log, ['lesson pauses', 'lesson resumes']);
+});
+
 test('only the word sound owner continues: a speaking card reopens its own step', async () => {
   const c = controller(); let reopened = 0, open;
   c.tap('boy', { ready: new Promise(resolve => { open = resolve; }), onEnd: () => { reopened += 1; } }); await c.settle();
@@ -151,7 +193,7 @@ test('only the word sound owner continues: a speaking card reopens its own step'
 
 // The real cards inside their real space, with word taps switched on.
 const enabled = () => (file, source) => {
-  if (file.endsWith('WordTaps.tsx')) return source.replace('createContext<WordTapApi | null>(null)', 'createContext<WordTapApi | null>({ activeKey: null, tap() {}, clear() {}, stopSound() {} })');
+  if (file.endsWith('WordTaps.tsx')) return source.replace('createContext<WordTapApi | null>(null)', 'createContext<WordTapApi | null>({ activeKey: null, tap() {}, clear() {}, stopSound() {}, canSay: () => true, audio: async word => word, parts: (sentence, translation) => require("../wordTaps").wordTapParts(sentence, translation, { target: "en", help: "es" }) })');
   return source;
 };
 const inside = (records, width, height, at) => {
@@ -162,7 +204,8 @@ const inside = (records, width, height, at) => {
   }
 };
 const noop = () => {};
-const speaking = unit1.flatMap(lesson => lesson.cards.filter(card => card.stage === 'Speak' && !card.mission_game).map(card => ({ ...card, lessonId: lesson.id, level: lesson.level })))
+const sentence = card => card.answer_audio_text || card.audio_text || card.prompt;
+const speaking = tapLessons.flatMap(lesson => lesson.cards.filter(card => card.stage === 'Speak' && !card.mission_game).map(card => ({ ...card, lessonId: lesson.id, level: lesson.level })))
   .sort((a, b) => (b.audio_text || b.prompt).length - (a.audio_text || a.prompt).length);
 
 /** One loaded app per screen size and state; the cards then share it. */
@@ -227,7 +270,24 @@ test('Completa: words around the gaps are heard, an empty gap still translates, 
     assert.equal(Boolean(tile), result === 'correct', 'a tile is an answer until the sentence is right');
     tile?.props.onPress({ nativeEvent: { pageX: 1, pageY: 1 } });
   }
-  assert.equal(taps.length, 1); assert.ok(WORD_AUDIO[taps[0]]);
+  assert.equal(taps.length, 1); assert.ok(WORD_AUDIO.en[taps[0]]);
+});
+
+test('Completa in a later lesson: the sentence of A1+ 2.5 and the longest ones keep their words, icon and picture on screen', () => {
+  const cards = tapLessons.flatMap(lesson => lesson.cards.filter(c => c.stage === 'Use' && c.correct_option_ids?.length));
+  const longest = [...cards].sort((a, b) => sentence(b).length - sentence(a).length).slice(0, 3);
+  const pointing = cards.find(c => sentence(c) === "This one is green, but that one isn't.");
+  assert.ok(pointing);
+  const h = lessonHarness({ width: 390, height: 844, fontScale: 1 }, { sourceTransform: enabled() });
+  const { SentenceConstruction } = h.load('components/SentenceConstruction.tsx');
+  for (const card of [pointing, ...longest]) for (const result of [null, 'correct']) {
+    const records = h.render(() => e(SentenceConstruction, { card, selected: result ? card.correct_option_ids : [], result, disabled: false, onChange: noop, onReplay: noop, onRetry: noop }), 370, 560);
+    const at = `${card.slide_id} ${sentence(card)}`;
+    const icon = records.find(r => r.props.accessibilityLabel === 'Traducir la frase');
+    assert.ok(icon && icon.box.left >= 0 && icon.box.left + icon.box.width <= 370 && icon.box.top + icon.box.height <= 560, `${at}: ${JSON.stringify(icon?.box)}`);
+    const picture = records.find(r => r.props.testID === 'construction-sentence-surface');
+    assert.ok(picture && icon.box.top + icon.box.height <= picture.box.top + picture.box.height + 1, `${at}: the icon stays inside the sentence card`);
+  }
 });
 
 test('lessons without word taps keep their own gestures', () => {

@@ -10,7 +10,6 @@ import {
   type TileBounds, type TileFlightPath,
 } from '../sentenceConstruction';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { wordTapParts } from '../wordTaps';
 import { SentenceTranslateIcon, tappableWords, useWordTaps } from './WordTaps';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { LessonMediaFrame } from './LessonMediaFrame';
@@ -139,7 +138,7 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
   // The whole correct sentence decides each word's Spanish; only words already on screen can be tapped.
   const partTexts = parts.map(part => 'text' in part ? part.text
     : `${card.options.find(option => option.id === card.correct_option_ids?.[part.slot])?.label || ''}${part.suffix || ''}`);
-  const tapParts = wordTaps ? wordTapParts(partTexts.join(' '), card.spanish_translation || '') : [];
+  const tapParts = wordTaps ? wordTaps.parts(partTexts.join(' '), card.spanish_translation || '') : [];
   const tapPartsAt = (index: number) => {
     const start = partTexts.slice(0, index).reduce((length, text) => length + text.length + 1, 0);
     return tapParts.filter(part => part.start >= start && part.start < start + partTexts[index].length);
@@ -239,7 +238,7 @@ export function SentenceConstruction({ vocabulary = [], card, selected, result, 
     if (!wordTaps || !word?.word) return {};
     const key = `sentence:${word.start}`;
     return { tapped: wordTaps.activeKey === key, onWord: (event: GestureResponderEvent) => wordTaps.tap({
-      key, word: word.word!, spanish: word.spanish ?? '', event, lift: layout.tileHeight / 2 }) };
+      key, word: word.word!, meaning: word.meaning ?? '', event, lift: layout.tileHeight / 2 }) };
   };
   const compact = !landscape && layout.scrollBank;
   const CardContainer = compact ? ScrollView : View;
