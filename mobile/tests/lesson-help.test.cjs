@@ -25,25 +25,25 @@ for (const mode of modes) {
   assert.equal(lessonHelpText(imageToText, mode), 'Mira la imagen y toca la frase que la describe.');
   assert.doesNotMatch(lessonHelpText(imageToText, mode), /repetir|bocina|sonido|traducción/);
 }
-// When every written choice carries Spanish, help names the Traducir button (2026-11-18), in 25 words or fewer.
+// When every written choice carries Spanish, help names the icon in each phrase (2026-12-31), in 25 words or fewer.
 const translated = (...pairs) => pairs.map(([label, spanish_translation], index) => (
   { id: String(index), label, image_url: '', spanish_translation }));
 for (const mode of modes) {
   const help = lessonHelpText({ ...imageToText,
     options: translated(['The boy is eating.', 'El niño está comiendo.'], ['The boy is sleeping.', 'El niño está durmiendo.']) }, mode);
-  assert.equal(help, 'Mira la imagen y toca la frase que la describe. Toca Traducir para ver las frases en español.');
+  assert.equal(help, 'Mira la imagen y toca la frase que la describe. Toca el icono de una frase para verla en español.');
   assert.ok(help.split(/\s+/).length <= 25);
 }
 assert.match(lessonHelpText({ ...imageToText, options: translated(['Boy', 'Niño'], ['Girl', 'Niña']) }),
-  /toca la palabra que la describe\. Toca Traducir para ver las palabras en español\./);
-// Escucha written choices offer Traducir too; help keeps the replay hint and stays within 25 words.
+  /toca la palabra que la describe\. Toca el icono de una palabra para verla en español\./);
+// Escucha written choices carry the icon too; help keeps the replay hint and stays within 25 words.
 const listenHelp = lessonHelpText({ ...imageToText, stage: 'Listen', audio_text: 'The boy is eating.',
   options: translated(['The boy is eating.', 'El niño está comiendo.'], ['The boy is sleeping.', 'El niño está durmiendo.']) }, 'visual-instruction');
-assert.equal(listenHelp, 'Escucha y elige la frase correcta. Toca la bocina para repetir o Traducir para ver las frases en español.');
+assert.equal(listenHelp, 'Escucha y elige la frase correcta. Toca la bocina para repetir o el icono de una frase para verla en español.');
 assert.ok(listenHelp.split(/\s+/).length <= 25);
 assert.equal(lessonHelpText({ ...imageToText, stage: 'Use', interaction_type: 'complete2', prompt: '___ is eating.',
-  options: translated(['He', 'Él'], ['She', 'Ella']) }, 'translation-on-tap').includes('Traducir'), false,
-  'Completa keeps its sentence tap and never names Traducir.');
+  options: translated(['He', 'Él'], ['She', 'Ella']) }, 'translation-on-tap').includes('icono'), false,
+  'Completa keeps its sentence tap and never names the icon.');
 assert.match(lessonHelpText({ ...imageToText, options: textOptions('Boy', 'Girl') }), /toca la palabra que la describe/);
 assert.match(lessonHelpText({ ...imageToText, options: textOptions('Who is he?', 'Who is she?') }), /toca la pregunta que corresponde/);
 assert.match(lessonHelpText(card()), /Lee y escucha.+Toca la imagen que corresponde/);

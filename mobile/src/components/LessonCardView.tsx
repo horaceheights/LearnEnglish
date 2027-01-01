@@ -12,12 +12,14 @@ import { lessonVideoUrl, type CourseAudioProvider, type CourseAudioVoice } from 
 import type { CourseAudioTurnPlayback } from '../courseAudioSources';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { completionRetryHelp, lessonHelpText, type PromptInteractionMode } from '../lessonHelp';
-import { optionTranslationLineCount, optionTranslationText } from '../optionTranslations';
+import { optionTranslationBand } from '../optionTranslations';
+import type { OptionTranslations } from '../hooks/useOptionTranslations';
+import { OptionTranslation } from './OptionTranslation';
 import { lessonMistakeHint } from '../lessonMistakeHints';
 import { isWrittenRecognize } from '../lessonPromptPresentation';
 import { awaitingConstructionRetry } from '../constructionTeaching';
 import { IMAGE_CHOICE_INSET, imageChoiceLayout, isPhoneLandscape, PHOTO_PAIR_ASPECT } from '../lessonViewportLayout';
-import { promptChoiceRowHeight } from '../promptChoiceLayout';
+import { PORTRAIT_LESSON_CHROME, PROMPT_PHOTO_MIN_HEIGHT, promptChoiceLineCount, promptChoiceRowHeight } from '../promptChoiceLayout';
 import type { ChoiceOption, LessonCard, TeachingClock } from '../types';
 import { visibleClockCues } from '../teachingClock';
 import { teachingOptionImageUrl, visibleTurnImageUrl } from '../lessonTurnImages';
@@ -112,8 +114,8 @@ type Props = {
   pronunciationReplayRequestId?: number;
   onUndoSelection?: () => void;
   allowVerticalGrowth?: boolean;
-  /** Recognize Traducir window: show each written choice's Spanish under it. */
-  optionTranslationsVisible?: boolean;
+  /** Written choices with Spanish: each tile carries its own translate icon under the phrase. */
+  optionTranslations?: OptionTranslations | null;
 };
 
 export function LessonCardView({
@@ -156,7 +158,7 @@ export function LessonCardView({
   pronunciationReplayRequestId = 0,
   onUndoSelection,
   allowVerticalGrowth = false,
-  optionTranslationsVisible = false,
+  optionTranslations = null,
 }: Props) {
   const lang = useUiLanguage();
   const { height: viewportHeight, width: viewportWidth, fontScale } = useWindowDimensions();
@@ -360,35 +362,41 @@ export function LessonCardView({
   const textOptionRows = hasTextOnlyOptions
     ? Math.ceil(card.options.length / textOptionColumns)
     : 0;
+  const hasPromptPhoto = Boolean(activeTurnImageUrl || card.prompt_image_url);
+  // Every tile keeps the same band free under its phrase for the translate icon and the
+  // Spanish that takes its place: tiles stay equal and nothing moves (2026-12-31).
+  // Beside a photo on a sideways phone, the answers get the narrower column.
+  const answerBankWidth = hasSidePrompt ? innerCardWidth * 0.62 : innerCardWidth;
+  const translationBand = optionTranslations && hasTextOnlyOptions
+    ? optionTranslationBand(card.options, Math.max(120, answerBankWidth / Math.max(1, textOptionColumns) - 48), isTabletViewport, fontScale)
+    : null;
+  const landscapeRowHeight = Math.max(48, (availableCardHeight - cardVerticalChrome - feedbackReservedHeight - 8
+    - (card.options.length - 1) * 8) / Math.max(1, card.options.length));
+  // A phone on its side cannot hold the mistake explanation and a translation under every phrase: when the
+  // phrases need that room to stay readable, the icons step aside until the learner retries.
+  const translationFits = !phoneLandscape || !translationBand || landscapeRowHeight >= translationBand.height + 11
+    + Math.max(...card.options.map(option => promptChoiceLineCount(option.label || '', answerBankWidth - 28, textOptionMinimumFontSize * textOptionScale)))
+      * textOptionMinimumFontSize * textOptionScale * 1.25;
+  const optionTranslationReserve = translationBand?.height && translationFits ? translationBand.height + 2 : 0;
   const balancesPromptWithChoices = !isLandscape && !isPronunciation && !isMissionTile
-    && !useCompactCompletionTiles && Boolean(activeTurnImageUrl || card.prompt_image_url)
-    && hasTextOnlyOptions && !allowVerticalGrowth;
-  // While Traducir is open, every tile grows by the same Spanish band: the English
-  // keeps its size and floors, tiles stay equal, and nothing clips (2026-11-18).
-  const optionTranslationFontSize = isTabletViewport ? 20 : 15;
-  const optionTranslationLineHeight = isTabletViewport ? 25 : 19;
-  const optionTranslationLines = optionTranslationsVisible && hasTextOnlyOptions
-    ? optionTranslationLineCount(
-        card.options,
-        Math.max(120, innerCardWidth / Math.max(1, textOptionColumns) - 48),
-        optionTranslationFontSize * textOptionScale,
-      )
-    : 0;
-  const optionTranslationReserve = optionTranslationLines
-    ? optionTranslationLines * optionTranslationLineHeight * textOptionScale + 2
-    : 0;
+    && !useCompactCompletionTiles && hasTextOnlyOptions
+    && (optionTranslationReserve > 0 || (hasPromptPhoto && !allowVerticalGrowth));
+  // A scrolling card reports its natural height, so translated answers there use the height a phone card has.
+  const balancedCardHeight = allowVerticalGrowth ? viewportHeight - PORTRAIT_LESSON_CHROME : availableCardHeight;
+  const optionTranslationBottom = phoneLandscape ? 6 : useHorizontalPhraseOptions ? 10 : 17;
   const effectiveTextOptionHeight = optionTranslationReserve + (phoneLandscape && hasTextOnlyOptions
-    ? Math.max(48, (availableCardHeight - cardVerticalChrome - feedbackReservedHeight - 8 - (card.options.length - 1) * 8) / Math.max(1, card.options.length))
+    ? landscapeRowHeight - optionTranslationReserve
     : balancesPromptWithChoices
     ? promptChoiceRowHeight({
-        availableHeight: availableCardHeight,
+        availableHeight: balancedCardHeight - optionTranslationReserve * card.options.length,
         feedbackHeight: feedbackReservedHeight,
         labels: card.options.map(option => option.label),
         textWidth: Math.max(48, viewportWidth - 92),
         fontSize: textOptionFontSize,
         fontScale: textOptionScale,
-        minimumFontSize: textOptionMinimumFontSize,
+        minimumFontSize: allowVerticalGrowth ? Math.max(20, textOptionMinimumFontSize) : textOptionMinimumFontSize,
         preferredRowHeight: uniformTextOptionHeight,
+        photoHeight: hasPromptPhoto ? PROMPT_PHOTO_MIN_HEIGHT : 0,
       })
     : uniformTextOptionHeight);
   const textOptionsReservedHeight = hasTextOnlyOptions
@@ -414,14 +422,18 @@ export function LessonCardView({
         responsiveFeatureImageHeight,
         Math.max(isPronunciation ? 68 : 70, availableCardHeight - featureReservedHeight),
       );
+  // On a scrolling card with translated answers, a smaller photo keeps the scroll short.
+  const promptFeatureHeight = allowVerticalGrowth && optionTranslationReserve
+    ? Math.min(featureImageHeight, Math.max(PROMPT_PHOTO_MIN_HEIGHT, balancedCardHeight - featureReservedHeight))
+    : featureImageHeight;
   const promptImageHeight = isMissionTile
     ? Math.min(
-        showHelp ? featureImageHeight * 0.65 : featureImageHeight,
+        showHelp ? promptFeatureHeight * 0.65 : promptFeatureHeight,
         isLandscape
           ? Math.max(72, Math.min(150, viewportHeight * 0.25))
           : Math.max(82, Math.min(150, viewportHeight * 0.2)),
       )
-    : showHelp ? featureImageHeight * 0.65 : featureImageHeight;
+    : showHelp ? promptFeatureHeight * 0.65 : promptFeatureHeight;
   const optionRows = useTabletImageGrid || usePortraitImageGrid || usePortraitImageStack ? 2 : 1;
   // A single image or teaching clip is the main lesson visual. Let it use the
   // full measured panel instead of shrinking a 16:9 clip into a short strip.
@@ -715,7 +727,7 @@ export function LessonCardView({
               );
               const optionRenderKey = `${option.id}:${option.image_url ?? ''}:${option.label ?? ''}`;
               const renderedOptionImageHeight = showHelp ? optionImageHeight * 0.65 : optionImageHeight;
-              return (
+              const tile = (
                 <Pressable
                   accessibilityLabel={option.label || `Answer option ${option.id}`}
                   accessibilityRole={optionsInteractive ? 'button' : 'image'}
@@ -735,6 +747,7 @@ export function LessonCardView({
                         ?? constrainedLandscapeImageOptionWidth
                         ?? optionWidth,
                     },
+                    optionTranslationReserve ? styles.translatedOption : null,
                     hasTextOnlyOptions
                       ? {
                           backgroundColor: textTheme.background,
@@ -843,30 +856,21 @@ export function LessonCardView({
                               lift: textOptionFontSize * 0.8, vocabulary: revealCorrect ? [] : vocabulary })
                           : vocabularyText(option.label || '', vocabulary, revealCorrect || revealWrong)}
                       </Text>
-                      {optionTranslationText(option, optionTranslationsVisible) ? (
-                        // The tile grew by this band, so the English keeps its own space.
-                        <Text
-                          accessibilityLiveRegion="polite"
-                          adjustsFontSizeToFit
-                          maxFontSizeMultiplier={isTabletViewport ? 1.2 : 1.15}
-                          minimumFontScale={0.85}
-                          numberOfLines={Math.max(1, optionTranslationLines)}
-                          // Natural font metrics inside a measured band: Android auto-fit
-                          // must not be combined with an explicit line height.
-                          style={[styles.textOptionTranslation, {
-                            fontSize: optionTranslationFontSize,
-                            height: optionTranslationLines * optionTranslationLineHeight * textOptionScale,
-                          }]}
-                        >
-                          {optionTranslationText(option, optionTranslationsVisible)}
-                        </Text>
-                      ) : null}
+                      {optionTranslationReserve ? <View style={{ flexShrink: 0, height: optionTranslationReserve }} /> : null}
                     </>
                   ) : null}
                   {revealCorrect ? <Text maxFontSizeMultiplier={1} style={styles.feedbackIcon}>✓</Text> : null}
                   {revealWrong ? <Text maxFontSizeMultiplier={1} style={[styles.feedbackIcon, styles.wrongIcon]}>×</Text> : null}
                 </Pressable>
               );
+              return optionTranslations && translationBand && optionTranslationReserve ? (
+                <View key={optionRenderKey} style={{ width: optionWidth }}>
+                  {tile}
+                  <OptionTranslation bottom={optionTranslationBottom} fontSize={translationBand.fontSize} height={translationBand.height}
+                    lines={translationBand.lines} maxFontSizeMultiplier={isTabletViewport ? 1.2 : 1.15}
+                    onShow={optionTranslations.show} option={option} visible={optionTranslations.visible(option.id)} />
+                </View>
+              ) : tile;
             })}
           </View>}
           {!hasSidePrompt ? answerFeedback : null}
@@ -1606,17 +1610,7 @@ const styles = StyleSheet.create({
     textShadowRadius: 1,
     width: '100%',
   },
-  textOptionTranslation: {
-    color: '#4d5a60',
-    flexShrink: 0,
-    fontWeight: '700',
-    includeFontPadding: false,
-    marginTop: 2,
-    maxWidth: '100%',
-    textAlign: 'center',
-    textAlignVertical: 'top',
-    width: '100%',
-  },
+  translatedOption: { width: '100%' },
   pendingOption: { backgroundColor: '#fff6df', borderColor: '#d6a83b' },
   correctOption: { backgroundColor: '#eaf6ee', borderColor: '#3c996c' },
   wrongOption: { backgroundColor: '#fbeceb', borderColor: '#c95e55' },

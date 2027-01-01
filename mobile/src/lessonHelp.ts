@@ -78,8 +78,8 @@ export function listeningHelpText(card?: LessonCard | null, replayOnPrompt = fal
   const instruction = `Escucha y elige la ${hasImageOptions(card) ? 'imagen' : textChoiceNoun(card)} correcta.`;
   const hasPromptAudio = Boolean(card.audio_text?.trim() || card.audio_turns?.length
     || card.audio_assets?.some(asset => asset.purpose === 'prompt'));
-  // Help explains the controls actually present (2026-11-18 Traducir button), in two sentences at most.
-  const translate = optionTranslationsAvailable(card) ? `Traducir para ver las ${textChoiceNoun(card)}s en español` : '';
+  // Help explains the controls actually present (translate icon in each phrase, 2026-12-31), in two sentences at most.
+  const translate = optionTranslationsAvailable(card) ? `el icono de una ${textChoiceNoun(card)} para verla en español` : '';
   if (!hasPromptAudio) return translate ? `${instruction} Toca ${translate}.` : instruction;
   const replay = `Toca ${replayOnPrompt ? 'la frase' : 'la bocina'} para repetir`;
   return translate ? `${instruction} ${replay} o ${translate}.` : `${instruction} ${replay}.`;
@@ -90,7 +90,7 @@ function englishListeningHelpText(card: LessonCard, replayOnPrompt: boolean): st
   const instruction = `Listen and choose the right ${noun}.`;
   const hasPromptAudio = Boolean(card.audio_text?.trim() || card.audio_turns?.length
     || card.audio_assets?.some(asset => asset.purpose === 'prompt'));
-  const translate = optionTranslationsAvailable(card) ? `Translate to see the ${ENGLISH_NOUNS[textChoiceNoun(card)]}s in English` : '';
+  const translate = optionTranslationsAvailable(card) ? `the icon on a ${ENGLISH_NOUNS[textChoiceNoun(card)]} to translate it` : '';
   if (!hasPromptAudio) return translate ? `${instruction} Tap ${translate}.` : instruction;
   const replay = `Tap ${replayOnPrompt ? 'the sentence' : 'the speaker'} to replay`;
   return translate ? `${instruction} ${replay} or ${translate}.` : `${instruction} ${replay}.`;
@@ -142,10 +142,10 @@ function cardHelpInstruction(card: LessonCard, promptInteractionMode: PromptInte
         ? pick(language, 'Mira la imagen y toca la pregunta que corresponde.', 'Look at the picture and tap the matching question.')
         : pick(language, `Mira la imagen y toca la ${textChoiceNoun(card)} que la describe.`,
           `Look at the picture and tap the ${ENGLISH_NOUNS[textChoiceNoun(card)]} that describes it.`);
-      // Help explains the controls actually present (2026-11-18 Traducir button).
+      // Help explains the controls actually present (translate icon in each phrase, 2026-12-31).
       return optionTranslationsAvailable(card)
-        ? pick(language, `${goal} Toca Traducir para ver las ${textChoiceNoun(card)}s en español.`,
-          `${goal} Tap Translate to see the ${ENGLISH_NOUNS[textChoiceNoun(card)]}s in English.`)
+        ? pick(language, `${goal} Toca el icono de una ${textChoiceNoun(card)} para verla en español.`,
+          `${goal} Tap the icon on a ${ENGLISH_NOUNS[textChoiceNoun(card)]} to translate it.`)
         : goal;
     }
     return pick(language, 'Lee la indicación y toca la respuesta correcta.', 'Read the instruction and tap the right answer.');
