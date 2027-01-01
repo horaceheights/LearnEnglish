@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TUTOR_SUGGESTIONS, tutorContextKey } from '../../mobile/src/lessonTutor';
+import { tutorGrammarQuestions } from '../../mobile/src/tutorGrammarQuestions';
 import { speakTutor, transcribeTutor } from '../lib/tutorApi';
 import styles from './LessonTutor.module.css';
 import { TutorActivity } from './TutorActivity';
@@ -172,7 +173,7 @@ export default function LessonTutor({ tutor, context, title, answer, practice })
         {!practice ? <TutorActivity state={phase === 'speaking' ? 'speaking' : 'thinking'} active={tutor.visible} /> : null}
         <span>{tutor.busy || waiting || phase === 'loading' ? 'Pensando…' : 'Hablando…'}</span></div> : null}
       {tutor.error ? <div role="status" className={styles.error}>{tutor.error}<button type="button" onClick={tutor.retry}>Reintentar</button></div> : null}
-      {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length ? <div className={styles.suggestions}>{(practice ? ['Dame una pista.', 'Más fácil, por favor.'] : TUTOR_SUGGESTIONS).map(text => <button type="button" key={text} disabled={voiceBusy} onClick={() => void send(text)}>{text}</button>)}</div> : null}
+      {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length ? <div className={styles.suggestions}>{(practice ? ['Dame una pista.', 'Más fácil, por favor.'] : [...TUTOR_SUGGESTIONS, ...tutorGrammarQuestions(tutor.messages)]).map(text => <button type="button" key={text} disabled={voiceBusy} onClick={() => void send(text)}>{text}</button>)}</div> : null}
     </div>
     </div>
     <footer className={styles.footer}>

@@ -5,6 +5,7 @@ unit content, photos, voice, opening line and classroom phrases. Local evaluatio
 """
 from __future__ import annotations
 
+import functools
 import json
 import os
 import random
@@ -144,9 +145,14 @@ def listing() -> list[dict]:
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def _catalog(name: str) -> list[dict]:
+    return json.loads((GENERATED / name).read_text(encoding="utf-8"))
+
+
 def lessons(course: str) -> list[dict]:
     config = COURSES[course]
-    catalog = json.loads((GENERATED / config["catalog"]).read_text(encoding="utf-8"))
+    catalog = _catalog(config["catalog"])
     return [item for item in catalog if item.get("unit_id") == config["unit"]]
 
 
@@ -323,6 +329,36 @@ TIME_RULE = (
 )
 
 
+# One agent reviews every unit of its language (user, 2026-12-31: "Neo needs to be available for every unit"). The rules
+# above were tuned on Unit 1, where every photo is a person doing something; this one says how to ask about the rest.
+# Added after the rewrite like ACCEPT_RULE, and worded so that Unit 1 calls stay as they were.
+UNIT_RULE = (
+    "- PHOTOS THAT ARE NOT ABOUT WHO SOMEONE IS OR WHAT THEY ARE DOING. The rules above take people and actions as their "
+    "example, but this call can review any unit. When a photo's list says something else, the two questions of the rules "
+    "above do not apply: ask the ONE question that the listed sentence answers, and when the learner has answered it, move on. "
+    "If the list gives a question followed by its answer, ask exactly that question. For a thing, a food, a place or an animal, "
+    "ask what it is. For a number, a price, a time, a date, a colour, a place where something is, a feeling or a habit, ask "
+    "how many, how much, what time, when, what colour, where, how the person is or what they do. Ask in {target} when the unit "
+    "list or an earlier unit teaches that question; otherwise ask it in short, simple {help}. The answer you want is always in {target}. "
+    "Never tell the answer while you ask.\n"
+    "- SENTENCES WITH \"I\", \"WE\" OR \"YOU\" in a photo's list are what a person in the photo says. The list does not tell you "
+    "whether that person is a man or a woman, so never guess: do not say he or she for them before the learner does. Ask in {help} "
+    "what the person in the photo is saying, or ask the taught question. The same idea said with he, she or they is also right. "
+    "Now and then you may ask the learner the same thing about their own life, as one extra short question; any answer is true there.\n"
+    "- SEVERAL SENTENCES in a photo's list are all about that same photo: ask about one of them, and about another only when it "
+    "says something the learner has not said yet.\n"
+    "- WHAT THE LEARNER ALREADY KNOWS. When the unit list begins with a course level and earlier units, the learner has studied those "
+    "units too: their simple words and questions are also allowed, and your sentences can be as long as the ones in the unit list. "
+    "Then this is not their first unit: help in {help} as soon as they need it, not before. When a topic comes up from outside these "
+    "units, stay with the photo."
+)
+
+
+def unit_rule(course: str) -> str:
+    config = COURSES[course]
+    return UNIT_RULE.replace("{target}", config["target"][0]).replace("{help}", config["help"][0])
+
+
 def time_rule(course: str) -> str:
     config = COURSES[course]
     time_words, go = TIME_WORDS[config["help"][1]]
@@ -349,6 +385,7 @@ def agent_body(course: str) -> dict:
         prompt = re.sub(r"Use ONLY these classroom phrases, exactly: .*?(?= Their )",
                         lambda _: "Use ONLY these classroom phrases, exactly: " + phrases + ".", prompt)
     prompt += "\n" + ACCEPT_RULE.replace("{target}", config["target"][0])
+    prompt += "\n" + unit_rule(course)
     prompt += "\n" + time_rule(course)
     agent = body["conversation_config"]["agent"]
     body["name"] = agent_name(course)

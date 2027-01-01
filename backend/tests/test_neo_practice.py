@@ -1,12 +1,14 @@
+import json
 import os
 import unittest
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from backend.app import neo_practice as neo
 from backend.tests import test_lesson_tutor as fixture
 
 ENV = {"NEO_PILOT_ENABLED": "true", "ELEVENLABS_AGENTS_API_KEY": "k", "SIMLI_API_KEY": "s"}
-UNITS = {"unit-1": "en", "es-a1-unit-1": "es", "de-a1-unit-1": "de", "fr-a1-unit-1": "fr", "pt-a1-unit-1": "pt", "it-a1-unit-1": "it"}
+FIRST_UNITS = {"unit-1": "en", "es-a1-unit-1": "es", "de-a1-unit-1": "de", "fr-a1-unit-1": "fr", "pt-a1-unit-1": "pt", "it-a1-unit-1": "it"}
 PASSES = {"simli_token": "simli-pass", "signed_url": "wss://example.test/signed"}
 
 
@@ -55,7 +57,7 @@ class NeoPracticeTests(unittest.TestCase):
         self.assertEqual({"available": True, "remaining": 1, "limit": 0, "reply_limit": 6}, self.status().json())
         with patch.object(neo, "WEEKLY_SESSIONS", 2):
             self.assertEqual({"available": True, "remaining": 2, "limit": 2, "reply_limit": 6}, self.status().json())
-        self.assertFalse(self.status("unit-2").json()["available"])
+        self.assertFalse(self.status("unit-99").json()["available"])
         # Not only QA accounts any more (user, 2026-12-07: "all accounts").
         with patch.dict(os.environ, {"CLERK_QA_SUBJECTS": "someone-else"}):
             self.assertTrue(self.status().json()["available"])
@@ -65,7 +67,7 @@ class NeoPracticeTests(unittest.TestCase):
                 response = self.client.post("/api/account/neo/session", headers=self.headers, json={"unit_id": "unit-1"})
                 self.assertEqual(403, response.status_code, change)
         self.assertEqual(403, self.client.post("/api/account/neo/session", headers=self.headers,
-                                               json={"unit_id": "unit-2"}).status_code)
+                                               json={"unit_id": "unit-99"}).status_code)
 
     def test_ticket_works_once_and_returns_server_content_without_keys(self):
         ticket = self.ticket()
@@ -165,9 +167,8 @@ class NeoPracticeTests(unittest.TestCase):
     def test_every_language_course_has_its_call_in_the_learners_help_language(self):
         courses = neo.catalog()["courses"]
         self.assertEqual({"en", "es", "de", "fr", "pt", "it", "de+en", "fr+en", "pt+en", "it+en"}, set(courses))
-        self.assertEqual(set(UNITS), {course["unit_id"] for course in courses.values()})
         self.assertEqual(len(courses), len({course["agent_id"] for course in courses.values()}))
-        for unit, target in UNITS.items():
+        for unit, target in FIRST_UNITS.items():
             self.assertTrue(self.status(unit).json()["available"], unit)
             self.assertEqual(target, courses[neo.course_key(unit)]["target"])
         # English is taught with Spanish help and Spanish with English help; the others in either.
@@ -177,12 +178,15 @@ class NeoPracticeTests(unittest.TestCase):
             self.assertEqual((base, f"{base}+en"), (neo.course_key(unit, "es"), neo.course_key(unit, "en")))
             # A help language Neo does not speak, or none from an older app: English.
             self.assertEqual((f"{base}+en", f"{base}+en"), (neo.course_key(unit, "de"), neo.course_key(unit)))
-        self.assertEqual("", neo.course_key("unit-2"))
+        self.assertEqual("", neo.course_key("unit-99"))
         for key, course in courses.items():
             prompt = course["prompt"]
             self.assertTrue(course["first_message"].startswith("{{hello}} "), key)
+            self.assertEqual(1, course["first_message"].count("{{unit_intro}}"), key)
+            self.assertNotRegex(course["first_message"], r"\d", key)  # no unit number of its own
             self.assertEqual(("gemini-3.8-flash", "eleven_v4_turbo"), (course["llm"], course["voice_model"]), key)
             for rule in ("You are an AI", "{{unit_content}}", "ACCEPT WHAT A NATIVE SPEAKER WOULD UNDERSTAND AS RIGHT", "WHEN THE CALL ENDS",
+                         "PHOTOS THAT ARE NOT ABOUT WHO SOMEONE IS",
                          course["cue"], "Never comment on pronunciation"):
                 self.assertIn(rule, prompt, (key, rule))
             # The goodbye when the time is up, in the learner's help language (user's words, 2026-12-29).
@@ -191,10 +195,43 @@ class NeoPracticeTests(unittest.TestCase):
                 self.assertIn(words, prompt.split("- WHEN THE TIME IS UP.")[1], (key, words))
             for mark in ("<es>", "</es>", "{cue}", "{goodbye}"):
                 self.assertNotIn(mark, prompt + course["first_message"], (key, mark))
-            self.assertGreaterEqual(len(course["lessons"]), 6, key)
-            deck = neo.photo_deck(key)
-            self.assertEqual(neo.PHOTO_COUNT, len(deck), key)
-            self.assertEqual(neo.PHOTO_COUNT, len({photo["shows"] for photo in deck}), key)
+
+    def test_every_unit_of_every_course_has_a_call(self):
+        # User, 2026-12-31: "Neo needs to be available for every unit not just unit 1 for all languages".
+        # A new unit fails here until scripts/neo_pilot_agent.py is run again (--offline is enough).
+        generated = Path(__file__).resolve().parents[2] / "mobile" / "src" / "generated" / "all-courses.json"
+        shipped = {lesson["unit_id"] for lesson in json.loads(generated.read_text(encoding="utf-8"))}
+        units = neo.catalog()["units"]
+        self.assertEqual(shipped, set(units))
+        for unit_id, unit in units.items():
+            self.assertTrue(neo.course_key(unit_id, "es") and neo.course_key(unit_id, "en"), unit_id)
+            self.assertLessEqual(len(unit["unit_content"]), 7000, unit_id)
+            number = unit_id.rsplit("-", 1)[1]
+            self.assertTrue(unit["intro"]["es"].startswith(f"la Unidad {number}: "), unit_id)
+            self.assertTrue(unit["intro"]["en"].startswith(f"Unit {number}: "), unit_id)
+            for _ in range(5):
+                deck = neo.photo_deck(unit_id)
+                self.assertEqual(neo.PHOTO_COUNT, len(deck), unit_id)
+                for part in ("url", "shows"):
+                    self.assertEqual(neo.PHOTO_COUNT, len({photo[part] for photo in deck}), (unit_id, part))
+                for photo in deck:
+                    self.assertRegex(photo["url"], r"^/lesson-assets/[\w.-]+\.webp$")
+                    # A question alone gives the learner nothing to answer from the photo.
+                    self.assertFalse(photo["shows"].endswith("?"), (unit_id, photo["shows"]))
+
+    def test_a_question_goes_with_the_photo_of_its_answer(self):
+        shows = {photo["url"]: photo["shows"] for lesson in neo.catalog()["units"]["unit-7"]["lessons"] for photo in lesson}
+        self.assertEqual("How is the weather today? It is sunny.", shows["/lesson-assets/a1_sunny.webp"])
+        self.assertNotIn("/lesson-assets/a1_photo_u7_approved_weather_question_v1.webp", shows)
+
+    def test_a_later_unit_is_announced_by_its_own_name(self):
+        ticket = self.ticket("a1plus-unit-4", "es")
+        body = self.start(ticket, "es").json()
+        self.assertEqual("la Unidad 4: la vida en casa, hoy y ayer", body["dynamic_variables"]["unit_intro"])
+        self.assertIn("Course level: A1+. Earlier units the learner has studied: A1 Unit 1", body["dynamic_variables"]["unit_content"])
+        self.providers.assert_awaited_with("en")
+        self.assertEqual("Unit 5: food, drinks and shopping",
+                         neo.call_variables("de+en", "de-a1-unit-5", [])["unit_intro"])
 
     def test_a_french_call_with_english_help(self):
         ticket = self.ticket("fr-a1-unit-1", "en")
@@ -207,12 +244,12 @@ class NeoPracticeTests(unittest.TestCase):
         self.assertEqual("es", self.page_help)
 
     def test_neo_greets_by_first_name_only(self):
-        hello = lambda name: neo.call_variables("en", [], name)["hello"]
+        hello = lambda name: neo.call_variables("en", "unit-1", [], name)["hello"]
         self.assertEqual("¡Hola, Ana!", hello("Ana María López"))
         self.assertEqual("¡Hola, José!", hello("  José_99 <b>"))
         self.assertEqual("¡Hola!", hello("Student"))  # the untouched signup placeholder is not a name
         self.assertEqual("¡Hola!", hello(""))
-        self.assertEqual("Hi, Ana!", neo.call_variables("fr+en", [], "Ana")["hello"])
+        self.assertEqual("Hi, Ana!", neo.call_variables("fr+en", "fr-a1-unit-1", [], "Ana")["hello"])
 
 
 if __name__ == "__main__":

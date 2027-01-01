@@ -37,6 +37,26 @@ assert.deepEqual([...contract.tutorSuggestions('fr')].length, 3);
 assert.deepEqual(contract.TUTOR_SUGGESTIONS, contract.tutorSuggestions('es'), 'The Spanish web tutor keeps its list.');
 assert.equal(contract.tutorPhrase('en', 'timeout'), 'The connection took too long. Try again.');
 
+// User request 2027-01-01: grammar words in the reply become "What is ...?" follow-ups.
+const grammar = {};
+new Function('exports', compile('tutorGrammarQuestions.ts'))(grammar);
+const ask = (language, ...messages) => grammar.tutorGrammarQuestions(
+  messages.map(m => typeof m === 'string' ? { role: 'assistant', content: m } : m), language);
+const dative = 'Here the key is "den" as dative plural article. Use "den" after prepositions that require dative with plural nouns. For example: "Wir fahren mit den Autos." (We drive with the cars.)';
+assert.deepEqual(ask('en', dative), ['What is the dative plural?', 'What is an article?', 'What is a preposition?', 'What is the dative?', 'What is the plural?']);
+assert.deepEqual(ask('en', dative, { role: 'user', content: 'What is an article?' }, 'An article is a small word before a noun.'),
+  ['What is a noun?', 'What is the dative plural?', 'What is a preposition?', 'What is the dative?', 'What is the plural?'],
+  'An asked question leaves, the newest reply comes first and earlier terms stay available.');
+assert.deepEqual(ask('es', 'Aquí la clave es la preposición. El artículo femenino va con el sustantivo.'),
+  ['¿Qué es una preposición?', '¿Qué es un artículo?', '¿Qué es el género gramatical?', '¿Qué es un sustantivo?']);
+assert.deepEqual(ask('de', 'Nach der Präposition steht der Dativ. Das Hilfsverb ist "ist".'),
+  ['Was ist eine Präposition?', 'Was ist der Dativ?', 'Was ist ein Hilfsverb?']);
+assert.deepEqual(ask('fr', 'L’article est au pluriel, comme le nom féminin.'),
+  ['Qu’est-ce qu’un article ?', 'Qu’est-ce que le pluriel ?', 'Qu’est-ce qu’un nom ?']);
+assert.deepEqual(ask('en', 'The photo shows an object on the table. It is a cup, not a proverb or a particle.'), [], 'Ordinary words are not grammar terms.');
+assert.deepEqual(ask('es', 'El verbo auxiliar ayuda.'), ['¿Qué es un verbo auxiliar?'], 'A combined term is not asked twice.');
+assert.deepEqual(ask('en'), []);
+
 function harness() {
   let cursor = 0, dirty = true, effects = [], value;
   const slots = [], calls = [], timers = new Set();

@@ -6,6 +6,7 @@ import { AudioModule, RecordingPresets, setAudioModeAsync, useAudioPlayer, useAu
 import { File, Paths } from 'expo-file-system';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { tutorContextKey, tutorSuggestions, type TutorContext } from '../lessonTutor';
+import { tutorGrammarQuestions } from '../tutorGrammarQuestions';
 import { ui } from '../uiText';
 import type { useLessonTutor } from '../hooks/useLessonTutor';
 import { speakTutor, transcribeTutor } from '../tutorApi';
@@ -269,8 +270,8 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
             {!practice ? <TutorActivity state={phase === 'speaking' && playback.playing ? 'speaking' : 'thinking'} active={tutor.visible && active} /> : null}
             <Text accessibilityLiveRegion="polite" style={styles.statusText}>{tutor.busy || waiting || phase === 'loading' ? ui(lang, 'Pensando…') : ui(lang, 'Hablando…')}</Text></View> : null}
           {tutor.error ? <View accessibilityLiveRegion="polite"><Text style={styles.error}>{tutor.error}</Text><Pressable accessibilityRole="button" onPress={tutor.retry} style={styles.chip}><Text style={styles.chipText}>{ui(lang, 'Reintentar')}</Text></Pressable></View> : null}
-          {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length > 0 ? <View style={styles.suggestions}>{(practice ? [ui(lang, 'Dame una pista.'), ui(lang, 'Más fácil, por favor.')] : tutorSuggestions(lang)).map(text => <Pressable key={text} accessibilityRole="button" disabled={voiceBusy}
-            onPress={() => void send(text)} style={styles.chip}><Text style={styles.chipText}>{text}</Text></Pressable>)}</View> : null}
+          {!practice?.complete && !tutor.busy && !waiting && tutor.messages.length > 0 ? <View style={styles.suggestions}>{(practice ? [ui(lang, 'Dame una pista.'), ui(lang, 'Más fácil, por favor.')] : [...tutorSuggestions(lang), ...tutorGrammarQuestions(tutor.messages, lang)]).map(text => <Pressable key={text} accessibilityRole="button" disabled={voiceBusy}
+            hitSlop={suggestionSlop} onPress={() => void send(text)} style={styles.suggestion}><Text style={styles.suggestionText}>{text}</Text></Pressable>)}</View> : null}
         </ScrollView>
         </View>
         <View style={styles.composer}>
@@ -291,6 +292,9 @@ export function LessonTutorSheet({ tutor, context, title, answer, active, practi
     </View>
   </Modal>;
 }
+// Short chips sit close together; the slop fills the gap, so each keeps a 48-point tap height.
+const suggestionHeight = 40;
+const suggestionSlop = { top: (minTouchTarget - suggestionHeight) / 2, bottom: (minTouchTarget - suggestionHeight) / 2 };
 const styles = StyleSheet.create({
   backdrop: { alignItems: 'center', backgroundColor: colors.surface.scrim, flex: 1, justifyContent: 'center', paddingHorizontal: spacing.sm },
   sheet: { backgroundColor: colors.surface.page, borderRadius: radii.lg, flex: 1, maxHeight: 880, maxWidth: 680, overflow: 'hidden', width: '100%', ...elevation.raised },
@@ -307,10 +311,12 @@ const styles = StyleSheet.create({
   bubble: { alignSelf: 'flex-start', backgroundColor: colors.surface.card, borderRadius: radii.md, maxWidth: '96%', padding: spacing.lg, ...elevation.card },
   userBubble: { alignSelf: 'flex-end', backgroundColor: colors.teal[100], elevation: 0, shadowOpacity: 0 },
   message: { ...typography.reading, color: colors.ink.primary },
-  speaker: { alignItems: 'center', alignSelf: 'flex-end', justifyContent: 'center', minHeight: minTouchTarget, minWidth: minTouchTarget },
+  speaker: { alignItems: 'center', alignSelf: 'flex-end', justifyContent: 'center', marginBottom: -spacing.sm, marginRight: -spacing.sm, minHeight: minTouchTarget, minWidth: minTouchTarget },
   status: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm }, statusText: { ...typography.button, color: colors.teal[600] },
   pending: { justifyContent: 'center', minHeight: 130 },
-  suggestions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  suggestions: { columnGap: spacing.sm, flexDirection: 'row', flexWrap: 'wrap', paddingVertical: spacing.xs, rowGap: minTouchTarget - suggestionHeight },
+  suggestion: { backgroundColor: colors.teal[50], borderRadius: radii.md, justifyContent: 'center', minHeight: suggestionHeight, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
+  suggestionText: { ...typography.label, color: colors.teal[700] },
   chip: { alignSelf: 'flex-start', backgroundColor: colors.teal[50], borderRadius: radii.md, justifyContent: 'center', minHeight: minTouchTarget, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
   chipText: { ...typography.bodyStrong, color: colors.teal[700] },
   composer: { backgroundColor: colors.surface.card, borderColor: colors.line.soft, borderTopWidth: 1, paddingBottom: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.sm },

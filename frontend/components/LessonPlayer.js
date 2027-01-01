@@ -2394,7 +2394,7 @@ export default function LessonPlayer({ lesson, lessons, testMode = false, accoun
   const constructionPlaybackRef = useRef(null);
   const visualClockCues = currentCard ? visibleClockCues(currentCard, cardClockCues(currentCard, playingVisualTurn), lastResult === 'correct') : [];
   // Who is talking in the card's own photo (speaker bubble, shared with mobile).
-  const visualSpeakerRole = currentCard ? lineSpeaker(currentCard, playingVisualTurn) : null;
+  const visualSpeakerRole = currentCard ? lineSpeaker(currentCard, playingVisualTurn, lastResult === 'correct') : null;
   const [replyImageAttempt, setReplyImageAttempt] = useState(0);
   const [loadedPromptImageKey, setLoadedPromptImageKey] = useState(null);
   // A speaker's picture never covers an answer-choice card's options (shared with mobile).

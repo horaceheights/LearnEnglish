@@ -1414,7 +1414,7 @@ export function LessonScreen({
   }, [activeAudioSequence, audioPlaylistStatus.currentIndex]);
   const visualClockCues = currentCard ? visibleClockCues(currentCard, cardClockCues(currentCard, activeVisualTurn), result === 'correct') : [];
   // The speaker bubble (2026-11-12) marks who is talking in the card's photo (speakerBubble.ts).
-  const visualSpeakerRole = currentCard ? lineSpeaker(currentCard, activeVisualTurn) : null;
+  const visualSpeakerRole = currentCard ? lineSpeaker(currentCard, activeVisualTurn, result === 'correct') : null;
   const visualSpeakerTalking = Boolean(visualSpeakerRole) && (activeAudioSequence
     ? audioPlaylistStatus.playing
     : audioPlayerStatus.playing && activeClipSpeaker === visualSpeakerRole);
