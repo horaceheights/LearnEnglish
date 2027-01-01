@@ -3,6 +3,7 @@ import type { PropsWithChildren } from 'react';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { LessonMediaFrame } from './LessonMediaFrame';
+import { LevelBadge } from './LevelBadge';
 import { OptionMediaImage } from './OptionMediaImage';
 import type { LanguageTheme } from '../theme/languageThemes';
 import type { TeachingClock } from '../types';
@@ -10,6 +11,8 @@ import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
 type Props = PropsWithChildren<{
+  /** The course level, in its badge (2026-12-31). */
+  level?: string;
   location: string; stage: string; color: string; progress: string;
   /** The flag and accent of the language taught (2026-12-02). */
   flag?: string | null; theme?: LanguageTheme;
@@ -20,7 +23,7 @@ type Props = PropsWithChildren<{
   onBack: () => void; onHome: () => void; onMenu: () => void;
 }>;
 
-export function LessonLandscapeRail({ location, stage, color, progress, flag, theme, imageUrl, clockCues, speakerRole = null, speaking = false,
+export function LessonLandscapeRail({ level, location, stage, color, progress, flag, theme, imageUrl, clockCues, speakerRole = null, speaking = false,
   onBack, onHome, onMenu, children }: Props) {
   const lang = useUiLanguage();
   const { fontScale } = useWindowDimensions();
@@ -37,7 +40,11 @@ export function LessonLandscapeRail({ location, stage, color, progress, flag, th
         <Ionicons name="ellipsis-horizontal" size={24} color="#245f53" />
       </Pressable>
     </View>
-    <Text adjustsFontSizeToFit minimumFontScale={1 / Math.min(1.3, fontScale)} numberOfLines={1} maxFontSizeMultiplier={1.3} style={[styles.location, theme ? { color: theme.ink } : null]}>{flag ? `${flag}  ` : ''}{location}</Text>
+    <View style={styles.locationRow}>
+      {flag ? <Text maxFontSizeMultiplier={1.3} style={styles.location}>{flag}</Text> : null}
+      {level ? <LevelBadge level={level} /> : null}
+      <Text adjustsFontSizeToFit minimumFontScale={1 / Math.min(1.3, fontScale)} numberOfLines={1} maxFontSizeMultiplier={1.3} style={[styles.location, theme ? { color: theme.ink } : null]}>{location}</Text>
+    </View>
     <Text accessibilityRole="header" maxFontSizeMultiplier={1.3} style={[styles.stage, { color }]}>{stage}</Text>
     <Text maxFontSizeMultiplier={1.3} style={styles.progress}>{progress}</Text>
     {children}
@@ -55,6 +62,8 @@ const styles = StyleSheet.create({
     borderRadius: 18, borderWidth: 1, borderColor: 'transparent', backgroundColor: '#fff0d6', padding: 6 },
   navigation: { flexDirection: 'row', justifyContent: 'space-between', gap: 4 },
   button: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fffdf7', borderRadius: 14 },
+  // Narrow rails put the unit and lesson on a second line instead of cutting them.
+  locationRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 6 },
   location: { fontSize: 16, lineHeight: 20, fontWeight: '900', color: '#8b765d', textAlign: 'center' },
   stage: { fontSize: 20, lineHeight: 24, fontWeight: '900', textAlign: 'center' },
   progress: { fontSize: 12, color: '#67583f', textAlign: 'center' },

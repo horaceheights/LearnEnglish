@@ -1,66 +1,42 @@
-// Written by scripts/build_word_audio.py from scripts/word_audio.json. Do not edit by hand.
+import { Asset } from 'expo-asset';
 import type { AudioSource } from 'expo-audio';
+import { Directory, File, FileMode, Paths } from 'expo-file-system';
 
+import { keepBundledSounds } from './bundledSounds';
+import index from './generated/word-audio-packs.json';
+import { WORD_AUDIO_PACKS } from './wordAudioPacks';
+
+type Clip = { file: string; pack: string; offset: number; size: number; md5: string };
 /** One recording per English word, always the same voice (user decision 2026-12-29). */
-export const WORD_AUDIO: Readonly<Record<string, AudioSource>> = {
-  "a": require('../assets/word-audio/en-a-v1.mp3'),
-  "adult": require('../assets/word-audio/en-adult-v1.mp3'),
-  "adults": require('../assets/word-audio/en-adults-v1.mp3'),
-  "an": require('../assets/word-audio/en-an-v1.mp3'),
-  "and": require('../assets/word-audio/en-and-v1.mp3'),
-  "are": require('../assets/word-audio/en-are-v1.mp3'),
-  "babies": require('../assets/word-audio/en-babies-v1.mp3'),
-  "baby": require('../assets/word-audio/en-baby-v1.mp3'),
-  "bird": require('../assets/word-audio/en-bird-v1.mp3'),
-  "boy": require('../assets/word-audio/en-boy-v1.mp3'),
-  "brother": require('../assets/word-audio/en-brother-v1.mp3'),
-  "brothers": require('../assets/word-audio/en-brothers-v1.mp3'),
-  "cat": require('../assets/word-audio/en-cat-v1.mp3'),
-  "child": require('../assets/word-audio/en-child-v1.mp3'),
-  "children": require('../assets/word-audio/en-children-v1.mp3'),
-  "cooking": require('../assets/word-audio/en-cooking-v1.mp3'),
-  "daughter": require('../assets/word-audio/en-daughter-v1.mp3'),
-  "dog": require('../assets/word-audio/en-dog-v1.mp3'),
-  "drinking": require('../assets/word-audio/en-drinking-v1.mp3'),
-  "eating": require('../assets/word-audio/en-eating-v1.mp3'),
-  "family": require('../assets/word-audio/en-family-v1.mp3'),
-  "father": require('../assets/word-audio/en-father-v1.mp3'),
-  "friend": require('../assets/word-audio/en-friend-v1.mp3'),
-  "friends": require('../assets/word-audio/en-friends-v1.mp3'),
-  "girl": require('../assets/word-audio/en-girl-v1.mp3'),
-  "grandchildren": require('../assets/word-audio/en-grandchildren-v1.mp3'),
-  "grandfather": require('../assets/word-audio/en-grandfather-v1.mp3'),
-  "grandmother": require('../assets/word-audio/en-grandmother-v1.mp3'),
-  "grandparents": require('../assets/word-audio/en-grandparents-v1.mp3'),
-  "he": require('../assets/word-audio/en-he-v1.mp3'),
-  "husband": require('../assets/word-audio/en-husband-v1.mp3'),
-  "is": require('../assets/word-audio/en-is-v1.mp3'),
-  "man": require('../assets/word-audio/en-man-v1.mp3'),
-  "mother": require('../assets/word-audio/en-mother-v1.mp3'),
-  "not": require('../assets/word-audio/en-not-v1.mp3'),
-  "parents": require('../assets/word-audio/en-parents-v1.mp3'),
-  "people": require('../assets/word-audio/en-people-v1.mp3'),
-  "person": require('../assets/word-audio/en-person-v1.mp3'),
-  "pet": require('../assets/word-audio/en-pet-v1.mp3'),
-  "pets": require('../assets/word-audio/en-pets-v1.mp3'),
-  "playing": require('../assets/word-audio/en-playing-v1.mp3'),
-  "rabbit": require('../assets/word-audio/en-rabbit-v1.mp3'),
-  "reading": require('../assets/word-audio/en-reading-v1.mp3'),
-  "running": require('../assets/word-audio/en-running-v1.mp3'),
-  "she": require('../assets/word-audio/en-she-v1.mp3'),
-  "sister": require('../assets/word-audio/en-sister-v1.mp3'),
-  "sisters": require('../assets/word-audio/en-sisters-v1.mp3'),
-  "sitting": require('../assets/word-audio/en-sitting-v1.mp3'),
-  "sleeping": require('../assets/word-audio/en-sleeping-v1.mp3'),
-  "son": require('../assets/word-audio/en-son-v1.mp3'),
-  "studying": require('../assets/word-audio/en-studying-v1.mp3'),
-  "swimming": require('../assets/word-audio/en-swimming-v1.mp3'),
-  "talking": require('../assets/word-audio/en-talking-v1.mp3'),
-  "the": require('../assets/word-audio/en-the-v1.mp3'),
-  "they": require('../assets/word-audio/en-they-v1.mp3'),
-  "who": require('../assets/word-audio/en-who-v1.mp3'),
-  "wife": require('../assets/word-audio/en-wife-v1.mp3'),
-  "woman": require('../assets/word-audio/en-woman-v1.mp3'),
-  "working": require('../assets/word-audio/en-working-v1.mp3'),
-  "writing": require('../assets/word-audio/en-writing-v1.mp3'),
-};
+const clips: Readonly<Record<string, Clip>> = index.words;
+const cacheDirectory = new Directory(Paths.cache, 'spanglish-word-audio-v1');
+
+export const hasWordAudio = (word: string) => Object.prototype.hasOwnProperty.call(clips, word);
+
+/** Copies one word out of its installed pack. Works offline, and again after Android empties the cache. */
+export async function wordAudioSource(word: string): Promise<AudioSource> {
+  if (!hasWordAudio(word)) throw new Error('This word has no recording.');
+  const clip = clips[word];
+  const ready = new File(cacheDirectory, `${clip.md5}.mp3`);
+  if (ready.exists && ready.size === clip.size && ready.md5 === clip.md5) return { uri: ready.uri };
+  await keepBundledSounds();
+  const pack = Asset.fromModule(WORD_AUDIO_PACKS[clip.pack]);
+  // Expo remembers a finished copy even after Android deletes its file.
+  if (pack.localUri && !new File(pack.localUri).exists) pack.downloaded = false;
+  await pack.downloadAsync();
+  if (!pack.localUri) throw new Error('The word recordings are not on this device.');
+  cacheDirectory.create({ idempotent: true, intermediates: true });
+  const partial = new File(cacheDirectory, `${clip.md5}.partial`);
+  const handle = new File(pack.localUri).open(FileMode.ReadOnly);
+  try {
+    handle.offset = clip.offset;
+    partial.write(handle.readBytes(clip.size));
+    if (partial.md5 !== clip.md5) throw new Error('The word recording could not be verified.');
+    partial.moveSync(ready, { overwrite: true });
+  } finally {
+    handle.close();
+    const leftover = new File(cacheDirectory, `${clip.md5}.partial`);
+    if (leftover.exists) leftover.delete();
+  }
+  return { uri: new File(cacheDirectory, `${clip.md5}.mp3`).uri };
+}

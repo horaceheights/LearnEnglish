@@ -3,7 +3,7 @@ import { Animated, Pressable, StyleSheet, Text, View, type GestureResponderEvent
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 
-import { WORD_AUDIO } from '../wordAudio';
+import { hasWordAudio, wordAudioSource } from '../wordAudio';
 import type { WordTapPart } from '../wordTaps';
 import { NEW_VOCABULARY_COLOR, vocabularyParts } from '../lessonVocabulary';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -74,8 +74,7 @@ export function useWordTapController(enabled: boolean, cardKey: string, onStart:
   }, [hold]);
 
   const tap = useCallback(({ key, word, spanish, event, lift, ready, onEnd: afterWord }: WordTap) => {
-    const source = Object.prototype.hasOwnProperty.call(WORD_AUDIO, word) ? WORD_AUDIO[word] : null;
-    if (!source) return;
+    if (!hasWordAudio(word)) return;
     stopSound();
     const current = run.current;
     timers.current.forEach(clearTimeout);
@@ -92,7 +91,7 @@ export function useWordTapController(enabled: boolean, cardKey: string, onStart:
       if (afterWord) afterWord();
       else callbacks.current.onEnd();
     };
-    void Promise.resolve(ready).then(() => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true })).then(() => {
+    void Promise.resolve(ready).then(() => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true })).then(() => wordAudioSource(word)).then((source) => {
       if (run.current !== current) return;
       const next = createAudioPlayer(source, { keepAudioSessionActive: true });
       player.current = next;
