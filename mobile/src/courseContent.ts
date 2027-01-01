@@ -21,6 +21,7 @@ const content = downloadIndex as unknown as ContentIndex;
 const ROOT = 'spanglish-content-v1';
 const STORES = {
   pack: new Directory(Paths.document, ROOT, 'packs'),
+  words: new Directory(Paths.document, ROOT, 'packs'),
   catalog: new Directory(Paths.document, ROOT, 'catalogs'),
 };
 // The packs that ship inside the app, kept apart from downloads: they are not part
@@ -57,7 +58,7 @@ export function catalogItem(courseId: string): ContentItem | null {
   return catalog ? { id: `catalog:${courseId}`, kind: 'catalog', size: catalog.size, sha256: catalog.sha256, md5: catalog.md5 } : null;
 }
 
-const extension = (item: ContentItem) => (item.kind === 'pack' ? 'bin' : 'json');
+const extension = (item: ContentItem) => (item.kind === 'catalog' ? 'json' : 'bin');
 function storedFile(item: ContentItem) {
   return new File(STORES[item.kind], `${item.sha256}.${extension(item)}`);
 }

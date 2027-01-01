@@ -1,7 +1,6 @@
 import { TutorButton } from './TutorButton';
 import { vocabularyText } from './VocabularyText';
 import { tappableWords, useWordTaps } from './WordTaps';
-import { wordTapParts } from '../wordTaps';
 import { Animated, Easing, PanResponder, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useVideoPlayer, VideoView, type VideoSource } from 'expo-video';
@@ -852,7 +851,7 @@ export function LessonCardView({
                         textBreakStrategy="simple"
                       >
                         {wordTaps && result === 'correct'
-                          ? tappableWords({ api: wordTaps, parts: wordTapParts(option.label, option.spanish_translation || ''), surface: `option-${option.id}`,
+                          ? tappableWords({ api: wordTaps, parts: wordTaps.parts(option.label, option.spanish_translation || ''), surface: `option-${option.id}`,
                               lift: textOptionFontSize * 0.8, vocabulary: revealCorrect ? [] : vocabulary })
                           : vocabularyText(option.label || '', vocabulary, revealCorrect || revealWrong)}
                       </Text>
