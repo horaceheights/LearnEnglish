@@ -150,7 +150,9 @@ import { cardClockCues, visibleClockCues } from '../teachingClock';
 import { clipSpeaker, lineSpeaker } from '../speakerBubble';
 import { learnTranslationText, useLearnTranslationPreview } from '../hooks/useLearnTranslationPreview';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
-import { optionTranslationButtonLabel, optionTranslationsAvailable } from '../optionTranslations';
+import { optionTranslationBand, optionTranslationsAvailable } from '../optionTranslations';
+import { translatedAnswersNeedScroll } from '../promptChoiceLayout';
+import { useOptionTranslations } from '../hooks/useOptionTranslations';
 import { lessonWordLanguages } from '../wordTaps';
 import { SentenceTranslateIcon, WordBubble, WordTapContext, useWordTapController, wordTapProps } from '../components/WordTaps';
 import { ui } from '../uiText';
@@ -1862,12 +1864,13 @@ export function LessonScreen({
     loadedTeachingImageKey === helpCardKey && isAppActive && cardAudio.ready
       && !isPageTurning && !sectionBriefing && !showHelp && !isComplete && !isCompletedSectionPicker,
     courseAudioPlaybackStatus.playing);
-  // Written-choice Recognize and Listen cards: Traducir shows every choice's Spanish
-  // for the shared three-second window, only when tapped (2026-11-18). Mission
-  // conversation decisions carry their own button in MissionConversationDecision.
-  const showOptionTranslateButton = !isMissionGameCard && !isSentenceCard
-    && optionTranslationsAvailable(currentCard);
-  const optionTranslation = useManualSentenceTranslation(helpCardKey);
+  // Written-choice Recognize and Listen cards: each phrase has its own translate icon
+  // (2026-12-31). Mission conversation decisions do the same in MissionConversationDecision.
+  const optionsTranslate = !isMissionGameCard && !isSentenceCard && optionTranslationsAvailable(currentCard);
+  const phraseTranslations = useOptionTranslations(helpCardKey);
+  // Never selects or grades a choice.
+  const optionTranslations = optionsTranslate ? { visible: phraseTranslations.visible,
+    show: (optionId: string) => { help.interact(); phraseTranslations.show(optionId); } } : null;
 
   const openSentenceTranslation = useCallback(() => {
     if (translationHideTimerRef.current) clearTimeout(translationHideTimerRef.current);
@@ -1897,17 +1900,6 @@ export function LessonScreen({
     help.interact();
     openSentenceTranslation();
   }, [help.interact, openSentenceTranslation, useCompactHeaderInstruction, visiblePromptText]);
-
-  // Never selects or grades a choice. A card with an English question above the
-  // photo also shows that question's Spanish, as a tap on the question would.
-  const handleOptionTranslatePress = useCallback(() => {
-    if (!showOptionTranslateButton) return;
-    help.interact();
-    optionTranslation.open();
-    // A Listen prompt is the heard cue, so it is never translated.
-    if (currentCard?.stage === 'Recognize' && !useCompactHeaderInstruction && visiblePromptText.trim()) openSentenceTranslation();
-  }, [currentCard?.stage, help.interact, openSentenceTranslation, optionTranslation.open, showOptionTranslateButton,
-    useCompactHeaderInstruction, visiblePromptText]);
 
   const handleReplayButtonPress = useCallback(() => {
     if (!phraseReplayAvailable) return;
@@ -3514,11 +3506,20 @@ export function LessonScreen({
     && currentCard.options.every((option) => !option.image_url)
     ? currentCard.options.map((option) => option.label)
     : [];
-  const needsTextAnswerScrolling = !useCompactPhoneLayout && textAnswerStackNeedsScroll(
+  const tabletViewport = Math.min(viewportWidth, viewportHeight) >= 540;
+  const needsTextAnswerScrolling = !useCompactPhoneLayout && (textAnswerStackNeedsScroll(
     viewportWidth,
     viewportHeight,
     textOnlyAnswerLabels,
-  );
+  ) || (optionsTranslate && isPortrait && translatedAnswersNeedScroll({
+    viewportHeight,
+    labels: textOnlyAnswerLabels,
+    textWidth: viewportWidth - 92,
+    fontScale: Math.min(fontScale, tabletViewport ? 1.2 : 1.15),
+    minimumFontSize: tabletViewport ? 22 : 16,
+    bandHeight: optionTranslationBand(currentCard.options, viewportWidth - 96, tabletViewport, fontScale).height,
+    hasPhoto: Boolean(activeTurnImageUrl || currentCard.prompt_image_url),
+  })));
   const imageChoiceSurface = !isPronunciation && currentCard.options.length > 0 && currentCard.options.every(option => Boolean(option.image_url));
   const needsAccessibleScrolling = !useCompactPhoneLayout && !imageChoiceSurface && (fontScale > 1.3
     || viewportHeight < 300
@@ -3695,27 +3696,12 @@ export function LessonScreen({
                   {currentCard.word_hint ? `\n${currentCard.word_hint}` : null}
                 </Animated.Text>
               ) : null}
-              {sentenceWordsTappable && !showSentenceTranslation && !learnTranslation.visible && !showOptionTranslateButton
+              {sentenceWordsTappable && !showSentenceTranslation && !learnTranslation.visible
+                // A Listen prompt is the heard cue, so it is never translated.
+                && !(optionsTranslate && currentCard.stage === 'Listen')
                 ? <View pointerEvents="box-none" style={styles.translationIcon}><SentenceTranslateIcon onPress={handlePromptPress} /></View> : null}
               </View>
             </Pressable>
-            {showOptionTranslateButton ? <Pressable
-              accessibilityHint={ui(lang, 'Muestra las opciones en español por unos segundos.')}
-              accessibilityLabel={ui(lang, 'Traducir las opciones al español')}
-              accessibilityRole="button"
-              hitSlop={{ bottom: 8, left: 6, right: 6, top: 8 }}
-              onPress={handleOptionTranslatePress}
-              style={({ pressed }) => [
-                styles.optionTranslateButton,
-                optionTranslation.visible ? styles.optionTranslateButtonActive : null,
-                pressed ? styles.replayButtonPressed : null,
-              ]}
-            >
-              <Ionicons color="#23856f" name="language" size={15} />
-              <Text maxFontSizeMultiplier={1.2} style={styles.optionTranslateLabel}>
-                {optionTranslationButtonLabel(lang)}
-              </Text>
-            </Pressable> : null}
             {!silentWrittenRecognize || phraseReplayAvailable ? <Pressable
               accessibilityHint={useCompactRecognizeInstruction && !phraseReplayAvailable
                 ? ui(lang, 'Disponible después de elegir la frase correcta.')
@@ -4026,7 +4012,7 @@ export function LessonScreen({
             onGrammarAnimationComplete={grammarAnimationComplete}
             onResetSelection={resetMissionSelection}
             onSelect={choose}
-            optionTranslationsVisible={showOptionTranslateButton && optionTranslation.visible}
+            optionTranslations={optionTranslations}
             onTutor={tutorContext ? openTutor : undefined}
             onUndoSelection={undoMissionSelection}
             result={result}
@@ -4324,22 +4310,6 @@ const styles = StyleSheet.create({
   },
   phraseReplayIconPlaying: { backgroundColor: '#176b5d' },
   phraseReplayIconDisabled: { opacity: 0.45 },
-  optionTranslateButton: {
-    alignItems: 'center',
-    alignSelf: 'center',
-    backgroundColor: '#eef7f4',
-    borderColor: '#9fcfc2',
-    borderRadius: 14,
-    borderWidth: 1,
-    flexDirection: 'row',
-    gap: 5,
-    marginTop: 4,
-    minHeight: 28,
-    paddingHorizontal: 12,
-    paddingVertical: 3,
-  },
-  optionTranslateButtonActive: { backgroundColor: '#d6efe8', borderColor: '#23856f' },
-  optionTranslateLabel: { color: '#176b5d', fontSize: 13, fontWeight: '800' },
   replayButtonPressed: { opacity: 0.82, transform: [{ scale: 0.95 }] },
   translationSlot: { justifyContent: 'center', marginTop: 2, minHeight: 34 },
   translationIcon: { alignItems: 'center', bottom: 0, justifyContent: 'center', left: 0, position: 'absolute', right: 0, top: 0 },
