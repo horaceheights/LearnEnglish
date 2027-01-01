@@ -6,27 +6,24 @@ const ts=require('typescript');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 const neo={};new Function('exports',ts.transpileModule(read('src/neoPractice.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(neo);
 
-test('Neo pilot is offered for Unit 1 of every language course, after the unit\'s last lesson',()=>{
- const pilot=['unit-1','es-a1-unit-1','de-a1-unit-1','fr-a1-unit-1','pt-a1-unit-1','it-a1-unit-1'];
- assert.deepEqual([...neo.NEO_PILOT_UNITS],pilot);
- // The server holds the same units: a card never shows for a unit Neo has no call for.
- const server=JSON.parse(read('../backend/app/neo_courses.json')).courses;
- assert.deepEqual([...new Set(Object.values(server).map(course=>course.unit_id))].sort(),[...pilot].sort());
+test('Neo is offered for every unit of every course, after the unit\'s last lesson',()=>{
+ // User, 2026-12-31: "available for every unit not just unit 1 for all languages". A new unit fails here
+ // until scripts/neo_pilot_agent.py is run again (--offline is enough).
  const catalog=require('../src/generated/all-courses.json');
- const units=new Set(catalog.filter(lesson=>neo.neoUnit(lesson)).map(lesson=>lesson.unit_id));
- assert.deepEqual([...units].sort(),[...pilot].sort());
- const unit=catalog.filter(lesson=>lesson.unit_id==='unit-1');
- assert.ok(unit.length>1);
+ const units=[...new Set(catalog.map(lesson=>lesson.unit_id))];
+ assert.deepEqual(Object.keys(JSON.parse(read('../backend/app/neo_courses.json')).units).sort(),[...units].sort());
+ for(const lesson of catalog) assert.equal(neo.neoUnit(lesson),lesson.unit_id);
  // The sequence the app ships names each unit's lessons in every language, not only English.
  const sequence=require('../src/generated/course-lesson-sequence.json');
- for(const id of pilot){
+ for(const id of units){
   const lessons=catalog.filter(lesson=>lesson.unit_id===id);
   assert.deepEqual(neo.neoUnitLessons(lessons[0],sequence),lessons.map(lesson=>lesson.id),id);
  }
  assert.deepEqual(catalog.filter(lesson=>neo.neoAfterLesson(lesson,sequence)).map(lesson=>lesson.id).sort(),
-  pilot.map(id=>catalog.filter(lesson=>lesson.unit_id===id).at(-1).id).sort());
+  units.map(id=>catalog.filter(lesson=>lesson.unit_id===id).at(-1).id).sort());
  assert.equal(neo.neoUnit(),'');
- assert.equal(neo.neoUnit({id:'x',unit_id:'a1plus-unit-1'}),'');
+ // The card says the unit's own number, never a digit of the course's name.
+ assert.deepEqual(['unit-3','a1plus-unit-2','a2-unit-1','es-a1-plus-unit-2','de-a1-unit-7'].map(neo.neoUnitNumber),['3','2','1','2','7']);
 });
 test('Neo opens only when every lesson of the unit is passed',()=>{
  const unit=['a','b','c'];

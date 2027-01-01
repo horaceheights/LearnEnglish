@@ -42,10 +42,10 @@ SIMLI_API = "https://api.simli.ai"
 PAGE = Path(__file__).with_name("neo_practice.html")
 UNAVAILABLE = "Neo no está disponible ahora. Inténtalo más tarde."
 
-# Every call Neo can hold: one for each course and help language, written by scripts/neo_pilot_agent.py from
-# the rules approved in the comparison demo (user go-ahead 2026-12-06: Unit 1 of every language course).
-# The server carries no course catalog, so the file holds what a call needs: the ElevenLabs agent (its rules
-# and greeting live there), what the unit taught, and the photos a call may show.
+# Every call Neo can hold, written by scripts/neo_pilot_agent.py from the rules approved in the comparison demo:
+# "courses" has one ElevenLabs agent for each language taught and help language (its rules and greeting live
+# there), and "units" every unit of every course (user, 2026-12-31; Unit 1 only before). The server carries no
+# course catalog, so a unit holds what a call needs: what it taught, its name and the photos a call may show.
 COURSES_FILE = Path(__file__).with_name("neo_courses.json")
 _catalog: dict = {}
 
@@ -57,8 +57,9 @@ def catalog() -> dict:
 
 
 def course_key(unit_id: str, help_language: str = "") -> str:
-    """The call for a unit in the learner's help language; see below when Neo has no such call."""
-    calls = [key for key, course in catalog().get("courses", {}).items() if course["unit_id"] == unit_id]
+    """The agent for a unit in the learner's help language; see below when Neo has no such call."""
+    unit = catalog().get("units", {}).get(unit_id)
+    calls = [key for key, course in catalog().get("courses", {}).items() if unit and course["target"] == unit["course"]]
     wanted = [key for key in calls if catalog()["courses"][key]["help"] == help_language]
     # Another help language than Neo speaks: English when the unit has it (the app's first help language for
     # every course but English itself), else the unit's only call.
@@ -66,31 +67,36 @@ def course_key(unit_id: str, help_language: str = "") -> str:
     return (wanted or spare or calls or [""])[0]
 
 
-def photo_deck(key: str) -> list[dict]:
+def photo_deck(unit_id: str) -> list[dict]:
     """A few of the unit's own Learn photos for one call: one from each of several lessons, in course order."""
-    choices: list[dict] = []
-    for photos in catalog()["courses"][key]["lessons"]:
-        # Two lessons can teach the same thing on different photos; a call shows it once.
-        seen = {photo["url"] for photo in choices} | {photo["shows"] for photo in choices}
-        usable = [photo for photo in photos if photo["url"] not in seen and photo["shows"] not in seen]
-        # A photo with an action gives Neo more to ask: who it is and what they are doing.
-        usable = [photo for photo in usable if photo.get("action")] or usable
-        if usable:
-            choices.append(random.choice(usable))
-    if len(choices) > PHOTO_COUNT:
-        choices = [choices[index] for index in sorted(random.sample(range(len(choices)), PHOTO_COUNT))]
-    return [{"url": photo["url"], "shows": photo["shows"]} for photo in choices]
+    lessons = catalog()["units"][unit_id]["lessons"]
+    choices: list[tuple[int, dict]] = []
+    # One round gives one photo a lesson; a unit with few lessons to show gives a second photo of some.
+    while len(choices) < PHOTO_COUNT:
+        found = []
+        for place, photos in enumerate(lessons):
+            # Two lessons can teach the same thing on different photos; a call shows it once.
+            seen = {value for _, photo in choices + found for value in (photo["url"], photo["shows"])}
+            usable = [photo for photo in photos if photo["url"] not in seen and photo["shows"] not in seen]
+            # A photo with an action gives Neo more to ask: who it is and what they are doing.
+            usable = [photo for photo in usable if photo.get("action")] or usable
+            if usable:
+                found.append((place, random.choice(usable)))
+        if not found:
+            break
+        choices += random.sample(found, min(len(found), PHOTO_COUNT - len(choices)))
+    return [{"url": photo["url"], "shows": photo["shows"]} for _, photo in sorted(choices, key=lambda choice: choice[0])]
 
 
-def call_variables(key: str, deck: list[dict], name: str = "") -> dict:
+def call_variables(key: str, unit_id: str, deck: list[dict], name: str = "") -> dict:
     """What Neo is told for one call: the unit, the photos in order, and how to greet the learner."""
-    course = catalog()["courses"][key]
-    content = course["unit_content"] + "\n\n" + "\n".join(
+    course, unit = catalog()["courses"][key], catalog()["units"][unit_id]
+    content = unit["unit_content"] + "\n\n" + "\n".join(
         f"Photo {number} shows: {photo['shows']}" for number, photo in enumerate(deck, 1))
     # Letters only, first name only: the greeting is spoken, and nothing else of the profile leaves the server.
     first = (re.findall(r"[^\W\d_]+", name or "") or [""])[0][:30]
     hello = f"{course['hello']}, {first}!" if first and first.lower() != "student" else f"{course['hello']}!"
-    return {"unit_title": course["unit_title"], "unit_content": content, "hello": hello}
+    return {"unit_title": unit["unit_title"], "unit_content": content, "hello": hello, "unit_intro": unit["intro"][course["help"]]}
 
 
 async def neo_account(request: Request):
@@ -104,7 +110,7 @@ async def neo_account(request: Request):
 def configured() -> bool:
     return (os.getenv("NEO_PILOT_ENABLED", "false").lower() == "true"
             and all(os.getenv(name) for name in ("ELEVENLABS_AGENTS_API_KEY", "SIMLI_API_KEY"))
-            and bool(catalog().get("face_id") and catalog().get("courses")))
+            and bool(catalog().get("face_id") and catalog().get("courses") and catalog().get("units")))
 
 
 def ensure_table(db):
@@ -238,8 +244,8 @@ async def start(payload: Ticket):
         if not key:
             raise HTTPException(422, UNAVAILABLE)
         passes = await provider_passes(key)
-        deck = photo_deck(key)
-        variables = call_variables(key, deck, name)
+        deck = photo_deck(unit_id)
+        variables = call_variables(key, unit_id, deck, name)
     except HTTPException:
         await run_in_threadpool(release_ticket, payload.ticket)
         raise
