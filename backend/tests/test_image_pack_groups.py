@@ -56,11 +56,19 @@ class ImagePackGroupTests(unittest.TestCase):
                         if not self.index["groups"][pack["group"]]["bundled"]}
         complete = {"objects": {f"content/packs/{pack['sha256']}.bin": {"sha256": pack["sha256"], "bytes": pack["size"]}
                                 for pack in downloadable.values()}}
+        # So are the recorded words of each language after its Unit 1 (2026-12-31).
+        words = json.loads((ROOT / "mobile" / "src" / "generated" / "word-audio-packs.json").read_text(encoding="utf-8"))["packs"]
+        spoken = {f"content/packs/{pack['sha256']}.bin": {"sha256": pack["sha256"], "bytes": pack["size"]}
+                  for pack in words.values() if not pack["bundled"]}
+        self.assertEqual(5, len(spoken))
+        complete["objects"].update(spoken)
         # Preview's course catalogs are part of the same gate (phase 4, PR 4).
         content = json.loads((ROOT / "mobile" / "src" / "generated" / "content-index.json").read_text(encoding="utf-8"))
         complete["objects"].update({f"content/catalogs/{catalog['sha256']}.json": {"sha256": catalog["sha256"], "bytes": catalog["size"]}
                                     for catalog in content["catalogs"].values()})
         self.assertEqual([], gate.missing_content_packs(complete))
+        without_words = {"objects": {key: value for key, value in complete["objects"].items() if key not in spoken}}
+        self.assertEqual(5, len(gate.missing_content_packs(without_words)))
         catalog = content["catalogs"]["de-a1"]
         missing_catalog = {"objects": {key: value for key, value in complete["objects"].items()
                                        if key != f"content/catalogs/{catalog['sha256']}.json"}}
