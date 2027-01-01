@@ -135,7 +135,7 @@ if (english) {
   $('muteLabel').textContent = 'Microphone'; $('ccLabel').textContent = 'Subtitles'; $('holdLabel').textContent = 'Hold'; $('startLabel').textContent = 'Call'; $('hangLabel').textContent = 'Hang up'; $('back').textContent = 'Back to the app';
   for (const [id, label] of [['start', 'Call Neo'], ['mute', 'Mute the microphone'], ['hold', 'Talk only while I hold the button'], ['cc', 'Subtitles'], ['finish', 'Hang up']]) $(id).setAttribute('aria-label', label);
 }
-const state = { count: 0, maxSeconds: 480, wrapSeconds: 420, timeUpText: '', timeUp: false, neoTurns: 0, turnsAtWrap: -1, playUntil: 0, lastNeo: '', muted: false, holdMode: false, began: 0,
+const state = { count: 0, maxSeconds: 480, wrapSeconds: 420, timeUpText: '', timeUp: false, neoTurns: 0, turnsAtWrap: -1, playUntil: 0, heardAt: -1000, lastNeo: '', muted: false, holdMode: false, began: 0,
   deck: [], photo: 0, cue: '', goodbye: '', cued: false, turnStart: 0, pendingCue: null, photoTimer: 0 };
 // Inside the app the page asks the app to close its screen; in a browser tab it can only say so.
 const inApp = Boolean(window.ReactNativeWebView);
@@ -219,9 +219,10 @@ function showState() {
 }
 
 function hold(down) {
-  if (!live || !state.holdMode || state.muted) down = false;
+  if (!live || !state.holdMode || state.muted || state.timeUp) down = false;
   if (down === talking) return;
-  talking = down; $('talk').classList.toggle('held', down);
+  talking = down; $('audio').muted = down; // like a walkie-talkie: the open microphone must not hear Neo
+  $('talk').classList.toggle('held', down);
   $('talk').textContent = down ? L('Te escucho… suelta al terminar', 'Listening… let go when you finish') : L('Mantén para hablar', 'Hold to talk');
   if (!down) openUntil = performance.now() + 250; // keep the last syllable
 }
@@ -242,7 +243,9 @@ async function start() {
   $('call').classList.add('ringing'); $('startCtl').hidden = true; $('hangCtl').hidden = !inApp; $('sub').textContent = L('Llamando…', 'Calling…'); say('');
   ring();
   try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    // All three stay off: any of them puts an Android phone in phone-call mode, where Neo is quiet and follows
+    // the call volume. Without them he plays like a video, on the loudspeaker at the media volume.
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   } catch { return fail(L('Neo necesita el micrófono. Permítelo y vuelve a abrir a Neo desde la app.', 'Neo needs the microphone. Allow it and open Neo from the app again.')); }
   try {
     const session = await post('/neo/practice/start', { ticket, help: english ? 'en' : 'es' });
@@ -317,10 +320,28 @@ function handle(message) {
   if (message.type === 'client_error') finish(UNAVAILABLE, true);
 }
 
+// Whether Neo's voice is coming out of the speaker right now. Nothing cancels his echo, and his face can play
+// later than expected on a slow connection. Trusted only near the end of his turn, so a noisy line never
+// keeps the microphone closed.
+function neoMeter() {
+  let meter = null;
+  try {
+    meter = context.createAnalyser(); meter.fftSize = 2048;
+    context.createMediaStreamSource($('audio').srcObject).connect(meter);
+  } catch { return () => false; }
+  const samples = new Float32Array(meter.fftSize);
+  return () => {
+    if (performance.now() > state.playUntil + 3000) return false;
+    meter.getFloatTimeDomainData(samples);
+    return samples.some((sample) => Math.abs(sample) > 0.02);
+  };
+}
+
 async function capture() {
   context = new AudioContext({ sampleRate: 16000 });
   await context.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' })));
   const node = new AudioWorkletNode(context, 'pcm');
+  const neoSounds = neoMeter();
   let pending = [];
   node.port.onmessage = ({ data }) => {
     pending.push(data);
@@ -329,10 +350,11 @@ async function capture() {
     if (pending.length < 12 || socket?.readyState !== WebSocket.OPEN) return; // ~100 ms per message
     const pcm = new Int16Array(pending.reduce((total, chunk) => total + chunk.length, 0));
     const now = performance.now();
+    if (neoSounds()) state.heardAt = now;
     // Silence is sent while Neo speaks, so a phone speaker never makes Neo answer himself, and
     // while the hold button is up; the agent still hears the turn end.
     // Closed too once Neo is saying goodbye, so nothing cuts it off.
-    const open = !state.muted && !state.timeUp && (state.holdMode ? (talking || now < openUntil) : now > state.playUntil + 700); // the face plays a little behind the audio it is sent
+    const open = !state.muted && !state.timeUp && (state.holdMode ? (talking || now < openUntil) : now > state.playUntil + 700 && now > state.heardAt + 400); // the face plays a little behind the audio it is sent
     let offset = 0;
     if (open) for (const chunk of pending) for (const sample of chunk) pcm[offset++] = Math.max(-1, Math.min(1, sample)) * 0x7fff;
     pending = [];
