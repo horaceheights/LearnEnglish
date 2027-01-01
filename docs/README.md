@@ -25,6 +25,7 @@ Durable project knowledge is organized by purpose. Application and tool-specific
 
 - [Liam lesson-review POC](operations/lesson-practice.md): optional guided exchanges, providers and rollout limits.
 - [Liam review verification](qa/lesson-practice-poc.md): local evidence and device checks.
+- [Postpaid AI providers](operations/postpaid-ai-providers.md): Azure and Google Cloud connections for the live AI features, their switches and setup steps.
 - [Lesson dictation](operations/lesson-dictation.md): optional end-of-lesson dictation, photo reading through OpenRouter, limits and switches.
 - [Neo avatar demo](operations/neo-avatar-demo.md): local comparison of two live lip-synced faces for the Neo conversation avatar.
 - [Neo pilot](operations/neo-pilot.md): QA-only Preview pilot of Neo photo calls for Unit 1 of every language course; access, limits and Render settings.

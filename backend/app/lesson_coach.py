@@ -11,12 +11,16 @@ import json
 import logging
 import os
 import re
+import threading
 import time
+from collections import Counter
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
 
+from . import ai_providers, ai_usage
 from .data import ALL_LESSONS as LESSONS, LESSON_COURSES
 from .lesson_tutor import provider_request, tutor_account
 from .tutor_context import answer_difference
@@ -32,9 +36,10 @@ SECTION_NAMES = {"Recognize": "al leer y ver las imágenes", "Listen": "al escuc
 MAX_CHARACTERS = 215
 # Words that assume the learner's gender, and shouting.
 UNSPOKEN = re.compile(r"\b(list[oa]|segur[oa]|preparad[oa]|campe[oó]na?|[A-ZÁÉÍÓÚÑ]{3,})\b")
-# Bounds what one server process can spend; counts reset when it restarts.
+# Bounds what the server can spend in one UTC day; ai_usage gives the counts back after a restart.
 DAILY_PER_LEARNER, DAILY_TOTAL = 15, 300
 _day: dict = {"date": "", "total": 0, "learners": {}}
+_day_lock = threading.Lock()
 
 PROMPT = """Eres la ardilla de Neoglot, la mascota que acompaña a quien aprende inglés. La persona acaba de terminar una lección
 y le hablas en voz alta, en español de México, de tú, como una amiga alegre y cariñosa. Nada de lenguaje de maestra ni de informe.
@@ -180,12 +185,12 @@ def speech_key():
 async def write(lesson, facts):
     """Ask for the message, and once more when the first one breaks a rule."""
     for attempt in (1, 2):
-        data = await provider_request("chat/completions", {
+        data = await ai_providers.chat("coach", {
             "model": os.getenv("OPENROUTER_COACH_MODEL", "openai/gpt-4.1"),
             "messages": [{"role": "system", "content": PROMPT},
                          {"role": "user", "content": json.dumps(facts, ensure_ascii=False)}],
             "temperature": 0.7, "max_tokens": 140, "provider": {"data_collection": "deny"},
-        })
+        }, provider_request)
         try:
             return clean_message(data["choices"][0]["message"]["content"], lesson, "salió mejor que antes" in facts)
         except ValueError:
@@ -209,14 +214,18 @@ async def speak(message, key):
 
 
 def reserve(user_id):
-    today = time.strftime("%Y-%m-%d", time.gmtime())
-    if _day["date"] != today:
-        _day.update(date=today, total=0, learners={})
-    used = _day["learners"].get(user_id, 0)
-    if used >= DAILY_PER_LEARNER or _day["total"] >= DAILY_TOTAL:
-        raise HTTPException(429, UNAVAILABLE)
-    _day["learners"][user_id] = used + 1
-    _day["total"] += 1
+    now = time.time()
+    today = time.strftime("%Y-%m-%d", time.gmtime(now))
+    with _day_lock:
+        if _day["date"] != today:
+            learners = Counter(user for user, _ in ai_usage.recent("coach", now - now % 86400))
+            _day.update(date=today, total=sum(learners.values()), learners=learners)
+        used = _day["learners"].get(user_id, 0)
+        if used >= DAILY_PER_LEARNER or _day["total"] >= DAILY_TOTAL:
+            raise HTTPException(429, UNAVAILABLE)
+        _day["learners"][user_id] = used + 1
+        _day["total"] += 1
+        ai_usage.record("coach", user_id, now)
 
 
 @router.post("/lesson")
@@ -224,7 +233,7 @@ async def coach(payload: CoachRequest, account=Depends(tutor_account)):
     lesson = coach_lesson(payload)
     facts = coach_facts(lesson, payload)
     key = speech_key()  # A missing key must not cost a written reply.
-    reserve(account["user_id"])
+    await run_in_threadpool(reserve, account["user_id"])
     started = time.monotonic()
     try:
         message = await write(lesson, facts)

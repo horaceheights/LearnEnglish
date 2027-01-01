@@ -10,7 +10,7 @@ import av
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
 from starlette.concurrency import run_in_threadpool
-from . import lesson_tutor as tutor
+from . import ai_providers, lesson_tutor as tutor
 from .data import ALL_LESSONS as LESSONS
 
 router = APIRouter(prefix="/api/account/practice", tags=["lesson-practice"])
@@ -144,7 +144,7 @@ async def chat(payload: PracticeChat, account=Depends(tutor.tutor_account)):
         "temperature": 0.3, "max_tokens": 240, "provider": {"data_collection": "deny"}}
     if complete:
         request["response_format"] = FEEDBACK_FORMAT
-    data = await tutor.provider_request("chat/completions", request)
+    data = await ai_providers.chat("tutor", request, tutor.provider_request)
     try:
         reply = data["choices"][0]["message"]["content"].strip()
         if not reply or len(reply) > 900:

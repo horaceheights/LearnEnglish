@@ -29,6 +29,7 @@ No new variable is required to launch.
 
 - One model call per photo, about 1,300 input tokens and a few hundred output tokens. On Gemini 3.8 Flash with minimal reasoning, that is about US$0.0012–0.002 per photo, a few seconds. A five-line round is usually one or two calls (a retake is another call).
 - Each photo counts against the shared per-account AI quota (20 per minute, 180 per day, in process memory). Invalid requests are rejected before the quota is charged or the provider is called.
+- `AI_DICTATION_PROVIDER=google` reads the photo on Google Cloud instead: [postpaid AI providers](postpaid-ai-providers.md).
 - The quota is not a billing ceiling. Keep a spending limit on the OpenRouter key.
 - Images are capped at 2 MiB decoded and must be JPEG. Requests use `temperature 0`, `max_tokens 1200` for a round (600 for a single line), `reasoning.effort: minimal`, structured JSON output and `provider.data_collection: deny`.
 
