@@ -18,7 +18,7 @@ import unicodedata
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import lesson_tutor as tutor
+from . import ai_providers, lesson_tutor as tutor
 from .data import ALL_LESSONS as LESSONS, COURSE_DESCRIPTORS, LESSON_COURSES
 
 router = APIRouter(prefix="/api/account/dictation", tags=["lesson-dictation"])
@@ -262,10 +262,11 @@ async def read_photo(image: bytes, system: str, ask: str, response_format: dict,
         "provider": {"data_collection": "deny"},
     }
     try:
-        return await tutor.provider_request("chat/completions", request)
+        return await ai_providers.chat("dictation", request, tutor.provider_request)
     except HTTPException as error:
         # No learner data: just enough to tell a retired model or empty credit from a bad photo.
-        logger.warning("dictation provider failed: model=%s status=%s", request["model"], error.status_code)
+        logger.warning("dictation provider failed: route=%s model=%s status=%s", ai_providers.route("dictation"),
+                       request["model"], error.status_code)
         if error.status_code == 503:
             raise HTTPException(503, UNREADABLE) from None
         raise
