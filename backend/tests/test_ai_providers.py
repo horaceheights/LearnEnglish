@@ -1,6 +1,7 @@
 import asyncio
 import base64
 import json
+import os
 import time
 import unittest
 from unittest.mock import AsyncMock, patch
@@ -74,6 +75,26 @@ class RoutingTests(ProviderCase):
         self.assertEqual(reply(), asyncio.run(ai.chat("tutor", body, openrouter)))
         openrouter.assert_awaited_once_with("chat/completions", body)
         self.assertEqual([], self.sent)
+
+
+    def test_a_reasoning_model_gets_no_temperature_and_does_not_think(self):
+        self.assertEqual({"model": "openai/gpt-6-luna", "reasoning": {"effort": "none"}},
+                         ai.openrouter_model("openai/gpt-6-luna", 0.1))
+        for model in ("openai/gpt-4.1-mini", "google/gemini-3.8-flash"):
+            self.assertEqual({"model": model, "temperature": 0.1}, ai.openrouter_model(model, 0.1))
+
+    def test_the_live_features_left_the_models_that_openai_retires(self):
+        with patch.dict("os.environ", READY):
+            for name in ("OPENROUTER_TUTOR_MODEL", "OPENROUTER_COACH_MODEL"):
+                os.environ.pop(name, None)
+            body = tutor.chat_body(tutor.ChatRequest(lesson_id="x", slide_id="x", content_revision=1, message="Hola"), {})
+            self.assertEqual("openai/gpt-6-luna", body["model"])
+            self.assertNotIn("temperature", body)
+            sent = AsyncMock(side_effect=HTTPException(503))
+            with patch.object(coach, "provider_request", sent), self.assertRaises(HTTPException):
+                asyncio.run(coach.write(None, {}))
+            self.assertEqual("openai/gpt-6-luna", sent.await_args.args[1]["model"])
+            self.assertNotIn("temperature", sent.await_args.args[1])
 
 
 class AzureTests(ProviderCase):

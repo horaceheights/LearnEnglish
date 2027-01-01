@@ -186,6 +186,8 @@ class LessonTutorTests(unittest.TestCase):
             self.assertIn('palabras aisladas', sent['instructions'])
             self.assertIn('/hiː/', sent['instructions'])
             self.assertIn('/ɑɹ/', sent['instructions'])
+            self.assertIn('his es /hɪz/', sent['instructions'])
+            self.assertIn('entre «» es inglesa', sent['instructions'])
 
     def test_speech_encoding_failure_is_safe_and_does_not_retry_provider(self):
         with patch.object(tutor.imageio_ffmpeg, 'get_ffmpeg_exe', side_effect=RuntimeError('private')), \
@@ -302,7 +304,9 @@ class LessonTutorTests(unittest.TestCase):
                                              'authored_teaching_note'})
             self.assertNotIn('Story beat', json.dumps(context))
         sent = tutor.chat_body(tutor.ChatRequest(**body, message='¿Por qué?'), wrong)
-        self.assertEqual(0.1, sent['temperature'])
+        self.assertEqual({'effort': 'none'}, sent['reasoning'], 'the learner must not wait for the model to think')
+        # GPT-6 Luna translated the quoted words into the help language until they were marked (2026-12-31).
+        self.assertIn('siempre entre «»', tutor.SYSTEM_PROMPT)
         self.assertIn('tested_words', tutor.SYSTEM_PROMPT)
         self.assertIn('no la terminación -ing', tutor.SYSTEM_PROMPT)
         # Grammar-term follow-ups (2027-01-01) are answered, and still never give the answer away.
