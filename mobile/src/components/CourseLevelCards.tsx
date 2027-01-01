@@ -1,17 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { levelTag } from '../lessonLocation';
 import type { LessonProgress, LessonSummary } from '../types';
 import { colors, spacing } from '../theme';
 import { AppText, Card, ProgressBar, tapHaptic, useLanguageTheme } from '../ui';
 import { ui, type UiLanguage } from '../uiText';
 
 export type CourseLevel = { id: string; title: string };
-
-/** "Español A1+ (beta)" -> "A1+": the card names the level; the language is already on the screen. */
-export function levelTag(title: string): string {
-  return title.match(/[ABC][12]\+?/)?.[0] ?? title;
-}
 
 const LEVEL_NAMES: Record<string, string> = { A1: 'Principiante', 'A1+': 'Sigue creciendo', A2: 'Elemental' };
 

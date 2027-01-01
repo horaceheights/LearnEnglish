@@ -3,7 +3,7 @@ import type { TextStyle } from 'react-native';
 // One family, one face per weight. A loaded face carries its own weight, so
 // styles name the face and never add a numeric weight on top.
 export const fontFamily = {
-  /** Loaded by WelcomeVideoScreen, the only screen that shows it. */
+  /** Loaded only by the screens that show it: WelcomeVideoScreen and DictationOffer. */
   handwriting: 'Caveat_700Bold',
   medium: 'PlusJakartaSans_500Medium',
   semibold: 'PlusJakartaSans_600SemiBold',
@@ -13,7 +13,7 @@ export const fontFamily = {
 
 // 12 is the smallest size on any screen.
 export const typography = {
-  // Handwriting on paper, for the welcome video's dictation (user request 2026-12-30).
+  // Handwriting on paper, for the dictation's example (user requests 2026-12-30 and 2026-12-31).
   handwriting: { fontFamily: fontFamily.handwriting, fontSize: 34, lineHeight: 42 },
   // A single large figure, such as the lesson score.
   numeral: { fontFamily: fontFamily.extrabold, fontSize: 52, lineHeight: 56 },

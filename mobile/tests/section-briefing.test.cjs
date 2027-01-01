@@ -176,6 +176,19 @@ test('a personal message quotes only words the lesson has already shown by then'
   }
 });
 
+test('the first lessons introduce the AI tutor, once each and by the name on its button', () => {
+  const mentions = Object.entries(LESSON_SECTION_VOICES).flatMap(([id, set]) => STAGES
+    .filter(stage => /tutor/i.test(set[stage].text)).map(stage => [Object.keys(LESSON_SECTION_VOICES).indexOf(id), stage]));
+  assert.deepEqual(mentions, [[0, 'Listen'], [1, 'Use'], [2, 'Recognize']]);
+  const [first, second, third] = Object.values(LESSON_SECTION_VOICES);
+  const buttons = ['TutorActivity', 'TutorButton'].map(name => fs.readFileSync(path.join(sourceRoot, `components/${name}.tsx`), 'utf8'));
+  assert.match(first.Listen.text, /botón de IA/);
+  assert.match(buttons[0], /ui\(lang, 'IA'\)/);
+  assert.match(second.Use.text, /gramática/);
+  assert.match(third.Recognize.text, /Saber más/);
+  assert.match(buttons[1], /ui\(lang, 'Saber más'\)/);
+});
+
 test('messages do not repeat an encouragement across the unit', () => {
   const seen = new Map();
   for (const [id, set] of Object.entries(LESSON_SECTION_VOICES)) for (const stage of STAGES) {

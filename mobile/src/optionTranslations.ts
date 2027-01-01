@@ -1,19 +1,11 @@
 import type { ChoiceOption, LessonCard } from './types';
 
-// User decisions (2026-11-18): every slide where the learner picks written English
-// offers a labelled Traducir button: Recognize and Listen text choices, and mission
-// conversation decisions. On demand only, before or after answering, it shows each
-// choice's authored Spanish under its English for the ordinary three-second
-// sentence-translation window. It never opens by itself. Completa word tiles keep
-// their own sentence tap instead.
-export const OPTION_TRANSLATION_BUTTON_LABEL = 'Traducir';
-// Courses for English speakers (uiLanguage "en", 2026-11-19) label it in English.
-export const OPTION_TRANSLATION_BUTTON_LABEL_ENGLISH = 'Translate';
-
-export function optionTranslationButtonLabel(language: 'es' | 'en' | 'de' | 'fr' = 'es') {
-  return language !== 'es' ? OPTION_TRANSLATION_BUTTON_LABEL_ENGLISH : OPTION_TRANSLATION_BUTTON_LABEL;
-}
-
+// Every slide where the learner picks written answers (user decision 2026-11-18):
+// Recognize and Listen text choices, and mission conversation decisions. Since
+// 2026-12-31 each phrase has its own translate icon inside its tile, in place of one
+// Traducir button in the instruction box. On demand only, before or after answering,
+// it shows that phrase's authored Spanish for three seconds where the icon was.
+// Completa word tiles keep their own sentence tap instead.
 const TRANSLATED_CHOICE_STAGES = new Set(['Recognize', 'Listen']);
 
 type OptionTranslationCard = Pick<LessonCard, 'stage' | 'options' | 'mission_game'>;
@@ -38,9 +30,12 @@ export function optionTranslationsAvailable(card?: OptionTranslationCard | null)
 
 export const OPTION_TRANSLATION_MAX_LINES = 3;
 
+/** Smallest band under a phrase: the translate icon itself. */
+export const OPTION_TRANSLATION_ICON_HEIGHT = 28;
+
 /**
- * Lines the longest Spanish needs at the given width, so every tile in the bank
- * grows by the same height while the translations show (equal tiles, no clipping).
+ * Lines the longest Spanish needs at the given width. Every tile in the bank keeps
+ * that band free from the start, so tiles are equal and nothing moves or clips.
  */
 export function optionTranslationLineCount(
   options: ChoiceOption[],
@@ -53,7 +48,11 @@ export function optionTranslationLineCount(
   return Math.min(OPTION_TRANSLATION_MAX_LINES, Math.ceil((longest * 1.1) / charactersPerLine));
 }
 
-/** The Spanish shown under one choice while the Traducir window is open. */
-export function optionTranslationText(option: ChoiceOption, visible: boolean): string {
-  return visible ? option.spanish_translation?.trim() ?? '' : '';
+/** Type size, lines and height of the band each tile of a bank keeps under its phrase. */
+export function optionTranslationBand(options: ChoiceOption[], textWidth: number, tablet: boolean, fontScale: number) {
+  const fontSize = tablet ? 20 : 15;
+  const scale = Math.min(fontScale, tablet ? 1.2 : 1.15);
+  const lines = optionTranslationLineCount(options, textWidth, fontSize * scale);
+  return { fontSize, lines,
+    height: lines ? Math.max(OPTION_TRANSLATION_ICON_HEIGHT, lines * (tablet ? 25 : 19) * scale) : 0 };
 }

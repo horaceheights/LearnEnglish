@@ -244,6 +244,14 @@ test('each course catalog in the index is the committed catalog byte for byte, a
   const production = plan.contentForTarget(index, downloadIndex, catalogs, 'de', false);
   assert.deepEqual(plain(preview.filter(item => item.kind === 'catalog').map(item => item.id)), ['catalog:de-a1']);
   assert.ok(production.every(item => item.kind === 'pack'));
+  // Each language also downloads its recorded words (2026-12-31); English ships them all.
+  const words = JSON.parse(read('src/generated/word-audio-packs.json')).packs;
+  for (const target of ['de', 'es', 'fr', 'it', 'pt']) {
+    const [item, ...more] = plan.contentForTarget(index, downloadIndex, catalogs, target, false, words).filter(entry => entry.kind === 'words');
+    assert.equal(more.length, 0);
+    assert.equal(plan.contentItemUrl('https://cdn.learnspanglish.app', item), `https://cdn.learnspanglish.app/content/packs/${words[`${target}-more`].sha256}.bin`);
+  }
+  assert.ok(plan.contentForTarget(index, downloadIndex, catalogs, 'en', false, words).every(item => item.kind === 'pack'));
   assert.equal(plan.contentItemUrl('https://cdn.learnspanglish.app', preview.find(item => item.kind === 'catalog')),
     `https://cdn.learnspanglish.app/content/catalogs/${downloadIndex.catalogs['de-a1'].sha256}.json`);
 });

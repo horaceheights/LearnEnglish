@@ -119,10 +119,10 @@ test('all regenerated weekday recognition cards keep writing and pronunciation w
     }
     const help = lessonHelpText(current, 'translation-on-tap');
     assert.doesNotMatch(help, /escucha|bocina|repetir/i, `${current.slide_id}: help never asks the learner to listen.`);
-    // Written choices under the photo carry Spanish, so help names the Traducir button (2026-11-18).
+    // Written choices under the photo carry Spanish, so help names the icon in each phrase (2026-12-31).
     assert.equal(help, current.options.every(option => option.image_url)
       ? 'Lee la palabra y toca la imagen que corresponde.'
-      : 'Mira la imagen y toca la frase que la describe. Toca Traducir para ver las frases en español.');
+      : 'Mira la imagen y toca la frase que la describe. Toca el icono de una frase para verla en español.');
   }
 });
 
