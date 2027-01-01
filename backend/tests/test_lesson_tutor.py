@@ -305,6 +305,9 @@ class LessonTutorTests(unittest.TestCase):
         self.assertEqual(0.1, sent['temperature'])
         self.assertIn('tested_words', tutor.SYSTEM_PROMPT)
         self.assertIn('no la terminación -ing', tutor.SYSTEM_PROMPT)
+        # Grammar-term follow-ups (2027-01-01) are answered, and still never give the answer away.
+        self.assertIn('TÉRMINOS: si preguntan qué es un término gramatical', tutor.SYSTEM_PROMPT)
+        self.assertIn('nunca indica cuál opción es la correcta', tutor.SYSTEM_PROMPT)
 
     def test_tutor_explains_in_the_learners_help_language(self):
         # User decision 2026-12-14: the tutor is on in every course and help language.
