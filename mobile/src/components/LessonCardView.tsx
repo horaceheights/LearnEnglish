@@ -22,7 +22,7 @@ import { PORTRAIT_LESSON_CHROME, PROMPT_PHOTO_MIN_HEIGHT, promptChoiceLineCount,
 import type { ChoiceOption, LessonCard, TeachingClock } from '../types';
 import { visibleClockCues } from '../teachingClock';
 import { teachingOptionImageUrl, visibleTurnImageUrl } from '../lessonTurnImages';
-import { photoPair, playingPart } from '../photoPair';
+import { photoPair } from '../photoPair';
 import { timelineFocus } from '../photoTimeline';
 import { learnProhibitSign } from '../prohibitSign';
 import { optionSpeaker } from '../speakerBubble';
@@ -810,13 +810,14 @@ export function LessonCardView({
                             <PhotoPair
                               images={photoPair(option)!}
                               speakerRole={optionSpeaker(card, option.image_url)}
-                              speakingPart={speaking ? playingPart(card, playingTurnImageUrl) : null}
+                              speaking={speaking}
                             />
                           ) : <OptionMediaImage
                             imageUrl={teachingImageUrl || option.image_url}
                             clockCues={visibleClockCues(card, card.options.length === 1 ? clockCues : option.clock_cues, result === 'correct')}
                             speakerRole={card.options.length === 1 ? speakerRole : optionSpeaker(card, option.image_url)}
-                            speaking={card.options.length === 1 && speaking}
+                            // Every choice's bubble moves together, so none points at the answer.
+                            speaking={speaking}
                             prohibitSign={learnSign && (teachingImageUrl || option.image_url) === learnSign.imageUrl
                               ? { anchor: learnSign.anchor, blinkKey: prohibitBlinkKey } : null}
                             onLoad={card.stage === 'Learn' && card.options.length === 1 ? onTeachingImageReady : undefined}

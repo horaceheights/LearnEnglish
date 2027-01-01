@@ -388,6 +388,9 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   assert.match(read('mobile/src/components/PronunciationPractice.tsx'), /turnSpeaker\(audioTurns\?\.\[modelPlaylistStatus\.currentIndex\]\?\.turn, \[imageUrl\]\)/);
   const card = read('mobile/src/components/LessonCardView.tsx');
   assert.match(card, /speakerRole=\{card\.options\.length === 1 \? speakerRole : optionSpeaker\(card, option\.image_url\)\}/);
+  // While a pictured person talks every picture choice moves, never one alone (2026-12-31).
+  assert.equal((card.match(/\bspeaking=\{speaking\}/g) || []).length, 3, 'prompt photo, photo pair and picture choice');
+  assert.doesNotMatch(card, /speaking=\{(?!speaking\})/);
   const web = read('frontend/components/LessonPlayer.js');
   assert.match(web, /import \{ lineSpeaker, optionSpeaker \} from '\.\.\/\.\.\/mobile\/src\/speakerBubble';/);
   assert.match(web, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, playingVisualTurn, lastResult === 'correct'\) : null;/);
