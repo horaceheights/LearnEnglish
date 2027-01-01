@@ -3,8 +3,9 @@ import { Directory, File, Paths } from 'expo-file-system';
 
 import { excludeStoreFromBackup } from './courseContent';
 import { addDiagnosticBreadcrumb } from './diagnostics';
+import { WORD_AUDIO_PACKS } from './wordAudioPacks';
 
-// Every short sound the app plays from assets/sfx. bundled-sounds.test.cjs fails when one is missing.
+// The recorded words, and every short sound the app plays from assets/sfx. bundled-sounds.test.cjs fails when one is missing.
 const BUNDLED_SOUNDS: number[] = [
   require('../assets/sfx/chapter-arrival-v2.mp3'),
   require('../assets/sfx/mission-finale-v2.mp3'),
@@ -14,6 +15,7 @@ const BUNDLED_SOUNDS: number[] = [
   require('../assets/sfx/speaking-turn-v3.mp3'),
   require('../assets/sfx/try-again-v3.mp3'),
   require('../assets/sfx/voice-confirm-v2.mp3'),
+  ...Object.values(WORD_AUDIO_PACKS),
 ];
 const SOUND_STORE = new Directory(Paths.document, 'spanglish-content-v1', 'bundled-sounds');
 let preparation: Promise<void> | null = null;

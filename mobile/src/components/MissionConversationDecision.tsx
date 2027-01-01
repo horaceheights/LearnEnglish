@@ -8,8 +8,9 @@ import { useMissionConversationDecision } from '../hooks/useMissionConversationD
 import { lessonMistakeHint } from '../lessonMistakeHints';
 import { OptionMediaImage } from './OptionMediaImage';
 import { TutorButton } from './TutorButton';
-import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
-import { optionTranslationButtonLabel, optionTranslationText, optionTranslationsAvailable } from '../optionTranslations';
+import { useOptionTranslations } from '../hooks/useOptionTranslations';
+import { optionTranslationBand, optionTranslationsAvailable } from '../optionTranslations';
+import { OptionTranslation } from './OptionTranslation';
 import { ui } from '../uiText';
 import { useUiLanguage } from '../uiLanguage';
 
@@ -34,7 +35,7 @@ export function MissionConversationDecision(props: Props) {
   const lang = useUiLanguage();
   const { card, paused, interactionReady, cueUnavailable, onReplay, onTutor, onTutorInset, landscapeHeader } = props;
   const { state, controller } = useMissionConversationDecision(card, interactionReady, paused, props);
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const landscape = width > height && height < 600;
   const [bodySize, setBodySize] = useState({ width: 0, height: 0 });
   const completion = state.phase === 'completion' ? card.mission_game?.completion_scene : undefined;
@@ -45,10 +46,11 @@ export function MissionConversationDecision(props: Props) {
   const busy = state.phase === 'responding';
   const hasResponse = Boolean(card.answer_audio_text || card.answer_audio_turns?.length);
   const replayDisabled = paused || !['choosing', 'wrong'].includes(state.phase);
-  // Traducir (user decision 2026-11-18): written replies show their Spanish for 3 s, on demand only.
-  const optionTranslation = useManualSentenceTranslation(card.slide_id);
-  const showTranslate = !completion && optionTranslationsAvailable(card);
-  const translationsVisible = showTranslate && optionTranslation.visible;
+  // Each written reply has its own translate icon under its phrase (user decision 2026-12-31).
+  const translations = useOptionTranslations(card.slide_id);
+  const bodyWidth = bodySize.width || (landscape ? width * 0.55 : width - 40);
+  const translationBand = !completion && optionTranslationsAvailable(card)
+    ? optionTranslationBand(state.options, bodyWidth - 28, false, fontScale || 1) : null;
   const mistakeFeedback = hint ? <View accessibilityLiveRegion="polite" style={styles.feedback}>
     <ScrollView style={styles.explanation} contentContainerStyle={styles.explanationContent}>
       <Text style={styles.encouragement}>{ui(lang, 'Cuando te equivocas, también aprendes.')}</Text>
@@ -69,13 +71,6 @@ export function MissionConversationDecision(props: Props) {
           <Ionicons name="volume-high" color="#247b78" size={28} />
         </Pressable> : null}
       </View>
-      {showTranslate ? <Pressable accessibilityRole="button" accessibilityLabel={ui(lang, 'Traducir las opciones al español')}
-        accessibilityHint={ui(lang, 'Muestra las opciones en español por unos segundos.')} hitSlop={{ bottom: 8, left: 6, right: 6, top: 8 }}
-        onPress={() => optionTranslation.open()}
-        style={({ pressed }) => [styles.translate, translationsVisible ? styles.translateActive : null, pressed ? styles.translatePressed : null]}>
-        <Ionicons color="#23856f" name="language" size={15} />
-        <Text maxFontSizeMultiplier={1.2} style={styles.translateLabel}>{optionTranslationButtonLabel(lang)}</Text>
-      </Pressable> : null}
       {cueUnavailable && !completion && !busy ? <Text accessibilityLiveRegion="assertive" style={styles.error}>{ui(lang, 'No se pudo reproducir el audio completo. Toca la bocina para volver a escuchar.')}</Text> : null}
       {busy ? <Text accessibilityLiveRegion="polite" style={styles.status}>{hasResponse ? ui(lang, '✓ Escucha la respuesta…') : ui(lang, '✓ ¡Bien!')}</Text> : null}
     </View>
@@ -94,19 +89,23 @@ export function MissionConversationDecision(props: Props) {
           clockCues={visibleClockCues(card, props.clockCues, state.phase === 'responding')} accessibilityLabel={ui(lang, 'Escena de la conversación')} /></View> : null}
         {!interactionReady && !cueUnavailable && state.phase === 'choosing' ? <Text accessibilityLiveRegion="polite" style={styles.status}>{ui(lang, 'Escucha…')}</Text> : null}
         <View style={[styles.options, images ? styles.imageOptions : null]}>
-          {state.options.map((option, index) => <Pressable key={option.id} accessibilityRole="button"
+          {state.options.map((option, index) => {
+            const tile = <Pressable key={option.id} accessibilityRole="button"
             accessibilityLabel={option.image_url ? ui(lang, 'Imagen {number}', { number: index + 1 }) : option.label || ''}
             accessibilityState={{ disabled, selected: state.selectedId === option.id }} disabled={disabled}
             onPress={() => controller.choose(option.id)} style={[styles.option,
               images ? { width: imageWidth, aspectRatio: 1.5, padding: 3 } : styles.textOption,
+              translationBand ? { paddingBottom: 12 + translationBand.height } : null,
               state.selectedId === option.id ? (state.phase === 'wrong' ? styles.wrong : styles.correct) : null]}>
             {option.image_url ? <OptionMediaImage imageUrl={option.image_url} accessibilityLabel={ui(lang, 'Imagen {number}', { number: index + 1 })} />
-              : <>
-                <Text style={styles.optionText}>{option.label}</Text>
-                {optionTranslationText(option, translationsVisible) ? <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.15}
-                  style={styles.optionTranslation}>{optionTranslationText(option, translationsVisible)}</Text> : null}
-              </>}
-          </Pressable>)}
+              : <Text style={styles.optionText}>{option.label}</Text>}
+          </Pressable>;
+            return translationBand ? <View key={`tile-${option.id}`} style={styles.translatedOption}>
+              {tile}
+              <OptionTranslation bottom={12} fontSize={translationBand.fontSize} height={translationBand.height} lines={translationBand.lines}
+                maxFontSizeMultiplier={1.15} onShow={translations.show} option={option} visible={translations.visible(option.id)} />
+            </View> : tile;
+          })}
         </View>
       </>)}
     </View>
@@ -123,12 +122,7 @@ const styles = StyleSheet.create({
   option: { minHeight: 48, borderWidth: 2, borderColor: '#d5dfd7', backgroundColor: '#fffdf7', borderRadius: 14, overflow: 'hidden' },
   textOption: { paddingHorizontal: 14, paddingVertical: 10, justifyContent: 'center', width: '100%' },
   optionText: { fontSize: 18, lineHeight: 24, fontWeight: '600', color: '#234541', textAlign: 'center' },
-  optionTranslation: { color: '#4d5a60', fontSize: 15, fontWeight: '700', marginTop: 2, textAlign: 'center' },
-  translate: { alignItems: 'center', alignSelf: 'center', backgroundColor: '#eef7f4', borderColor: '#9fcfc2', borderRadius: 14,
-    borderWidth: 1, flexDirection: 'row', gap: 5, minHeight: 28, paddingHorizontal: 12, paddingVertical: 3 },
-  translateActive: { backgroundColor: '#d6efe8', borderColor: '#23856f' },
-  translatePressed: { opacity: 0.82 },
-  translateLabel: { color: '#176b5d', fontSize: 13, fontWeight: '800' },
+  translatedOption: { width: '100%' },
   correct: { borderColor: '#31946c', backgroundColor: '#e2f6ea' }, wrong: { borderColor: '#c75147', backgroundColor: '#fff1ed' },
   feedback: { flex: 1, minHeight: 0, gap: 6, padding: 8, backgroundColor: '#fff8ef', borderRadius: 12 },
   explanation: { flex: 1, minHeight: 0 }, explanationContent: { gap: 8 },

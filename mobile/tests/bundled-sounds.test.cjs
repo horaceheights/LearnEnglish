@@ -11,6 +11,8 @@ const ts = require('typescript');
 const mobile = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(mobile, 'src/bundledSounds.ts'), 'utf8');
 const listed = [...source.matchAll(/require\('\.\.\/assets\/sfx\/([^']+)'\)/g)].map(match => match[1]);
+// The recorded words travel in packs that are kept the same way.
+const wordPack = 'word-audio-0.bin', kept = [...listed, wordPack];
 const md5 = bytes => crypto.createHash('md5').update(bytes).digest('hex');
 const STORE = 'file:///document/spanglish-content-v1/bundled-sounds';
 
@@ -39,7 +41,7 @@ function launch(files, { installedByUpdate = false, purges = 0 } = {}) {
   }
   const fromModule = name => {
     if (!assets.has(name)) {
-      const bytes = fs.readFileSync(path.join(mobile, 'assets/sfx', name));
+      const bytes = name === wordPack ? Buffer.from('words') : fs.readFileSync(path.join(mobile, 'assets/sfx', name));
       const hash = md5(bytes);
       const updateUri = `file:///data/.expo-internal/${hash}`;
       assets.set(name, {
@@ -60,6 +62,7 @@ function launch(files, { installedByUpdate = false, purges = 0 } = {}) {
     'expo-asset': { Asset: { fromModule } },
     'expo-file-system': { File, Directory, Paths: { document: 'file:///document' } },
     './courseContent': { excludeStoreFromBackup() {} },
+    './wordAudioPacks': { WORD_AUDIO_PACKS: { 0: wordPack } },
     './diagnostics': { addDiagnosticBreadcrumb: name => breadcrumbs.push(name) },
   };
   const exports = {};
@@ -96,19 +99,19 @@ test('sounds survive Android emptying the cache, and the next launch reuses them
   const first = launch(files);
   await first.keepBundledSounds();
   for (const key of [...files.keys()]) if (key.startsWith('file:///cache/')) files.delete(key);
-  for (const name of listed) assert.ok(files.has(first.asset(name).localUri), name);
-  assert.equal(files.size, listed.length, 'older sounds are deleted');
+  for (const name of kept) assert.ok(files.has(first.asset(name).localUri), name);
+  assert.equal(files.size, kept.length, 'older sounds are deleted');
   const next = launch(files);
   await next.keepBundledSounds();
   assert.equal(next.state.copies, 0);
-  for (const name of listed) assert.ok(files.has(next.asset(name).localUri), name);
+  for (const name of kept) assert.ok(files.has(next.asset(name).localUri), name);
 });
 
 test('a copy deleted before it is moved is copied again', async () => {
   const files = new Map();
   const app = launch(files, { purges: 2 });
   await app.keepBundledSounds();
-  for (const name of listed) assert.ok(files.has(app.asset(name).localUri), name);
+  for (const name of kept) assert.ok(files.has(app.asset(name).localUri), name);
   assert.deepEqual(app.breadcrumbs, []);
 });
 

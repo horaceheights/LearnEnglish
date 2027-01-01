@@ -7,6 +7,7 @@ import {
 import { canDownload, contentForTarget, packsToDelete, type ContentItem, type CourseEntry } from './contentPlan';
 import { addDiagnosticBreadcrumb } from './diagnostics';
 import courseCatalogs from './generated/course-catalogs.json';
+import wordAudioIndex from './generated/word-audio-packs.json';
 import type { TargetLanguage } from './uiText';
 
 // Per-language downloads (multilingual phase 4, PR 4, user decision 2026-11-29):
@@ -29,9 +30,9 @@ export function downloadProgress(): Progress | null {
   return progress;
 }
 
-/** A language's packs, plus its lesson catalogs in Preview (which reads them). */
+/** A language's packs and recorded words, plus its lesson catalogs in Preview (which reads them). */
 export function languageContent(target: TargetLanguage): ContentItem[] {
-  return contentForTarget(contentIndex(), downloadContentIndex(), catalogs, target, Updates.channel === 'preview');
+  return contentForTarget(contentIndex(), downloadContentIndex(), catalogs, target, Updates.channel === 'preview', wordAudioIndex.packs);
 }
 
 export function languageStatus(target: TargetLanguage) {
@@ -62,7 +63,7 @@ export function downloadLanguage(target: TargetLanguage, fresh = false): Promise
 export function deleteLanguage(target: TargetLanguage, studied: TargetLanguage[], everything = false) {
   const packs = new Set(everything ? languageContent(target).filter(item => item.kind === 'pack').map(item => item.id)
     : packsToDelete(contentIndex(), catalogs, target, studied));
-  deleteContent(languageContent(target).filter(item => item.kind === 'catalog' || packs.has(item.id)));
+  deleteContent(languageContent(target).filter(item => item.kind !== 'pack' || packs.has(item.id)));
 }
 
 /** Starts every studied language's download on Wi-Fi, quietly; it resumes whenever Wi-Fi returns. */

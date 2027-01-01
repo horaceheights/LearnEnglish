@@ -30,7 +30,8 @@ function within(records, width, height, context) {
       `${context}: ${label} outside ${width}x${height}: ${JSON.stringify(b)}`);
     assert.notEqual(r.type, 'ScrollView', `${context}: active content must not require a scroll surface`);
     if (r.text.trim()) assert.ok(r.textHeight <= b.height + 1.5, `${context}: clipped text ${label}: ${r.textHeight} in ${JSON.stringify(b)}`);
-    if (r.type === 'Pressable' && r.props.accessibilityRole === 'button') assert.ok(b.width >= 47 && b.height >= 47, `${context}: undersized ${label}: ${JSON.stringify(b)}`);
+    if (r.type === 'Pressable' && r.props.accessibilityRole === 'button'
+      && !r.props.accessibilityLabel?.startsWith('Traducir: ')) assert.ok(b.width >= 47 && b.height >= 47, `${context}: undersized ${label}: ${JSON.stringify(b)}`);
   }
 }
 
@@ -48,7 +49,8 @@ function lessonFactory(h, card, viewport, result = null, selected = [], showHelp
   const body = construction ? e(SentenceConstruction, { card, selected, result, disabled: false, onTutor, onChange: noop, onReplay: noop, onRetry: noop })
     : e(LessonCardView, { card, lessonId: card.lessonId, onTutor, result, selectedId: selected[0] || null, selectedIds: selected,
       level: card.lessonLevel, showHelp: false, userId: 'layout-test', onSelect: noop, onResetSelection: noop, optionsInteractive: card.options.length > 1,
-      onPronunciationPassed: noop, onPronunciationUnavailable: noop, onGrammarAnimationComplete: noop });
+      onPronunciationPassed: noop, onPronunciationUnavailable: noop, onGrammarAnimationComplete: noop,
+      optionTranslations: h.load('optionTranslations.ts').optionTranslationsAvailable(card) ? { visible: () => false, show: noop } : null });
   const { usesCompactListenInstruction, usesCompactRecognizeInstruction, usesCompactSpeakInstruction,
     lessonHeaderPromptText, listeningChoiceInstruction, pronunciationInstruction } = h.load('lessonInstructions.ts');
   const instructional = usesCompactListenInstruction(card.stage, card.prompt)

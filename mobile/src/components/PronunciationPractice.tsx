@@ -55,8 +55,7 @@ import { OptionMediaImage } from './OptionMediaImage';
 import { MissionVoicePresentation, type MissionVoiceStage } from './MissionVoicePresentation';
 import { missionAnswerSegments } from '../missionVoiceAnswer';
 import { alignedWordScores, WORD_GOOD_SCORE, wordsToRepeat } from '../missedWords';
-import { WORD_AUDIO } from '../wordAudio';
-import { wordTapParts, type WordTapPart } from '../wordTaps';
+import { partOfSpokenWord, type WordTapPart } from '../wordTaps';
 import { useManualSentenceTranslation } from '../hooks/useManualSentenceTranslation';
 import { SentenceTranslateIcon, tappableWords, useWordTaps, type WordTap } from './WordTaps';
 import {
@@ -300,8 +299,18 @@ export function PronunciationPractice({
   const sentenceTranslation = useManualSentenceTranslation(sentence);
   const [focusState, setFocusState] = useState<WordFocus | null>(null);
   const focus = focusState?.sentence === sentence ? focusState : null;
+  const wordParts = wordTaps?.parts, canSayWord = wordTaps?.canSay, wordAudio = wordTaps?.audio;
+  const sentenceWords = useMemo(() => wordParts?.(sentence, translation) ?? [], [sentence, translation, wordParts]);
+  const focusPart = focus ? partOfSpokenWord(sentenceWords, focus.indexes[focus.at]) : undefined;
   // Everything below plays, records and grades `phrase`: the whole sentence, or only the missed word.
-  const phrase = focus ? speechTokens(sentence)[focus.indexes[focus.at]] : sentence;
+  const phrase = focusPart?.text ?? sentence;
+  /** The missed words that can be practiced alone, once each: `l'après-midi` is graded as two words and said as one. */
+  const missedWords = useCallback((graded: PronunciationResult, accepted: boolean): number[] => {
+    const indexes = wordsToRepeat(sentence, graded, accepted);
+    const parts = indexes.map((index) => partOfSpokenWord(sentenceWords, index));
+    if (!parts.every((part) => part?.word && canSayWord?.(part.word))) return [];
+    return indexes.filter((_, at) => parts.indexOf(parts[at]) === at);
+  }, [canSayWord, sentence, sentenceWords]);
   const listenMs = focus ? WORD_LISTEN_MS : NO_SPEECH_LISTEN_MS;
   const { height: viewportHeight, width: viewportWidth } = useWindowDimensions();
   const missionVoiceGate = presentation === 'mission-voice-gate';
@@ -442,8 +451,8 @@ export function PronunciationPractice({
     });
   }, [expectedTokens, passed, phrase, result]);
   const repeatNext = useMemo(
-    () => (result && !focus && wordsCanRepeat ? wordsToRepeat(sentence, result, passed) : []),
-    [focus, passed, result, sentence, wordsCanRepeat],
+    () => (result && !focus && wordsCanRepeat ? missedWords(result, passed) : []),
+    [focus, missedWords, passed, result, wordsCanRepeat],
   );
   const listeningMascotWidth = 94;
   const listeningMascotHeight = 104;
@@ -736,8 +745,10 @@ export function PronunciationPractice({
       if (!focus && (audioProvider !== 'persistent-asset' || !modelAssetId)) {
         throw new Error('Pronunciation audio requires an exact immutable persistent asset.');
       }
+      const source = focusPart?.word && wordAudio ? await wordAudio(focusPart.word) : lessonAudioSourceById(modelAssetId!);
+      if (!isCurrentRun(runId)) return;
       const nextPlayer = createAudioPlayer(
-        focus ? WORD_AUDIO[phrase] : lessonAudioSourceById(modelAssetId!),
+        source,
         { keepAudioSessionActive: true },
       );
       if (!isCurrentRun(runId)) {
@@ -772,7 +783,7 @@ export function PronunciationPractice({
       });
       showUnavailableState(ui(lang, 'No pudimos reproducir la frase. Revisa tu conexión e inténtalo otra vez.'));
     }
-  }, [audioProvider, audioTurns, audioVoice, discardNativeRecording, focus, isAppActive, isCurrentRun, isOffline, missionVoiceGate, offlinePracticeEnabled, pauseForInterruption, phrase, resetVoiceEvidence, showUnavailableState, stopTappedWord]);
+  }, [audioProvider, audioTurns, audioVoice, discardNativeRecording, focus, focusPart, isAppActive, isCurrentRun, isOffline, missionVoiceGate, offlinePracticeEnabled, pauseForInterruption, phrase, resetVoiceEvidence, showUnavailableState, stopTappedWord, wordAudio]);
   const playModelEvent = useEffectEvent(playModel);
   useEffect(() => {
     if (focusState) void playModelEvent(runIdRef.current);
@@ -903,7 +914,7 @@ export function PronunciationPractice({
     let cardAccepted = accepted;
     let nextFocus: WordFocus | null = null;
     const passedOnFirstTry = accepted && !focus && attemptRef.current === 0;
-    const repeat = focus || !wordsCanRepeat ? [] : wordsToRepeat(phrase, gradedResult, accepted);
+    const repeat = focus || !wordsCanRepeat ? [] : missedWords(gradedResult, accepted);
     setReviewingRecording(true);
 
     if (focus) {
@@ -960,7 +971,7 @@ export function PronunciationPractice({
     } else {
       await playModel(runId);
     }
-  }, [focus, isCurrentRun, lang, onPassed, phrase, playAttemptRecording, playModel, sentence, wordsCanRepeat]);
+  }, [focus, isCurrentRun, lang, missedWords, onPassed, playAttemptRecording, playModel, sentence, wordsCanRepeat]);
 
   const handleNoSpeech = useCallback((runId = runIdRef.current) => {
     if (!isCurrentRun(runId)) return;
@@ -2064,8 +2075,7 @@ export function PronunciationPractice({
     const { closed, runId } = interruptStep();
     void closed.then(() => playModelEvent(runId));
   };
-  const sentenceWords = useMemo(() => (wordsCanRepeat ? wordTapParts(sentence, translation) : []), [sentence, translation, wordsCanRepeat]);
-  const focusStart = focus ? sentenceWords.filter((part) => /\p{L}/u.test(part.text))[focus.indexes[focus.at]]?.start : undefined;
+  const focusStart = focusPart?.start;
   const sentenceDone = Boolean(focus && result && passed && phase === 'success' && !focus.missed && focus.at + 1 >= focus.indexes.length);
   const phraseWords = wordTaps ? tappableWords({
     api: wordTaps, parts: sentenceWords, surface: 'speak', lift: 16, vocabulary: focus || result ? [] : vocabulary, onWord: hearWord,
