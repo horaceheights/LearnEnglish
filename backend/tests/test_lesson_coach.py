@@ -118,7 +118,7 @@ class LessonCoachTests(unittest.TestCase):
         self.assertEqual(self.provider.await_count, 1)
 
     def test_a_bad_message_is_never_spoken(self):
-        for text in ("Muy bien.", MESSAGE + " {elephant}", MESSAGE.replace("}", "", 1), MESSAGE + " **x**", "¡Mejoraste muchísimo! " + MESSAGE, MESSAGE + " Vas con paso seguro.", MESSAGE * 4, None):
+        for text in ("Muy bien.", MESSAGE + " {elephant}", MESSAGE.replace("}", "", 1), MESSAGE + " **x**", "¡Mejoraste muchísimo! " + MESSAGE, MESSAGE + " Vas con paso seguro.", MESSAGE + " Seguimos juntas.", MESSAGE * 4, None):
             self.reset()
             self.provider.return_value = {"choices": [{"message": {"content": text}}]}
             self.assertEqual(self.post().status_code, 503, text)
