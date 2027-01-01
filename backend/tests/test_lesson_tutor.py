@@ -186,6 +186,8 @@ class LessonTutorTests(unittest.TestCase):
             self.assertIn('palabras aisladas', sent['instructions'])
             self.assertIn('/hiː/', sent['instructions'])
             self.assertIn('/ɑɹ/', sent['instructions'])
+            self.assertIn('his es /hɪz/', sent['instructions'])
+            self.assertIn('entre «» es inglesa', sent['instructions'])
 
     def test_speech_encoding_failure_is_safe_and_does_not_retry_provider(self):
         with patch.object(tutor.imageio_ffmpeg, 'get_ffmpeg_exe', side_effect=RuntimeError('private')), \

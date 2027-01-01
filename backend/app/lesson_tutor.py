@@ -36,6 +36,8 @@ TUTOR_SPEECH_INSTRUCTIONS = """Eres una profesora bilingüe de inglés cuya leng
 Habla español con acento latinoamericano natural, cálido y claro, sin acento estadounidense ni peninsular.
 Cambia a pronunciación nativa del inglés estadounidense para cada palabra o ejemplo en inglés, incluso palabras aisladas dentro de una oración española.
 En inglés he es /hiː/, she /ʃiː/, is /ɪz/, are /ɑɹ/, a /ə/: nunca leas he como la e española ni are como a-re.
+Toda palabra entre «» es inglesa: dila con vocales estadounidenses, nunca con vocales españolas, aunque esté sola o seguida de español.
+his es /hɪz/, con la i corta y relajada de is y una z sonora al final: nunca "hes" ni "jis". her es /hɝ/.
 Conserva una sola identidad vocal al cambiar de idioma. Ritmo conversacional tranquilo, con breves pausas alrededor de los ejemplos.
 Lee exactamente el texto, sin traducir, agregar palabras ni leer estas instrucciones."""
 # Spanish help for English is the approved bilingual audition above; every other pair
