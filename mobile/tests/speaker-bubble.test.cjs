@@ -172,6 +172,59 @@ test('one-person photos in a picture choice mark their people only when a pictur
   assert.ok(speakerAnchor(sofa, 'luis'));
 });
 
+// User report, 2027-01-01: German 3.7 played Ana's "Ich komme aus Mexiko." and marked Luis, because
+// her photo had been recorded as the one for his question "Woher kommst du?".
+test('the photo that answers a picture choice marks a person who talks on the card, in every course', () => {
+  const wrong = [];
+  let checked = 0;
+  for (const lesson of courses) for (const card of lesson.cards) {
+    if ((card.options || []).length < 2) continue;
+    const answer = card.options.find(option => option.id === card.correct_option_id)?.image_url;
+    const marked = optionSpeaker(card, answer);
+    if (!marked) continue;
+    checked++;
+    const lines = card.audio_turns?.length ? card.audio_turns : [{ speaker_role: card.audio_speaker, text: card.audio_text || card.answer_audio_text },
+      { speaker_role: card.answer_audio_speaker || card.audio_speaker, text: card.answer_audio_text }];
+    if (!lines.some(line => turnSpeaker(line, [answer]) === marked)) wrong.push(`${lesson.id} ${card.slide_id}: marks ${marked}`);
+  }
+  assert.deepEqual(wrong, []);
+  assert.ok(checked > 800, `${checked} choices checked`);
+
+  const find = (id, slide) => courses.find(lesson => lesson.id === id).cards.find(card => card.slide_id === slide);
+  const mexico = '/lesson-assets/a1_scene_ana_mexico.webp';
+  for (const course of ['de', 'es', 'fr', 'it', 'pt']) for (const slide of ['R5', 'A4', 'A5']) {
+    assert.equal(optionSpeaker(find(`${course}-a1-unit-3-lesson-3-7`, slide), mexico), 'ana', `${course} 3.7 ${slide}`);
+  }
+  // A couple's *We eat rice for lunch.*: the bubbles follow the voice, on both photos.
+  const rice = find('de-a1-unit-5-lesson-5-15', 'R6');
+  assert.deepEqual(rice.options.map(option => optionSpeaker(rice, option.image_url)), ['male-character', 'male-character']);
+  // Sofia, who is not in the photo, says *This is my friend Diego.*: no photo is marked.
+  const friend = find('a1plus-unit-3-lesson-3-1', 'R7');
+  assert.deepEqual(friend.options.map(option => optionSpeaker(friend, option.image_url)), [null, null, null]);
+});
+
+test('once a question is answered the bubble passes to the person who answers', () => {
+  const wrong = [];
+  let passed = 0;
+  let silent = 0;
+  for (const lesson of courses) for (const card of lesson.cards) {
+    if (card.mission_game || card.audio_turns?.length || card.answer_audio_turns?.length || !card.prompt_image_url || !card.answer_audio_text) continue;
+    const clip = (card.audio_assets || []).find(asset => asset.purpose === 'answer');
+    if (!clip) continue;
+    const place = role => speakerAnchor(card.prompt_image_url, role);
+    const talking = clipSpeaker(card, clip.speaker_role, clip.text);
+    if (place(lineSpeaker(card, null, true)) !== place(talking)) wrong.push(`${lesson.id} ${card.slide_id}: "${clip.text}"`);
+    if (!card.audio_text) {
+      if (place(lineSpeaker(card, null)) !== place(talking)) wrong.push(`${lesson.id} ${card.slide_id}: "${clip.text}" before the answer`);
+      if (place(talking)) silent++;
+    } else if (place(talking) && place(talking) !== place(lineSpeaker(card, null))) passed++;
+  }
+  assert.deepEqual(wrong, []);
+  assert.ok(passed > 150 && silent > 150, `${passed} passed, ${silent} silent`);
+  const bread = courses.find(lesson => lesson.id === 'es-a1-unit-5-lesson-5-15').cards.find(card => card.slide_id === 'R3');
+  assert.deepEqual([lineSpeaker(bread, null), lineSpeaker(bread, null, true)], ['female-character', 'male-character']);
+});
+
 test('a picture choice marks every photo or none, in every course', () => {
   let marked = 0;
   for (const lesson of courses) for (const card of lesson.cards) {
@@ -330,7 +383,7 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   assert.match(bubble, /Animated\.loop\(Animated\.timing\(voice,/);
   assert.match(bubble, /pointerEvents="none"/);
   const screen = read('mobile/src/screens/LessonScreen.tsx');
-  assert.match(screen, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, activeVisualTurn\) : null;/);
+  assert.match(screen, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, activeVisualTurn, result === 'correct'\) : null;/);
   assert.match(screen, /setActiveClipSpeaker\(clipSpeaker\(card, asset\.speaker_role, text\)\);/);
   assert.match(read('mobile/src/components/PronunciationPractice.tsx'), /turnSpeaker\(audioTurns\?\.\[modelPlaylistStatus\.currentIndex\]\?\.turn, \[imageUrl\]\)/);
   const card = read('mobile/src/components/LessonCardView.tsx');
@@ -340,7 +393,7 @@ test('both clients draw the bubble from the shared rules, never as an image', ()
   assert.doesNotMatch(card, /speaking=\{(?!speaking\})/);
   const web = read('frontend/components/LessonPlayer.js');
   assert.match(web, /import \{ lineSpeaker, optionSpeaker \} from '\.\.\/\.\.\/mobile\/src\/speakerBubble';/);
-  assert.match(web, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, playingVisualTurn\) : null;/);
+  assert.match(web, /const visualSpeakerRole = currentCard \? lineSpeaker\(currentCard, playingVisualTurn, lastResult === 'correct'\) : null;/);
   assert.match(web, /speakerRole=\{currentCard\.options\.length === 1 \? visualSpeakerRole : optionSpeaker\(currentCard, option\.image_url\)\}/);
   assert.equal((web.match(/<SpeakerBubble /g) || []).length, 2);
   assert.match(read('frontend/components/SentenceConstruction.js'), /<SpeakerBubble imageUrl=\{imageUrl\} speakerRole=\{speakerRole\} \/>/);

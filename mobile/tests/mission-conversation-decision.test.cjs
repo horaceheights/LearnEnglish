@@ -276,7 +276,7 @@ function harness(platform, completion = false, imageOptions = false, translated 
     useState(initial) { const i = cursor++; if (!slots[i]) slots[i] = { value: typeof initial === 'function' ? initial() : initial }; return [slots[i].value, next => { const value = typeof next === 'function' ? next(slots[i].value) : next; if (!Object.is(value, slots[i].value)) { slots[i].value = value; dirty = true; } }]; },
     useRef(initial) { return slots[cursor++] ??= { current: initial }; },
     useMemo(fn, deps) { const i = cursor++; if (!same(slots[i]?.deps, deps)) slots[i] = { deps, value: fn() }; return slots[i].value; },
-    // The Traducir window (useManualSentenceTranslation) memoizes its opener.
+    // The translate icons (useOptionTranslations) memoize their opener.
     useCallback(fn, deps) { return react.useMemo(() => fn, deps); },
     useEffect(fn, deps) { const i = cursor++; if (!same(slots[i]?.deps, deps)) effects.push(() => { slots[i]?.cleanup?.(); slots[i] = { deps, cleanup: fn(), effect: fn }; }); },
     // Course app language context (2026-11-19): the default (Spanish) applies.
@@ -294,8 +294,8 @@ function harness(platform, completion = false, imageOptions = false, translated 
     paused: false, interactionReady: false, cueUnavailable: false, imageUrl: 'prompt.png', imageSrc: 'prompt.png', resolveImage: value => value,
     onSubmit: ids => submits.push(ids), onRetry: () => {}, onResponse: () => { responses.push(true); return new Promise(resolve => { resolveResponse = resolve; }); },
     onAdvance: () => advances.push(true), onReplay: () => replays.push(true), onTutor: () => {} };
-  const nodes = () => { const result = []; const walk = node => { if (Array.isArray(node)) return node.forEach(walk); if (node && typeof node === 'object') { result.push(node); walk(node.props?.children); } }; walk(tree); return result; };
-  const text = () => { const parts = []; const walk = node => { if (typeof node === 'string') parts.push(node); else if (Array.isArray(node)) node.forEach(walk); else if (node && typeof node === 'object') walk(node.props?.children); }; walk(tree); return parts.join(' '); };
+  const nodes = () => { const result = []; const walk = node => { if (Array.isArray(node)) return node.forEach(walk); if (typeof node?.type === 'function') return walk(node.type(node.props)); if (node && typeof node === 'object') { result.push(node); walk(node.props?.children); } }; walk(tree); return result; };
+  const text = () => { const parts = []; const walk = node => { if (typeof node === 'string') parts.push(node); else if (Array.isArray(node)) node.forEach(walk); else if (typeof node?.type === 'function') walk(node.type(node.props)); else if (node && typeof node === 'object' && !node.props?.['aria-hidden']) walk(node.props?.children); }; walk(tree); return parts.join(' '); };
   function render() { for (let i = 0; dirty; i++) { assert.ok(i < 30, 'No render loop'); dirty = false; cursor = 0; effects = []; tree = Component(props); effects.forEach(fn => fn()); } }
   function click(node) { assert.ok(node, 'Control exists'); assert.ok(!node.props.disabled, 'Control is enabled'); (node.props.onPress || node.props.onClick)(); render(); }
   render();
@@ -328,18 +328,17 @@ for (const platform of ['native', 'web']) {
     await h.response(true); assert.equal(h.advances.length, 1); assert.equal(h.submits.length, 2);
     h.unmount();
   });
-  test(`${platform}: Traducir shows each written reply's Spanish without answering (2026-11-18)`, () => {
+  test(`${platform}: each written reply's own icon shows its Spanish without answering (2026-12-31)`, () => {
     const label = node => node.props?.accessibilityLabel || node.props?.['aria-label'];
     const plain = harness(platform);
-    assert.equal(plain.nodes().find(node => label(node) === 'Traducir las opciones al español'), undefined,
-      'No Spanish on the replies means no button.');
+    assert.ok(!plain.nodes().some(node => /^Traducir/.test(label(node))), 'No Spanish on the replies means no icon.');
     plain.unmount();
     const h = harness(platform, false, false, true);
-    const spanish = options.map((_option, index) => ({ spanish_translation: `Respuesta ${index + 1}` }));
-    assert.ok(h.nodes().find(node => label(node) === 'Traducir las opciones al español'), 'Written replies with Spanish offer Traducir.');
-    assert.ok(!h.text().includes('Respuesta 1'), 'Spanish stays hidden until the button is pressed.');
-    h.button('Traducir las opciones al español');
-    for (const option of spanish) assert.ok(h.text().includes(option.spanish_translation), option.spanish_translation);
+    assert.ok(!h.text().includes('Respuesta'), 'Spanish stays hidden until an icon is pressed.');
+    h.button('Traducir: How often do you study?');
+    assert.ok(h.text().includes('Respuesta 1')); assert.ok(!h.text().includes('Respuesta 2'), 'Only the tapped reply opens.');
+    h.button('Traducir: What time do you study?');
+    assert.ok(h.text().includes('Respuesta 2'));
     assert.deepEqual(h.submits, [], 'Translating never answers.');
     h.unmount();
   });

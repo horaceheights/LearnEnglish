@@ -1,8 +1,7 @@
-// Traducir on every slide where the learner picks written English (user decisions
-// 2026-11-18): Reconoce and Escucha text choices and mission conversation replies.
-// One labelled button shows every written choice's authored Spanish for the shared
-// three-second window, on demand only, before or after answering. Completa keeps
-// its own sentence tap.
+// A translate icon in every written answer the learner can pick (user decision 2026-12-31,
+// replacing the single Traducir button of 2026-11-18): Reconoce and Escucha text choices and
+// mission conversation replies. Each icon shows only its own phrase's Spanish, in the icon's
+// place, for three seconds, before or after answering. Completa keeps its own sentence tap.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -15,10 +14,10 @@ new Function('exports', ts.transpileModule(fs.readFileSync(path.join(root, 'src/
   compilerOptions: { module: ts.ModuleKind.CommonJS },
 }).outputText)(api);
 const {
-  OPTION_TRANSLATION_BUTTON_LABEL,
+  OPTION_TRANSLATION_ICON_HEIGHT,
   OPTION_TRANSLATION_MAX_LINES,
+  optionTranslationBand,
   optionTranslationLineCount,
-  optionTranslationText,
   optionTranslationsAvailable,
   writtenChoiceCard,
 } = api;
@@ -32,7 +31,6 @@ const card = (overrides = {}) => ({
 });
 
 test('every written-choice Recognize, Listen or reply card whose choices have Spanish offers Traducir', () => {
-  assert.equal(OPTION_TRANSLATION_BUTTON_LABEL, 'Traducir');
   assert.equal(optionTranslationsAvailable(card()), true);
   assert.equal(optionTranslationsAvailable(card({ prompt: 'What is it?' })), true,
     'A question above the photo still offers the choices in Spanish.');
@@ -54,16 +52,16 @@ test('every written-choice Recognize, Listen or reply card whose choices have Sp
   assert.equal(optionTranslationsAvailable(null), false);
 });
 
-test('the Spanish shows only inside the open window and every tile reserves the same band', () => {
-  const [bag] = card().options;
-  assert.equal(optionTranslationText(bag, false), '');
-  assert.equal(optionTranslationText(bag, true), 'Es una bolsa.');
+test('every tile reserves one band that holds the icon and the longest Spanish', () => {
   assert.equal(optionTranslationLineCount(card().options, 300, 15), 1);
   const long = written(['Who are they? They are the grandparents. They are sitting and sleeping. They are not talking.',
     '¿Quiénes son ellos? Son los abuelos. Están sentados y durmiendo. No están hablando.'], ['Short.', 'Corta.']);
   const lines = optionTranslationLineCount(long, 280, 15);
   assert.ok(lines >= 2 && lines <= OPTION_TRANSLATION_MAX_LINES, `${lines} lines for the longest Spanish`);
   assert.equal(optionTranslationLineCount(written(['A', '']), 280, 15), 0);
+  assert.equal(optionTranslationBand(card().options, 300, false, 1).height, OPTION_TRANSLATION_ICON_HEIGHT);
+  assert.ok(optionTranslationBand(long, 280, false, 1).height >= lines * 19);
+  assert.equal(optionTranslationBand(written(['A', '']), 280, false, 1).height, 0);
 });
 
 test('every catalog written-choice card offers Traducir with distinct Spanish', () => {
@@ -87,34 +85,45 @@ test('every catalog written-choice card offers Traducir with distinct Spanish', 
   assert.ok(counts.Recognize > 600 && counts.Listen > 550, JSON.stringify(counts));
 });
 
-test('both clients open Traducir only from its button, through the shared three-second window', () => {
-  const screen = fs.readFileSync(path.join(root, 'src/screens/LessonScreen.tsx'), 'utf8');
-  const cardView = fs.readFileSync(path.join(root, 'src/components/LessonCardView.tsx'), 'utf8');
-  const web = fs.readFileSync(path.join(root, '../frontend/components/LessonPlayer.js'), 'utf8');
-  const decisions = [fs.readFileSync(path.join(root, 'src/components/MissionConversationDecision.tsx'), 'utf8'),
-    fs.readFileSync(path.join(root, '../frontend/components/MissionConversationDecision.js'), 'utf8')];
+test('each phrase opens alone, for its own three seconds, and never carries over to another card', () => {
+  const hook = {}, slots = [], timers = [];
+  let cursor = 0;
+  const react = {
+    useState(initial) { const i = cursor++; slots[i] ??= { value: initial }; return [slots[i].value, next => { slots[i].value = typeof next === 'function' ? next(slots[i].value) : next; }]; },
+    useRef(initial) { return slots[cursor++] ??= { current: initial }; },
+    useCallback: fn => fn,
+    useEffect(fn, [key]) { const i = cursor++; if (slots[i]?.key === key) return; slots[i]?.cleanup?.(); slots[i] = { key, cleanup: fn() }; },
+  };
+  new Function('exports', 'require', 'setTimeout', 'clearTimeout', ts.transpileModule(fs.readFileSync(path.join(root, 'src/hooks/useOptionTranslations.ts'), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS },
+  }).outputText)(hook, () => react, (fn, delay) => { timers.push({ fn, delay }); return timers.length - 1; }, id => { if (timers[id]) timers[id].fn = () => {}; });
+  const render = key => { cursor = 0; const value = hook.useOptionTranslations(key); cursor = 0; return hook.useOptionTranslations(key) ?? value; };
+  const open = key => ['a', 'b'].filter(render(key).visible).join('');
+  assert.equal(open('one'), '', 'Nothing opens by itself.');
+  render('one').show('a'); assert.equal(open('one'), 'a', 'Only the tapped phrase opens.');
+  render('one').show('b'); assert.equal(open('one'), 'ab');
+  assert.deepEqual(timers.map(timer => timer.delay), [3000, 3000]);
+  render('one').show('a'); timers[0].fn(); assert.equal(open('one'), 'ba'.split('').sort().join(''), 'A second tap restarts the three seconds.');
+  timers[1].fn(); assert.equal(open('one'), 'a', 'Each phrase closes on its own.');
+  assert.equal(open('two'), ''); assert.equal(open('one'), '', 'Coming back to a card starts closed.');
+});
+
+test('both clients put the icon beside the answer button and removed the instruction-box button', () => {
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  const screen = read('src/screens/LessonScreen.tsx'), cardView = read('src/components/LessonCardView.tsx');
+  const web = read('../frontend/components/LessonPlayer.js');
+  const decisions = [read('src/components/MissionConversationDecision.tsx'), read('../frontend/components/MissionConversationDecision.js')];
   for (const source of decisions) {
-    assert.match(source, /const optionTranslation = useManualSentenceTranslation\(card\.slide_id\)/);
+    assert.match(source, /const translations = useOptionTranslations\(card\.slide_id\)/);
     assert.match(source, /optionTranslationsAvailable\(card\)/);
-    assert.match(source, /optionTranslation\.open\(\)/);
-    assert.match(source, /optionTranslationText\(option, translationsVisible\)/);
   }
-  assert.match(screen, /if \(currentCard\?\.stage === 'Recognize' && !useCompactHeaderInstruction/,
-    'A Listen prompt is the heard cue and is never translated.');
-  for (const source of [screen, web]) {
-    assert.match(source, /optionTranslationsAvailable\(currentCard\)/);
-    assert.match(source, /const optionTranslation = useManualSentenceTranslation\(/,
-      'The shared hook gives the 3 s window, resets per card and never opens on mount.');
-    assert.doesNotMatch(source, /optionTranslation\.open\(\)[^;\n]*(?:choose|handleChoice|onSelect)\(/,
-      'Translating never selects or grades a choice.');
+  for (const source of [screen, web]) assert.match(source, /optionTranslationsAvailable\(currentCard\)/);
+  for (const source of [cardView, web, ...decisions]) {
+    assert.match(source, /\{tile\}\s*<OptionTranslation /, 'The icon is a sibling of the answer button, so it can never answer.');
   }
-  assert.match(screen, /\{showOptionTranslateButton \? <Pressable[\s\S]*?onPress=\{handleOptionTranslatePress\}/);
-  assert.match(screen, /optionTranslationsVisible=\{showOptionTranslateButton && optionTranslation\.visible\}/);
-  assert.match(screen, /const handleOptionTranslatePress = useCallback\(\(\) => \{[\s\S]*?optionTranslation\.open\(\);[\s\S]*?openSentenceTranslation\(\)/,
-    'A question above the photo shows its Spanish too.');
-  assert.match(web, /data-option-translate onClick=\{\(\) => \{ help\.interact\(\); optionTranslation\.open\(\); \}\}/);
-  assert.match(web, /optionTranslationText\(option, optionTranslationsVisible\)/);
-  assert.match(cardView, /optionTranslationText\(option, optionTranslationsVisible\)/);
-  assert.match(cardView, /const effectiveTextOptionHeight = optionTranslationReserve \+/,
-    'Every tile grows by the same Spanish band, so tiles stay equal and the English keeps its floors.');
+  for (const source of [screen, cardView, web, ...decisions]) {
+    assert.doesNotMatch(source, /Traducir las opciones|OPTION_TRANSLATION_BUTTON_LABEL|optionTranslationButtonLabel/);
+  }
+  assert.match(screen, /!\(optionsTranslate && currentCard\.stage === 'Listen'\)/, 'A Listen prompt is the heard cue and is never translated.');
+  assert.match(cardView, /const effectiveTextOptionHeight = optionTranslationReserve \+/, 'Every tile keeps the same band, open or closed.');
 });

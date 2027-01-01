@@ -73,9 +73,9 @@ test('long answers retain their font floor and the helper is scoped to the affec
     assert.ok(row >= lines * 16 * 1.15 * 1.25 + 18);
   }
   assert.match(source, /balancesPromptWithChoices = !isLandscape && !isPronunciation && !isMissionTile/);
-  assert.match(source, /!useCompactCompletionTiles && Boolean\(activeTurnImageUrl \|\| card.prompt_image_url\)/);
-  assert.match(source, /hasTextOnlyOptions && !allowVerticalGrowth/);
-  // The optional Traducir band (2026-11-18) is added to every row uniformly around this choice.
+  assert.match(source, /hasPromptPhoto = Boolean\(activeTurnImageUrl \|\| card.prompt_image_url\)/);
+  assert.match(source, /hasPromptPhoto && !allowVerticalGrowth/);
+  // The band under translated phrases (2026-12-31) is added to every row uniformly around this choice.
   assert.match(source, /: uniformTextOptionHeight\);/);
   assert.match(source, /const effectiveTextOptionHeight = optionTranslationReserve \+ \(/);
 });

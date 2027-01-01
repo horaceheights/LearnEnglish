@@ -1,4 +1,4 @@
-"""Fast gate: every downloadable image pack and Preview course catalog in the
+"""Fast gate: every downloadable image pack, word pack and Preview course catalog in the
 generated indexes must be in the committed upload record.
 
 Standard library only, so pull-request CI can run it in seconds, before any
@@ -25,6 +25,12 @@ def missing_content_packs(manifest):
         entry = manifest['objects'].get(f"content/packs/{pack['sha256']}.bin")
         if entry != {'sha256': pack['sha256'], 'bytes': pack['size']}:
             errors.append(f'content pack {key} is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs')
+    # The recorded words of each language after its Unit 1 (2026-12-31).
+    words = json.loads((ROOT/'mobile/src/generated/word-audio-packs.json').read_text(encoding='utf-8'))
+    for key, pack in words['packs'].items():
+        if not pack['bundled'] and manifest['objects'].get(f"content/packs/{pack['sha256']}.bin") != {
+                'sha256': pack['sha256'], 'bytes': pack['size']}:
+            errors.append(f'word pack {key} is not uploaded; run scripts/sync_media_to_r2.py --apply --content-packs')
     # Preview downloads each course's lesson catalog (phase 4, PR 4, 2026-11-29).
     content = json.loads((ROOT/'mobile/src/generated/content-index.json').read_text(encoding='utf-8'))
     for course_id, catalog in content['catalogs'].items():
