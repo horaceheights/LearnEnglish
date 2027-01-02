@@ -159,6 +159,11 @@ class NeoPracticeTests(unittest.TestCase):
         # Nothing is sent to Neo while he talks: a mid-call note made him stall and repeat himself.
         self.assertNotIn("contextual_update", page.text)
         self.assertNotIn("state.limit", page.text)
+        # Neo plays on the loudspeaker at the media volume: any voice processing puts Android in phone-call mode.
+        self.assertIn("echoCancellation: false, noiseSuppression: false, autoGainControl: false", page.text)
+        # Without an echo canceller the microphone stays closed while his voice can still be heard.
+        for part in ("now > state.playUntil + 700 && now > state.heardAt + 400", "$('audio').muted = down"):
+            self.assertIn(part, page.text)
         # The time-up signal waits until he has finished his turn, is never shown, and his goodbye cannot be cut off.
         for part in ("now > state.playUntil + 600", "type: 'user_message', text: state.timeUpText", "if (state.timeUp) closing = true;",
                      "message.type === 'user_transcript' && !state.timeUp", "!state.muted && !state.timeUp && ("):
