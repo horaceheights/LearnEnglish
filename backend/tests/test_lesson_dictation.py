@@ -1,5 +1,6 @@
 import base64
 import json
+import time
 import unittest
 from unittest.mock import AsyncMock, patch
 
@@ -77,6 +78,36 @@ class DictationLineMatchingTests(unittest.TestCase):
 
     def test_identical_lines_keep_the_written_order(self):
         self.assertEqual(["yes", "yes"], dictation.match_lines(["Yes.", "Yes."], ["yes", "yes"]))
+
+    def test_a_sentence_may_continue_on_the_next_row(self):
+        # The learner's napkin, 2027-01-01: every long sentence lost its last word.
+        expected = ["It is a bus.", "It is a bike.", "It is a street, not a park.",
+                    "It is a bridge, not a street.", "It is a bus, not a car."]
+        written = ["It is a bus", "It is a bike", "It is a street, not a", "Park",
+                   "It is a bridge, not a", "street", "It is a bus, not a", "car"]
+        matched = dictation.match_lines(expected, written)
+        self.assertTrue(all(dictation.grade(e, w)["correct"] for e, w in zip(expected, matched)), matched)
+        # Rows the model already joined, and a sentence over three rows, read the same.
+        self.assertEqual(["It is a street, not a park"], dictation.match_lines(expected[2:3], ["It is a street, not a park"]))
+        self.assertEqual(["It is a street, not a park"], dictation.match_lines(expected[2:3], ["It is a", "street, not", "a park"]))
+
+    def test_a_misspelled_ending_on_the_next_row_is_shown_not_called_missing(self):
+        expected = ["It is a street, not a park.", "It is a bus."]
+        self.assertEqual(["It is a street, not a prak", "It is a bus"],
+                         dictation.match_lines(expected, ["It is a street, not a", "prak", "It is a bus"]))
+        # Something unrelated below an unfinished sentence is not its ending.
+        self.assertEqual("It is a street, not a", dictation.match_lines(expected, ["It is a street, not a", "Dictado"])[0])
+
+    def test_short_separate_lines_are_never_joined(self):
+        self.assertEqual(["I have a", "car"], dictation.match_lines(["I have a car.", "Car."], ["I have a", "car"]))
+        self.assertEqual(["It is a bus", "It is a bike"],
+                         dictation.match_lines(["It is a bus.", "It is a bike."], ["It is a bus", "It is a bike"]))
+
+    def test_a_full_page_of_alike_rows_stays_fast(self):
+        rows = ["It is a bus, not a car"] * dictation.MAX_WRITTEN_LINES
+        started = time.perf_counter()
+        dictation.match_lines(["It is a bus, not a car."] * dictation.MAX_SET_LINES, rows)
+        self.assertLess(time.perf_counter() - started, 5)
 
 
 class DictationSetEndpointTests(unittest.TestCase):
