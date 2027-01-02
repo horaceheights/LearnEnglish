@@ -12,6 +12,7 @@ import base64
 import json
 import logging
 import os
+import re
 import subprocess
 import threading
 
@@ -115,13 +116,20 @@ def azure_endpoint() -> str:
     return endpoint
 
 
+def openrouter_model(model: str, temperature: float) -> dict:
+    """The model and the one setting it accepts: reasoning models refuse a temperature."""
+    if re.match(r"openai/(gpt-[5-9]|o\d)", model):
+        return {"model": model, "reasoning": {"effort": "none"}}
+    return {"model": model, "temperature": temperature}
+
+
 def azure_chat_request(feature: str, body: dict) -> tuple[str, dict, dict]:
     """URL, headers and body. Azure takes the deployment's name where OpenRouter takes a model."""
     effort = setting("AZURE_OPENAI_REASONING_EFFORT", "none").lower()
     request = {"model": setting(f"AZURE_OPENAI_{feature.upper()}_DEPLOYMENT"), "messages": body["messages"],
                "max_completion_tokens": body["max_tokens"]}
     if effort == "off":  # A model without reasoning, such as GPT-4.1.
-        request["temperature"] = body["temperature"]
+        request.update({"temperature": body["temperature"]} if "temperature" in body else {})
     else:  # Reasoning models refuse a temperature, and their thinking counts against the limit.
         request["reasoning_effort"] = effort
         request["max_completion_tokens"] += 0 if effort == "none" else 2048

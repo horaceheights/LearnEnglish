@@ -14,7 +14,7 @@ Configure the existing Render service through its environment settings. Credenti
 | --- | --- |
 | `OPENROUTER_API_KEY` | Required server-only OpenRouter credential |
 | `LESSON_TUTOR_ENABLED` | `true`; set `false` for the server kill switch |
-| `OPENROUTER_TUTOR_MODEL` | `openai/gpt-4.1-mini` |
+| `OPENROUTER_TUTOR_MODEL` | `openai/gpt-6-luna`, without reasoning. OpenAI retires GPT-4.1 mini on 2027-01-14 |
 | `OPENROUTER_TUTOR_STT_MODEL` | `openai/whisper-large-v3-turbo` |
 | `OPENROUTER_TUTOR_TTS_MODEL` | `google/gemini-3.8-flash-tts` |
 | `OPENROUTER_TUTOR_VOICE` | `Sulafat` — Voice A, approved by the user on 2026-10-12 |
@@ -45,6 +45,6 @@ Provider contracts: [chat](https://openrouter.ai/docs/quickstart), [speech recog
 | --- | --- |
 | `ELEVENLABS_API_KEY` | Required for the voice. Without it nothing is requested and the recorded closing plays |
 | `LESSON_COACH_ENABLED` | `true`; set `false` to turn the coach off |
-| `OPENROUTER_COACH_MODEL` | `openai/gpt-4.1` |
+| `OPENROUTER_COACH_MODEL` | `openai/gpt-6-luna`, without reasoning. OpenAI retires GPT-4.1 on 2027-01-14 |
 
 One message costs about 200 ElevenLabs credits. Besides the tutor's own per-account limit, each account gets 15 messages a day and all learners together 300; both counts survive a restart.
