@@ -6,13 +6,15 @@ The authenticated FastAPI endpoints are `POST /api/account/tutor/chat`, `/transc
 
 ## Backend configuration
 
+Each AI feature can also run on Azure OpenAI or Google Cloud, switched off by default: see [postpaid AI providers](postpaid-ai-providers.md).
+
 Configure the existing Render service through its environment settings. Credentials never belong in Expo, Vercel frontend variables, Git, screenshots or logs.
 
 | Variable | Default / purpose |
 | --- | --- |
 | `OPENROUTER_API_KEY` | Required server-only OpenRouter credential |
 | `LESSON_TUTOR_ENABLED` | `true`; set `false` for the server kill switch |
-| `OPENROUTER_TUTOR_MODEL` | `openai/gpt-4.1-mini` |
+| `OPENROUTER_TUTOR_MODEL` | `openai/gpt-6-luna`, without reasoning. OpenAI retires GPT-4.1 mini on 2027-01-14 |
 | `OPENROUTER_TUTOR_STT_MODEL` | `openai/whisper-large-v3-turbo` |
 | `OPENROUTER_TUTOR_TTS_MODEL` | `google/gemini-3.8-flash-tts` |
 | `OPENROUTER_TUTOR_VOICE` | `Sulafat` — Voice A, approved by the user on 2026-10-12 |
@@ -21,7 +23,7 @@ Configure the existing Render service through its environment settings. Credenti
 
 Chat and transcription route through OpenRouter with `data_collection: deny`. Since 2026-11-29 tutor speech goes directly to Google's Gemini API when `GEMINI_API_KEY` is set (same `gemini-3.8-flash-tts` model and Sulafat voice): OpenRouter returned the first audio only after the whole clip was finished (~3–5 s), while Google streams it (~0.7 s), which the user asked for so the tutor starts talking sooner. Only the reply text and speech instructions are sent; the key travels in a header, never the URL. The speech instructions are sent as director's notes before the transcript because this model rejects a separate developer instruction; matching audio lengths confirmed they are not read aloud. No retry or OpenRouter fallback happens on a Google failure. This routing preference is not a promise of zero retention. No learner identity is included in model requests. Chat history remains in memory, clears on card/attempt/account changes, and is limited to the most recent 12 messages. Temporary mobile audio files and browser object URLs are removed when stopped or closed. Text/recordings are not written to the progress database; raw provider error bodies are not logged or returned. The privacy page describes the optional processing.
 
-Each account may make 20 paid requests per minute and 180 per rolling day, shared across chat, transcription and speech. This POC limiter is per server process and resets on restart; it is not a billing ceiling. Use an OpenRouter key spending limit for a hard provider budget before broadening rollout. Requests have bounded payloads, at most 350 output tokens, 40-second provider timeouts and no automatic paid retries. Initial replies target 30–55 words (roughly half a phone screen), opening with a sentence of at most 8 words so speech can start early; explicitly requested deeper explanations may reach 90 words. Recording ends after 60 seconds and accepts at most 4 MiB. A failed service leaves standard help and the lesson available.
+Each account may make 20 paid requests per minute and 180 per rolling day, shared across chat, transcription and speech. Since 2026-12-31 the counts survive a restart (`backend/app/ai_usage.py`): the table keeps only the account id, the limit and the time, for a day. This is still not a billing ceiling: keep a spending limit on the OpenRouter key, and a spend cap and budget alerts on the postpaid providers. Requests have bounded payloads, at most 350 output tokens, 40-second provider timeouts and no automatic paid retries. Initial replies target 30–55 words (roughly half a phone screen), opening with a sentence of at most 8 words so speech can start early; explicitly requested deeper explanations may reach 90 words. Recording ends after 60 seconds and accepts at most 4 MiB. A failed service leaves standard help and the lesson available.
 
 No native dependency, app permission or Expo configuration was added. Preview uses the protected workflow from current `main` after the backend deploys that exact commit. Physical Android/iOS microphone, audio-route, keyboard and interruption testing is still required on that Preview; browser and Yoga checks do not establish native-device success.
 
@@ -43,6 +45,6 @@ Provider contracts: [chat](https://openrouter.ai/docs/quickstart), [speech recog
 | --- | --- |
 | `ELEVENLABS_API_KEY` | Required for the voice. Without it nothing is requested and the recorded closing plays |
 | `LESSON_COACH_ENABLED` | `true`; set `false` to turn the coach off |
-| `OPENROUTER_COACH_MODEL` | `openai/gpt-4.1` |
+| `OPENROUTER_COACH_MODEL` | `openai/gpt-6-luna`, without reasoning. OpenAI retires GPT-4.1 on 2027-01-14 |
 
-One message costs about 200 ElevenLabs credits. Besides the tutor's own per-account limit, each account gets 15 messages a day and one server process at most 300; both counts restart with the process.
+One message costs about 200 ElevenLabs credits. Besides the tutor's own per-account limit, each account gets 15 messages a day and all learners together 300; both counts survive a restart.

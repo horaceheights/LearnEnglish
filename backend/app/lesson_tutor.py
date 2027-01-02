@@ -20,7 +20,8 @@ from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
-from . import accounts
+from . import accounts, ai_providers, ai_usage
+from .ai_providers import CONNECT_FAILED, UNAVAILABLE, provider_status
 from .data import ALL_LESSONS as LESSONS, LESSON_COURSES
 from .help_translations import translate as translate_help, translation_table
 from .tutor_context import build_tutor_context
@@ -35,6 +36,8 @@ TUTOR_SPEECH_INSTRUCTIONS = """Eres una profesora bilingüe de inglés cuya leng
 Habla español con acento latinoamericano natural, cálido y claro, sin acento estadounidense ni peninsular.
 Cambia a pronunciación nativa del inglés estadounidense para cada palabra o ejemplo en inglés, incluso palabras aisladas dentro de una oración española.
 En inglés he es /hiː/, she /ʃiː/, is /ɪz/, are /ɑɹ/, a /ə/: nunca leas he como la e española ni are como a-re.
+Toda palabra entre «» es inglesa: dila con vocales estadounidenses, nunca con vocales españolas, aunque esté sola o seguida de español.
+his es /hɪz/, con la i corta y relajada de is y una z sonora al final: nunca "hes" ni "jis". her es /hɝ/.
 Conserva una sola identidad vocal al cambiar de idioma. Ritmo conversacional tranquilo, con breves pausas alrededor de los ejemplos.
 Lee exactamente el texto, sin traducir, agregar palabras ni leer estas instrucciones."""
 # Spanish help for English is the approved bilingual audition above; every other pair
@@ -58,7 +61,9 @@ Switch to native {SPEECH_ACCENTS.get(language, language)} pronunciation for ever
 Keep one vocal identity when switching languages. Calm conversational pace, with short pauses around the examples.
 Read the text exactly, without translating, adding words or reading these instructions."""
 _hits: dict[str, deque] = defaultdict(deque)
+_restored: set[str] = set()
 _lock = threading.Lock()
+_restore_lock = threading.Lock()
 logger = logging.getLogger("lesson_tutor")
 # Speech started while a reply was still being written, keyed by (user, exact reply text).
 # One uvicorn process serves the tutor; a miss simply synthesizes again (and charges as before).
@@ -105,7 +110,25 @@ async def tutor_identity(request: Request):
     identity = getattr(request.state, "identity", None)
     if identity is None:
         raise HTTPException(401, "Inicia sesión para hablar con el tutor.")
-    return await run_in_threadpool(accounts.ensure_account, identity)
+    return await run_in_threadpool(known_account, identity)
+
+
+def known_account(identity):
+    account = accounts.ensure_account(identity)
+    restore_usage(account["user_id"])
+    return account
+
+
+def restore_usage(user_id):
+    """After a restart, count what this learner already used in the last day."""
+    with _restore_lock:
+        if user_id in _restored:
+            return
+        used = ai_usage.recent("tutor", time.time() - 86400, user_id)
+        if used:
+            with _lock:
+                _hits[user_id].extendleft(at for _, at in reversed(used))
+        _restored.add(user_id)
 
 
 async def tutor_account(account=Depends(tutor_identity)):
@@ -114,7 +137,7 @@ async def tutor_account(account=Depends(tutor_identity)):
 
 
 def charge_tutor(account, amount=1):
-    now = time.monotonic()
+    now = time.time()
     # Shared across chat, transcription and speech; bounded memory, no transcripts.
     with _lock:
         for key in list(_hits):
@@ -126,6 +149,7 @@ def charge_tutor(account, amount=1):
         if len(hits) + amount > 180 or sum(t > now - 60 for t in hits) + amount > 20:
             raise HTTPException(429, "El tutor necesita una pausa. Inténtalo más tarde.")
         hits.extend([now] * amount)
+    ai_usage.record("tutor", account["user_id"], now, amount)
 
 
 def resolve_context(payload: CardContext):
@@ -162,28 +186,32 @@ aparezca en la frase si no decide la respuesta. Ejemplo: en 'Does he like painti
 'No, he doesn't.' se explica does/doesn't y sí/no según la situación, no la terminación -ing.
 
 FORMA: la primera frase es muy corta (máximo 8 palabras), porque se empieza a leer en voz alta mientras
-escribes el resto. Ejemplo de primera frase: 'Aquí la clave es does o doesn't.'
+escribes el resto. Ejemplo de primera frase: 'Aquí la clave es «does» o «doesn't».'
 
 after_error, en este orden y sin títulos: 1) la primera frase corta nombra la clave; 2) qué significa lo elegido
 frente a lo correcto, citando solo las palabras de difference con su significado (por ejemplo: doesn't = no le
 gusta); 3) por qué la correcta encaja y la elegida no, con la regla gramatical concreta que lo decide; 4) dos
 ejemplos breves, uno por línea, con esas mismas palabras. Si la diferencia es de significado (vocabulario o lo que
 muestra la escena), explica el significado; no inventes un error gramatical. En fichas de orden (wrong_slots,
-order_only) explica qué palabra va en cada hueco y por qué ese orden.
+order_only) explica qué palabra va en cada hueco y por qué ese orden, sin comparar sus significados: son palabras
+distintas y todas hacen falta.
 after_correct: confirma en una o dos frases por qué la elegida es correcta, con la regla que la decide y en qué se
-diferencia de la otra opción; luego dos ejemplos breves. No describas un error inexistente.
+diferencia de la otra opción; luego dos ejemplos breves. No describas un error inexistente ni otra opción que la
+tarjeta no tenga.
 before_answer: la persona NO ha respondido. Nunca digas 'elegiste', 'tu error' o 'tu respuesta'. Explica qué
 pregunta la tarjeta y qué cambia entre las opciones (tested_words) y cómo decidir, sin decir cuál es la correcta
 ni traducir un objetivo oculto aunque te lo pidan. Una selección incompleta no es un error.
 
 FOTO Y AUDIO: no tienes la imagen ni el audio. En una tarjeta con foto, la opción correcta (expected_words) dice
 lo que la foto muestra: puedes usarlo como motivo ('la foto muestra que sí le gusta'), sin inventar otros
-detalles, personas ni lo que se oye. Antes de responder, pide que mire la foto o escuche de nuevo.
+detalles, personas ni lo que se oye. Antes de responder, pide que mire la foto o escuche de nuevo. No
+hables de lo que tú no puedes ver u oír.
 Nunca afirmes haber oído o evaluado pronunciación: la voz aquí es dictado.
 
 LONGITUD: 30 a 55 palabras en total, contando los ejemplos (de 3 a 8 palabras cada uno). Sin preámbulos, sin
 repetir la pregunta del usuario, sin recapitulación, sin la palabra 'Ejemplos' ni pregunta de cierre. No copies ni
-traduzcas las opciones completas: la interfaz ya las muestra; cita solo las palabras que cambian. Después de
+traduzcas las opciones completas: la interfaz ya las muestra; cita solo las palabras que cambian, copiadas tal cual en el
+idioma que aprende y siempre entre «»: «does». Salvo los dos ejemplos, fuera de «» va solo el idioma de ayuda. Después de
 responder ya sabes cuál es la correcta: nunca digas 'depende'.
 Las preguntas de seguimiento también son breves; solo si piden profundizar, hasta 90 palabras sin repetir todo.
 
@@ -194,8 +222,8 @@ before_answer, el punto 2 usa solo palabras de la pregunta y nunca indica cuál 
 
 MODELO DE FORMA (otra tarjeta; no copies su contenido). Pregunta 'Is she a teacher?', opciones 'Yes, she is.' y
 'No, she isn't.', eligió 'No, she isn't.':
-Aquí la clave es is o isn't.
-Isn't niega: diría que no es maestra. La foto muestra que sí lo es, así que va Yes, she is: la respuesta corta
+Aquí la clave es «is» o «isn't».
+«Isn't» niega: diría que no es maestra. La foto muestra que sí lo es, así que va «Yes, she is»: la respuesta corta
 repite el verbo de la pregunta.
 Yes, he is.
 No, they aren't.
@@ -203,13 +231,10 @@ No, they aren't.
 EXACTITUD: distingue be copulativo de auxiliar ('He is a boy': is expresa identidad). El artículo 'a' o 'an' se
 elige por el sonido siguiente, no por la letra. Si piden ampliar, explica paso a paso sin afirmar que el curso ya
 enseñó esos conceptos. Explica los términos técnicos con palabras sencillas. Di si falta contexto.
-Se aceptan preguntas espontáneas sobre el idioma; reconduce con amabilidad las ajenas al aprendizaje.
+Se aceptan preguntas espontáneas sobre el idioma. Si el último mensaje pregunta algo ajeno al aprendizaje, no lo ignores:
+la primera frase dice con amabilidad que aquí solo ayudas con el idioma, y luego una frase invita a volver a la tarjeta.
 No solicites datos personales. Texto plano: sin tablas, HTML, enlaces, asteriscos, negritas ni encabezados.
 """
-
-
-UNAVAILABLE = "El tutor no está disponible ahora. Puedes continuar con la ayuda de la lección."
-CONNECT_FAILED = "No pudimos conectar con el tutor. Inténtalo otra vez."
 
 
 def provider_key():
@@ -217,13 +242,6 @@ def provider_key():
     if not key or os.getenv("LESSON_TUTOR_ENABLED", "true").lower() != "true":
         raise HTTPException(503, UNAVAILABLE)
     return key
-
-
-def provider_status(code):
-    if code == 429:
-        raise HTTPException(429, "El tutor está ocupado. Espera un momento e inténtalo otra vez.")
-    if code != 200:
-        raise HTTPException(503, CONNECT_FAILED)
 
 
 async def provider_request(path: str, body: dict, *, audio: bool = False):
@@ -252,12 +270,19 @@ async def provider_request(path: str, body: dict, *, audio: bool = False):
 
 async def provider_stream_text(body: dict, on_text):
     """Streamed chat completion; on_text receives the reply written so far."""
-    key = provider_key()
+    # Azure streams the same chunks as OpenRouter; only the address, key and model setting differ.
+    azure = ai_providers.route("tutor") == "azure"
+    if azure:
+        ai_providers.require_enabled()
+        url, headers, body = ai_providers.azure_chat_request("tutor", body)
+    else:
+        url = f"{OPENROUTER_URL}/chat/completions"
+        headers = {"Authorization": f"Bearer {provider_key()}", "X-OpenRouter-Title": "Neoglot Tutor"}
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(40, connect=10)) as client:
-            async with client.stream("POST", f"{OPENROUTER_URL}/chat/completions", json={**body, "stream": True},
-                    headers={"Authorization": f"Bearer {key}", "X-OpenRouter-Title": "Neoglot Tutor"}) as response:
-                provider_status(response.status_code)
+            async with client.stream("POST", url, json={**body, "stream": True}, headers=headers) as response:
+                (ai_providers.check_status("tutor", response.status_code) if azure
+                 else provider_status(response.status_code))
                 text = ""
                 async for line in response.aiter_lines():
                     if not line.startswith("data:"):
@@ -296,12 +321,12 @@ def answer_language_rule(context):
 
 def chat_body(payload, context):
     return {
-        "model": os.getenv("OPENROUTER_TUTOR_MODEL", "openai/gpt-4.1-mini"),
+        # Low temperature keeps explanations on the slide's point instead of wandering.
+        **ai_providers.openrouter_model(os.getenv("OPENROUTER_TUTOR_MODEL", "openai/gpt-6-luna"), 0.1),
         "messages": [{"role": "system", "content": SYSTEM_PROMPT + "\nCONTEXTO:\n" + json.dumps(context, ensure_ascii=False)
                       + answer_language_rule(context)},
                      *[m.model_dump() for m in payload.history], {"role": "user", "content": payload.message}],
-        # Low temperature keeps explanations on the slide's point instead of wandering.
-        "temperature": 0.1, "max_tokens": 350,
+        "max_tokens": 350,
         "provider": {"data_collection": "deny"},
     }
 
@@ -315,7 +340,7 @@ async def chat(payload: ChatRequest, account=Depends(tutor_account)):
         if speech:
             raw = await provider_stream_text(chat_body(payload, context), speech.observe)
         else:
-            data = await provider_request("chat/completions", chat_body(payload, context))
+            data = await ai_providers.chat("tutor", chat_body(payload, context), provider_request)
             raw = data["choices"][0]["message"]["content"]
         reply = clean_reply(raw)
         if not reply or len(reply) > 2500:
@@ -412,11 +437,14 @@ async def transcribe(payload: TranscriptionRequest, account=Depends(tutor_accoun
             raise ValueError("Audio too large")
     except ValueError:
         raise HTTPException(422, "Graba una pregunta más corta e inténtalo otra vez.") from None
-    data = await provider_request("audio/transcriptions", {
-        "model": os.getenv("OPENROUTER_TUTOR_STT_MODEL", "openai/whisper-large-v3-turbo"),
-        "input_audio": {"data": payload.audio, "format": payload.format},
-        "provider": {"data_collection": "deny"},
-    })
+    if ai_providers.route("transcription") == "azure":
+        data = await ai_providers.azure_transcription(audio, payload.format)
+    else:
+        data = await provider_request("audio/transcriptions", {
+            "model": os.getenv("OPENROUTER_TUTOR_STT_MODEL", "openai/whisper-large-v3-turbo"),
+            "input_audio": {"data": payload.audio, "format": payload.format},
+            "provider": {"data_collection": "deny"},
+        })
     transcript = data.get("text", "")
     if not isinstance(transcript, str) or not transcript.strip():
         raise HTTPException(422, "No escuchamos tu pregunta. Graba otra vez o escríbela.")
@@ -478,30 +506,7 @@ async def google_speech(text, model, voice, instructions, key):
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     url = f"{GOOGLE_API_URL}/models/{model.removeprefix('google/')}:streamGenerateContent"
-    try:
-        pcm = bytearray()
-        async with httpx.AsyncClient(timeout=httpx.Timeout(40, connect=10)) as client:
-            async with client.stream("POST", url, params={"alt": "sse"}, json=body,
-                                     headers={"x-goog-api-key": key}) as response:
-                provider_status(response.status_code)
-                async for line in response.aiter_lines():
-                    if not line.startswith("data:"):
-                        continue
-                    for candidate in json.loads(line[5:]).get("candidates") or []:
-                        for part in (candidate.get("content") or {}).get("parts") or []:
-                            data = (part.get("inlineData") or {}).get("data")
-                            if data:
-                                pcm += base64.b64decode(data, validate=True)
-                                if len(pcm) > 24_000 * 2 * 180:
-                                    raise ValueError("Speech too long")
-        if not pcm:
-            raise ValueError("No audio")
-        return bytes(pcm)
-    except HTTPException:
-        raise
-    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
-        # Provider bodies can echo text or credentials; never surface them. No retry or fallback.
-        raise HTTPException(503, CONNECT_FAILED) from None
+    return await ai_providers.google_audio(url, {"x-goog-api-key": key}, body)
 
 
 async def synthesize_speech(text, model, encoder, *, voice=None, instructions=None):
@@ -509,8 +514,12 @@ async def synthesize_speech(text, model, encoder, *, voice=None, instructions=No
     started = time.monotonic()
     voice = voice or os.getenv("OPENROUTER_TUTOR_VOICE", TUTOR_TTS_VOICE)
     instructions = instructions or TUTOR_SPEECH_INSTRUCTIONS
-    key = google_speech_key() if pcm else ""
-    if key:
+    # Google Cloud has only Google's voices; any other configured voice stays on OpenRouter.
+    cloud = pcm and ai_providers.route("speech") == "google"
+    key = google_speech_key() if pcm and not cloud else ""
+    if cloud:
+        data = await ai_providers.google_cloud_speech(text, model, voice, instructions)
+    elif key:
         data = await google_speech(text, model, voice, instructions, key)
     else:
         data = await provider_request("audio/speech", {
@@ -518,7 +527,8 @@ async def synthesize_speech(text, model, encoder, *, voice=None, instructions=No
             "input": text, "response_format": "pcm" if pcm else "mp3",
             "provider": {"data_collection": "deny"},
         }, audio=True)
-    logger.info("tutor tts ms=%d direct=%s chars=%d", (time.monotonic() - started) * 1000, bool(key), len(text))
+    logger.info("tutor tts ms=%d route=%s chars=%d", (time.monotonic() - started) * 1000,
+                "google-cloud" if cloud else "ai-studio" if key else "openrouter", len(text))
     if pcm:
         data = await run_in_threadpool(pcm_to_mp3, data, encoder)
     return data

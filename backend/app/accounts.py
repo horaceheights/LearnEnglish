@@ -46,6 +46,10 @@ def init_account_db():
             timezone TEXT NOT NULL, days TEXT NOT NULL, minute_of_day INTEGER NOT NULL,
             target TEXT NOT NULL, help TEXT NOT NULL,
             opened_at BIGINT NOT NULL, handled_until BIGINT NOT NULL)"""))
+        # Paid AI requests of the last day (2026-12-31, ai_usage.py): who, which limit, when.
+        db.execute(text("""CREATE TABLE IF NOT EXISTS ai_usage (
+            user_id TEXT NOT NULL, kind TEXT NOT NULL, used_at DOUBLE PRECISION NOT NULL)"""))
+        db.execute(text("CREATE INDEX IF NOT EXISTS ai_usage_time ON ai_usage (used_at)"))
 
 
 def account_for_user(user_id):

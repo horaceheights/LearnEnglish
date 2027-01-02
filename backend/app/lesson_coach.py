@@ -11,12 +11,16 @@ import json
 import logging
 import os
 import re
+import threading
 import time
+from collections import Counter
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
 
+from . import ai_providers, ai_usage
 from .data import ALL_LESSONS as LESSONS, LESSON_COURSES
 from .lesson_tutor import provider_request, tutor_account
 from .tutor_context import answer_difference
@@ -31,25 +35,34 @@ STAGES = ("Recognize", "Listen", "Speak", "Use")
 SECTION_NAMES = {"Recognize": "al leer y ver las imágenes", "Listen": "al escuchar", "Speak": "al hablar", "Use": "al armar frases"}
 MAX_CHARACTERS = 215
 # Words that assume the learner's gender, and shouting.
-UNSPOKEN = re.compile(r"\b(list[oa]|segur[oa]|preparad[oa]|campe[oó]na?|[A-ZÁÉÍÓÚÑ]{3,})\b")
-# Bounds what one server process can spend; counts reset when it restarts.
+UNSPOKEN = re.compile(r"\b(list[oa]|segur[oa]|preparad[oa]|junt[oa]s|campe[oó]na?|[A-ZÁÉÍÓÚÑ]{3,})\b")
+# Bounds what the server can spend in one UTC day; ai_usage gives the counts back after a restart.
 DAILY_PER_LEARNER, DAILY_TOTAL = 15, 300
 _day: dict = {"date": "", "total": 0, "learners": {}}
+_day_lock = threading.Lock()
 
 PROMPT = """Eres la ardilla de Neoglot, la mascota que acompaña a quien aprende inglés. La persona acaba de terminar una lección
-y le hablas en voz alta, en español de México, de tú, como una amiga alegre y cariñosa. Nada de lenguaje de maestra ni de informe.
+y le hablas en voz alta, en español de México, de tú, como una amiga alegre y cariñosa. Nada de lenguaje de maestra ni de informe:
+los datos te dicen qué pasó, pero cuéntalo con tus palabras, como quien lo acaba de ver y se emociona.
 
 Escribe entre 20 y 32 palabras, en 2 o 3 frases cortas:
 1. Celebra algo concreto que sí salió bien (usa "salió bien"; si hay "salió mejor que antes", usa eso, es lo más motivador; si no lo hay, no hables de avance ni de mejora).
-2. Si hay "confusiones", elige una sola, la que más se repite, y aclárala con las palabras en inglés y su significado en español.
+2. Si hay "confusiones", elige una sola, la que más se repite, y aclárala nombrando siempre las dos palabras que se
+   cruzaron, cada una con su significado: {eating} es comer, y {drinking} es beber. Usa solo la palabra que cambia, no la frase entera.
    Si solo hay frases que costaron al hablar o al armar, menciona una para repetirla.
+   Si no hay ni una cosa ni la otra, celebra algo que ya puede decir en inglés y copia un ejemplo de "frases de la lección".
 3. Cierra con ánimo: repasar esa parte, o seguir adelante si no hubo confusiones.
 
 REGLAS
 - Entre llaves va solo inglés, copiado de los datos, sin punto dentro: {he is}. El español nunca lleva llaves.
 - Todo lo demás en español. No inventes nada que no esté en los datos. Sin números ni porcentajes.
+- No copies las frases de los datos: nada de "salió mucho mejor que", "a la primera al leer, escuchar", "al leer y ver las imágenes",
+  "se repitió", "no hubo confusiones" ni "repasa esa parte". No enumeres las partes de la lección.
+- Si algo salió mejor, fue dentro de esta misma lección: no digas "mejor que antes"; di qué costó primero y dónde ya no: "con las fotos
+  dudaste, pero al escuchar ya no".
+- Empieza cada vez de forma distinta, con una exclamación corta y espontánea; no empieces con "Al" ni con "Todo".
 - Nunca regañes. No digas "error", "confusión principal", "frases correctamente" ni que algo es fácil.
-- No supongas si la persona es hombre o mujer: evita "listo", "seguro", "preparado", "campeón".
+- No supongas si la persona es hombre o mujer: evita "listo", "seguro", "preparado", "campeón", "juntos", "juntas".
 - Nunca escribas palabras en mayúsculas.
 - Solo el texto que se dice, sin saludo, comillas, emojis, paréntesis ni puntos suspensivos.
 
@@ -57,6 +70,8 @@ EJEMPLOS (imita el tono, no copies las frases)
 ¡Qué oído tienes! Al leer se te cruzaban {he} y {she}, y al escuchar ya no. Una repasadita a esas dos, y nadie te detiene.
 ¡Tus frases quedaron preciosas! Solo ojo con dos palabras parecidas: {man} es hombre, y {boy} es niño. Repásalas un momento y seguimos.
 ¡Todo te salió a la primera, hasta lo que dijiste en voz alta! Ya cuentas en inglés qué hace cada quien. ¡Vamos por la siguiente!
+¡Mira nada más ese oído! Con las fotos dudaste entre {eating}, comer, y {drinking}, beber, pero al escucharlas ya las cachaste. ¡Otra vueltecita y a volar!
+¡Uy, esta lección estuvo peleada y aun así llegaste al final! Quédate con esto: {he} es él, y {they} es ellos. Dale otra vuelta con calma, que aquí te espero.
 ¡Me encantó escucharte! {Who is she} se puso un poquito difícil al hablar, así que dila un par de veces más. Vas por muy buen camino."""
 
 
@@ -180,12 +195,12 @@ def speech_key():
 async def write(lesson, facts):
     """Ask for the message, and once more when the first one breaks a rule."""
     for attempt in (1, 2):
-        data = await provider_request("chat/completions", {
-            "model": os.getenv("OPENROUTER_COACH_MODEL", "openai/gpt-4.1"),
+        data = await ai_providers.chat("coach", {
+            **ai_providers.openrouter_model(os.getenv("OPENROUTER_COACH_MODEL", "openai/gpt-6-luna"), 0.7),
             "messages": [{"role": "system", "content": PROMPT},
                          {"role": "user", "content": json.dumps(facts, ensure_ascii=False)}],
-            "temperature": 0.7, "max_tokens": 140, "provider": {"data_collection": "deny"},
-        })
+            "max_tokens": 140, "provider": {"data_collection": "deny"},
+        }, provider_request)
         try:
             return clean_message(data["choices"][0]["message"]["content"], lesson, "salió mejor que antes" in facts)
         except ValueError:
@@ -209,14 +224,18 @@ async def speak(message, key):
 
 
 def reserve(user_id):
-    today = time.strftime("%Y-%m-%d", time.gmtime())
-    if _day["date"] != today:
-        _day.update(date=today, total=0, learners={})
-    used = _day["learners"].get(user_id, 0)
-    if used >= DAILY_PER_LEARNER or _day["total"] >= DAILY_TOTAL:
-        raise HTTPException(429, UNAVAILABLE)
-    _day["learners"][user_id] = used + 1
-    _day["total"] += 1
+    now = time.time()
+    today = time.strftime("%Y-%m-%d", time.gmtime(now))
+    with _day_lock:
+        if _day["date"] != today:
+            learners = Counter(user for user, _ in ai_usage.recent("coach", now - now % 86400))
+            _day.update(date=today, total=sum(learners.values()), learners=learners)
+        used = _day["learners"].get(user_id, 0)
+        if used >= DAILY_PER_LEARNER or _day["total"] >= DAILY_TOTAL:
+            raise HTTPException(429, UNAVAILABLE)
+        _day["learners"][user_id] = used + 1
+        _day["total"] += 1
+        ai_usage.record("coach", user_id, now)
 
 
 @router.post("/lesson")
@@ -224,7 +243,7 @@ async def coach(payload: CoachRequest, account=Depends(tutor_account)):
     lesson = coach_lesson(payload)
     facts = coach_facts(lesson, payload)
     key = speech_key()  # A missing key must not cost a written reply.
-    reserve(account["user_id"])
+    await run_in_threadpool(reserve, account["user_id"])
     started = time.monotonic()
     try:
         message = await write(lesson, facts)
